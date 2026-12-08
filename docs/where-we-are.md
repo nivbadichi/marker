@@ -207,8 +207,10 @@
   information security (meeting 4) stays `soon` until its slides reach the files.
 - The slides are view-only on Drive, so no slide files and no slide pictures are in the course; every
   diagram is described in words, and page numbers are the Drive viewer's.
-- The owner's rule of 2026-12-08: no lecturer's personal name anywhere a reader sees ("המרצה" instead).
-  The course's lecturer field is empty, and the syllabus PDF (name and email on page 1) is kept off the
-  site, so the course has no materials list yet. The other courses still show a lecturer name on their
-  cards and course pages: open question for the owner.
+- The owner's rule of 2026-12-08, settled the same day: each course names its lecturer once, on its card
+  and course header (the name the syllabus gives); everywhere in the lessons, exams and glossary the text
+  says "המרצה". System Programming's pages used the lecturer's first name as the person in its examples
+  (115 places); they now say "המרצה". Usernames inside quoted slide output (itzhak, /home/itzhak) stay as
+  the slides show them. The syllabus PDF is kept off the site, and the cloud course's materials page stays
+  empty (his choice).
 - One interactive example: an IPv4 address in binary with a prefix slider (chapter 7).

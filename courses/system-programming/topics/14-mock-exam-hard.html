@@ -52,7 +52,7 @@
   <section class="lesson-block">
     <h2>2. חלק א׳, שאלה 1: פקודה אחת, מהשורש ועד הבלוק</h2>
     <p>
-      אחרי ההתקנה, יצחק (<span dir="ltr">UID 1000</span>, <span dir="ltr">GID 1000</span>) מקליד ב-<span dir="ltr">bash</span>: <span dir="ltr"><code>cat /home/itzhak/Projects/notes.txt</code></span>.
+      אחרי ההתקנה, המרצה (<span dir="ltr">UID 1000</span>, <span dir="ltr">GID 1000</span>) מקליד ב-<span dir="ltr">bash</span>: <span dir="ltr"><code>cat /home/itzhak/Projects/notes.txt</code></span>.
       בטבלה, מה כתוב בבלוק הנתונים של כל תיקייה בדרך. כל תיקייה תופסת בלוק אחד. המספר של <span dir="ltr">home</span> מהשקף; השאר חדשים.
     </p>
     <table>
@@ -69,7 +69,7 @@
       <li>תארו את <span class="term" data-term="path-lookup">חיפוש הנתיב</span>: באילו <span dir="ltr">inodes</span> הקרנל עובר, כמה בלוקים של תיקיות הוא קורא, ולמה הוא לא צריך לחפש איפה נמצא השורש.</li>
       <li>תארו מי רץ באיזו טבעת מהרגע ש-<span dir="ltr">cat</span> קורא ל-<span dir="ltr">open</span> ועד שחוזר מספר. מה הקרנל בודק לפני שהוא מאשר את הפתיחה, לפי אילו שדות, ואיזה <span dir="ltr">fd</span> יחזור?</li>
       <li><span dir="ltr">cat</span> קורא את הקובץ בלולאה של <span dir="ltr"><code>read(3, buf, 4096)</code></span>. מה מחזירה כל קריאה, מה <span dir="ltr">f_pos</span> אחריה, ומאיזה בלוק פיזי מגיע התוכן שלה? כמה בתים בבלוק האחרון לא מנוצלים, ובאיזו קבוצת בלוקים יושב הקובץ?</li>
-      <li>למחרת, בטעות, ה-<span dir="ltr">UID</span> וה-<span dir="ltr">GID</span> של יצחק ב-<span dir="ltr">/etc/passwd</span> משתנים ל-1001 (ה-<span dir="ltr">inode</span> של הקובץ לא משתנה). הניחו שכל התיקיות בדרך פתוחות לכולם, כך שרק ההרשאות של הקובץ עצמו קובעות. יצחק מתחבר שוב. האם הוא יוכל לקרוא את <span dir="ltr">notes.txt</span>? לכתוב אליו? הסבירו לפי מה הקרנל מחליט.</li>
+      <li>למחרת, בטעות, ה-<span dir="ltr">UID</span> וה-<span dir="ltr">GID</span> של המרצה ב-<span dir="ltr">/etc/passwd</span> משתנים ל-1001 (ה-<span dir="ltr">inode</span> של הקובץ לא משתנה). הניחו שכל התיקיות בדרך פתוחות לכולם, כך שרק ההרשאות של הקובץ עצמו קובעות. המרצה מתחבר שוב. האם הוא יוכל לקרוא את <span dir="ltr">notes.txt</span>? לכתוב אליו? הסבירו לפי מה הקרנל מחליט.</li>
     </ol>
     <div class="reveal">
       <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
@@ -81,14 +81,14 @@ inode 655361  → הבלוק של /home          → itzhak    → 655400
 inode 655400  → הבלוק של /home/itzhak   → Projects  → 655420
 inode 655420  → הבלוק של Projects       → notes.txt → 655433</code></pre>
           ארבעה בלוקים של תיקיות, אחד לכל תיקייה בנתיב. הבדיקה בדרך שנייה: בנתיב יש ארבעה רכיבים לפני שם הקובץ (<span dir="ltr">/</span>, <span dir="ltr">home</span>, <span dir="ltr">itzhak</span>, <span dir="ltr">Projects</span>), וכל אחד הוא תיקייה שצריך לקרוא. את השורש לא מחפשים: כשהקרנל מחבר את <span dir="ltr">/dev/nvme0n1p3</span> בתור <span dir="ltr">/</span>, החיפוש תמיד מתחיל ב-<span dir="ltr">inode 2</span>, מספר שידוע מראש. לומדים בפרק <a href="07-directories-and-file-types.html">תיקיות וסוגי קבצים</a>, בלוקים 2 ו-5.</div>
-        <div class="reveal-step"><strong>סעיף 2:</strong> <span dir="ltr">cat</span> רץ ב-<span dir="ltr">Ring 3</span> וקורא ל-<span dir="ltr">open()</span> של <span dir="ltr">glibc</span>, שגם היא ב-<span dir="ltr">Ring 3</span>. העטיפה שמה ב-<span dir="ltr">%rax</span> את מספר קריאת המערכת ומבצעת <span class="term" data-term="syscall-instruction"><span dir="ltr">SYSCALL</span></span>, והמעבד עובר ל-<span dir="ltr">Ring 0</span>. שם: <span dir="ltr">VFS ← EXT4 Driver ← Block Layer ← NVMe</span>. לפי טבלת הסיכום, <span dir="ltr">open</span> מפענחת את הנתיב, בודקת הרשאות (<span class="term" data-term="dac"><span dir="ltr">DAC</span></span>) ויוצרת רשומת קובץ פתוח ו-<span dir="ltr">fd</span>. הבדיקה היא לפי מספרים: ה-<span dir="ltr">UID</span> של התהליך (1000) מול <span dir="ltr">i_uid</span> (1000) וההרשאות שב-<span dir="ltr">i_mode</span> (0644, <span dir="ltr">rw-r--r--</span>). יצחק הוא הבעלים, ובקובץ הזה אפילו "כל השאר" (הספרה האחרונה, 4) מקבלים קריאה, ולכן הפתיחה לקריאה מאושרת. כל תהליך מתחיל עם 0, 1 ו-2 תפוסים, ולכן חוזר <span dir="ltr">fd 3</span>, הפנוי הנמוך ביותר. לומדים בפרקים <a href="09-syscall-path-and-vfs.html">SYSCALL ו-VFS</a> (בלוקים 2 ו-3), <a href="10-open-file-tables.html">טבלאות הקבצים</a> (בלוקים 3 ו-7) ו-<a href="08-users-and-ids.html">משתמשים והרשאות</a> (בלוקים 2 ו-5).</div>
+        <div class="reveal-step"><strong>סעיף 2:</strong> <span dir="ltr">cat</span> רץ ב-<span dir="ltr">Ring 3</span> וקורא ל-<span dir="ltr">open()</span> של <span dir="ltr">glibc</span>, שגם היא ב-<span dir="ltr">Ring 3</span>. העטיפה שמה ב-<span dir="ltr">%rax</span> את מספר קריאת המערכת ומבצעת <span class="term" data-term="syscall-instruction"><span dir="ltr">SYSCALL</span></span>, והמעבד עובר ל-<span dir="ltr">Ring 0</span>. שם: <span dir="ltr">VFS ← EXT4 Driver ← Block Layer ← NVMe</span>. לפי טבלת הסיכום, <span dir="ltr">open</span> מפענחת את הנתיב, בודקת הרשאות (<span class="term" data-term="dac"><span dir="ltr">DAC</span></span>) ויוצרת רשומת קובץ פתוח ו-<span dir="ltr">fd</span>. הבדיקה היא לפי מספרים: ה-<span dir="ltr">UID</span> של התהליך (1000) מול <span dir="ltr">i_uid</span> (1000) וההרשאות שב-<span dir="ltr">i_mode</span> (0644, <span dir="ltr">rw-r--r--</span>). המרצה הוא הבעלים, ובקובץ הזה אפילו "כל השאר" (הספרה האחרונה, 4) מקבלים קריאה, ולכן הפתיחה לקריאה מאושרת. כל תהליך מתחיל עם 0, 1 ו-2 תפוסים, ולכן חוזר <span dir="ltr">fd 3</span>, הפנוי הנמוך ביותר. לומדים בפרקים <a href="09-syscall-path-and-vfs.html">SYSCALL ו-VFS</a> (בלוקים 2 ו-3), <a href="10-open-file-tables.html">טבלאות הקבצים</a> (בלוקים 3 ו-7) ו-<a href="08-users-and-ids.html">משתמשים והרשאות</a> (בלוקים 2 ו-5).</div>
         <div class="reveal-step"><strong>סעיף 3:</strong> לפי ה-<span dir="ltr">extent</span>, בלוק לוגי <span dir="ltr">k</span> של הקובץ נמצא בבלוק פיזי <span dir="ltr">20,480 + k</span>.
 <pre><code>read(3, buf, 4096) → 4,096   f_pos = 4,096   בתים [0..4095]      → בלוק 20,480
 read(3, buf, 4096) → 4,096   f_pos = 8,192   בתים [4096..8191]   → בלוק 20,481
 read(3, buf, 4096) →   808   f_pos = 9,000   בתים [8192..8999]   → בלוק 20,482
 read(3, buf, 4096) →     0   f_pos = 9,000   EOF</code></pre>
           בדיקה בדרך שנייה: <span dir="ltr">4,096 + 4,096 + 808 = 9,000</span>. בבלוק האחרון: <span dir="ltr">3 × 4,096 − 9,000 = 12,288 − 9,000 = 3,288</span> בתים לא מנוצלים, כי יחידת ההקצאה היא בלוק שלם. הבלוקים 20,480 עד 20,482 קטנים מ-32,768, ולכן הם בקבוצה 0 (בלוקים 0 עד 32,767). לומדים בפרקים <a href="06-ext4-layout.html">מבנה EXT4</a> (בלוקים 2, 5 ו-6) ו-<a href="10-open-file-tables.html">טבלאות הקבצים</a> (בלוקים 7 ו-8).</div>
-        <div class="reveal-step"><strong>סעיף 4:</strong> הקרנל לא רואה את השם <span dir="ltr">itzhak</span>; הוא עובד רק עם מספרים. מעכשיו התהליכים של יצחק רצים בתור <span dir="ltr">UID 1001</span> ו-<span dir="ltr">GID 1001</span>, וב-<span dir="ltr">inode</span> עדיין שמורים <span dir="ltr">i_uid = 1000</span> ו-<span dir="ltr">i_gid = 1000</span>. כלומר, מבחינת הקרנל, יצחק כבר לא הבעלים של הקובץ שלו. לכן חלה עליו הספרה האחרונה, "כל השאר": 4, קריאה בלבד (0644, <span dir="ltr">rw-r--r--</span>). לקרוא, כן; לכתוב, לא. אותו דבר יקרה לכל קובץ ישן שלו, כי בעלות נשמרת כמספר ב-<span dir="ltr">i_uid</span>. לומדים בפרק <a href="08-users-and-ids.html">משתמשים והרשאות</a>, בלוקים 2, 3 ו-4.</div>
+        <div class="reveal-step"><strong>סעיף 4:</strong> הקרנל לא רואה את השם <span dir="ltr">itzhak</span>; הוא עובד רק עם מספרים. מעכשיו התהליכים של המרצה רצים בתור <span dir="ltr">UID 1001</span> ו-<span dir="ltr">GID 1001</span>, וב-<span dir="ltr">inode</span> עדיין שמורים <span dir="ltr">i_uid = 1000</span> ו-<span dir="ltr">i_gid = 1000</span>. כלומר, מבחינת הקרנל, המרצה כבר לא הבעלים של הקובץ שלו. לכן חלה עליו הספרה האחרונה, "כל השאר": 4, קריאה בלבד (0644, <span dir="ltr">rw-r--r--</span>). לקרוא, כן; לכתוב, לא. אותו דבר יקרה לכל קובץ ישן שלו, כי בעלות נשמרת כמספר ב-<span dir="ltr">i_uid</span>. לומדים בפרק <a href="08-users-and-ids.html">משתמשים והרשאות</a>, בלוקים 2, 3 ו-4.</div>
         <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 11, 13; <span dir="ltr">lecture-03.pdf</span>, עמ׳ 8–11, 13, 16; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 3–4, 7, 9, 11</p>
       </div>
     </div>
@@ -146,7 +146,7 @@ fork();                           /* נוצר הבן, 3001 */</code></pre>
   <section class="lesson-block">
     <h2>4. חלק א׳, שאלה 3: מחיצת EXT4 של 256GB</h2>
     <p>
-      חבר של יצחק מקצה למערכת הקבצים מחיצה של 256GB בדיוק ומפרמט אותה עם <span dir="ltr">mkfs.ext4</span>, עם אותם מספרים כמו בשקפים: בלוק לוגי של 4,096 בתים,
+      סטודנט מקצה למערכת הקבצים מחיצה של 256GB בדיוק ומפרמט אותה עם <span dir="ltr">mkfs.ext4</span>, עם אותם מספרים כמו בשקפים: בלוק לוגי של 4,096 בתים,
       קבוצת בלוקים של 32,768 בלוקים (128MB), בכל קבוצה טבלת <span dir="ltr">inodes</span> של 512 בלוקים (8,192 <span dir="ltr">inodes</span> של 256 בתים), ומפת ביטים אחת של בלוק לבלוקים ואחת ל-<span dir="ltr">inodes</span>.
       <span dir="ltr">1GB = 1,024MB</span>, ו-<span dir="ltr">1MB = 1,024KB</span>.
     </p>
@@ -190,14 +190,14 @@ inodes:  2,048 × 8,192  = 16,777,216</code></pre>
   <section class="lesson-block">
     <h2>5. חלק א׳, שאלה 4: דפים שיוצאים מה-RAM וחוזרים</h2>
     <p>
-      תוכנית C של יצחק רצה ב-<span dir="ltr">Ring 3</span>. היא מקצה עם <span dir="ltr">malloc</span> אזור של 64KB בערימה (שמתחיל בתחילת דף) וכותבת לכל הדפים שלו.
+      תוכנית C של המרצה רצה ב-<span dir="ltr">Ring 3</span>. היא מקצה עם <span dir="ltr">malloc</span> אזור של 64KB בערימה (שמתחיל בתחילת דף) וכותבת לכל הדפים שלו.
       מאוחר יותר יש לחץ על ה-<span dir="ltr">RAM</span>, וה-<span dir="ltr">kernel</span> מוציא מה-<span dir="ltr">RAM</span> 10 מדפי הערימה האלה ו-5 דפים של הקוד (<span dir="ltr">.text</span>) של התוכנית.
     </p>
     <ol>
       <li>על כמה דפים משתרע האזור? אילו מ-15 הדפים שיצאו נכתבים למחיצת ה-<span dir="ltr">Swap</span>, ואילו לא צריכים להיכתב לשום מקום? הסבירו.</li>
       <li>התוכנית ניגשת שוב לכל 15 הדפים. כמה <span class="term" data-term="page-fault"><span dir="ltr">page faults</span></span> יהיו, מאיזו מחיצה מגיע כל דף, מי מביא אותו ובאיזה מצב מעבד? למה התוכנית לא יכולה לקרוא את הדף בעצמה מ-<span dir="ltr">/dev/nvme0n1p2</span>?</li>
       <li>באג גורם לתוכנית לקרוא כתובת שמתחילה ב-<span dir="ltr">0xffff8...</span>, שמופיעה במפת הזיכרון שלה. במה המקרה הזה שונה מהמקרים של סעיף 2?</li>
-      <li>מחיצת ה-<span dir="ltr">Swap</span> של יצחק היא בגודל 16GB. כמה דפים של 4KB היא יכולה להחזיק, אם בתחילתה יש כותרת של 4KB? בעומס שיא צריך לפנות מה-<span dir="ltr">RAM</span> 5,000,000 דפים אנונימיים. מה עלול לקרות?</li>
+      <li>מחיצת ה-<span dir="ltr">Swap</span> של המרצה היא בגודל 16GB. כמה דפים של 4KB היא יכולה להחזיק, אם בתחילתה יש כותרת של 4KB? בעומס שיא צריך לפנות מה-<span dir="ltr">RAM</span> 5,000,000 דפים אנונימיים. מה עלול לקרות?</li>
     </ol>
     <div class="reveal">
       <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>

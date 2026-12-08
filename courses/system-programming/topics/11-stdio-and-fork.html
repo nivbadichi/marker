@@ -15,7 +15,7 @@
   <section class="lesson-block">
     <h2>1. הרעיון: שתי דרכים לדבר עם קובץ, ושני תהליכים על אותו קובץ</h2>
     <p>
-      שני הפרקים הקודמים עקבו אחרי התוכנית של איציק כשהיא עובדת ישירות עם
+      שני הפרקים הקודמים עקבו אחרי התוכנית של המרצה כשהיא עובדת ישירות עם
       <span class="term" data-term="file-descriptor">מתאר קובץ</span> (<span dir="ltr">int fd</span>):
       כל <span dir="ltr">open</span>, <span dir="ltr">read</span> או <span dir="ltr">close</span> היא <span class="term" data-term="system-call">קריאת מערכת</span> שעוברת ל-<span dir="ltr">kernel</span>.
       אבל מי שכתב פעם C מכיר גם דרך אחרת לעבוד עם קבצים: מצביע מסוג <span dir="ltr">FILE*</span> של ספריית הקלט/פלט הסטנדרטית של C.
@@ -119,7 +119,7 @@
   <section class="lesson-block">
     <h2>5. תרגיל: כמה פעמים נכנסים ל-Ring 0?</h2>
     <p>
-      התוכנית של איציק כותבת לקובץ <span dir="ltr">log.txt</span> שבתיקייה <span dir="ltr">/home/itzhak</span> 1000 תווים, תו אחד בכל פעם, ואז סוגרת את הקובץ.
+      התוכנית של המרצה כותבת לקובץ <span dir="ltr">log.txt</span> שבתיקייה <span dir="ltr">/home/itzhak</span> 1000 תווים, תו אחד בכל פעם, ואז סוגרת את הקובץ.
       הקובץ הוא קובץ רגיל על הדיסק, לא מסוף. להלן השוואה בין שתי גרסאות:
     </p>
     <ol>
@@ -147,7 +147,7 @@
     </aside>
     <p>
       <span class="term" data-term="fork"><span dir="ltr">fork()</span></span> היא הדרך ליצור תהליך חדש (<span dir="ltr">Process Creation</span>): תהליך קיים, ה<span class="term" data-term="parent-process">אב</span>,
-      יוצר <span class="term" data-term="child-process">תהליך בן</span>. בשקף, האב הוא התהליך של איציק מהפרק הקודם, <span class="term" data-term="pid"><span dir="ltr">PID</span></span> 2410,
+      יוצר <span class="term" data-term="child-process">תהליך בן</span>. בשקף, האב הוא התהליך של המרצה מהפרק הקודם, <span class="term" data-term="pid"><span dir="ltr">PID</span></span> 2410,
       שכבר פתח את <span dir="ltr">log.txt</span> וקיבל <span dir="ltr">fd 3</span>. הבן מקבל <span dir="ltr">PID 2411</span>.
     </p>
     <table>

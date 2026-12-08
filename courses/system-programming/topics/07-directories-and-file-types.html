@@ -209,7 +209,7 @@ i_block[0..14] (Extent Header + Leaf):
     <h2>7. עץ התיקיות אחרי ההתקנה (FHS)</h2>
     <p>
       מכל ה-inodes והבלוקים האלה נבנה עץ התיקיות הרגיל של Linux, לפי <span class="term" data-term="fhs">תקן היררכיית מערכת הקבצים</span> (<span dir="ltr">Filesystem Hierarchy Standard, FHS</span>).
-      כך הוא נראה מיד אחרי ההתקנה אצל יצחק:
+      כך הוא נראה מיד אחרי ההתקנה אצל המרצה:
     </p>
 <pre><code>/  (Inode #2 — Root Directory)
 ├── /boot      (vmlinuz, initramfs, /boot/efi)
@@ -240,7 +240,7 @@ i_block[0..14] (Extent Header + Leaf):
         <tr><td dir="ltr">/var</td><td>קבצים שהתוכן שלהם משתנה כל הזמן: יומני מערכת (<span dir="ltr">/var/log/syslog</span>), מסדי נתונים של חבילות, מצב של שירותי רקע</td></tr>
         <tr><td dir="ltr">/tmp</td><td>אזור טיוטה משותף במצב <span dir="ltr">01777 (rwxrwxrwt)</span>: כל משתמש יכול ליצור בו קבצים, אבל ה-<span class="term" data-term="sticky-bit">sticky bit</span> (<span dir="ltr">t</span>) מבטיח שרק הבעלים של קובץ (או root) יכול למחוק אותו</td></tr>
         <tr><td dir="ltr">/root</td><td>תיקיית הבית של <span dir="ltr">UID 0</span> (root). היא נפרדת מ-<span dir="ltr">/home</span> כדי ש-root יוכל להתחבר גם אם <span dir="ltr">/home</span> נמצאת במחיצה נפרדת שלא הצליחה להתחבר</td></tr>
-        <tr><td dir="ltr">/home/itzhak</td><td>נוצרה על ידי המתקין עבור itzhak (מצב <span dir="ltr">0750</span> או <span dir="ltr">0700</span>), שייכת ל-<span dir="ltr">UID 1000:1000</span>. יש בה קובצי ההגדרות של המעטפת (<span dir="ltr">.bashrc, .profile</span>) ותיקיות עבודה שבהן יצחק כותב, מהדר ומריץ תוכניות C</td></tr>
+        <tr><td dir="ltr">/home/itzhak</td><td>נוצרה על ידי המתקין עבור itzhak (מצב <span dir="ltr">0750</span> או <span dir="ltr">0700</span>), שייכת ל-<span dir="ltr">UID 1000:1000</span>. יש בה קובצי ההגדרות של המעטפת (<span dir="ltr">.bashrc, .profile</span>) ותיקיות עבודה שבהן המרצה כותב, מהדר ומריץ תוכניות C</td></tr>
         <tr><td dir="ltr">/dev, /proc, /sys</td><td>מערכות קבצים וירטואליות שהקרנל מחבר: התקנים ומצב הקרנל</td></tr>
       </tbody>
     </table>
@@ -345,7 +345,7 @@ i_block[0..14] (Extent Header + Leaf):
       <ul class="quiz-opts">
         <li><button data-feedback="655361 הוא inode של /home עצמה. עליו מצביעה הרשומה &quot;.&quot;, לא &quot;..&quot;.">655361</button></li>
         <li><button data-correct="true" data-feedback="נכון. &quot;..&quot; מצביעה על תיקיית האב. האב של /home הוא השורש, שתמיד ב-inode 2. רק בשורש עצמו &quot;.&quot; ו-&quot;..&quot; מצביעות שתיהן על אותו inode.">2, כי תיקיית האב של <span dir="ltr">/home</span> היא השורש</button></li>
-        <li><button data-feedback="1000 הוא ה-UID של יצחק, לא מספר inode. וגם itzhak היא תיקיית בן של /home, לא האב שלה.">1000, של התיקייה של יצחק</button></li>
+        <li><button data-feedback="1000 הוא ה-UID של המרצה, לא מספר inode. וגם itzhak היא תיקיית בן של /home, לא האב שלה.">1000, של התיקייה של המרצה</button></li>
       </ul>
     </div>
   </section>

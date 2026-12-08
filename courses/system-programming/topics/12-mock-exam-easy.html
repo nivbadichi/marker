@@ -64,7 +64,7 @@
   <section class="lesson-block">
     <h2>3. חלק א׳, שאלה 2: מהמחשב הריק ועד המתקין</h2>
     <ol>
-      <li>חברה של יצחק מכינה דיסק-און-קי להתקנה, אבל רשמה את הצעדים בסדר מבולבל: (א) צריבה עם <span dir="ltr">dd</span>; (ב) בחירת הדיסק-און-קי כהתקן האתחול הראשון בהגדרות <span dir="ltr">UEFI</span>; (ג) הורדת קובץ ה-<span dir="ltr">ISO</span>; (ד) בדיקת תקציר <span dir="ltr">SHA-256</span> וחתימת <span dir="ltr">GPG</span>. סדרו את הצעדים, והסבירו במשפט למה הבדיקה באה לפני הצריבה.</li>
+      <li>סטודנטית מכינה דיסק-און-קי להתקנה, אבל רשמה את הצעדים בסדר מבולבל: (א) צריבה עם <span dir="ltr">dd</span>; (ב) בחירת הדיסק-און-קי כהתקן האתחול הראשון בהגדרות <span dir="ltr">UEFI</span>; (ג) הורדת קובץ ה-<span dir="ltr">ISO</span>; (ד) בדיקת תקציר <span dir="ltr">SHA-256</span> וחתימת <span dir="ltr">GPG</span>. סדרו את הצעדים, והסבירו במשפט למה הבדיקה באה לפני הצריבה.</li>
       <li>דיסק-און-קי מופיע במחשב ההכנה כ-<span dir="ltr">/dev/sdc</span>, ומחובר בתיקייה <span dir="ltr">/media/usb</span>. מה יהיה ב-<span class="term" data-term="lba"><span dir="ltr">LBA 0</span></span> של הדיסק-און-קי אחרי כל אחת מהפקודות, ומאיזו מהן המחשב יעלה? (1) <span dir="ltr"><code>cp ubuntu.iso /media/usb/</code></span>; (2) <span dir="ltr"><code>dd if=ubuntu.iso of=/dev/sdc bs=4M</code></span>.</li>
       <li>סדרו לפי הזמן את האירועים באתחול מהדיסק-און-קי: (א) <span dir="ltr">/init</span> טוען את <span dir="ltr">nvme.ko</span>; (ב) <span dir="ltr">UEFI</span> מריצה <span dir="ltr">POST</span>; (ג) <span class="term" data-term="grub"><span dir="ltr">GRUB</span></span> טוען את <span dir="ltr">vmlinuz</span> ואת <span dir="ltr">initramfs</span> ל-<span dir="ltr">RAM</span>; (ד) <span dir="ltr">UEFI</span> טוענת את <span dir="ltr">grubx64.efi</span> ממחיצת ה-<span dir="ltr">FAT32</span>; (ה) המתקין מופעל ב-<span dir="ltr">Ring 3</span>; (ו) מעבר עם <span dir="ltr">pivot_root()</span> למערכת החיה.</li>
       <li>ברגע ש-<span dir="ltr">GRUB</span> מציג את תפריט האתחול, האם ה-<span dir="ltr">kernel</span> כבר רואה את ה-SSD (<span dir="ltr">/dev/nvme0n1</span>)? הסבירו.</li>
@@ -87,8 +87,8 @@
     <ol>
       <li>כמה בלוקי נתונים של EXT4 תופס כל אחד מהבאים? (א) קובץ ריק שנוצר עם <span dir="ltr">touch</span>; (ב) קובץ של 4,096 בתים בדיוק; (ג) קובץ של 4,097 בתים; (ד) <span class="term" data-term="symbolic-link">קישור סמלי</span> שנתיב היעד שלו הוא <span dir="ltr">/home/itzhak/Projects/os</span> (24 תווים).</li>
       <li>ל-<span class="term" data-term="inode"><span dir="ltr">inode</span></span> של קובץ יש <span class="term" data-term="extent"><span dir="ltr">extent</span></span> אחד: בלוק לוגי 0, אורך 5, בלוק פיזי 12,000. אילו בלוקים פיזיים תופס הקובץ, ובאיזה בלוק פיזי נמצא הבלוק הלוגי 3 שלו?</li>
-      <li>לכל אחד מהבאים, כתבו באיזו מחיצה של ה-SSD של יצחק הוא נמצא (<span dir="ltr">p1</span>, <span dir="ltr">p2</span> או <span dir="ltr">p3</span>), ומה <span class="term" data-term="mount-point">נקודת החיבור</span> שלה: (א) <span dir="ltr">grubx64.efi</span>; (ב) <span dir="ltr">/home/itzhak/notes.txt</span>; (ג) דף של הערימה שה-<span dir="ltr">kernel</span> פינה מה-<span dir="ltr">RAM</span>; (ד) <span dir="ltr">vmlinuz</span>.</li>
-      <li>יצחק יוצר <span class="term" data-term="hard-link">קישור קשיח</span> בשם <span dir="ltr">b.txt</span> לקובץ <span dir="ltr">a.txt</span>, באותה תיקייה. כמה <span dir="ltr">inodes</span> יש עכשיו לשני השמות, כמה רשומות בתיקייה, ומה הערך של <span dir="ltr">i_links_count</span>?</li>
+      <li>לכל אחד מהבאים, כתבו באיזו מחיצה של ה-SSD של המרצה הוא נמצא (<span dir="ltr">p1</span>, <span dir="ltr">p2</span> או <span dir="ltr">p3</span>), ומה <span class="term" data-term="mount-point">נקודת החיבור</span> שלה: (א) <span dir="ltr">grubx64.efi</span>; (ב) <span dir="ltr">/home/itzhak/notes.txt</span>; (ג) דף של הערימה שה-<span dir="ltr">kernel</span> פינה מה-<span dir="ltr">RAM</span>; (ד) <span dir="ltr">vmlinuz</span>.</li>
+      <li>המרצה יוצר <span class="term" data-term="hard-link">קישור קשיח</span> בשם <span dir="ltr">b.txt</span> לקובץ <span dir="ltr">a.txt</span>, באותה תיקייה. כמה <span dir="ltr">inodes</span> יש עכשיו לשני השמות, כמה רשומות בתיקייה, ומה הערך של <span dir="ltr">i_links_count</span>?</li>
     </ol>
     <div class="reveal">
       <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
@@ -108,7 +108,7 @@
     <ol>
       <li>תהליך חדש, שפתוחים אצלו רק המתארים 0, 1 ו-2, מריץ לפי הסדר: <span dir="ltr"><code>open("a")</code></span>, <span dir="ltr"><code>open("b")</code></span>, <span dir="ltr"><code>open("c")</code></span>, <span dir="ltr"><code>close(4)</code></span>, <span dir="ltr"><code>open("d")</code></span>. איזה <span class="term" data-term="file-descriptor"><span dir="ltr">fd</span></span> מקבל כל קובץ?</li>
       <li>קובץ בגודל 100 בתים נפתח זה עתה. התוכנית מריצה <span dir="ltr"><code>read(fd, buf, 30)</code></span> פעמיים, אחר כך <span dir="ltr"><code>read(fd, buf, 50)</code></span>, ואז עוד <span dir="ltr"><code>read(fd, buf, 50)</code></span> (המאגר גדול מספיק). מה מחזירה כל קריאה, ומה ה-<span class="term" data-term="f-pos"><span dir="ltr">f_pos</span></span> אחריה?</li>
-      <li>יצחק (<span dir="ltr">UID 1000</span>) מריץ <span dir="ltr"><code>cat</code></span> על <span class="term" data-term="etc-passwd"><span dir="ltr">/etc/passwd</span></span> ועל <span class="term" data-term="etc-shadow"><span dir="ltr">/etc/shadow</span></span>, פעם בלי <span dir="ltr">sudo</span> ופעם עם <span class="term" data-term="sudo"><span dir="ltr">sudo</span></span>. מה יקרה בכל אחד מארבעת המקרים?</li>
+      <li>המרצה (<span dir="ltr">UID 1000</span>) מריץ <span dir="ltr"><code>cat</code></span> על <span class="term" data-term="etc-passwd"><span dir="ltr">/etc/passwd</span></span> ועל <span class="term" data-term="etc-shadow"><span dir="ltr">/etc/shadow</span></span>, פעם בלי <span dir="ltr">sudo</span> ופעם עם <span class="term" data-term="sudo"><span dir="ltr">sudo</span></span>. מה יקרה בכל אחד מארבעת המקרים?</li>
       <li>תהליך פתח את <span dir="ltr">log.txt</span> (100 בתים; <span dir="ltr">fd 3</span>, <span dir="ltr">f_pos = 0</span>) וקרא ל-<span class="term" data-term="fork"><span dir="ltr">fork()</span></span>. עכשיו הבן מריץ <span dir="ltr"><code>read(3, buf, 25)</code></span>, ואחריו האב מריץ <span dir="ltr"><code>read(3, buf, 25)</code></span>. אילו בתים מקבל האב, ומה <span class="term" data-term="f-count"><span dir="ltr">f_count</span></span> של הרשומה?</li>
     </ol>
     <div class="reveal">
@@ -216,7 +216,7 @@ read #4  →   0,  f_pos = 70   אין write</code></pre>
     </div>
 
     <div class="quiz">
-      <p class="quiz-q">מה האות הראשונה שמופיעה בהרשאות של <span dir="ltr">/dev/nvme0n1p2</span>, מחיצת ה-Swap של יצחק?</p>
+      <p class="quiz-q">מה האות הראשונה שמופיעה בהרשאות של <span dir="ltr">/dev/nvme0n1p2</span>, מחיצת ה-Swap של המרצה?</p>
       <ul class="quiz-opts">
         <li><button data-feedback="c היא התקן תווים: ממשק להתקן כרצף בתים בלי חוצץ, כמו /dev/tty. מחיצה בדיסק היא אחסון עם גישה אקראית.">c</button></li>
         <li><button data-correct="true" data-feedback="נכון. מחיצה בדיסק היא ממשק לחומרת אחסון, עם חוצץ וגישה אקראית: התקן בלוקים, b, כמו /dev/nvme0n1 שבשקף. אין לה מערכת קבצים, אבל קובץ ההתקן שלה קיים ב-/dev (פרק 7).">b</button></li>

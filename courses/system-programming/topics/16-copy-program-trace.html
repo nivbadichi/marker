@@ -55,12 +55,12 @@
         <tr><td dir="ltr">SysProgramming</td><td dir="ltr">#655410</td><td></td></tr>
         <tr><td dir="ltr">ex1</td><td dir="ltr">#655415</td><td>קובץ תיקייה (<span dir="ltr">S_IFDIR</span>, <span dir="ltr">mode 0755</span>). בלוק הנתונים <span dir="ltr">#2621440</span> ממפה את <span dir="ltr">'.'</span>, <span dir="ltr">'..'</span>, <span dir="ltr">'source_data_file'</span>, <span dir="ltr">'my_cp_prog.c'</span> ו-<span dir="ltr">'my_cp_prog'</span></td></tr>
         <tr><td dir="ltr">source_data_file</td><td dir="ltr">#655420</td><td>קובץ רגיל קיים (<span dir="ltr">S_IFREG</span>, <span dir="ltr">mode 0644</span>, <span dir="ltr">uid=1000</span>, <span dir="ltr">i_size = 100 bytes</span>). ה-<span class="term" data-term="extent">Extent</span> שלו מצביע על בלוק לוגי <span dir="ltr">#2621450</span>, ובו 100 בתים של תוכן</td></tr>
-        <tr><td dir="ltr">my_cp_prog.c</td><td dir="ltr">#655421</td><td>קוד המקור שאיציק כתב</td></tr>
+        <tr><td dir="ltr">my_cp_prog.c</td><td dir="ltr">#655421</td><td>קוד המקור שהמרצה כתב</td></tr>
         <tr><td dir="ltr">my_cp_prog</td><td dir="ltr">#655422</td><td>קובץ ריצה מסוג <span dir="ltr">ELF</span>, נוצר מ-<span dir="ltr">gcc my_cp_prog.c -o my_cp_prog</span>, <span dir="ltr">mode 0755</span></td></tr>
       </tbody>
     </table>
     <p>
-      ההקשר של ההרצה: ה-<span dir="ltr">pwd</span> של ה-<span dir="ltr">shell</span> של איציק הוא <span dir="ltr">/home/itzhak/SysProgramming/ex1</span>, והוא מריץ <span dir="ltr">./my_cp_prog</span>.
+      ההקשר של ההרצה: ה-<span dir="ltr">pwd</span> של ה-<span dir="ltr">shell</span> של המרצה הוא <span dir="ltr">/home/itzhak/SysProgramming/ex1</span>, והוא מריץ <span dir="ltr">./my_cp_prog</span>.
       הקובץ <span dir="ltr">dest_data_file</span> עדיין לא קיים בשום מקום.
     </p>
     <aside class="callout callout-key">
@@ -471,7 +471,7 @@ return 0;</code></pre>
     </div>
 
     <div class="quiz">
-      <p class="quiz-q">איציק מריץ את התוכנית מתיקייה אחרת, <span dir="ltr">/home/itzhak</span>, בעזרת הנתיב <span dir="ltr">SysProgramming/ex1/my_cp_prog</span>. הקבצים נשארו ב-<span dir="ltr">ex1</span>, ובתיקייה <span dir="ltr">/home/itzhak</span> אין קובץ בשם <span dir="ltr">source_data_file</span>. מה קורה לשורה <span dir="ltr">open("source_data_file", O_RDONLY)</span>?</p>
+      <p class="quiz-q">המרצה מריץ את התוכנית מתיקייה אחרת, <span dir="ltr">/home/itzhak</span>, בעזרת הנתיב <span dir="ltr">SysProgramming/ex1/my_cp_prog</span>. הקבצים נשארו ב-<span dir="ltr">ex1</span>, ובתיקייה <span dir="ltr">/home/itzhak</span> אין קובץ בשם <span dir="ltr">source_data_file</span>. מה קורה לשורה <span dir="ltr">open("source_data_file", O_RDONLY)</span>?</p>
       <ul class="quiz-opts">
         <li><button data-feedback="ה-kernel לא מחפש ליד קובץ הריצה. נתיב יחסי מתחיל ב-fs-&gt;pwd של התהליך, וה-pwd הוא התיקייה שבה ה-shell עמד בזמן ההרצה.">היא מצליחה: ה-<span dir="ltr">kernel</span> מחפש את הקובץ בתיקייה שבה נמצא <span dir="ltr">my_cp_prog</span></button></li>
         <li><button data-correct="true" data-feedback="נכון. הנתיב אינו מתחיל ב-/, ולכן הפענוח מתחיל ב-fs-&gt;pwd, שהתהליך ירש מה-shell: כאן /home/itzhak. כשאין שם source_data_file, open מחזירה מספר שלילי והתוכנית חוזרת עם 1 לפני שהיא פותחת את קובץ היעד.">היא נכשלת: הפענוח מתחיל ב-<span dir="ltr">/home/itzhak</span>, ולא מוצא את הקובץ; התוכנית חוזרת עם 1 לפני שנוצר קובץ יעד</button></li>

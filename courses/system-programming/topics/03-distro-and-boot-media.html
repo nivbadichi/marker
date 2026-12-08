@@ -15,13 +15,13 @@
   <section class="lesson-block">
     <h2>1. הרעיון: מחשב חדש, ריק לגמרי</h2>
     <p>
-      המרצה מלמד את כל היחידה דרך סיפור אחד: יצחק מקבל מחשב נייד חדש ישר מהמפעל, בלי מערכת הפעלה.
+      המרצה מלמד את כל היחידה דרך סיפור אחד: מחשב נייד חדש מגיע אליו ישר מהמפעל, בלי מערכת הפעלה.
       זה מחשב <span class="term" data-term="bare-metal">"ברזל חשוף"</span> (<span dir="ltr">Bare-Metal</span>): יש מעבד, זיכרון ודיסק, אבל על הדיסק אין אפילו בייט אחד של מערכת הפעלה.
-      בפרקים האלה עוקבים, צעד אחרי צעד, איך המחשב הזה הופך למערכת <span dir="ltr">Linux</span> מותקנת, שעליה יצחק יכתוב תוכניות ב-<span dir="ltr">C</span>.
+      בפרקים האלה עוקבים, צעד אחרי צעד, איך המחשב הזה הופך למערכת <span dir="ltr">Linux</span> מותקנת, שעליה המרצה יכתוב תוכניות ב-<span dir="ltr">C</span>.
     </p>
     <p>
       בפרק הזה שני הצעדים הראשונים: להבין מה בעצם מתקינים (מהי <em>הפצה</em> של <span dir="ltr">Linux</span>), ולהכין דיסק-און-קי שהמחשב הריק יוכל לעלות ממנו.
-      בגלל שלמחשב של יצחק אין מערכת הפעלה, את הדיסק-און-קי הוא מכין על מחשב אחר.
+      בגלל שלמחשב של המרצה אין מערכת הפעלה, את הדיסק-און-קי הוא מכין על מחשב אחר.
     </p>
     <aside class="callout callout-key">
       <p>מחשב ריק לא יכול להכין לעצמו מדיית התקנה. מכינים אותה על מחשב שני, ואז מאתחלים ממנה את המחשב הריק.</p>
@@ -30,7 +30,7 @@
   </section>
 
   <section class="lesson-block">
-    <h2>2. המחשב של יצחק: מה יש בו כשהוא יוצא מהמפעל</h2>
+    <h2>2. המחשב של המרצה: מה יש בו כשהוא יוצא מהמפעל</h2>
     <p>שלושה רכיבים מרכזיים, ועוד שבב קטן אחד על לוח האם שחשוב מאוד בהמשך:</p>
     <table>
       <thead><tr><th>רכיב</th><th>מה כתוב עליו בשקפים</th><th>למה זה חשוב לסיפור</th></tr></thead>
@@ -58,8 +58,8 @@
       </tbody>
     </table>
     <figure class="pdf-figure">
-      <img src="../figures/03-distro-and-boot-media/laptop-topology.png" alt="שקף המחשב של יצחק: מימין תרשים של המעבד עם ה-MMU וה-TLB, שבב ה-SPI Flash עם קושחת UEFI, ה-RAM של 64GB DDR5 וה-SSD של 2TB במצב RAW / UNPARTITIONED; משמאל תיאור כל רכיב" loading="lazy">
-      <figcaption>מבנה החומרה של המחשב של יצחק · <span dir="ltr">lecture-03.pdf</span>, עמ׳ 2</figcaption>
+      <img src="../figures/03-distro-and-boot-media/laptop-topology.png" alt="שקף המחשב של המרצה: מימין תרשים של המעבד עם ה-MMU וה-TLB, שבב ה-SPI Flash עם קושחת UEFI, ה-RAM של 64GB DDR5 וה-SSD של 2TB במצב RAW / UNPARTITIONED; משמאל תיאור כל רכיב" loading="lazy">
+      <figcaption>מבנה החומרה של המחשב של המרצה · <span dir="ltr">lecture-03.pdf</span>, עמ׳ 2</figcaption>
     </figure>
     <aside class="callout callout-key">
       <p>ב-<span dir="ltr">RAM</span> הכול נמחק בכיבוי; ב-<span dir="ltr">SSD</span> הכול נשמר. ובהדלקה הראשונה, הקוד היחיד שיכול לרוץ הוא קושחת <span dir="ltr">UEFI</span> שעל לוח האם.</p>
@@ -114,7 +114,7 @@
 
   <section class="lesson-block">
     <h2>5. ארבעה צעדים: מהורדה ועד דיסק-און-קי שאפשר לאתחל ממנו</h2>
-    <p>יצחק עובד על מחשב שני, ומכין עליו דיסק-און-קי. שתי ההרצאות מתארות את אותם צעדים:</p>
+    <p>המרצה עובד על מחשב שני, ומכין עליו דיסק-און-קי. שתי ההרצאות מתארות את אותם צעדים:</p>
     <table>
       <thead><tr><th>צעד</th><th>מה עושים</th><th>פרטים מהשקפים</th></tr></thead>
       <tbody>
@@ -132,7 +132,7 @@ dd if=image.iso of=/dev/sdb bs=4M      # lecture-04</code></pre>
       <span class="term" data-term="block-device">התקן הבלוק</span> של הדיסק-און-קי כולו (<span dir="ltr">/dev/sdb</span>). בהרצאה 2 כתוב <span dir="ltr">sdX</span>: <span dir="ltr">X</span> עומד במקום האות של ההתקן.
     </p>
     <aside class="callout callout-note">
-      <p>בהרצאה 2 הצעד הרביעי הוא דווקא הגדרה במחשב של יצחק: בהגדרות קושחת <span dir="ltr">UEFI</span> בוחרים את הדיסק-און-קי כהתקן האתחול הראשון (<span dir="ltr">Configure UEFI Boot Priority</span>). שתי הגרסאות נכונות: אחרי שהדיסק-און-קי מוכן, צריך גם לומר למחשב לאתחל ממנו.</p>
+      <p>בהרצאה 2 הצעד הרביעי הוא דווקא הגדרה במחשב של המרצה: בהגדרות קושחת <span dir="ltr">UEFI</span> בוחרים את הדיסק-און-קי כהתקן האתחול הראשון (<span dir="ltr">Configure UEFI Boot Priority</span>). שתי הגרסאות נכונות: אחרי שהדיסק-און-קי מוכן, צריך גם לומר למחשב לאתחל ממנו.</p>
     </aside>
     <aside class="callout callout-warn">
       <p>ב-<span dir="ltr">of=</span> כותבים את ההתקן כולו, ו-<span dir="ltr">dd</span> דורס אותו מ-<span dir="ltr">LBA 0</span>. כל מה שהיה על ההתקן נמחק, אז חשוב לוודא שזה באמת הדיסק-און-קי.</p>
@@ -168,7 +168,7 @@ dd if=image.iso of=/dev/sdb bs=4M      # lecture-04</code></pre>
     <aside class="callout callout-exam">
       <p>המרצה הקדיש לזה תיבת "Technical Deep-Dive" נפרדת וסימן בה בבירור <span dir="ltr">WRONG</span> מול <span dir="ltr">CORRECT</span>. כדאי לדעת להסביר את שלושת ההבדלים: דרך מה כותבים, מה יש ב-<span dir="ltr">LBA 0</span> בסוף, ומה <span dir="ltr">UEFI</span> מוצאת.</p>
     </aside>
-    <p><strong>נסו בעצמכם:</strong> חבר של יצחק אומר "העתקתי את קובץ ה-<span dir="ltr">ISO</span> לדיסק-און-קי, אני רואה אותו שם, אבל המחשב לא עולה ממנו". מה קרה?</p>
+    <p><strong>נסו בעצמכם:</strong> סטודנט אומר "העתקתי את קובץ ה-<span dir="ltr">ISO</span> לדיסק-און-קי, אני רואה אותו שם, אבל המחשב לא עולה ממנו". מה קרה?</p>
     <div class="reveal">
       <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
       <div class="reveal-body" hidden>
@@ -187,7 +187,7 @@ dd if=image.iso of=/dev/sdb bs=4M      # lecture-04</code></pre>
     <h2>7. בדקו את עצמכם</h2>
 
     <div class="quiz">
-      <p class="quiz-q">יצחק מציע: "אחבר את הדיסק-און-קי למחשב החדש ואריץ עליו <span dir="ltr">dd</span> כדי לצרוב את ה-<span dir="ltr">ISO</span>." למה זה לא יעבוד?</p>
+      <p class="quiz-q">המרצה מציע: "אחבר את הדיסק-און-קי למחשב החדש ואריץ עליו <span dir="ltr">dd</span> כדי לצרוב את ה-<span dir="ltr">ISO</span>." למה זה לא יעבוד?</p>
       <ul class="quiz-opts">
         <li><button data-feedback="UEFI יודעת לקרוא GPT ו-FAT32 ולבדוק את החומרה, אבל היא לא מערכת הפעלה עם תוכניות כמו dd. התוכנית dd מגיעה עם מערכת הפעלה מותקנת, ובמחשב הזה אין כזו.">זה יעבוד: קושחת <span dir="ltr">UEFI</span> יודעת להריץ <span dir="ltr">dd</span></button></li>
         <li><button data-correct="true" data-feedback="נכון. זה מחשב ברזל חשוף: ה-SSD במצב RAW, וה-RAM ריק בהדלקה. הקוד היחיד שקיים הוא קושחת UEFI, ואין מערכת הפעלה שתריץ dd. לכן מכינים את הדיסק-און-קי על מחשב שני.">במחשב אין מערכת הפעלה שתריץ את <span dir="ltr">dd</span>: הקוד היחיד שיכול לרוץ בו הוא קושחת <span dir="ltr">UEFI</span></button></li>
@@ -205,7 +205,7 @@ dd if=image.iso of=/dev/sdb bs=4M      # lecture-04</code></pre>
     </div>
 
     <div class="quiz">
-      <p class="quiz-q">מישהו השתלט על אתר המראה, והחליף גם את קובץ ה-<span dir="ltr">ISO</span> וגם את רשימת התקצירים שלידו כך שיתאימו. איזו בדיקה של יצחק תגלה את זה?</p>
+      <p class="quiz-q">מישהו השתלט על אתר המראה, והחליף גם את קובץ ה-<span dir="ltr">ISO</span> וגם את רשימת התקצירים שלידו כך שיתאימו. איזו בדיקה של המרצה תגלה את זה?</p>
       <ul class="quiz-opts">
         <li><button data-feedback="התקציר מוכיח רק שהקובץ זהה לערך ברשימה. אם התוקף החליף גם את הרשימה, התקציר יתאים. זה מבטיח שלמות, לא את מקור הקובץ.">השוואת תקציר ה-<span dir="ltr">SHA-256</span> לרשימה</button></li>
         <li><button data-correct="true" data-feedback="נכון. התקציר בודק שלמות, אבל רק החתימה של המתחזק בודקת אמינות המקור. התוקף יכול לשנות את רשימת התקצירים, אבל לא לייצר את חתימת ה-GPG של המתחזק עליה.">בדיקת חתימת ה-<span dir="ltr">GPG</span> של המתחזק על רשימת התקצירים</button></li>
@@ -215,11 +215,11 @@ dd if=image.iso of=/dev/sdb bs=4M      # lecture-04</code></pre>
     </div>
 
     <div class="quiz">
-      <p class="quiz-q">יצחק הוריד בטעות את גרסת ה-<span dir="ltr">ISO</span> שנבנתה למעבדי <span dir="ltr">ARM</span>. למה זו בעיה במחשב שלו?</p>
+      <p class="quiz-q">המרצה הוריד בטעות את גרסת ה-<span dir="ltr">ISO</span> שנבנתה למעבדי <span dir="ltr">ARM</span>. למה זו בעיה במחשב שלו?</p>
       <ul class="quiz-opts">
         <li><button data-correct="true" data-feedback="נכון. vmlinuz הוא קובץ בינארי מקומפל, כלומר הוראות מכונה של ארכיטקטורה מסוימת. ה-CU של מעבד Intel x86-64 מתוכננת לזהות את ההוראות של ה-ISA שלה, לא של ARM. לכן מורידים את הגרסה שמתאימה לארכיטקטורה.">ה-<span dir="ltr">kernel</span> והכלים הם קוד מכונה מקומפל, וגרסת <span dir="ltr">ARM</span> בנויה מהוראות שמעבד <span dir="ltr">x86-64</span> לא מזהה</button></li>
         <li><button data-feedback="גודל הקובץ לא הבעיה. גם קובץ באותו גודל בדיוק לא ירוץ, כי ההוראות שבו שייכות לארכיטקטורה אחרת.">הקובץ גדול מדי לדיסק-און-קי</button></li>
-        <li><button data-feedback="אימות בודק שהקובץ שלם ושהגיע מהמתחזק. קובץ ARM אמיתי יעבור את האימות, ועדיין לא יתאים למעבד של יצחק.">זו לא בעיה, כי בדיקת ה-<span dir="ltr">SHA-256</span> תתקן את ההתאמה</button></li>
+        <li><button data-feedback="אימות בודק שהקובץ שלם ושהגיע מהמתחזק. קובץ ARM אמיתי יעבור את האימות, ועדיין לא יתאים למעבד של המרצה.">זו לא בעיה, כי בדיקת ה-<span dir="ltr">SHA-256</span> תתקן את ההתאמה</button></li>
       </ul>
     </div>
 
@@ -233,7 +233,7 @@ dd if=image.iso of=/dev/sdb bs=4M      # lecture-04</code></pre>
     </div>
 
     <div class="quiz">
-      <p class="quiz-q">מאוחר יותר, יצחק מריץ <span dir="ltr">mkfs.ext4</span> כדי ליצור מערכת קבצים. באיזה מצב רצה התוכנית, ואיך הנתונים מגיעים לדיסק?</p>
+      <p class="quiz-q">מאוחר יותר, המרצה מריץ <span dir="ltr">mkfs.ext4</span> כדי ליצור מערכת קבצים. באיזה מצב רצה התוכנית, ואיך הנתונים מגיעים לדיסק?</p>
       <ul class="quiz-opts">
         <li><button data-feedback="mkfs.ext4 היא חלק מ-util-linux, שכבת כלי המערכת. רק ה-kernel והמודולים שלו רצים במצב גרעין, גם כשכלי עוסק בדיסקים.">במצב גרעין, כי זה כלי שכותב ישירות לדיסק</button></li>
         <li><button data-correct="true" data-feedback="נכון. כלי המערכת רצים ב-Ring 3. כדי לכתוב, התוכנית קוראת לפונקציות של glibc, ש-glibc מבצעת עבורן את הוראת SYSCALL. ה-kernel, ב-Ring 0, הוא שכותב בפועל להתקן.">במצב משתמש; היא מבקשת כתיבה דרך <span dir="ltr">glibc</span>, שמבצעת <span dir="ltr">SYSCALL</span>, וה-<span dir="ltr">kernel</span> כותב להתקן</button></li>

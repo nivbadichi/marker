@@ -20,7 +20,7 @@ window.COURSE = {
   title: 'מחשוב ענן',
   titleEn: 'Cloud Computing',
   subtitle: 'שנקר · הנדסת תוכנה · תשפ״ז',
-  lecturer: '',
+  lecturer: 'עמית דונסקי',
   intro: '<p>מה זה ענן ולמה ארגונים עוברים אליו, מודלי השירות (<span dir="ltr">IaaS</span>, <span dir="ltr">PaaS</span>, <span dir="ltr">SaaS</span>), התשתית הגלובלית של <span dir="ltr">AWS</span>, רשתות בענן, אחסון ומחשוב, ו-<span dir="ltr">Linux</span>. הכול לפי השקפים והסילבוס של הקורס.</p>',
 
   banner: {
@@ -132,6 +132,6 @@ window.COURSE = {
   ],
 
   /* The syllabus PDF shows the lecturer's name and email on page 1, so it stays off the public
-     site (the owner's rule of 2026-12-08: no lecturer names). The slides are view-only on Drive. */
+     site (the owner's ruling of 2026-12-08: the name is on the card only). Slides are view-only on Drive. */
   resources: []
 };

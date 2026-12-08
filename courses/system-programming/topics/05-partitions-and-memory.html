@@ -15,7 +15,7 @@
   <section class="lesson-block">
     <h2>1. הרעיון: לחלק את הדיסק, ולהבין איך הזיכרון משתמש בו</h2>
     <p>
-      בפרק הקודם המתקין עלה ורץ כולו ב-<span dir="ltr">RAM</span>, וה-<span dir="ltr">SSD</span> של יצחק עדיין היה ריק.
+      בפרק הקודם המתקין עלה ורץ כולו ב-<span dir="ltr">RAM</span>, וה-<span dir="ltr">SSD</span> של המרצה עדיין היה ריק.
       עכשיו המתקין כותב ל-<span dir="ltr">SSD</span> בפעם הראשונה. הדבר הראשון שהוא כותב הוא טבלה שמחלקת את הדיסק לשלושה חלקים, וכל חלק מקבל תפקיד משלו:
       חלק אחד שקושחת <span class="term" data-term="uefi"><span dir="ltr">UEFI</span></span> יודעת לקרוא, חלק אחד שמשמש את הזיכרון, וחלק גדול שמחזיק את כל מערכת הקבצים.
     </p>
@@ -48,7 +48,7 @@
       </tbody>
     </table>
     <figure class="pdf-figure">
-      <img src="../figures/05-partitions-and-memory/gpt-layout.png" alt="שקף פריסת ה-GPT על ה-SSD של יצחק: פס אופקי שמתחיל ב-Primary GPT בכתובות LBA 0–33, אחריו nvme0n1p1 מחיצת EFI של 512MB בפורמט FAT32, nvme0n1p2 מחיצת Swap של 16GB, nvme0n1p3 מחיצת השורש של כ-1.98TB בפורמט EXT4, ובסוף Backup GPT; מתחת שלוש עמודות שמסבירות למה צריך כל מחיצה ומה יש בה" loading="lazy">
+      <img src="../figures/05-partitions-and-memory/gpt-layout.png" alt="שקף פריסת ה-GPT על ה-SSD של המרצה: פס אופקי שמתחיל ב-Primary GPT בכתובות LBA 0–33, אחריו nvme0n1p1 מחיצת EFI של 512MB בפורמט FAT32, nvme0n1p2 מחיצת Swap של 16GB, nvme0n1p3 מחיצת השורש של כ-1.98TB בפורמט EXT4, ובסוף Backup GPT; מתחת שלוש עמודות שמסבירות למה צריך כל מחיצה ומה יש בה" loading="lazy">
       <figcaption>פריסת ה-<span dir="ltr">GPT</span> ושלוש המחיצות על ה-<span dir="ltr">SSD</span> · <span dir="ltr">lecture-03.pdf</span>, עמ׳ 6</figcaption>
     </figure>
     <p>
@@ -122,7 +122,7 @@
       לכן את מנהל האתחול שמים במחיצת <span dir="ltr">FAT32</span> קטנה, והוא, דרך <span dir="ltr">grub.cfg</span>, מוצא את מחיצת ה-<span dir="ltr">EXT4</span> לפי ה-<span dir="ltr">UUID</span> שלה. שם, בתיקייה <span dir="ltr">/boot</span>, נמצאים קובצי ה-<span dir="ltr">kernel</span>.
     </p>
     <aside class="callout callout-key">
-      <p><span dir="ltr">FAT32</span> בשביל <span dir="ltr">UEFI</span>, <span dir="ltr">Swap</span> בשביל הזיכרון, <span dir="ltr">EXT4</span> בשביל כל השאר: מערכת ההפעלה, הספריות והקבצים של יצחק.</p>
+      <p><span dir="ltr">FAT32</span> בשביל <span dir="ltr">UEFI</span>, <span dir="ltr">Swap</span> בשביל הזיכרון, <span dir="ltr">EXT4</span> בשביל כל השאר: מערכת ההפעלה, הספריות והקבצים של המרצה.</p>
     </aside>
     <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 6</p>
   </section>
@@ -236,7 +236,7 @@
         </tr>
       </tbody>
     </table>
-    <p><strong>נסו בעצמכם:</strong> יצחק מריץ תוכנית <span dir="ltr">C</span> שלו. ה-<span dir="ltr">kernel</span> פינה מה-<span dir="ltr">RAM</span> דף מהערימה של התוכנית, ודף מהקוד שלה (<span dir="ltr">.text</span>) עוד לא נמצא ב-<span dir="ltr">RAM</span>. התוכנית ניגשת לשניהם. מה קורה בכל גישה, ומאיפה מגיע כל דף?</p>
+    <p><strong>נסו בעצמכם:</strong> המרצה מריץ תוכנית <span dir="ltr">C</span> שלו. ה-<span dir="ltr">kernel</span> פינה מה-<span dir="ltr">RAM</span> דף מהערימה של התוכנית, ודף מהקוד שלה (<span dir="ltr">.text</span>) עוד לא נמצא ב-<span dir="ltr">RAM</span>. התוכנית ניגשת לשניהם. מה קורה בכל גישה, ומאיפה מגיע כל דף?</p>
     <div class="reveal">
       <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
       <div class="reveal-body" hidden>
@@ -263,7 +263,7 @@
       <img src="../figures/05-partitions-and-memory/swap-overview.png" alt="שקף הזיכרון הווירטואלי ומחיצת ה-Swap: משמאל שלוש תיבות, מרחבי כתובות מבודדים, החלפת דפים לפי דרישה, ולמה Swap עם 64GB RAM; מימין תרשים: מרחב הכתובות של תהליך, מתחתיו טבלת דפים מרובת רמות עם TLB, ומתחתם 64GB RAM פיזי מול 16GB Swap ב-NVMe" loading="lazy">
       <figcaption>זיכרון וירטואלי ומחיצת ה-<span dir="ltr">Swap</span> · <span dir="ltr">lecture-02.pdf</span>, עמ׳ 8</figcaption>
     </figure>
-    <p>אבל ליצחק יש <span dir="ltr">64GB</span> של <span dir="ltr">RAM</span>. למה בכל זאת <span dir="ltr">16GB</span> של <span dir="ltr">Swap</span>? שתי ההרצאות נותנות את התשובה:</p>
+    <p>אבל למרצה יש <span dir="ltr">64GB</span> של <span dir="ltr">RAM</span>. למה בכל זאת <span dir="ltr">16GB</span> של <span dir="ltr">Swap</span>? שתי ההרצאות נותנות את התשובה:</p>
     <ul>
       <li><strong>שינה עמוקה</strong> (<span class="term" data-term="hibernation"><span dir="ltr">hibernation</span></span>, <span dir="ltr">suspend-to-disk</span>): מחיצת ה-<span dir="ltr">Swap</span> שומרת תמונה דחוסה של ה-<span dir="ltr">RAM</span>.</li>
       <li><strong>קפיצות זמניות בצריכת הזיכרון</strong>: ה-<span dir="ltr">Swap</span> "סופג" אותן בבטחה (<span dir="ltr">absorbs transient memory spikes safely</span>).</li>
@@ -296,7 +296,7 @@
     </div>
 
     <div class="quiz">
-      <p class="quiz-q">יצחק רוצה ליצור תיקייה בתוך מחיצת ה-<span dir="ltr">Swap</span> ולשמור בה קבצים. למה זה לא אפשרי?</p>
+      <p class="quiz-q">המרצה רוצה ליצור תיקייה בתוך מחיצת ה-<span dir="ltr">Swap</span> ולשמור בה קבצים. למה זה לא אפשרי?</p>
       <ul class="quiz-opts">
         <li><button data-feedback="גודל המחיצה לא הבעיה. גם במחיצה גדולה, תיקיות וקבצים צריכים מערכת קבצים, ובמחיצת ה-Swap אין כזו.">כי 16GB קטן מדי לקבצים</button></li>
         <li><button data-correct="true" data-feedback="נכון. תיקייה וקובץ הם מושגים של מערכת קבצים. ב-Swap יש רק כותרת ומסגרות של דפי זיכרון אנונימיים, וה-kernel ניגש אליה ישירות ברמת הבלוק. בגלל זה גם אין לה נקודת חיבור בעץ התיקיות.">כי אין בה מערכת קבצים: ה-<span dir="ltr">kernel</span> משתמש בה ברמת הבלוק לדפי זיכרון, ואין לה מקום בעץ התיקיות</button></li>
@@ -333,7 +333,7 @@
     </div>
 
     <div class="quiz">
-      <p class="quiz-q">אם ליצחק לא הייתה מחיצת <span dir="ltr">Swap</span> בכלל, ובעומס שיא ה-<span dir="ltr">RAM</span> מתמלא בדפי ערימה ומחסנית, מה עלול לקרות?</p>
+      <p class="quiz-q">אם למרצה לא הייתה מחיצת <span dir="ltr">Swap</span> בכלל, ובעומס שיא ה-<span dir="ltr">RAM</span> מתמלא בדפי ערימה ומחסנית, מה עלול לקרות?</p>
       <ul class="quiz-opts">
         <li><button data-feedback="אי אפשר לפנות דפים אנונימיים ל-EXT4: אין קובץ שמגבה אותם. זה בדיוק התפקיד של מחיצת ה-Swap.">ה-<span dir="ltr">kernel</span> יפנה את דפי הערימה והמחסנית למחיצת ה-<span dir="ltr">EXT4</span></button></li>
         <li><button data-correct="true" data-feedback="נכון. לדפים אנונימיים אין מקום אחר בדיסק מלבד ה-Swap. בלעדיה אין לאן לפנות אותם, וה-OOM Killer עלול לסיים תהליכים כדי לפנות זיכרון.">אין לאן לפנות את הדפים האנונימיים, וה-<span dir="ltr">OOM Killer</span> עלול לסיים תהליכים</button></li>

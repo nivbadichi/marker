@@ -43,10 +43,10 @@
   <section class="lesson-block">
     <h2>2. חלק א׳, שאלה 1: הגרעין, מצבי המעבד וההרשאות</h2>
     <ol>
-      <li>נגן מדיה מגיע מותקן מראש עם <span dir="ltr">Windows 11</span>. עמית אומר: "הוא חלק ממערכת ההפעלה, אז הוא חלק מה-<span dir="ltr">kernel</span>." הסבירו מאילו שתי סיבות נוצר הבלבול הזה לפי המרצה, ואיך המבחן ההנדסי של המרצה מכריע.</li>
+      <li>נגן מדיה מגיע מותקן מראש עם <span dir="ltr">Windows 11</span>. סטודנט אומר: "הוא חלק ממערכת ההפעלה, אז הוא חלק מה-<span dir="ltr">kernel</span>." הסבירו מאילו שתי סיבות נוצר הבלבול הזה לפי המרצה, ואיך המבחן ההנדסי של המרצה מכריע.</li>
       <li>השוו בין שני ניסיונות של תהליך במצב משתמש: (א) הוא קורא לקריאת מערכת כדי לפתוח קובץ; (ב) הוא מבצע בעצמו את ההוראה "חסימת פסיקות". תארו לכל אחד מה קורה בליבה, צעד אחר צעד, ואיך כל אחד נגמר.</li>
       <li>במעבד עם שתי ליבות, לפי המוסכמה של עמ׳ 14 (ערך 1 = מצב גרעין): ב-<span dir="ltr">PSW</span> של ליבה א ה-<span class="term" data-term="kernel-bit"><span dir="ltr">kernel bit</span></span> הוא 1, ובליבה ב הוא 0. מלאו את התוצאה: (1) ליבה א מפענחת "שינוי ה-<span dir="ltr">interrupt priority level</span>"; (2) ליבה ב מפענחת את אותה הוראה; (3) ליבה ב, בתהליך אחר, מפענחת <span dir="ltr">ADD</span>. למה המצב של ליבה א לא עוזר לליבה ב?</li>
-      <li>ב-<span dir="ltr">/tmp</span> (מצב 01777) יש קובץ <span dir="ltr">data.txt</span> ששייך למשתמש רגיל אחר, <span dir="ltr">UID 1001</span>. מי מהבאים יכול למחוק אותו: (א) יצחק (<span dir="ltr">UID 1000</span>); (ב) המשתמש 1001; (ג) יצחק עם <span dir="ltr">sudo</span>? ומה היה משתנה לגבי יצחק אילו התיקייה הייתה במצב 0777, בלי <span class="term" data-term="sticky-bit"><span dir="ltr">sticky bit</span></span>?</li>
+      <li>ב-<span dir="ltr">/tmp</span> (מצב 01777) יש קובץ <span dir="ltr">data.txt</span> ששייך למשתמש רגיל אחר, <span dir="ltr">UID 1001</span>. מי מהבאים יכול למחוק אותו: (א) המרצה (<span dir="ltr">UID 1000</span>); (ב) המשתמש 1001; (ג) המרצה עם <span dir="ltr">sudo</span>? ומה היה משתנה לגבי המרצה אילו התיקייה הייתה במצב 0777, בלי <span class="term" data-term="sticky-bit"><span dir="ltr">sticky bit</span></span>?</li>
     </ol>
     <div class="reveal">
       <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
@@ -64,7 +64,7 @@
   </tbody>
 </table>
           המצב שייך לכל ליבה בנפרד: בכל ליבה יש יחידת בקרה משלה ו-<span dir="ltr">PSW</span> משלה עם ביט הגרעין. ה-<span dir="ltr">CU</span> של ליבה ב מחליטה לפי סוג ההוראה ולפי הביט שלה עצמה. לומדים בפרק <a href="02-cpu-modes.html">מצבי המעבד</a>, בלוקים 3, 4, 5 ו-6.</div>
-        <div class="reveal-step"><strong>סעיף 4:</strong> ב-<span dir="ltr">/tmp</span> (01777, <span dir="ltr">rwxrwxrwt</span>) כל משתמש יכול ליצור קבצים, אבל ה-<span dir="ltr">sticky bit</span> מבטיח שרק הבעלים של קובץ, או <span dir="ltr">root</span>, יכול למחוק אותו. (א) יצחק לא הבעלים ולא <span dir="ltr">root</span>: המחיקה נכשלת. (ב) 1001 הוא הבעלים: מצליח. (ג) עם <span dir="ltr">sudo</span> הפקודה רצה זמנית כ-<span dir="ltr">UID 0</span>: מצליח. בתיקייה במצב 0777 בלי <span dir="ltr">sticky bit</span>, התיקייה פתוחה לכתיבה לכולם, ומחיקה היא שינוי של התיקייה, ולכן גם יצחק היה מצליח למחוק. זו בדיוק הסיבה שב-<span dir="ltr">/tmp</span> מוסיפים את הביט. לומדים בפרקים <a href="07-directories-and-file-types.html">תיקיות וסוגי קבצים</a> (בלוק 7) ו-<a href="08-users-and-ids.html">משתמשים והרשאות</a> (בלוק 6).</div>
+        <div class="reveal-step"><strong>סעיף 4:</strong> ב-<span dir="ltr">/tmp</span> (01777, <span dir="ltr">rwxrwxrwt</span>) כל משתמש יכול ליצור קבצים, אבל ה-<span dir="ltr">sticky bit</span> מבטיח שרק הבעלים של קובץ, או <span dir="ltr">root</span>, יכול למחוק אותו. (א) המרצה לא הבעלים ולא <span dir="ltr">root</span>: המחיקה נכשלת. (ב) 1001 הוא הבעלים: מצליח. (ג) עם <span dir="ltr">sudo</span> הפקודה רצה זמנית כ-<span dir="ltr">UID 0</span>: מצליח. בתיקייה במצב 0777 בלי <span dir="ltr">sticky bit</span>, התיקייה פתוחה לכתיבה לכולם, ומחיקה היא שינוי של התיקייה, ולכן גם המרצה היה מצליח למחוק. זו בדיוק הסיבה שב-<span dir="ltr">/tmp</span> מוסיפים את הביט. לומדים בפרקים <a href="07-directories-and-file-types.html">תיקיות וסוגי קבצים</a> (בלוק 7) ו-<a href="08-users-and-ids.html">משתמשים והרשאות</a> (בלוק 6).</div>
         <p class="source-tag">מקור: <span dir="ltr">lecture-01.pdf</span>, עמ׳ 4, 8; <span dir="ltr">cpu-modes.pdf</span>, עמ׳ 2, 4–7, 9, 14, 16; <span dir="ltr">lecture-03.pdf</span>, עמ׳ 15–16</p>
       </div>
     </div>
@@ -76,7 +76,7 @@
       <li>השוו בין שתי הבדיקות של קובץ ה-<span dir="ltr">ISO</span>, תקציר <span class="term" data-term="sha-256"><span dir="ltr">SHA-256</span></span> וחתימת <span class="term" data-term="gpg-signature"><span dir="ltr">GPG</span></span>, בשני תרחישים: (א) ההורדה נקטעה והקובץ נפגם; (ב) תוקף השתלט על אתר המראה והחליף גם את ה-<span dir="ltr">ISO</span> וגם את רשימת התקצירים שלידו. איזו בדיקה תופסת כל תרחיש, ולמה?</li>
       <li>הסבירו במילים שלכם את "בעיית הביצה והתרנגולת" של חיבור מערכת הקבצים הראשית, ואיך <span class="term" data-term="initramfs"><span dir="ltr">initramfs</span></span> פותר אותה. אחר כך: לפי השקף, המתחזקים יכולים לבנות מנהל התקן בתוך ה-<span dir="ltr">kernel</span> עצמו או כמודול <span dir="ltr">.ko</span>. אילו מנהל ההתקן של <span dir="ltr">NVMe</span> היה בנוי בתוך <span dir="ltr">vmlinuz</span>, האם בשבילו עדיין היה צריך את <span dir="ltr">initramfs</span>?</li>
       <li>מלאו טבלה: מה נמצא ב-<span dir="ltr">RAM</span>, ומה המצב של ה-SSD, בשלושה רגעים: (א) <span dir="ltr">GRUB</span> מציג את התפריט; (ב) <span dir="ltr">/init</span> התחיל לרוץ; (ג) המתקין רץ, לפני שכתב משהו לדיסק.</li>
-      <li>אחרי ההתקנה, למה מנהל האתחול של יצחק יושב דווקא במחיצה של <span dir="ltr">FAT32</span> ולא במחיצת ה-<span dir="ltr">EXT4</span> הגדולה? מה בדיוק יש במחיצה הזו, ואיך <span dir="ltr">GRUB</span> מוצא ממנה את מחיצת ה-<span dir="ltr">EXT4</span>? השוו למחיצת ה-<span dir="ltr">EFI</span> שהייתה על הדיסק-און-קי: מאיפה היא הגיעה?</li>
+      <li>אחרי ההתקנה, למה מנהל האתחול של המרצה יושב דווקא במחיצה של <span dir="ltr">FAT32</span> ולא במחיצת ה-<span dir="ltr">EXT4</span> הגדולה? מה בדיוק יש במחיצה הזו, ואיך <span dir="ltr">GRUB</span> מוצא ממנה את מחיצת ה-<span dir="ltr">EXT4</span>? השוו למחיצת ה-<span dir="ltr">EFI</span> שהייתה על הדיסק-און-קי: מאיפה היא הגיעה?</li>
     </ol>
     <div class="reveal">
       <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
@@ -105,7 +105,7 @@
     <p>בכל השאלה: בלוק לוגי של 4,096 בתים, <span class="term" data-term="block-group">קבוצת בלוקים</span> של 32,768 בלוקים (128MB), ובכל קבוצה 8,192 <span dir="ltr">inodes</span> של 256 בתים, כמו בשקפים. <span dir="ltr">1GB = 1,024MB</span>.</p>
     <ol>
       <li>באיזו קבוצת בלוקים נמצא בלוק 100,000? מה טווח הבלוקים של הקבוצה, ואיזה ביט (בספירה מ-0) מייצג את הבלוק במפת הביטים של הבלוקים של הקבוצה, אם הביטים מסודרים כמו הבלוקים?</li>
-      <li>חבר של יצחק מפרמט מחיצה של 64GB בדיוק עם <span dir="ltr">mkfs.ext4</span>. כמה קבוצות בלוקים יהיו בה, כמה <span dir="ltr">inodes</span> בסך הכול, וכמה מקום תופסות כל טבלאות ה-<span dir="ltr">inodes</span> ביחד?</li>
+      <li>סטודנט מפרמט מחיצה של 64GB בדיוק עם <span dir="ltr">mkfs.ext4</span>. כמה קבוצות בלוקים יהיו בה, כמה <span dir="ltr">inodes</span> בסך הכול, וכמה מקום תופסות כל טבלאות ה-<span dir="ltr">inodes</span> ביחד?</li>
       <li>על אותה מחיצה: (א) מנסים לשמור 4,000,000 קבצים של 100 בתים כל אחד. האם יש מספיק <span dir="ltr">inodes</span>? כמה מקום בבלוקי נתונים הם תופסים, לעומת התוכן שלהם? (ב) מנסים ליצור 5,000,000 קבצים ריקים. מה ייגמר, ולמה דווקא זה, כשבלוקי הנתונים כמעט ריקים?</li>
       <li>קובץ של 300MB נכתב ברצף אחד של בלוקים צמודים. כמה <span class="term" data-term="extent"><span dir="ltr">extents</span></span> לכל הפחות צריך כדי לתאר אותו, וכמה בתים הם תופסים? השוו לשיטה של <span dir="ltr">EXT2/3</span>, עם מצביע נפרד לכל בלוק.</li>
     </ol>
@@ -290,7 +290,7 @@ close(1);                                                    /* (13) */</code></
     </div>
 
     <div class="quiz">
-      <p class="quiz-q">המחשב של יצחק עובר לשינה עמוקה (<span dir="ltr">hibernation</span>) ונכבה. איפה נשמרת התמונה של ה-<span dir="ltr">RAM</span>, ולמה דווקא שם ולא רק ב-<span dir="ltr">RAM</span>?</p>
+      <p class="quiz-q">המחשב של המרצה עובר לשינה עמוקה (<span dir="ltr">hibernation</span>) ונכבה. איפה נשמרת התמונה של ה-<span dir="ltr">RAM</span>, ולמה דווקא שם ולא רק ב-<span dir="ltr">RAM</span>?</p>
       <ul class="quiz-opts">
         <li><button data-feedback="ה-RAM נדיף: התוכן שלו נמחק לגמרי בכיבוי. לכן אי אפשר להשאיר שם את התמונה.">נשארת ב-<span dir="ltr">RAM</span>, כי ה-<span dir="ltr">RAM</span> שומר את התוכן כשהמחשב כבוי</button></li>
         <li><button data-correct="true" data-feedback="נכון. לפי השקפים, מחיצת ה-Swap שומרת גם תמונה דחוסה של ה-RAM לשינה עמוקה. ה-RAM נדיף ונמחק בכיבוי, וה-SSD שומר את התוכן בין הדלקות (פרק 5).">במחיצת ה-<span dir="ltr">Swap</span>, כי ה-<span dir="ltr">RAM</span> נדיף ונמחק בכיבוי, וה-SSD לא</button></li>

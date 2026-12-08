@@ -15,9 +15,9 @@
   <section class="lesson-block">
     <h2>1. הרעיון: שורה אחת ב-C, מסע שלם עד הדיסק</h2>
     <p>
-      בהרצאות הקודמות המחשב של איציק הותקן מאפס, ועל ה-SSD שלו יש עכשיו מחיצת
+      בהרצאות הקודמות המחשב של המרצה הותקן מאפס, ועל ה-SSD שלו יש עכשיו מחיצת
       <span class="term" data-term="ext4">EXT4</span> מלאה ב-<span dir="ltr">inodes</span>, ב-<span dir="ltr">Extents</span> ובבלוקי נתונים של <span dir="ltr">4KB</span>.
-      ההרצאה הזו עונה על השאלה הבאה: מה קורה כשתוכנית C שאיציק כתב רוצה לפתוח קובץ, לקרוא ממנו ולכתוב אליו?
+      ההרצאה הזו עונה על השאלה הבאה: מה קורה כשתוכנית C שהמרצה כתב רוצה לפתוח קובץ, לקרוא ממנו ולכתוב אליו?
     </p>
     <p>
       התשובה הקצרה: התוכנית לא נוגעת בדיסק בעצמה. היא מבקשת מה-<span dir="ltr">kernel</span> לעשות את זה בשבילה, דרך
@@ -54,7 +54,7 @@
     <table>
       <thead><tr><th>הפס בשקף</th><th>מי רץ שם</th></tr></thead>
       <tbody>
-        <tr><td><span class="term" data-term="user-mode">מצב משתמש</span> (<span dir="ltr">USER MODE, RING 3 — UNPRIVILEGED</span>), לא מיוחס</td><td>התוכנית של איציק, ומתחתיה העטיפה (<span dir="ltr">wrapper</span>) של <span class="term" data-term="glibc">glibc</span></td></tr>
+        <tr><td><span class="term" data-term="user-mode">מצב משתמש</span> (<span dir="ltr">USER MODE, RING 3 — UNPRIVILEGED</span>), לא מיוחס</td><td>התוכנית של המרצה, ומתחתיה העטיפה (<span dir="ltr">wrapper</span>) של <span class="term" data-term="glibc">glibc</span></td></tr>
         <tr><td><span class="term" data-term="kernel-mode">מצב גרעין</span> (<span dir="ltr">KERNEL MODE, RING 0 — PRIVILEGED</span>), מיוחס</td><td><span dir="ltr">VFS → EXT4 Driver → Block Layer → NVMe</span></td></tr>
       </tbody>
     </table>
@@ -70,7 +70,7 @@
 
   <section class="lesson-block">
     <h2>3. המסלול של open() צעד אחר צעד</h2>
-    <p>בשקף, התוכנית של איציק מריצה שורה אחת:</p>
+    <p>בשקף, התוכנית של המרצה מריצה שורה אחת:</p>
 <pre><code>fd = open("data.txt", O_RDWR);</code></pre>
     <p>והנה מה שקורה מהרגע הזה, מלמעלה למטה:</p>
     <ol>
@@ -80,7 +80,7 @@
       <li><strong>התשובה חוזרת</strong> לתוכנית: מספר שלם, <span class="term" data-term="file-descriptor">מתאר קובץ</span> (<span dir="ltr">int fd</span>), או <span dir="ltr">-1</span> יחד עם <span class="term" data-term="errno">errno</span> אם משהו נכשל.</li>
     </ol>
     <figure class="pdf-figure">
-      <img src="../figures/09-syscall-path-and-vfs/syscall-path.png" alt="שקף המסלול: למעלה פס USER MODE (RING 3) עם התוכנית של איציק והעטיפה של glibc והשורה fd = open(&quot;data.txt&quot;, O_RDWR); באמצע הוראת SYSCALL של x86_64 עם %rax = __NR_openat; למטה פס KERNEL MODE (RING 0) עם VFS, EXT4 Driver, Block Layer ו-NVMe, והערך המוחזר int fd או -1 ו-errno" loading="lazy">
+      <img src="../figures/09-syscall-path-and-vfs/syscall-path.png" alt="שקף המסלול: למעלה פס USER MODE (RING 3) עם התוכנית של המרצה והעטיפה של glibc והשורה fd = open(&quot;data.txt&quot;, O_RDWR); באמצע הוראת SYSCALL של x86_64 עם %rax = __NR_openat; למטה פס KERNEL MODE (RING 0) עם VFS, EXT4 Driver, Block Layer ו-NVMe, והערך המוחזר int fd או -1 ו-errno" loading="lazy">
       <figcaption>איך תוכנית C מגיעה ל-SSD מסוג <span dir="ltr">NVMe</span> · <span dir="ltr">lecture-04.pdf</span>, עמ׳ 3</figcaption>
     </figure>
     <aside class="callout callout-note">
@@ -126,7 +126,7 @@
       <li><strong>מנהלי ההתקן</strong> של מערכות הקבצים, כל אחד יודע לדבר עם סוג אחר:</li>
     </ol>
     <table>
-      <thead><tr><th>מנהל ההתקן בשקף</th><th>מה הוא משרת אצל איציק</th></tr></thead>
+      <thead><tr><th>מנהל ההתקן בשקף</th><th>מה הוא משרת אצל המרצה</th></tr></thead>
       <tbody>
         <tr><td><span dir="ltr">EXT4 Driver</span></td><td>תיקיית השורש <span dir="ltr">/</span> על ה-<span dir="ltr">NVMe SSD</span> של <span dir="ltr">2TB</span></td></tr>
         <tr><td><span dir="ltr">FAT32 Driver</span></td><td>המחיצה <span dir="ltr">/boot/efi</span></td></tr>
@@ -139,7 +139,7 @@
       <figcaption>ה-<span dir="ltr">VFS</span>: ממשק אחד, הרבה מערכות קבצים · <span dir="ltr">lecture-04.pdf</span>, עמ׳ 4</figcaption>
     </figure>
     <p>
-      מה זה נותן לאיציק? התוכנית שלו קוראת ל-<span dir="ltr">read()</span> באותה צורה בדיוק, בין אם הקובץ נמצא ב-<span dir="ltr">EXT4</span> על ה-SSD,
+      מה זה נותן למרצה? התוכנית שלו קוראת ל-<span dir="ltr">read()</span> באותה צורה בדיוק, בין אם הקובץ נמצא ב-<span dir="ltr">EXT4</span> על ה-SSD,
       במחיצת ה-<span dir="ltr">FAT32</span>, תחת <span dir="ltr">/proc</span> שבכלל לא קיים על דיסק, או שזה צינור. ה-<span dir="ltr">VFS</span> הוא שמחליט לאיזה מנהל התקן להעביר את הבקשה.
     </p>
     <aside class="callout callout-note">
@@ -164,7 +164,7 @@
     </div>
 
     <div class="quiz">
-      <p class="quiz-q">איציק כותב בדיקה אחרי <span dir="ltr">open</span>: <span dir="ltr">if (fd == 0) { /* נכשל */ }</span>. מה הבעיה?</p>
+      <p class="quiz-q">המרצה כותב בדיקה אחרי <span dir="ltr">open</span>: <span dir="ltr">if (fd == 0) { /* נכשל */ }</span>. מה הבעיה?</p>
       <ul class="quiz-opts">
         <li><button data-correct="true" data-feedback="נכון. בהצלחה open מחזירה מספר אי-שלילי, ו-0 הוא מספר חוקי. כישלון מסומן במספר ‎-1, והסיבה ב-errno. הבדיקה הנכונה היא fd == -1 (או fd &lt; 0).">0 הוא <span dir="ltr">fd</span> חוקי של הצלחה; כישלון מסומן ב-<span dir="ltr">-1</span>, ולכן כישלון אמיתי לא ייתפס</button></li>
         <li><button data-feedback="אין בעיה בהשוואה למספר: open מחזירה int. הבעיה היא באיזה מספר בוחרים לבדוק.">צריך לבדוק <span dir="ltr">fd == NULL</span>, כי <span dir="ltr">open</span> מחזירה מצביע</button></li>

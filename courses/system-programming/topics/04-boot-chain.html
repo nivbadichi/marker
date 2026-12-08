@@ -15,7 +15,7 @@
   <section class="lesson-block">
     <h2>1. הרעיון: כל שלב מעיר את השלב הבא</h2>
     <p>
-      יצחק הכניס את הדיסק-און-קי שהכין בפרק הקודם, ולוחץ על כפתור ההדלקה. מה קורה עכשיו?
+      המרצה הכניס את הדיסק-און-קי שהכין בפרק הקודם, ולוחץ על כפתור ההדלקה. מה קורה עכשיו?
       ברגע ההדלקה ה-<span dir="ltr">RAM</span> ריק (הוא נדיף), וה-<span dir="ltr">SSD</span> ריק. הקוד היחיד שקיים הוא קושחת <span class="term" data-term="uefi"><span dir="ltr">UEFI</span></span> על לוח האם.
     </p>
     <p>
@@ -43,7 +43,7 @@
     </table>
     <figure class="pdf-figure">
       <img src="../figures/04-boot-chain/boot-stages-overview.png" alt="שקף ארבעת שלבי האתחול: STAGE 1 UEFI &amp; POST, STAGE 2 GRUB2 Bootloader, STAGE 3 Kernel + initramfs, STAGE 4 Live Installer, ומתחתם הערה שה-SSD של 2TB לא נוגעים בו בשלב הזה והמערכת החיה רצה כולה ב-RAM דרך SquashFS + OverlayFS" loading="lazy">
-      <figcaption>מה קורה כשיצחק מדליק את המחשב · <span dir="ltr">lecture-02.pdf</span>, עמ׳ 6</figcaption>
+      <figcaption>מה קורה כשהמרצה מדליק את המחשב · <span dir="ltr">lecture-02.pdf</span>, עמ׳ 6</figcaption>
     </figure>
     <aside class="callout callout-note">
       <p>יש הבדל קטן בחלוקה בין ההרצאות: בהרצאה 2 טעינת קובץ ה-<span dir="ltr">.efi</span> מהדיסק-און-קי שייכת לשלב 1, ובהרצאה 3 טעינת <span dir="ltr">grubx64.efi</span> מתוארת בתחילת שלב 2. זה אותו רגע בדיוק: המעבר מ-<span dir="ltr">UEFI</span> ל-<span dir="ltr">GRUB2</span>.</p>
@@ -59,7 +59,7 @@
     <ol>
       <li>מריצה <span class="term" data-term="post"><span dir="ltr">POST</span></span>: בדיקת החומרה ואתחול שלה.</li>
       <li>מאתחלת את <span dir="ltr">64 GB</span> ה-<span dir="ltr">DDR5 RAM</span> ואת בקרי ה-<span dir="ltr">PCIe</span> וה-<span dir="ltr">USB</span>.</li>
-      <li>קוראת את סדר האתחול (<span dir="ltr">boot order</span>) ממשתני ה-<span dir="ltr">NVRAM</span>. כאן נכנסת ההגדרה מהפרק הקודם: יצחק שם את הדיסק-און-קי ראשון בסדר האתחול.</li>
+      <li>קוראת את סדר האתחול (<span dir="ltr">boot order</span>) ממשתני ה-<span dir="ltr">NVRAM</span>. כאן נכנסת ההגדרה מהפרק הקודם: המרצה שם את הדיסק-און-קי ראשון בסדר האתחול.</li>
     </ol>
     <p>
       מה ש-<span dir="ltr">UEFI</span> יודעת לקרוא בעצמה מוגבל: לפי השקף של החומרה, בשבב יש קורא של <span dir="ltr">GPT</span> ושל <span dir="ltr">FAT32</span>. זה מספיק כדי למצוא מחיצת אתחול ולטעון ממנה קובץ <span dir="ltr">.efi</span>, וזה בדיוק מה שהיא עושה בשלב הבא.
@@ -121,7 +121,7 @@
       <li>ה-<span dir="ltr">kernel</span> פורס את <span dir="ltr">initramfs</span> כמערכת הקבצים הראשית הזמנית (<span dir="ltr">rootfs</span>).</li>
       <li>הוא מריץ את <span dir="ltr">/init</span>, שהוא <span class="term" data-term="pid-1">התהליך הראשון</span> (<span dir="ltr">PID 1</span>). זה כבר "מרחב משתמש מוקדם" (<span dir="ltr">Early User Space</span>).</li>
       <li><span dir="ltr">/init</span> קורא ל-<span dir="ltr">finit_module()</span> כדי לטעון את מנהלי ההתקנים של <span dir="ltr">USB</span> ו-<span dir="ltr">NVMe</span> (<span dir="ltr">nvme.ko</span>).</li>
-      <li>עכשיו ה-<span dir="ltr">SSD</span> של יצחק נראה: מתגלה ההתקן <span dir="ltr">/dev/nvme0n1</span>.</li>
+      <li>עכשיו ה-<span dir="ltr">SSD</span> של המרצה נראה: מתגלה ההתקן <span dir="ltr">/dev/nvme0n1</span>.</li>
       <li>בעזרת <span class="term" data-term="pivot-root"><span dir="ltr">pivot_root()</span></span> המערכת עוברת למערכת הקבצים הראשית של ה-<span dir="ltr">ISO</span> החי: <span class="term" data-term="squashfs"><span dir="ltr">SquashFS</span></span> לקריאה בלבד, ומעליה <span class="term" data-term="overlayfs"><span dir="ltr">OverlayFS</span></span> שאפשר לכתוב אליה, ב-<span dir="ltr">RAM</span>.</li>
       <li>מופעל <span class="term" data-term="live-installer">המתקין</span> (<span dir="ltr">Installer</span>), כתהליך שרץ ב-<span dir="ltr">Ring 3</span>, כלומר ב<span class="term" data-term="user-mode">מצב משתמש</span>.</li>
     </ol>
@@ -147,7 +147,7 @@
     <p>
       במילים אחרות: המחשב כבר מריץ <span dir="ltr">Linux</span> שלם, אבל כל מה שמשתנה נשמר רק בזיכרון. רק כשהמתקין יתחיל לעבוד, ה-<span dir="ltr">SSD</span> יקבל טבלת מחיצות ומערכת קבצים.
     </p>
-    <p><strong>נסו בעצמכם:</strong> יצחק יוצר קובץ בתוך המערכת החיה, לפני שהריץ את ההתקנה, ואז מכבה את המחשב. האם הקובץ יהיה שם בהדלקה הבאה?</p>
+    <p><strong>נסו בעצמכם:</strong> המרצה יוצר קובץ בתוך המערכת החיה, לפני שהריץ את ההתקנה, ואז מכבה את המחשב. האם הקובץ יהיה שם בהדלקה הבאה?</p>
     <div class="reveal">
       <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
       <div class="reveal-body" hidden>
@@ -203,7 +203,7 @@
     </div>
 
     <div class="quiz">
-      <p class="quiz-q">במערכת החיה, יצחק עורך קובץ הגדרות שהגיע עם ה-<span dir="ltr">ISO</span> (כלומר נמצא ב-<span dir="ltr">SquashFS</span>), שומר, ואז מאתחל שוב מהדיסק-און-קי. מה הוא יראה?</p>
+      <p class="quiz-q">במערכת החיה, המרצה עורך קובץ הגדרות שהגיע עם ה-<span dir="ltr">ISO</span> (כלומר נמצא ב-<span dir="ltr">SquashFS</span>), שומר, ואז מאתחל שוב מהדיסק-און-קי. מה הוא יראה?</p>
       <ul class="quiz-opts">
         <li><button data-feedback="SquashFS לקריאה בלבד, ולכן השינוי לא נכתב אליו. הוא נשמר בשכבת OverlayFS שב-RAM.">את הקובץ הערוך, כי השינוי נשמר ב-<span dir="ltr">SquashFS</span></button></li>
         <li><button data-correct="true" data-feedback="נכון. SquashFS לקריאה בלבד, והשינוי נכתב לשכבת OverlayFS שמונחת מעליו ב-RAM. ה-RAM נדיף, ולכן באתחול הבא חוזרים לקובץ כמו שהוא ב-ISO.">את הקובץ המקורי: השינוי נכתב לשכבת <span dir="ltr">OverlayFS</span> ב-<span dir="ltr">RAM</span>, ונמחק בכיבוי</button></li>
