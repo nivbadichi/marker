@@ -16,7 +16,7 @@
     <h2>1. לפני שמתחילים</h2>
     <p>
       זה מבחן תרגול שנכתב לאתר, ברמה הקשה מבין שלוש הרמות. הקורס עוד לא פרסם מבחן לדוגמה ולא פרסם את מבנה הבחינה, ולכן המבנה כאן הוא של האתר בלבד.
-      השאלות בנויות רק מהפרקים שכבר הוצגו בהרצאות: מפרק 1 ועד הפרק האחרון שהוצג עד עכשיו, <a href="11-stdio-and-fork.html">FILE* מול fd, ומה קורה לקבצים ב-fork</a> (פרק 11, הרצאה 4).
+      השאלות בנויות רק מהפרקים שכבר הוצגו בהרצאות: מפרק 1 ועד הפרק האחרון שהוצג עד עכשיו, <a href="17-lseek-dup2-and-metadata.html">lseek וקבצים דלילים, dup2, ועוד קריאות מערכת</a> (פרק 17, הרצאה 5).
       כשיתווספו הרצאות, יתווספו גם שאלות.
     </p>
     <p>
@@ -25,8 +25,8 @@
     <table>
       <thead><tr><th>חלק</th><th>מה עושים</th><th>זמן מומלץ</th></tr></thead>
       <tbody>
-        <tr><td>חלק א׳: שאלות פתוחות</td><td>4 תרחישים, בכל אחד 4 סעיפים. עונים על כולם, ומראים את דרך החישוב</td><td>100 דקות</td></tr>
-        <tr><td>חלק ב׳: בדקו את עצמכם</td><td>8 שאלות אמריקאיות, עם הסבר מיד אחרי הבחירה</td><td>20 דקות</td></tr>
+        <tr><td>חלק א׳: שאלות פתוחות</td><td>5 תרחישים, בכל אחד 4 סעיפים. עונים על כולם, ומראים את דרך החישוב</td><td>125 דקות</td></tr>
+        <tr><td>חלק ב׳: בדקו את עצמכם</td><td>10 שאלות אמריקאיות, עם הסבר מיד אחרי הבחירה</td><td>25 דקות</td></tr>
       </tbody>
     </table>
     <table>
@@ -36,6 +36,7 @@
         <tr><td>2</td><td>שלוש הטבלאות + <span dir="ltr">fork()</span> + <span dir="ltr">read</span> ו-<span dir="ltr">write</span> על מיקום משותף + <span dir="ltr">close</span> ו-<span dir="ltr">open</span> מחדש</td></tr>
         <tr><td>3</td><td>מחיצת <span dir="ltr">EXT4</span> בגודל חדש: קבוצות בלוקים, <span dir="ltr">inodes</span>, מפות ביטים וכלל ההקצאה</td></tr>
         <tr><td>4</td><td>זיכרון וירטואלי + <span dir="ltr">page fault</span> + מחיצת ה-<span dir="ltr">Swap</span> + מצבי המעבד</td></tr>
+        <tr><td>5</td><td>מבני ה-<span dir="ltr">kernel</span> מהרצאה 5: <span dir="ltr">fork()</span> + <span dir="ltr">dup2</span> + מיקום משותף + מטמון הדפים + <span dir="ltr">O_CREAT</span> + <span dir="ltr">EOF</span> + <span dir="ltr">unlink</span></td></tr>
       </tbody>
     </table>
     <p>הזמן הוא הצעה של האתר, לא זמן הבחינה של הקורס. מספיק דף, עט ומחשבון.</p>
@@ -45,7 +46,7 @@
     <aside class="callout callout-note">
       <p>הפתרונות נכתבו לאתר, רק מתוך העובדות שבשקפים. הם לא פתרונות של המרצה. כל חישוב נעשה פעמיים, בשתי דרכים. אם כאן היה קשה מדי, עברו קודם על <a href="13-mock-exam-medium.html">המבחן הבינוני</a>.</p>
     </aside>
-    <p class="source-tag">מקור: שאלות חדשות, מתוך פרקים 1–11 והשקפים שלהם (<span dir="ltr">cpu-modes.pdf</span>, <span dir="ltr">lecture-02.pdf</span> עד <span dir="ltr">lecture-04.pdf</span>)</p>
+    <p class="source-tag">מקור: שאלות חדשות, מתוך פרקים 1–11 ו-15–17 והשקפים שלהם (<span dir="ltr">cpu-modes.pdf</span>, <span dir="ltr">lecture-02.pdf</span> עד <span dir="ltr">lecture-05.pdf</span>)</p>
   </section>
 
   <section class="lesson-block">
@@ -216,7 +217,67 @@ inodes:  2,048 × 8,192  = 16,777,216</code></pre>
   </section>
 
   <section class="lesson-block">
-    <h2>6. חלק ב׳: בדקו את עצמכם</h2>
+    <h2>6. חלק א׳, שאלה 5: העתקה משותפת של אב ובן, עד שהקובץ נמחק</h2>
+    <p>
+      בתיקייה הנוכחית יש את <span dir="ltr">in.dat</span>, בגודל 200 בתים, וכל תוכנו בבלוק לוגי אחד. אין אף דף שלו במטמון הדפים, ו-<span dir="ltr">i_links_count = 1</span>.
+      הקובץ <span dir="ltr">out.dat</span> לא קיים. התהליך 5000 מתחיל עם 0, 1 ו-2 פתוחים, ומריץ:
+    </p>
+<pre><code>int s = open("in.dat", O_RDONLY);
+int d = open("out.dat", O_WRONLY | O_CREAT | O_TRUNC, 0644);
+read(s, buf, 50);
+pid = fork();                     /* נוצר הבן 5001 */</code></pre>
+    <p>אחר כך, לפי הסדר ובלי שזירה בין התהליכים (כל מאגר גדול מספיק):</p>
+<pre><code>הבן 5001:   dup2(d, 1);
+            while ((n = read(s, buf, 70)) &gt; 0) write(1, buf, n);
+האב 5000:   read(s, buf, 70);
+            write(d, "END", 3);
+            unlink("in.dat");
+            close(s);
+הבן 5001:   close(s);</code></pre>
+    <ol>
+      <li>תארו את המצב מיד אחרי <span class="term" data-term="fork"><span dir="ltr">fork()</span></span>: טבלת ה-<span dir="ltr">FD</span> של כל תהליך (מתארים 3 ו-4), הרשומות של <span dir="ltr">in.dat</span> ושל <span dir="ltr">out.dat</span> (<span dir="ltr">f_pos</span>, <span dir="ltr">f_count</span>), כמה <span dir="ltr">inodes</span> של שני הקבצים יש במטמון, וכמה בלוקי נתונים נקראו עד כה מה-SSD.</li>
+      <li>מה קורה ב-<span dir="ltr">dup2(d, 1)</span> של הבן, ומה <span dir="ltr">f_count</span> של הרשומה של <span dir="ltr">out.dat</span> אחריה? אחר כך הלולאה של הבן: מה מחזירה כל <span dir="ltr">read</span>, מה <span dir="ltr">f_pos</span> של <span dir="ltr">in.dat</span> ושל <span dir="ltr">out.dat</span> ומה <span dir="ltr">i_size</span> של <span dir="ltr">out.dat</span> אחרי כל <span dir="ltr">write</span>, וכמה בלוקי נתונים נקראים בה מה-SSD? האם נכתב בית של <span dir="ltr">out.dat</span> לבלוק נתונים בדיסק?</li>
+      <li>מה מחזירה ה-<span dir="ltr">read</span> של האב, ולמה? באילו בתים כותבת <span dir="ltr">write(d, "END", 3)</span>, ומה <span dir="ltr">f_pos</span> ו-<span dir="ltr">i_size</span> שלה אחריה? מה התוכן והגודל הסופיים של <span dir="ltr">out.dat</span>?</li>
+      <li>מה מצב <span dir="ltr">i_links_count</span>, <span dir="ltr">f_count</span> של הרשומה של <span dir="ltr">in.dat</span> וה-<span dir="ltr">inode</span> והבלוקים שלו: אחרי <span dir="ltr">unlink</span>, אחרי ה-<span dir="ltr">close(s)</span> של האב, ואחרי ה-<span dir="ltr">close(s)</span> של הבן? האם תהליך אחר יכול לפתוח את <span dir="ltr">in.dat</span> לפי השם אחרי ה-<span dir="ltr">unlink</span>?</li>
+    </ol>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong> הסימון: רשומה א היא של <span dir="ltr">in.dat</span>, רשומה ב של <span dir="ltr">out.dat</span>.</div>
+        <div class="reveal-step"><strong>סעיף 1:</strong> <span dir="ltr">in.dat</span> מקבל את <span dir="ltr">fd 3</span> ו-<span dir="ltr">out.dat</span> את <span dir="ltr">fd 4</span> (הפנויים הנמוכים ביותר). <span dir="ltr">read(s, buf, 50)</span> מחזירה 50 וקדמה את <span dir="ltr">f_pos</span> של רשומה א ל-50. זו הקריאה הראשונה של התוכן, ולכן היא מחטיאה במטמון הדפים: בלוק אחד של 4,096 בתים נקרא מה-SSD, ומאותו רגע כל 200 הבתים בזיכרון. <span dir="ltr">fork()</span> משכפל את טבלת ה-<span dir="ltr">FD</span>, לא את הרשומות:
+<table>
+  <thead><tr><th>רשומה</th><th><span dir="ltr">f_flags</span></th><th><span dir="ltr">f_pos</span></th><th><span dir="ltr">f_count</span></th><th>מי מצביע עליה</th></tr></thead>
+  <tbody>
+    <tr><td>א (<span dir="ltr">in.dat</span>)</td><td><span dir="ltr">O_RDONLY</span></td><td>50</td><td>2</td><td><span dir="ltr">fd 3</span> של 5000 ושל 5001</td></tr>
+    <tr><td>ב (<span dir="ltr">out.dat</span>)</td><td><span dir="ltr">O_WRONLY</span></td><td>0</td><td>2</td><td><span dir="ltr">fd 4</span> של 5000 ושל 5001</td></tr>
+  </tbody>
+</table>
+          במטמון יש שני <span dir="ltr">inodes</span> של שני הקבצים, אחד לכל קובץ, ו-<span dir="ltr">i_size</span> של <span dir="ltr">out.dat</span> הוא 0. נקרא בלוק נתונים אחד בלבד. ה-<span dir="ltr">open</span> של <span dir="ltr">out.dat</span> שינתה את הדיסק (מפת ביטים, <span dir="ltr">inode</span>, רשומת תיקייה ויומן), אבל בלי בלוק נתונים. לומדים בפרקים <a href="16-copy-program-trace.html">מעקב: my_cp_prog</a> (בלוקים 5, 6 ו-7) ו-<a href="15-kernel-memory-structures.html">מבני ה-kernel בזיכרון</a> (בלוקים 5, 6 ו-8).</div>
+        <div class="reveal-step"><strong>סעיף 2:</strong> <span dir="ltr">dup2(d, 1)</span> סוגרת את <span dir="ltr">fd 1</span> הישן של הבן (המסוף) ומעתיקה אליו את המצביע של <span dir="ltr">fd 4</span>. עכשיו שלושה מתארים מצביעים על רשומה ב: <span dir="ltr">fd 4</span> של האב, <span dir="ltr">fd 4</span> של הבן ו-<span dir="ltr">fd 1</span> של הבן, ולכן <span dir="ltr">f_count = 3</span>. ה-<span dir="ltr">fd 1</span> של האב לא השתנה, כי לכל תהליך טבלה משלו. הלולאה, על הרשומות המשותפות:
+<pre><code>read #1 → 70  בתים [50..119]    f_pos(in) = 120   write 70:  f_pos(out) = 70,   i_size = 70
+read #2 → 70  בתים [120..189]   f_pos(in) = 190   write 70:  f_pos(out) = 140,  i_size = 140
+read #3 → 10  בתים [190..199]   f_pos(in) = 200   write 10:  f_pos(out) = 150,  i_size = 150
+read #4 →  0  EOF (200 &gt;= 200)                    אין write</code></pre>
+          קריאה 3 קצרה: <span dir="ltr">200 − 190 = 10</span>. בדיקה בדרך שנייה: <span dir="ltr">70 + 70 + 10 = 150 = 200 − 50</span>, כל מה שנשאר אחרי ה-50 הראשונים. הקריאות בלולאה כולן פגיעות במטמון הדפים, ולכן 0 בלוקי נתונים נקראים מה-SSD. הכתיבות הולכות לדף מלוכלך במטמון הדפים של <span dir="ltr">out.dat</span>, וה-<span dir="ltr">kernel</span> רק משריין בלוק בזיכרון: שום בית של <span dir="ltr">out.dat</span> עוד לא נכתב לבלוק נתונים. הוא יגיע לדיסק בכתיבה החוזרת (<span dir="ltr">writeback</span>) או ב-<span dir="ltr">fsync()</span>. לומדים בפרקים <a href="17-lseek-dup2-and-metadata.html">lseek, dup2 ועוד</a> (בלוק 5) ו-<a href="16-copy-program-trace.html">מעקב: my_cp_prog</a> (בלוקים 8, 9 ו-10).</div>
+        <div class="reveal-step"><strong>סעיף 3:</strong> <span dir="ltr">read(s, buf, 70)</span> של האב מחזירה 0. הרשומה א משותפת לאב ולבן, ו-<span dir="ltr">f_pos</span> שלה הוא 200 אחרי הלולאה של הבן: <span dir="ltr">200 &gt;= i_size = 200</span>, אז זה סוף הקובץ. האב לא מתחיל מ-50 (המיקום שבו קרא בעצמו), כי המיקום משותף. <span dir="ltr">write(d, "END", 3)</span> עוברת דרך רשומה ב, שגם היא משותפת, עם <span dir="ltr">f_pos = 150</span>: היא כותבת את הבתים [150..152], <span dir="ltr">f_pos = 153</span> ו-<span dir="ltr">i_size = 153</span>. התוכן הסופי של <span dir="ltr">out.dat</span>: בתים [0..149] הם בתים [50..199] של <span dir="ltr">in.dat</span>, ובתים [150..152] הם <span dir="ltr">END</span>. הגודל: <span dir="ltr">150 + 3 = 153</span>. לומדים בפרקים <a href="17-lseek-dup2-and-metadata.html">lseek, dup2 ועוד</a> (בלוק 7) ו-<a href="16-copy-program-trace.html">מעקב: my_cp_prog</a> (בלוק 10).</div>
+        <div class="reveal-step"><strong>סעיף 4:</strong> לפי שורת <span dir="ltr">unlink</span> בטבלת הסיכום, ה-<span dir="ltr">inode</span> והבלוקים משתחררים רק כש-<span dir="ltr">links == 0</span> וגם <span dir="ltr">f_count == 0</span>.
+<table>
+  <thead><tr><th>רגע</th><th><span dir="ltr">i_links_count</span></th><th><span dir="ltr">f_count</span> של רשומה א</th><th>האם משתחררים</th></tr></thead>
+  <tbody>
+    <tr><td>לפני</td><td>1</td><td>2</td><td>לא</td></tr>
+    <tr><td>אחרי <span dir="ltr">unlink</span></td><td>0</td><td>2</td><td>לא: <span dir="ltr">f_count ≠ 0</span></td></tr>
+    <tr><td>אחרי <span dir="ltr">close(s)</span> של האב</td><td>0</td><td>1</td><td>לא: <span dir="ltr">fd 3</span> של הבן עדיין מצביע</td></tr>
+    <tr><td>אחרי <span dir="ltr">close(s)</span> של הבן</td><td>0</td><td>0</td><td>כן: <span dir="ltr">links == 0</span> וגם <span dir="ltr">f_count == 0</span></td></tr>
+  </tbody>
+</table>
+          ה-<span dir="ltr">unlink</span> הסירה את רשומת התיקייה, ולכן אחריה אי אפשר לפתוח את <span dir="ltr">in.dat</span> לפי השם. הקובץ עצמו נשאר כל עוד יש מתאר פתוח שמצביע על הרשומה שלו, ו-<span dir="ltr">fork()</span> היה זה שהעלה את <span dir="ltr">f_count</span> ל-2, ולכן נדרשים שני <span dir="ltr">close</span>. לומדים בפרקים <a href="17-lseek-dup2-and-metadata.html">lseek, dup2 ועוד</a> (בלוקים 8 ו-9) ו-<a href="15-kernel-memory-structures.html">מבני ה-kernel בזיכרון</a> (בלוק 6).</div>
+        <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 7–8, 13–19, 21–22; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 6–11, 14</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. חלק ב׳: בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">קובץ בגודל 12,289 בתים נשמר ב-<span dir="ltr">extent</span> אחד שמתחיל בבלוק פיזי 40,000. מה הבלוק הפיזי האחרון שלו?</p>
@@ -292,7 +353,27 @@ inodes:  2,048 × 8,192  = 16,777,216</code></pre>
         <li><button data-feedback="read מעתיקה מהמטמון כשהבלוק כבר שם. בשקף, הבלוק הובא מה-SSD פעם אחת, ונשאר בזיכרון לגישה מהירה.">‏<span dir="ltr">read</span> תמיד קוראת מה-SSD, כי היא קריאת מערכת</button></li>
       </ul>
     </div>
-    <p class="source-tag">מקור: <span dir="ltr">cpu-modes.pdf</span>, עמ׳ 7; <span dir="ltr">lecture-03.pdf</span>, עמ׳ 3–5, 10–11, 13, 16; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 6, 9–12, 14</p>
+
+    <div class="quiz">
+      <p class="quiz-q">הקובץ <span dir="ltr">data.bin</span> בגודל 100 בתים. תהליך חדש (0, 1 ו-2 פתוחים) מריץ: <span dir="ltr">open("data.bin", O_RDONLY)</span> פעמיים, ומקבל <span dir="ltr">fd 3</span> ו-<span dir="ltr">fd 4</span>. אחר כך הוא מריץ <span dir="ltr">dup2(4, 3)</span>, ואז <span dir="ltr">read(3, buf, 30)</span>, <span dir="ltr">read(4, buf, 30)</span> ו-<span dir="ltr">read(3, buf, 60)</span>. מה מחזירה כל אחת, וכמה רשומות של הקובץ נשארות בטבלת הקבצים הפתוחים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה מניח שלכל מתאר עדיין יש f_pos משלו. אבל dup2(4, 3) סגרה את הרשומה הישנה של fd 3 והצביעה אותו על הרשומה של fd 4, ולכן יש f_pos אחד: הקריאה השלישית ממשיכה מ-60, לא מ-30 (פרק 17).">30, 30, 60, ושתי רשומות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. dup2(4, 3) סוגרת את fd 3 הישן (הרשומה שלו משתחררת, f_count 1 → 0) ומצביעה אותו על הרשומה של fd 4: נשארת רשומה אחת, עם f_count = 2 ו-f_pos אחד. הקריאות לוקחות [0..29] ו-[30..59], ואז נשארו רק 100 − 60 = 40 בתים, קריאה קצרה (פרקים 15 ו-17).">30, 30, 40, ורשומה אחת עם <span dir="ltr">f_count = 2</span></button></li>
+        <li><button data-feedback="dup2 לא משאירה את fd 3 סגור: אחרי שסגרה את הרשומה הישנה היא מצביעה אותו על הרשומה של fd 4, ולכן הוא תקף.">הקריאה הראשונה נכשלת עם <span dir="ltr">EBADF</span>, כי <span dir="ltr">dup2</span> סגרה את <span dir="ltr">fd 3</span></button></li>
+        <li><button data-feedback="הקריאה השלישית מבקשת 60 אבל נשארו רק 40 בתים אחרי שתי הקריאות הראשונות. היא מחזירה את מה שנשאר, לא 0 ולא 60.">30, 30, 0, כי הקובץ כבר נקרא עד הסוף</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">תהליך פותח קובץ חדש וריק עם <span dir="ltr">open("log", O_WRONLY | O_CREAT, 0644)</span> וקורא ל-<span dir="ltr">fork()</span>. אחר כך האב והבן כותבים כל אחד 10 פעמים <span dir="ltr">write(fd, buf, 10)</span>, בלי סדר ידוע ביניהם. מה <span dir="ltr">i_size</span> בסוף, ומה קורה לכתיבות?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="fork משכפל את טבלת ה-FD, לא את הרשומה. לאב ולבן יש רשומה אחת, עם f_pos אחד, ולכן אין כתיבות שדורסות זו את זו (פרק 17).">100: לכל תהליך f_pos משלו מ-0, והכתיבות של האחד דורסות את של האחר</button></li>
+        <li><button data-correct="true" data-feedback="נכון. 2 × 10 × 10 = 200. האב והבן חולקים struct file אחת עם f_pos אחד, שמוגן ב-f_pos_lock: כל כתיבה ממשיכה מהמקום שבו הקודמת נגמרה, בלי קשר למי כתב אותה, ואף כתיבה לא נדרסת (פרק 17).">200: הרשומה והמיקום משותפים, והכתיבות באות זו אחר זו בלי שאחת תדרוס את השנייה</button></li>
+        <li><button data-feedback="f_pos_lock מסדר את הגישות למיקום, לא חוסם תהליך לתמיד. שני התהליכים כותבים, כל כתיבה בתורה.">100: <span dir="ltr">f_pos_lock</span> מאפשר רק לתהליך אחד לכתוב, והשני נחסם</button></li>
+        <li><button data-feedback="דווקא בגלל שהמיקום משותף ומוגן, יש הבטחה לפלט משולב בלי דריסה. הסדר בין האב לבן לא ידוע, אבל כל 200 הבתים נכתבים.">לא ידוע: בלי סדר ידוע בין התהליכים, חלק מהכתיבות עלולות להיעלם</button></li>
+      </ul>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">cpu-modes.pdf</span>, עמ׳ 7; <span dir="ltr">lecture-03.pdf</span>, עמ׳ 3–5, 10–11, 13, 16; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 6, 9–12, 14; <span dir="ltr">lecture-05.pdf</span>, עמ׳ 6–7, 21</p>
   </section>
 
 </main>

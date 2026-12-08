@@ -16,7 +16,7 @@
     <h2>1. לפני שמתחילים</h2>
     <p>
       זה מבחן תרגול שנכתב לאתר. הקורס עוד לא פרסם מבחן לדוגמה ולא פרסם את מבנה הבחינה, ולכן המבנה כאן הוא של האתר בלבד.
-      השאלות בנויות רק מהפרקים שכבר הוצגו בהרצאות: מפרק 1 ועד הפרק האחרון שהוצג עד עכשיו, <a href="11-stdio-and-fork.html">FILE* מול fd, ומה קורה לקבצים ב-fork</a> (פרק 11, הרצאה 4).
+      השאלות בנויות רק מהפרקים שכבר הוצגו בהרצאות: מפרק 1 ועד הפרק האחרון שהוצג עד עכשיו, <a href="17-lseek-dup2-and-metadata.html">lseek וקבצים דלילים, dup2, ועוד קריאות מערכת</a> (פרק 17, הרצאה 5).
       כשיתווספו הרצאות, יתווספו גם שאלות.
     </p>
     <p>
@@ -26,8 +26,8 @@
     <table>
       <thead><tr><th>חלק</th><th>מה עושים</th><th>זמן מומלץ</th></tr></thead>
       <tbody>
-        <tr><td>חלק א׳: שאלות פתוחות</td><td>4 שאלות, בכל אחת 4 סעיפים. עונים על כולן</td><td>50 דקות</td></tr>
-        <tr><td>חלק ב׳: בדקו את עצמכם</td><td>8 שאלות אמריקאיות, עם הסבר מיד אחרי הבחירה</td><td>10 דקות</td></tr>
+        <tr><td>חלק א׳: שאלות פתוחות</td><td>5 שאלות, בכל אחת 4 סעיפים. עונים על כולן</td><td>60 דקות</td></tr>
+        <tr><td>חלק ב׳: בדקו את עצמכם</td><td>10 שאלות אמריקאיות, עם הסבר מיד אחרי הבחירה</td><td>13 דקות</td></tr>
       </tbody>
     </table>
     <p>הזמן הוא הצעה של האתר, לא זמן הבחינה של הקורס.</p>
@@ -37,7 +37,7 @@
     <aside class="callout callout-note">
       <p>הפתרונות נכתבו לאתר, רק מתוך העובדות שבשקפים. הם לא פתרונות של המרצה. אם משהו לא ברור, הפרק המקושר מסביר אותו לאט יותר.</p>
     </aside>
-    <p class="source-tag">מקור: שאלות חדשות, מתוך פרקים 1–11 והשקפים שלהם (<span dir="ltr">lecture-01.pdf</span>, <span dir="ltr">cpu-modes.pdf</span>, <span dir="ltr">lecture-02.pdf</span> עד <span dir="ltr">lecture-04.pdf</span>)</p>
+    <p class="source-tag">מקור: שאלות חדשות, מתוך פרקים 1–11 ו-15–17 והשקפים שלהם (<span dir="ltr">lecture-01.pdf</span>, <span dir="ltr">cpu-modes.pdf</span>, <span dir="ltr">lecture-02.pdf</span> עד <span dir="ltr">lecture-05.pdf</span>)</p>
   </section>
 
   <section class="lesson-block">
@@ -130,7 +130,33 @@ read(fd, buf, 50)  →  0,   f_pos = 100   (EOF)</code></pre>
   </section>
 
   <section class="lesson-block">
-    <h2>6. חלק ב׳: בדקו את עצמכם</h2>
+    <h2>6. חלק א׳, שאלה 5: מיקום בקובץ ומבני ה-kernel (הרצאה 5)</h2>
+    <ol>
+      <li>הקובץ <span dir="ltr">report.bin</span> בגודל 80 בתים נפתח זה עתה ב-<span dir="ltr">fd 3</span>, עם <span class="term" data-term="f-pos"><span dir="ltr">f_pos</span></span> = 0. התוכנית מריצה לפי הסדר: (א) <span dir="ltr"><code>lseek(3, 30, SEEK_SET)</code></span>; (ב) <span dir="ltr"><code>lseek(3, 20, SEEK_CUR)</code></span>; (ג) <span dir="ltr"><code>lseek(3, 0, SEEK_END)</code></span>. מה מחזירה כל קריאה, ומה <span dir="ltr">f_pos</span> אחריה? מה <span dir="ltr">i_size</span> בסוף, ואילו מהקריאות פונות לדיסק?</li>
+      <li>קובץ חדש וריק נפתח לכתיבה ב-<span dir="ltr">fd 3</span>. התוכנית מריצה <span dir="ltr"><code>lseek(3, 20480, SEEK_SET)</code></span> ואחריה <span dir="ltr"><code>write(3, "Q", 1)</code></span>. הבלוקים הלוגיים הם של 4KB (4,096 בתים). מה <span dir="ltr">i_size</span> בסוף? באיזה בלוק לוגי נמצא הבית <span dir="ltr">Q</span>? כמה בלוקים מוקצים בדיסק, ומה מחזירה קריאה מתוך החלק שלא נכתב?</li>
+      <li>לכל אחד מהבאים, כתבו אם הוא שייך לכל תהליך (<span dir="ltr">Per-Task</span>) או לכל המערכת (<span dir="ltr">Global</span>), ובאיזה מבנה הוא יושב: (א) התיקייה הנוכחית (<span dir="ltr">pwd</span>); (ב) המיקום הנוכחי בקובץ פתוח (<span dir="ltr">f_pos</span>); (ג) גודל הקובץ בבתים (<span dir="ltr">i_size</span>); (ד) המערך שממפה כל מספר מתאר לקובץ פתוח.</li>
+      <li>הקובץ <span dir="ltr">in.dat</span> בגודל 70 בתים מועתק בלולאה כמו ב-<span dir="ltr">my_cp_prog</span>, עם חוצץ של 32 בתים: <span dir="ltr"><code>while ((n = read(src, buf, 32)) &gt; 0) write(dst, buf, n);</code></span>. מה מחזירה כל <span dir="ltr">read</span>, מה <span dir="ltr">f_pos</span> של המקור אחריה, ובאילו גדלים נכתב ליעד? איזו השוואה גורמת ל-<span dir="ltr">read</span> האחרונה להחזיר 0?</li>
+    </ol>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong></div>
+        <div class="reveal-step"><strong>סעיף 1:</strong> <span dir="ltr">lseek</span> משנה רק את <span dir="ltr">f_pos</span> ומחזירה את המיקום החדש. (א) <span dir="ltr">SEEK_SET</span>: המיקום הוא ה-<span dir="ltr">offset</span> עצמו, 30. מחזירה 30. (ב) <span dir="ltr">SEEK_CUR</span>: <span dir="ltr">30 + 20 = 50</span>. מחזירה 50. (ג) <span dir="ltr">SEEK_END</span>: <span dir="ltr">i_size + 0 = 80</span>. מחזירה 80, גודל הקובץ, ו-<span dir="ltr">f_pos</span> נעשה 80. <span dir="ltr">i_size</span> נשאר 80, כי <span dir="ltr">lseek</span> לא משנה גודל. אף אחת מהשלוש לא פונה לדיסק: זו פעולת זיכרון בלבד (<span dir="ltr">Pure RAM Operation</span>) שמחליפה מספר אחד ב-<span dir="ltr">struct file</span>. לומדים בפרק <a href="17-lseek-dup2-and-metadata.html">lseek, dup2 ועוד</a>, בלוק 2.</div>
+        <div class="reveal-step"><strong>סעיף 2:</strong> <span dir="ltr">lseek</span> לבדה לא יצרה כלום: היא רק הזיזה את <span dir="ltr">f_pos</span> ל-20,480. ה-<span dir="ltr">write</span> שאחריה כתבה בית אחד במיקום הזה, ולכן <span dir="ltr">i_size = 20,480 + 1 = 20,481</span>. הבלוק הלוגי: <span dir="ltr">20,480 / 4,096 = 5</span>, כלומר הבית <span dir="ltr">Q</span> הוא הבית הראשון בבלוק לוגי 5 (בדיקה: <span dir="ltr">5 × 4,096 = 20,480</span>). בעץ ה-<span class="term" data-term="extent"><span dir="ltr">extents</span></span> ממופה רק בלוק 5; הבלוקים הלוגיים 0 עד 4 לא ממופים, והם החור. מוקצה בלוק אחד בלבד, למרות שהגודל הוא יותר מ-20KB. קריאה מתוך החור מחזירה אפסים, בלי אף בלוק בדיסק. זה <span class="term" data-term="sparse-file">קובץ דליל</span>: הגודל (<span dir="ltr">i_size</span>) והמקום התפוס בדיסק הם שני דברים שונים. לומדים בפרק <a href="17-lseek-dup2-and-metadata.html">lseek, dup2 ועוד</a>, בלוק 4.</div>
+        <div class="reveal-step"><strong>סעיף 3:</strong> השאלה לכל פריט היא אם הערך שונה מתהליך לתהליך, או משותף. (א) <span dir="ltr">pwd</span>: לכל תהליך, ב-<span dir="ltr">struct fs_struct</span> (<span dir="ltr">task_struct->fs</span>); לכן לכל תהליך תיקייה נוכחית משלו. (ב) <span dir="ltr">f_pos</span>: לכל המערכת, ב-<span dir="ltr">struct file</span> בטבלת הקבצים הפתוחים. הוא שייך לפתיחה מסוימת, ולכן שתי <span dir="ltr">open</span> של אותו קובץ נותנות שני מיקומים. (ג) <span dir="ltr">i_size</span>: לכל המערכת, ב-<span dir="ltr">struct inode</span> במטמון ה-inodes. הוא שייך לקובץ ולא לפתיחה: יש <span dir="ltr">inode</span> אחד בזיכרון לכל קובץ פעיל. (ד) המערך <span dir="ltr">fd[]</span>: לכל תהליך, ב-<span dir="ltr">struct files_struct</span> (דרך ה-<span dir="ltr">fdtable</span>), ולכן לכל תהליך טבלת מתארים משלו. לומדים בפרק <a href="15-kernel-memory-structures.html">מבני ה-kernel בזיכרון</a>, בלוקים 3, 4, 5, 6 ו-8.</div>
+        <div class="reveal-step"><strong>סעיף 4:</strong> <span dir="ltr">read</span> מחזירה עד 32 בתים ומקדמת את <span dir="ltr">f_pos</span>; כשנשארו פחות מ-32, היא מחזירה את מה שנשאר (קריאה קצרה).
+<pre><code>read #1  →  32,  f_pos = 32   write(dst, buf, 32)
+read #2  →  32,  f_pos = 64   write(dst, buf, 32)
+read #3  →   6,  f_pos = 70   write(dst, buf, 6)    (70 − 64 = 6)
+read #4  →   0,  f_pos = 70   אין write</code></pre>
+          בדיקה: <span dir="ltr">32 + 32 + 6 = 70</span>, בדיוק גודל המקור. ב-<span dir="ltr">read</span> הרביעית ה-<span dir="ltr">kernel</span> משווה בין <span dir="ltr">f_pos = 70</span> (ברשומת הקובץ הפתוח) לבין <span dir="ltr">i_size = 70</span> (ב-<span dir="ltr">inode</span>): <span dir="ltr">f_pos &gt;= i_size</span>, ולכן אין בתים זמינים. סוף קובץ הוא תנאי שה-<span dir="ltr">kernel</span> מזהה, לא בית מיוחד ששמור בדיסק. לומדים בפרק <a href="16-copy-program-trace.html">מעקב: my_cp_prog</a>, בלוקים 9 ו-10.</div>
+        <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 5–8, 11, 17–18, 20; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 11</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. חלק ב׳: בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">תוכנית במצב משתמש רוצה לכבות את המחשב, ומבצעת בעצמה את ההוראה <span dir="ltr">HALT</span>. מה יקרה?</p>
@@ -207,7 +233,27 @@ read(fd, buf, 50)  →  0,   f_pos = 100   (EOF)</code></pre>
         <li><button data-feedback="/init הוא אמנם התהליך הראשון, אבל גם הוא רץ במרחב המשתמש. להיות ראשון לא נותן הרשאות גרעין.">המתקין רץ במצב גרעין, כי /init הפעיל אותו</button></li>
       </ul>
     </div>
-    <p class="source-tag">מקור: <span dir="ltr">cpu-modes.pdf</span>, עמ׳ 2, 7, 10; <span dir="ltr">lecture-03.pdf</span>, עמ׳ 3, 5–7, 11, 13, 16; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 4, 11</p>
+
+    <div class="quiz">
+      <p class="quiz-q">הקובץ <span dir="ltr">data.bin</span> בגודל 100 בתים נפתח זה עתה, ואין אף דף שלו במטמון הדפים. התוכנית קוראת בית אחד עם <span dir="ltr">read(fd, buf, 1)</span>, ואחר כך עוד בית אחד עם <span dir="ltr">read(fd, buf, 1)</span>. כמה בלוקים של 4KB נקראים מה-SSD בשתי הקריאות יחד?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הקריאה השנייה נענית מהמטמון. הראשונה הביאה בלוק שלם של 4,096 בתים, ושם כל 100 הבתים של הקובץ. פגיעה במטמון הדפים לא פונה ל-SSD (פרק 16).">שניים, אחד לכל קריאה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הקריאה הראשונה מחטיאה במטמון ומביאה בלוק שלם של 4,096 בתים, אף שהתבקש בית אחד. כל הקובץ כבר בזיכרון, ולכן הקריאה השנייה היא פגיעה במטמון הדפים, בלי גישה ל-SSD (פרק 16).">אחד: הקריאה הראשונה מחטיאה ומביאה בלוק שלם, והשנייה פוגעת במטמון</button></li>
+        <li><button data-feedback="דף שאינו במטמון חייב להגיע מהדיסק, ובגודל של בלוק שלם. גודל הבקשה של התוכנית לא קובע את זה.">אפס, כי בית אחד קטן מדי כדי לפנות לדיסק</button></li>
+        <li><button data-feedback="ה-SSD נקרא בבלוקים של 4KB, לא בית אחרי בית. בלוק אחד מחזיק את כל 100 הבתים.">מאה, בלוק אחד לכל בית בקובץ</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">תוכנית צריכה לדעת את הגודל של קובץ גדול, בלי לפתוח אותו ובלי לקרוא את התוכן שלו. איזו קריאת מערכת מתאימה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="read לא מתאימה: היא דורשת מתאר פתוח, וספירת הבתים עד שהיא מחזירה 0 קוראת את כל הקובץ.">לולאה של read עד שהיא מחזירה 0, וספירת הבתים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי טבלת הסיכום, stat ממלאת struct stat, כולל st_size, מתוך ה-inode, בלי לפתוח את הקובץ ובלי לקרוא את הנתונים (פרק 17).">stat, שממלאת את st_size מתוך ה-inode</button></li>
+        <li><button data-feedback="lseek(fd, 0, SEEK_END) אמנם מחזירה את הגודל, אבל היא דורשת מתאר פתוח, כלומר open קודם. השאלה מבקשת בלי לפתוח.">lseek עם SEEK_END</button></li>
+        <li><button data-feedback="fsync מוציאה לדיסק נתונים שכבר נכתבו. היא לא מחזירה את גודל הקובץ.">fsync</button></li>
+      </ul>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">cpu-modes.pdf</span>, עמ׳ 2, 7, 10; <span dir="ltr">lecture-03.pdf</span>, עמ׳ 3, 5–7, 11, 13, 16; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 4, 11; <span dir="ltr">lecture-05.pdf</span>, עמ׳ 8, 15, 17, 22</p>
   </section>
 
 </main>

@@ -85,14 +85,14 @@ window.COURSE = {
       title: 'מבחני תרגול',
       modules: [
         { id: '12-mock-exam-easy', title: 'מבחן תרגול: רמה קלה', short: 'מבחן תרגול: קל',
-          desc: 'מבחן תרגול שנכתב לאתר מתוך פרקים 1–11: רעיון אחד על מקרה קטן בכל סעיף, עם פתרונות מאחורי כפתור', minutes: 60,
-          sources: ['lecture-01.pdf', 'cpu-modes.pdf', 'lecture-02.pdf', 'lecture-03.pdf', 'lecture-04.pdf'] },
+          desc: 'מבחן תרגול שנכתב לאתר מתוך פרקים 1–11 ו-15–17: רעיון אחד על מקרה קטן בכל סעיף, עם פתרונות מאחורי כפתור', minutes: 73,
+          sources: ['lecture-01.pdf', 'cpu-modes.pdf', 'lecture-02.pdf', 'lecture-03.pdf', 'lecture-04.pdf', 'lecture-05.pdf'] },
         { id: '13-mock-exam-medium', title: 'מבחן תרגול: רמה בינונית', short: 'מבחן תרגול: בינוני',
-          desc: 'מבחן תרגול שנכתב לאתר מתוך פרקים 1–11: חישובים ומעקב אחרי מצב בכמה צעדים, עם פתרונות מאחורי כפתור', minutes: 90,
-          sources: ['lecture-01.pdf', 'cpu-modes.pdf', 'lecture-02.pdf', 'lecture-03.pdf', 'lecture-04.pdf'] },
+          desc: 'מבחן תרגול שנכתב לאתר מתוך פרקים 1–11 ו-15–17: חישובים ומעקב אחרי מצב בכמה צעדים, עם פתרונות מאחורי כפתור', minutes: 109,
+          sources: ['lecture-01.pdf', 'cpu-modes.pdf', 'lecture-02.pdf', 'lecture-03.pdf', 'lecture-04.pdf', 'lecture-05.pdf'] },
         { id: '14-mock-exam-hard', title: 'מבחן תרגול: רמה קשה', short: 'מבחן תרגול: קשה',
-          desc: 'מבחן תרגול שנכתב לאתר מתוך פרקים 1–11: תרחישים שעוברים דרך כמה פרקים, עם פתרונות מאחורי כפתור', minutes: 120,
-          sources: ['cpu-modes.pdf', 'lecture-02.pdf', 'lecture-03.pdf', 'lecture-04.pdf'] }
+          desc: 'מבחן תרגול שנכתב לאתר מתוך פרקים 1–11 ו-15–17: תרחישים שעוברים דרך כמה פרקים, עם פתרונות מאחורי כפתור', minutes: 150,
+          sources: ['cpu-modes.pdf', 'lecture-02.pdf', 'lecture-03.pdf', 'lecture-04.pdf', 'lecture-05.pdf'] }
       ]
     },
     {

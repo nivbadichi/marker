@@ -16,18 +16,18 @@
     <h2>1. לפני שמתחילים</h2>
     <p>
       זה מבחן תרגול שנכתב לאתר. הקורס עוד לא פרסם מבחן לדוגמה ולא פרסם את מבנה הבחינה, ולכן המבנה כאן הוא של האתר בלבד.
-      השאלות בנויות רק מהפרקים שכבר הוצגו בהרצאות: מפרק 1 ועד הפרק האחרון שהוצג עד עכשיו, <a href="11-stdio-and-fork.html">FILE* מול fd, ומה קורה לקבצים ב-fork</a> (פרק 11, הרצאה 4).
+      השאלות בנויות רק מהפרקים שכבר הוצגו בהרצאות: מפרק 1 ועד הפרק האחרון שהוצג עד עכשיו, <a href="17-lseek-dup2-and-metadata.html">lseek וקבצים דלילים, dup2, ועוד קריאות מערכת</a> (פרק 17, הרצאה 5).
       כשיתווספו הרצאות, יתווספו גם שאלות.
     </p>
     <p>
       הרמה בינונית: פחות "מה זה", יותר "למה", "מה ההבדל" ו"חשבו". יש כאן חישובים קטנים בשיטות של השקפים: קבוצות בלוקים ו-<span dir="ltr">inodes</span> ב-<span dir="ltr">EXT4</span>,
-      <span dir="ltr">extents</span>, מיקום בקובץ אחרי כמה קריאות, ומספר המעברים ל-<span dir="ltr">Ring 0</span> עם חוצץ ובלעדיו.
+      <span dir="ltr">extents</span>, מיקום בקובץ אחרי כמה קריאות (גם עם <span dir="ltr">lseek</span> ו-<span dir="ltr">dup2</span>), ומספר המעברים ל-<span dir="ltr">Ring 0</span> עם חוצץ ובלעדיו.
     </p>
     <table>
       <thead><tr><th>חלק</th><th>מה עושים</th><th>זמן מומלץ</th></tr></thead>
       <tbody>
-        <tr><td>חלק א׳: שאלות פתוחות</td><td>4 שאלות, בכל אחת 4 סעיפים. עונים על כולן, ומראים את דרך החישוב</td><td>75 דקות</td></tr>
-        <tr><td>חלק ב׳: בדקו את עצמכם</td><td>8 שאלות אמריקאיות, עם הסבר מיד אחרי הבחירה</td><td>15 דקות</td></tr>
+        <tr><td>חלק א׳: שאלות פתוחות</td><td>5 שאלות, בכל אחת 4 סעיפים. עונים על כולן, ומראים את דרך החישוב</td><td>90 דקות</td></tr>
+        <tr><td>חלק ב׳: בדקו את עצמכם</td><td>10 שאלות אמריקאיות, עם הסבר מיד אחרי הבחירה</td><td>19 דקות</td></tr>
       </tbody>
     </table>
     <p>הזמן הוא הצעה של האתר, לא זמן הבחינה של הקורס. מספיק דף, עט ומחשבון.</p>
@@ -37,7 +37,7 @@
     <aside class="callout callout-note">
       <p>הפתרונות נכתבו לאתר, רק מתוך העובדות שבשקפים. הם לא פתרונות של המרצה. אם כאן היה קשה מדי, התחילו מ<a href="12-mock-exam-easy.html">המבחן הקל</a>; אם היה קל, עברו ל<a href="14-mock-exam-hard.html">מבחן הקשה</a>.</p>
     </aside>
-    <p class="source-tag">מקור: שאלות חדשות, מתוך פרקים 1–11 והשקפים שלהם (<span dir="ltr">lecture-01.pdf</span>, <span dir="ltr">cpu-modes.pdf</span>, <span dir="ltr">lecture-02.pdf</span> עד <span dir="ltr">lecture-04.pdf</span>)</p>
+    <p class="source-tag">מקור: שאלות חדשות, מתוך פרקים 1–11 ו-15–17 והשקפים שלהם (<span dir="ltr">lecture-01.pdf</span>, <span dir="ltr">cpu-modes.pdf</span>, <span dir="ltr">lecture-02.pdf</span> עד <span dir="ltr">lecture-05.pdf</span>)</p>
   </section>
 
   <section class="lesson-block">
@@ -171,7 +171,66 @@ read(3, buf, 40)  →  30,  רשומה א: f_pos = 50   (נשארו רק 50 − 
   </section>
 
   <section class="lesson-block">
-    <h2>6. חלק ב׳: בדקו את עצמכם</h2>
+    <h2>6. חלק א׳, שאלה 5: מעקב אחרי העתקה עם lseek ו-dup2</h2>
+    <p>
+      תהליך חדש, שפתוחים אצלו רק 0, 1 ו-2, מריץ את הרצף הבא. הקובץ <span dir="ltr">in.dat</span> קיים, בגודל 90 בתים, וכל תוכנו בבלוק לוגי אחד; אין שום דף שלו במטמון הדפים, ואין <span dir="ltr">inode</span> שלו במטמון ה-inodes.
+      הקובץ <span dir="ltr">out.dat</span> לא קיים. כל מאגר גדול מספיק.
+    </p>
+<pre><code>int s = open("in.dat", O_RDONLY);                            /* (1)  */
+int d = open("out.dat", O_WRONLY | O_CREAT | O_TRUNC, 0644); /* (2)  */
+dup2(d, 1);                                                  /* (3)  */
+read(s, buf, 40);                                            /* (4)  */
+write(1, buf, 40);                                           /* (5)  */
+lseek(s, 10, SEEK_SET);                                      /* (6)  */
+read(s, buf, 40);                                            /* (7)  */
+write(d, buf, 40);                                           /* (8)  */
+lseek(s, 0, SEEK_END);                                       /* (9)  */
+read(s, buf, 40);                                            /* (10) */
+close(d);                                                    /* (11) */
+write(1, "ZZ", 2);                                           /* (12) */
+close(1);                                                    /* (13) */</code></pre>
+    <ol>
+      <li>תארו את המצב מיד אחרי שורה (3): אילו מתארים מצביעים על אילו רשומות בטבלת הקבצים הפתוחים, ומה <span dir="ltr">f_pos</span> ו-<span class="term" data-term="f-count"><span dir="ltr">f_count</span></span> של כל רשומה.</li>
+      <li>בנו טבלה לשורות (4) עד (10): מה מחזירה כל שורה, מה <span dir="ltr">f_pos</span> של <span dir="ltr">in.dat</span> ושל <span dir="ltr">out.dat</span> אחריה, ומה <span dir="ltr">i_size</span> של <span dir="ltr">out.dat</span>.</li>
+      <li>מה קורה ל-<span dir="ltr">f_count</span> ולרשומה של <span dir="ltr">out.dat</span> בשורות (11) ו-(13), ולמה שורה (12) מצליחה? מה התוכן והגודל הסופיים של <span dir="ltr">out.dat</span>, ולמה שורה (8) לא כתבה מהבית 0?</li>
+      <li>אילו מהשורות (1) עד (10) פונות לדיסק? מה משתנה בדיסק בשורה (2), כמה בלוקי נתונים נקראים מה-SSD ב-(4) עד (10), והאם נכתב בית של <span dir="ltr">out.dat</span> לבלוק נתונים בדיסק עד שורה (10)?</li>
+    </ol>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong></div>
+        <div class="reveal-step"><strong>סעיף 1:</strong> <span dir="ltr">open</span> מחזירה את ה-<span dir="ltr">fd</span> הפנוי הנמוך ביותר: <span dir="ltr">s = 3</span> ו-<span dir="ltr">d = 4</span>. <span dir="ltr">dup2(d, 1)</span> סוגרת קודם את <span dir="ltr">fd 1</span> הישן (המסוף), ואז מעתיקה אליו את המצביע של <span dir="ltr">fd 4</span>.
+<table>
+  <thead><tr><th>מתאר</th><th>רשומה</th><th><span dir="ltr">f_pos</span></th><th><span dir="ltr">f_count</span></th></tr></thead>
+  <tbody>
+    <tr><td><span dir="ltr">fd 3</span></td><td>של <span dir="ltr">in.dat</span> (<span dir="ltr">O_RDONLY</span>)</td><td>0</td><td>1</td></tr>
+    <tr><td><span dir="ltr">fd 4</span> ו-<span dir="ltr">fd 1</span></td><td>של <span dir="ltr">out.dat</span> (<span dir="ltr">O_WRONLY</span>), רשומה אחת משותפת</td><td>0</td><td>2</td></tr>
+  </tbody>
+</table>
+          שני המתארים <span dir="ltr">fd 1</span> ו-<span dir="ltr">fd 4</span> חולקים את אותו <span dir="ltr">f_pos</span>. לומדים בפרקים <a href="17-lseek-dup2-and-metadata.html">lseek, dup2 ועוד</a> (בלוק 5) ו-<a href="15-kernel-memory-structures.html">מבני ה-kernel בזיכרון</a> (בלוק 5).</div>
+        <div class="reveal-step"><strong>סעיף 2:</strong> <span dir="ltr">read</span> ו-<span dir="ltr">write</span> מקדמות את <span dir="ltr">f_pos</span>; <span dir="ltr">lseek</span> מחזירה את המיקום החדש; <span dir="ltr">write</span> מעדכנת את <span dir="ltr">i_size</span>. הרשומה של <span dir="ltr">out.dat</span> משותפת ל-<span dir="ltr">fd 1</span> ול-<span dir="ltr">fd 4</span>.
+<table>
+  <thead><tr><th>שורה</th><th>מחזירה</th><th><span dir="ltr">f_pos</span> של <span dir="ltr">in.dat</span></th><th><span dir="ltr">f_pos</span> של <span dir="ltr">out.dat</span></th><th><span dir="ltr">i_size</span> של <span dir="ltr">out.dat</span></th></tr></thead>
+  <tbody>
+    <tr><td>(4) <span dir="ltr">read</span> 40</td><td>40 (בתים 0..39)</td><td>40</td><td>0</td><td>0</td></tr>
+    <tr><td>(5) <span dir="ltr">write</span> 40</td><td>40</td><td>40</td><td>40</td><td>40</td></tr>
+    <tr><td>(6) <span dir="ltr">lseek</span> SET 10</td><td>10</td><td>10</td><td>40</td><td>40</td></tr>
+    <tr><td>(7) <span dir="ltr">read</span> 40</td><td>40 (בתים 10..49)</td><td>50</td><td>40</td><td>40</td></tr>
+    <tr><td>(8) <span dir="ltr">write</span> 40</td><td>40</td><td>50</td><td>80</td><td>80</td></tr>
+    <tr><td>(9) <span dir="ltr">lseek</span> END 0</td><td>90 (<span dir="ltr">i_size + 0</span>)</td><td>90</td><td>80</td><td>80</td></tr>
+    <tr><td>(10) <span dir="ltr">read</span> 40</td><td>0 (<span dir="ltr">EOF</span>: <span dir="ltr">90 &gt;= 90</span>)</td><td>90</td><td>80</td><td>80</td></tr>
+  </tbody>
+</table>
+          שורה (7): מהמיקום 10 נשארו 80 בתים, יותר מ-40, ולכן הקריאה מלאה. בדיקה בדרך שנייה ל-<span dir="ltr">f_pos</span> של <span dir="ltr">out.dat</span>: שתי כתיבות של 40 בתים הן <span dir="ltr">40 + 40 = 80</span>. לומדים בפרקים <a href="17-lseek-dup2-and-metadata.html">lseek, dup2 ועוד</a> (בלוק 2) ו-<a href="16-copy-program-trace.html">מעקב: my_cp_prog</a> (בלוקים 8 ו-10).</div>
+        <div class="reveal-step"><strong>סעיף 3:</strong> שורה (11): <span dir="ltr">close(d)</span> מנקה את <span dir="ltr">fd 4</span> ומוריד את <span dir="ltr">f_count</span> של הרשומה של <span dir="ltr">out.dat</span> מ-2 ל-1; הרשומה נשארת, כי <span dir="ltr">fd 1</span> עדיין מצביע עליה. לכן שורה (12) מצליחה: היא כותבת מ-<span dir="ltr">f_pos = 80</span> ומסיימת ב-82, וגם <span dir="ltr">i_size = 82</span>. שורה (13): <span dir="ltr">close(1)</span> מוריד את <span dir="ltr">f_count</span> מ-1 ל-0, והרשומה משתחררת. התוכן הסופי של <span dir="ltr">out.dat</span>: בתים 0..39 הם בתים 0..39 של <span dir="ltr">in.dat</span>; בתים 40..79 הם בתים 10..49 של <span dir="ltr">in.dat</span>; בתים 80..81 הם <span dir="ltr">ZZ</span>. הגודל: <span dir="ltr">40 + 40 + 2 = 82</span>. שורה (8) כתבה מהמיקום 40 ולא מ-0, כי היא כתבה דרך <span dir="ltr">fd 4</span> ושורה (5) דרך <span dir="ltr">fd 1</span>, ושני המתארים חולקים רשומה אחת עם <span dir="ltr">f_pos</span> אחד: אחרי הכתיבה הראשונה הוא כבר היה 40. לומדים בפרקים <a href="17-lseek-dup2-and-metadata.html">lseek, dup2 ועוד</a> (בלוקים 5 ו-6) ו-<a href="15-kernel-memory-structures.html">מבני ה-kernel בזיכרון</a> (בלוק 6).</div>
+        <div class="reveal-step"><strong>סעיף 4:</strong> שורה (1): נקראים מהדיסק בלוק התיקייה (כדי למצוא את השם) וה-<span dir="ltr">inode</span> של <span dir="ltr">in.dat</span>; בלוק הנתונים לא. שורה (2), <span dir="ltr">O_CREAT</span> על קובץ חדש: ארבעה שינויים בדיסק: ביט ב-<span class="term" data-term="bitmap">מפת הביטים</span> של ה-inodes עובר מ-0 ל-1, ה-<span dir="ltr">inode</span> החדש מאותחל בטבלת ה-inodes (<span dir="ltr">i_size = 0</span>, בלי בלוקי נתונים), נוספת רשומת תיקייה, והשינויים נרשמים ביומן <span dir="ltr">jbd2</span>. שורה (3): זיכרון בלבד. שורה (4) היא היחידה בין (4) ל-(10) שקוראת נתונים מה-SSD: זו החטאה במטמון הדפים, והבלוק של 4,096 בתים מובא אל המטמון, ומאותו רגע כל 90 הבתים בזיכרון. שורה (7) פגיעה במטמון, ושורה (10) לא צריכה דיסק בכלל. שורות (6) ו-(9) הן <span dir="ltr">lseek</span>: זיכרון בלבד. שורות (5) ו-(8) מעתיקות ל<span class="term" data-term="dirty-page">דף מלוכלך</span> במטמון הדפים של <span dir="ltr">out.dat</span>, וה-<span dir="ltr">kernel</span> רק משריין בלוק בזיכרון (<span class="term" data-term="delayed-allocation"><span dir="ltr">delayed allocation</span></span>). לכן ב-(4) עד (10) נקרא בלוק נתונים אחד, ושום בית של <span dir="ltr">out.dat</span> לא נכתב לבלוק נתונים בדיסק עד שורה (10). את הכתיבה לדיסק מציגים השקפים תחת ה-<span dir="ltr">close</span>, ומציינים <span class="term" data-term="writeback"><span dir="ltr">writeback</span></span> או <span dir="ltr">fsync()</span>, בלי לקבוע מועד מדויק. לומדים בפרק <a href="16-copy-program-trace.html">מעקב: my_cp_prog</a>, בלוקים 5, 6, 7, 8, 9 ו-11.</div>
+        <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 7, 13–19, 20–21; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 11</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. חלק ב׳: בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">בבלוק של תיקייה יש שלוש רשומות ברצף: א (<span dir="ltr">rec_len = 12</span>), ב (<span dir="ltr">rec_len = 16</span>) ו-ג (<span dir="ltr">rec_len = 20</span>). מוחקים את ב. מה המצב אחרי המחיקה?</p>
@@ -247,7 +306,27 @@ read(3, buf, 40)  →  30,  רשומה א: f_pos = 50   (נשארו רק 50 − 
         <li><button data-feedback="page fault יישאר אותו מנגנון: ה-kernel תופס אותו ומביא דף חסר. מה שנשבר הוא מי מחליט על המיפוי.">דפים חסרים לא יגרמו יותר ל-<span dir="ltr">page fault</span></button></li>
       </ul>
     </div>
-    <p class="source-tag">מקור: <span dir="ltr">cpu-modes.pdf</span>, עמ׳ 19–20; <span dir="ltr">lecture-02.pdf</span>, עמ׳ 8; <span dir="ltr">lecture-03.pdf</span>, עמ׳ 2, 6–8, 13; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 3, 6, 11–12, 14</p>
+
+    <div class="quiz">
+      <p class="quiz-q">שני תהליכים רצים: ה-<span dir="ltr">pwd</span> של א הוא <span dir="ltr">/home/itzhak/ex1</span> וה-<span dir="ltr">pwd</span> של ב הוא <span dir="ltr">/home/itzhak/ex2</span>. בכל אחת מהתיקיות יש קובץ בשם <span dir="ltr">data.txt</span>, ושני הקבצים שונים זה מזה. כל תהליך מריץ <span dir="ltr">open("data.txt", O_RDONLY)</span>. מה נכון?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="שם זהה לא אומר קובץ זהה. נתיב יחסי מתחיל ב-fs-&gt;pwd של התהליך הקורא, ולכל תהליך pwd משלו, ולכן הפענוח מגיע לשני קבצים שונים (פרק 15).">שני התהליכים פותחים אותו קובץ, כי השם זהה: יש inode אחד ו-struct file אחת</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הפענוח של נתיב יחסי מתחיל ב-pwd של התהליך, ולכל תהליך fs_struct משלו. כל אחד מגיע לקובץ אחר, ולכן יש שני inodes במטמון ושתי struct file, אחת לכל open (פרק 15).">כל תהליך פותח קובץ אחר: הפענוח מתחיל ב-<span dir="ltr">pwd</span> של התהליך, ויש שני <span dir="ltr">inodes</span> ושתי <span dir="ltr">struct file</span></button></li>
+        <li><button data-feedback="רק נתיב מוחלט, שמתחיל ב-/, מתחיל משורש המערכת (inode 2). נתיב יחסי מתחיל ב-pwd של התהליך.">שני התהליכים פותחים אותו קובץ, כי נתיב יחסי מתחיל תמיד בשורש המערכת</button></li>
+        <li><button data-feedback="אין איסור כזה. כמה תהליכים יכולים לפתוח קובץ בשם זהה, ואפילו לאותו קובץ כל open יוצרת struct file משלה. וגם המתארים נלקחים מטבלה משלו של כל תהליך.">הפתיחה של ב נכשלת, כי השם <span dir="ltr">data.txt</span> כבר פתוח אצל א</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">תהליך חדש (0, 1 ו-2 פתוחים) מריץ לפי הסדר: <span dir="ltr">a = open("a.txt", O_WRONLY | O_CREAT, 0644)</span>; <span dir="ltr">dup2(a, 1)</span>; <span dir="ltr">close(a)</span>; <span dir="ltr">b = open("b.txt", O_WRONLY | O_CREAT, 0644)</span>; <span dir="ltr">write(1, "hi", 2)</span>. איזה מתאר מקבל <span dir="ltr">b</span>, ולאן הולכים שני הבתים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ה-kernel לא ממשיך אחרי האחרון. המקום 3 התפנה ב-close(a), ו-open מקבלת את המתאר הפנוי הנמוך ביותר.">4, ולקובץ <span dir="ltr">a.txt</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. a היה 3, close(a) פינה אותו, ו-open מקבלת את הפנוי הנמוך ביותר, 3. fd 1 עדיין מצביע על הרשומה של a.txt (f_count ירד מ-2 ל-1 ולא ל-0), ולכן hi נכתב ל-a.txt (פרקים 15 ו-17).">3, ו-<span dir="ltr">hi</span> נכתב ל-<span dir="ltr">a.txt</span></button></li>
+        <li><button data-feedback="fd 1 הופנה ל-a.txt על ידי dup2, ו-open של b לא משנה אותו. הכתיבה ל-fd 1 ממשיכה לרשומה של a.txt.">3, ו-<span dir="ltr">hi</span> נכתב ל-<span dir="ltr">b.txt</span></button></li>
+        <li><button data-feedback="dup2 סגרה את fd 1 הישן, והצביעה אותו על a.txt. הפלט כבר לא הולך למסוף, וה-close(a) לא החזיר אותו.">3, ו-<span dir="ltr">hi</span> מוצג במסוף</button></li>
+      </ul>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">cpu-modes.pdf</span>, עמ׳ 19–20; <span dir="ltr">lecture-02.pdf</span>, עמ׳ 8; <span dir="ltr">lecture-03.pdf</span>, עמ׳ 2, 6–8, 13; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 3, 6, 11–12, 14; <span dir="ltr">lecture-05.pdf</span>, עמ׳ 5–6, 8, 21</p>
   </section>
 
 </main>
