@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TCP/IP וכתובות IPv4 ו-IPv6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="07-tcp-ip-and-addresses">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: מכתבים קטנים עם כתובת</h2>
+    <p>
+      לפני שבונים רשת בענן, צריך להבין איך מידע עובר ברשת בכלל. הרצאה 2 מתחילה כאן:
+      רשת מחלקת את המידע ל<span class="term" data-term="packet">חבילות</span> (<span dir="ltr">packets</span>), וכל חבילה צריכה כתובת כדי להגיע ליעד.
+      את הכללים שמסדירים את החילוף הזה קוראים <span class="term" data-term="protocol">פרוטוקול תקשורת</span> (<span dir="ltr">Communication Protocol</span>). בלשון השקף: פרוטוקול = שפה.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L2.pdf</span>, עמ׳ 9–11</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. TCP ו-IP: שני תפקידים</h2>
+    <p><span class="term" data-term="tcp-ip"><span dir="ltr">TCP/IP</span></span> הוא צמד פרוטוקולים נפוץ שמגדיר איך מידע מוחלף באינטרנט. לכל אחד תפקיד אחר:</p>
+    <table>
+      <thead><tr><th>הפרוטוקול</th><th>מה הוא מגדיר</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">TCP (Transmission Control Protocol)</span></td><td>איך אפליקציות יוצרות ערוצי תקשורת על פני רשת</td></tr>
+        <tr><td><span dir="ltr">IP (Internet Protocol)</span></td><td>איך לתת כתובת לכל חבילה ואיך לנתב אותה</td></tr>
+      </tbody>
+    </table>
+    <p>
+      בתרשים הדוגמה בשקף, שני טלפונים מתקשרים דרך נתב. <span dir="ltr">IP</span> מופיע על כל קטע בדרך (טלפון–נתב, נתב–טלפון), ו-<span dir="ltr">TCP</span> מופיע פעם אחת, מקצה לקצה.
+      כלומר, <span dir="ltr">IP</span> דואג שכל חבילה תעבור עוד צעד בדרך, ו-<span dir="ltr">TCP</span> דואג לערוץ בין שתי האפליקציות שבקצוות.
+    </p>
+    <p>
+      עוד פרט מהשקפים: ביחד, חבילת הפרוטוקולים <span dir="ltr">TCP/IP</span> מסווגת כ<span class="term" data-term="stateless">חסרת מצב</span> (<span dir="ltr">stateless</span>).
+      כל בקשה של לקוח נחשבת חדשה, כי היא לא קשורה לבקשות הקודמות.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L2.pdf</span>, עמ׳ 9, 12–13</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. כתובת IP וכתובת IPv4</h2>
+    <p>
+      כל מכשיר מחובר מקבל <span class="term" data-term="ip-address">כתובת <span dir="ltr">IP</span></span>, מזהה ייחודי בתוך הרשת.
+      אם יותר ממכשיר אחד באותה רשת מקבל את אותה כתובת, זו <span class="term" data-term="ip-conflict">התנגשות כתובות</span> (<span dir="ltr">IP Conflict</span>).
+    </p>
+    <p>
+      הכתובת המסורתית, <span class="term" data-term="ipv4"><span dir="ltr">IPv4</span></span>, היא מספר של 32 ביטים, כלומר 4 בתים.
+      כותבים אותה כארבעה מספרים עשרוניים מופרדים בנקודות, וכל מספר הוא בית אחד (8 ביטים). הדוגמה בשקף:
+    </p>
+    <table>
+      <thead><tr><th>עשרוני</th><th><span dir="ltr">77</span></th><th><span dir="ltr">139</span></th><th><span dir="ltr">104</span></th><th><span dir="ltr">14</span></th></tr></thead>
+      <tbody>
+        <tr><td>בינארי</td><td><span dir="ltr">01001101</span></td><td><span dir="ltr">10001011</span></td><td><span dir="ltr">01101000</span></td><td><span dir="ltr">00001110</span></td></tr>
+      </tbody>
+    </table>
+    <p>ביחד: <span dir="ltr">01001101.10001011.01101000.00001110</span>, ‏32 ביטים = 4 בתים.</p>
+
+    <figure class="viz-wrap">
+      <div class="viz" data-viz="07-ipv4-binary"></div>
+      <figcaption>הקלידו כתובת ותראו כל בית בבינארי. הזיזו את ה-<span dir="ltr">prefix</span> ותראו כמה ביטים נשארים, וכמה כתובות זה נותן לפי <span dir="ltr">2^(32 − prefix)</span>. החלק המסומן הוא הביטים שה-<span dir="ltr">prefix</span> קובע · <span dir="ltr">cloud-computing-2027-L2.pdf</span>, עמ׳ 16, 19</figcaption>
+    </figure>
+
+    <p><strong>תרגיל:</strong> המירו את <span dir="ltr">172.16.5.200</span> לבינארי.</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step">כל בית מומר לבד, ל-8 ביטים בדיוק (עם אפסים מובילים).</div>
+        <div class="reveal-step"><span dir="ltr">172 = 128 + 32 + 8 + 4</span> ← <span dir="ltr">10101100</span></div>
+        <div class="reveal-step"><span dir="ltr">16</span> ← <span dir="ltr">00010000</span> · <span dir="ltr">5 = 4 + 1</span> ← <span dir="ltr">00000101</span></div>
+        <div class="reveal-step"><span dir="ltr">200 = 128 + 64 + 8</span> ← <span dir="ltr">11001000</span></div>
+        <div class="reveal-step">ביחד: <span dir="ltr">10101100.00010000.00000101.11001000</span>. אפשר לבדוק בכלי שלמעלה.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L2.pdf</span>, עמ׳ 14–16</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. למה נגמרו כתובות IPv4</h2>
+    <p>החשבון בשקפים:</p>
+    <ul>
+      <li>32 ביטים נותנים <span dir="ltr">2<sup>32</sup> = 4,294,967,296</span> כתובות, כ-4.3 מיליארד.</li>
+      <li>בלוק <span dir="ltr">/8</span> שלם שמור לשימוש של המכונה עצמה (<span dir="ltr">host-local</span>): <span dir="ltr">2<sup>(32−8)</sup> = 16,777,216</span> כתובות. נשארות "רק" <span dir="ltr">4,294,967,296 − 16,777,216 = 4,278,190,080</span>.</li>
+      <li>לפי הערכה של איגוד התקשורת הבינלאומי (<span dir="ltr">ITU</span>) שמובאת בשקף, לכ-75% מאוכלוסיית העולם יש גישה לאינטרנט, ו-2.2 מיליארד אנשים עדיין לא מחוברים: <span dir="ltr">8,325,640,000 × 0.75 = 6,244,230,000</span>.</li>
+      <li>החשבון מראה שיש יותר אנשים מחוברים מכתובות. לפי השקף, מנובמבר 2019 אין יותר כתובות <span dir="ltr">IPv4</span> שלא הוקצו (<span dir="ltr">RIPE</span>).</li>
+    </ul>
+    <aside class="callout callout-key">
+      <p>הכלל שמאחורי החשבון: בלוק עם <span dir="ltr">prefix</span> של <span dir="ltr">/n</span> קובע את <span dir="ltr">n</span> הביטים הראשונים, ומשאיר <span dir="ltr">32 − n</span> ביטים חופשיים, כלומר <span dir="ltr">2<sup>(32−n)</sup></span> כתובות. השקף מחשב את זה על <span dir="ltr">/8</span>; אותו חשבון ממשיך בפרק <a href="08-subnets-and-private-addresses.html">רשתות משנה</a>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L2.pdf</span>, עמ׳ 18–19</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. IPv6: הפתרון</h2>
+    <p>
+      <span class="term" data-term="ipv6"><span dir="ltr">IPv6</span></span> הושק ב-1998, והומצא כדי לתת מספר כמעט בלתי מוגבל של כתובות ייחודיות. הכתובת שלו היא בת 128 ביטים.
+    </p>
+    <table>
+      <thead><tr><th></th><th><span dir="ltr">IPv4</span></th><th><span dir="ltr">IPv6</span></th></tr></thead>
+      <tbody>
+        <tr><td>גודל כתובת</td><td>32 ביטים</td><td>128 ביטים</td></tr>
+        <tr><td>כתיב</td><td>עשרוני עם נקודות, <span dir="ltr">77.139.104.14</span></td><td>הקסדצימלי, <span dir="ltr">2004:dd9::ff00:51:8829</span></td></tr>
+        <tr><td>מספר כתובות</td><td><span dir="ltr">2<sup>32</sup> = 4,294,967,296</span></td><td><span dir="ltr">2<sup>128</sup> = 340,282,366,920,938,463,374,607,431,768,211,456</span></td></tr>
+      </tbody>
+    </table>
+    <p>השקף שאחרי הטבלה מאתגר לקרוא את המספר הזה באנגלית בנשימה אחת: הוא מתחיל ב-"<span dir="ltr">three hundred forty undecillion</span>".</p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L2.pdf</span>, עמ׳ 21–23</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">מה הייצוג הבינארי של הבית <span dir="ltr">192</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. 192 = 128 + 64, ולכן שני הביטים העליונים דולקים: 11000000.">‏<span dir="ltr">11000000</span></button></li>
+        <li><button data-feedback="11 בבינארי הוא 3, לא 192. כל בית נכתב ב-8 ביטים בדיוק, והביטים העליונים שווים 128 ו-64.">‏<span dir="ltr">00000011</span></button></li>
+        <li><button data-feedback="10100000 הוא 128 + 32 = 160. כדי לקבל 192 צריך 128 + 64.">‏<span dir="ltr">10100000</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">כמה כתובות יש בבלוק <span dir="ltr">/20</span>, לפי אותו חשבון שהשקף עשה על <span dir="ltr">/8</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="2^20 הוא מספר הכתובות אם 20 ביטים חופשיים. אבל /20 קובע 20 ביטים ומשאיר 12.">‏<span dir="ltr">2<sup>20</sup> = 1,048,576</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. /20 קובע 20 ביטים מתוך 32, ונשארים 12 ביטים חופשיים: 2^(32−20) = 2^12 = 4,096.">‏<span dir="ltr">2<sup>(32−20)</sup> = 4,096</span></button></li>
+        <li><button data-feedback="20 הוא מספר הביטים הקבועים, לא מספר הכתובות. מספר הכתובות הוא 2 בחזקת מספר הביטים שנשארו.">‏20</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מנהל רשת נותן ידנית לשתי מדפסות באותה רשת את הכתובת <span dir="ltr">192.168.1.50</span>. מה הבעיה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="כתובת IP צריכה להיות ייחודית בתוך הרשת, לא בין רשתות שונות. כאן שתי המדפסות באותה רשת.">אין בעיה, כתובת צריכה להיות ייחודית רק באינטרנט כולו</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי השקף, כתובת IP היא מזהה ייחודי בתוך הרשת, ושני מכשירים באותה רשת עם אותה כתובת הם IP Conflict. הרשת לא יכולה לדעת לאיזו מדפסת שייכת חבילה.">התנגשות כתובות (<span dir="ltr">IP Conflict</span>): הרשת לא יודעת לאיזו מדפסת לשלוח</button></li>
+        <li><button data-feedback="ההבדל בין IPv4 ל-IPv6 לא קשור לכאן. הבעיה היא שתי כתובות זהות באותה רשת.">הכתובת לא חוקית כי היא לא <span dir="ltr">IPv6</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">שרת מקבל שתי בקשות ברצף מאותו לקוח. לפי הסיווג של <span dir="ltr">TCP/IP</span> בשקף כ-<span dir="ltr">stateless</span>, איך הבקשה השנייה נתפסת?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. חסר מצב פירושו שכל בקשה נחשבת חדשה, ולא קשורה לבקשות הקודמות.">כבקשה חדשה, שלא קשורה לבקשה הראשונה</button></li>
+        <li><button data-feedback="זה התיאור של המצב ההפוך, stateful. השקף מסווג את TCP/IP כ-stateless.">כהמשך של הבקשה הראשונה, כי היא מאותו לקוח</button></li>
+        <li><button data-feedback="אין בשקף שום דבר על דחיית בקשות. stateless רק אומר שכל בקשה עומדת בפני עצמה.">היא נדחית עד שהראשונה מסתיימת</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בתרשים הדוגמה, למה <span dir="ltr">IP</span> מופיע על כל קטע בדרך, ו-<span dir="ltr">TCP</span> מופיע רק פעם אחת מקצה לקצה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההפך: TCP הוא שמגדיר את ערוץ התקשורת בין האפליקציות, ו-IP מטפל בכתובת ובניתוב.">כי <span dir="ltr">TCP</span> מנתב חבילות, ו-<span dir="ltr">IP</span> מחבר בין אפליקציות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. IP מגדיר כתובת וניתוב לכל חבילה, ולכן הוא פועל בכל צעד בדרך (גם בנתב). TCP מגדיר ערוץ בין שתי אפליקציות, ולכן הוא קיים רק בין הקצוות.">כי <span dir="ltr">IP</span> מטפל בניתוב של כל חבילה בכל צעד, ו-<span dir="ltr">TCP</span> בערוץ שבין שתי האפליקציות</button></li>
+        <li><button data-feedback="אין בשקף שום דבר על מהירות. ההבדל הוא בתפקיד של כל פרוטוקול.">כי <span dir="ltr">IP</span> מהיר יותר מ-<span dir="ltr">TCP</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה ההבדל בין <span dir="ltr">IPv4</span> ל-<span dir="ltr">IPv6</span> שבאמת פותר את בעיית המחסור?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הכתיב ההקסדצימלי רק מקצר את הכתיבה. מה שמוסיף כתובות הוא מספר הביטים.">הכתיב ההקסדצימלי</button></li>
+        <li><button data-correct="true" data-feedback="נכון. כל ביט נוסף מכפיל את מספר הכתובות. 128 ביטים במקום 32 נותנים 2^128 כתובות במקום 2^32.">גודל הכתובת: 128 ביטים במקום 32</button></li>
+        <li><button data-feedback="השנה שבה IPv6 הושק לא משנה את מספר הכתובות. מה שקובע הוא מספר הביטים בכתובת.">ש-<span dir="ltr">IPv6</span> חדש יותר, משנת 1998</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+<script src="../viz/07-ipv4-binary.js" defer></script>
+</body>
+</html>

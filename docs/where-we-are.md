@@ -198,3 +198,17 @@
   The link-preview addresses on the home page and the four course maps, the README and CLAUDE.md point there.
   GitHub forwards the old repository address, but the old site address (github.io/study-map) no longer serves
   the site, so links shared before this date stop working.
+
+## Cloud Computing course: מחשוב ענן (2026-12-08)
+- 21 chapters from lectures 1-6 and the syllabus: four units of lecture topics (cloud basics, networking,
+  storage and compute, Linux), the student decks as their own unit (their numbers are the students' own),
+  the assignments as published (no solutions), and three practice exams (easy, medium, hard) written for
+  the site from chapters 1-13. Nine meetings still to come are `soon` chapters with the syllabus wording;
+  information security (meeting 4) stays `soon` until its slides reach the files.
+- The slides are view-only on Drive, so no slide files and no slide pictures are in the course; every
+  diagram is described in words, and page numbers are the Drive viewer's.
+- The owner's rule of 2026-12-08: no lecturer's personal name anywhere a reader sees ("המרצה" instead).
+  The course's lecturer field is empty, and the syllabus PDF (name and email on page 1) is kept off the
+  site, so the course has no materials list yet. The other courses still show a lecturer name on their
+  cards and course pages: open question for the owner.
+- One interactive example: an IPv4 address in binary with a prefix slider (chapter 7).

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>רשתות משנה, כתובות פרטיות ו-Loopback</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="08-subnets-and-private-addresses">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: לחלק רשת גדולה</h2>
+    <p>
+      בפרק הקודם התברר שכתובות <span dir="ltr">IPv4</span> מעטות. שני רעיונות בהרצאה 2 עוזרים להשתמש בהן בחוכמה:
+      לחלק רשת גדולה לרשתות קטנות (<span dir="ltr">Subnetting</span>), ולתת למכשירים שלא צריכים להיות חשופים לאינטרנט כתובות פרטיות, שאפשר לחזור עליהן בכל ארגון.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L2.pdf</span>, עמ׳ 24, 27</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. רשתות משנה ו-CIDR</h2>
+    <p>
+      לפי השקף, <span class="term" data-term="subnetting">חלוקה לרשתות משנה</span> (<span dir="ltr">Subnetting</span>) היא חלוקה של רשת גדולה לכמה רשתות קטנות.
+      אפשר לתאר רשת משנה בשתי דרכים: לפי מחלקות (<span dir="ltr">class A</span>, ‏<span dir="ltr">class B</span>), או בשיטת <span class="term" data-term="cidr"><span dir="ltr">CIDR</span></span> (<span dir="ltr">Classless Inter-Domain Routing</span>).
+    </p>
+    <p>
+      בכתיב <span dir="ltr">CIDR</span> כותבים כתובת ואחריה <span dir="ltr">/n</span>. כמו בחשבון על <span dir="ltr">/8</span> בפרק <a href="07-tcp-ip-and-addresses.html"><span dir="ltr">TCP/IP</span> וכתובות</a>, ה-<span dir="ltr">n</span> הוא מספר הביטים הקבועים, ומספר הכתובות בבלוק הוא <span dir="ltr">2<sup>(32−n)</sup></span>.
+      שתי דוגמאות מטבלת התכנון בהמשך הקורס:
+    </p>
+    <table>
+      <thead><tr><th>הבלוק</th><th>ביטים קבועים</th><th>ביטים חופשיים</th><th>מספר כתובות</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">10.1.0.0/16</span></td><td>16</td><td>16</td><td><span dir="ltr">2<sup>16</sup> = 65,536</span></td></tr>
+        <tr><td><span dir="ltr">10.1.1.0/24</span></td><td>24</td><td>8</td><td><span dir="ltr">2<sup>8</sup> = 256</span></td></tr>
+      </tbody>
+    </table>
+    <p>
+      שימו לב: <span dir="ltr">10.1.1.0/24</span> יושב כולו בתוך <span dir="ltr">10.1.0.0/16</span>, כי 16 הביטים הראשונים שלו (<span dir="ltr">10.1</span>) זהים. כך רשת גדולה מתחלקת לרשתות משנה.
+      השקף מפנה גם למחשבון רשתות משנה, כדי לבדוק את החשבון לבד.
+    </p>
+    <aside class="callout callout-exam">
+      <p>בשקף הסיום של הרצאה 1 המרצה כתב על <span dir="ltr">CIDR</span>: "<span dir="ltr">Master the calculation (not many know how-to!)</span>". חשבון מספר הכתובות לפי ה-<span dir="ltr">prefix</span> הוא מיומנות שכדאי לתרגל.</p>
+    </aside>
+
+    <p><strong>תרגיל:</strong> כמה רשתות <span dir="ltr">/24</span> נכנסות בתוך רשת <span dir="ltr">/16</span> אחת?</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step">ב-<span dir="ltr">/16</span> יש <span dir="ltr">2<sup>16</sup> = 65,536</span> כתובות, וב-<span dir="ltr">/24</span> יש <span dir="ltr">2<sup>8</sup> = 256</span>.</div>
+        <div class="reveal-step"><span dir="ltr">65,536 ÷ 256 = 256</span> רשתות.</div>
+        <div class="reveal-step">דרך קצרה: ה-<span dir="ltr">/24</span> קובע 8 ביטים יותר מה-<span dir="ltr">/16</span>, ו-8 ביטים נותנים <span dir="ltr">2<sup>8</sup> = 256</span> אפשרויות (למשל <span dir="ltr">10.1.0.0/24</span> עד <span dir="ltr">10.1.255.0/24</span>).</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L2.pdf</span>, עמ׳ 24, 26, 42; <span dir="ltr">cloud-computing-2027-L1</span>, עמ׳ 72</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. כתובות ציבוריות וכתובות פרטיות</h2>
+    <p>
+      כל <span class="term" data-term="public-ip">כתובת ציבורית</span> רשומה ב<span dir="ltr">Network Information Center (NIC)</span>, כדי למנוע התנגשויות. השקף מונה את הגופים: <span dir="ltr">ARIN / RIPE / APNIC / LACNIC / AFRINIC</span>.
+    </p>
+    <p>
+      מכשירים שלא צריכים גישה מהאינטרנט יכולים לקבל <span class="term" data-term="private-ip">כתובת פרטית</span>, שמזהה אותם באופן ייחודי בתוך רשת אחת.
+      כדי שארגונים יוכלו לחלק כתובות פרטיות בחופשיות, ה-<span dir="ltr">NIC</span> שמר לכך בלוקים מיוחדים:
+    </p>
+    <table>
+      <thead><tr><th>מחלקה</th><th>כתובת התחלה</th><th>כתובת סוף</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">A</span></td><td><span dir="ltr">10.0.0.0</span></td><td><span dir="ltr">10.255.255.255</span></td></tr>
+        <tr><td><span dir="ltr">B</span></td><td><span dir="ltr">172.16.0.0</span></td><td><span dir="ltr">172.31.255.255</span></td></tr>
+        <tr><td><span dir="ltr">C</span></td><td><span dir="ltr">192.168.0.0</span></td><td><span dir="ltr">192.168.255.255</span></td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>כתובות פרטיות הן <strong>לא ניתנות לניתוב</strong> (<span dir="ltr">Non-Routable</span>) באינטרנט. לכן אותה כתובת פרטית יכולה לשמש בהרבה ארגונים שונים בלי התנגשות: היא ייחודית רק בתוך הרשת שלה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L2.pdf</span>, עמ׳ 27–28</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. כתובת Loopback</h2>
+    <p>
+      <span class="term" data-term="loopback">כתובת <span dir="ltr">Loopback</span></span> היא הכתובת שמכשיר משתמש בה כדי לפנות לעצמו:
+    </p>
+    <ul>
+      <li>ב-<span dir="ltr">IPv4</span>: <span dir="ltr">127.0.0.1</span></li>
+      <li>ב-<span dir="ltr">IPv6</span>: <span dir="ltr">0:0:0:0:0:0:0:1</span>, או בקיצור <span dir="ltr">::1</span></li>
+      <li>שם המכונה (<span dir="ltr">hostname</span>) של הממשק הזה הוא <span dir="ltr">localhost</span>.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L2.pdf</span>, עמ׳ 29</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. בשרת ה-Ubuntu: מה הכתובת שלי?</h2>
+    <p>
+      בהרצאה הסטודנטים הפעילו את שרת ה-<span dir="ltr">Ubuntu</span> שהתקינו, והריצו את הפקודה:
+    </p>
+    <pre><code>ip addr show</code></pre>
+    <p>בצילום המסך בשקף מסומנים שני ממשקים:</p>
+    <table>
+      <thead><tr><th>הממשק</th><th>הכתובת</th><th>הסוג לפי השקף</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">lo</span></td><td><span dir="ltr">127.0.0.1</span></td><td><span dir="ltr">Loopback</span></td></tr>
+        <tr><td><span dir="ltr">enp0s3</span></td><td><span dir="ltr">10.0.2.x</span></td><td>פרטית (<span dir="ltr">Private</span>)</td></tr>
+      </tbody>
+    </table>
+    <p>
+      הכתובת של <span dir="ltr">enp0s3</span> מתחילה ב-<span dir="ltr">10.</span>, ולכן היא בטווח הפרטי של מחלקה <span dir="ltr">A</span> בטבלה שלמעלה.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L2.pdf</span>, עמ׳ 32–34</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">מכונה מקבלת את הכתובת <span dir="ltr">172.20.14.3</span>. מה אפשר לומר עליה לפי הטבלה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הטווח הפרטי של מחלקה B הוא 172.16.0.0 עד 172.31.255.255, לא רק 172.16.x.x. הכתובת 172.20 נמצאת בתוכו.">היא ציבורית, כי הטווח הפרטי הוא רק <span dir="ltr">172.16.x.x</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. 172.20 נמצא בין 172.16 ל-172.31, כלומר בטווח הפרטי של מחלקה B. כתובת כזו לא ניתנת לניתוב באינטרנט.">היא פרטית (טווח מחלקה <span dir="ltr">B</span>), ולכן לא ניתנת לניתוב באינטרנט</button></li>
+        <li><button data-feedback="Loopback ב-IPv4 היא 127.0.0.1. הכתובת כאן בטווח אחר.">היא כתובת <span dir="ltr">Loopback</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">שתי חברות שונות משתמשות שתיהן בכתובת <span dir="ltr">10.0.0.5</span> לשרת פנימי. למה אין כאן התנגשות כתובות?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. כתובת פרטית צריכה להיות ייחודית רק בתוך רשת אחת, והיא לא ניתנת לניתוב באינטרנט. שתי הרשתות לא 'רואות' זו את זו, ולכן אין התנגשות.">כי כתובת פרטית ייחודית רק בתוך הרשת שלה, ולא מנותבת באינטרנט</button></li>
+        <li><button data-feedback="כתובות פרטיות לא נרשמות ב-NIC. הוא רק שמר את הבלוקים כדי שארגונים יחלקו אותם בחופשיות.">כי ה-<span dir="ltr">NIC</span> רשם את הכתובת לשתיהן</button></li>
+        <li><button data-feedback="יש התנגשות רק בין מכשירים באותה רשת. כאן הם ברשתות נפרדות.">יש התנגשות, ואחת החברות חייבת להחליף כתובת</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">סטודנט מריץ אתר על השרת שלו ופותח בדפדפן של אותו שרת את <span dir="ltr">http://localhost</span>. לאן הבקשה הולכת?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="localhost הוא שם ממשק ה-Loopback. הבקשה לא יוצאת מהמכונה.">לשרת חיצוני באינטרנט</button></li>
+        <li><button data-correct="true" data-feedback="נכון. localhost הוא השם של ממשק ה-Loopback (127.0.0.1 ב-IPv4), הכתובת שמכשיר משתמש בה כדי לפנות לעצמו.">לאותו שרת עצמו, דרך <span dir="ltr">127.0.0.1</span></button></li>
+        <li><button data-feedback="הנתב לא קשור כאן. Loopback היא פנייה של המכשיר לעצמו.">לנתב של הרשת</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">כמה כתובות יש בבלוק <span dir="ltr">10.0.0.0/28</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="28 הוא מספר הביטים הקבועים. נשארים 32 − 28 = 4 ביטים, כלומר 2^4.">‏28</button></li>
+        <li><button data-feedback="2^28 הוא מספר הכתובות אם 28 ביטים חופשיים. אבל /28 קובע 28 ומשאיר 4.">‏<span dir="ltr">2<sup>28</sup></span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. 2^(32−28) = 2^4 = 16 כתובות.">‏16</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות רוצה לחלק את <span dir="ltr">10.1.0.0/16</span> לרשתות משנה. איזו מהבאות <strong>לא</strong> יכולה להיות רשת משנה שלה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="10.1.12.0/24 מתחילה ב-10.1, כמו 16 הביטים הקבועים של הרשת. היא בתוכה.">‏<span dir="ltr">10.1.12.0/24</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. ב-/16 קבועים 16 הביטים הראשונים, כלומר 10.1. הכתובת 10.5.1.0 מתחילה ב-10.5, ולכן היא מחוץ לרשת. (בטבלת התכנון של הרצאה 2 היא שייכת ל-db-vpc, רשת אחרת.)">‏<span dir="ltr">10.5.1.0/24</span></button></li>
+        <li><button data-feedback="10.1.1.0/24 מתחילה ב-10.1, ולכן נמצאת בתוך 10.1.0.0/16.">‏<span dir="ltr">10.1.1.0/24</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ב-<span dir="ltr">ip addr show</span> מופיעה לממשק <span dir="ltr">enp0s3</span> הכתובת <span dir="ltr">192.168.1.23</span>. האם אפשר לגשת אליה ישירות מהאינטרנט?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="כל מכשיר עם כתובת ציבורית רשומה נגיש בכתובת שלו. אבל 192.168 היא בטווח הפרטי.">כן, כל כתובת של ממשק רשת נגישה מהאינטרנט</button></li>
+        <li><button data-correct="true" data-feedback="נכון. 192.168.x.x היא בטווח הפרטי של מחלקה C, וכתובות פרטיות לא ניתנות לניתוב באינטרנט.">לא, היא בטווח הפרטי של מחלקה <span dir="ltr">C</span>, שלא מנותב באינטרנט</button></li>
+        <li><button data-feedback="זו לא Loopback (127.0.0.1). זו כתובת פרטית של ממשק רשת.">לא, כי זו כתובת <span dir="ltr">Loopback</span></button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

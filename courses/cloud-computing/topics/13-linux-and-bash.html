@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>היכרות עם לינוקס ו-Bash</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="13-linux-and-bash">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: לעבוד עם השרת מהטרמינל</h2>
+    <p>
+      שרת בענן הוא בדרך כלל מכונת <span dir="ltr">Linux</span> בלי ממשק גרפי. כדי לעבוד איתו צריך שני דברים: להתחבר אליו מרחוק, ולדעת להשתמש ב-<span dir="ltr">Bash</span>, שורת הפקודה שלו.
+      בהרצאות 4–6 הסטודנטים עשו את שניהם על שרת ה-<span dir="ltr">Ubuntu</span> שהתקינו במכונה וירטואלית בתחילת הקורס.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L4-L5-L6.pdf</span>, עמ׳ 47–54</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. לינוקס ו-Bash</h2>
+    <ul>
+      <li><strong><span class="term" data-term="linux"><span dir="ltr">Linux</span></span> הוא לא <span dir="ltr">UNIX</span>.</strong> לפי השקף, <span dir="ltr">Unix</span> נוצרה על ידי עובד של <span dir="ltr">AT&amp;T</span> ב-1969, ו-<span dir="ltr">Linux</span> נכתבה על ידי <span dir="ltr">Linus Torvalds</span> בסביבות 1991.</li>
+      <li><span dir="ltr">Linux</span> מגיעה בגרסאות שנקראות <span class="term" data-term="distribution">הפצות</span> (<span dir="ltr">distributions</span>). שני שקפים נוספים, תמונות בלבד, מציגים מגוון של הפצות.</li>
+      <li><strong>מעטפת <span dir="ltr">Unix</span></strong> (<span dir="ltr">Unix Shell</span>) היא מפרש של שורת פקודה, שנותן ממשק שורת פקודה (<span dir="ltr">CLI</span>) בסגנון <span dir="ltr">Unix</span>.</li>
+      <li><strong><span class="term" data-term="bash"><span dir="ltr">Bash</span></span></strong> היא מעטפת כזו, ומשמשת כמעטפת ההתחברות ברירת המחדל ברוב ההפצות.</li>
+      <li>אפשר להריץ אותה כמעבד פקודות בשורת הפקודה, או להריץ פקודות מקובץ, שנקרא <span class="term" data-term="shell-script">סקריפט מעטפת</span> (<span dir="ltr">Shell Script</span>).</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L4-L5-L6.pdf</span>, עמ׳ 49–52</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. להפעיל את שרת ה-Ubuntu ולהתחבר אליו</h2>
+    <p>ההוראות בשקף, לפי הסדר:</p>
+    <ol>
+      <li>להשתמש בנקודה חמה סלולרית (<span dir="ltr">hotspot</span>) משלכם.</li>
+      <li>לוודא שהרשת של המכונה הווירטואלית מוגדרת כ-<span dir="ltr">"Bridged Adapter"</span>.</li>
+      <li>להפעיל את השרת, שאין לו ממשק גרפי, במצב <span dir="ltr">headless</span> (בלי חלון).</li>
+      <li>להשתמש בכפתור <span dir="ltr">"Show"</span> כדי לגשת למכונה שרצה.</li>
+      <li>להתחבר ולמצוא את כתובת ה-<span dir="ltr">IP</span> שלה בעזרת <span dir="ltr">sudo ip addr show</span>.</li>
+      <li>לבדוק: האם זו כתובת פרטית או ציבורית?</li>
+      <li>לסגור את חלון המכונה, ולוודא שהיא ממשיכה לרוץ ברקע.</li>
+      <li>להתחבר אליה ב-<span class="term" data-term="ssh"><span dir="ltr">SSH</span></span> מטרמינל.</li>
+    </ol>
+    <p>
+      שלב 6 הוא בדיוק התרגיל מפרק <a href="08-subnets-and-private-addresses.html">רשתות משנה וכתובות פרטיות</a>: משווים את הכתובת לטבלת הטווחים הפרטיים.
+      ושלב 8 משתמש בפורט 22, הפורט של <span dir="ltr">SSH</span> בטבלה של פרק <a href="09-ports-and-osi.html">פורטים ו-<span dir="ltr">OSI</span></a>.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L4-L5-L6.pdf</span>, עמ׳ 54</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. העקרונות של Bash</h2>
+    <p>השקף "<span dir="ltr">Bash shell :: the basic principles</span>" מונה:</p>
+    <ul>
+      <li><strong>רגישות לאותיות גדולות וקטנות</strong> (<span dir="ltr">Case Sensitive</span>), עם ארבעה סימני קריאה בשקף.</li>
+      <li><strong>"<span dir="ltr">No complaints - No problem</span>"</strong>: כשפקודה לא מתלוננת, אין בעיה.</li>
+      <li><strong>השלמה אוטומטית</strong> (<span dir="ltr">Auto Complete</span>).</li>
+      <li><strong>מבנה פקודה</strong>: <span dir="ltr"><code>command [OPTIONS]... [OBJECT(S)]</code></span>, כלומר הפקודה, אחריה אפשרויות, ואחריהן מה שהיא פועלת עליו.</li>
+      <li><strong>עזרה</strong>: <span dir="ltr"><code>--help</code></span>, ‏<span dir="ltr"><code>-h</code></span> או <span dir="ltr"><code>man</code></span>.</li>
+      <li><strong>פלט וקלט סטנדרטיים</strong> (<span dir="ltr">Standard Output / Input</span>), עם הדגמה של <span dir="ltr"><code>grep</code></span>, צינור (<span dir="ltr">pipe</span>) ו-<span dir="ltr"><code>&gt;</code></span>.</li>
+      <li><span dir="ltr"><code>id</code></span> מול <span dir="ltr"><code>whoami</code></span>, ו-<span dir="ltr"><code>echo $0</code></span>.</li>
+    </ul>
+    <p>השקף נותן את הנושאים, והם הודגמו בכיתה. ההרחבה שלהם מופיעה כאן רק כמה שהשקפים מראים.</p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L4-L5-L6.pdf</span>, עמ׳ 55</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. מבנה התיקיות וניהול קבצים</h2>
+    <p>
+      התרשים בהרצאה מציג את עץ התיקיות כשבראשו <span dir="ltr"><code>/</code></span>, ומתחתיו התיקיות <span dir="ltr">bin, dev, etc, usr, home, lib, sbin, tmp, var</span>.
+      מתחת ל-<span dir="ltr">usr</span>: <span dir="ltr">bin, man, lib, local, share</span>. מתחת ל-<span dir="ltr">var</span>: <span dir="ltr">log, lock, tmp</span>.
+    </p>
+    <p>שני השקפים שאחריו מונים את הכלים:</p>
+    <table>
+      <thead><tr><th>הנושא</th><th>מה בשקף</th></tr></thead>
+      <tbody>
+        <tr><td>מבנה תיקיות</td><td>תיקייה מול תת-תיקייה, <span dir="ltr"><code>cd</code></span>, <span dir="ltr"><code>pwd</code></span>, <span dir="ltr"><code>..</code></span>, <span dir="ltr"><code>/</code></span>, <span dir="ltr"><code>~</code></span>, ותיקייה זמנית (<span dir="ltr">Volatile</span>): <span dir="ltr"><code>/tmp</code></span></td></tr>
+        <tr><td>ניהול קבצים</td><td><span dir="ltr"><code>ls</code></span> (<span dir="ltr"><code>ls -laF</code></span>, ו-<span dir="ltr"><code>ll</code></span> שהוא כינוי, <span dir="ltr">Alias</span>), <span dir="ltr"><code>mkdir</code></span> / <span dir="ltr"><code>rmdir</code></span> (<span dir="ltr"><code>rm -r</code></span>), <span dir="ltr"><code>touch</code></span>, <span dir="ltr"><code>cp</code></span> / <span dir="ltr"><code>mv</code></span> / <span dir="ltr"><code>rm</code></span>, ו"הקסם של <span dir="ltr"><code>{ }</code></span>"</td></tr>
+      </tbody>
+    </table>
+    <p>צילום המסך של <span dir="ltr"><code>ll</code></span> בשקף מסמן כל שורה:</p>
+    <table>
+      <thead><tr><th>השורה</th><th>מה היא לפי השקף</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr"><code>.</code></span></td><td>התיקייה הנוכחית (<span dir="ltr">Current Directory</span>)</td></tr>
+        <tr><td><span dir="ltr"><code>..</code></span></td><td>תיקיית האב (<span dir="ltr">Parent Directory</span>)</td></tr>
+        <tr><td><span dir="ltr"><code>.ssh/</code></span></td><td>תיקייה מוסתרת (<span dir="ltr">Hidden Directory</span>)</td></tr>
+        <tr><td><span dir="ltr"><code>.bash_logout</code></span></td><td>קובץ מוסתר (<span dir="ltr">Hidden File</span>)</td></tr>
+        <tr><td><span dir="ltr"><code>Demo/</code></span></td><td>תיקייה (<span dir="ltr">Directory</span>)</td></tr>
+        <tr><td><span dir="ltr"><code>demo</code></span></td><td>קובץ (<span dir="ltr">File</span>)</td></tr>
+      </tbody>
+    </table>
+    <p>
+      שני דפוסים בולטים בצילום: שמות שמתחילים בנקודה הם המוסתרים, ושמות שמסתיימים ב-<span dir="ltr"><code>/</code></span> הם תיקיות. שימו לב גם ש-<span dir="ltr">Demo/</span> ו-<span dir="ltr">demo</span> הם שני דברים שונים, כי <span dir="ltr">Bash</span> רגישה לאותיות גדולות וקטנות.
+      שקף נוסף מסמן בצילום את העמודות של המשתמש (<span dir="ltr">user</span>) והקבוצה (<span dir="ltr">group</span>).
+    </p>
+    <aside class="callout callout-note">
+      <p>בשקף "<span dir="ltr">Coming up</span>" בסוף ההרצאות מופיעים הנושאים הבאים: השלמת המבוא ללינוקס, התחברות <span dir="ltr">SSH</span> שמאומתת רק ב-<span dir="ltr">PKI</span>, וזמינות גבוהה (<span dir="ltr">High Availability</span>).</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L4-L5-L6.pdf</span>, עמ׳ 56–61</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">סטודנט יצר קובץ בשם <span dir="ltr">Report.txt</span>, ואז מנסה לפתוח את <span dir="ltr">report.txt</span> ומקבל שגיאה שהקובץ לא קיים. למה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. העיקרון הראשון בשקף: Bash רגישה לאותיות גדולות וקטנות. Report.txt ו-report.txt הם שני שמות שונים, בדיוק כמו Demo/ ו-demo בצילום המסך.">כי <span dir="ltr">Bash</span> רגישה לאותיות גדולות וקטנות, ו-<span dir="ltr">Report.txt</span> ו-<span dir="ltr">report.txt</span> הם שני שמות שונים</button></li>
+        <li><button data-feedback="לא נאמר שהקובץ מוסתר. קובץ מוסתר מתחיל בנקודה, ושם הקובץ כאן לא מתחיל בנקודה.">כי הקובץ מוסתר</button></li>
+        <li><button data-feedback="אין בשקפים שום דבר על קבצים שנמחקים מעצמם מחוץ ל-/tmp. ההבדל הוא באות הראשונה.">כי הקובץ נמחק אוטומטית</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בפלט של <span dir="ltr">ll</span> מופיעה השורה <span dir="ltr">.config/</span>. מה אפשר לומר עליה לפי הדפוסים בצילום המסך?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="נקודה בתחילת השם מסמנת דבר מוסתר, ולא את התיקייה הנוכחית. התיקייה הנוכחית היא נקודה לבדה.">זו התיקייה הנוכחית</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בצילום, השם שמתחיל בנקודה מסומן כמוסתר, והשם שמסתיים ב-/ מסומן כתיקייה, כמו .ssh/ שמסומנת Hidden Directory.">זו תיקייה מוסתרת: היא מתחילה בנקודה ומסתיימת ב-<span dir="ltr">/</span></button></li>
+        <li><button data-feedback="קובץ מוסתר בצילום הוא .bash_logout, בלי / בסוף. כאן יש / בסוף, ולכן זו תיקייה.">זה קובץ מוסתר</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">סטודנט מריץ <span dir="ltr"><code>mkdir projects</code></span>, ושום דבר לא מודפס. הוא חושש שהפקודה נכשלה. מה העיקרון מהשקף אומר לו?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. 'No complaints - No problem': כשפקודה לא מתלוננת, אין בעיה. שקט הוא סימן שהיא הצליחה.">"<span dir="ltr">No complaints - No problem</span>": אם לא הייתה תלונה, הפקודה הצליחה</button></li>
+        <li><button data-feedback="העיקרון בשקף הוא ההפך: היעדר תלונה פירושו שאין בעיה.">שקט פירושו כשל, וצריך להריץ שוב</button></li>
+        <li><button data-feedback="אין צורך ב-man כדי לדעת אם הפקודה הצליחה. העיקרון בשקף עונה על זה.">שצריך לבדוק ב-<span dir="ltr">man</span> אם הפקודה רצה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בפקודה <span dir="ltr"><code>ls -laF /home</code></span>, מה תפקיד כל חלק לפי מבנה הפקודה בשקף?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="המבנה בשקף הוא command, אחר כך OPTIONS, ואחר כך OBJECT. ‎/home‎ בא בסוף, ולכן הוא האובייקט.">‏<span dir="ltr">ls</span> הוא האובייקט, ‏<span dir="ltr">/home</span> הוא האפשרות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי command [OPTIONS]... [OBJECT(S)]: ls היא הפקודה, ‎-laF‎ הן האפשרויות, ו-/home הוא האובייקט שהפקודה פועלת עליו.">‏<span dir="ltr">ls</span> היא הפקודה, ‏<span dir="ltr">-laF</span> הן האפשרויות, ‏<span dir="ltr">/home</span> הוא האובייקט</button></li>
+        <li><button data-feedback="-laF מתחיל במקף, כמו --help ו--h בשקף; אלה אפשרויות, לא אובייקט.">‏<span dir="ltr">-laF</span> הוא האובייקט</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">סטודנט שמר קובץ חשוב ב-<span dir="ltr">/tmp</span>. לפי השקף, למה זה רעיון גרוע?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="השקף לא אומר שהתיקייה מוסתרת. הוא מסמן אותה כ-Volatile.">כי <span dir="ltr">/tmp</span> היא תיקייה מוסתרת</button></li>
+        <li><button data-correct="true" data-feedback="נכון. השקף מסמן את /tmp כתיקייה זמנית (Volatile directory), כלומר לא מקום לשמור בו משהו שצריך להישאר.">כי השקף מסמן את <span dir="ltr">/tmp</span> כתיקייה זמנית (<span dir="ltr">Volatile</span>)</button></li>
+        <li><button data-feedback="אין בשקף שום דבר על הרשאות של /tmp. הסימון שם הוא Volatile.">כי אסור לכתוב ל-<span dir="ltr">/tmp</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">אחרי <span dir="ltr">sudo ip addr show</span> במכונה במצב <span dir="ltr">Bridged Adapter</span>, הכתובת היא <span dir="ltr">172.20.10.4</span>. מה התשובה לשאלה שבשקף, פרטית או ציבורית?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. 172.20 נמצא בין 172.16 ל-172.31, הטווח הפרטי של מחלקה B בטבלה של הרצאה 2.">פרטית, כי היא בטווח <span dir="ltr">172.16.0.0</span>–<span dir="ltr">172.31.255.255</span></button></li>
+        <li><button data-feedback="רק 172.16 עד 172.31 בטווח הפרטי, ו-172.20 בתוכו. החיבור הסלולרי לא משנה את הכתובת שקיבלה המכונה.">ציבורית, כי המכונה מחוברת לנקודה חמה סלולרית</button></li>
+        <li><button data-feedback="Loopback היא 127.0.0.1. זו כתובת אחרת.">‏<span dir="ltr">Loopback</span></button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>סיפור לקוח: מדרישות לאתגרים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="03-case-study-challenges">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: לפני שבוחרים טכנולוגיה, מבינים את הלקוח</h2>
+    <p>
+      ההרצאה הראשונה מציגה <span class="term" data-term="case-study">סיפור לקוח</span> אמיתי (<span dir="ltr">Case Study :: real-customer</span>) ועוברת עליו בשלושה שלבים:
+      ראיון שאוסף עובדות, מחשבה על מה הלקוח <em>באמת</em> מחפש, ואז ניתוח שבו כל דרישה של הלקוח הופכת לאתגר טכני.
+      לפי הסילבוס, זו המערכת שתלווה את הקורס, והשיטה הזו, מדרישה לאתגר, היא מה שהמרצה מצפה לראות בכל ניתוח ארכיטקטורה.
+    </p>
+    <aside class="callout callout-key">
+      <p>השיטה: דרישה של הלקוח (מה הוא צריך) ← אתגר (מה צריך לפתור כדי לענות על הדרישה). הטבלאות בהמשך בנויות כך בדיוק.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L1</span>, עמ׳ 35; סילבוס, עמ׳ 3–4</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. הראיון: מי הלקוח</h2>
+    <table>
+      <thead><tr><th>נתון מהשקף</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה המערכת</td><td>אפליקציית חשבוניות חיה (<span dir="ltr">LIVE Invoicing application</span>)</td></tr>
+        <tr><td>לקוחות משלמים</td><td>כ-470 אלף</td></tr>
+        <tr><td>משתמשים חדשים</td><td>יותר מ-200 ביום</td></tr>
+        <tr><td>מסמכים</td><td>יותר מ-150 מיליון ביום</td></tr>
+        <tr><td>ערוצים</td><td>אתר, מובייל, ו-<span dir="ltr">API</span> (חיבורים לאתרי מסחר)</td></tr>
+        <tr><td>סוגי עבודה</td><td><span class="term" data-term="oltp">OLTP</span> (אתר ומובייל) ו-<span dir="ltr">Batch</span> (ה-<span dir="ltr">API</span>)</td></tr>
+      </tbody>
+    </table>
+    <p>המסגרת (<span dir="ltr">Framework</span>) שבה הלקוח פנה:</p>
+    <ul>
+      <li>הלקוח ספג מתקפת <span class="term" data-term="ddos">DDoS</span> מוצלחת, שגרמה להשבתה ארוכה של השירות ולנזק נרחב למוניטין.</li>
+      <li>הוא רוצה לעבור לסביבה מאובטחת מאוד ולעמוד ברגולציה.</li>
+      <li>החברה גדלה ומתכננת שלב פיתוח נרחב.</li>
+    </ul>
+    <p>גורמי הצמיחה המתוכננים (<span dir="ltr">Planned Growth Factors</span>):</p>
+    <ul>
+      <li>צמיחה לא ליניארית ובקצב שלא ניתן לחזות, 50% משנה לשנה (<span dir="ltr">YoY</span>).</li>
+      <li>יציאה לעולם: כמה אזורי זמן ומשרדים מעבר לים.</li>
+      <li><span class="term" data-term="bi">BI</span>, שדורש שליפה חזקה של נתונים.</li>
+      <li>שירותי סליקה, שמחייבים עמידה בתקן <span class="term" data-term="pci-dss">PCI-DSS</span>.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L1</span>, עמ׳ 36–38</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. מה הלקוח באמת מחפש</h2>
+    <p>השקף "<span dir="ltr">lets think!</span>" עוצר לפני הפתרון ושואל שתי שאלות:</p>
+    <table>
+      <thead><tr><th>השאלה</th><th>התשובה בשקף</th></tr></thead>
+      <tbody>
+        <tr><td>מה הלקוח באמת מחפש?</td><td>שקט נפשי · להחזיר את האמון של הלקוחות שלו · פלטפורמה שתתמוך בתוכניות הצמיחה</td></tr>
+        <tr><td>מה הווקטורים החשובים ביותר עבורו?</td><td>אבטחת מידע: עמידה בתקנים (<span dir="ltr">Compliance</span>) כתנאי מוקדם לצמיחה העסקית · חוסן המערכת (<span dir="ltr">System Resilience</span>)</td></tr>
+      </tbody>
+    </table>
+    <p>
+      שימו לב שהתשובה לשאלה הראשונה בכלל לא טכנית. הלקוח לא ביקש "שרתים בענן"; הוא ביקש שקט נפשי ואמון.
+      הטכנולוגיה היא הדרך להגיע לשם, וזה מה שהשלב הבא מפרק.
+    </p>
+    <aside class="callout callout-key">
+      <p>לפי השקף, אצל הלקוח הזה אבטחת מידע היא לא רק הגנה: עמידה בתקנים היא <strong>תנאי מוקדם</strong> לצמיחה, כי בלי <span dir="ltr">PCI-DSS</span> אין סליקה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L1</span>, עמ׳ 39</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. מדרישה לאתגר: אבטחה וזמינות</h2>
+    <table>
+      <thead><tr><th>דרישה</th><th>אתגר</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>עמידות למתקפות <span dir="ltr">DDoS</span> (<span dir="ltr">DDoS resilience</span>), והגברת אבטחת המידע</td>
+          <td>
+            <ul>
+              <li>להגן על המערכת כולה (<span dir="ltr">Shield the entire system</span>)</li>
+              <li>לצמצם את <span class="term" data-term="attack-vector">וקטורי התקיפה</span> (<span dir="ltr">Minimize Attack Vectors</span>)</li>
+              <li>לצמצם את <span class="term" data-term="attack-surface">משטח התקיפה</span> (<span dir="ltr">Minimize Attack Surface</span>)</li>
+              <li>להקים מערכת לזיהוי מתקפות (<span dir="ltr">Deploy attack detection system</span>)</li>
+              <li>להימנע מהתרעות שווא (<span dir="ltr">Refrain from False Positive</span>)</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td>אפס סובלנות להשבתה (<span dir="ltr">Zero Downtime Tolerance</span>)</td>
+          <td>
+            לבטל כל <span class="term" data-term="spof">נקודת כשל יחידה</span> (<span dir="ltr">Elimination of single point of failure</span>), בשלושה מקומות:
+            <ul>
+              <li>רשת (תחזוקה, <span dir="ltr">DDoS</span>)</li>
+              <li>שרתים</li>
+              <li>בסיס נתונים</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      שימו לב לאתגר האחרון בשורה הראשונה: להימנע מהתרעות שווא. מערכת זיהוי שמתריעה על כל דבר היא לא הגנה טובה יותר; היא מערכת שאף אחד לא מקשיב לה בסוף.
+      ובשורה השנייה, הרשת מופיעה כנקודת כשל גם בגלל תחזוקה וגם בגלל <span dir="ltr">DDoS</span>: אותה דרישה לזמינות נוגעת שוב באבטחה.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L1</span>, עמ׳ 40–41</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. מדרישה לאתגר: צמיחה, גלובליות ונתונים</h2>
+    <table>
+      <thead><tr><th>דרישה</th><th>אתגר</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>קצב צמיחה שלא ניתן לחזות (<span dir="ltr">Unpredictable growth rate</span>)</td>
+          <td>
+            <span class="term" data-term="bidimensional-scalability">גדילה אוטומטית בשני ממדים</span> (<span dir="ltr">Automatic Bidimensional Scalability</span>):
+            <ul>
+              <li><span dir="ltr">Scale Up / Down</span></li>
+              <li><span dir="ltr">Scale Out / In</span></li>
+            </ul>
+            ובנוסף: <span class="term" data-term="load-balancing">איזון עומסים</span> (<span dir="ltr">Load Balancing</span>) ו-<span class="term" data-term="stateless-architecture">ארכיטקטורה ללא מצב</span> (<span dir="ltr">Stateless Architecture</span>)
+          </td>
+        </tr>
+        <tr>
+          <td>פעילות גלובלית (<span dir="ltr">Global Operations</span>)</td>
+          <td>
+            <ul>
+              <li>מחשוב מבוזר (<span dir="ltr">Distributed computing</span>)</li>
+              <li>נקודות קצה מבוזרות (<span dir="ltr">Distributed endpoints</span>)</li>
+              <li>מדיניות ניתוב לפי קרבה גאוגרפית (<span dir="ltr">Geoproximity routing policy</span>)</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><span dir="ltr">BI</span> דורש שליפה חזקה של נתונים, בלי לפגוע בפעילות ה-<span dir="ltr">OLTP</span></td>
+          <td>
+            <ul>
+              <li>יותר מדי אינדקסים לקריאה, או אינדקסים רחבים מדי, יפגעו בביצועים של שינוי הנתונים</li>
+              <li>להפריד את נתוני ה-<span dir="ltr">OLTP</span> מנתוני ה-<span dir="ltr">BI</span></li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td>להקים מערכת סליקה</td>
+          <td>יישום תקני אבטחת המידע הרלוונטיים: <span dir="ltr">PCI-DSS</span> (<span dir="ltr">Payment Card Industry Data Security Standard</span>) ו-<span class="term" data-term="gdpr">GDPR</span> (<span dir="ltr">General Data Protection Regulation</span>)</td>
+        </tr>
+        <tr>
+          <td>אפליקציה חיה (<span dir="ltr">Live application!</span>)</td>
+          <td>תוכנית הגירה עם אפס השבתה ואפס אובדן נתונים (<span dir="ltr">Zero Downtime, Zero Data Loss migration plan</span>)</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      השורה של ה-<span dir="ltr">BI</span> מראה מתח אמיתי: אנליסטים רוצים לשלוף הרבה נתונים, ולשם כך צריך אינדקסים לקריאה.
+      אבל לפי השקף, עודף אינדקסים כאלה מאט את הכתיבה, והכתיבה היא בדיוק מה שהאפליקציה החיה עושה כל הזמן (חשבוניות חדשות).
+      הפתרון שבשקף לא בוחר צד: הוא מפריד את שני העולמות.
+    </p>
+    <aside class="callout callout-note">
+      <p>השקפים מונים את שני ממדי הגדילה (<span dir="ltr">Up / Down</span> ו-<span dir="ltr">Out / In</span>) בלי להסביר אותם. לפי הסילבוס, ממדי ה-<span dir="ltr">Scaling</span> ושיטות ה-<span dir="ltr">Scaling</span> נלמדים במפגש "זמינות ושרידות". באותו אופן, ה-<span dir="ltr">Stateless Architecture</span> מופיעה בסילבוס במפגש "להריץ קוד בלי שרתים".</p>
+    </aside>
+    <aside class="callout callout-exam">
+      <p>הסיכום שפותח את הרצאה 2 חוזר על שבעת האתגרים המרכזיים מהסיפור הזה: צמצום וקטור התקיפה ומשטח התקיפה, עמידות ל-<span dir="ltr">DDoS</span>, גדילה אוטומטית בשני ממדים, ארכיטקטורה ללא מצב, ניתוב לפי קרבה גאוגרפית, והפרדת נתוני ה-<span dir="ltr">OLTP</span> מנתוני ה-<span dir="ltr">BI</span>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L1</span>, עמ׳ 42–46; <span dir="ltr">cloud-computing-2027-L2.pdf</span>, עמ׳ 6; סילבוס, עמ׳ 4–5</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">חברת כרטיסים להופעות מגלה שבכל פעם שמחלקת השיווק מריצה דוחות כבדים, הקנייה באתר נעשית איטית. איזה אתגר מהסיפור מתאים למצב הזה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ניתוב לפי קרבה גאוגרפית עונה על פעילות גלובלית. כאן הבעיה היא ששליפות כבדות פוגעות בפעולות השוטפות, באותו מקום.">‏<span dir="ltr">Geoproximity routing policy</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. זה בדיוק המתח בין BI ל-OLTP: שליפות כבדות של דוחות לא אמורות לפגוע בפעולות השוטפות. הפתרון בשקף הוא להפריד את נתוני ה-OLTP מנתוני ה-BI.">להפריד את נתוני ה-<span dir="ltr">OLTP</span> מנתוני ה-<span dir="ltr">BI</span></button></li>
+        <li><button data-feedback="לפי השקף, הוספת אינדקסים לקריאה היא בדיוק מה שיפגע עוד יותר בביצועים של שינוי הנתונים, כלומר בקניות עצמן.">להוסיף עוד אינדקסים לקריאה על אותו בסיס נתונים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מנהל אומר: "מערכת הזיהוי של החברה מושלמת, היא מתריעה על כל בקשה חריגה, גם אם היא תקינה". איזה אתגר מהסיפור הוא מפספס?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. באתגרים של אבטחת המידע מופיע במפורש להימנע מהתרעות שווא (Refrain from False Positive). מערכת שמתריעה על בקשות תקינות לא מקיימת את הדרישה, גם אם היא תופסת כל מתקפה.">להימנע מהתרעות שווא (<span dir="ltr">Refrain from False Positive</span>)</button></li>
+        <li><button data-feedback="המערכת שלו דווקא מזהה, אפילו יותר מדי. האתגר שהוא מפספס הוא האתגר שעוסק בהתרעות על דברים תקינים.">להקים מערכת לזיהוי מתקפות</button></li>
+        <li><button data-feedback="נקודת כשל יחידה היא אתגר של זמינות. כאן מדובר באיכות ההתרעות של מערכת הזיהוי.">לבטל נקודת כשל יחידה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ארכיטקט מציע לעמוד ב"אפס סובלנות להשבתה" בעזרת שני שרתים זהים מאחורי איזון עומסים, כשמאחוריהם בסיס נתונים אחד. מה הבעיה לפי השקף?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="שני השרתים כבר מטפלים בנקודת הכשל של השרתים. הבעיה נמצאת בשכבה אחרת ברשימה של השקף.">צריך שלושה שרתים לפחות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. השקף מונה שלושה מקומות שבהם צריך לבטל נקודת כשל יחידה: רשת, שרתים ובסיס נתונים. בסיס נתונים יחיד נשאר נקודת כשל יחידה, ונפילה שלו משביתה הכול.">בסיס הנתונים היחיד נשאר נקודת כשל יחידה, ובשקף בסיס הנתונים מופיע ברשימה במפורש</button></li>
+        <li><button data-feedback="איזון עומסים מופיע בשקף דווקא כחלק מהפתרון לצמיחה. הבעיה היא במה שנשאר יחיד.">איזון עומסים הוא עצמו הבעיה, כי הוא לא מופיע בשקף</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">חברה מקבלת הצעה: "נכבה את המערכת לשמונה שעות בלילה, נעביר את הנתונים ונחזור". למה ההצעה לא מתאימה ללקוח מהסיפור?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="שעות הלילה הן לא העניין. הלקוח הוא אפליקציה חיה, והאתגר שבשקף הוא הגירה בלי השבתה בכלל.">כי שמונה שעות לא מספיקות להעביר 150 מיליון מסמכים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. האפליקציה חיה (LIVE), והלקוח משרת אזורי זמן שונים. האתגר בשקף הוא תוכנית הגירה עם אפס השבתה ואפס אובדן נתונים, וכיבוי מתוכנן סותר את זה.">כי זו אפליקציה חיה, והאתגר בשקף הוא הגירה עם אפס השבתה ואפס אובדן נתונים</button></li>
+        <li><button data-feedback="הסיבה היא לא חוק הגנת המידע. השקף מתייחס להגירה של אפליקציה חיה, בלי השבתה ובלי אובדן נתונים.">כי <span dir="ltr">GDPR</span> אוסר לכבות מערכות בלילה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לקוח אחר מבקש: "המשתמשים שלי ביפן ובברזיל מתלוננים שהאתר איטי, והשרתים יושבים רק בישראל". איזו קבוצת אתגרים מהסיפור עוסקת במצב כזה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. בסיפור, הדרישה לפעילות גלובלית הובילה למחשוב מבוזר, לנקודות קצה מבוזרות ולמדיניות ניתוב לפי קרבה גאוגרפית: לשלוח כל משתמש לנקודה קרובה אליו.">מחשוב מבוזר, נקודות קצה מבוזרות וניתוב לפי קרבה גאוגרפית</button></li>
+        <li><button data-feedback="גדילה בשני ממדים עונה על צמיחה שלא ניתן לחזות. כאן הבעיה היא המרחק מהמשתמשים, לא כמות המשתמשים.">גדילה אוטומטית בשני ממדים</button></li>
+        <li><button data-feedback="ההפרדה בין OLTP ל-BI עוסקת בשליפות כבדות שפוגעות בכתיבה. המצב כאן הוא משתמשים רחוקים מהשרתים.">הפרדת נתוני ה-<span dir="ltr">OLTP</span> מנתוני ה-<span dir="ltr">BI</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">חברה רוצה להתחיל לסלוק כרטיסי אשראי בעוד חודש, ומתכננת "לטפל באבטחה אחר כך". לפי ניתוח הלקוח בשקפים, מה הבעיה בסדר הזה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="אבטחה לא מופיעה בשקף כמשהו שמעכב צמיחה, אלא כתנאי לה.">אין בעיה: אבטחה היא הוצאה שמאטה את הצמיחה, וכדאי לדחות אותה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי השקף, עמידה בתקנים היא תנאי מוקדם לצמיחה העסקית, ומערכת סליקה מחייבת יישום של תקן PCI-DSS. בלי האבטחה אין סליקה בכלל.">בשקף עמידה בתקנים היא תנאי מוקדם לצמיחה, וסליקה מחייבת את תקן <span dir="ltr">PCI-DSS</span> מההתחלה</button></li>
+        <li><button data-feedback="DDoS הוא חלק מהסיפור, אבל הנקודה כאן היא שסליקה מחייבת עמידה בתקן כבר מההתחלה.">הבעיה היחידה היא שהם עלולים לספוג שוב מתקפת <span dir="ltr">DDoS</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בראיון, לקוח חדש אומר: "אנחנו רוצים לישון בשקט". לפי הדרך שבה השקפים ניתחו את הלקוח, מה הצעד הבא הנכון?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="השקפים לא קופצים לבחירת שירותים. קודם מזהים מה הלקוח באמת מחפש ומה הווקטורים החשובים לו.">לבחור מיד שירות ענן מסוים ולהציע אותו</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בסיפור, &quot;שקט נפשי&quot; הוא התשובה לשאלה מה הלקוח באמת מחפש. אחר כך השקפים מזהים את הווקטורים החשובים לו, ורק אז מתרגמים כל דרישה לאתגר טכני.">לזהות אילו ווקטורים חשובים לו (למשל אבטחה וחוסן), ולתרגם כל דרישה לאתגר</button></li>
+        <li><button data-feedback="שקט נפשי הוא בדיוק מה שהשקף מציין כמה שהלקוח באמת מחפש. זו נקודת ההתחלה של הניתוח, לא משהו לבטל.">להסביר ללקוח ששקט נפשי הוא לא דרישה טכנית, ולבקש דרישות אחרות</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

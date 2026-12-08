@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מצגת סטודנטים: Cloudflare Workers מול AWS Lambda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="16-students-workers-vs-lambda">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. מה המצגת הזו</h2>
+    <p>
+      הפרק מבוסס על מצגת של סטודנטים בקורס, שנמצאת בקובץ השקפים של הרצאות 4–6: "<span dir="ltr">Cloudflare Workers vs AWS Lambda</span>", שני מנועים שונים ל-<span dir="ltr">Serverless</span>.
+    </p>
+    <aside class="callout callout-warn">
+      <p>המחירים והמגבלות כאן הם כפי שהסטודנטים הציגו אותם ב-2026. אלה נתונים של הסטודנטים, לא של המרצה, ושירותי ענן משתנים.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L4-L5-L6.pdf</span>, עמ׳ 13–14 (מצגת סטודנטים)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. נקודת הפתיחה: שניהם FaaS</h2>
+    <p>
+      שתי הפלטפורמות הן <span class="term" data-term="faas"><span dir="ltr">FaaS</span></span> (<span dir="ltr">Function as a Service</span>): מעלים פונקציה קטנה, והספק מריץ את כל השאר. ארבע התכונות המשותפות, לפי המצגת:
+    </p>
+    <ul>
+      <li><strong>אין שרתים לנהל</strong>: לא מתקינים, לא מעדכנים, רק כותבים קוד.</li>
+      <li><strong>גדילה אוטומטית</strong>: משתמש אחד או מיליון, הפלטפורמה מריצה עוד עותקים.</li>
+      <li><strong>תשלום לפי שימוש</strong>: אין תנועה, (כמעט) אין חשבון.</li>
+      <li><strong>מונע אירועים</strong> (<span dir="ltr">Event-driven</span>): הקוד רץ כשמשהו קורה, בקשת ווב, העלאת קובץ, הודעה.</li>
+    </ul>
+    <p>אלה התכונות מהשקף על <span dir="ltr">Serverless</span> בפרק <a href="06-dns-and-serverless.html"><span dir="ltr">DNS</span> ו-<span dir="ltr">Serverless</span></a>, עכשיו בשתי פלטפורמות אמיתיות.</p>
+    <table>
+      <thead><tr><th></th><th><span class="term" data-term="lambda"><span dir="ltr">AWS Lambda</span></span></th><th><span class="term" data-term="workers"><span dir="ltr">Cloudflare Workers</span></span></th></tr></thead>
+      <tbody>
+        <tr><td>הושק</td><td>2014</td><td>2017</td></tr>
+        <tr><td>הרקע</td><td>ה-<span dir="ltr">FaaS</span> של <span dir="ltr">Amazon</span>. מחובר מאוד לשירותי <span dir="ltr">AWS</span> אחרים; משמש כ"דבק": משהו קורה ב-<span dir="ltr">AWS</span>, ו-<span dir="ltr">Lambda</span> מגיב</td><td><span dir="ltr">Cloudflare</span> התחילה בלהפוך אתרים למהירים ובטוחים יותר, והרשת שלה יושבת בין המשתמשים לאתרים בכל העולם. הקוד רץ בכל המיקומים שלה בבת אחת</td></tr>
+        <tr><td>מה מריץ את הקוד</td><td><span dir="ltr">Firecracker microVMs</span>: "דירה" נפרדת לכל פונקציה, עם מערכת הפעלה משלה</td><td><span dir="ltr">V8 isolates</span>: "חדרים" בתוך בניין אחד שכבר רץ, תהליך <span dir="ltr">V8</span> אחד עם לקוחות רבים</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>הפשרה לפי המצגת: <span dir="ltr">Lambda</span> = הפרדה חזקה יותר וחופש רב יותר (כל שפה, יותר זיכרון, ריצות ארוכות). <span dir="ltr">Workers</span> = מהירות וקלילות, אבל מגבלות חמורות יותר.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L4-L5-L6.pdf</span>, עמ׳ 15–17 (מצגת סטודנטים)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. הפעלה קרה, ואיך AWS נלחמת בה</h2>
+    <p>
+      <span class="term" data-term="cold-start">הפעלה קרה</span> (<span dir="ltr">Cold start</span>) היא העיכוב בפעם הראשונה שפונקציה רצה, בזמן שהפלטפורמה מכינה הכול.
+      ב-<span dir="ltr">Workers</span> היא כ-5 מילי-שניות, "כל כך מהר שאף אחד לא מרגיש". ב-<span dir="ltr">Lambda</span> היא לרוב מאות מילי-שניות, וב-<span dir="ltr">Java</span> כמה שניות.
+    </p>
+    <p>שתי הדרכים של <span dir="ltr">AWS</span> לצמצם אותה:</p>
+    <table>
+      <thead><tr><th>הדרך</th><th>איך היא עובדת</th><th>המחיר</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">SnapStart</span></td><td>לוקחת תמונת מצב של הפונקציה אחרי שההכנה הסתיימה, וההפעלה הבאה טוענת אותה במקום להתחיל מאפס ("כמו שמירת משחק"). זמין ל-<span dir="ltr">Java</span>, <span dir="ltr">Python</span> ו-<span dir="ltr">.NET</span></td><td>לא מפורט במצגת</td></tr>
+        <tr><td><span dir="ltr">Provisioned Concurrency</span></td><td>משלמים ל-<span dir="ltr">AWS</span> כדי להחזיק כמה עותקים חמים תמיד, בלי הפעלה קרה. <span dir="ltr">Concurrency</span> = כמה עותקים רצים בו-זמנית</td><td>משלמים גם כשאף אחד לא משתמש: "תמיד חם, תמיד משלם"</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L4-L5-L6.pdf</span>, עמ׳ 18–19 (מצגת סטודנטים)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. מגבלות, וזמן CPU מול זמן שעון</h2>
+    <table>
+      <thead><tr><th></th><th><span dir="ltr">AWS Lambda</span></th><th><span dir="ltr">Cloudflare Workers</span></th></tr></thead>
+      <tbody>
+        <tr><td>זיכרון</td><td>לבחירה: 128 <span dir="ltr">MB</span> עד 10,240 <span dir="ltr">MB</span> (10 <span dir="ltr">GB</span>)</td><td>תמיד 128 <span dir="ltr">MB</span></td></tr>
+        <tr><td>כוח עיבוד (<span dir="ltr">vCPU</span>)</td><td>גדל עם הזיכרון: <span dir="ltr">vCPU</span> מלא אחד בכ-1,769 <span dir="ltr">MB</span></td><td>לא ניתן להגדרה</td></tr>
+        <tr><td>זמן ריצה מקסימלי</td><td><span dir="ltr">Timeout</span>: ‏15 דקות לריצה</td><td>זמן <span dir="ltr">CPU</span>: ‏10 מילי-שניות (חינם) · עד 5 דקות (בתשלום)</td></tr>
+        <tr><td>גודל קוד</td><td>50 <span dir="ltr">MB</span> ישירות · 250 <span dir="ltr">MB</span> דרך <span dir="ltr">S3</span></td><td>3 <span dir="ltr">MB</span> (חינם) · 10 <span dir="ltr">MB</span> (בתשלום), דחוס</td></tr>
+      </tbody>
+    </table>
+    <p>
+      שימו לב לשורת זמן הריצה: <span dir="ltr">Lambda</span> מגביל זמן שעון, ו-<span dir="ltr">Workers</span> מגביל זמן <span dir="ltr">CPU</span>. המצגת מסבירה את ההבדל בעזרת שף שמכין פיצה:
+      5 דקות הכנת בצק, ואז 15 דקות המתנה לתנור שבהן השף לא עושה כלום.
+    </p>
+    <ul>
+      <li><span class="term" data-term="cpu-time">זמן <span dir="ltr">CPU</span></span> = 5 דקות: הזמן שהמעבד באמת עובד על הקוד.</li>
+      <li><span class="term" data-term="wall-clock-time">זמן שעון</span> (<span dir="ltr">Wall-clock time</span>) = 20 דקות: כל הזמן מההתחלה עד הסוף, כמו שעון עצר על הקיר.</li>
+      <li>ההמתנה לתנור היא <span dir="ltr">I/O</span>: המתנה לדברים מחוץ לקוד, בסיס נתונים, <span dir="ltr">API</span> אחר, קובץ.</li>
+    </ul>
+    <aside class="callout callout-key">
+      <p><span dir="ltr">Workers</span> סופר ומחייב רק זמן <span dir="ltr">CPU</span>, ולכן המתנה לבסיס נתונים חינמית. <span dir="ltr">Lambda</span> מחייב לפי זמן שעון, ולכן משלמים גם על ההמתנה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L4-L5-L6.pdf</span>, עמ׳ 20–21 (מצגת סטודנטים)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. התמחור</h2>
+    <p><strong><span dir="ltr">AWS Lambda</span></strong>: החשבון בנוי משני חלקים.</p>
+    <ul>
+      <li><span dir="ltr">$0.20</span> לכל מיליון בקשות.</li>
+      <li>ועוד <span class="term" data-term="gb-second"><span dir="ltr">GB</span>-שניות</span>, בכ-<span dir="ltr">$0.0000166667</span> כל אחת. <span dir="ltr">GB</span>-שנייה = זיכרון × זמן ריצה: למשל 0.5 <span dir="ltr">GB</span> (512 <span dir="ltr">MB</span>) × 2 שניות = 1 <span dir="ltr">GB</span>-שנייה. החיוב לפי מילי-שנייה, מעוגל כלפי מעלה.</li>
+      <li>מכסה חינמית: 400,000 <span dir="ltr">GB</span>-שניות בחודש, כלומר פונקציה של 128 <span dir="ltr">MB</span> שרצה שנייה אחת כ-3.2 מיליון פעמים.</li>
+      <li>מעבדי <span dir="ltr">Graviton</span> (<span dir="ltr">ARM</span>, השבב של <span dir="ltr">Amazon</span>) זולים בכ-20% מ-<span dir="ltr">x86</span>.</li>
+    </ul>
+    <p><strong><span dir="ltr">Cloudflare Workers</span></strong>:</p>
+    <ul>
+      <li>תוכנית חינמית: 100,000 בקשות ביום.</li>
+      <li>תוכנית בתשלום: <span dir="ltr">$5</span> לחודש, כולל 10 מיליון בקשות ו-30 מיליון מילי-שניות <span dir="ltr">CPU</span>.</li>
+      <li>מעבר לזה: <span dir="ltr">$0.30</span> לכל מיליון בקשות, ו-<span dir="ltr">$0.02</span> לכל מיליון מילי-שניות <span dir="ltr">CPU</span>.</li>
+      <li>הדוגמה של <span dir="ltr">Cloudflare</span> במצגת: 15 מיליון בקשות × 7 מילי-שניות <span dir="ltr">CPU</span> כל אחת ≈ ‏<span dir="ltr">$8</span> לחודש.</li>
+    </ul>
+
+    <p><strong>תרגיל:</strong> בדקו את הדוגמה של <span dir="ltr">Cloudflare</span> (‏15 מיליון בקשות × 7 מילי-שניות) לפי המחירון.</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step">בסיס: <span dir="ltr">$5</span>, כולל 10 מיליון בקשות ו-30 מיליון מילי-שניות <span dir="ltr">CPU</span>.</div>
+        <div class="reveal-step">בקשות מעבר למכסה: 15 − 10 = 5 מיליון × <span dir="ltr">$0.30</span> = <span dir="ltr">$1.50</span>.</div>
+        <div class="reveal-step">זמן <span dir="ltr">CPU</span>: 15 מיליון × 7 = 105 מיליון מילי-שניות. מעבר למכסה: 105 − 30 = 75 מיליון × <span dir="ltr">$0.02</span> = <span dir="ltr">$1.50</span>.</div>
+        <div class="reveal-step">סך הכול: <span dir="ltr">5 + 1.50 + 1.50 = $8</span>, כמו במצגת.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L4-L5-L6.pdf</span>, עמ׳ 22–23 (מצגת סטודנטים)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. שירותי העזר, ומה חדש</h2>
+    <p>
+      פונקציה שוכחת הכול אחרי שהיא רצה (<span dir="ltr">stateless</span>), ולכן כל פלטפורמה מציעה שירותי עזר לשאר האפליקציה:
+    </p>
+    <table>
+      <thead><tr><th>מה האפליקציה צריכה</th><th><span dir="ltr">AWS</span></th><th><span dir="ltr">Cloudflare</span></th></tr></thead>
+      <tbody>
+        <tr><td>לשמור קבצים (תמונות, וידאו, גיבויים)</td><td><span dir="ltr">S3</span></td><td><span dir="ltr">R2</span>, כמו <span dir="ltr">S3</span>, בלי עמלות יציאה</td></tr>
+        <tr><td>לשמור נתוני אפליקציה (משתמשים, הזמנות)</td><td><span dir="ltr">DynamoDB</span>, בסיס נתונים מהיר</td><td><span dir="ltr">D1</span>, בסיס נתונים <span dir="ltr">SQL</span> (<span dir="ltr">SQLite</span>)</td></tr>
+        <tr><td>לקרוא נתונים קטנים מהר מאוד, בכל מקום</td><td><span dir="ltr">DynamoDB</span>, שעובד גם כמפתח-ערך</td><td><span dir="ltr">KV</span>, מאגר מפתח-ערך גלובלי</td></tr>
+        <tr><td>לטפל במשימות אחת אחרי השנייה, בתור</td><td><span dir="ltr">SQS</span>, תור הודעות</td><td><span dir="ltr">Queues</span>, כמו <span dir="ltr">SQS</span></td></tr>
+        <tr><td>תהליך רב-שלבי, או לזכור מצב</td><td><span dir="ltr">Step Functions</span>, מחבר פונקציות לתהליך</td><td><span dir="ltr">Durable Objects</span>, נותן ל-<span dir="ltr">Workers</span> מצב: צ'אטים, משחקים</td></tr>
+      </tbody>
+    </table>
+    <p>החידושים של 2025–2026 לפי המצגת:</p>
+    <ul>
+      <li><strong><span dir="ltr">Lambda Managed Instances</span></strong> (<span dir="ltr">AWS</span>, 2025): פונקציות <span dir="ltr">Lambda</span> רגילות שרצות על מכונות <span dir="ltr">EC2</span> ש-<span dir="ltr">AWS</span> מנהלת. מתאים לתנועה כבדה ויציבה, יכול להיות זול וצפוי יותר, ומאפשר <span dir="ltr">timeout</span> של 90 דקות בחלק מסוגי ההפעלה.</li>
+      <li><strong><span dir="ltr">Lambda Durable Functions</span></strong> (<span dir="ltr">AWS</span>, 2025): פונקציות שיכולות לעצור ולהמשיך. הן שומרות התקדמות (<span dir="ltr">checkpoints</span>) ויכולות לחכות הרבה זמן, אפילו לאישור של אדם, בלי לשלם על ההמתנה. שימושי לתשלומים ולסוכני <span dir="ltr">AI</span>.</li>
+      <li><strong><span dir="ltr">Cloudflare Containers</span></strong>: הרצת קונטיינרים מלאים של <span dir="ltr">Docker</span> על הרשת של <span dir="ltr">Cloudflare</span>, לעומסים שלא נכנסים ל-<span dir="ltr">isolate</span> קטן של 128 <span dir="ltr">MB</span>.</li>
+    </ul>
+    <aside class="callout callout-key">
+      <p>הסיכום של המצגת: קצר, גלובלי ורגיש להשהיה ← <span dir="ltr">Workers</span> (מהירות ופריסה גלובלית). כבד, ארוך ומחובר ל-<span dir="ltr">AWS</span> ← <span dir="ltr">Lambda</span> (כוח וגמישות).</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L4-L5-L6.pdf</span>, עמ׳ 24–26 (מצגת סטודנטים)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">פונקציה מבצעת 3 מילי-שניות של חישוב, ואז מחכה 400 מילי-שניות לתשובה מבסיס נתונים. על כמה זמן משלמים בכל פלטפורמה, לפי המצגת?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה הפוך. Workers סופר רק זמן CPU, ו-Lambda מחייב לפי זמן שעון.">ב-<span dir="ltr">Workers</span> על 403 מילי-שניות, ב-<span dir="ltr">Lambda</span> על 3</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ההמתנה לבסיס הנתונים היא I/O, 'ההמתנה לתנור'. Workers מחייב רק זמן CPU (3 מ״ש), ו-Lambda מחייב לפי זמן שעון, כולל ההמתנה (403 מ״ש).">ב-<span dir="ltr">Workers</span> על כ-3 מילי-שניות של <span dir="ltr">CPU</span>, ב-<span dir="ltr">Lambda</span> על כ-403 מילי-שניות של זמן שעון</button></li>
+        <li><button data-feedback="ההבדל העיקרי בין הפלטפורמות לפי המצגת הוא בדיוק כאן: זמן CPU מול זמן שעון.">בשתיהן על 403 מילי-שניות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">כמה <span dir="ltr">GB</span>-שניות צורכת הפעלה אחת של פונקציית <span dir="ltr">Lambda</span> עם 2,048 <span dir="ltr">MB</span> זיכרון שרצה 1.5 שניות?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="2,048 MB הם 2 GB, לא 1. GB-שנייה = זיכרון ב-GB × זמן בשניות.">‏1.5</button></li>
+        <li><button data-correct="true" data-feedback="נכון. 2,048 MB = 2 GB, ו-2 × 1.5 = 3 GB-שניות.">‏3</button></li>
+        <li><button data-feedback="3,072 מכפיל MB בשניות. צריך להמיר קודם ל-GB: 2,048 MB = 2 GB.">‏3,072</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">עבודת עיבוד וידאו צריכה 4 <span dir="ltr">GB</span> זיכרון ורצה כ-10 דקות. איזו פלטפורמה מתאימה, לפי טבלת המגבלות?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. Lambda מאפשר עד 10,240 MB זיכרון ועד 15 דקות לריצה. Workers מוגבל תמיד ל-128 MB, הרבה פחות מ-4 GB.">‏<span dir="ltr">Lambda</span>: עד 10 <span dir="ltr">GB</span> זיכרון ו-15 דקות</button></li>
+        <li><button data-feedback="Workers מוגבל תמיד ל-128 MB זיכרון, הרבה פחות מ-4 GB.">‏<span dir="ltr">Workers</span>, כי ההפעלה הקרה שלו מהירה יותר</button></li>
+        <li><button data-feedback="Lambda מאפשר עד 10 GB ו-15 דקות, ולכן העבודה הזו נכנסת בו.">אף אחת; זה גדול מדי ל-<span dir="ltr">FaaS</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">אתר עם משתמשים בכל העולם צריך לבדוק הרשאה בכל בקשה, בחישוב של מילי-שניות בודדות, וכל השהיה מורגשת. מה הבחירה לפי הסיכום של המצגת?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="Lambda מתאים לפי המצגת לעבודה כבדה וארוכה. כאן העבודה קצרה, גלובלית ורגישה להשהיה, ובנוסף ההפעלה הקרה של Lambda היא מאות מילי-שניות.">‏<span dir="ltr">Lambda</span>, בגלל הכוח שלו</button></li>
+        <li><button data-correct="true" data-feedback="נכון. קצר, גלובלי ורגיש להשהיה ← Workers: הפעלה קרה של כ-5 מ״ש, והקוד רץ בכל המיקומים של Cloudflare בבת אחת.">‏<span dir="ltr">Workers</span>: קצר, גלובלי ורגיש להשהיה</button></li>
+        <li><button data-feedback="Provisioned Concurrency מוריד את ההפעלה הקרה, אבל משלמים עליו גם כשאין תנועה, והוא לא מפזר את הקוד לכל העולם.">‏<span dir="ltr">Lambda</span> עם <span dir="ltr">Provisioned Concurrency</span>, תמיד</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">כמה תעלה בחודש תוכנית <span dir="ltr">Workers</span> בתשלום עם 20 מיליון בקשות של 5 מילי-שניות <span dir="ltr">CPU</span> כל אחת?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="5 דולר הוא רק הבסיס. גם הבקשות וגם זמן ה-CPU עוברים את מה שכלול בו.">‏<span dir="ltr">$5.00</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. בקשות: 20 − 10 = 10 מיליון × 0.30 = 3 דולר. CPU: 20 מיליון × 5 = 100 מיליון מ״ש, מעבר ל-30 מיליון: 70 × 0.02 = 1.40 דולר. ביחד עם הבסיס: 5 + 3 + 1.40 = 9.40 דולר.">‏<span dir="ltr">$9.40</span></button></li>
+        <li><button data-feedback="זה מחשב את כל הבקשות וכל זמן ה-CPU בלי לנכות את מה שכלול ב-5 הדולר (10 מיליון בקשות ו-30 מיליון מ״ש).">‏<span dir="ltr">$13.00</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">פונקציית <span dir="ltr">Lambda</span> צריכה לזכור את סל הקניות של משתמש בין בקשה לבקשה. מה התכנון הנכון לפי המצגת?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="לפי המצגת, פונקציה שוכחת הכול אחרי שהיא רצה (stateless). משתנה בזיכרון לא ישרוד לבקשה הבאה.">לשמור את הסל במשתנה בתוך הפונקציה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. פונקציה היא stateless, ולכן המצב נשמר בשירות עזר. בטבלת שירותי העזר, נתוני אפליקציה (משתמשים, הזמנות) נשמרים ב-AWS ב-DynamoDB.">לשמור אותו בשירות עזר, למשל <span dir="ltr">DynamoDB</span></button></li>
+        <li><button data-feedback="לפי המצגת, Provisioned Concurrency נועד רק למנוע הפעלה קרה. הוא לא משנה את העובדה שפונקציה שוכחת הכול אחרי שהיא רצה.">להפעיל <span dir="ltr">Provisioned Concurrency</span>, כדי שהפונקציה לא תיכבה</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

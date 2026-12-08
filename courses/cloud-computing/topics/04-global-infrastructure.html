@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>התשתית הגלובלית: Regions, Availability Zones ו-Edge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="04-global-infrastructure">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: הענן הוא לא מקום אחד</h2>
+    <p>
+      "הענן" נשמע כמו משהו מופשט, אבל מאחוריו יש מבנים פיזיים: מרכזי נתונים, סיבים אופטיים, חשמל וקירור.
+      השקפים של הרצאה 1 מסבירים איך <span dir="ltr">AWS</span> מארגנת את כל זה בהיררכיה, ולמה הפריסה הזו מאפשרת לבנות מערכת שלא נופלת כשמשהו אחד נשבר.
+    </p>
+    <p>
+      לפי השקף, התשתית של <span dir="ltr">AWS</span> פרוסה בכל העולם, ומורכבת מ-<span dir="ltr">Regions</span>, <span dir="ltr">Availability Zones</span>, נקודות קצה בקצה הרשת (<span dir="ltr">Edge Endpoints</span>) ו-<span dir="ltr">Local Zones</span>.
+      בשקף על מסגרת הקורס מופיעים גם המספרים: כ-200 שירותים וכ-300 תתי-שירותים, 39 אזורים (ועוד 2 שהוכרזו), 124 אזורי זמינות, ויותר מ-750 נקודות נוכחות (<span dir="ltr">PoP</span>).
+    </p>
+    <aside class="callout callout-key">
+      <p>ההיררכיה בקיצור: <span dir="ltr">AWS</span> ← <span dir="ltr">Regions</span> ← <span dir="ltr">Availability Zones</span> ← מרכזי נתונים. בצד יש הרחבות שמקרבות את הענן למשתמש: <span dir="ltr">Local Zones</span>, <span dir="ltr">Wavelength Zones</span> ונקודות נוכחות.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L1</span>, עמ׳ 20, 53</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. Regions ו-Availability Zones</h2>
+    <table>
+      <thead><tr><th>הרכיב</th><th>מה השקף אומר</th><th>דוגמה מהשקף</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="term" data-term="region">Region</span> (אזור)</td>
+          <td>אזור גאוגרפי נפרד, שמכיל כמה <span dir="ltr">Availability Zones</span> מבודדים</td>
+          <td><span dir="ltr">il-central-1</span> (ישראל)</td>
+        </tr>
+        <tr>
+          <td><span class="term" data-term="availability-zone">Availability Zone (AZ)</span> (אזור זמינות)</td>
+          <td>בכל <span dir="ltr">Region</span> יש לפחות 2 <span dir="ltr">AZs</span>, ברוב האזורים 3, ויש עד 6. כל <span dir="ltr">AZ</span> הוא מרכז נתונים נפרד אחד או יותר, בדרך כלל 3</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><span class="term" data-term="data-center">מרכז נתונים</span> (<span dir="ltr">Data Center</span>)</td>
+          <td>מתקנים נפרדים, חשמל כפול (<span dir="ltr">Redundant power</span>), וסיב אופטי ייעודי בתוך המטרופולין</td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      התרשים "<span dir="ltr">AWS Global Infrastructure Components</span>" מוסיף על ה-<span dir="ltr">AZs</span> שלושה ביטויים: הם <strong>מבודדים לגמרי</strong> זה מזה (<span dir="ltr">Fully isolated</span>), יש ביניהם <strong>יתירות מלאה</strong> (<span dir="ltr">Complete redundancy</span>), והמרחק ביניהם הוא <strong>קילומטרים רבים</strong> (<span dir="ltr">Many kms</span>).
+      הרשת שמחברת אותם בנויה במיוחד לשם כך, זמינה מאוד, עם השהיה נמוכה (<span dir="ltr">Low latency</span>), ועשויה מסיבים אופטיים מקבילים ויתירים.
+    </p>
+    <p>
+      למה זה חשוב? בסיפור הלקוח בפרק <a href="03-case-study-challenges.html">סיפור לקוח</a> הדרישה הייתה אפס השבתה, והאתגר היה לבטל נקודת כשל יחידה.
+      אזורי זמינות מבודדים ורחוקים זה מזה הם בדיוק מה שמאפשר לפזר עותקים של מערכת כך שאסון במקום אחד לא יפיל את כולה. לפי הסילבוס, גישת ה-<span dir="ltr">Multi AZ</span> נלמדת במפגש "זמינות ושרידות".
+    </p>
+    <aside class="callout callout-key">
+      <p>מרכז נתונים ⊂ <span dir="ltr">AZ</span> ⊂ <span dir="ltr">Region</span>. ה-<span dir="ltr">AZs</span> באותו <span dir="ltr">Region</span> מבודדים ורחוקים זה מזה, אבל מחוברים ברשת מהירה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L1</span>, עמ׳ 53, 55–56; סילבוס, עמ׳ 4</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. נקודות קצה אזוריות</h2>
+    <p>
+      <span class="term" data-term="regional-endpoint">נקודות קצה אזוריות</span> (<span dir="ltr">Regional Endpoints</span>) הן, לפי השקף, כתובות <span dir="ltr">URL</span> שמוקצות לשירותים כדי לקבל בקשות ולצמצם את השהיית הנתונים (<span dir="ltr">latency</span>).
+      הדוגמה בשקף: <span dir="ltr">dynamodb.us-west-2...</span>
+    </p>
+    <p>
+      מהדוגמה רואים איך הכתובת בנויה: שם השירות (<span dir="ltr">dynamodb</span>) ואחריו שם ה-<span dir="ltr">Region</span> (<span dir="ltr">us-west-2</span>).
+      כלומר, כשפונים לשירות דרך נקודת הקצה של אזור מסוים, הבקשה הולכת לשירות שבאותו אזור.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L1</span>, עמ׳ 53</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. להתקרב למשתמש: Local Zones ו-Wavelength Zones</h2>
+    <table>
+      <thead><tr><th>הרכיב</th><th>מה השקף אומר</th><th>שימושים ודוגמה</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="term" data-term="local-zone">Local Zone</span></td>
+          <td>הרחבה של <span dir="ltr">Region</span>, שמוצבת ליד ריכוזי אוכלוסייה ותעשייה גדולים, להשהיה נמוכה במיוחד (<span dir="ltr">ultra-low latency</span>)</td>
+          <td>דוגמה: <span dir="ltr">us-west-2-lax-1a</span></td>
+        </tr>
+        <tr>
+          <td><span class="term" data-term="wavelength-zone">Wavelength Zone</span></td>
+          <td>תשתית שמשובצת בתוך מרכזי הנתונים של ספקי תקשורת (<span dir="ltr">CSP, communications service providers</span>), בקצה של רשתות <span dir="ltr">5G</span>, ומותאמת לאפליקציות מובייל שצריכות השהיה נמוכה</td>
+          <td>כלי רכב מחוברים, שידור חי אינטראקטיבי, ואבחון רפואי בזמן אמת בעזרת <span dir="ltr">ML</span> בקצה הרשת. דוגמה: <span dir="ltr">us-west-2-wl1</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      שימו לב לשמות בדוגמאות: שתיהן מתחילות ב-<span dir="ltr">us-west-2</span>, השם של ה-<span dir="ltr">Region</span> שהן מרחיבות.
+      ב-<span dir="ltr">Local Zone</span> מופיע אחריו קוד של עיר (<span dir="ltr">lax</span>), וב-<span dir="ltr">Wavelength Zone</span> מופיע <span dir="ltr">wl</span>.
+    </p>
+    <aside class="callout callout-key">
+      <p><span dir="ltr">Local Zone</span> מקרבת את הענן לעיר גדולה; <span dir="ltr">Wavelength Zone</span> מקרבת אותו לרשת ה-<span dir="ltr">5G</span> של ספק התקשורת. שתיהן נועדו להשהיה נמוכה, ושתיהן שייכות ל-<span dir="ltr">Region</span> מסוים.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L1</span>, עמ׳ 53–54</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. נקודות נוכחות ו-CloudFront</h2>
+    <p>
+      בצד ימין של התרשים "<span dir="ltr">AWS Global Infrastructure Components</span>" מופיעות <span class="term" data-term="pop">נקודות נוכחות</span> (<span dir="ltr">Point of Presence, PoP</span>).
+      לפי התרשים, אלה מיקומי קצה (<span dir="ltr">Edge locations</span>) ושרתי מטמון אזוריים בקצה (<span dir="ltr">Regional edge cache servers</span>), והן משרתות את <span class="term" data-term="cloudfront">Amazon CloudFront</span>, רשת הפצת התוכן הגלובלית (<span dir="ltr">Global Content Delivery Network, CDN</span>).
+      התרשים מראה תוכן של הלקוח שעובר דרך <span dir="ltr">CloudFront</span> אל משתמשי הקצה.
+    </p>
+    <p>
+      במודל האחריות המשותפת (הפרק הבא), "מיקומי קצה" (<span dir="ltr">Edge Locations</span>) מופיעים לצד <span dir="ltr">Regions</span> ו-<span dir="ltr">Availability Zones</span> כחלק מהתשתית הגלובלית שבאחריות <span dir="ltr">AWS</span>. לפי הסילבוס, הפצת תוכן (<span dir="ltr">CDN</span>) נלמדת במפגש "שירותים מנוהלים".
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L1</span>, עמ׳ 55, 63; סילבוס, עמ׳ 5</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">חברה פורסת את כל השרתים שלה ב-<span dir="ltr">AZ</span> אחד, כי "<span dir="ltr">AZ</span> הוא ממילא כמה מרכזי נתונים". שריפה משביתה את כל ה-<span dir="ltr">AZ</span>. מה הבעיה בתכנון?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. ה-AZ כולו הוא עדיין יחידה אחת, ולכן הוא נקודת כשל יחידה. לפי השקף, בכל Region יש לפחות 2 AZs, מבודדים לגמרי ורחוקים זה מזה קילומטרים רבים. פריסה על יותר מ-AZ אחד היא מה שמגן מפני אירוע כזה.">ה-<span dir="ltr">AZ</span> כולו הפך לנקודת כשל יחידה; היה צריך לפרוס על כמה <span dir="ltr">AZs</span> מבודדים באותו <span dir="ltr">Region</span></button></li>
+        <li><button data-feedback="מעבר ל-Region אחר אפשרי, אבל השקף מציין שבכל Region כבר יש לפחות 2 AZs מבודדים. הפריסה נכשלה כי הכול ישב ב-AZ אחד.">אין דרך להגן מפני זה, חוץ מלעבור לספק ענן אחר</button></li>
+        <li><button data-feedback="כמה מרכזי נתונים בתוך AZ אחד לא מספיקים כשכל ה-AZ מושבת. ההגנה היא בפיזור בין AZs, שהם מבודדים ורחוקים זה מזה.">התכנון בסדר, כי היו בו כמה מרכזי נתונים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מפתח רואה בקוד את הכתובת <span dir="ltr">dynamodb.eu-central-1...</span>. לפי מבנה הדוגמה בשקף, מה אפשר להסיק?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="נקודת קצה אזורית מזוהה עם Region, לא עם עיר. שם העיר מופיע בדוגמה של Local Zone (lax), וכאן אין אחד כזה.">זו <span dir="ltr">Local Zone</span> בעיר <span dir="ltr">central</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. בדוגמה מהשקף, dynamodb.us-west-2, שם השירות בא קודם ואחריו שם ה-Region. אותו מבנה כאן: שירות DynamoDB, באזור eu-central-1.">זו נקודת קצה של השירות <span dir="ltr">DynamoDB</span> באזור <span dir="ltr">eu-central-1</span></button></li>
+        <li><button data-feedback="אין בכתובת wl, הסימן של Wavelength Zone בדוגמה מהשקף. זו נקודת קצה אזורית רגילה.">זו <span dir="ltr">Wavelength Zone</span> של ספק תקשורת</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">חברה מפתחת מערכת לרכבים אוטונומיים שמתקשרים דרך רשת <span dir="ltr">5G</span>, וכל אלפית שנייה חשובה. איזה רכיב מהשקפים מתאים לה במיוחד?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="Region רגיל רחוק יותר מהרשת הסלולרית. השקף מתאר רכיב שיושב בתוך מרכזי הנתונים של ספקי התקשורת.">‏<span dir="ltr">Region</span> רגיל עם כמה <span dir="ltr">AZs</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי השקף, Wavelength Zones משובצות במרכזי הנתונים של ספקי תקשורת בקצה רשתות 5G, ומותאמות לאפליקציות מובייל בהשהיה נמוכה. כלי רכב מחוברים הם אחד השימושים שבשקף.">‏<span dir="ltr">Wavelength Zone</span></button></li>
+        <li><button data-feedback="Regional Endpoint הוא כתובת URL של שירות באזור. הוא לא מקרב את התשתית לרשת ה-5G.">‏<span dir="ltr">Regional Endpoint</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">סטודיו לעריכת וידאו בלוס אנג׳לס צריך השהיה נמוכה במיוחד מול שרתים בענן, והעובדים מחוברים מהמשרד ולא דרך הסלולר. מה מתאים יותר?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. Local Zone היא הרחבה של Region ליד ריכוזי אוכלוסייה ותעשייה, להשהיה נמוכה במיוחד. הדוגמה בשקף, us-west-2-lax-1a, היא בדיוק לוס אנג׳לס.">‏<span dir="ltr">Local Zone</span>, למשל <span dir="ltr">us-west-2-lax-1a</span></button></li>
+        <li><button data-feedback="Wavelength Zone מותאמת לאפליקציות מובייל ברשתות 5G. העובדים כאן לא מחוברים דרך הסלולר.">‏<span dir="ltr">Wavelength Zone</span>, כי היא הכי קרובה למשתמשים</button></li>
+        <li><button data-feedback="PoP משרתות את רשת הפצת התוכן CloudFront. הסטודיו צריך שרתים קרובים לעבודה, לא רק הפצה של תוכן למשתמשי קצה.">נקודת נוכחות (<span dir="ltr">PoP</span>)</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">סטודנט כותב: "<span dir="ltr">Region</span> הוא מרכז נתונים גדול אחד". לפי השקפים, מה לא מדויק?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההפך: Region הוא הרמה הגבוהה בהיררכיה, לא החלק הקטן שבה.">‏<span dir="ltr">Region</span> הוא חלק קטן בתוך מרכז נתונים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי השקף, Region מכיל לפחות 2 AZs (ברוב המקרים 3), וכל AZ הוא מרכז נתונים נפרד אחד או יותר, בדרך כלל 3. כלומר ב-Region יש בדרך כלל הרבה מרכזי נתונים.">‏<span dir="ltr">Region</span> מכיל לפחות שני <span dir="ltr">AZs</span>, וכל <span dir="ltr">AZ</span> הוא מרכז נתונים אחד או יותר</button></li>
+        <li><button data-feedback="אין בשקף מגבלה כזו. ההיררכיה היא Region ← AZs ← מרכזי נתונים.">‏<span dir="ltr">Region</span> יכול להכיל רק <span dir="ltr">AZ</span> אחד</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">האתר של חברה רץ ב-<span dir="ltr">Region</span> אחד, אבל התמונות והסרטונים שבו נשלחים מהר למשתמשים בכל העולם. איזה רכיב מהתרשים מסביר את זה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="Local Zone מרחיבה Region אחד לעיר אחת. היא לא שולחת תוכן לכל העולם.">‏<span dir="ltr">Local Zone</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. בתרשים, נקודות הנוכחות הן מיקומי קצה ושרתי מטמון אזוריים, שמשרתים את Amazon CloudFront, רשת הפצת התוכן הגלובלית, ומעבירים את התוכן של הלקוח למשתמשי הקצה.">נקודות הנוכחות (<span dir="ltr">PoP</span>) של <span dir="ltr">CloudFront</span>, רשת הפצת התוכן</button></li>
+        <li><button data-feedback="AZs נוספים באותו Region משפרים את העמידות, אבל לא מקרבים את התוכן למשתמשים ביבשות אחרות.">עוד <span dir="ltr">AZs</span> באותו <span dir="ltr">Region</span></button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

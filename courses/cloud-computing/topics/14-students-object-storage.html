@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מצגת סטודנטים: Spaces מול S3 מול R2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="14-students-object-storage">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. מה המצגת הזו</h2>
+    <p>
+      הפרק הזה מבוסס על מצגת של סטודנטים בקורס, שהוצגה בהרצאה 3 ונמצאת בקובץ השקפים של ההרצאה.
+      היא משווה שלושה שירותי <span class="term" data-term="object-storage">אחסון אובייקטים</span>: <span dir="ltr">DigitalOcean Spaces</span>, ‏<span dir="ltr">Amazon S3</span> ו-<span dir="ltr">Cloudflare R2</span>.
+    </p>
+    <aside class="callout callout-warn">
+      <p>כל המחירים והחישובים כאן הם של הסטודנטים: מחירון רשמי בלבד, אזור <span dir="ltr">us-east-1</span> ל-<span dir="ltr">S3</span>, שנבדק ב-5 בנובמבר 2026, כש-1 <span dir="ltr">TB</span> נספר כ-1,024 <span dir="ltr">GB</span>. אלה נתונים של הסטודנטים, לא של המרצה, ומחירים בענן משתנים.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L3.pdf</span>, עמ׳ 6, 24 (מצגת סטודנטים)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. אותו עומס, שלושה חשבונות</h2>
+    <p>המצגת פותחת בעומס אחד: 5 <span dir="ltr">TB</span> מאוחסנים, 50 <span dir="ltr">TB</span> מורדים, 10 מיליון כתיבות ו-200 מיליון קריאות בחודש.</p>
+    <table>
+      <thead><tr><th></th><th><span dir="ltr">Spaces</span></th><th><span dir="ltr">S3</span></th><th><span dir="ltr">R2</span></th></tr></thead>
+      <tbody>
+        <tr><td>"אפליקציה שגדלה" (העומס שלמעלה)</td><td><span dir="ltr">$604</span></td><td><span dir="ltr">$4,642</span></td><td><span dir="ltr">$186</span></td></tr>
+        <tr><td>"אתר קטן" (100 <span dir="ltr">GB</span>, ‏500 <span dir="ltr">GB</span> מורדים, מיליון כתיבות, 10 מיליון קריאות)</td><td><span dir="ltr">$5.00</span></td><td><span dir="ltr">$47.30</span></td><td><span dir="ltr">$1.35</span></td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>באפליקציה שגדלה, <span class="term" data-term="egress">תעבורה יוצאת</span> (<span dir="ltr">egress</span>) היא <span dir="ltr">$4,394</span> מתוך החשבון של <span dir="ltr">S3</span>, כ-95%. כשהמשתמשים מורידים הרבה יותר ממה שמאוחסן, מחיר ההורדה קובע, לא מחיר האחסון.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L3.pdf</span>, עמ׳ 7, 19 (מצגת סטודנטים)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. מה זה אובייקט</h2>
+    <p>לפי המצגת, אובייקט אחד בנוי משלושה חלקים:</p>
+    <ul>
+      <li><strong>מפתח</strong> (<span dir="ltr">Key</span>), למשל <span dir="ltr">photos/2026/cat.jpg</span></li>
+      <li><strong>נתונים</strong> (<span dir="ltr">Data</span>): הבתים של הקובץ</li>
+      <li><strong>מטא-דאטה</strong> (<span dir="ltr">Metadata</span>): סוג, גודל, תגיות</li>
+    </ul>
+    <p>
+      שומרים ומושכים אובייקט ב-<span dir="ltr">PUT / GET</span> על <span dir="ltr">HTTPS</span>, בתוך <span dir="ltr">Bucket</span> שטוח: אין תיקיות אמיתיות, והלוכסנים במפתח הם רק תווים. הקיבולת גדלה בלי להקצות דיסקים.
+    </p>
+    <table>
+      <thead><tr><th>סוג</th><th>איך ניגשים</th><th>שימוש טיפוסי</th></tr></thead>
+      <tbody>
+        <tr><td>בלוק (<span dir="ltr">Block</span>)</td><td>דיסק גולמי שמחובר לשרת</td><td>בסיסי נתונים, כונני אתחול</td></tr>
+        <tr><td>קובץ (<span dir="ltr">File</span>)</td><td>תיקיות ונתיבים משותפים</td><td>כוננים של צוותים, אפליקציות ותיקות</td></tr>
+        <tr><td>אובייקט (<span dir="ltr">Object</span>)</td><td><span dir="ltr">HTTP API</span>, לפי מפתח</td><td>מדיה, גיבויים, אגמי נתונים</td></tr>
+      </tbody>
+    </table>
+    <p>
+      שלושת השירותים מדברים את ה-<span dir="ltr">API</span> של <span dir="ltr">S3</span>: אותו קוד עובד מול שלושתם, ורק כתובת ה-<span dir="ltr">endpoint</span> משתנה. לכן מעבר ביניהם יכול להיות שינוי בהגדרות. אבל, כמו שהמצגת מדגישה, "תואם" לא אומר "זהה".
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L3.pdf</span>, עמ׳ 8–9 (מצגת סטודנטים)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. שלושת השירותים</h2>
+    <table>
+      <thead><tr><th></th><th><span dir="ltr">Spaces</span></th><th><span dir="ltr">S3</span></th><th><span dir="ltr">R2</span></th></tr></thead>
+      <tbody>
+        <tr><td>הדמות לפי המצגת</td><td>הפשוט והצפוי</td><td>הסטנדרט, עשיר ביכולות</td><td>המתחרה בלי עלות יציאה</td></tr>
+        <tr><td>מינימום חודשי</td><td><span dir="ltr">$5</span> (כולל 250 <span dir="ltr">GB</span>, ‏1 <span dir="ltr">TB</span> תעבורה ו-<span dir="ltr">CDN</span>)</td><td>אין</td><td>אין, יש מכסה חינמית</td></tr>
+        <tr><td>אחסון, לכל <span dir="ltr">GB</span></td><td><span dir="ltr">$0.02</span> מעבר ל-250 <span dir="ltr">GB</span></td><td><span dir="ltr">$0.023</span></td><td><span dir="ltr">$0.015</span></td></tr>
+        <tr><td>תעבורה יוצאת, לכל <span dir="ltr">GB</span></td><td><span dir="ltr">$0.01</span> מעבר ל-1 <span dir="ltr">TB</span></td><td><span dir="ltr">$0.09</span> מעבר ל-100 <span dir="ltr">GB</span></td><td><span dir="ltr">$0</span></td></tr>
+        <tr><td>כתיבות, למיליון</td><td>אין מחיר מפורסם</td><td><span dir="ltr">$5.00</span></td><td><span dir="ltr">$4.50</span></td></tr>
+        <tr><td>קריאות, למיליון</td><td>אין מחיר מפורסם</td><td><span dir="ltr">$0.40</span></td><td><span dir="ltr">$0.36</span></td></tr>
+        <tr><td>השכבה הקרה הזולה ביותר</td><td><span dir="ltr">$0.007</span></td><td><span dir="ltr">$0.00099</span></td><td><span dir="ltr">$0.01</span></td></tr>
+        <tr><td>עמידות מפורסמת (<span dir="ltr">durability</span>)</td><td>לא נמצאה</td><td>11 תשיעיות, על פני 3 אזורים לפחות</td><td>11 תשיעיות</td></tr>
+        <tr><td>זמינות</td><td>‏99.9% (<span dir="ltr">SLA</span>)</td><td>‏99.99% (בתכנון)</td><td>‏99.9% (<span dir="ltr">SLA</span>)</td></tr>
+        <tr><td>מיקומים</td><td>13 אזורים</td><td>39 אזורים</td><td>אוטומטי</td></tr>
+        <tr><td>גרסאות (<span dir="ltr">Versioning</span>)</td><td>כן</td><td>כן</td><td>לא</td></tr>
+        <tr><td>מדיניות <span dir="ltr">Bucket</span></td><td>כן</td><td>כן</td><td>לא</td></tr>
+        <tr><td><span dir="ltr">Object Lock</span></td><td>חלקי</td><td>כן</td><td>לא</td></tr>
+        <tr><td>מגבלות בולטות</td><td>800 פעולות בשנייה לכל <span dir="ltr">Bucket</span>; 100 <span dir="ltr">Buckets</span> לחשבון</td><td>3,500 כתיבות ו-5,500 קריאות בשנייה לכל קידומת מפתח</td><td>כתיבה אחת בשנייה לאותו מפתח</td></tr>
+      </tbody>
+    </table>
+    <p>המשפט שמסכם את מודלי המחיר במצגת: <span dir="ltr">Spaces</span> הוא מנוי, <span dir="ltr">S3</span> מודד הכול, ו-<span dir="ltr">R2</span> מודד הכול חוץ מרוחב הפס.</p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L3.pdf</span>, עמ׳ 10–18 (מצגת סטודנטים)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. סוגי האחסון של S3</h2>
+    <p>
+      ב-<span dir="ltr">S3</span> משלמים לפי האופן שבו קוראים את הנתונים. ככל שהגישה איטית יותר, האחסון זול יותר, אבל יש זמן שהייה מינימלי, ובסוגים הזולים יש גם עמלת שליפה.
+    </p>
+    <table>
+      <thead><tr><th>הסוג</th><th>זמן גישה</th><th><span dir="ltr">$</span> ל-<span dir="ltr">GB</span> לחודש</th><th>שהייה מינימלית</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">Express One Zone</span></td><td>מילי-שניות בודדות</td><td><span dir="ltr">0.11</span></td><td>אין</td></tr>
+        <tr><td><span dir="ltr">Standard</span> (ברירת המחדל)</td><td>מילי-שניות</td><td><span dir="ltr">0.023</span></td><td>אין</td></tr>
+        <tr><td><span dir="ltr">Standard-IA</span></td><td>מילי-שניות</td><td><span dir="ltr">0.0125</span></td><td>30 ימים</td></tr>
+        <tr><td><span dir="ltr">Glacier Instant Retrieval</span></td><td>מילי-שניות</td><td><span dir="ltr">0.004</span></td><td>90 ימים</td></tr>
+        <tr><td><span dir="ltr">Glacier Flexible Retrieval</span></td><td>דקות עד שעות</td><td><span dir="ltr">0.0036</span></td><td>90 ימים</td></tr>
+        <tr><td><span dir="ltr">Glacier Deep Archive</span></td><td>שעות</td><td><span dir="ltr">0.00099</span></td><td>180 ימים</td></tr>
+      </tbody>
+    </table>
+    <p>
+      לפי המצגת, <span dir="ltr">Intelligent-Tiering</span> מעביר אובייקטים בין השכבות אוטומטית, תמורת עמלת ניטור קטנה.
+      ובארכיון של 100 <span dir="ltr">TB</span> שכמעט לא נקרא (מחיר אחסון בלבד): <span dir="ltr">S3 Glacier Deep Archive</span> ‏<span dir="ltr">$101</span>, ‏<span dir="ltr">Spaces Cold Storage</span> ‏<span dir="ltr">$717</span>, ‏<span dir="ltr">R2 Infrequent Access</span> ‏<span dir="ltr">$1,024</span>. המלכוד: שחזור מ-<span dir="ltr">Deep Archive</span> לוקח שעות, ויש מינימום של 180 ימים.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L3.pdf</span>, עמ׳ 13, 20 (מצגת סטודנטים)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. מתי לבחור מה</h2>
+    <table>
+      <thead><tr><th>העומס</th><th>הבחירה</th><th>הסיבה העיקרית</th></tr></thead>
+      <tbody>
+        <tr><td>אפליקציית ווב קטנה על <span dir="ltr">Droplets</span></td><td><span dir="ltr">Spaces</span></td><td>מחיר קבוע, <span dir="ltr">CDN</span>, תעבורה חינמית לאזור המשויך</td></tr>
+        <tr><td>פלטפורמת וידאו או תמונות גלובלית</td><td><span dir="ltr">R2</span></td><td>הורדות בלי עלות יציאה</td></tr>
+        <tr><td>רשומות בנק עם חובת שמירה</td><td><span dir="ltr">S3</span></td><td><span dir="ltr">Object Lock</span> והרשאות <span dir="ltr">IAM</span> מפורטות</td></tr>
+        <tr><td>אגם נתונים שנשאל ב-<span dir="ltr">Athena</span></td><td><span dir="ltr">S3</span></td><td>ניתוח מובנה, גישה באותו אזור</td></tr>
+        <tr><td>מאגר נתונים ל-<span dir="ltr">AI</span> שנקרא מעננים אחרים</td><td><span dir="ltr">R2</span></td><td>קריאות בין עננים בלי עמלות יציאה</td></tr>
+        <tr><td>שבע שנים של גיבויים</td><td><span dir="ltr">S3</span></td><td>המחיר הנמוך מאוד של <span dir="ltr">Deep Archive</span></td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>הכלל שהמצגת מסיימת בו: מתחילים ממה שמניע את העלות. פשטות חשובה מכול ← <span dir="ltr">Spaces</span>. שליטה, עמידה בדרישות או ארכיון ← <span dir="ltr">S3</span>. הורדות ← <span dir="ltr">R2</span>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L3.pdf</span>, עמ׳ 21–23 (מצגת סטודנטים)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">סטארט-אפ מפיץ קובץ התקנה של 2 <span dir="ltr">GB</span> שמורד מיליון פעם בחודש, ואין לו שום שירות אחר ב-<span dir="ltr">AWS</span>. לפי הכלל של המצגת, מה מתאים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="S3 גובה 0.09 דולר לכל GB יוצא אחרי 100 GB. עם 2,000 TB של הורדות בחודש, התעבורה היוצאת תשלוט בחשבון, כמו ה-95% בדוגמה של המצגת.">‏<span dir="ltr">S3</span>, כי הוא הסטנדרט</button></li>
+        <li><button data-correct="true" data-feedback="נכון. המשתמשים מורידים הרבה יותר ממה שמאוחסן, וזה בדיוק המקרה של 'הורדות חשובות מכול'. ב-R2 התעבורה היוצאת עולה 0 דולר.">‏<span dir="ltr">R2</span>, כי ההורדות הן מה שמניע את העלות</button></li>
+        <li><button data-feedback="Glacier Deep Archive נועד לנתונים שכמעט לא נקראים, עם שחזור של שעות. כאן הקובץ נקרא כל הזמן.">‏<span dir="ltr">S3 Glacier Deep Archive</span>, כי האחסון הכי זול</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לפי המחירון של המצגת, כמה יעלה בחודש לאחסן ארכיון של 10 <span dir="ltr">TB</span> ב-<span dir="ltr">Glacier Deep Archive</span> (מחיר אחסון בלבד, 1 <span dir="ltr">TB</span> = 1,024 <span dir="ltr">GB</span>)?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. 10 × 1,024 = 10,240 GB, כפול 0.00099 דולר = כ-10.14 דולר. זה עשירית מ-101 הדולר של 100 TB במצגת.">כ-<span dir="ltr">$10.14</span></button></li>
+        <li><button data-feedback="235.5 דולר הוא המחיר ב-S3 Standard (10,240 × 0.023). ב-Deep Archive המחיר לכל GB הוא 0.00099.">כ-<span dir="ltr">$235.52</span></button></li>
+        <li><button data-feedback="0.0099 הוא המחיר של 10 GB, לא של 10 TB. צריך להכפיל ב-10,240 GB.">כ-<span dir="ltr">$0.0099</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בנק צריך לשמור מסמכים כך שאי אפשר יהיה למחוק או לשנות אותם לתקופה קבועה. למה המצגת לא ממליצה כאן על <span dir="ltr">R2</span>, למרות שהוא הזול בהורדות?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ל-R2 יש לפי המצגת 11 תשיעיות של עמידות, כמו ל-S3. הבעיה היא ביכולות.">כי ל-<span dir="ltr">R2</span> אין עמידות מפורסמת</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בטבלת היכולות, ל-R2 אין Versioning, אין מדיניות Bucket ואין Object Lock. ל'רשומות בנק עם חובת שמירה' המצגת בוחרת S3, בגלל Object Lock והרשאות IAM מפורטות.">כי ל-<span dir="ltr">R2</span> אין <span dir="ltr">Object Lock</span> ואין גרסאות, ו-<span dir="ltr">S3</span> מציע את שניהם</button></li>
+        <li><button data-feedback="R2 הוא חלק מ-Cloudflare, ולא נאמר במצגת שהוא לא תומך ב-API של S3. להפך: שלושתם מדברים אותו API.">כי <span dir="ltr">R2</span> לא מדבר את ה-<span dir="ltr">API</span> של <span dir="ltr">S3</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות שומר קובץ ב-<span dir="ltr">Standard-IA</span> ומוחק אותו אחרי 10 ימים. לפי הטבלה, על מה הוא עלול להיות מופתע בחשבון?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ל-Standard-IA יש לפי הטבלה זמן גישה של מילי-שניות. ההפתעה היא בזמן השהייה.">על זמן שחזור של שעות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ל-Standard-IA יש שהייה מינימלית של 30 ימים. מחיקה אחרי 10 ימים עדיין נספרת לפי המינימום. לכן סוג זול מתאים רק לנתונים שנשארים לאורך זמן.">על כך שיש לסוג הזה שהייה מינימלית של 30 ימים</button></li>
+        <li><button data-feedback="Standard-IA הוא זול יותר מ-Standard באחסון (0.0125 מול 0.023). ההפתעה היא בשהייה המינימלית.">על כך שהאחסון ב-<span dir="ltr">Standard-IA</span> יקר מ-<span dir="ltr">Standard</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מפתח כותב את הקוד מול <span dir="ltr">S3</span> ואז מחליף רק את כתובת ה-<span dir="ltr">endpoint</span> לזו של <span dir="ltr">R2</span>. ההעלאה עובדת, אבל קריאה להפעלת <span dir="ltr">Versioning</span> נכשלת. מה ההסבר במצגת?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההעלאה עבדה, כך שהמפתחות תקינים. הבעיה היא ביכולת עצמה.">הוא שכח לעדכן את המפתחות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. כל השלושה מדברים את ה-API של S3, ולכן ההעלאה עובדת. אבל 'תואם לא אומר זהה': לפי המצגת, ל-R2 אין Versioning ב-API שלו.">"תואם לא אומר זהה": ל-<span dir="ltr">R2</span> אין <span dir="ltr">Versioning</span> ב-<span dir="ltr">API</span> שלו</button></li>
+        <li><button data-feedback="אם ה-API לא היה תואם, גם ההעלאה הייתה נכשלת. היא עבדה.">ה-<span dir="ltr">API</span> של <span dir="ltr">R2</span> בכלל לא תואם ל-<span dir="ltr">S3</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">אפליקציה כותבת כל שנייה עשרות פעמים לאותו מפתח (למשל מונה צפיות אחד). איזה שירות מהמצגת יגביל אותה ראשון?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. לפי המצגת, R2 מאפשר כתיבה אחת בשנייה לאותו מפתח. עשרות כתיבות בשנייה לאותו מפתח עוברות את המגבלה הזו מיד.">‏<span dir="ltr">R2</span>: כתיבה אחת בשנייה לאותו מפתח</button></li>
+        <li><button data-feedback="S3 מאפשר 3,500 כתיבות בשנייה לכל קידומת מפתח. עשרות כתיבות בשנייה רחוקות מזה.">‏<span dir="ltr">S3</span>: ‏3,500 כתיבות בשנייה לכל קידומת</button></li>
+        <li><button data-feedback="Spaces מאפשר 800 פעולות בשנייה לכל Bucket. עשרות כתיבות בשנייה בתוך המגבלה.">‏<span dir="ltr">Spaces</span>: ‏800 פעולות בשנייה לכל <span dir="ltr">Bucket</span></button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

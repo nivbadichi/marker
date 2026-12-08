@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מצגת סטודנטים: DynamoDB מול Workers KV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="17-students-dynamodb-vs-kv">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. מה המצגת הזו, והשאלה שלה</h2>
+    <p>
+      הפרק מבוסס על מצגת של סטודנטים בקורס, שנמצאת בקובץ השקפים של הרצאות 4–6: <span dir="ltr">AWS DynamoDB</span> מול <span dir="ltr">Cloudflare Workers KV</span>.
+      השאלה שלה: איפה שומרים מידע כשהקוד רץ בענן בלי שרת קבוע?
+    </p>
+    <p>
+      הבעיה, בשלושה שלבים: בקשה מגיעה (משתמש לוחץ על כפתור), הפונקציה רצה ומטפלת בבקשה תוך אלפיות שנייה, והפונקציה נכבית, וכל מה שהיה בזיכרון שלה נמחק.
+      לכן קוד <span dir="ltr">Serverless</span> צריך <strong>מאגר נתונים חיצוני</strong> כדי לשמור התחברות, עגלת קניות והגדרות.
+    </p>
+    <aside class="callout callout-warn">
+      <p>המספרים כאן הם כפי שהסטודנטים הציגו אותם, מתיעוד שנבדק בנובמבר 2026. אלה נתונים של הסטודנטים, לא של המרצה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L4-L5-L6.pdf</span>, עמ׳ 28–29 (מצגת סטודנטים)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. שתי גישות לשמור מידע</h2>
+    <table>
+      <thead><tr><th></th><th><span class="term" data-term="dynamodb"><span dir="ltr">DynamoDB</span></span></th><th><span class="term" data-term="workers-kv"><span dir="ltr">Workers KV</span></span></th></tr></thead>
+      <tbody>
+        <tr><td>איפה המידע</td><td>באזור אחד שבוחרים (למשל פרנקפורט), ורק שם, לא בשאר העולם</td><td>אחסון מרכזי, ועותק נשמר בשרת הקרוב למשתמש (<span dir="ltr">Edge</span>) אחרי שמשתמש באזור ניגש למידע. ל-<span dir="ltr">Cloudflare</span> שרתים ביותר מ-300 ערים</td></tr>
+        <tr><td>עמידות</td><td>3 עותקים באותו אזור, בשלושה אזורי זמינות. אזור זמינות אחד נופל? המידע שמור בשניים האחרים</td><td>לא מפורט במצגת</td></tr>
+        <tr><td>מבנה</td><td>בסיס נתונים</td><td>מילון פשוט: מפתח וערך. שליפה לפי שם המפתח, בלי חיפושים</td></tr>
+        <tr><td>עקביות</td><td>אפשר לבקש קריאה מדויקת, <span class="term" data-term="strong-consistency"><span dir="ltr">Strong Consistency</span></span>, שמחזירה תמיד את הערך האחרון</td><td>שינוי מגיע לכל השרתים בעולם רק אחרי עד 60 שניות, לפעמים יותר</td></tr>
+      </tbody>
+    </table>
+    <p>
+      הדוגמה במצגת לעיכוב של <span dir="ltr">KV</span>: משנים מחיר בתל אביב, ושם רואים אותו מיד. במהלך הדקה שאחרי, בטוקיו עדיין רואים את המחיר הישן. אחרי כדקה, כולם רואים את המחיר החדש.
+    </p>
+    <aside class="callout callout-key">
+      <p><span dir="ltr">DynamoDB</span> שם את המידע במקום אחד ושומר עליו מדויק. <span dir="ltr">KV</span> מפזר עותקים קרוב למשתמשים ומקבל בתמורה עיכוב בעדכון. זה אותו רעיון של אזורי זמינות מפרק <a href="04-global-infrastructure.html">התשתית הגלובלית</a>, מול הרעיון של לקרב את המידע למשתמש.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L4-L5-L6.pdf</span>, עמ׳ 30–32 (מצגת סטודנטים)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. מהירות, עלות ומגבלות</h2>
+    <p>זמני קריאה, במילי-שניות:</p>
+    <table>
+      <thead><tr><th>המקרה</th><th>זמן קריאה</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">Workers KV</span>, מכל מקום, כשהמידע כבר בשרת הקרוב</td><td>פחות מ-5</td></tr>
+        <tr><td><span dir="ltr">DynamoDB</span>, משתמש קרוב לאזור של הטבלה</td><td>פחות מ-10</td></tr>
+        <tr><td><span dir="ltr">DynamoDB</span>, טבלה בפרנקפורט ומשתמש בסידני</td><td>כ-250</td></tr>
+      </tbody>
+    </table>
+    <p>עלויות ומגבלות:</p>
+    <table>
+      <thead><tr><th></th><th><span dir="ltr">Workers KV</span></th><th><span dir="ltr">DynamoDB</span></th></tr></thead>
+      <tbody>
+        <tr><td>כתיבות לאותו פריט בשנייה</td><td>1</td><td>עד 1,000</td></tr>
+        <tr><td>מחיר למיליון קריאות</td><td><span dir="ltr">$0.50</span></td><td><span dir="ltr">$0.125</span></td></tr>
+        <tr><td>מחיר למיליון כתיבות</td><td><span dir="ltr">$5.00</span></td><td><span dir="ltr">$0.625</span></td></tr>
+      </tbody>
+    </table>
+    <p>
+      לפי המצגת, ב-<span dir="ltr">KV</span> כתיבה יקרה פי 10 מקריאה, וב-<span dir="ltr">DynamoDB</span> פי 5. כלומר, <span dir="ltr">KV</span> בנוי להרבה קריאות ומעט כתיבות.
+      (המחירים: <span dir="ltr">DynamoDB</span> במחיר <span dir="ltr">On-Demand</span> באזור <span dir="ltr">N. Virginia</span>; <span dir="ltr">KV</span> מעבר ל-10 מיליון קריאות ומיליון כתיבות הכלולים כל חודש בתוכנית בתשלום.)
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L4-L5-L6.pdf</span>, עמ׳ 33–34 (מצגת סטודנטים)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. מתי בוחרים מה, ולמה משלבים</h2>
+    <table>
+      <thead><tr><th><span dir="ltr">DynamoDB</span>: כשכל כתיבה חייבת להיות מדויקת</th><th><span dir="ltr">Workers KV</span>: כשקוראים הרבה ומשנים מעט</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>
+            <ul>
+              <li>הזמנת כרטיסים</li>
+              <li>עגלת קניות</li>
+              <li>חיישני <span dir="ltr">IoT</span> ששולחים נתונים כל שנייה</li>
+            </ul>
+          </td>
+          <td>
+            <ul>
+              <li><span dir="ltr">Feature Flags</span> (מתג שמדליק או מכבה פיצ'ר)</li>
+              <li>הפניות בין כתובות (<span dir="ltr">Redirects</span>)</li>
+              <li>הגדרות שכל המשתמשים קוראים</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p>בפועל, לפי המצגת, משלבים את שניהם:</p>
+    <ol>
+      <li>בקשה נכנסת ומגיעה לשרת הקרוב של <span dir="ltr">Cloudflare</span>.</li>
+      <li>בדיקה מהירה ב-<span dir="ltr">KV</span>: הרשאות והגדרות, תוך כמה מילי-שניות.</li>
+      <li>שמירה ב-<span dir="ltr">DynamoDB</span>, באזור אחד ב-<span dir="ltr">AWS</span>, רק לפעולות קריטיות כמו רכישה.</li>
+    </ol>
+    <aside class="callout callout-key">
+      <p>שילוב של שני ספקי ענן נקרא <span class="term" data-term="multi-cloud"><span dir="ltr">Multi-Cloud</span></span>. הכלל שהמצגת מסיימת בו: קריאות מהירות מכל העולם, למידע שמשתנה לאט ← <span dir="ltr">Workers KV</span>. כתיבות רבות ומידע שחייב להיות מדויק ← <span dir="ltr">DynamoDB</span>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L4-L5-L6.pdf</span>, עמ׳ 35–37 (מצגת סטודנטים)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">חנות מעדכנת מלאי ב-<span dir="ltr">Workers KV</span>. נשאר פריט אחרון, לקוח בתל אביב קונה אותו, ושנייה אחר כך לקוח בטוקיו רואה "במלאי" ומנסה לקנות. מה הבעיה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. ב-KV שינוי מגיע לכל השרתים בעולם רק אחרי עד 60 שניות, כמו בדוגמת המחיר בטוקיו. מלאי הוא מידע שחייב להיות מדויק בכל כתיבה, ולכן המצגת שמה דברים כאלה (הזמנת כרטיסים, עגלת קניות) ב-DynamoDB.">‏<span dir="ltr">KV</span> מעדכן את כל העולם רק אחרי עד דקה, ולכן בטוקיו רואים ערך ישן</button></li>
+        <li><button data-feedback="KV דווקא מהיר בקריאה מכל מקום. הבעיה היא שהערך שנקרא בטוקיו עדיין ישן.">‏<span dir="ltr">KV</span> איטי מדי בקריאה מטוקיו</button></li>
+        <li><button data-feedback="אין כאן בעיה של מחיר. הבעיה היא עקביות: טוקיו רואה ערך ישן.">הכתיבה ב-<span dir="ltr">KV</span> יקרה מדי</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">טבלת <span dir="ltr">DynamoDB</span> נמצאת בפרנקפורט, ורוב המשתמשים באוסטרליה מתלוננים על איטיות בקריאת הגדרות שכמעט לא משתנות. מה הפתרון שהמצגת מציעה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="Strong Consistency מבטיחה ערך אחרון, לא מהירות. המשתמשים עדיין יקראו מפרנקפורט, כ-250 מ״ש.">להפעיל <span dir="ltr">Strong Consistency</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. הגדרות שכולם קוראים ושמשתנות מעט הן בדיוק המקרה של KV: עותק בשרת הקרוב, קריאה מתחת ל-5 מ״ש. DynamoDB נשאר לפעולות הקריטיות, כמו בשילוב שבמצגת.">להעביר את ההגדרות ל-<span dir="ltr">Workers KV</span>, שקורא מהשרת הקרוב, ולהשאיר את הפעולות הקריטיות ב-<span dir="ltr">DynamoDB</span></button></li>
+        <li><button data-feedback="שלושת העותקים של DynamoDB נמצאים כולם באותו אזור. עוד אזורי זמינות בפרנקפורט לא יקרבו את המידע לאוסטרליה.">להוסיף אזורי זמינות לטבלה בפרנקפורט</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">חיישן <span dir="ltr">IoT</span> כותב לאותו פריט 20 פעמים בשנייה. איזה מאגר יעמוד בזה, לפי טבלת המגבלות?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="KV מאפשר כתיבה אחת בשנייה לאותו פריט. 20 כתיבות בשנייה עוברות את המגבלה.">‏<span dir="ltr">Workers KV</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. DynamoDB מאפשר עד 1,000 כתיבות בשנייה לאותו פריט, ו-KV רק אחת. לכן המצגת שמה 'חיישני IoT ששולחים נתונים כל שנייה' ב-DynamoDB.">‏<span dir="ltr">DynamoDB</span>, עד 1,000 כתיבות בשנייה לאותו פריט</button></li>
+        <li><button data-feedback="לפי הטבלה יש ביניהם הבדל של פי 1,000 בכתיבות לאותו פריט.">שניהם באותה מידה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">כמה יעלו מיליון קריאות ו-2 מיליון כתיבות בחודש, בכל אחד מהמאגרים, לפי המחירון במצגת (מעבר למה שכלול)?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. KV: 0.50 + 2 × 5.00 = 10.50 דולר. DynamoDB: 0.125 + 2 × 0.625 = 1.375 דולר. בעומס עם הרבה כתיבות, KV יקר בהרבה, כי בו כתיבה יקרה פי 10 מקריאה.">‏<span dir="ltr">KV</span> כ-<span dir="ltr">$10.50</span>, ‏<span dir="ltr">DynamoDB</span> כ-<span dir="ltr">$1.38</span></button></li>
+        <li><button data-feedback="המחירים התחלפו: ב-KV מיליון קריאות עולות 0.50 ומיליון כתיבות 5.00; ב-DynamoDB ‏0.125 ו-0.625.">‏<span dir="ltr">KV</span> כ-<span dir="ltr">$1.38</span>, ‏<span dir="ltr">DynamoDB</span> כ-<span dir="ltr">$10.50</span></button></li>
+        <li><button data-feedback="החישוב ספר רק מיליון כתיבות. כאן יש 2 מיליון.">‏<span dir="ltr">KV</span> כ-<span dir="ltr">$5.50</span>, ‏<span dir="ltr">DynamoDB</span> כ-<span dir="ltr">$0.75</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">אזור זמינות אחד בפרנקפורט נופל. מה קורה לנתונים בטבלת <span dir="ltr">DynamoDB</span> שבאזור הזה, לפי המצגת?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="המצגת אומרת שהמידע נשמר בשלוש חוות שרתים באותו אזור.">הנתונים אובדים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. DynamoDB שומר 3 עותקים באותו אזור, בשלושה אזורי זמינות. 'חווה אחת נופלת? המידע נשמר בשתיים האחרות.'">הם שמורים בשני אזורי הזמינות האחרים, כי יש 3 עותקים</button></li>
+        <li><button data-feedback="DynamoDB שומר את המידע רק באזור שבוחרים, לא בשאר העולם. העותקים הם בתוך פרנקפורט.">הם עוברים אוטומטית לאזור בסידני</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">אתר משתמש ב-<span dir="ltr">Cloudflare</span> לבדיקת הרשאות וב-<span dir="ltr">AWS</span> לשמירת רכישות. איך המצגת קוראת לתכנון כזה, ולמה הוא הגיוני?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="Hybrid Cloud הוא אחד ממודלי הענן. השם שהמצגת נותנת לשילוב של שני ספקי ענן הוא Multi-Cloud.">‏<span dir="ltr">Hybrid Cloud</span>, כי יש בו שני סוגי שרתים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי המצגת, שילוב של שני ספקי ענן נקרא Multi-Cloud. כל ספק עושה את מה שהוא טוב בו: KV בודק מהר ליד המשתמש, ו-DynamoDB שומר מדויק את הפעולות הקריטיות.">‏<span dir="ltr">Multi-Cloud</span>: כל ספק עושה את מה שהוא טוב בו, קריאה מהירה בקצה ושמירה מדויקת באזור אחד</button></li>
+        <li><button data-feedback="Serverless מתאר את אופן הריצה של הקוד. השם לשילוב של שני ספקים הוא Multi-Cloud.">‏<span dir="ltr">Serverless</span>, כי אין שרתים</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

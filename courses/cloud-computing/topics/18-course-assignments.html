@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>המטלות: שיעורי הבית ומטלה 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="18-course-assignments">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. מבנה הציון</h2>
+    <p>לפי הסילבוס, הציון בקורס מורכב מארבעה חלקים:</p>
+    <table>
+      <thead><tr><th>החלק</th><th>משקל</th></tr></thead>
+      <tbody>
+        <tr><td>מבחן מסכם</td><td>50%</td></tr>
+        <tr><td>פרויקט אמצע (מטלה 3): ביצוע 50% והגנה 50%</td><td>25%</td></tr>
+        <tr><td>מצגת מקצועית בהצגה פרונטלית בכיתה</td><td>15%</td></tr>
+        <tr><td>עבודות בית</td><td>10%</td></tr>
+      </tbody>
+    </table>
+    <p>הפרק מרכז את מה שפורסם על כל מטלה: מה התבקש, מתי ואיך מגישים. הוא לא כולל פתרונות או רמזים לפתרון.</p>
+    <p class="source-tag">מקור: סילבוס, עמ׳ 3</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. שיעורי הבית</h2>
+    <table>
+      <thead><tr><th>המטלה</th><th>מה התבקש</th><th>מועד</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>שיעורי בית 1</td>
+          <td>להתקין <span dir="ltr">VirtualBox 7.2.22</span> (או <span dir="ltr">UTM 5.0.8</span> ב-<span dir="ltr">Mac</span>) ועליו <span dir="ltr">Ubuntu Server 24.04.5 LTS</span>, ולהגיש צילומי מסך ב-<span dir="ltr">Moodle</span>. שאלות בערוץ ה-<span dir="ltr">Slack</span></td>
+          <td>29/10/2026</td>
+        </tr>
+        <tr>
+          <td>שיעורי בית 2</td>
+          <td>להתקין <span dir="ltr">AWS CLI 2</span></td>
+          <td>05/11/2026</td>
+        </tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-warn">
+      <p>לפי הרצאה 3: הגשות של <span dir="ltr">Ubuntu Desktop</span> או של <span dir="ltr">WSL</span> לא מתקבלות, וההגשות סופיות. צריך את <span dir="ltr">Ubuntu Server</span> במכונה וירטואלית, כמו בפרק <a href="01-what-is-cloud.html">מה זה מחשוב ענן</a>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L1</span>, עמ׳ 74; <span dir="ltr">cloud-computing-2027-L2.pdf</span>, עמ׳ 48; <span dir="ltr">cloud-computing-2027-L3.pdf</span>, עמ׳ 3</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. המצגת בכיתה</h2>
+    <ul>
+      <li>בקבוצות של 2–3 סטודנטים.</li>
+      <li>עד 15 דקות, עם קישורים למקורות, בהצגה פרונטלית.</li>
+      <li>ההרשמה דרך <span dir="ltr">Moodle</span>, עד 07/11/2026.</li>
+    </ul>
+    <p>מצגות שכבר הוצגו מופיעות באתר כפרקים 14–17, ביחידה "מצגות הסטודנטים".</p>
+    <aside class="callout callout-note">
+      <p>הסילבוס מתאר את המצגת כ"מצגת מקצועית אישית", ואילו השקף בהרצאה 2 מדבר על קבוצות של 2–3. במקרה של ספק, לברר עם המרצה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L2.pdf</span>, עמ׳ 45, 48; סילבוס, עמ׳ 3</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. מטלה 3: הגנה על תוצאות בדיקות דם</h2>
+    <p><strong>המקרה.</strong> קופות החולים שולחות בדיקות דם למעבדות. תוצאות המעבדות מועלות ל-<span dir="ltr">S3 Bucket</span>, ומשם הן ממשיכות לעיבוד.</p>
+    <p><strong>המטרה.</strong> להגן על המידע מהרגע שהמעבדה מבקשת להעביר אותו ועד שהוא מוכן לעיבוד, ולזהות ולבודד קבצים חשודים.</p>
+    <p><strong>המשימות</strong>, כפי שפורסמו:</p>
+    <ol>
+      <li>לתאר את משטח התקיפה (<span dir="ltr">Attack Surface</span>) ואת וקטור התקיפה (<span dir="ltr">Attack Vector</span>).</li>
+      <li>
+        <ol>
+          <li>איך להעלות את הקבצים תוך עמידה באתגרים.</li>
+          <li>איך לבודד קבצים כשיש חשד לשינוי בהם, ולהתריע לאבטחת המידע.</li>
+        </ol>
+      </li>
+      <li>לממש ולהדגים.</li>
+    </ol>
+    <p><strong>אופן העבודה.</strong></p>
+    <ul>
+      <li>בזוגות, עם ערוץ <span dir="ltr">Slack</span> פרטי לכל זוג.</li>
+      <li>קודם מגישים קובץ אפיון לאישור, ורק אחריו מממשים. גישה ל-<span dir="ltr">AWS</span> ניתנת אחרי האפיון.</li>
+      <li>התיעוד ב-<span dir="ltr">Google Docs</span>, מוגש כ-<span dir="ltr">PDF</span>; התרשימים ב-<span dir="ltr">diagrams.net</span>, מוגשים כ-<span dir="ltr">PDF</span>.</li>
+      <li>ההגשה במפגש 8, ב-20/12/2026.</li>
+    </ul>
+    <aside class="callout callout-note">
+      <p>הסילבוס מתאר את פרויקט האמצע כ"מטלה אישית", וקובץ המטלה מדבר על זוגות. במקרה של ספק, לברר עם המרצה.</p>
+    </aside>
+    <p class="source-tag">מקור: קובץ מטלה 3 (29/11/2026); <span dir="ltr">cloud-computing-2027-L4-L5-L6.pdf</span>, עמ׳ 45–46; סילבוס, עמ׳ 3</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. מטלה 3: ציון ולוח זמנים</h2>
+    <p>
+      המטלה היא 25% מהציון בקורס: ביצוע (אפיון ומימוש) 50%, והגנה 50%.
+      <strong><span dir="ltr">Early Bird</span></strong>: בונוס של 10 נקודות, אם כל הגשה מקבלת לפחות 80.
+    </p>
+    <table>
+      <thead><tr><th>תאריך</th><th>מה</th></tr></thead>
+      <tbody>
+        <tr><td>01/12/2026, 12:00</td><td>רישום הקבוצה (קישור ב-<span dir="ltr">Moodle</span>)</td></tr>
+        <tr><td>09/12/2026, 12:00</td><td>הגשת אפיון ב-<span dir="ltr">Early Bird</span></td></tr>
+        <tr><td>13/12/2026</td><td>ייעוצים; הגשת האפיון עד 23:59. אפשר להגיש כמה פעמים, וההגשה האחרונה קובעת; הגשה שלא סומנה לא תיבדק. גישה ל-<span dir="ltr">AWS</span> ב-<span dir="ltr">Moodle</span> אחרי האפיון. לפי שקף ההרצאה, זה גם המועד האחרון לאישור תכנון הארכיטקטורה</td></tr>
+        <tr><td>17/12/2026, 23:59</td><td>הגשת המטלה ב-<span dir="ltr">Early Bird</span></td></tr>
+        <tr><td>20/12/2026</td><td>הצגה והגנה במפגש 8; הגשה סופית עד 23:59, הגשה אחת בלבד</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: קובץ מטלה 3 (29/11/2026); <span dir="ltr">cloud-computing-2027-L4-L5-L6.pdf</span>, עמ׳ 46</p>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אחריות משותפת ומגבלות שירות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="05-shared-responsibility-and-limits">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: מי אחראי על מה?</h2>
+    <p>
+      כשמערכת רצה בענן, היא יושבת על חומרה ותוכנה של הספק, אבל הנתונים, ההגדרות והאפליקציה הם של הלקוח.
+      אם משהו נפרץ או נחשף, צריך לדעת מראש של מי הייתה האחריות. השקף "<span dir="ltr">Shared Responsibility Model</span>" עונה על זה בחלוקה פשוטה לשתי שכבות.
+    </p>
+    <aside class="callout callout-key">
+      <p>הלקוח אחראי על האבטחה <strong>בתוך</strong> הענן (<span dir="ltr">Security "in" the cloud</span>). <span dir="ltr">AWS</span> אחראית על האבטחה <strong>של</strong> הענן עצמו (<span dir="ltr">Security "of" the cloud</span>).</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L1</span>, עמ׳ 63</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. מודל האחריות המשותפת</h2>
+    <p>זה מה שהתרשים מציב בכל אחד מהצדדים, מלמעלה למטה:</p>
+    <table>
+      <thead><tr><th>הצד</th><th>מה באחריותו</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>הלקוח</strong><br><span dir="ltr">Security "in" the cloud</span></td>
+          <td>
+            <ul>
+              <li>נתוני הלקוח (<span dir="ltr">Customer Data</span>)</li>
+              <li>הפלטפורמה, האפליקציות, וניהול זהויות והרשאות (<span class="term" data-term="iam"><span dir="ltr">IAM</span></span>)</li>
+              <li>הגדרות מערכת ההפעלה, הרשת וחומת האש (<span dir="ltr">Operating System, Network &amp; Firewall Configuration</span>)</li>
+              <li>הצפנת נתונים בצד הלקוח ואימות שלמות הנתונים</li>
+              <li>הצפנה בצד השרת (מערכת הקבצים ו/או הנתונים)</li>
+              <li>הגנה על תעבורת הרשת (הצפנה, שלמות, זהות)</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><strong><span dir="ltr">AWS</span></strong><br><span dir="ltr">Security "of" the cloud</span></td>
+          <td>
+            <ul>
+              <li>התוכנה: מחשוב (<span dir="ltr">Compute</span>), אחסון (<span dir="ltr">Storage</span>), מסדי נתונים (<span dir="ltr">Database</span>) ורשת (<span dir="ltr">Networking</span>)</li>
+              <li>החומרה והתשתית הגלובלית: <span dir="ltr">Regions</span>, <span dir="ltr">Availability Zones</span> ומיקומי קצה (<span dir="ltr">Edge Locations</span>)</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      שימו לב שהגדרות מערכת ההפעלה וחומת האש נמצאות בצד של הלקוח. כלומר, גם כשהשרת רץ על החומרה של <span dir="ltr">AWS</span>, מי שמשאיר פורט פתוח או מערכת הפעלה לא מעודכנת הוא הלקוח.
+      התשתית הגלובלית שבצד של <span dir="ltr">AWS</span> היא בדיוק זו מהפרק <a href="04-global-infrastructure.html">התשתית הגלובלית</a>.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L1</span>, עמ׳ 63</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. למה יש מגבלות שירות?</h2>
+    <p>
+      לפי השקף, ל-<span dir="ltr">AWS</span> יש <span class="term" data-term="service-limits">מגבלות שירות</span> (<span dir="ltr">Limits</span>) שקיימות כברירת מחדל, משתי סיבות:
+    </p>
+    <ul>
+      <li><strong>להגן על המשתמשים</strong> מפני חיוב שיוצא משליטה (<span dir="ltr">uncontrolled billing</span>).</li>
+      <li><strong>להגן על <span dir="ltr">AWS</span></strong> מפני משתמש יחיד שמעמיס ומרוקן את המשאבים (<span dir="ltr">saturation</span>).</li>
+    </ul>
+    <p>עוד פרט מהשקף: <strong>כל מגבלה היא לפי <span dir="ltr">Region</span></strong> (<span dir="ltr">region-specific</span>). המגבלה של אזור אחד לא חלה על אזור אחר.</p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L1</span>, עמ׳ 64</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. מגבלות רכות ומגבלות קשיחות</h2>
+    <p>השקפים מחלקים את המגבלות לשני סוגים:</p>
+    <table>
+      <thead><tr><th>הסוג</th><th>מה זה אומר</th><th>הדוגמאות בשקף</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="term" data-term="soft-limit">מגבלה רכה</span> (<span dir="ltr">Soft limit</span>)</td>
+          <td>אפשר לבקש לשנות אותה</td>
+          <td>
+            <span dir="ltr">EC2</span>: 20 מכונות לכל <span dir="ltr">Region</span><br>
+            <span dir="ltr">EBS</span>: 5,000 כוננים או 20 <span dir="ltr">TB</span><br>
+            <span dir="ltr">EIP</span>: 5 לכל <span dir="ltr">Region</span><br>
+            <span dir="ltr">ELB</span>: 10<br>
+            <span dir="ltr">High I/O</span>: 2<br>
+            <span dir="ltr">VPC</span>: 5
+          </td>
+        </tr>
+        <tr>
+          <td><span class="term" data-term="hard-limit">מגבלה קשיחה</span> (<span dir="ltr">Hard limit</span>)</td>
+          <td>אי אפשר לשנות אותה</td>
+          <td>
+            קבוצות אבטחה (<span dir="ltr">Security Groups</span>) ב-<span dir="ltr">EC2</span>: 500 למכונה, 100 ל-<span dir="ltr">VPC</span><br>
+            חוקים בקבוצת אבטחה: 100
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-warn">
+      <p>בשקף של המגבלות הקשיחות מופיעים שוב גם <span dir="ltr">Elastic IP</span> (5), <span dir="ltr">ELB</span> (10), <span dir="ltr">High I/O</span> (2) ו-<span dir="ltr">VPC</span> (5), אותם ערכים שמופיעים ברשימה הרכה בשקף הקודם. השקפים לא מסבירים את הכפילות. כדאי לברר עם המרצה לאיזו רשימה הם שייכים לפני המבחן.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L1</span>, עמ׳ 65–66</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">חברה השאירה פתוח לכל האינטרנט פורט ניהול בחומת האש של השרת שלה בענן, ותוקף נכנס דרכו. לפי מודל האחריות המשותפת, של מי הכשל?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="AWS אחראית על התשתית ועל תוכנת השירותים, אבל הגדרות הרשת וחומת האש מופיעות בתרשים בצד של הלקוח.">של <span dir="ltr">AWS</span>, כי השרת רץ על החומרה שלה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בתרשים, הגדרות מערכת ההפעלה, הרשת וחומת האש (Operating System, Network & Firewall Configuration) הן חלק מהאבטחה 'בתוך' הענן, שבאחריות הלקוח.">של הלקוח, כי הגדרות הרשת וחומת האש הן אבטחה "בתוך" הענן</button></li>
+        <li><button data-feedback="המודל לא מחלק כל רכיב חצי-חצי. כל שכבה שייכת לצד אחד, והגדרות חומת האש שייכות ללקוח.">של שניהם בחלקים שווים, כי זה "משותף"</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">שריפה במרכז נתונים פוגעת בדיסקים הפיזיים של אזור זמינות. לפי המודל, על מה אחראית <span dir="ltr">AWS</span> כאן?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. החומרה והתשתית הגלובלית (Regions, Availability Zones, Edge Locations) הן האבטחה 'של' הענן, שבאחריות AWS.">על החומרה והתשתית הגלובלית, כי הן האבטחה "של" הענן</button></li>
+        <li><button data-feedback="נתוני הלקוח מופיעים בתרשים בצד של הלקוח. החומרה הפיזית היא מה ש-AWS אחראית עליו.">על נתוני הלקוח שהיו על הדיסקים</button></li>
+        <li><button data-feedback="התשתית הפיזית מופיעה במפורש בצד של AWS בתרשים.">על שום דבר; הכול באחריות הלקוח</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מפתח כותב סקריפט שמריץ מכונות בלולאה, ובגלל באג הלולאה לא נעצרת. אחרי 20 מכונות ב-<span dir="ltr">us-east-1</span> המכונה הבאה נכשלת. מה קרה, ולמה זה טוב לו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="אין בשקף שום הגבלה כזו. ההסבר הוא מגבלת השירות של EC2.">נגמרו ל-<span dir="ltr">AWS</span> המכונות הפיזיות באזור</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ברירת המחדל לפי השקף היא 20 מכונות EC2 לכל Region, ומטרת המגבלות היא בין השאר להגן על המשתמש מחיוב שיוצא משליטה. זו מגבלה רכה, ואפשר לבקש להגדיל אותה.">הוא פגש את מגבלת ברירת המחדל (20 מכונות לכל <span dir="ltr">Region</span>), שנועדה בין השאר להגן עליו מחיוב שיוצא משליטה</button></li>
+        <li><button data-feedback="20 מכונות היא מגבלה רכה לפי השקף: אפשר לבקש לשנות אותה.">הוא פגש מגבלה קשיחה, ולעולם לא יוכל להריץ יותר מ-20 מכונות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">חברה הגיעה ל-5 כתובות <span dir="ltr">EIP</span> ב-<span dir="ltr">eu-west-1</span>. היא רוצה עוד כתובת, ב-<span dir="ltr">us-west-2</span>. מה צפוי לפי השקף?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="השקף אומר שכל מגבלה היא לפי Region. מה שנוצל ב-eu-west-1 לא נספר ב-us-west-2.">היא תיחסם, כי המגבלה היא 5 לכל החשבון</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי השקף, כל מגבלה היא region-specific, וה-EIP מוגבל ל-5 לכל Region. באזור אחר המונה מתחיל מחדש.">היא תוכל, כי המגבלה היא לכל <span dir="ltr">Region</span> בנפרד</button></li>
+        <li><button data-feedback="אין צורך לבקש כלום. באזור אחר יש מכסה נפרדת.">היא חייבת קודם לבקש הגדלה של המגבלה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות צריך 150 חוקים בקבוצת אבטחה אחת. מה התכנון הנכון לפי השקפים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="100 חוקים לקבוצת אבטחה היא מגבלה קשיחה לפי השקף: אי אפשר לבקש לשנות אותה.">לבקש מ-<span dir="ltr">AWS</span> להגדיל את המגבלה ל-150</button></li>
+        <li><button data-correct="true" data-feedback="נכון. 100 חוקים לקבוצת אבטחה מופיע ברשימת המגבלות הקשיחות, שאי אפשר לשנות. לכן צריך לתכנן מראש סביב המגבלה ולא לסמוך על בקשת הגדלה.">לתכנן מראש סביב המגבלה, כי 100 חוקים לקבוצה היא מגבלה קשיחה</button></li>
+        <li><button data-feedback="מגבלות לפי Region הן עיקרון כללי, אבל לא יעזור כאן: הקבוצה עצמה מוגבלת ל-100 חוקים.">לפתוח את הקבוצה ב-<span dir="ltr">Region</span> אחר</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מנהל אומר: "אם הנתונים של החברה בענן לא מוצפנים, זו בעיה של ספק הענן". מה הטעות?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. בתרשים, הצפנה בצד הלקוח, הצפנה בצד השרת והגנה על תעבורת הרשת מופיעות כולן בצד של הלקוח, תחת האבטחה 'בתוך' הענן.">הצפנה בצד הלקוח ובצד השרת מופיעות בתרשים באחריות הלקוח</button></li>
+        <li><button data-feedback="המודל לא אומר שהצפנה מיותרת. הוא אומר שהיא באחריות הלקוח.">אין טעות; הצפנה היא חלק מהחומרה של הספק</button></li>
+        <li><button data-feedback="הצפנה לא מופיעה בתרשים בצד של AWS. היא בצד של הלקוח.">הטעות היא רק בניסוח: ההצפנה היא באחריות <span dir="ltr">AWS</span> רק בצד השרת</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

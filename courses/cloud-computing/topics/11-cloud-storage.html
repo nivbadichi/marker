@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אחסון בענן: S3, EBS, EFS ו-FSx</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="11-cloud-storage">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: שלוש אבני בניין</h2>
+    <p>
+      לפי השקף, כל מערכת בענן נבנית משלוש אבני יסוד (<span dir="ltr">Building Blocks</span>): <strong>רשת</strong>, <strong>אחסון</strong> ו<strong>מחשוב</strong>.
+      את הרשת הכירו הפרקים הקודמים; השקף מסכם אותה ברשימה: <span dir="ltr">Regions</span>, ‏<span dir="ltr">Availability Zones</span> ו-<span dir="ltr">Local Zones</span>, ‏<span dir="ltr">VPC</span>, רשתות משנה, <span dir="ltr">Route 53</span>, ו-<span dir="ltr">Security Groups / ACL</span>.
+      הפרק הזה עוסק באחסון, והבא במחשוב.
+    </p>
+    <aside class="callout callout-exam">
+      <p>רשימת אבני הבניין חוזרת בסיכום של הרצאה 3 ושוב בפתיחה של הרצאות 4–6. כדאי לדעת לשייך כל שירות לאבן הבניין שלו.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L3.pdf</span>, עמ׳ 27–28, 40; <span dir="ltr">cloud-computing-2027-L4-L5-L6.pdf</span>, עמ׳ 40–42</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. ארבעה שירותי אחסון</h2>
+    <table>
+      <thead><tr><th>השירות</th><th>סוג האחסון</th><th>מה השקף אומר</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="term" data-term="s3"><span dir="ltr">S3</span></span></td>
+          <td>אחסון אובייקטים (<span dir="ltr">Object Storage</span>)</td>
+          <td>שומרים כל כמות של נתונים ביחידות שנקראות <span class="term" data-term="bucket"><span dir="ltr">Buckets</span></span>, בלי קיבולת סופית. מגדירים לאובייקטים הרשאות, מחזור חיים (<span dir="ltr">Lifecycle</span>) ומשימות. אפשר לשאול על הנתונים ב-<span dir="ltr">SQL</span>.</td>
+        </tr>
+        <tr>
+          <td><span class="term" data-term="ebs"><span dir="ltr">EBS</span></span></td>
+          <td>אחסון בלוקים (<span dir="ltr">Elastic Block Store</span>)</td>
+          <td>כוננים (<span dir="ltr">volumes</span>) קבועים וניתנים להעברה. משוכפלים אוטומטית בתוך ה-<span dir="ltr">Availability Zone</span> שלהם.</td>
+        </tr>
+        <tr>
+          <td><span class="term" data-term="efs"><span dir="ltr">EFS</span></span></td>
+          <td>מערכת קבצים (<span dir="ltr">Elastic File System</span>)</td>
+          <td>אחסון קבצים משותף וזמין מאוד (<span dir="ltr">HA</span>), עם קיבולת גמישה, מבוסס על <span dir="ltr">NFSv4</span>.</td>
+        </tr>
+        <tr>
+          <td><span class="term" data-term="fsx"><span dir="ltr">FSx</span></span></td>
+          <td>מערכת קבצים משותפת ל-<span dir="ltr">Windows</span> (ולמערכות נוספות)</td>
+          <td>משתמש בפרוטוקול <span dir="ltr">SMB (Server Message Block)</span>. מערכת קבצים מקורית של <span dir="ltr">Windows</span>, מנוהלת לגמרי.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L3.pdf</span>, עמ׳ 29, 32</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. למה צריך גם FSx: Windows ו-NFS</h2>
+    <p>
+      <span dir="ltr">EFS</span> מבוסס על <span dir="ltr">NFSv4</span>. השקף שאחריו מביא טבלה מהתיעוד של <span dir="ltr">Microsoft</span> על תמיכת <span dir="ltr">Windows</span> ב-<span dir="ltr">NFS</span>:
+    </p>
+    <table>
+      <thead><tr><th>מערכת ההפעלה</th><th>גרסאות לקוח <span dir="ltr">NFS</span></th><th>גרסאות שרת <span dir="ltr">NFS</span></th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">Windows 7–11</span></td><td><span dir="ltr">NFSv2, NFSv3</span></td><td>אין</td></tr>
+        <tr><td><span dir="ltr">Windows Server 2008</span></td><td><span dir="ltr">NFSv2, NFSv3</span></td><td><span dir="ltr">NFSv2, NFSv3</span></td></tr>
+        <tr><td><span dir="ltr">Windows Server 2012–2022</span></td><td><span dir="ltr">NFSv2, NFSv3</span></td><td><span dir="ltr">NFSv2, NFSv3, NFSv4.1</span></td></tr>
+      </tbody>
+    </table>
+    <p>
+      בעמודת הלקוח אין <span dir="ltr">NFSv4</span> באף גרסה. כלומר, הלקוח המובנה של <span dir="ltr">Windows</span> לא מדבר את הגרסה ש-<span dir="ltr">EFS</span> בנוי עליה.
+      השקף הבא מציע מעקף: לקוח <span dir="ltr">NFSv4.1</span> חיצוני בקוד פתוח (כמו <span dir="ltr">ms-nfs41-client</span>), ומזהיר שהוא <strong>לא מומלץ לסביבת ייצור</strong>, בגלל מגבלות של יציבות ותמיכה.
+      והשקף שאחריו מציג את <span dir="ltr">FSx</span>: מערכת קבצים משותפת ל-<span dir="ltr">Windows</span>, ב-<span dir="ltr">SMB</span>.
+    </p>
+    <aside class="callout callout-key">
+      <p>הבחירה בין <span dir="ltr">EFS</span> ל-<span dir="ltr">FSx</span> תלויה במי שמתחבר: <span dir="ltr">EFS</span> מדבר <span dir="ltr">NFSv4</span>, ו-<span dir="ltr">FSx</span> מדבר <span dir="ltr">SMB</span>, הפרוטוקול של מערכת הקבצים של <span dir="ltr">Windows</span>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L3.pdf</span>, עמ׳ 29–32</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. S3 מקרוב</h2>
+    <ul>
+      <li>הושק ב-14 במרץ 2006, ושירות ה-<span dir="ltr">AWS</span> הראשון שהגיע לזמינות כללית (<span dir="ltr">GA</span>).</li>
+      <li>שומר נתונים כ<span class="term" data-term="object">אובייקטים</span> בתוך <span dir="ltr">Buckets</span>. שם של <span dir="ltr">Bucket</span> חייב להיות <strong>ייחודי בכל <span dir="ltr">AWS</span></strong>.</li>
+      <li>אובייקט הוא קובץ, ואופציונלית גם מטא-דאטה (<span dir="ltr">metadata</span>) שמתאר אותו.</li>
+      <li>אפשר להגדיר הרשאות בנפרד לאובייקטים ולמטא-דאטה.</li>
+      <li>מותאם לאגמי נתונים (<span dir="ltr">Data Lakes</span>).</li>
+      <li>אפשר לשאול עליו ישירות (השקף מפנה ל-<span dir="ltr">Athena</span>).</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L3.pdf</span>, עמ׳ 33</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. אחסון אובייקטים מול אחסון קבצים</h2>
+    <p>השקף משווה בין <span dir="ltr">S3</span> (אובייקטים) לבין <span dir="ltr">EBS/NFS</span> (קבצים):</p>
+    <table>
+      <thead><tr><th></th><th>אחסון אובייקטים</th><th>אחסון קבצים</th></tr></thead>
+      <tbody>
+        <tr><td>ביצועים</td><td>מותאם לתוכן גדול ולתפוקה גבוהה של זרם נתונים</td><td>מתפקד הכי טוב עם קבצים קטנים יותר</td></tr>
+        <tr><td>גאוגרפיה</td><td>אפשר לשמור נתונים על פני כמה אזורים (<span dir="ltr">Regions</span>)</td><td>הנתונים נשמרים בדרך כלל באזור אחד</td></tr>
+        <tr><td>גדילה</td><td>גדל בלי גבול, לפטה-בייטים ומעבר</td><td>עד מיליוני קבצים, מוגבל על ידי מערכת ההפעלה</td></tr>
+        <tr><td>מחזור חיים</td><td>מנוהל אוטומטית לפי חוקים; שליטה בזמן השמירה</td><td>אין מחזור חיים; תלוי במערכת ההפעלה</td></tr>
+      </tbody>
+    </table>
+    <p>
+      בסוף החלק הזה הייתה הדגמה קצרה: יצירת <span dir="ltr">Bucket</span> ב-<span dir="ltr">S3</span>, ויצירת כונן (<span dir="ltr">volume</span>) ב-<span dir="ltr">EBS</span>.
+      השוואה מפורטת של <span dir="ltr">S3</span> מול שירותים של ספקים אחרים מופיעה ב<a href="14-students-object-storage.html">מצגת הסטודנטים על אחסון אובייקטים</a>.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L3.pdf</span>, עמ׳ 34–35</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">חברת מדיה צריכה לשמור פטה-בייטים של סרטונים, עם עותקים בכמה אזורים ומחיקה אוטומטית של קבצים ישנים. מה מתאים לפי טבלת ההשוואה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. לפי הטבלה, אחסון אובייקטים מותאם לתוכן גדול, גדל לפטה-בייטים, יכול להישמר בכמה אזורים, ומחזור החיים שלו מנוהל אוטומטית לפי חוקים. כל ארבע השורות מצביעות עליו.">אחסון אובייקטים, <span dir="ltr">S3</span></button></li>
+        <li><button data-feedback="אחסון קבצים מוגבל לפי הטבלה למיליוני קבצים, נשמר בדרך כלל באזור אחד, ואין לו מחזור חיים מובנה.">אחסון קבצים, <span dir="ltr">EFS</span></button></li>
+        <li><button data-feedback="EBS משוכפל בתוך אזור זמינות אחד, לא בכמה אזורים, ואין לו לפי הטבלה מחזור חיים אוטומטי.">כונן <span dir="ltr">EBS</span> גדול</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות מנסה ליצור <span dir="ltr">Bucket</span> בשם <span dir="ltr">backups</span>, ומקבל שגיאה שהשם תפוס, למרות שבחשבון שלו אין <span dir="ltr">Bucket</span> כזה. למה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="אין קשר בין השם למגבלת מספר. הבעיה היא שהשם כבר בשימוש.">כי הגיעו למגבלת מספר ה-<span dir="ltr">Buckets</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי השקף, שם של Bucket צריך להיות ייחודי בכל AWS, לא רק בחשבון. מישהו אחר כבר תפס את השם.">כי שם של <span dir="ltr">Bucket</span> חייב להיות ייחודי בכל <span dir="ltr">AWS</span>, ומישהו אחר כבר בחר בו</button></li>
+        <li><button data-feedback="אין בשקף שום הגבלה כזו על מילים באנגלית. השם צריך להיות ייחודי בכל AWS.">כי אסור להשתמש במילים באנגלית בשם</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">חברה רוצה תיקייה משותפת לעשרות שרתי <span dir="ltr">Windows</span> בסביבת ייצור. מה ההמלצה לפי השקפים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="EFS מבוסס על NFSv4, והלקוח המובנה של Windows תומך רק ב-NFSv2 ו-NFSv3. המעקף בקוד פתוח לא מומלץ לייצור.">‏<span dir="ltr">EFS</span>, עם לקוח <span dir="ltr">NFSv4.1</span> בקוד פתוח</button></li>
+        <li><button data-correct="true" data-feedback="נכון. FSx היא מערכת קבצים משותפת ל-Windows, ב-SMB, מנוהלת לגמרי. המעקף ל-EFS (לקוח NFSv4.1 חיצוני) מסומן בשקף כלא מומלץ לייצור.">‏<span dir="ltr">FSx</span>, שמדבר <span dir="ltr">SMB</span></button></li>
+        <li><button data-feedback="כונן EBS שייך למכונה ולא משמש כתיקייה משותפת לעשרות שרתים. השקף מתאר את EFS ו-FSx כאחסון קבצים משותף.">כונן <span dir="ltr">EBS</span> אחד</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">אזור זמינות שלם נופל. מה קורה לכונן <span dir="ltr">EBS</span> שהיה בו, לפי מה שהשקף אומר על השכפול שלו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="השקף אומר שהשכפול הוא בתוך ה-AZ, לא בין אזורים.">הוא ממשיך לעבוד, כי הוא משוכפל לכמה אזורים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי השקף, EBS משוכפל אוטומטית בתוך אזור הזמינות שלו. השכפול מגן מפני כשל בתוך ה-AZ, אבל כל העותקים באותו AZ, ולכן נפילה של כל ה-AZ פוגעת בכולם.">העותקים שלו כולם באותו <span dir="ltr">AZ</span>, ולכן השכפול לא מגן מפני נפילה של כל האזור</button></li>
+        <li><button data-feedback="השקף לא אומר ש-EBS עובר בעצמו לאזור אחר. הוא משוכפל רק בתוך האזור שלו.">הוא עובר אוטומטית לאזור זמינות אחר</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות רוצה שקבצי יומן יימחקו אוטומטית אחרי שנה, בלי לכתוב סקריפט. איזה הבדל בטבלה מכריע לטובת <span dir="ltr">S3</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ביצועים לא קשורים למחיקה אוטומטית.">ביצועים</button></li>
+        <li><button data-feedback="מספר האזורים לא קשור למחיקה אוטומטית.">גאוגרפיה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. באחסון אובייקטים מחזור החיים מנוהל אוטומטית לפי חוקים, עם שליטה בזמן השמירה. באחסון קבצים אין מחזור חיים, וזה תלוי במערכת ההפעלה.">מחזור חיים (<span dir="ltr">Lifecycle</span>)</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">במערכת יש מסמך (קובץ) ותיאור שלו (מי העלה, מתי). צריך שכולם יוכלו לקרוא את התיאור, אבל רק מנהלים יקראו את המסמך. האם <span dir="ltr">S3</span> מאפשר את זה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. לפי השקף, אובייקט הוא קובץ ומטא-דאטה, ואפשר להגדיר הרשאות בנפרד לאובייקט ולמטא-דאטה.">כן, כי אפשר להגדיר הרשאות בנפרד לאובייקט ולמטא-דאטה שלו</button></li>
+        <li><button data-feedback="השקף אומר במפורש שאפשר להגדיר הרשאות בנפרד לאובייקטים ולמטא-דאטה.">לא, ההרשאות תמיד זהות לקובץ ולתיאור שלו</button></li>
+        <li><button data-feedback="ב-S3 המטא-דאטה הוא חלק מהאובייקט, ואין צורך ב-Bucket נוסף כדי לתת לו הרשאות משלו.">רק אם שומרים את התיאור ב-<span dir="ltr">Bucket</span> נפרד</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

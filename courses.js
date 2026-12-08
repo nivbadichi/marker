@@ -35,7 +35,11 @@ window.STUDY_HUB = {
         { slug: 'security-engineering', title: 'הנדסת אבטחה', titleEn: 'Security Engineering',
           mark: 'ה', color: 'teal', chapters: 86,
           desc: 'קריפטוגרפיה, תקיפות רשת ו-TLS, אבטחת אפליקציות ווב, קוד מאובטח, אבטחת מערכת ההפעלה ובידוד, ונוזקות, עם מבחני תרגול בשלוש רמות קושי.',
-          chips: ['ד״ר ערן קאופמן', 'בהמשך הסמסטר: עוד נושא 1'] }
+          chips: ['ד״ר ערן קאופמן', 'בהמשך הסמסטר: עוד נושא 1'] },
+        { slug: 'cloud-computing', title: 'מחשוב ענן', titleEn: 'Cloud Computing',
+          mark: 'ע', color: 'plum', chapters: 21,
+          desc: 'מה זה ענן, מודלי שירות ומימוש, התשתית הגלובלית של AWS, רשתות בענן, אחסון ומחשוב, Linux, ומצגות הסטודנטים, עם מבחני תרגול בשלוש רמות קושי.',
+          chips: ['בהמשך הסמסטר: עוד 9 נושאים'] }
       ]
     }
     // {

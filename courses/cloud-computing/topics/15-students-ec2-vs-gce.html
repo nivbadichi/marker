@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מצגת סטודנטים: EC2 מול Compute Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="15-students-ec2-vs-gce">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. מה המצגת הזו</h2>
+    <p>
+      הפרק מבוסס על מצגת של סטודנטים בקורס, שנמצאת בקובץ השקפים של הרצאות 4–6: "<span dir="ltr">Virtual Machines in the Public Cloud</span>", ‏<span dir="ltr">Amazon EC2</span> מול <span class="term" data-term="gce"><span dir="ltr">Google Compute Engine</span></span>.
+    </p>
+    <p>
+      נקודת הפתיחה שלה מוכרת: בתרגילי הקורס הוקם שרת בתוך <span dir="ltr">UTM</span> על המחשב הנייד. הענן הוא אותו רעיון, על חומרה של מישהו אחר.
+      במחשב הנייד, הלקוח אחראי גם על החומרה, על השכבה הווירטואלית ועל מערכת ההפעלה. בענן, לפי המצגת, הספק אחראי על החשמל, הקירור, השרתים הפיזיים, הרשת ושכבת הווירטואליזציה; הלקוח אחראי על מערכת ההפעלה, העדכונים, האבטחה של השרת, האפליקציה והנתונים; ומשלמים לפי שימוש, מקימים בדקות ומכבים כשלא צריך.
+    </p>
+    <aside class="callout callout-warn">
+      <p>המחירים במצגת נבדקו על ידי הסטודנטים בנובמבר 2026 (אזורי השוואה <span dir="ltr">us-east-1</span> ו-<span dir="ltr">us-central1</span>). אלה נתונים של הסטודנטים, לא של המרצה, ומחירים בענן משתנים.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L4-L5-L6.pdf</span>, עמ׳ 5–6 (מצגת סטודנטים)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. שני השירותים</h2>
+    <table>
+      <thead><tr><th></th><th><span dir="ltr">Amazon EC2</span></th><th><span dir="ltr">Google Compute Engine</span></th></tr></thead>
+      <tbody>
+        <tr><td>התחלה</td><td>הושק ב-25 באוגוסט 2006</td><td>הוכרז ב-2012, זמין לכולם בדצמבר 2013</td></tr>
+        <tr><td>היקף</td><td>39 אזורים, 124 אזורי זמינות</td><td>43 אזורים, 130 <span dir="ltr">zones</span></td></tr>
+        <tr><td>בישראל</td><td>אזור תל אביב, <span dir="ltr">il-central-1</span>, פתוח מאוגוסט 2023 עם 3 אזורי זמינות</td><td>אזור תל אביב, <span dir="ltr">me-west1</span>, פתוח מאוקטובר 2022</td></tr>
+        <tr><td>שכבת הווירטואליזציה (<span dir="ltr">Hypervisor</span>)</td><td>מערכת <span dir="ltr">Nitro</span>, שמעבירה רשת, אחסון ואבטחה לכרטיסי חומרה ייעודיים</td><td>מבוססת <span dir="ltr">KVM</span></td></tr>
+        <tr><td>חיוב</td><td>לפי שנייה, מינימום 60 שניות (לרוב מכונות ה-<span dir="ltr">Linux</span>)</td><td>לפי שנייה, מינימום דקה</td></tr>
+      </tbody>
+    </table>
+    <p>
+      ל-<span dir="ltr">Compute Engine</span> יש לפי המצגת <span class="term" data-term="live-migration">הגירה חיה</span> (<span dir="ltr">Live Migration</span>) כברירת מחדל לרוב סוגי המכונות: בזמן תחזוקת חומרה, <span dir="ltr">Google</span> מעבירה את המכונה למארח אחר בזמן שהיא ממשיכה לרוץ. ייתכן עצירה קצרה בזמן המעבר.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L4-L5-L6.pdf</span>, עמ׳ 7 (מצגת סטודנטים)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. אותו דבר, שם אחר</h2>
+    <table>
+      <thead><tr><th>המושג</th><th><span dir="ltr">EC2</span></th><th><span dir="ltr">Compute Engine</span></th></tr></thead>
+      <tbody>
+        <tr><td>המכונה</td><td><span dir="ltr">Instance</span></td><td><span dir="ltr">VM instance</span></td></tr>
+        <tr><td>גודל המכונה</td><td><span dir="ltr">Instance type</span></td><td><span dir="ltr">Machine type</span></td></tr>
+        <tr><td>תבנית מערכת ההפעלה</td><td><span dir="ltr">AMI</span></td><td><span dir="ltr">Image</span></td></tr>
+        <tr><td>דיסק</td><td><span dir="ltr">EBS volume</span></td><td><span dir="ltr">Persistent Disk / Hyperdisk</span></td></tr>
+        <tr><td>חומת אש</td><td><span dir="ltr">Security Group</span> (על ממשקי רשת; אפשר לשתף)</td><td><span dir="ltr">VPC firewall rules</span> (על הרשת, לפי תגיות)</td></tr>
+        <tr><td>אתר בתוך אזור</td><td><span dir="ltr">Availability Zone</span></td><td><span dir="ltr">Zone</span></td></tr>
+        <tr><td>רשת פרטית</td><td><span dir="ltr">VPC</span> (אזורי)</td><td><span dir="ltr">VPC</span> (גלובלי)</td></tr>
+        <tr><td>קבוצת מכונות שגדלה אוטומטית</td><td><span dir="ltr">Auto Scaling group</span></td><td><span dir="ltr">Managed instance group</span></td></tr>
+        <tr><td>מכונות זולות שאפשר להפסיק</td><td><span dir="ltr">Spot Instances</span></td><td><span dir="ltr">Spot VMs</span></td></tr>
+        <tr><td>הנחה על התחייבות</td><td><span dir="ltr">Savings Plans / Reserved</span></td><td><span dir="ltr">Committed use discounts</span></td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>רוב המושגים מהפרקים הקודמים קיימים בשני העננים בשמות אחרים. ההבדל המבני הבולט בטבלה: ב-<span dir="ltr">AWS</span> ה-<span dir="ltr">VPC</span> מוגדר לכל אזור, וב-<span dir="ltr">Google</span> ה-<span dir="ltr">VPC</span> גלובלי, עם רשתות משנה בכל אזור.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L4-L5-L6.pdf</span>, עמ׳ 8 (מצגת סטודנטים)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. איך משלמים</h2>
+    <table>
+      <thead><tr><th>המודל</th><th><span dir="ltr">EC2</span></th><th><span dir="ltr">Compute Engine</span></th></tr></thead>
+      <tbody>
+        <tr><td>לפי דרישה (<span dir="ltr">On-Demand</span>)</td><td>מחיר מלא, חיוב לפי שנייה (מינימום 60 שניות)</td><td>מחיר מלא, חיוב לפי שנייה (מינימום דקה)</td></tr>
+        <tr><td>הנחה אוטומטית</td><td>אין</td><td><span dir="ltr">Sustained Use</span>: עד 20–30% למשאבים שרצים יותר מ-25% מהחודש (לא ב-<span dir="ltr">E2</span>)</td></tr>
+        <tr><td>התחייבות (שנה או 3 שנים)</td><td><span dir="ltr">Savings Plans / Reserved</span>: עד 72%</td><td><span dir="ltr">Committed Use</span>: עד 55–70%</td></tr>
+        <tr><td><span dir="ltr">Spot</span></td><td>עד 90%, התראה של 2 דקות לפני הפסקה</td><td>‏60–91%; ברירת מחדל: כיבוי של עד 30 שניות, ואפשרות להתראה של 120 שניות (בבטא)</td></tr>
+        <tr><td>מכסה חינמית</td><td>‏<span dir="ltr">$100</span> בהרשמה ועוד עד <span dir="ltr">$100</span> על השלמת פעילויות; תוכנית חינמית עד 6 חודשים</td><td>‏<span dir="ltr">$300</span> קרדיט ל-90 יום; מכונת <span dir="ltr">e2-micro</span> אחת חינם בחודש באזורים <span dir="ltr">us-west1</span>, ‏<span dir="ltr">us-central1</span>, ‏<span dir="ltr">us-east1</span></td></tr>
+      </tbody>
+    </table>
+    <p>
+      מה עולה שרת של 2 <span dir="ltr">vCPU</span> ו-8 <span dir="ltr">GB</span> לחודש מלא (730 שעות, <span dir="ltr">Linux</span>, <span dir="ltr">On-Demand</span>):
+    </p>
+    <table>
+      <thead><tr><th>המכונה</th><th>הענן</th><th>לחודש</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">m7i.large</span></td><td><span dir="ltr">AWS</span></td><td><span dir="ltr">$73.6</span></td></tr>
+        <tr><td><span dir="ltr">n2-standard-2</span></td><td><span dir="ltr">GCP</span></td><td><span dir="ltr">$70.9</span></td></tr>
+        <tr><td><span dir="ltr">t3.large</span></td><td><span dir="ltr">AWS</span></td><td><span dir="ltr">$60.7</span></td></tr>
+        <tr><td><span dir="ltr">e2-standard-2</span></td><td><span dir="ltr">GCP</span></td><td><span dir="ltr">$48.9</span></td></tr>
+      </tbody>
+    </table>
+    <p>
+      לפי המצגת, מכונות כלליות דומות (<span dir="ltr">m7i</span> מול <span dir="ltr">n2</span>) עולות כמעט אותו דבר. הסדרות הזולות זולות מסיבות שונות: <span dir="ltr">t3</span> היא מכונה בפרצים (נקודות <span dir="ltr">CPU</span>), ו-<span dir="ltr">e2</span> משתמשת בניהול משאבים דינמי של <span dir="ltr">Google</span>. אותם מספרי <span dir="ltr">vCPU</span> וזיכרון לא אומרים אותם ביצועים.
+      מה המחיר לא כולל: דיסקים, תעבורה יוצאת וכתובות ציבוריות מחויבים בנפרד.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L4-L5-L6.pdf</span>, עמ׳ 8–9 (מצגת סטודנטים)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. ההבדלים שבאמת משנים, ומתי לבחור מה</h2>
+    <table>
+      <thead><tr><th>הנושא</th><th><span dir="ltr">EC2</span></th><th><span dir="ltr">Compute Engine</span></th></tr></thead>
+      <tbody>
+        <tr><td>גודל המכונה</td><td>קטלוג קבוע עם הרבה סוגים; בוחרים את הקרוב ביותר</td><td>גדלים מותאמים: בדיוק ה-<span dir="ltr">vCPU</span> והזיכרון שצריך, למשל <span dir="ltr">n2-custom-6-14336</span> = ‏6 <span dir="ltr">vCPU</span>, ‏14 <span dir="ltr">GB</span></td></tr>
+        <tr><td>תחזוקת מארח</td><td>הגירה חיה בחלק מהמארחים; חלק מהאירועים המתוכננים עדיין דורשים אתחול</td><td>הגירה חיה כברירת מחדל לרוב סוגי המכונות</td></tr>
+        <tr><td>הנחות</td><td>צריך לקנות <span dir="ltr">Savings Plan</span> או <span dir="ltr">Reserved Instance</span></td><td><span dir="ltr">Sustained Use</span> חל אוטומטית על משאבים מתאימים, בלי התחייבות</td></tr>
+        <tr><td>רשת</td><td><span dir="ltr">VPC</span> מוגדר לכל אזור</td><td><span dir="ltr">VPC</span> גלובלי אחד, עם רשתות משנה בכל אזור</td></tr>
+        <tr><td>התראה לפני הפסקת <span dir="ltr">Spot</span></td><td>2:00 דקות</td><td>0:30 כברירת מחדל; 2:00 כאפשרות (בבטא)</td></tr>
+        <tr><td>חומרה</td><td><span dir="ltr">Intel, AMD, Graviton (ARM), Mac, GPUs</span></td><td><span dir="ltr">Intel, AMD, Axion (ARM), GPUs, TPUs</span></td></tr>
+      </tbody>
+    </table>
+    <p>המצגת מראה גם שאפשר להקים שרת <span dir="ltr">Ubuntu</span> בפקודה אחת בכל ענן:</p>
+    <pre><code>aws ec2 run-instances \
+  --region il-central-1 \
+  --image-id &lt;AMI_ID&gt; \
+  --instance-type t3.micro \
+  --key-name &lt;KEY_NAME&gt; \
+  --security-group-ids &lt;SG_ID&gt;
+
+gcloud compute instances create my-server \
+  --zone=me-west1-a \
+  --machine-type=e2-micro \
+  --image-family=ubuntu-2404-lts-amd64 \
+  --image-project=ubuntu-os-cloud</code></pre>
+    <p>הערך בסוגריים משולשים מוחלף בערך אמיתי. לפי המצגת, ב-<span dir="ltr">AWS</span> מזהה ה-<span dir="ltr">AMI</span> שונה בכל אזור, וב-<span dir="ltr">GCP</span> מספיק שם משפחת התמונה.</p>
+    <table>
+      <thead><tr><th>בוחרים <span dir="ltr">EC2</span> כש...</th><th>בוחרים <span dir="ltr">Compute Engine</span> כש...</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>
+            <ul>
+              <li>צריך חומרה מסוימת, למשל מכונות <span dir="ltr">Mac</span>, או סוג מכונה מסוים</li>
+              <li>הארגון כבר מריץ שירותי <span dir="ltr">AWS</span> אחרים</li>
+              <li>הצוות כבר מכיר את הכלים של <span dir="ltr">AWS</span>, כמו <span dir="ltr">AWS CLI</span></li>
+            </ul>
+          </td>
+          <td>
+            <ul>
+              <li>לעומס יש צורה לא רגילה, וסוג מכונה מותאם חוסך כסף</li>
+              <li>רוצים הנחות בלי התחייבות לשנה או ל-3 שנים</li>
+              <li>רוצים שתחזוקה תפריע כמה שפחות (עדיין צריך לתכנן לכשלים), או שהנתונים וה-<span dir="ltr">AI</span> כבר ב-<span dir="ltr">Google Cloud</span></li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>השורה התחתונה של המצגת: שניהם נותנים את אותו הדבר, מכונה וירטואלית לפי דרישה, כמו שרת הקורס על המחשב הנייד, אבל בענן. ההבדלים הם במחיר, בגמישות של הגודל ובאופן שבו מטפלים בתחזוקה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L4-L5-L6.pdf</span>, עמ׳ 9–11 (מצגת סטודנטים)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">לעומס מסוים צריך בדיוק 6 <span dir="ltr">vCPU</span> ו-14 <span dir="ltr">GB</span> זיכרון. בקטלוג הקבוע הסוג הקרוב גדול בהרבה. איזה ענן מתאים יותר לפי המצגת, ולמה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. ב-Compute Engine אפשר להגדיר גודל מותאם בדיוק, כמו n2-custom-6-14336 בשקף. ב-EC2 בוחרים את הסוג הקרוב מקטלוג קבוע, ומשלמים גם על מה שלא צריך. זו גם אחת הסיבות ב'בוחרים Compute Engine כש...'.">‏<span dir="ltr">Compute Engine</span>, כי אפשר להגדיר בו גודל מותאם בדיוק</button></li>
+        <li><button data-feedback="הקטלוג של EC2 גדול, אבל הוא קבוע: בוחרים את הסוג הקרוב. הגודל המותאם הוא היתרון של Compute Engine בטבלה.">‏<span dir="ltr">EC2</span>, כי יש לו יותר סוגי מכונות</button></li>
+        <li><button data-feedback="הטבלה מראה הבדל ברור בגודל המכונה: קטלוג קבוע מול גדלים מותאמים.">אין הבדל, בשניהם בוחרים מקטלוג</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">שרת רץ 24 שעות ביממה כל החודש, וההנהלה לא מוכנה להתחייב לשנה. באיזה ענן הוא יקבל הנחה בלי לעשות כלום, לפי המצגת?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ב-EC2 ההנחה האוטומטית מסומנת 'אין'. כדי לקבל הנחה צריך לקנות Savings Plan או Reserved Instance, כלומר להתחייב.">‏<span dir="ltr">EC2</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. Sustained Use של Compute Engine חל אוטומטית על משאבים מתאימים שרצים יותר מ-25% מהחודש, עד 20–30%, בלי התחייבות. (לפי המצגת, לא בסדרת E2.)">‏<span dir="ltr">Compute Engine</span>, בהנחת <span dir="ltr">Sustained Use</span>, אם סוג המכונה מתאים</button></li>
+        <li><button data-feedback="ההנחות הגדולות בשני העננים דורשות התחייבות, אבל ל-Compute Engine יש גם הנחה אוטומטית בלי התחייבות.">בשום ענן; הנחה תמיד דורשת התחייבות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">עבודת עיבוד רצה על מכונות <span dir="ltr">Spot</span>, וכשמגיעה התראת הפסקה היא צריכה כדקה וחצי כדי לשמור את המצב שלה. באיזו הגדרה היא בטוחה, לפי טבלת ההבדלים?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. ב-EC2 ההתראה היא 2 דקות, יותר מדקה וחצי. ב-Compute Engine ברירת המחדל היא 30 שניות, וההתראה של 2 דקות היא אפשרות בבטא בלבד.">ב-<span dir="ltr">EC2</span>, עם התראה של 2 דקות</button></li>
+        <li><button data-feedback="ברירת המחדל ב-Compute Engine היא כיבוי של עד 30 שניות, פחות מדקה וחצי.">ב-<span dir="ltr">Compute Engine</span> בהגדרת ברירת המחדל</button></li>
+        <li><button data-feedback="בשני העננים יש התראה; היא שונה באורך. ב-EC2 2 דקות מספיקות.">אף אחד; <span dir="ltr">Spot</span> נכבה בלי שום התראה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ארגון רוצה רשת פרטית אחת שמחברת שרתים באירופה ובארה״ב. איך זה נראה בכל ענן לפי טבלת השמות?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה הפוך. לפי הטבלה, ב-AWS ה-VPC אזורי, וב-Google הוא גלובלי.">ב-<span dir="ltr">AWS</span> מספיק <span dir="ltr">VPC</span> אחד; ב-<span dir="ltr">Google</span> צריך שניים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ב-Google ה-VPC גלובלי, עם רשתות משנה בכל אזור, ולכן VPC אחד מכסה את שני האזורים. ב-AWS ה-VPC מוגדר לכל Region, ולכן צריך VPC בכל אזור, וחיבור ביניהם (Peering בין אזורים, מהשקף של הרצאה 1).">ב-<span dir="ltr">Google</span> מספיק <span dir="ltr">VPC</span> גלובלי אחד; ב-<span dir="ltr">AWS</span> ה-<span dir="ltr">VPC</span> אזורי, אז צריך אחד בכל אזור</button></li>
+        <li><button data-feedback="הטבלה מראה הבדל: VPC אזורי ב-AWS מול VPC גלובלי ב-Google.">בשניהם אותו דבר</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בהשוואת המחירים, <span dir="ltr">e2-standard-2</span> זול ב-<span dir="ltr">$22</span> מ-<span dir="ltr">n2-standard-2</span>, עם אותם 2 <span dir="ltr">vCPU</span> ו-8 <span dir="ltr">GB</span>. מה המסקנה הנכונה לפי המצגת?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="המצגת מזהירה במפורש: אותם מספרי vCPU וזיכרון לא אומרים אותם ביצועים.">תמיד לבחור ב-<span dir="ltr">e2</span>, כי זה אותו שרת בפחות כסף</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי המצגת, e2 זול כי הוא משתמש בניהול משאבים דינמי, ואותם מספרים לא אומרים אותם ביצועים. וגם המחיר לא כולל דיסקים, תעבורה יוצאת וכתובות ציבוריות.">אותם מספרים לא אומרים אותם ביצועים: <span dir="ltr">e2</span> זול בגלל ניהול משאבים דינמי</button></li>
+        <li><button data-feedback="ההפרש הוא בתוך GCP עצמו (n2 מול e2), לא בין העננים.">‏<span dir="ltr">GCP</span> תמיד זול מ-<span dir="ltr">AWS</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לפי המצגת, מה מקביל ב-<span dir="ltr">Compute Engine</span> ל-<span dir="ltr">AMI</span> של <span dir="ltr">EC2</span>, ומה ההבדל בפקודת ההקמה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. בטבלת השמות, AMI מקביל ל-Image. ובפקודה: ב-AWS מעבירים מזהה AMI ששונה בכל אזור (--image-id), וב-GCP מספיק שם משפחת התמונה (--image-family).">‏<span dir="ltr">Image</span>; ב-<span dir="ltr">AWS</span> מזהה ה-<span dir="ltr">AMI</span> שונה בכל אזור, וב-<span dir="ltr">GCP</span> מספיק שם המשפחה</button></li>
+        <li><button data-feedback="Machine type מקביל ל-Instance type, גודל המכונה. ה-AMI הוא תבנית מערכת ההפעלה.">‏<span dir="ltr">Machine type</span></button></li>
+        <li><button data-feedback="Persistent Disk מקביל ל-EBS volume, הדיסק, לא לתבנית מערכת ההפעלה.">‏<span dir="ltr">Persistent Disk</span></button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

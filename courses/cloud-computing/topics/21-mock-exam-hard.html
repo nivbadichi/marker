@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מבחן תרגול: רמה קשה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="21-mock-exam-hard">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. לפני שמתחילים</h2>
+    <p>
+      זה מבחן תרגול שנכתב לאתר, ברמה קשה. המבנה הוא של האתר בלבד: הקורס עוד לא פרסם מבחן לדוגמה, ולפי הסילבוס מבחן דוגמה יוצג בכיתה במפגש האחרון.
+      השאלות בנויות מפרקים 1–13, הרצאות 1–6.
+    </p>
+    <p>
+      ברמה הזו השאלות פתוחות יותר: מקבלים תוכנית של מישהו אחר ומוצאים בה טעויות, מתכננים מאפס תחת מגבלות, או מסבירים למה פתרון שנראה סביר לא יעבוד.
+      תשובה בלי נימוק לא מספיקה.
+    </p>
+    <table>
+      <thead><tr><th>חלק</th><th>מה עושים</th><th>זמן מומלץ</th></tr></thead>
+      <tbody>
+        <tr><td>חלק א׳: שאלות פתוחות</td><td>4 שאלות, בכל אחת 4 סעיפים. עונים על כולן</td><td>60 דקות</td></tr>
+        <tr><td>חלק ב׳: בדקו את עצמכם</td><td>8 שאלות אמריקאיות, עם הסבר מיד אחרי הבחירה</td><td>15 דקות</td></tr>
+      </tbody>
+    </table>
+    <p>הזמן הוא הצעה של האתר, לא זמן הבחינה של הקורס.</p>
+    <aside class="callout callout-key">
+      <p>פתרו לבד, על דף או בעל פה, ורק אז פתחו את הפתרון. בכל סעיף בפתרון יש קישור לפרק שמלמד את הנושא, ובסוף כל פתרון כתובים העמודים בשקפים.</p>
+    </aside>
+    <aside class="callout callout-note">
+      <p>הפתרונות נכתבו לאתר, רק מתוך העובדות שבשקפים. הם לא פתרונות של המרצה.</p>
+    </aside>
+    <p class="source-tag">מקור: שאלות חדשות, מתוך פרקים 1–13 והשקפים שלהם (<span dir="ltr">cloud-computing-2027-L1</span>, <span dir="ltr">L2</span>, <span dir="ltr">L3</span>, <span dir="ltr">L4-L5-L6</span>); סילבוס, עמ׳ 6</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. חלק א׳, שאלה 1: מצאו את הטעויות בתוכנית</h2>
+    <p>מהנדס הגיש את תוכנית הרשת הבאה למערכת שחייבת לעמוד בדרישה של אפס השבתה:</p>
+    <table>
+      <thead><tr><th>רכיב</th><th>טווח</th><th>אזור זמינות</th><th>מה יושב בו</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">VPC</span></td><td><span dir="ltr">10.4.0.0/16</span></td><td>כל האזור</td><td></td></tr>
+        <tr><td>רשת ציבורית 1</td><td><span dir="ltr">10.4.0.0/24</span></td><td>A</td><td><span dir="ltr">NAT</span> עם <span dir="ltr">EIP</span>, ושרתי בסיס הנתונים</td></tr>
+        <tr><td>רשת פרטית 1</td><td><span dir="ltr">10.4.0.128/25</span></td><td>A</td><td>שרתי האפליקציה</td></tr>
+        <tr><td>רשת פרטית 2</td><td><span dir="ltr">10.40.2.0/24</span></td><td>A</td><td>שרתי האפליקציה</td></tr>
+      </tbody>
+    </table>
+    <ol>
+      <li>מצאו שתי טעויות בטווחים, והסבירו כל אחת בחישוב.</li>
+      <li>מצאו טעות במיקום של אחד הרכיבים, ונמקו לפי התרשים מהרצאה 1.</li>
+      <li>מה הבעיה בעמודת אזור הזמינות, ומה היא אומרת על הדרישה לאפס השבתה?</li>
+      <li>כתבו תוכנית מתוקנת, עם ארבע רשתות משנה.</li>
+    </ol>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong></div>
+        <div class="reveal-step"><strong>סעיף 1:</strong> (א) <span dir="ltr">10.4.0.0/24</span> משאיר 8 ביטים, 256 כתובות: מ-<span dir="ltr">10.4.0.0</span> עד <span dir="ltr">10.4.0.255</span>. הרשת <span dir="ltr">10.4.0.128/25</span> כולה בתוך הטווח הזה, ולכן שתי הרשתות חופפות. (ב) <span dir="ltr">/16</span> קובע את שני הבתים הראשונים, <span dir="ltr">10.4</span>. הרשת <span dir="ltr">10.40.2.0/24</span> מתחילה ב-<span dir="ltr">10.40</span>, ולכן היא בכלל לא בתוך ה-<span dir="ltr">VPC</span>. לומדים בפרק <a href="08-subnets-and-private-addresses.html">רשתות משנה וכתובות פרטיות</a>, בלוק 2.</div>
+        <div class="reveal-step"><strong>סעיף 2:</strong> שרתי בסיס הנתונים יושבים ברשת הציבורית. בתרשים, ברשת הציבורית יושב רק ה-<span dir="ltr">NAT</span> עם ה-<span dir="ltr">EIP</span>, והמכונות ברשתות הפרטיות. גם בסיפור הלקוח, צמצום משטח התקיפה הוא אתגר מרכזי, ובסיס נתונים חשוף מגדיל אותו. לומדים בפרק <a href="10-planning-a-vpc.html">תכנון רשת בענן</a>, בלוק 3.</div>
+        <div class="reveal-step"><strong>סעיף 3:</strong> הכול באזור זמינות A. האזור הוא נקודת כשל יחידה: אם הוא נופל, כל המערכת נופלת, וזה סותר את הדרישה לבטל כל נקודת כשל יחידה ברשת, בשרתים ובבסיס הנתונים. בתרשים, כל זוג של רשת ציבורית ופרטית חוזר בשני אזורי זמינות. לומדים בפרק <a href="04-global-infrastructure.html">התשתית הגלובלית</a>, בלוק 2, ובפרק <a href="03-case-study-challenges.html">סיפור לקוח</a>, בלוק 4.</div>
+        <div class="reveal-step"><strong>סעיף 4:</strong> למשל: ציבורית <span dir="ltr">10.4.0.0/24</span> (<span dir="ltr">NAT</span> עם <span dir="ltr">EIP</span>) ופרטית <span dir="ltr">10.4.1.0/24</span> (אפליקציה ובסיס נתונים) באזור A; ציבורית <span dir="ltr">10.4.2.0/24</span> ופרטית <span dir="ltr">10.4.3.0/24</span> באזור B, באותו מבנה. כל טווח מתחיל ב-<span dir="ltr">10.4</span>, ואף שניים לא חופפים. לומדים בפרק <a href="10-planning-a-vpc.html">תכנון רשת בענן</a>, בלוק 4.</div>
+        <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L1</span>, עמ׳ 42–46, 55, 57–58; <span dir="ltr">cloud-computing-2027-L2.pdf</span>, עמ׳ 24, 41–42</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. חלק א׳, שאלה 2: חשבון של כתובות</h2>
+    <ol>
+      <li>כמה רשתות <span dir="ltr">/24</span> נכנסות בבלוק <span dir="ltr">10.12.0.0/20</span>? מה הטווח של הבלוק, מהכתובת הראשונה עד האחרונה?</li>
+      <li>האם הכתובת <span dir="ltr">10.12.17.5</span> בתוך הבלוק? הראו בבינארי של הבית השלישי.</li>
+      <li>צוות מתכנן 300 מכונות ברשת משנה אחת. האם <span dir="ltr">/24</span> מספיק? מה ה-<span dir="ltr">prefix</span> הגדול ביותר (הרשת הקטנה ביותר) שמספיק?</li>
+      <li>בשקף, בלוק <span dir="ltr">/8</span> אחד שמור לשימוש של המכונה עצמה. אילו היו שמורים שני בלוקים כאלה, כמה כתובות <span dir="ltr">IPv4</span> היו נשארות? האם זה משנה את המסקנה של ההרצאה, לפי ההערכה של כ-6.24 מיליארד אנשים מחוברים? ומה <span dir="ltr">IPv6</span> משנה בכתובת עצמה?</li>
+    </ol>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong></div>
+        <div class="reveal-step"><strong>סעיף 1:</strong> <span dir="ltr">/20</span> קובע 20 ביטים: 16 של שני הבתים הראשונים, ועוד 4 ביטים מהבית השלישי. נשארים 4 ביטים חופשיים בבית השלישי, ולכן <span dir="ltr">2<sup>4</sup> = 16</span> רשתות <span dir="ltr">/24</span>. הבית השלישי רץ מ-0 עד 15, והטווח הוא <span dir="ltr">10.12.0.0</span>–<span dir="ltr">10.12.15.255</span>, ‏<span dir="ltr">2<sup>12</sup> = 4,096</span> כתובות. לומדים בפרק <a href="08-subnets-and-private-addresses.html">רשתות משנה וכתובות פרטיות</a>, בלוק 2.</div>
+        <div class="reveal-step"><strong>סעיף 2:</strong> לא. 17 בבינארי הוא <span dir="ltr">00010001</span>. בבלוק, ארבעת הביטים הראשונים של הבית השלישי קבועים כ-<span dir="ltr">0000</span> (כמו ב-0 עד 15). ב-17 הם <span dir="ltr">0001</span>, ולכן הכתובת מחוץ לבלוק. לומדים בפרק <a href="07-tcp-ip-and-addresses.html"><span dir="ltr">TCP/IP</span> וכתובות</a>, בלוק 3.</div>
+        <div class="reveal-step"><strong>סעיף 3:</strong> <span dir="ltr">/24</span> נותן <span dir="ltr">2<sup>8</sup> = 256</span> כתובות, פחות מ-300, ולכן לא מספיק. <span dir="ltr">/23</span> נותן <span dir="ltr">2<sup>9</sup> = 512</span>, ומספיק. זה ה-<span dir="ltr">prefix</span> הגדול ביותר שמספיק. לומדים בפרק <a href="08-subnets-and-private-addresses.html">רשתות משנה וכתובות פרטיות</a>, בלוק 2.</div>
+        <div class="reveal-step"><strong>סעיף 4:</strong> בלוק <span dir="ltr">/8</span> הוא <span dir="ltr">2<sup>24</sup> = 16,777,216</span> כתובות, ושניים הם 33,554,432. נשארות <span dir="ltr">4,294,967,296 − 33,554,432 = 4,261,412,864</span>, כ-4.26 מיליארד. המסקנה לא משתנה: עדיין יש יותר אנשים מחוברים (כ-6.24 מיליארד) מכתובות. <span dir="ltr">IPv6</span> לא מחלק אחרת את אותן כתובות; הוא מגדיל את הכתובת עצמה מ-32 ל-128 ביטים, ולכן <span dir="ltr">2<sup>128</sup></span> כתובות. לומדים בפרק <a href="07-tcp-ip-and-addresses.html"><span dir="ltr">TCP/IP</span> וכתובות</a>, בלוקים 4–5.</div>
+        <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L2.pdf</span>, עמ׳ 16, 18–19, 21–24</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. חלק א׳, שאלה 3: מגבלות, אזורים ואחריות</h2>
+    <p>חברה רוצה להקים שבעה <span dir="ltr">VPCs</span> נפרדים, אחד לכל צוות, כולם ב-<span dir="ltr">eu-west-1</span>. בכל אחד היא רוצה כתובת <span dir="ltr">Elastic IP</span> אחת.</p>
+    <ol>
+      <li>לפי מגבלות ברירת המחדל בשקף, מה ייכשל, ומתי?</li>
+      <li>מנהל מציע: "נפזר ארבעה צוותים ל-<span dir="ltr">eu-west-1</span> ושלושה ל-<span dir="ltr">us-west-2</span>". האם זה פותר את הבעיה? נמקו בעזרת עיקרון אחד מהשקף.</li>
+      <li>לפי השקף, למה <span dir="ltr">AWS</span> מגבילה את המשאבים מלכתחילה? תנו שתי סיבות.</li>
+      <li>הצוותים מתקינים בעצמם את שרתי ה-<span dir="ltr">Ubuntu</span> ב-<span dir="ltr">EC2</span>. חלקו בין החברה ל-<span dir="ltr">AWS</span>: עדכוני מערכת ההפעלה, הגדרות חומת האש, הקירור במרכז הנתונים, והנתונים של הלקוחות.</li>
+    </ol>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong></div>
+        <div class="reveal-step"><strong>סעיף 1:</strong> מגבלת ברירת המחדל היא 5 <span dir="ltr">VPCs</span> ו-5 כתובות <span dir="ltr">EIP</span> לכל <span dir="ltr">Region</span>. ה-<span dir="ltr">VPC</span> השישי ייכשל, וכך גם כתובת ה-<span dir="ltr">EIP</span> השישית. לומדים בפרק <a href="05-shared-responsibility-and-limits.html">אחריות משותפת ומגבלות</a>, בלוק 4.</div>
+        <div class="reveal-step"><strong>סעיף 2:</strong> כן. לפי השקף, כל מגבלה היא לפי <span dir="ltr">Region</span>: ארבעה ב-<span dir="ltr">eu-west-1</span> ושלושה ב-<span dir="ltr">us-west-2</span> נמצאים מתחת ל-5 בכל אחד מהם. הדרך השנייה היא לבקש לשנות את המגבלה. (השקף של המגבלות הקשיחות מזכיר שוב את <span dir="ltr">VPC</span> ואת <span dir="ltr">Elastic IP</span>; כדאי לברר עם המרצה לאיזו רשימה הם שייכים.) לומדים בפרק <a href="05-shared-responsibility-and-limits.html">אחריות משותפת ומגבלות</a>, בלוקים 3–4.</div>
+        <div class="reveal-step"><strong>סעיף 3:</strong> להגן על המשתמש מחיוב שיוצא משליטה, ולהגן על <span dir="ltr">AWS</span> מהעמסה של המשאבים. לומדים בפרק <a href="05-shared-responsibility-and-limits.html">אחריות משותפת ומגבלות</a>, בלוק 3.</div>
+        <div class="reveal-step"><strong>סעיף 4:</strong> החברה: עדכוני מערכת ההפעלה, הגדרות חומת האש והנתונים של הלקוחות, כולם אבטחה "בתוך" הענן. <span dir="ltr">AWS</span>: הקירור, כחלק מהתשתית הפיזית, האבטחה "של" הענן. לומדים בפרק <a href="05-shared-responsibility-and-limits.html">אחריות משותפת ומגבלות</a>, בלוק 2, ובפרק <a href="02-service-and-deployment-models.html">מודלי שירות ומימוש</a>, בלוק 3.</div>
+        <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L1</span>, עמ׳ 63–66; <span dir="ltr">cloud-computing-2027-L4-L5-L6.pdf</span>, עמ׳ 6</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. חלק א׳, שאלה 4: לבחור, ולהסביר למה לא</h2>
+    <ol>
+      <li>חברה מריצה שרתי <span dir="ltr">Windows Server 2016</span>, וצריכה מערכת קבצים משותפת לסביבת ייצור. מפתח מציע <span dir="ltr">EFS</span> עם לקוח <span dir="ltr">NFSv4.1</span> חיצוני. הסבירו בעזרת הטבלה למה הלקוח המובנה לא מספיק, למה ההצעה לא טובה, ומה עדיף.</li>
+      <li>אותה חברה רוצה לשמור מיליוני קבצי וידאו גדולים, לשתף אותם בין אזורים ולשאול עליהם ב-<span dir="ltr">SQL</span>. למה <span dir="ltr">S3</span> מתאים יותר מכונן <span dir="ltr">EBS</span>? תנו שלושה נימוקים מהשקפים.</li>
+      <li>מנהלת מבקשת שרת <span dir="ltr">LightSail</span> קטן לאתר, ומוסיפה: "וכשיהיה עומס, הוא יגדל לבד". מה השקף אומר על <span dir="ltr">LightSail</span> שמעורר כאן שאלה, ולאיזו תכונה של הענן מהטבלה של הרצאה 1 היא קשורה?</li>
+      <li>אחרי <span dir="ltr">ll</span> בתיקיית הבית מופיעות השורות <span dir="ltr">.ssh/</span>, ‏<span dir="ltr">Backup/</span> ו-<span dir="ltr">backup</span>. סטודנט מריץ <span dir="ltr">cd backup</span> ומקבל שגיאה. הסבירו למה, ומה צריך להקליד.</li>
+    </ol>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong></div>
+        <div class="reveal-step"><strong>סעיף 1:</strong> <span dir="ltr">EFS</span> מבוסס <span dir="ltr">NFSv4</span>. לפי הטבלה, ב-<span dir="ltr">Windows Server 2012–2022</span> הלקוח המובנה תומך רק ב-<span dir="ltr">NFSv2</span> ו-<span dir="ltr">NFSv3</span>. הלקוח החיצוני הוא המעקף שבשקף, והשקף מזהיר שהוא לא מומלץ לסביבת ייצור, בגלל מגבלות של יציבות ותמיכה. עדיף <span dir="ltr">FSx</span>: מערכת קבצים משותפת ל-<span dir="ltr">Windows</span>, ב-<span dir="ltr">SMB</span>, מנוהלת לגמרי. לומדים בפרק <a href="11-cloud-storage.html">אחסון בענן</a>, בלוקים 2–3.</div>
+        <div class="reveal-step"><strong>סעיף 2:</strong> (א) ביצועים: אחסון אובייקטים מותאם לתוכן גדול ולתפוקה גבוהה, ואחסון קבצים עובד הכי טוב עם קבצים קטנים. (ב) גאוגרפיה: אובייקטים אפשר לשמור על פני כמה אזורים; <span dir="ltr">EBS</span> משוכפל בתוך אזור הזמינות שלו. (ג) <span dir="ltr">S3</span> מאפשר לשאול על הנתונים ב-<span dir="ltr">SQL</span>. אפשר להוסיף גם גדילה בלי גבול. לומדים בפרק <a href="11-cloud-storage.html">אחסון בענן</a>, בלוקים 2 ו-5.</div>
+        <div class="reveal-step"><strong>סעיף 3:</strong> השקף אומר על <span dir="ltr">LightSail</span>: "Scalable, but not Elastic". הוא כן ניתן להגדלה, אבל לא אלסטי, ולכן ההבטחה "יגדל לבד" לא נתמכת בשקף. זה קשור לתכונה <span dir="ltr">Rapid Elasticity</span>. השקפים לא מגדירים את ההבדל בין שני המונחים; לפי הסילבוס, מפגש "שרתים בענן" עוסק ב-<span dir="ltr">EC2</span> מול <span dir="ltr">LightSail</span>. לומדים בפרק <a href="12-compute-ec2.html">מחשוב בענן</a>, בלוק 2, ובפרק <a href="02-service-and-deployment-models.html">מודלי שירות ומימוש</a>, בלוק 5.</div>
+        <div class="reveal-step"><strong>סעיף 4:</strong> ה-<span dir="ltr">/</span> בסוף מסמן תיקייה. <span dir="ltr">Backup/</span> היא תיקייה, ו-<span dir="ltr">backup</span> בלי <span dir="ltr">/</span> הוא קובץ. אי אפשר להיכנס לקובץ. ו-<span dir="ltr">Bash</span> רגישה לאותיות, ולכן צריך <span dir="ltr">cd Backup</span>, עם <span dir="ltr">B</span> גדולה. (<span dir="ltr">.ssh/</span> היא תיקייה מוסתרת, כי השם מתחיל בנקודה.) לומדים בפרק <a href="13-linux-and-bash.html">לינוקס ו-Bash</a>, בלוקים 4–5.</div>
+        <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L3.pdf</span>, עמ׳ 29–32, 34–36; <span dir="ltr">cloud-computing-2027-L1</span>, עמ׳ 32; <span dir="ltr">cloud-computing-2027-L4-L5-L6.pdf</span>, עמ׳ 57–61</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. חלק ב׳: בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">שרת ה-<span dir="ltr">TLD</span> של ‎.com לא עונה. משתמש מקליד amazon.com. לפי תשעת השלבים, מה יקרה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="שרת השורש רק מפנה לשרת ה-TLD; הוא לא יודע את הכתובת של amazon.com.">שרת השורש יחזיר את הכתובת במקומו</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בלי התשובה של שרת ה-TLD, ה-resolver לא יודע לאיזה שרת מוסמך לפנות. השרשרת נעצרת לפני Route 53, ואין כתובת להחזיר למשתמש.">ה-<span dir="ltr">resolver</span> לא יגיע לשרת המוסמך, ולא תהיה כתובת</button></li>
+        <li><button data-feedback="המשתמש פונה לשרת האתר רק אחרי שקיבל כתובת, בשלב 8. בלי כתובת אין לאן לפנות.">הדפדפן יפנה ישירות לשרת האתר</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">איזה בלוק כולל את הכתובת <span dir="ltr">192.168.5.200</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="/24 קובע את שלושת הבתים הראשונים. 192.168.4.0/24 הוא רק 192.168.4.x.">‏<span dir="ltr">192.168.4.0/24</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. /23 משאיר 9 ביטים, 512 כתובות: 192.168.4.0 עד 192.168.5.255. הכתובת בטווח.">‏<span dir="ltr">192.168.4.0/23</span></button></li>
+        <li><button data-feedback="/25 משאיר 7 ביטים, 128 כתובות: 192.168.5.0 עד 192.168.5.127. 200 מחוץ לטווח.">‏<span dir="ltr">192.168.5.0/25</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מפתח טוען: "החלפתי את כל השרתים ב-<span dir="ltr">Serverless</span>, אז אני כבר לא צריך לחשוב על זמינות". לפי השקף, מה נכון?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. זמינות גבוהה היא אחת מארבע התכונות בשקף: היא מובנית בשירות.">זמינות גבוהה מובנית בשירות, לפי אחת מארבע התכונות</button></li>
+        <li><button data-feedback="השקף מונה זמינות גבוהה כתכונה של Serverless.">‏<span dir="ltr">Serverless</span> לא מבטיח זמינות כלל</button></li>
+        <li><button data-feedback="ב-Serverless הלקוח לא מנהל שרתים, ולכן גם לא מגדיר אזורי זמינות לשרתים.">הוא עדיין צריך להקים שרתים בשני אזורי זמינות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">חברת סליקה עברה מתקפת <span dir="ltr">DDoS</span>. מערכת הזיהוי החדשה שלה מתריעה על כל בקשה חריגה, עשרות פעמים ביום. לפי טבלת האתגרים של סיפור הלקוח, מה חסר?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="עוד התרעות רק מחמירות את הבעיה.">מערכת זיהוי רגישה יותר</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בשקף, לצד הקמת מערכת זיהוי, מופיע במפורש להימנע מהתרעות שווא. מערכת שמתריעה על הכול היא מערכת שאף אחד לא מקשיב לה.">להימנע מהתרעות שווא</button></li>
+        <li><button data-feedback="הגדלת משטח התקיפה היא ההפך מהאתגר בשקף: לצמצם אותו.">להגדיל את משטח התקיפה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">שני שרתים באותה רשת פרטית קיבלו בטעות את אותה כתובת <span dir="ltr">IP</span>. מה צפוי לפי ההרצאה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. כתובת IP חייבת להיות ייחודית ברשת. שני מכשירים עם אותה כתובת יוצרים התנגשות (IP conflict), והחבילות לא יודעות לאן להגיע.">התנגשות כתובות: הרשת לא יודעת לאיזה מכשיר לשלוח</button></li>
+        <li><button data-feedback="ברשת פרטית הכתובת עדיין צריכה להיות ייחודית בתוך הרשת.">אין בעיה, כי הכתובות פרטיות</button></li>
+        <li><button data-feedback="אין בהרצאה מנגנון שמחלק את התעבורה בין שני מכשירים עם אותה כתובת.">התעבורה תתחלק ביניהם שווה בשווה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות פיתוח רוצה רק להעלות קוד ושהפלטפורמה תריץ אותו. צוות אחר רוצה לבחור מערכת הפעלה ולהתקין עליה הכול. איך מתחלקים מודלי השירות?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="SaaS הוא תוכנה מוכנה למשתמשי קצה; אף צוות לא מעלה קוד ל-SaaS.">הראשון <span dir="ltr">SaaS</span>, השני <span dir="ltr">PaaS</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. מפתחים שבונים על פלטפורמה עובדים מול PaaS. מי שמקבל &quot;מחשב ריק&quot; ואחראי על מערכת ההפעלה ומה שמעליה עובד מול IaaS.">הראשון <span dir="ltr">PaaS</span>, השני <span dir="ltr">IaaS</span></button></li>
+        <li><button data-feedback="ב-IaaS הלקוח מנהל את מערכת ההפעלה בעצמו; הצוות הראשון לא רוצה את זה.">שניהם <span dir="ltr">IaaS</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">שרת <span dir="ltr">EC2</span> צריך לעבור לאזור זמינות אחר, והכונן שלו ב-<span dir="ltr">EBS</span>. מה השקף על <span dir="ltr">EBS</span> אומר שחשוב כאן?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="EBS הוא אחסון בלוקים לכונן, לא אחסון אובייקטים בין אזורים.">הוא נשמר אוטומטית בכל האזורים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי השקף, כונני EBS משוכפלים אוטומטית בתוך אזור הזמינות שלהם. השכפול לא מעביר אותם לאזור זמינות אחר.">הוא משוכפל רק בתוך אזור הזמינות שלו</button></li>
+        <li><button data-feedback="השקף אומר שכונני EBS הם קבועים: הם לא נמחקים כשמכבים את המכונה.">הוא נמחק כשמכבים את המכונה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">איך מתאימים בין סוג מכונה בשם <span dir="ltr">r7</span> לבין עומס?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="למחשוב האות היא c.">חישובים כבדים במעבד</button></li>
+        <li><button data-correct="true" data-feedback="נכון. האות r מסמנת את המשפחה שמותאמת לזיכרון, ו-7 הוא הדור.">עומס שצריך הרבה זיכרון</button></li>
+        <li><button data-feedback="ביצועים בפרצים הם המשפחה T.">עומס שקט עם קפיצות קצרות</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

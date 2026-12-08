@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פורטים ומודל OSI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="09-ports-and-osi">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: כתובת מביאה למכשיר, פורט מביא לאפליקציה</h2>
+    <p>
+      כתובת <span dir="ltr">IP</span> מביאה חבילה למכשיר הנכון. אבל על מכשיר אחד רצות הרבה אפליקציות: שרת אינטרנט, שרת <span dir="ltr">SSH</span>, שרת דואר.
+      ה<span class="term" data-term="port">פורט</span> אומר לאיזו אפליקציה במכשיר המידע מיועד.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L2.pdf</span>, עמ׳ 35</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. פורטים של TCP ושל UDP</h2>
+    <p>לפי השקף:</p>
+    <ul>
+      <li>כשמידע נשלח באינטרנט למחשב, המחשב מקבל אותו דרך פורטים של <span dir="ltr">TCP</span> או של <span class="term" data-term="udp"><span dir="ltr">UDP</span></span>.</li>
+      <li>לרוב האפליקציות המרכזיות יש פורט קבוע שהן מאזינות עליו, רשום ב-<span class="term" data-term="iana"><span dir="ltr">IANA</span></span> (<span dir="ltr">Internet Assigned Numbers Authority</span>).</li>
+    </ul>
+    <p>דוגמאות לפורטים מוכרים (<span dir="ltr">Well Known Ports</span>) מהשקף:</p>
+    <table>
+      <thead><tr><th>פורט</th><th>פרוטוקול תעבורה</th><th>השירות</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">20–21</span></td><td><span dir="ltr">TCP</span></td><td><span dir="ltr">FTP</span></td></tr>
+        <tr><td><span dir="ltr">22</span></td><td><span dir="ltr">TCP / UDP</span></td><td><span dir="ltr">SSH</span></td></tr>
+        <tr><td><span dir="ltr">25</span></td><td><span dir="ltr">TCP</span></td><td><span dir="ltr">SMTP</span></td></tr>
+        <tr><td><span dir="ltr">53</span></td><td><span dir="ltr">TCP / UDP</span></td><td><span dir="ltr">DNS</span></td></tr>
+        <tr><td><span dir="ltr">80</span></td><td><span dir="ltr">TCP / UDP</span></td><td><span dir="ltr">HTTP</span></td></tr>
+        <tr><td><span dir="ltr">443</span></td><td><span dir="ltr">TCP</span></td><td><span dir="ltr">HTTPS</span></td></tr>
+      </tbody>
+    </table>
+    <p>
+      הקשר לפרקים אחרים: <span dir="ltr">DNS</span> מפרק <a href="06-dns-and-serverless.html"><span dir="ltr">DNS</span> ו-<span dir="ltr">Serverless</span></a> מאזין על פורט 53,
+      וההתחברות לשרת ה-<span dir="ltr">Ubuntu</span> מהמחשב בפרק <a href="13-linux-and-bash.html">לינוקס ו-<span dir="ltr">Bash</span></a> נעשית ב-<span dir="ltr">SSH</span>, על פורט 22.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L2.pdf</span>, עמ׳ 35–36</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. מודל OSI: שבע שכבות</h2>
+    <p>
+      לפי השקף, <span class="term" data-term="osi">מודל <span dir="ltr">OSI</span></span> (<span dir="ltr">Open System Interconnection</span>) מתאר את תהליך התקשורת בין שתי נקודות קצה ברשת תקשורת.
+      כל אחת משבע השכבות שלו היא קבוצה נפרדת של תפקידים קשורים.
+    </p>
+    <table>
+      <thead><tr><th>מספר</th><th>השכבה</th></tr></thead>
+      <tbody>
+        <tr><td>7</td><td><span dir="ltr">Application</span></td></tr>
+        <tr><td>6</td><td><span dir="ltr">Presentation</span></td></tr>
+        <tr><td>5</td><td><span dir="ltr">Session</span></td></tr>
+        <tr><td>4</td><td><span dir="ltr">Transport</span></td></tr>
+        <tr><td>3</td><td><span dir="ltr">Network</span></td></tr>
+        <tr><td>2</td><td><span dir="ltr">Data Link</span></td></tr>
+        <tr><td>1</td><td><span dir="ltr">Physical</span></td></tr>
+      </tbody>
+    </table>
+    <p>
+      בתרשים, המשתמש (<span dir="ltr">User</span>) יושב מעל שכבה 7. בשליחה (<span dir="ltr">Transmit Data</span>) המידע יורד מהמשתמש דרך השכבות, מ-7 עד 1.
+      בקבלה (<span dir="ltr">Receive Data</span>) הוא עולה בצד השני, מ-1 עד 7, עד למשתמש.
+    </p>
+    <aside class="callout callout-note">
+      <p>השקפים לא מפרטים מה עושה כל שכבה. הסילבוס מזכיר "<span dir="ltr">Load Balancing Layer 4 &amp; Layer 7</span>" (איזון עומסים בשכבה 4 ובשכבה 7) במפגש "זמינות ושרידות", כך שמספרי השכבות 4 (<span dir="ltr">Transport</span>) ו-7 (<span dir="ltr">Application</span>) יחזרו בהמשך הקורס.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L2.pdf</span>, עמ׳ 37; סילבוס, עמ׳ 4</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">על שרת אחד עם כתובת <span dir="ltr">IP</span> אחת רצים גם אתר <span dir="ltr">HTTPS</span> וגם שרת <span dir="ltr">SSH</span>. איך חבילה שמגיעה לשרת יודעת לאיזה מהם היא שייכת?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="לשני השירותים אותה כתובת IP, כי הם על אותו שרת. הכתובת מביאה רק עד המכשיר.">לפי כתובת ה-<span dir="ltr">IP</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. כל אפליקציה מאזינה על פורט משלה: HTTPS על 443 ו-SSH על 22. הכתובת מביאה את החבילה לשרת, והפורט מביא אותה לאפליקציה.">לפי הפורט: 443 ל-<span dir="ltr">HTTPS</span>, 22 ל-<span dir="ltr">SSH</span></button></li>
+        <li><button data-feedback="DNS מתרגם שם לכתובת. הוא לא מחליט לאיזו אפליקציה בשרת החבילה הולכת.">לפי ה-<span dir="ltr">DNS</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">שרת שמגיש אתר רק ב-<span dir="ltr">HTTPS</span> צריך לקבל תעבורה מהאינטרנט. איזה פורט חייב להיות פתוח לפי הטבלה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="80 הוא HTTP. אתר שמוגש רק ב-HTTPS מאזין על 443.">‏80</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי הטבלה, HTTPS הוא TCP על פורט 443.">‏443</button></li>
+        <li><button data-feedback="22 הוא SSH, לניהול השרת, לא להגשת האתר.">‏22</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מנהל מערכת פותח בחומת האש את פורט 53 רק ב-<span dir="ltr">TCP</span>, כי "<span dir="ltr">TCP</span> הוא הפרוטוקול האמין". לפי הטבלה, מה הוא עלול לשבור?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. לפי הטבלה, DNS עובד על פורט 53 גם ב-TCP וגם ב-UDP. פתיחה של TCP בלבד חוסמת את התעבורה של DNS שעוברת ב-UDP.">שאילתות <span dir="ltr">DNS</span> שעוברות ב-<span dir="ltr">UDP</span>, כי <span dir="ltr">DNS</span> משתמש בשניהם</button></li>
+        <li><button data-feedback="SMTP הוא פורט 25, לא 53.">משלוח דואר (<span dir="ltr">SMTP</span>)</button></li>
+        <li><button data-feedback="פורט 53 שייך ל-DNS, והטבלה מראה שהוא משתמש גם ב-UDP. משהו כן עלול להישבר.">שום דבר, כי <span dir="ltr">DNS</span> עובד רק ב-<span dir="ltr">TCP</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">משתמש שולח הודעה מאפליקציה. לפי כיוון החצים בתרשים, באיזה סדר עובר המידע את השכבות בצד השולח?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה הסדר בצד המקבל. בשליחה המידע יוצא מהמשתמש, שיושב מעל שכבה 7, ויורד.">מ-1 (<span dir="ltr">Physical</span>) עד 7 (<span dir="ltr">Application</span>)</button></li>
+        <li><button data-correct="true" data-feedback="נכון. המשתמש יושב מעל שכבת ה-Application. בשליחה (Transmit) המידע יורד מ-7 עד 1, ובצד השני (Receive) הוא עולה מ-1 עד 7.">מ-7 (<span dir="ltr">Application</span>) עד 1 (<span dir="ltr">Physical</span>)</button></li>
+        <li><button data-feedback="בתרשים המידע עובר בכל השכבות, בזו אחר זו.">ישר משכבה 7 לשכבה 7 של הצד השני</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">איזה שירות עלול לא לעבוד אם חוסמים רק את פורט 25?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="גלישה לאתרים עוברת על 80 ו-443.">גלישה לאתרים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי הטבלה, פורט 25 ב-TCP הוא SMTP, שליחת דואר.">שליחת דואר (<span dir="ltr">SMTP</span>)</button></li>
+        <li><button data-feedback="העברת קבצים ב-FTP היא על פורטים 20–21.">העברת קבצים (<span dir="ltr">FTP</span>)</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">למה חשוב שהפורטים של האפליקציות המרכזיות רשומים במקום אחד, <span dir="ltr">IANA</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. כשכל אפליקציה מאזינה על פורט קבוע ורשום, לקוח יודע מראש לאן לפנות: דפדפן שפונה ל-HTTPS פונה ל-443 בלי לשאול.">כדי שלקוח ידע מראש לאיזה פורט לפנות כדי להגיע לשירות מסוים</button></li>
+        <li><button data-feedback="רישום ב-IANA לא קשור להקצאת כתובות. כתובות ציבוריות נרשמות ב-NIC.">כדי לחלק כתובות <span dir="ltr">IP</span> ציבוריות</button></li>
+        <li><button data-feedback="הרישום לא מצפין שום דבר. הוא רק קובע איזה פורט שייך לאיזה שירות.">כדי להצפין את התעבורה בכל פורט</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

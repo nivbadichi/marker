@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מחשוב בענן: EC2, LightSail ו-AMI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="12-compute-ec2">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: חומרה, ואז שרת</h2>
+    <p>
+      אבן הבניין השלישית היא המחשוב. ההבחנה החשובה בחלק הזה היא בין "מכונה" ל"שרת": מכונה היא חומרה, ושרת הוא מכונה שמישהו התקין עליה תוכנה כדי שתשרת בקשות.
+      בהמשך: שני שירותי המחשוב של <span dir="ltr">AWS</span> בשקפים, איך מכונה הופכת לשרת, ואיך בוחרים את המכונה המתאימה.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L3.pdf</span>, עמ׳ 36–37</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. EC2 ו-LightSail</h2>
+    <table>
+      <thead><tr><th>השירות</th><th>מה השקף אומר</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="term" data-term="ec2"><span dir="ltr">EC2</span></span> (<span dir="ltr">Elastic Compute</span>)</td>
+          <td>
+            <ul>
+              <li>יכולת מחשוב שאפשר להגדיל ולהקטין (<span dir="ltr">Scalable</span>).</li>
+              <li>מאורגן ב<strong>משפחות</strong> של מכונות (<span dir="ltr">family of instances</span>).</li>
+              <li>שילובים שונים של מעבד, זיכרון, אחסון ורשת, שנקראים <strong>סוגי מכונות</strong> (<span dir="ltr">instance types</span>).</li>
+              <li>תומך ב-<span dir="ltr">Linux</span>, ‏<span dir="ltr">Windows</span> ו-<span dir="ltr">macOS</span>.</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <td><span class="term" data-term="lightsail"><span dir="ltr">LightSail</span></span></td>
+          <td>שרתים פרטיים וירטואליים (<span dir="ltr">VPS, Virtual Private Servers</span>). בלשון השקף: "<span dir="ltr">Scalable, but not Elastic</span>".</td>
+        </tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-note">
+      <p>השקפים לא מגדירים את ההבדל בין <span dir="ltr">Scalable</span> ל-<span dir="ltr">Elastic</span>, רק קובעים ש-<span dir="ltr">LightSail</span> הוא הראשון ולא השני. לפי הסילבוס, מפגש "שרתים בענן" עוסק ב-<span dir="ltr">EC2</span> מול <span dir="ltr">LightSail</span>, בבחירת מערכת הפעלה (<span dir="ltr">Windows</span>, <span dir="ltr">Linux</span>) וב-"<span dir="ltr">Magic IP</span>"; הנושאים האלה לא מופיעים בשקפים שהגיעו עד כה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L3.pdf</span>, עמ׳ 36; סילבוס, עמ׳ 4</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. מכונה מול שרת, ו-AMI</h2>
+    <table>
+      <thead><tr><th>המושג</th><th>ההגדרה בשקף</th></tr></thead>
+      <tbody>
+        <tr><td><span class="term" data-term="instance">מכונה</span> (<span dir="ltr">Instance</span>)</td><td>חומרה (וירטואלית)</td></tr>
+        <tr><td>שרת (<span dir="ltr">Server</span>)</td><td>מכונה שהותקנו עליה מערכת הפעלה ומחסנית אפליקציות (<span dir="ltr">Application stack</span>), ושמשרתת בקשות</td></tr>
+      </tbody>
+    </table>
+    <p>
+      מה שהופך מכונה לשרת הוא <span class="term" data-term="ami"><span dir="ltr">AMI</span></span> (<span dir="ltr">Amazon Machine Image</span>). בלשון השקף: "<span dir="ltr">The transformation of an Instance to a Server</span>".
+      השקף מונה חמישה סוגים של <span dir="ltr">AMI</span>:
+    </p>
+    <ul>
+      <li><span dir="ltr">AWS AMI</span></li>
+      <li><span dir="ltr">Private AMI</span></li>
+      <li><span dir="ltr">Shared AMI</span></li>
+      <li><span dir="ltr">Community AMI</span></li>
+      <li><span dir="ltr">Marketplace AMI</span></li>
+    </ul>
+    <p>השקף מונה רק את השמות, בלי פירוט של כל סוג.</p>
+    <aside class="callout callout-exam">
+      <p>השקף על <span dir="ltr">AMI</span> חוזר כמעט מילה במילה בפתיחה של הרצאות 4–6, והסיכום של הרצאה 3 מזכיר "<span dir="ltr">Five AMI Types</span>" ו-"<span dir="ltr">Instance vs Server</span>".</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L3.pdf</span>, עמ׳ 37–38, 40; <span dir="ltr">cloud-computing-2027-L4-L5-L6.pdf</span>, עמ׳ 44</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. משפחות של מכונות</h2>
+    <p>השקף מונה את משפחות ה-<span class="term" data-term="instance-family">מכונות</span> של <span dir="ltr">EC2</span>:</p>
+    <table>
+      <thead><tr><th>המשפחה</th><th>דוגמאות בשקף</th></tr></thead>
+      <tbody>
+        <tr><td>מותאמות למחשוב (<span dir="ltr">Compute Optimized</span>)</td><td><span dir="ltr">c4/c5/c6/c7/c8</span></td></tr>
+        <tr><td>מותאמות לזיכרון (<span dir="ltr">Memory Optimized</span>)</td><td><span dir="ltr">r4/r5/r6/r7/r8</span> ועוד</td></tr>
+        <tr><td>מותאמות לאחסון (<span dir="ltr">Storage Optimized</span>)</td><td><span dir="ltr">h1/i8/d2</span></td></tr>
+        <tr><td>מחשוב עתיר ביצועים (<span dir="ltr">HPC</span>)</td><td><span dir="ltr">hpc6/hpc7</span></td></tr>
+        <tr><td>לשימוש כללי (<span dir="ltr">General Purpose</span>)</td><td><span dir="ltr">m4/m5/m6/m7/m8</span> ועוד</td></tr>
+        <tr><td>משפחה מיוחדת: <span class="term" data-term="burstable">מכונות עם ביצועים בפרצים</span> (<span dir="ltr">Burstable Performance Instances</span>)</td><td><span dir="ltr">T2 / T3 / T4</span></td></tr>
+      </tbody>
+    </table>
+    <p>
+      שימו לב לדפוס בשמות: האות הראשונה מסמנת את המשפחה (<span dir="ltr">c</span> למחשוב, <span dir="ltr">r</span> לזיכרון, <span dir="ltr">m</span> לכללי), והמספר עולה עם הדור.
+      מצגת הסטודנטים על <a href="15-students-ec2-vs-gce.html"><span dir="ltr">EC2</span> מול <span dir="ltr">Compute Engine</span></a> משתמשת בשמות כאלה, למשל <span dir="ltr">m7i.large</span> ו-<span dir="ltr">t3.large</span>.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L3.pdf</span>, עמ׳ 39</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות הקים מכונת <span dir="ltr">EC2</span> חדשה בלי מערכת הפעלה ובלי תוכנה. האם יש לו כבר שרת, לפי ההגדרות בשקף?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="לפי השקף, שרת הוא מכונה שהותקנו עליה מערכת הפעלה ומחסנית אפליקציות ושמשרתת בקשות. כאן עדיין אין כלום מזה.">כן, כל מכונה בענן היא שרת</button></li>
+        <li><button data-correct="true" data-feedback="נכון. יש לו מכונה, כלומר חומרה וירטואלית. שרת הוא מכונה עם מערכת הפעלה ומחסנית אפליקציות שמשרתת בקשות, ו-AMI הוא מה שהופך את האחת לשני.">לא, יש לו מכונה (חומרה וירטואלית); <span dir="ltr">AMI</span> הוא מה שהופך אותה לשרת</button></li>
+        <li><button data-feedback="ההבדל לפי השקף הוא במה שמותקן על המכונה, לא במספר המכונות.">רק אם יש לו יותר ממכונה אחת</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מערכת מחזיקה בסיס נתונים גדול כולו בזיכרון, והחישובים עליה קלים. מאיזו משפחה כדאי לבחור?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="משפחת c מותאמת למחשוב. כאן החישובים קלים, והצורך העיקרי הוא זיכרון.">‏<span dir="ltr">Compute Optimized</span> (<span dir="ltr">c</span>)</button></li>
+        <li><button data-correct="true" data-feedback="נכון. Memory Optimized (r4–r8) היא המשפחה שהשקף מגדיר לעומסים שצריכים הרבה זיכרון.">‏<span dir="ltr">Memory Optimized</span> (<span dir="ltr">r</span>)</button></li>
+        <li><button data-feedback="משפחת h/i/d מותאמת לאחסון. כאן הנתונים יושבים בזיכרון.">‏<span dir="ltr">Storage Optimized</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לפי הדפוס בשמות, איזו משפחה סביר שתכלול מכונה בשם <span dir="ltr">c7g.xlarge</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. האות הראשונה c שייכת למשפחת Compute Optimized בשקף (c4–c8), והמספר 7 הוא הדור.">‏<span dir="ltr">Compute Optimized</span></button></li>
+        <li><button data-feedback="General Purpose מסומנת בשקף באות m (m4–m8).">‏<span dir="ltr">General Purpose</span></button></li>
+        <li><button data-feedback="המכונות עם ביצועים בפרצים מסומנות באות T (T2/T3/T4).">‏<span dir="ltr">Burstable</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">חברה מקימה כל שבוע עשרה שרתים זהים, עם אותה מערכת הפעלה ואותן תוכנות. מה מהשקפים חוסך לה להתקין הכול מחדש בכל פעם?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="משפחת מכונות קובעת את החומרה, לא את התוכנה שמותקנת עליה.">בחירה במשפחת מכונות קבועה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. AMI הוא, בלשון השקף, מה שהופך מכונה לשרת. שימוש באותו AMI לכל עשרת השרתים נותן לכולם את אותה מערכת הפעלה ואותן תוכנות. (בין הסוגים בשקף יש גם Private AMI.)">‏<span dir="ltr">AMI</span> אחד שכולם נוצרים ממנו</button></li>
+        <li><button data-feedback="LightSail הוא שירות VPS. הוא לא מה שמעתיק את התוכנה משרת לשרת.">מעבר ל-<span dir="ltr">LightSail</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לפי השקף, מה ההבדל בין <span dir="ltr">EC2</span> ל-<span dir="ltr">LightSail</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="שניהם, לפי השקף, Scalable. ההבדל הוא שרק EC2 הוא גם Elastic.">‏<span dir="ltr">LightSail</span> לא ניתן להגדלה בכלל</button></li>
+        <li><button data-correct="true" data-feedback="נכון. השקף מתאר את LightSail כ-VPS, 'Scalable, but not Elastic', ואת EC2 כ-Elastic Compute, עם משפחות וסוגי מכונות.">‏<span dir="ltr">LightSail</span> הוא <span dir="ltr">VPS</span>, "<span dir="ltr">Scalable, but not Elastic</span>"; <span dir="ltr">EC2</span> הוא <span dir="ltr">Elastic</span>, עם משפחות וסוגי מכונות</button></li>
+        <li><button data-feedback="השקף לא אומר דבר כזה. EC2 תומך ב-Linux, Windows ו-macOS, ועל LightSail לא נאמר דבר בנושא.">‏<span dir="ltr">LightSail</span> תומך רק ב-<span dir="ltr">Linux</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">אתר קטן רוב הזמן כמעט לא עובד, ולפעמים יש לו פרץ קצר של תנועה. איזו משפחה מהשקף נשמעת מתאימה לפי השם שלה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="HPC מיועדת למחשוב עתיר ביצועים, הרחק מאתר קטן ושקט.">‏<span dir="ltr">HPC</span></button></li>
+        <li><button data-feedback="Storage Optimized מיועדת לעומסי אחסון. האתר כאן צריך בעיקר מעט מחשוב, עם פרצים.">‏<span dir="ltr">Storage Optimized</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. השקף מציג את T2/T3/T4 כמשפחה מיוחדת של Burstable Performance Instances, ביצועים בפרצים, מה שמתאים בדיוק לתיאור. השקף עצמו לא מפרט את המנגנון.">‏<span dir="ltr">T2 / T3 / T4</span>, ‏<span dir="ltr">Burstable Performance</span></button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

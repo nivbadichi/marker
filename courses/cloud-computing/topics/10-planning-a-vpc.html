@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>רשת בענן: לתכנן VPC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="10-planning-a-vpc">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: אותם חוקים, בענן</h2>
+    <p>
+      כל מה שבפרקים הקודמים, כתובות, <span dir="ltr">CIDR</span>, כתובות פרטיות וציבוריות, ממשיך לעבוד גם בענן.
+      לפי השקף, רשת בענן עומדת בכל תקני הרשת, "ועוד כמה תוספות". הפרק הזה מחבר את הכול: איך בונים רשת פרטית בענן, ואיך מתכננים את הכתובות שלה מראש.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L2.pdf</span>, עמ׳ 40</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. אבני היסוד של רשת ב-AWS</h2>
+    <p>השקף "<span dir="ltr">The Basics: Networking</span>" מונה ארבעה מושגים:</p>
+    <table>
+      <thead><tr><th>המושג</th><th>השם המלא</th></tr></thead>
+      <tbody>
+        <tr><td><span class="term" data-term="vpc"><span dir="ltr">VPC</span></span></td><td><span dir="ltr">Virtual Private Cloud</span>, ענן פרטי וירטואלי</td></tr>
+        <tr><td><span class="term" data-term="subnet"><span dir="ltr">Subnet</span></span></td><td>רשת משנה, ציבורית (<span dir="ltr">Public</span>) או פרטית (<span dir="ltr">Private</span>)</td></tr>
+        <tr><td><span class="term" data-term="nat"><span dir="ltr">NAT</span></span></td><td><span dir="ltr">Network Address Translation</span>, תרגום כתובות רשת</td></tr>
+        <tr><td><span class="term" data-term="eip"><span dir="ltr">EIP</span></span></td><td><span dir="ltr">Elastic IP</span></td></tr>
+      </tbody>
+    </table>
+    <p>השקף נותן רק את השמות. מה שכל אחד עושה נראה בתרשים שאחריו.</p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L1</span>, עמ׳ 57</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. התרשים: VPC על פני שני אזורי זמינות</h2>
+    <p>תרשים הרשת בהרצאה 1 בנוי בשכבות, מבחוץ פנימה:</p>
+    <ol>
+      <li><strong><span dir="ltr">AWS Region</span></strong>, ובתוכו <strong><span dir="ltr">VPC</span></strong>. ל-<span dir="ltr">VPC</span> מחובר <span class="term" data-term="internet-gateway"><span dir="ltr">Internet Gateway</span></span>, ויש בו גם <span dir="ltr">S3 VPC Endpoint</span>.</li>
+      <li>בתוך ה-<span dir="ltr">VPC</span> שני <strong>אזורי זמינות</strong> (<span dir="ltr">Availability Zones</span>).</li>
+      <li>בכל אזור זמינות שתי רשתות משנה:
+        <ul>
+          <li><strong>ציבורית</strong>: <span dir="ltr">10.0.0.0/24</span> באזור אחד, <span dir="ltr">10.0.2.0/24</span> בשני. בכל אחת יושב <span dir="ltr">NAT</span> עם כתובת <span dir="ltr">EIP</span>.</li>
+          <li><strong>פרטית</strong>: <span dir="ltr">10.0.1.0/24</span> באזור אחד, <span dir="ltr">10.0.3.0/24</span> בשני. בהן יושבות המכונות (<span dir="ltr">instances</span>), ומהן הדרך עוברת דרך נתב (<span dir="ltr">Router</span>) אל ה-<span dir="ltr">NAT</span> שברשת הציבורית.</li>
+        </ul>
+      </li>
+    </ol>
+    <aside class="callout callout-key">
+      <p>המכונות לא יושבות ברשת הציבורית. הן ברשת הפרטית, עם כתובות פרטיות, והקשר שלהן החוצה עובר לפי התרשים דרך ה-<span dir="ltr">NAT</span> שברשת הציבורית, שלו יש כתובת <span dir="ltr">Elastic IP</span>. וכל זוג של רשת ציבורית ופרטית חוזר בשני אזורי זמינות, כך שנפילה של אזור אחד לא מפילה את כולן.</p>
+    </aside>
+    <p>
+      תרשים דומה בהרצאה 2 מתאר את <span dir="ltr">app-vpc</span> בכתובת <span dir="ltr">10.1.0.0/16</span>: רשתות ציבוריות <span dir="ltr">Public Subnet 1a</span> ‏(<span dir="ltr">10.1.11.0/24</span>) ו-<span dir="ltr">Public Subnet 1b</span> ‏(<span dir="ltr">10.1.12.0/24</span>) עם <span dir="ltr">Internet Gateways</span> ו-<span dir="ltr">NAT Gateways</span>,
+      ורשתות פרטיות <span dir="ltr">Private Subnet 1a</span> ‏(<span dir="ltr">10.1.1.0/24</span>) ו-<span dir="ltr">Private Subnet 1b</span> ‏(<span dir="ltr">10.1.2.0/24</span>) עם נתבים.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L1</span>, עמ׳ 58; <span dir="ltr">cloud-computing-2027-L2.pdf</span>, עמ׳ 41</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. טבלת התכנון</h2>
+    <p>
+      לפני שבונים, מתכננים. בשקף "<span dir="ltr">Planning a network!</span>" מופיעה טבלה עם העמודות: שם ו-<span dir="ltr">CIDR</span> של ה-<span dir="ltr">VPC</span>, שם ו-<span dir="ltr">CIDR</span> של רשת המשנה, <span dir="ltr">Gateway</span>, <span dir="ltr">Peering</span>, <span dir="ltr">Private IP</span> ו-<span dir="ltr">Public IP</span>.
+      בשקף מלאות רק עמודות השמות והכתובות:
+    </p>
+    <table>
+      <thead><tr><th><span dir="ltr">VPC</span></th><th><span dir="ltr">CIDR</span></th><th>רשתות המשנה</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">app-vpc</span></td><td><span dir="ltr">10.1.0.0/16</span></td><td>פרטיות <span dir="ltr">10.1.1.0/24</span>, <span dir="ltr">10.1.2.0/24</span> · ציבוריות <span dir="ltr">10.1.11.0/24</span>, <span dir="ltr">10.1.12.0/24</span></td></tr>
+        <tr><td><span dir="ltr">db-vpc</span></td><td><span dir="ltr">10.5.0.0/16</span></td><td>פרטיות <span dir="ltr">10.5.1.0/24</span>, <span dir="ltr">10.5.2.0/24</span> · ציבוריות <span dir="ltr">10.5.11.0/24</span>, <span dir="ltr">10.5.12.0/24</span></td></tr>
+        <tr><td><span dir="ltr">dmz-vpc</span></td><td><span dir="ltr">10.10.0.0/16</span></td><td>פרטיות <span dir="ltr">10.10.1.0/24</span>, <span dir="ltr">10.10.2.0/24</span> · ציבוריות <span dir="ltr">10.10.11.0/24</span>, <span dir="ltr">10.10.12.0/24</span></td></tr>
+      </tbody>
+    </table>
+    <p>שלושה דברים שאפשר לקרוא מהטבלה:</p>
+    <ul>
+      <li><strong>אין חפיפה בין ה-<span dir="ltr">VPCs</span>.</strong> לכל אחד בית שני אחר (<span dir="ltr">10.1</span>, ‏<span dir="ltr">10.5</span>, ‏<span dir="ltr">10.10</span>), ולכן אף כתובת לא שייכת לשניים.</li>
+      <li><strong>כל רשת משנה בתוך ה-<span dir="ltr">VPC</span> שלה.</strong> כל <span dir="ltr">/24</span> מתחיל באותם שני בתים כמו ה-<span dir="ltr">/16</span> שמעליו.</li>
+      <li><strong>תבנית קבועה.</strong> הבית השלישי של רשת פרטית הוא 1 או 2, ושל רשת ציבורית 11 או 12. מספיק להסתכל על כתובת כדי לדעת איזו רשת זו.</li>
+    </ul>
+    <p>
+      שמות העמודות הריקות, <span dir="ltr">Gateway</span> ו-<span dir="ltr">Peering</span>, מופיעים גם בסילבוס של מפגש הרשתות ("<span dir="ltr">Inbound and Outbound gateways</span>", "<span dir="ltr">Peering vs Transit</span>"), ובשקף הסיום של הרצאה 1 המרצה מבטיח צלילה לחיבורים בין רשתות (<span dir="ltr">Peerings</span>): בין <span dir="ltr">VPCs</span>, בין אזורים ובין חשבונות.
+    </p>
+    <aside class="callout callout-exam">
+      <p>טבלת התכנון היא המקום שבו כל חשבון ה-<span dir="ltr">CIDR</span> מתחבר לעבודה אמיתית. כדאי לדעת לבדוק בה חפיפות, ולחשב כמה כתובות יש בכל שורה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L2.pdf</span>, עמ׳ 42; <span dir="ltr">cloud-computing-2027-L1</span>, עמ׳ 72; סילבוס, עמ׳ 4</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות רוצה להוסיף <span dir="ltr">VPC</span> רביעי, <span dir="ltr">log-vpc</span>, ומציע לו את <span dir="ltr">10.5.0.0/16</span>. מה הבעיה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. 10.5.0.0/16 הוא בדיוק הבלוק של db-vpc. שני VPCs עם אותן כתובות חופפים, ואז כתובת כמו 10.5.1.20 שייכת לשניהם. צריך בית שני שעוד לא בשימוש, למשל 10.20.">הוא חופף ל-<span dir="ltr">db-vpc</span>, כך שאותה כתובת שייכת לשתי רשתות</button></li>
+        <li><button data-feedback="10.5.0.0 הוא בטווח הפרטי של מחלקה A (10.0.0.0–10.255.255.255). הבעיה היא חפיפה.">‏<span dir="ltr">10.5.0.0</span> היא כתובת ציבורית</button></li>
+        <li><button data-feedback="/16 הוא הגודל שכל שלושת ה-VPCs בטבלה משתמשים בו. הבעיה היא שהבלוק עצמו כבר תפוס.">‏<span dir="ltr">/16</span> קטן מדי ל-<span dir="ltr">VPC</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לפי התבנית בטבלה, איזו כתובת מתאימה לרשת פרטית שלישית ב-<span dir="ltr">dmz-vpc</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="11 ו-12 הן התבנית של רשתות ציבוריות. ובנוסף, 10.10.13 הייתה ממשיכה את הסדרה הציבורית.">‏<span dir="ltr">10.10.13.0/24</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. ברשתות הפרטיות הבית השלישי הוא 1, 2, ולכן השלישית תהיה 10.10.3.0/24. היא בתוך 10.10.0.0/16 ולא חופפת לאף רשת קיימת.">‏<span dir="ltr">10.10.3.0/24</span></button></li>
+        <li><button data-feedback="10.1.3.0 שייכת ל-app-vpc (10.1.0.0/16), לא ל-dmz-vpc.">‏<span dir="ltr">10.1.3.0/24</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בונים מערכת עם שרת אינטרנט ובסיס נתונים. לפי התרשים, איפה כדאי להציב את בסיס הנתונים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ברשת הציבורית יושבים בתרשים רק ה-NAT עם ה-EIP. הנתונים לא צריכים להיות חשופים.">ברשת הציבורית, כדי שיהיה קל לגשת אליו</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בתרשים, המכונות יושבות ברשתות הפרטיות, עם כתובות פרטיות שלא ניתנות לניתוב באינטרנט. כך בסיס הנתונים לא חשוף ישירות. ובשני אזורי זמינות, כדי שנפילה של אזור אחד לא תפיל אותו.">ברשת פרטית, ועדיף בשני אזורי זמינות</button></li>
+        <li><button data-feedback="Internet Gateway מחבר את ה-VPC לאינטרנט. זה לא מקום להציב בו מכונה.">על ה-<span dir="ltr">Internet Gateway</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">כמה כתובות יש ב-<span dir="ltr">app-vpc</span> כולו, וכמה בכל אחת מרשתות המשנה שלו?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. /16 משאיר 16 ביטים: 2^16 = 65,536. כל /24 משאיר 8 ביטים: 2^8 = 256.">‏65,536 ב-<span dir="ltr">VPC</span>, ‏256 בכל רשת משנה</button></li>
+        <li><button data-feedback="16 ו-24 הם מספרי הביטים הקבועים, לא מספרי כתובות.">‏16 ב-<span dir="ltr">VPC</span>, ‏24 בכל רשת משנה</button></li>
+        <li><button data-feedback="הפוך: /16 קובע פחות ביטים, ולכן יש בו יותר כתובות מב-/24.">‏256 ב-<span dir="ltr">VPC</span>, ‏65,536 בכל רשת משנה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות מתכנן שישה <span dir="ltr">VPCs</span> באותו <span dir="ltr">Region</span>. איזה פרט מפרק <a href="05-shared-responsibility-and-limits.html">אחריות משותפת ומגבלות</a> צריך להיכנס לתכנון?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="יש מגבלה: השקף על המגבלות הרכות קובע מספר ברירת מחדל של VPCs לכל Region.">אין מגבלה על מספר ה-<span dir="ltr">VPCs</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי השקף, מגבלת ברירת המחדל היא 5 VPCs לכל Region. שישה באותו אזור דורשים בקשה לשינוי המגבלה, או פיזור לאזור נוסף.">ברירת המחדל היא 5 <span dir="ltr">VPCs</span> לכל <span dir="ltr">Region</span>, ולכן צריך לבקש הגדלה או לפזר</button></li>
+        <li><button data-feedback="20 היא מגבלת ברירת המחדל של מכונות EC2 לכל Region, לא של VPCs.">אפשר עד 20 <span dir="ltr">VPCs</span> לכל <span dir="ltr">Region</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בתרשים של הרצאה 1, למה ה-<span dir="ltr">NAT</span> וה-<span dir="ltr">EIP</span> מופיעים פעמיים, פעם בכל אזור זמינות?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="אין בשקפים קשר בין מספר ה-NATs למהירות. התרשים מכפיל את כל המבנה בשני האזורים.">כדי להכפיל את המהירות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. כל המבנה, רשת ציבורית עם NAT ו-EIP ורשת פרטית עם מכונות, חוזר בשני אזורי זמינות. אם היה רק NAT אחד, הוא היה נקודת כשל יחידה: נפילת האזור שלו הייתה מנתקת גם את המכונות באזור השני.">כדי שלא תהיה נקודת כשל יחידה: כל אזור עומד בפני עצמו</button></li>
+        <li><button data-feedback="אין בשקפים חוק כזה. ההכפלה היא בחירה של התכנון, כדי לעמוד בנפילת אזור.">כי כל <span dir="ltr">VPC</span> חייב שני <span dir="ltr">NATs</span></button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

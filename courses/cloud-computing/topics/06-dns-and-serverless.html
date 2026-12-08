@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DNS, Route 53 ו-Serverless</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="06-dns-and-serverless">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: שמות לבני אדם, כתובות למחשבים</h2>
+    <p>
+      אנשים זוכרים שמות כמו <span dir="ltr">www.shenkar.ac.il</span>. מחשבים ברשת מתקשרים לפי כתובות <span dir="ltr">IP</span>.
+      משהו צריך לתרגם בין השניים, וזה התפקיד של <span class="term" data-term="dns"><span dir="ltr">DNS</span></span>.
+      ב-<span dir="ltr">AWS</span>, השירות שמספק <span dir="ltr">DNS</span> נקרא <span class="term" data-term="route53"><span dir="ltr">Route 53</span></span>.
+    </p>
+    <p>בהמשך הפרק: מה <span dir="ltr">DNS</span> עושה, איך שאילתה עוברת תשעה שלבים, ומה פירוש "<span dir="ltr">Serverless</span>", מושג שמופיע באותה הרצאה.</p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L1</span>, עמ׳ 59–60</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. מה DNS עושה</h2>
+    <p>לפי השקף, <span dir="ltr">DNS</span>:</p>
+    <ul>
+      <li>מתרגם שמות של מכונות (<span dir="ltr">Hostnames</span>) לכתובות <span dir="ltr">IP</span>. הדוגמה בשקף: <span dir="ltr">www.shenkar.ac.il</span> ← <span dir="ltr">31.214.213.4</span>.</li>
+      <li>בנוי בצורה <strong>היררכית</strong>, עם רמות מבוזרות של סמכות.</li>
+      <li>מעביר אחריות לשרתי שמות מוסמכים (<span class="term" data-term="authoritative-ns"><span dir="ltr">Authoritative Name Servers</span></span>).</li>
+    </ul>
+    <aside class="callout callout-key">
+      <p>אף שרת אחד לא מכיר את כל השמות. כל רמה בהיררכיה יודעת רק לאן להפנות הלאה, עד שמגיעים לשרת המוסמך שיודע את התשובה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L1</span>, עמ׳ 60</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. תשעת השלבים של שאילתת DNS</h2>
+    <p>התרשים בהרצאה מראה מה קורה כשמשתמש מקליד <span dir="ltr">amazon.com</span>:</p>
+    <ol>
+      <li>המשתמש מקליד <span dir="ltr">amazon.com</span>.</li>
+      <li>השאילתה נשלחת ל-<span class="term" data-term="dns-resolver"><span dir="ltr">DNS resolver</span></span>.</li>
+      <li>ה-<span dir="ltr">resolver</span> שואל את שרת השמות של השורש (<span dir="ltr">Root name server</span>), ומקבל תשובה: "פנה לשרת השמות של <span dir="ltr">.com</span>".</li>
+      <li>ה-<span dir="ltr">resolver</span> שואל את שרת השמות של <span class="term" data-term="tld"><span dir="ltr">TLD</span></span> ‏<span dir="ltr">.com</span>, ומקבל תשובה: "פנה לשרת השמות של <span dir="ltr">Route 53</span>".</li>
+      <li>ה-<span dir="ltr">resolver</span> שואל את שרת השמות של <span dir="ltr">Route 53</span>.</li>
+      <li><span dir="ltr">Route 53</span> מחזיר את הכתובת <span dir="ltr">98.82.161.185</span>.</li>
+      <li>ה-<span dir="ltr">resolver</span> מחזיר את הכתובת למשתמש.</li>
+      <li>המשתמש פונה ל-<span dir="ltr">https://amazon.com</span>, כלומר לשרת האינטרנט שבכתובת <span dir="ltr">98.82.161.185</span>.</li>
+      <li>דף האינטרנט חוזר למשתמש.</li>
+    </ol>
+    <p>
+      שימו לב שבשלבים 3–5 ה-<span dir="ltr">resolver</span> עושה את כל העבודה: הוא שואל שלוש רמות בזו אחר זו, וכל רמה מפנה אותו לרמה הבאה. רק בשלב 8 המשתמש פונה בפעם הראשונה לשרת האתר עצמו.
+    </p>
+    <aside class="callout callout-exam">
+      <p>בשקף הסיום של הרצאה 1, המרצה מבטיח צלילה לעומק של <span dir="ltr">Route 53</span>: סוגי רשומות (<span dir="ltr">Record types</span>), מדיניות ניתוב (<span dir="ltr">Routing policies</span>), מעבר בעת כשל (<span dir="ltr">Failover</span>) ובדיקות תקינות (<span dir="ltr">Health checks</span>). את סדר השלבים כדאי להכיר היטב כבסיס.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L1</span>, עמ׳ 61, 72</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. Serverless: בלי לחשוב על שרתים</h2>
+    <p>
+      לפי השקף, <span class="term" data-term="serverless"><span dir="ltr">Serverless</span></span> מאפשר לבנות ולהריץ אפליקציות ושירותים בלי לחשוב על שרתים.
+      הוא מוריד את מטלות ניהול התשתית: הקצאת שרתים או אשכולות (<span dir="ltr">provisioning</span>), התאמת גודל (<span dir="ltr">scaling</span>), וניהול.
+    </p>
+    <p>ארבע התכונות שבשקף:</p>
+    <table>
+      <thead><tr><th>התכונה</th><th>מה היא אומרת</th></tr></thead>
+      <tbody>
+        <tr><td>אין ניהול שרתים (<span dir="ltr">No server management</span>)</td><td>אין שרת להתקין, לעדכן או לתחזק</td></tr>
+        <tr><td>התאמה גמישה (<span dir="ltr">Flexible scaling</span>)</td><td>הקיבולת גדלה וקטנה לפי העומס</td></tr>
+        <tr><td>זמינות גבוהה (<span dir="ltr">High availability</span>)</td><td>הזמינות מובנית בשירות</td></tr>
+        <tr><td>אין קיבולת מבוזבזת (<span dir="ltr">No idle capacity</span>)</td><td>לא משלמים על משאבים שעומדים בטלים</td></tr>
+      </tbody>
+    </table>
+    <p>
+      השקפים שאחרי זה הם תרשימים בלי טקסט קריא, ולכן לא מפורטים כאן.
+      לפי הסילבוס, "להריץ קוד בלי שרתים" הוא מפגש נפרד בהמשך, ומצגת הסטודנטים על <a href="16-students-workers-vs-lambda.html"><span dir="ltr">Lambda</span> מול <span dir="ltr">Workers</span></a> מראה דוגמה אמיתית.
+    </p>
+    <aside class="callout callout-key">
+      <p>השרתים לא נעלמו. ההבדל הוא שהלקוח לא מנהל אותם: הספק מקצה, מגדיל ומתחזק אותם, והלקוח לא משלם על זמן שבו הם לא עובדים.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L1</span>, עמ׳ 67; סילבוס, עמ׳ 4</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">שרת השמות של <span dir="ltr">.com</span> מושבת לרגע. משתמש מקליד <span dir="ltr">amazon.com</span> בפעם הראשונה. באיזה שלב השאילתה נתקעת?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="שרת השורש עדיין עובד ועונה 'פנה ל-.com'. הבעיה מתחילה בשלב שאחרי.">בשלב 3, כשה-<span dir="ltr">resolver</span> פונה לשרת השורש</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בשלב 4 ה-resolver צריך לשאול את שרת ה-TLD של .com כדי לדעת לאן להמשיך. אם הוא לא עונה, ה-resolver לא יודע שהשרת המוסמך הוא של Route 53, ולא מגיע לשלב 5.">בשלב 4, כי בלי שרת ה-<span dir="ltr">TLD</span> ה-<span dir="ltr">resolver</span> לא יודע שעליו לפנות ל-<span dir="ltr">Route 53</span></button></li>
+        <li><button data-feedback="שלב 8 הוא הפנייה לשרת האתר, והמשתמש לא יגיע אליו בלי כתובת. השאילתה נתקעת מוקדם יותר.">בשלב 8, כשהמשתמש פונה לשרת האתר</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">חברה רוצה ש-<span dir="ltr">shop.example.com</span> יצביע על השרת החדש שלה ב-<span dir="ltr">AWS</span>. על איזה רכיב בשרשרת היא צריכה לעדכן את הכתובת?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. שרת השמות המוסמך הוא מי שמחזיר את הכתובת בפועל (שלב 6 בתרשים). השורש וה-TLD רק מפנים אליו, ולכן העדכון נעשה אצלו, למשל ב-Route 53.">בשרת השמות המוסמך שלה, למשל <span dir="ltr">Route 53</span></button></li>
+        <li><button data-feedback="שרת השורש רק מפנה לשרת ה-TLD. הוא לא מחזיק כתובות של אתרים בודדים.">בשרת השמות של השורש</button></li>
+        <li><button data-feedback="ה-resolver רק שואל ומחזיר תשובות. הוא לא המקור של הכתובת.">ב-<span dir="ltr">DNS resolver</span> של המשתמשים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לפי הסדר בתרשים, מי מבצע את הפניות לשרת השורש, לשרת ה-<span dir="ltr">TLD</span> ול-<span dir="ltr">Route 53</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="המשתמש שולח שאילתה אחת ל-resolver ומקבל תשובה אחת. הוא לא פונה בעצמו לכל רמה.">הדפדפן של המשתמש, ישירות לכל אחד מהם</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בשלבים 3–5 ה-resolver שואל את שלוש הרמות בזו אחר זו, ובשלב 7 הוא מחזיר למשתמש רק את התשובה הסופית.">ה-<span dir="ltr">DNS resolver</span>, שמחזיר למשתמש רק את התשובה הסופית</button></li>
+        <li><button data-feedback="שרת השורש רק עונה לאן לפנות. הוא לא ממשיך את השאילתה בעצמו.">שרת השורש, שמעביר את השאילתה הלאה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">אפליקציה מקבלת 10 בקשות ביום רגיל ו-100,000 ביום של מבצע. איזו תכונה של <span dir="ltr">Serverless</span> מהשקף חוסכת לה את הכסף בימים הרגילים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זמינות גבוהה שומרת שהשירות לא ייפול, אבל לא קשורה לתשלום על משאבים בטלים.">זמינות גבוהה (<span dir="ltr">High availability</span>)</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בלי קיבולת בטלה (No idle capacity), לא משלמים על שרתים שמחכים למבצע. ההתאמה הגמישה (Flexible scaling) היא מה שמטפל ביום המבצע עצמו.">אין קיבולת בטלה (<span dir="ltr">No idle capacity</span>)</button></li>
+        <li><button data-feedback="ניהול שרתים חוסך עבודה, לא את התשלום על משאבים שעומדים ריקים.">אין ניהול שרתים (<span dir="ltr">No server management</span>)</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">סטודנט אומר: "ב-<span dir="ltr">Serverless</span> הקוד רץ בלי שום שרת". מה התיקון הנכון לפי השקף?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. השקף אומר 'בלי לחשוב על שרתים': מטלות הניהול (הקצאה, התאמת גודל, ניהול) יורדות מהלקוח. השרתים עצמם עדיין קיימים אצל הספק.">יש שרתים, אבל הלקוח לא מקצה, מגדיל או מנהל אותם</button></li>
+        <li><button data-feedback="השקף לא אומר שהקוד רץ על מכשיר המשתמש. הוא אומר שהלקוח לא צריך לחשוב על השרתים.">הקוד רץ על המחשב של המשתמש</button></li>
+        <li><button data-feedback="אין בשקף שום דבר כזה. ההבדל הוא במי שמנהל את השרתים.">הקוד רץ על שרת אחד קבוע שהספק בחר</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">המשתמש קיבל בשלב 7 את הכתובת <span dir="ltr">98.82.161.185</span>. האם ה-<span dir="ltr">DNS</span> הוא שמחזיר לו את דף האינטרנט?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ה-DNS רק מתרגם שם לכתובת. את הדף מחזיר שרת אחר.">כן, <span dir="ltr">Route 53</span> מחזיר גם את הדף</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ה-DNS סיים את תפקידו כשהחזיר כתובת. בשלבים 8–9 המשתמש פונה לשרת האינטרנט שבכתובת הזו, והוא זה שמחזיר את הדף.">לא, הוא פונה בשלב 8 לשרת האינטרנט שבכתובת, והשרת מחזיר את הדף</button></li>
+        <li><button data-feedback="ה-resolver מחזיר רק את הכתובת. את הדף מחזיר שרת האינטרנט.">לא, ה-<span dir="ltr">resolver</span> מחזיר את הדף</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

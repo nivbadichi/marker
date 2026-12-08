@@ -1,0 +1,137 @@
+/* =====================================================================
+   מחשוב ענן (3500867) · שנקר, תשפ"ז
+   Built from the syllabus (sources/syllabus.pdf) and the lecturer's slide files, which are
+   view-only on Google Drive (download disabled), so they are not in sources/ and no slide
+   pictures are copied: every diagram is described in words. Page numbers in the source tags
+   are the Drive viewer's page numbers ("דף N מתוך M"), not the number printed on the slide.
+     cloud-computing-2027-L1        meeting 1  (76 pages)
+     cloud-computing-2027-L2.pdf    meeting 2  (50 pages)
+     cloud-computing-2027-L3.pdf    meeting 3  (43 pages; pages 6-24 are a student deck)
+     cloud-computing-2027-L4-L5-L6.pdf  meetings 4-6 (62 pages; pages 5-11, 13-26 and 28-38 are
+                                    student decks; the information-security part is only an agenda line)
+   Student presentations are their own unit and are marked as such: their numbers are the
+   students' own figures, not the lecturer's.
+   The course is still running: meetings not taught yet are chapters with soon: true
+   (see CLAUDE.md, "A course that is still running"). Information security (meeting 4) was taught,
+   but its slides are not in the files yet, so it stays a soon chapter until they arrive.
+   ===================================================================== */
+window.COURSE = {
+  id: 'cloud-computing',
+  title: 'מחשוב ענן',
+  titleEn: 'Cloud Computing',
+  subtitle: 'שנקר · הנדסת תוכנה · תשפ״ז',
+  lecturer: '',
+  intro: '<p>מה זה ענן ולמה ארגונים עוברים אליו, מודלי השירות (<span dir="ltr">IaaS</span>, <span dir="ltr">PaaS</span>, <span dir="ltr">SaaS</span>), התשתית הגלובלית של <span dir="ltr">AWS</span>, רשתות בענן, אחסון ומחשוב, ו-<span dir="ltr">Linux</span>. הכול לפי השקפים והסילבוס של הקורס.</p>',
+
+  banner: {
+    title: 'הרכב הציון',
+    html: '<p>מבחן מסכם <b>50%</b> · מטלה (פרויקט אמצע) <b>25%</b> · מצגת מקצועית בהצגה פרונטלית בכיתה <b>15%</b> · עבודות בית <b>10%</b>.</p>' +
+          '<p>ציון המטלה מחולק חצי-חצי: ביצוע <b>50%</b> והגנה <b>50%</b>. לפי אפיון מטלה 3, מי שמגיש את תיק האפיון וגם את המערכת עד מועד ה-<span dir="ltr">Early Bird</span> מקבל בונוס של 10 נקודות, בתנאי שהציון בכל אחת מההגשות הוא לפחות 80.</p>' +
+          '<p class="source-tag">מתוך סילבוס הקורס, תשפ״ז, ואפיון מטלה מס׳ 3</p>'
+  },
+
+  units: [
+    {
+      title: 'מבוא למחשוב ענן',
+      modules: [
+        { id: '01-what-is-cloud', title: 'מה זה מחשוב ענן: מודל אספקה ומודל עסקי', short: 'מה זה מחשוב ענן',
+          desc: 'שתי ההגדרות של הענן, CapEx מול OpEx, והמכונית כשירות', minutes: 20, sources: ['cloud-computing-2027-L1'] },
+        { id: '02-service-and-deployment-models', title: 'מודלי שירות, מודלי מימוש ותכונות הענן', short: 'SaaS, PaaS, IaaS',
+          desc: 'שלוש שכבות השירות, ענן ציבורי, פרטי, קהילתי והיברידי, וחמש התכונות', minutes: 25, sources: ['cloud-computing-2027-L1'] },
+        { id: '03-case-study-challenges', title: 'סיפור לקוח: מדרישות לאתגרים', short: 'סיפור לקוח',
+          desc: 'אפליקציית חשבוניות אחרי מתקפת DDoS: מה הלקוח באמת צריך, ואיך כל דרישה הופכת לאתגר', minutes: 30, sources: ['cloud-computing-2027-L1'] },
+        { id: '04-global-infrastructure', title: 'התשתית הגלובלית: Regions, Availability Zones ו-Edge', short: 'Regions ו-AZ',
+          desc: 'אזורים, אזורי זמינות, Local Zones, Wavelength Zones, נקודות קצה ו-PoP', minutes: 25, sources: ['cloud-computing-2027-L1'] },
+        { id: '05-shared-responsibility-and-limits', title: 'מודל האחריות המשותפת, ומגבלות רכות וקשות', short: 'אחריות משותפת ומגבלות',
+          desc: 'מה באחריות הלקוח ומה באחריות AWS, ולמה יש מגבלות על משאבים', minutes: 20, sources: ['cloud-computing-2027-L1'] },
+        { id: '06-dns-and-serverless', title: 'DNS ו-Route53, ומבוא ל-Serverless', short: 'DNS ו-Serverless',
+          desc: 'תרגום שם לכתובת IP בתשעה צעדים, ומה הופך ארכיטקטורה ל-Serverless', minutes: 25, sources: ['cloud-computing-2027-L1'] }
+      ]
+    },
+    {
+      title: 'רשתות בענן',
+      modules: [
+        { id: '07-tcp-ip-and-addresses', title: 'TCP/IP וכתובות IP: מ-IPv4 ל-IPv6', short: 'TCP/IP וכתובות IP',
+          desc: 'חבילות ופרוטוקולים, תפקידי TCP ו-IP, כתובת של 32 ביט, ולמה IPv4 נגמר', minutes: 30, sources: ['cloud-computing-2027-L2.pdf'] },
+        { id: '08-subnets-and-private-addresses', title: 'Subnetting, כתובות ציבוריות ופרטיות ו-Loopback', short: 'Subnets וכתובות פרטיות',
+          desc: 'חלוקת רשת גדולה לקטנות, CIDR, טווחי הכתובות הפרטיות ו-127.0.0.1', minutes: 25, sources: ['cloud-computing-2027-L2.pdf'] },
+        { id: '09-ports-and-osi', title: 'פורטים ומודל ה-OSI', short: 'פורטים ו-OSI',
+          desc: 'איך מידע מגיע לאפליקציה הנכונה, פורטים מוכרים, ושבע השכבות', minutes: 15, sources: ['cloud-computing-2027-L2.pdf'] },
+        { id: '10-planning-a-vpc', title: 'תכנון רשת בענן: VPC, Subnets ו-Gateways', short: 'תכנון VPC',
+          desc: 'שלוש רשתות VPC עם תת-רשתות ציבוריות ופרטיות, Internet Gateway, NAT ו-Elastic IP', minutes: 25, sources: ['cloud-computing-2027-L2.pdf', 'cloud-computing-2027-L1'] }
+      ]
+    },
+    {
+      title: 'אבני הבניין: אחסון ומחשוב',
+      modules: [
+        { id: '11-cloud-storage', title: 'אחסון בענן: S3, EBS, EFS ו-FSx', short: 'אחסון בענן',
+          desc: 'אחסון אובייקטים מול אחסון קבצים, ארבעת שירותי האחסון, ולמה Windows צריך FSx', minutes: 25, sources: ['cloud-computing-2027-L3.pdf', 'cloud-computing-2027-L4-L5-L6.pdf'] },
+        { id: '12-compute-ec2', title: 'מחשוב בענן: EC2, LightSail ו-AMI', short: 'EC2 ו-AMI',
+          desc: 'Instance מול Server, חמשת סוגי ה-AMI, משפחות המכונות, ו-EC2 מול LightSail', minutes: 20, sources: ['cloud-computing-2027-L3.pdf', 'cloud-computing-2027-L4-L5-L6.pdf'] },
+        { id: '13-linux-and-bash', title: 'היכרות עם Linux ו-Bash', short: 'Linux ו-Bash',
+          desc: 'הפצות, המעטפת Bash, הכנת השרת וחיבור SSH, מבנה התיקיות וניהול קבצים', minutes: 25, sources: ['cloud-computing-2027-L4-L5-L6.pdf'] }
+      ]
+    },
+    {
+      title: 'מצגות הסטודנטים',
+      modules: [
+        { id: '14-students-object-storage', title: 'מצגת סטודנטים: Spaces, S3 ו-R2', short: 'מצגת: Spaces, S3, R2',
+          desc: 'שלושה שירותי אחסון אובייקטים, שלושה מודלי תמחור, ומתי לבחור בכל אחד', minutes: 20, sources: ['cloud-computing-2027-L3.pdf'] },
+        { id: '15-students-ec2-vs-gce', title: 'מצגת סטודנטים: EC2 מול Google Compute Engine', short: 'מצגת: EC2 מול GCE',
+          desc: 'מכונות וירטואליות בענן הציבורי: אותו רעיון, שמות אחרים, הנחות שונות', minutes: 15, sources: ['cloud-computing-2027-L4-L5-L6.pdf'] },
+        { id: '16-students-workers-vs-lambda', title: 'מצגת סטודנטים: Cloudflare Workers מול AWS Lambda', short: 'מצגת: Workers מול Lambda',
+          desc: 'שני מנועים ל-Serverless: microVM מול V8 isolate, cold start, מגבלות ותמחור', minutes: 20, sources: ['cloud-computing-2027-L4-L5-L6.pdf'] },
+        { id: '17-students-dynamodb-vs-kv', title: 'מצגת סטודנטים: DynamoDB מול Workers KV', short: 'מצגת: DynamoDB מול KV',
+          desc: 'איפה שומרים מידע כשהקוד רץ בלי שרת קבוע: אזור אחד מול עותק ליד המשתמש', minutes: 15, sources: ['cloud-computing-2027-L4-L5-L6.pdf'] }
+      ]
+    },
+    {
+      title: 'מטלות הקורס',
+      modules: [
+        { id: '18-course-assignments', title: 'המטלות: שיעורי הבית ומטלה 3', short: 'המטלות',
+          desc: 'מה התבקש בשיעורי הבית עד עכשיו, ואפיון מטלה 3 כפי שפורסם, בלי פתרון', minutes: 10, sources: ['cloud-computing-2027-L1', 'cloud-computing-2027-L2.pdf', 'cloud-computing-2027-L4-L5-L6.pdf'] }
+      ]
+    },
+    {
+      title: 'מבחני תרגול',
+      modules: [
+        { id: '19-mock-exam-easy', title: 'מבחן תרגול: רמה קלה', short: 'מבחן תרגול: קל',
+          desc: 'מבחן תרגול שנכתב לאתר מתוך פרקים 1–13: רעיון אחד על מקרה קטן בכל סעיף, עם פתרונות מאחורי כפתור', minutes: 45,
+          sources: ['cloud-computing-2027-L1', 'cloud-computing-2027-L2.pdf', 'cloud-computing-2027-L3.pdf', 'cloud-computing-2027-L4-L5-L6.pdf'] },
+        { id: '20-mock-exam-medium', title: 'מבחן תרגול: רמה בינונית', short: 'מבחן תרגול: בינוני',
+          desc: 'מבחן תרגול שנכתב לאתר מתוך פרקים 1–13: חישובים ותכנון בכמה צעדים, עם פתרונות מאחורי כפתור', minutes: 60,
+          sources: ['cloud-computing-2027-L1', 'cloud-computing-2027-L2.pdf', 'cloud-computing-2027-L3.pdf', 'cloud-computing-2027-L4-L5-L6.pdf'] },
+        { id: '21-mock-exam-hard', title: 'מבחן תרגול: רמה קשה', short: 'מבחן תרגול: קשה',
+          desc: 'מבחן תרגול שנכתב לאתר מתוך פרקים 1–13: תרחישים שעוברים דרך כמה פרקים, עם פתרונות מאחורי כפתור', minutes: 75,
+          sources: ['cloud-computing-2027-L1', 'cloud-computing-2027-L2.pdf', 'cloud-computing-2027-L3.pdf', 'cloud-computing-2027-L4-L5-L6.pdf'] }
+      ]
+    },
+    {
+      title: 'בהמשך הסמסטר',
+      modules: [
+        { soon: true, when: 'מפגש 4', title: 'אבטחת מידע',
+          desc: 'מודלים ותקנים של אבטחת מידע: GDPR ו-HIPAA, מודל ה-PKI ויישום Keypair, ה-Bastion Host, ניהול זהויות, הקשחת שרתים, מתקפות DDoS, והצפנה At Rest ו-On Transit. הנושא הוצג בכיתה, אבל השקפים שלו עוד לא נמצאים בקובצי ההרצאות.' },
+        { soon: true, when: 'מפגש 7', title: 'זמינות ושרידות',
+          desc: 'High Availability, ממדי Scaling ושיטות Scaling, Load Balancing בשכבה 4 ובשכבה 7, וגישת ה-Multi AZ' },
+        { soon: true, when: 'מפגש 8', title: 'להריץ קוד בלי שרתים',
+          desc: 'היכרות עם עולם ה-Serverless, מודל ה-Stateless Architecture, אבטחת מידע בסביבת Serverless, פרקטיקות Multitenancy, וארכיטקטורה מונוליטית מול Micro Services' },
+        { soon: true, when: 'מפגש 9', title: 'שירותים מנוהלים',
+          desc: 'עקרונות והבדלים בין Serverless ל-Managed Services, בסיסי נתונים (RDS), הפצת תוכן (CDN) וניהול תשתיות (System Manager)' },
+        { soon: true, when: 'מפגש 10', title: 'אוגמנטציה של הענן',
+          desc: 'ענן Messaging, מודל ה-Multi Cloud ומוטיב ה-Vendor Lock-In, איגום משאבים מקומיים ומשאבי ענן, מודל ה-ESB, ו-IoT בענן' },
+        { soon: true, when: 'מפגש 11', title: 'אוטומציה',
+          desc: 'כלי Configuration Management, שיטות לאוטומציה של הקמת שרתים, Immutable Infrastructure ופרדיגמת Infrastructure as a Code' },
+        { soon: true, when: 'מפגש 12', title: 'מתודות וטכנולוגיות לתחקור אירועים',
+          desc: 'איסוף לוגים למקום מרכזי, תחקור אירועים בשרתים ובשירותים אחרי שהם כבר אינם קיימים, והגישה הפרואקטיבית (The Proactive Approach)' },
+        { soon: true, when: 'מפגש 13', title: 'גיבויים',
+          desc: 'האם גיבוי = שחזור? גיבוי Data ו-Metadata, גיבוי שירותי Serverless ומערכות מבוזרות, מחזור החיים של גיבויים, ושחזור מערכת מבוזרת' },
+        { soon: true, when: 'מפגש 14', title: 'הכנה למבחן סיום הקורס',
+          desc: 'חזרה על החומר, שאלות ותשובות, ומבחן דוגמה בכיתה עם מעבר על פתרון השאלות' }
+      ]
+    }
+  ],
+
+  /* The syllabus PDF shows the lecturer's name and email on page 1, so it stays off the public
+     site (the owner's rule of 2026-12-08: no lecturer names). The slides are view-only on Drive. */
+  resources: []
+};

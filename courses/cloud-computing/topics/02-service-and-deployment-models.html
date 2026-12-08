@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מודלי שירות, מודלי מימוש ותכונות הענן</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="02-service-and-deployment-models">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: שלוש שורות שמתארות כל ענן</h2>
+    <p>
+      השקף "<span dir="ltr">The Basics :: Model description</span>" מסדר את כל עולם הענן בטבלה של שלוש שורות.
+      כל שורה עונה על שאלה אחרת: <strong>מה</strong> מקבלים (השירות), <strong>איפה ולמי</strong> הענן מוקם (המימוש), ו<strong>איך</strong> הוא מתנהג (התכונות).
+      השקף הזה חוזר שלוש פעמים: בהרצאה 1, בסיכום שבתחילת הרצאה 2, ובתחילת הרצאה 3 תחת הכותרת "<span dir="ltr">Remember?</span>". זה סימן ברור שהמרצה רואה בו בסיס לכל השאר.
+    </p>
+    <table>
+      <thead><tr><th>השורה בשקף</th><th>מה יש בה</th></tr></thead>
+      <tbody>
+        <tr><td>שירותים (<span dir="ltr">Services</span>)</td><td><span class="term" data-term="saas">SaaS</span> · <span class="term" data-term="paas">PaaS</span> · <span class="term" data-term="iaas">IaaS</span></td></tr>
+        <tr><td>מימוש (<span dir="ltr">Implementation</span>)</td><td><span class="term" data-term="public-cloud">Public Cloud</span> · <span class="term" data-term="private-cloud">Private Cloud</span> · <span class="term" data-term="community-cloud">Community Cloud</span> · <span class="term" data-term="hybrid-cloud">Hybrid Cloud</span></td></tr>
+        <tr><td>תכונות (<span dir="ltr">Properties</span>)</td><td><span dir="ltr">On Demand</span> · <span dir="ltr">Broad Network</span> · <span dir="ltr">Resource Pooling</span> · <span dir="ltr">Rapid Elasticity</span> · <span dir="ltr">Measured Service</span></td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-exam">
+      <p>הטבלה הזו מופיעה בשלוש הרצאות ברציפות. צריך להכיר את שלוש השורות ואת הפריטים בכל אחת: שלושה מודלי שירות, ארבעה מודלי מימוש וחמש תכונות.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L1</span>, עמ׳ 49–50; <span dir="ltr">cloud-computing-2027-L2.pdf</span>, עמ׳ 7; <span dir="ltr">cloud-computing-2027-L3.pdf</span>, עמ׳ 26</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. שלושת מודלי השירות: מי עובד באיזו שכבה</h2>
+    <p>
+      שקף "<span dir="ltr">End users view</span>" מצייר את שלושת מודלי השירות כמשולש הפוך, ולצד כל שכבה מציין מי המשתמש שלה:
+    </p>
+    <table>
+      <thead><tr><th>השכבה</th><th>מי עובד מולה לפי השקף</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">SaaS</span> (למעלה, הרחבה ביותר)</td><td>משתמשי קצה (<span dir="ltr">End Users</span>)</td></tr>
+        <tr><td><span dir="ltr">PaaS</span> (באמצע)</td><td>מפתחי אפליקציות (<span dir="ltr">Application Developers</span>)</td></tr>
+        <tr><td><span dir="ltr">IaaS</span> (למטה, הצרה ביותר)</td><td>ארכיטקטים של רשתות (<span dir="ltr">Network Architects</span>)</td></tr>
+      </tbody>
+    </table>
+    <p>
+      בשקף יש גם חץ שמקיף את המשולש, מהשכבה התחתונה אל העליונה: כל שכבה בנויה על זו שמתחתיה.
+      ככל שיורדים במשולש, המשתמש קרוב יותר לתשתית עצמה, וצריך לדעת עליה יותר.
+      משתמש קצה רק משתמש בתוכנה; מפתח בונה עליה אפליקציה; ארכיטקט רשתות מתכנן את התשתית שהכול רץ עליה.
+    </p>
+    <aside class="callout callout-key">
+      <p>כדי לזהות מודל שירות, שואלים מי הלקוח ומה הוא עושה: משתמש בתוכנה מוכנה (<span dir="ltr">SaaS</span>), בונה אפליקציה על פלטפורמה (<span dir="ltr">PaaS</span>), או מתכנן ומנהל תשתית (<span dir="ltr">IaaS</span>).</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L1</span>, עמ׳ 51</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. IaaS מקרוב: מה הספק מריץ ומה הלקוח מריץ</h2>
+    <p>
+      במצגת סטודנטים על מכונות וירטואליות (בקובץ של הרצאות 4–6) יש שקף "<span dir="ltr">What is IaaS? From UTM to the data center</span>". הוא משווה את השרת שהסטודנטים הקימו על המחשב הנייד שלהם לשרתים בענן:
+      על הנייד יש חומרה (<span dir="ltr">MacBook</span>), מעליה שכבת וירטואליזציה (<span dir="ltr">UTM / QEMU</span>) ומעליה השרת. בענן זה אותו רעיון, רק על חומרה של מישהו אחר: אלפי שרתים במרכז נתונים, ושכבת וירטואליזציה של הספק.
+      השקף מחלק את העבודה לשלושה:
+    </p>
+    <table>
+      <thead><tr><th>הספק מריץ</th><th>הלקוח מריץ</th><th>הלקוח משלם</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>חשמל, קירור, שרתים פיזיים, תקשורת ושכבת הווירטואליזציה</td>
+          <td>מערכת ההפעלה, העדכונים, הקשחת האבטחה, האפליקציה והנתונים</td>
+          <td>לפי שימוש (<span dir="ltr">Pay-as-you-go</span>): מקימים בדקות, מכבים כשלא צריך</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      זה מסביר למה <span dir="ltr">IaaS</span> נמצאת בתחתית המשולש: הלקוח מקבל "מחשב ריק" ואחראי על כל מה שמעליו, החל במערכת ההפעלה.
+      את החלוקה הזו מפרט מודל האחריות המשותפת, בפרק <a href="05-shared-responsibility-and-limits.html">אחריות משותפת ומגבלות</a>.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L4-L5-L6.pdf</span>, עמ׳ 6 (מצגת סטודנטים)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. ארבעת מודלי המימוש</h2>
+    <p>
+      השורה השנייה בטבלה מונה ארבעה מודלי מימוש: ענן ציבורי (<span dir="ltr">Public</span>), ענן פרטי (<span dir="ltr">Private</span>), ענן קהילתי (<span dir="ltr">Community</span>) וענן היברידי (<span dir="ltr">Hybrid</span>).
+      בשקפים יש רק את השמות, בלי הגדרה לכל אחד. מה שכן מופיע בחומר הקורס:
+    </p>
+    <ul>
+      <li>הקורס עובד עם ענן ציבורי: <span dir="ltr">AWS</span>, שבו כל סטודנט פותח חשבון משלו.</li>
+      <li>בסילבוס, במפגש "אוגמנטציה של הענן", מופיע הנושא "איגום משאבים מקומיים ומשאבי ענן", כלומר שילוב של משאבים בארגון עם משאבים בענן.</li>
+      <li>במצגת סטודנטים על <span dir="ltr">DynamoDB</span> ו-<span dir="ltr">Workers KV</span> מוסבר ששילוב של שני ספקי ענן נקרא <span class="term" data-term="multi-cloud">Multi-Cloud</span>.</li>
+    </ul>
+    <aside class="callout callout-note">
+      <p>אין בשקפים הגדרה מילולית לכל אחד מארבעת מודלי המימוש ולחמש התכונות. האתר מציג אותם כפי שהם בשקף, ולא מוסיף הגדרות מבחוץ.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L1</span>, עמ׳ 20, 49; <span dir="ltr">cloud-computing-2027-L4-L5-L6.pdf</span>, עמ׳ 36 (מצגת סטודנטים); סילבוס, עמ׳ 5</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. חמש התכונות, ואיפה הן מופיעות בקורס</h2>
+    <p>
+      גם התכונות מופיעות בשקף כשמות בלבד. חלק מהן מופיעות שוב, במילים זהות או כמעט זהות, בשקפים אחרים של הקורס:
+    </p>
+    <table>
+      <thead><tr><th>התכונה</th><th>איפה עוד היא מופיעה בחומר</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">On Demand</span></td><td>בדימוי של המכונית כשירות: "<span dir="ltr">Available on demand</span>", ובמצגת על <span dir="ltr">EC2</span>: "<span dir="ltr">a virtual machine on demand</span>"</td></tr>
+        <tr><td><span dir="ltr">Rapid Elasticity</span></td><td>בשמות השירותים: <span dir="ltr">Elastic Compute</span>, <span dir="ltr">Elastic Block Store</span>, <span dir="ltr">Elastic File System</span>. ועל <span dir="ltr">LightSail</span> כתוב: "<span dir="ltr">Scalable, but not Elastic</span>"</td></tr>
+        <tr><td><span dir="ltr">Measured Service</span></td><td>בדימוי של המכונית: "<span dir="ltr">Pay per use</span>"</td></tr>
+        <tr><td><span dir="ltr">Broad Network</span>, <span dir="ltr">Resource Pooling</span></td><td>לא מוסברות בשקפים עד עכשיו</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>הענן הוא לא רק "שרתים של מישהו אחר": שלוש שורות מתארות אותו יחד. מה מקבלים (<span dir="ltr">SaaS</span>, <span dir="ltr">PaaS</span>, <span dir="ltr">IaaS</span>), איך הוא מוקם (ציבורי, פרטי, קהילתי, היברידי), ואיך הוא מתנהג (חמש התכונות).</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L1</span>, עמ׳ 49, 52; <span dir="ltr">cloud-computing-2027-L3.pdf</span>, עמ׳ 29, 36; <span dir="ltr">cloud-computing-2027-L4-L5-L6.pdf</span>, עמ׳ 11 (מצגת סטודנטים)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">רואת חשבון נכנסת דרך הדפדפן לתוכנה להפקת חשבוניות, ממלאת טופס ומקבלת חשבונית. היא לא יודעת על איזה שרת התוכנה רצה. לפי השקף "<span dir="ltr">End users view</span>", באיזו שכבה היא עובדת?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. היא משתמשת קצה שמשתמשת בתוכנה מוכנה, ובשקף משתמשי הקצה נמצאים מול שכבת SaaS, בראש המשולש.">‏<span dir="ltr">SaaS</span>, כי היא משתמשת קצה של תוכנה מוכנה</button></li>
+        <li><button data-feedback="PaaS שייכת לפי השקף למפתחי אפליקציות. רואת החשבון לא בונה אפליקציה, היא רק משתמשת בה.">‏<span dir="ltr">PaaS</span>, כי התוכנה רצה על פלטפורמה</button></li>
+        <li><button data-feedback="IaaS היא השכבה של ארכיטקטי הרשתות, שמתכננים את התשתית. העובדה שיש שרת מתחת לא הופכת כל משתמש ללקוח IaaS.">‏<span dir="ltr">IaaS</span>, כי בסוף יש שרת שהתוכנה רצה עליו</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות שוכר בענן מכונה וירטואלית ריקה, ובשבוע הראשון שוכח להתקין עדכוני אבטחה למערכת ההפעלה. לפי החלוקה בשקף "<span dir="ltr">What is IaaS?</span>", של מי הבעיה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הספק מריץ את החומרה, החשמל, הקירור, התקשורת ושכבת הווירטואליזציה. מערכת ההפעלה כבר נמצאת בצד של הלקוח.">של הספק, כי המכונה שלו</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ב-IaaS הלקוח מריץ את מערכת ההפעלה, העדכונים והקשחת האבטחה, את האפליקציה ואת הנתונים. הספק אחראי רק על מה שמתחת לשכבת הווירטואליזציה ועליה.">של הצוות: ב-<span dir="ltr">IaaS</span> הלקוח מריץ את מערכת ההפעלה, העדכונים והקשחת האבטחה</button></li>
+        <li><button data-feedback="החלוקה בשקף ברורה ולא משותפת בנקודה הזו: העדכונים מופיעים בעמודה של הלקוח.">של שניהם בחלקים שווים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מפתחת כותבת קוד של אפליקציה ומעלה אותו לפלטפורמה שמריצה אותו, בלי לתכנן רשת או לבחור חומרה. לפי המשולש, איפה היא נמצאת?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="משתמשי קצה רק משתמשים בתוכנה. המפתחת בונה את התוכנה, ולכן היא בשכבה נמוכה יותר.">‏<span dir="ltr">SaaS</span>, כי בסוף זו אפליקציה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי השקף, מפתחי אפליקציות עובדים מול שכבת PaaS: הם בונים אפליקציה על פלטפורמה, ולא מתכננים את התשתית שמתחתיה.">‏<span dir="ltr">PaaS</span>, השכבה של מפתחי האפליקציות</button></li>
+        <li><button data-feedback="IaaS שייכת לארכיטקטי הרשתות, שמתכננים את התשתית. המפתחת לא מתכננת רשת ולא בוחרת חומרה.">‏<span dir="ltr">IaaS</span>, כי הקוד רץ על חומרה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">סטודנט כותב בסיכום: "<span dir="ltr">Hybrid</span> הוא מודל שירות, כמו <span dir="ltr">SaaS</span>". מה הטעות?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. בטבלה של השקף, Hybrid Cloud נמצא בשורת המימוש (Implementation), יחד עם Public, Private ו-Community. מודלי השירות הם רק SaaS, PaaS ו-IaaS.">‏<span dir="ltr">Hybrid</span> שייך לשורת המימוש, לא לשורת השירותים; מודלי השירות הם רק <span dir="ltr">SaaS</span>, <span dir="ltr">PaaS</span> ו-<span dir="ltr">IaaS</span></button></li>
+        <li><button data-feedback="Hybrid לא נמצא בשורת התכונות. התכונות הן On Demand, Broad Network, Resource Pooling, Rapid Elasticity ו-Measured Service.">‏<span dir="ltr">Hybrid</span> הוא אחת מחמש התכונות של הענן</button></li>
+        <li><button data-feedback="אין טעות כזו בשקף: Hybrid Cloud מופיע בו במפורש, בשורת המימוש.">אין טעות; פשוט אין מודל כזה בשקף</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לפי השקפים, על <span dir="ltr">LightSail</span> כתוב "<span dir="ltr">Scalable, but not Elastic</span>", ושלושה שירותים אחרים נושאים את המילה <span dir="ltr">Elastic</span> בשמם. לאיזו מחמש התכונות של הענן ההערה הזו נוגעת?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="On Demand מופיעה בדימוי של המכונית (זמינות לפי דרישה). ההערה על LightSail עוסקת במילה Elastic.">‏<span dir="ltr">On Demand</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. המילה Elastic שבהערה על LightSail ובשמות EC2, EBS ו-EFS היא אותה מילה שבתכונה Rapid Elasticity. ההערה אומרת ש-LightSail אמנם גדל, אבל לא נחשב אלסטי.">‏<span dir="ltr">Rapid Elasticity</span></button></li>
+        <li><button data-feedback="Measured Service מופיעה בשקפים בצורת &quot;Pay per use&quot;. ההערה על LightSail עוסקת באלסטיות.">‏<span dir="ltr">Measured Service</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ארגון מריץ את מערכת הלקוחות שלו בחדר השרתים במשרד, ואת האתר שלו בענן ציבורי, ומחבר ביניהם. איזו שורה בטבלה של השקף מתארת את הבחירה הזו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="שורת השירותים עונה על השאלה מה מקבלים (SaaS, PaaS, IaaS). השאלה כאן היא איפה ואיך הענן מוקם.">שורת השירותים (<span dir="ltr">Services</span>)</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ההחלטה איפה המשאבים יושבים, בארגון, בענן ציבורי או בשילוב, שייכת לשורת המימוש. בסילבוס הנושא מופיע כ&quot;איגום משאבים מקומיים ומשאבי ענן&quot;.">שורת המימוש (<span dir="ltr">Implementation</span>)</button></li>
+        <li><button data-feedback="התכונות מתארות איך הענן מתנהג (למשל זמינות לפי דרישה). כאן מדובר בבחירה איפה המשאבים יושבים.">שורת התכונות (<span dir="ltr">Properties</span>)</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>
