@@ -26,7 +26,7 @@
       <li><strong>מה קורה לקובץ פתוח כשתהליך יוצר תהליך בן עם <span dir="ltr">fork()</span>?</strong> התשובה הקצרה: הבן מקבל עותק של טבלת המתארים, אבל שניהם מצביעים על <em>אותה</em> רשומה בטבלת הקבצים הפתוחים.</li>
     </ol>
     <aside class="callout callout-note">
-      <p>בשקף הפתיחה של ההרצאה כתוב שהיא עוקבת גם אחרי <span dir="ltr">dup()</span>, אבל אף שקף בקובץ לא מסביר אותה. לפי הסילבוס, <span dir="ltr">dup()</span> ו-<span dir="ltr">dup2()</span> נלמדות במפגש 10.</p>
+      <p>בשקף הפתיחה של הרצאה 4 כתוב שהיא עוקבת גם אחרי <span dir="ltr">dup()</span>, אבל אף שקף בה לא מסביר אותה. הרצאה 5 מסבירה את <span dir="ltr">dup2()</span>: ראו <a href="17-lseek-dup2-and-metadata.html">פרק lseek, dup2 ועוד קריאות מערכת</a>.</p>
     </aside>
     <aside class="callout callout-key">
       <p><span dir="ltr">FILE*</span> הוא שכבה של ספרייה מעל <span dir="ltr">fd</span>, במרחב המשתמש. ו-<span dir="ltr">fork()</span> משכפל את טבלת המתארים, לא את הקובץ הפתוח.</p>

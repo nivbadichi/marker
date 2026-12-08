@@ -1,13 +1,16 @@
 /* =====================================================================
    תכנות מערכות (3503820) · יצחק נודלר · שנקר, תשפ"ז
-   Built from the syllabus, lectures 1 to 4 and the processor-modes deck in sources/.
-   The owner sent every lecture there is. The lecturer's files were numbered 1, 3, 4, 5;
-   on 2026-12-03 he asked for no gaps, so the site numbers them 1, 2, 3, 4 (files renamed to match).
+   Built from the syllabus, lectures 1 to 5 and the processor-modes deck in sources/.
+   The lecturer's files were numbered 1, 3, 4, 5; on 2026-12-03 he asked for no gaps, so the
+   site numbers them 1, 2, 3, 4 (files renamed to match). Lecture 5 (FScalls.pdf, sent 2026-12-08)
+   goes deeper into lecture 4's subject: kernel structures in RAM, a full trace of a copy program,
+   lseek, dup2 and more file calls. Its chapters have ids 15-17 because 12-14 were already taken
+   by the practice exams (ids never change once published).
    The course is still running: topics not taught yet are chapters with soon: true
    (see CLAUDE.md, "A course that is still running"). They are listed in syllabus order
    without meeting numbers, because the lecture order does not follow the syllabus:
    lectures 2 and 3 tell the "life of the system" story (syllabus meeting 2) and go on to
-   inodes (meeting 5); lecture 4 is file system calls (meetings 5 and 6).
+   inodes (meeting 5); lectures 4 and 5 are file system calls (meetings 5 and 6).
    ===================================================================== */
 window.COURSE = {
   id: 'system-programming',
@@ -68,6 +71,17 @@ window.COURSE = {
       ]
     },
     {
+      title: 'קריאות מערכת לקבצים לעומק',
+      modules: [
+        { id: '15-kernel-memory-structures', title: 'מבני ה-kernel בזיכרון: לכל תהליך ולכל המערכת', short: 'מבני ה-kernel בזיכרון',
+          desc: 'task_struct, fs_struct ו-fdtable לכל תהליך; struct file, מטמון ה-inodes, ה-dentries ומטמון הדפים לכל המערכת', minutes: 30, sources: ['lecture-05.pdf'] },
+        { id: '16-copy-program-trace', title: 'מעקב מלא: תוכנית ההעתקה my_cp_prog', short: 'מעקב: my_cp_prog',
+          desc: 'open עם O_CREAT, קריאה מהדיסק ומהמטמון, קריאה קצרה, EOF, כתיבה נדחית ו-close צעד אחר צעד', minutes: 35, sources: ['lecture-05.pdf'] },
+        { id: '17-lseek-dup2-and-metadata', title: 'lseek וקבצים דלילים, dup2, ועוד קריאות מערכת', short: 'lseek, dup2 ועוד',
+          desc: 'שינוי המיקום בקובץ, חורים בקובץ, הפניית פלט עם dup2, ו-stat, unlink, fsync ו-fchmod', minutes: 25, sources: ['lecture-05.pdf'] }
+      ]
+    },
+    {
       title: 'מבחני תרגול',
       modules: [
         { id: '12-mock-exam-easy', title: 'מבחן תרגול: רמה קלה', short: 'מבחן תרגול: קל',
@@ -88,8 +102,8 @@ window.COURSE = {
           desc: 'מה זו קריאת מערכת, סוגי פסיקות, פסיקות תוכנה, טיפול בפסיקות והכניסה ל-kernel דרך ה-wrapper של glibc' },
         { soon: true, title: 'תכנות מערכות על ידי דוגמאות',
           desc: 'bash מאחורי הקלעים, fork() ו-exec(), התוכנית cp, ודוגמה נוספת: my_simple_foke' },
-        { soon: true, title: 'File I/O מעשי',
-          desc: 'open(), close(), read(), write(), טיפול ב-Partial I/O, שינוי מיקום עם lseek(), מטא-דאטה עם stat וקריאת תיקיות' },
+        { soon: true, title: 'File I/O מעשי: קריאת תיקיות',
+          desc: 'קריאת תיקיות. שאר הנושאים של המפגש בסילבוס (open, close, read, write, Partial I/O, lseek ו-stat) נלמדו בהרצאה 5' },
         { soon: true, title: 'תהליכים (Processes)',
           desc: 'Process מול Program, ייצוג תהליך ב-kernel (task_struct), fork() ו-exec()' },
         { soon: true, title: 'מחזור החיים של תהליך',
@@ -119,7 +133,8 @@ window.COURSE = {
       { title: 'מצבי המעבד וה-kernel', file: 'cpu-modes.pdf', pages: 20 },
       { title: 'הרצאה 2: מהתקנה על מחשב ריק ועד EXT4', file: 'lecture-02.pdf', pages: 14 },
       { title: 'הרצאה 3: התקנה, ארכיטקטורת EXT4 וחשבונות משתמשים', file: 'lecture-03.pdf', pages: 16 },
-      { title: 'הרצאה 4: VFS, טבלאות ה-kernel וקריאות מערכת לקבצים', file: 'lecture-04.pdf', pages: 15 }
+      { title: 'הרצאה 4: VFS, טבלאות ה-kernel וקריאות מערכת לקבצים', file: 'lecture-04.pdf', pages: 15 },
+      { title: 'הרצאה 5: קריאות מערכת לקבצים וארכיטקטורת ה-VFS, ומעקב אחרי my_cp_prog', file: 'lecture-05.pdf', pages: 22 }
     ] }
   ]
 };

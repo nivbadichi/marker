@@ -223,7 +223,7 @@
       <li><strong><span dir="ltr">close</span></strong>: מנקה את המקום בטבלת ה-FD ומורידה את <span dir="ltr">f_count</span>. מחזירה 0 בהצלחה, <span dir="ltr">-1</span> בשגיאה.</li>
     </ul>
     <aside class="callout callout-note">
-      <p>השקפים לא מסבירים מה כל אחד משלושת הערכים של <span dir="ltr">whence</span> עושה, ולא מראים <span dir="ltr">write</span> או <span dir="ltr">lseek</span> בתוך רצף הצעדים. לפי הסילבוס, <span dir="ltr">lseek()</span> ועבודה מעשית עם הקריאות האלה נלמדות במפגש 6.</p>
+      <p>השקפים של הרצאה 4 לא מסבירים מה כל אחד משלושת הערכים של <span dir="ltr">whence</span> עושה, ולא מראים <span dir="ltr">write</span> או <span dir="ltr">lseek</span> בתוך רצף הצעדים. הרצאה 5 משלימה את שניהם: מעקב מלא אחרי <span dir="ltr">read</span> ו-<span dir="ltr">write</span> ב<a href="16-copy-program-trace.html">פרק 16</a>, ו-<span dir="ltr">lseek</span> עם שלושת ערכי <span dir="ltr">whence</span> ב<a href="17-lseek-dup2-and-metadata.html">פרק 17</a>.</p>
     </aside>
     <aside class="callout callout-key">
       <p>שלוש קריאות משנות את <span dir="ltr">f_pos</span>: <span dir="ltr">read</span> ו-<span dir="ltr">write</span> מקדמות אותו, ו-<span dir="ltr">lseek</span> מזיזה אותו בלי לגעת בדיסק. רק <span dir="ltr">write</span> משנה את <span dir="ltr">i_size</span>.</p>

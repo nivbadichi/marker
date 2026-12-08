@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מבני ה-kernel בזיכרון: לכל תהליך ולכל המערכת</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="15-kernel-memory-structures">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: מי זוכר מה, אחרי שהקובץ נפתח</h2>
+    <p>
+      הפרקים הקודמים הראו את המסלול של קריאת מערכת ל-<span dir="ltr">kernel</span> ואת <a href="10-open-file-tables.html">שלוש הטבלאות</a> שמאחורי קובץ פתוח.
+      הרצאה 5 פותחת את אותו נושא לעומק: אילו שדות יש בכל מבנה, איזה מהם שייך לתהליך אחד ואיזה לכל המערכת, ומה בדיוק קורה לנתונים בדרך מהדיסק אל התוכנית.
+    </p>
+    <p>
+      השאלה המנחה: אחרי ש-<span dir="ltr">open()</span> חזרה, איפה ה-<span dir="ltr">kernel</span> זוכר שלוש עובדות שונות?
+    </p>
+    <ul>
+      <li><strong>איזה קובץ מסתתר מאחורי המספר 3</strong> ובאיזה מצב הוא נפתח.</li>
+      <li><strong>איפה נמצאת התוכנית עכשיו בתוך הקובץ</strong>: ממה תתחיל הקריאה הבאה.</li>
+      <li><strong>מהי "התיקייה הנוכחית"</strong> של התהליך, כדי שנתיב יחסי כמו <span dir="ltr">"source_data_file"</span> יידע מאיפה להתחיל.</li>
+    </ul>
+    <p>
+      התשובה בשקפים: הכול יושב בזיכרון (<span dir="ltr">RAM</span>), בשני תחומים (<span dir="ltr">Two distinct scopes in RAM</span>).
+      <strong>מבנים לכל תהליך</strong> (<span dir="ltr">Per-Task</span>): מבודדים, כל תהליך עם עותק משלו.
+      <strong>טבלאות ומטמונים של כל המערכת</strong> (<span dir="ltr">Global</span>): משותפים לכל התהליכים.
+    </p>
+    <p>
+      לפני כל זה, שקף 3 חוזר על המעבר מ-<span dir="ltr">Ring 3</span> ל-<span dir="ltr">Ring 0</span> ועל שכבת ה-<span dir="ltr">VFS</span>. הוא מוסבר בפרק
+      <a href="09-syscall-path-and-vfs.html">מסלול הקריאה ו-VFS</a> ולא חוזר כאן.
+    </p>
+    <aside class="callout callout-key">
+      <p>שני תחומים בזיכרון: מה ששייך לתהליך אחד (תיקייה נוכחית, טבלת המתארים שלו) ומה שמשותף לכולם (הקבצים הפתוחים, ה-<span dir="ltr">inodes</span>, מטמון הדפים).</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 2, 3, 5</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. למה בכלל צריך את כל זה בזיכרון</h2>
+    <p>
+      שקף 4 מתאר את מה שקיים לפני שפקודת קובץ כלשהי רצה: מבנים קבועים בקבוצות בלוקים (<span dir="ltr">Block Groups</span>) על ה-<span dir="ltr">SSD</span> (<span dir="ltr">NVMe</span>), בבלוקים לוגיים של <span dir="ltr">4 KB</span>.
+      המבנים עצמם (<span dir="ltr">Superblock</span> ו-<span dir="ltr">Group Descriptors</span>, שתי מפות הביטים, <span dir="ltr">Inode Table</span> של רשומות <span dir="ltr">struct ext4_inode</span> בנות 256 בתים, ואזור בלוקי הנתונים) מוסברים בפרק
+      <a href="06-ext4-layout.html">מבנה EXT4 על הדיסק</a>. השקף מוסיף את הסיבה לכך שהדיסק לבדו לא מספיק, ובשם "<span dir="ltr">Key Invariants of the NVM Layer (Why RAM Caching Is Required)</span>" הוא מונה שלושה עקרונות:
+    </p>
+    <table>
+      <thead><tr><th>העיקרון בשקף</th><th>מה הוא אומר</th></tr></thead>
+      <tbody>
+        <tr><td>השהיה גבוהה וגרגיריות של בלוק (<span dir="ltr">High Latency &amp; Block Granularity</span>)</td><td>הגישה ל-<span dir="ltr">SSD</span> היא בבלוקים לוגיים של <span dir="ltr">4 KB</span>, והיא איטית בסדרי גודל מגישה ל-<span dir="ltr">RAM</span> (<span dir="ltr">DDR5</span>). לכן ה-<span dir="ltr">kernel</span> לא משנה את המבנים שעל הדיסק בית אחרי בית בכל <span dir="ltr">read()</span> או <span dir="ltr">write()</span>.</td></tr>
+        <tr><td>זהות סטטית מול מצב ריצה דינמי (<span dir="ltr">Static Identity vs. Dynamic Runtime State</span>)</td><td>ה-<span dir="ltr">struct ext4_inode</span> שעל הדיסק שומר תכונות קבועות של הקובץ: הרשאות, בעלים (<span dir="ltr">UID/GID</span>), גודל בבתים ועץ ה-<span dir="ltr">extents</span>. הוא <em>לא</em> שומר אילו תהליכים פתחו את הקובץ כרגע, ולא את המיקומים (<span dir="ltr">offsets</span>) שלהם.</td></tr>
+        <tr><td>גשר סנכרון (<span dir="ltr">Synchronization Bridge</span>)</td><td>כש-<span dir="ltr">open()</span> נקראת, ה-<span dir="ltr">kernel</span> מעתיק את המטא-נתונים מהדיסק לזיכרון (מטמון ה-<span dir="ltr">inodes</span>), ומעביר את הנתונים דרך מטמון הדפים שב-<span dir="ltr">RAM</span>.</td></tr>
+      </tbody>
+    </table>
+    <p>
+      העיקרון השני הוא המפתח לפרק כולו. ה-<span dir="ltr">inode</span> שעל הדיסק הוא כמו כרטיס זהות: הוא נכון לכל מי שיפתח את הקובץ, ולכן אין בו מקום לדברים שמשתנים מתהליך לתהליך.
+      כל מה שתלוי ב"מי פתח, ועד איפה קרא" חייב לחיות במבנים נפרדים בזיכרון. אלה המבנים שבהמשך הפרק.
+    </p>
+    <aside class="callout callout-exam">
+      <p>השקף מכנה את שלושת העקרונות "<span dir="ltr">Key Invariants</span>" (עקרונות יסוד). הניסוח הקצר: גישה לדיסק היא בבלוקים ואיטית; על הדיסק נשמרת זהות הקובץ ולא מצב הפתיחה; ו-<span dir="ltr">open()</span> מביאה את המטא-נתונים לזיכרון ומעבירה את הנתונים במטמון.</p>
+    </aside>
+    <p><strong>תרגיל:</strong> לפניכם שישה פרטים. אילו מהם נשמרים ב-<span dir="ltr">struct ext4_inode</span> שעל הדיסק, ואילו רק בזיכרון?</p>
+    <ol>
+      <li>הרשאות הקובץ</li>
+      <li>ה-<span dir="ltr">UID</span> וה-<span dir="ltr">GID</span> של הבעלים</li>
+      <li>גודל הקובץ בבתים</li>
+      <li>עץ ה-<span dir="ltr">extents</span> (איפה הבלוקים)</li>
+      <li>אילו תהליכים פתחו כעת את הקובץ</li>
+      <li>המיקום הנוכחי של כל תהליך בתוך הקובץ</li>
+    </ol>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong> משתמשים בכלל אחד מעיקרון 2 בשקף: מה שנשאר נכון בלי קשר למי שפתח את הקובץ נשמר בדיסק; מה שתלוי במי שפתח אותו רק בזיכרון.</div>
+        <div class="reveal-step"><strong>על הדיסק, בפריטים 1–4:</strong> הרשאות, בעלים, גודל ו-<span dir="ltr">extents</span> הם תכונות קבועות של הקובץ. השקף מונה אותם במפורש כתוכן של <span dir="ltr">struct ext4_inode</span>.</div>
+        <div class="reveal-step"><strong>רק בזיכרון, בפריטים 5–6:</strong> השקף אומר במפורש שה-<span dir="ltr">inode</span> שעל הדיסק אינו שומר אילו תהליכים פתחו את הקובץ ולא את המיקומים שלהם. המיקום נשמר ב-<span dir="ltr">struct file</span> (<span dir="ltr">f_pos</span>), ומי פתח את הקובץ משתקף רק בכך שטבלאות המתארים של התהליכים מצביעות על <span dir="ltr">struct file</span>; אין לזה מקום ב-<span dir="ltr">inode</span> שעל הדיסק.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 4</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. המפה: שני תחומים בזיכרון ושישה עצמים</h2>
+    <p>
+      שקף 5 מציג את המפה של <span class="term" data-term="kernel">ה-<span dir="ltr">kernel</span></span> בגרסה <span dir="ltr">6.14</span>: שני תחומים, ובכל אחד כמה עצמים. הטבלה מסכמת אותם, והבלוקים הבאים עוברים על כל שורה.
+    </p>
+    <table>
+      <thead><tr><th>תחום</th><th>העצם</th><th>מה כתוב עליו בשקף</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="3">לכל תהליך (<span dir="ltr">Per-Task</span>)</td><td><span class="term" data-term="task-struct"><span dir="ltr">struct task_struct</span></span></td><td><span dir="ltr">pid</span>, <span dir="ltr">tgid</span>, <span dir="ltr">state</span>, <span dir="ltr">mm</span> (זיכרון וירטואלי), <span dir="ltr">const struct cred *cred</span> (<span dir="ltr">euid</span>, <span dir="ltr">egid</span>), <span dir="ltr">struct fs_struct *fs</span>, <span dir="ltr">struct files_struct *files</span></td></tr>
+        <tr><td><span class="term" data-term="fs-struct"><span dir="ltr">struct fs_struct</span></span></td><td><span dir="ltr">root</span> (שורש <span dir="ltr">/</span>) ו-<span dir="ltr">pwd</span> (התיקייה הנוכחית); משמש לפענוח נתיבים יחסיים</td></tr>
+        <tr><td><span class="term" data-term="files-struct"><span dir="ltr">struct files_struct</span></span></td><td><span dir="ltr">struct fdtable *fdt</span>, ובו מערך ה-<span dir="ltr">fd</span>: <span dir="ltr">fd[0]</span> ← <span dir="ltr">stdin</span>, <span dir="ltr">fd[1]</span> ← <span dir="ltr">stdout</span>, <span dir="ltr">fd[2]</span> ← <span dir="ltr">stderr</span>, <span dir="ltr">fd[3..N]</span> ← קבצים פתוחים</td></tr>
+        <tr><td rowspan="3">לכל המערכת (<span dir="ltr">Global</span>)</td><td>טבלת הקבצים הפתוחים (<span dir="ltr">struct file</span>, מוקצה מ-<span dir="ltr">filp_cachep</span>)</td><td>מוקצה דינמית בכל קריאת <span dir="ltr">open()</span>; מצביעי <span dir="ltr">fd[i]</span> מפנים אליו. שדות: <span dir="ltr">f_pos</span>, <span dir="ltr">f_flags</span>, <span dir="ltr">f_mode</span>, <span dir="ltr">f_count</span>, <span dir="ltr">f_op</span>, <span dir="ltr">f_inode</span></td></tr>
+        <tr><td>מטמון ה-<span dir="ltr">inodes</span> בזיכרון (<span dir="ltr">inode_hashtable</span> ו-<span dir="ltr">struct inode</span>)</td><td>מוקצה מ-<span dir="ltr">slab</span> כ-<span dir="ltr">struct ext4_inode_info</span> שמכיל בתוכו את ה-<span dir="ltr">struct inode</span> של ה-<span dir="ltr">VFS</span>; מאונדקס לפי <span dir="ltr">(superblock, i_ino)</span>. שדות: <span dir="ltr">i_ino</span>, <span dir="ltr">i_mode</span>, <span dir="ltr">i_uid/i_gid</span>, <span dir="ltr">i_size</span>, <span dir="ltr">i_count</span>, <span dir="ltr">i_mapping</span></td></tr>
+        <tr><td>מטמון ה-<span dir="ltr">dentries</span> ומטמון הדפים</td><td>מטמון ה-<span dir="ltr">dentries</span> (<span dir="ltr">dcache</span>): <span dir="ltr">(parent dentry, filename)</span> ← <span dir="ltr">struct dentry</span> ← <span dir="ltr">struct inode</span>. מטמון הדפים (<span dir="ltr">struct address_space</span>): <span dir="ltr">XArray</span> לכל <span dir="ltr">inode</span>, שמחזיק דפי <span dir="ltr">RAM</span> של <span dir="ltr">4KB</span></td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-note">
+      <p>
+        <strong>מה שונה מהרצאה 4.</strong> הפרק על שלוש הטבלאות (לפי הרצאה 4) קורא לטבלת הקבצים הפתוחים "מערך של <span dir="ltr">struct file</span>", ולמטמון ה-<span dir="ltr">inodes</span> "<span dir="ltr">VFS Inode Cache</span>".
+        הרצאה 5 מתארת כל <span dir="ltr">struct file</span> כאובייקט שמוקצה דינמית בכל <span dir="ltr">open()</span>, ואת המטמון קוראת "<span dir="ltr">In-Core Inode Cache</span>" (<span dir="ltr">inode_hashtable</span>). שני התיאורים מדברים על אותם שני עצמים; הרצאה 5 מפרטת יותר, ובפרק הזה הניסוח של הרצאה 5 הוא המנחה.
+        גם הדוגמאות שונות: בהרצאה 4 התהליך הוא <span dir="ltr">PID 2410</span> שפותח את <span dir="ltr">log.txt</span> (<span dir="ltr">inode #5120</span>), ובהרצאה 5 התהליך הוא <span dir="ltr">PID 4120</span> (<span dir="ltr">comm = "my_cp_prog"</span>) והקובץ <span dir="ltr">source_data_file</span> (<span dir="ltr">inode #655420</span>).
+      </p>
+    </aside>
+    <aside class="callout callout-key">
+      <p>לכל תהליך: <span dir="ltr">task_struct</span> עם <span dir="ltr">fs</span> (תיקייה נוכחית) ו-<span dir="ltr">files</span> (מתארים). לכל המערכת: <span dir="ltr">struct file</span> (מיקום), <span dir="ltr">struct inode</span> (פרטי הקובץ), מטמון ה-<span dir="ltr">dentries</span> ומטמון הדפים (תוכן).</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 5, 6, 8; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 5–8 (להשוואה)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. לכל תהליך: task_struct ו-fs_struct, מאיפה מתחיל נתיב יחסי</h2>
+    <p>
+      שקף 6 מראה את המבנים של תהליך אחד, <span dir="ltr">PID 4120</span> שהתוכנית שלו נקראת <span dir="ltr">my_cp_prog</span> (<span dir="ltr">comm</span>), עם <span dir="ltr">euid = 1000</span>.
+      ב-<span dir="ltr">task_struct</span> שלו שני מצביעים שחשובים כאן: <span dir="ltr">fs</span> אל <span dir="ltr">struct fs_struct</span> (התיקייה), ו-<span dir="ltr">files</span> אל <span dir="ltr">struct files_struct</span> (המתארים, הבלוק הבא).
+    </p>
+    <p>ב-<span dir="ltr">struct fs_struct</span> שני שדות מסוג <span dir="ltr">struct path</span>:</p>
+    <table>
+      <thead><tr><th>שדה</th><th>מה הוא מייצג</th><th>בשקף</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">root</span></td><td>שורש המערכת <span dir="ltr">/</span></td><td><span dir="ltr">/ → Inode #2</span></td></tr>
+        <tr><td><span dir="ltr">pwd</span></td><td>התיקייה הנוכחית (<span dir="ltr">Current Dir</span>)</td><td>מורכב מ-<span dir="ltr">dentry *dentry</span> (בדוגמה <span dir="ltr">"ex1"</span>) ומ-<span dir="ltr">vfsmount *mnt</span> (<span dir="ltr">/dev/nvme0n1p3</span>)</td></tr>
+      </tbody>
+    </table>
+    <p>
+      הרצאה 3 (<a href="07-directories-and-file-types.html">פרק התיקיות</a>) מראה שכל חיפוש נתיב מתחיל ב-<span dir="ltr">inode 2</span>; הרצאה 5 מוסיפה שנתיב יחסי מתחיל ב-<span dir="ltr">fs->pwd</span> של התהליך.
+      התפקיד, לפי שקף 5: <span dir="ltr">fs</span> מפענח נתיבים יחסיים, כמו <span dir="ltr">"source_data_file"</span>. נתיב כזה לא מתחיל ב-<span dir="ltr">/</span>, ולכן אין לו נקודת פתיחה משלו: הפענוח מתחיל מה-<span dir="ltr">pwd</span> של התהליך הקורא.
+      נתיב מוחלט, שמתחיל ב-<span dir="ltr">/</span>, מתחיל מה-<span dir="ltr">root</span>, שהוא <span dir="ltr">inode #2</span>, כפי שהוסבר ב<a href="07-directories-and-file-types.html">פרק התיקיות</a>.
+      ומכיוון ש-<span dir="ltr">fs</span> נמצא בתוך ה-<span dir="ltr">task_struct</span>, לכל תהליך יש <span dir="ltr">pwd</span> משלו.
+    </p>
+    <p><strong>תרגיל:</strong> התהליך <span dir="ltr">4120</span> קורא ל-<span dir="ltr">open("source_data_file", O_RDONLY)</span> כש-<span dir="ltr">pwd</span> שלו הוא <span dir="ltr">ex1</span>. מאיפה מתחיל הפענוח ואיפה הוא מגיע? ומה היה משתנה אילו הנתיב היה מתחיל ב-<span dir="ltr">/</span>?</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong> משתמשים בשקפים 5, 6 ו-8: נתיב יחסי מפוענח מ-<span dir="ltr">fs->pwd</span>; מטמון ה-<span dir="ltr">dentries</span> ממפה <span dir="ltr">(parent dentry, filename)</span> אל ה-<span dir="ltr">inode</span>; ו-<span dir="ltr">root</span> הוא <span dir="ltr">Inode #2</span>.</div>
+        <div class="reveal-step"><strong>שלב 1:</strong> הנתיב אינו מתחיל ב-<span dir="ltr">/</span>, אז נקודת ההתחלה היא <span dir="ltr">fs->pwd</span>, שה-<span dir="ltr">dentry</span> שלו הוא <span dir="ltr">"ex1"</span>.</div>
+        <div class="reveal-step"><strong>שלב 2:</strong> מחפשים בתוך <span dir="ltr">ex1</span> את השם <span dir="ltr">source_data_file</span>. לפי שקף 8, מטמון ה-<span dir="ltr">dentries</span> מחזיק את הצמד <span dir="ltr">"ex1" → "source_data_file" → Inode #655420</span>, ואם הוא כבר שם, אין צורך לסרוק שוב את בלוקי התיקייה בדיסק.</div>
+        <div class="reveal-step"><strong>נתיב מוחלט:</strong> נתיב כמו <span dir="ltr">/home/itzhak/SysProgramming/ex1/source_data_file</span> היה מתחיל מ-<span dir="ltr">root</span> (<span dir="ltr">Inode #2</span>) בלי קשר ל-<span dir="ltr">pwd</span>. שני תהליכים עם <span dir="ltr">pwd</span> שונים היו מגיעים לאותו קובץ; עם נתיב יחסי הם עלולים להגיע לקבצים שונים.</div>
+      </div>
+    </div>
+    <aside class="callout callout-key">
+      <p><span dir="ltr">fs_struct</span> שומר לכל תהליך את ה-<span dir="ltr">root</span> ואת ה-<span dir="ltr">pwd</span>. נתיב יחסי מתחיל ב-<span dir="ltr">pwd</span>, נתיב מוחלט ב-<span dir="ltr">root</span>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 5–6, 8; <span dir="ltr">lecture-03.pdf</span> (פרק 7)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. לכל תהליך: files_struct, fdtable וכלל המתאר הנמוך ביותר</h2>
+    <p>
+      המבנה השני של התהליך הוא <span dir="ltr">struct files_struct</span> (<span dir="ltr">task->files</span>), והוא מתפצל לשני חלקים בשקף 6:
+    </p>
+    <table>
+      <thead><tr><th>מבנה</th><th>שדות לפי השקף</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">struct files_struct</span></td><td><span dir="ltr">atomic_t count</span> (מונה הפניות, בדוגמה 1); <span dir="ltr">struct fdtable __rcu *fdt</span> (המצביע לטבלה); <span dir="ltr">struct file *fd_array[64]</span> (<span dir="ltr">fd_array</span> משמש ל-64 המתארים הראשונים; מעבר להם, לפי השקף, יש התרחבות דינמית עד <span class="term" data-term="rlimit-nofile"><span dir="ltr">RLIMIT_NOFILE</span></span>)</td></tr>
+        <tr><td><span dir="ltr">struct fdtable</span> (<span class="term" data-term="fd-table">מערך ה-<span dir="ltr">fd</span></span> של התהליך)</td><td><span dir="ltr">unsigned int max_fds</span> (ברירת מחדל "<span dir="ltr">64 / 1024</span>"); <span class="term" data-term="open-fds"><span dir="ltr">unsigned long *open_fds</span></span> (מפת ביטים של הקצאה, <span dir="ltr">allocation bitmap</span>); <span dir="ltr">struct file __rcu **fd</span>, המערך עצמו</td></tr>
+      </tbody>
+    </table>
+    <p>
+      המערך בדוגמת השקף: <span dir="ltr">fd[0]</span>, <span dir="ltr">fd[1]</span> ו-<span dir="ltr">fd[2]</span> מצביעים אל <span dir="ltr">struct file</span> של <span dir="ltr">stdin</span>, <span dir="ltr">stdout</span> ו-<span dir="ltr">stderr</span>;
+      <span dir="ltr">fd[3]</span> ו-<span dir="ltr">fd[4]</span> הם <span dir="ltr">NULL</span>, והשקף מסמן את <span dir="ltr">fd[3]</span> "<span dir="ltr">Lowest free slot!</span>".
+    </p>
+    <aside class="callout callout-warn">
+      <p>בשקף כתוב ש-<span dir="ltr">max_fds</span> הוא "<span dir="ltr">default 64 / 1024</span>", בלי להסביר איזה מהשני נכון מתי. בנפרד, ה-<span dir="ltr">fd_array</span> משמש ל-64 המתארים הראשונים; מעבר להם, לפי השקף, יש התרחבות דינמית עד <span dir="ltr">RLIMIT_NOFILE</span>. השקף לא מגדיר את <span dir="ltr">RLIMIT_NOFILE</span> ולא נותן לו ערך, ולכן הפרק לא מוסיף כאן מספרים.</p>
+    </aside>
+    <p>
+      מה עושה <span dir="ltr">open_fds</span>? הוא מפת ביטים עם ביט לכל מקום בטבלה, שמסמנת אילו מקומות תפוסים. בכל <span dir="ltr">open()</span> מוצלחת ה-<span dir="ltr">kernel</span> סורק אותה כדי למצוא איזה מקום פנוי לתת.
+      הכלל שהשקף מדגיש:
+    </p>
+    <aside class="callout callout-exam">
+      <p>
+        <strong>כלל המתאר הנמוך ביותר</strong> (<span dir="ltr">POSIX Lowest-Available-Descriptor Invariant</span>):
+        בכל פעם ש-<span dir="ltr">open()</span> מצליחה, ה-<span dir="ltr">kernel</span> סורק את <span dir="ltr">open_fds</span> וחייב (<span dir="ltr">MUST</span>) להקצות את האינדקס הלא-שלילי הנמוך ביותר שאינו בשימוש אצל התהליך. בדרך כלל זה 3, כי 0, 1 ו-2 עברו בירושה מה-<span dir="ltr">shell</span>.
+      </p>
+    </aside>
+    <p><strong>תרגיל:</strong> תהליך מתחיל עם 0, 1 ו-2 פתוחים בלבד. הוא מריץ בסדר הזה: <span dir="ltr">open(A)</span>, <span dir="ltr">open(B)</span>, <span dir="ltr">open(C)</span>, <span dir="ltr">close(4)</span>, <span dir="ltr">open(D)</span>, <span dir="ltr">close(3)</span>, <span dir="ltr">close(5)</span>, <span dir="ltr">open(E)</span>, <span dir="ltr">open(F)</span>. איזה מתאר מקבל כל אחד?</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong> משתמשים בכלל אחד: כל <span dir="ltr">open</span> מקבלת את האינדקס הנמוך ביותר שפנוי בזמן הקריאה. עוקבים אחרי הקבוצה של המקומות התפוסים (המקומות הדלוקים ב-<span dir="ltr">open_fds</span>).</div>
+        <table>
+          <thead><tr><th>צעד</th><th>המתאר שהוקצה</th><th>מקומות תפוסים אחרי הצעד</th></tr></thead>
+          <tbody>
+            <tr><td>התחלה</td><td>-</td><td>0, 1, 2</td></tr>
+            <tr><td><span dir="ltr">open(A)</span></td><td>3</td><td>0, 1, 2, 3</td></tr>
+            <tr><td><span dir="ltr">open(B)</span></td><td>4</td><td>0, 1, 2, 3, 4</td></tr>
+            <tr><td><span dir="ltr">open(C)</span></td><td>5</td><td>0, 1, 2, 3, 4, 5</td></tr>
+            <tr><td><span dir="ltr">close(4)</span></td><td>-</td><td>0, 1, 2, 3, 5</td></tr>
+            <tr><td><span dir="ltr">open(D)</span></td><td>4 (החור הנמוך ביותר)</td><td>0, 1, 2, 3, 4, 5</td></tr>
+            <tr><td><span dir="ltr">close(3)</span> ואחריו <span dir="ltr">close(5)</span></td><td>-</td><td>0, 1, 2, 4</td></tr>
+            <tr><td><span dir="ltr">open(E)</span></td><td>3</td><td>0, 1, 2, 3, 4</td></tr>
+            <tr><td><span dir="ltr">open(F)</span></td><td>5</td><td>0, 1, 2, 3, 4, 5</td></tr>
+          </tbody>
+        </table>
+        <div class="reveal-step"><strong>מה לקחת מכאן:</strong> ה-<span dir="ltr">kernel</span> לא ממשיך "אחרי האחרון" אלא ממלא את החור הנמוך ביותר. לכן <span dir="ltr">D</span> חוזר ל-4 ו-<span dir="ltr">E</span> ל-3, ורק <span dir="ltr">F</span> מגיע ל-5.</div>
+      </div>
+    </div>
+    <aside class="callout callout-key">
+      <p>לכל תהליך טבלת מתארים משלו. <span dir="ltr">open_fds</span> מסמנת אילו מקומות תפוסים, ו-<span dir="ltr">open()</span> מקבלת תמיד את המקום הפנוי הנמוך ביותר. <span dir="ltr">fd_array</span> משמש ל-64 המתארים הראשונים; מעבר להם, לפי השקף, יש התרחבות דינמית עד <span dir="ltr">RLIMIT_NOFILE</span>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 5, 6</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. לכל המערכת: struct file, הרשומה של כל פתיחה</h2>
+    <p>
+      מכאן עוברים לתחום השני. <span dir="ltr">struct file</span> (בקובץ <span dir="ltr">fs/file_table.c</span> של <span dir="ltr">Linux 6.14</span>) הוא רשומת הקובץ הפתוח, ושקף 7 מציג את השדות העיקריים שלו. הוא מוקצה מ-<span dir="ltr">slab cache</span> בשם <span dir="ltr">filp_cachep</span>.
+    </p>
+    <table>
+      <thead><tr><th>שדה</th><th>מה הוא מחזיק (לפי השקף)</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">struct path f_path</span></td><td>הצמד <span dir="ltr">(mnt, dentry)</span> של השם שנפתח</td></tr>
+        <tr><td><span dir="ltr">struct inode *f_inode</span></td><td>מצביע שמור (<span dir="ltr">cached</span>) אל ה-<span dir="ltr">inode</span> של ה-<span dir="ltr">VFS</span></td></tr>
+        <tr><td><span dir="ltr">const struct file_operations *f_op</span></td><td>הפעולות של מערכת הקבצים, כאן <span dir="ltr">ext4_file_operations</span></td></tr>
+        <tr><td><span dir="ltr">atomic_long_t f_count</span></td><td>מונה הפניות (<span dir="ltr">dup</span>/<span dir="ltr">fork</span>)</td></tr>
+        <tr><td><span dir="ltr">unsigned int f_flags</span></td><td><span dir="ltr">O_RDONLY</span>, <span dir="ltr">O_WRONLY</span>, <span dir="ltr">O_APPEND</span></td></tr>
+        <tr><td><span dir="ltr">fmode_t f_mode</span></td><td><span class="term" data-term="f-mode"><span dir="ltr">FMODE_READ | FMODE_WRITE</span></span></td></tr>
+        <tr><td><span dir="ltr">struct mutex f_pos_lock</span></td><td>מסדר גישות במקביל למיקום (<span dir="ltr">Serializes concurrent offset</span>)</td></tr>
+        <tr><td><span dir="ltr">loff_t f_pos</span></td><td>המיקום הנוכחי לקריאה ולכתיבה, בן 64 ביטים</td></tr>
+        <tr><td><span dir="ltr">struct address_space *f_mapping</span></td><td>מצביע ל-<span dir="ltr">inode->i_mapping</span>, כלומר אל מטמון הדפים של הקובץ</td></tr>
+      </tbody>
+    </table>
+    <p>
+      שימו לב לשני שדות שדומים אבל שונים: <span dir="ltr">f_flags</span> שומר איך הקובץ <em>נפתח</em> בבקשה (<span dir="ltr">O_RDONLY</span>, <span dir="ltr">O_WRONLY</span>, <span dir="ltr">O_APPEND</span>), ו-<span dir="ltr">f_mode</span> שומר מה מותר לעשות עם המתאר (<span dir="ltr">FMODE_READ</span>, <span dir="ltr">FMODE_WRITE</span>). את <span dir="ltr">f_pos</span> ואת <span dir="ltr">f_count</span> מציג <a href="10-open-file-tables.html">הפרק על שלוש הטבלאות</a>.
+    </p>
+    <p>
+      מחזור החיים, כפי שהשקף מנסח: <span dir="ltr">struct file</span> נוצר על ידי <span dir="ltr">open()</span>, נשאר כל עוד <span dir="ltr">f_count > 0</span>, ומשוחרר חזרה אל <span dir="ltr">filp_cachep</span> כשה-<span dir="ltr">close()</span> האחרון מוריד את <span dir="ltr">f_count</span> ל-0.
+    </p>
+    <aside class="callout callout-key">
+      <p><span dir="ltr">struct file</span> נוצר בכל <span dir="ltr">open()</span>, מחזיק את המיקום (<span dir="ltr">f_pos</span>), את מצב הפתיחה (<span dir="ltr">f_flags</span>, <span dir="ltr">f_mode</span>) ומצביעים ל-<span dir="ltr">inode</span> ולמטמון הדפים, ומשוחרר כש-<span dir="ltr">f_count</span> מגיע ל-0.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 5, 7</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. למה קומה אמצעית? הסיבות מהשקף</h2>
+    <p>
+      מכל ה-<span dir="ltr">fd[i]</span> אפשר היה להצביע ישר אל ה-<span dir="ltr">inode</span>. שקף 7 עונה למה זה לא נעשה: "<span dir="ltr">Why 3 Levels of Indirection?</span>", ונותן ארבע סיבות. שלוש הראשונות עוסקות בשיתוף ובהרשאה, והרביעית היא מחזור החיים מהבלוק הקודם:
+    </p>
+    <table>
+      <thead><tr><th>הסיבה בשקף</th><th>מה קורה בפועל</th></tr></thead>
+      <tbody>
+        <tr><td><strong>מיקום עצמאי לפתיחות עצמאיות</strong> (<span dir="ltr">Independent Offsets for Independent Opens</span>)</td><td>שני תהליכים, <span dir="ltr">A</span> ו-<span dir="ltr">B</span>, קוראים כל אחד ל-<span dir="ltr">open("source_data_file", O_RDONLY)</span>. כל אחד מקבל <span dir="ltr">struct file</span> משלו עם <span dir="ltr">f_pos</span> עצמאי, ולכן קריאה אצל <span dir="ltr">A</span> לא מזיזה את המיקום אצל <span dir="ltr">B</span>.</td></tr>
+        <tr><td><strong>מיקום משותף דרך <span dir="ltr">dup()</span> ו-<span dir="ltr">fork()</span></strong> (<span dir="ltr">Shared Offsets via dup() &amp; fork()</span>)</td><td>כשתהליך קורא ל-<span dir="ltr">dup(3)</span> או ל-<span dir="ltr">fork()</span>, שני איברי <span dir="ltr">fd[]</span> מצביעים על אותו <span dir="ltr">struct file</span> (<span dir="ltr">f_count</span> נעשה 2), וכך האב והבן חולקים מיקום מסונכרן. את ה-<span dir="ltr">fork</span> מסביר <a href="11-stdio-and-fork.html">הפרק על FILE* ו-fork</a>.</td></tr>
+        <tr><td><strong>אכיפת מצב גישה</strong> (<span dir="ltr">Access Mode Enforcement</span>)</td><td><span dir="ltr">read()</span> ו-<span dir="ltr">write()</span> בודקות את <span dir="ltr">struct file->f_mode</span> לפני שהן נוגעות ב-<span dir="ltr">inode</span>, ודוחות מיד <span dir="ltr">write()</span> על מתאר שנפתח ב-<span dir="ltr">O_RDONLY</span> עם <span class="term" data-term="ebadf"><span dir="ltr">EBADF</span></span>.</td></tr>
+        <tr><td><strong>מחזור חיים דינמי</strong> (<span dir="ltr">Dynamic Lifecycle</span>)</td><td>נוצר ב-<span dir="ltr">open()</span>, חי כל עוד <span dir="ltr">f_count > 0</span>, ומשוחרר ב-<span dir="ltr">close()</span> האחרון (הבלוק הקודם).</td></tr>
+      </tbody>
+    </table>
+    <p>
+      התמונה המשותפת: אילו המיקום היה חלק מה-<span dir="ltr">inode</span>, כל מי שפותח את הקובץ היה חולק מיקום אחד, ואי אפשר היה לתת לשני תהליכים מיקומים נפרדים.
+      ואילו המיקום היה חלק מה-<span dir="ltr">fd</span> בלבד, <span dir="ltr">fork()</span> ו-<span dir="ltr">dup()</span> לא היו יכולים לשתף אותו. הרשומה האמצעית היא המקום שמאפשר את שני המצבים.
+    </p>
+    <p><strong>תרגיל:</strong> הקובץ <span dir="ltr">source_data_file</span> בגודל 100 בתים. מצב א: תהליך <span dir="ltr">P</span> ותהליך <span dir="ltr">Q</span> פותחים כל אחד את הקובץ; <span dir="ltr">P</span> קורא 30 בתים, <span dir="ltr">Q</span> קורא 50, ואז <span dir="ltr">P</span> קורא עוד 30. מצב ב: תהליך אחד פותח את הקובץ כ-<span dir="ltr">fd 3</span>, קורא ל-<span dir="ltr">dup(3)</span> ומקבל מתאר שני <span dir="ltr">d</span>, ואז מריץ <span dir="ltr">read(3, buf, 30)</span> ומיד אחריו <span dir="ltr">read(d, buf, 30)</span>. מה ה-<span dir="ltr">f_pos</span> בסוף ואילו בתים נקראו?</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong> משתמשים בשתי הסיבות הראשונות בשקף 7: כל <span dir="ltr">open</span> יוצרת <span dir="ltr">struct file</span> עם <span dir="ltr">f_pos</span> משלו; <span dir="ltr">dup</span> לא יוצרת <span dir="ltr">struct file</span> חדש אלא מצביעה לאותו אחד. <span dir="ltr">read</span> קוראת מ-<span dir="ltr">f_pos</span> ומקדמת אותו.</div>
+        <div class="reveal-step"><strong>מצב א, שתי פתיחות, שתי רשומות:</strong> <span dir="ltr">P</span> קורא את הבתים <span dir="ltr">[0..29]</span> ו-<span dir="ltr">f_pos</span> שלו נעשה 30. <span dir="ltr">Q</span> קורא <span dir="ltr">[0..49]</span> ו-<span dir="ltr">f_pos</span> שלו נעשה 50. הקריאה השנייה של <span dir="ltr">P</span> מתחילה מ-30, קוראת <span dir="ltr">[30..59]</span> ומשאירה <span dir="ltr">f_pos = 60</span> אצל <span dir="ltr">P</span>. אצל <span dir="ltr">Q</span> נשאר 50, כי הקריאה של <span dir="ltr">P</span> לא נגעה ברשומה שלו.</div>
+        <div class="reveal-step"><strong>מצב ב, רשומה אחת, שני מתארים:</strong> <span dir="ltr">f_count = 2</span>. <span dir="ltr">read(3, buf, 30)</span> קוראת <span dir="ltr">[0..29]</span> ומקדמת את <span dir="ltr">f_pos</span> ל-30. <span dir="ltr">read(d, buf, 30)</span> עוברת דרך אותה רשומה, ולכן מתחילה מ-30: <span dir="ltr">[30..59]</span>, ו-<span dir="ltr">f_pos = 60</span>.</div>
+        <div class="reveal-step"><strong>מה לקחת מכאן:</strong> באותו קובץ, הכול תלוי אם יש שתי רשומות (שתי <span dir="ltr">open</span>) או אחת (<span dir="ltr">dup</span>): במצב א הקריאה של <span dir="ltr">Q</span> לא הזיזה את <span dir="ltr">P</span>, ובמצב ב הקריאה דרך <span dir="ltr">d</span> המשיכה מאיפה ש-<span dir="ltr">fd 3</span> עצר.</div>
+      </div>
+    </div>
+    <aside class="callout callout-key">
+      <p>רשומה לכל <span dir="ltr">open()</span> = מיקום נפרד. רשומה אחת עם שני מתארים (<span dir="ltr">dup</span>, <span dir="ltr">fork</span>) = מיקום משותף. ובכל מקרה <span dir="ltr">f_mode</span> נבדק לפני ה-<span dir="ltr">inode</span>: כתיבה על <span dir="ltr">O_RDONLY</span> נכשלת עם <span dir="ltr">EBADF</span>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 7; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 11</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. ה-inode בזיכרון, ומטמון ה-dentries</h2>
+    <p>
+      התחום השני כולל גם את מטמון ה-<span dir="ltr">inodes</span> (<span dir="ltr">Global In-Core Inode Cache</span>). שקף 8 מדגיש את הנקודה העיקרית שלו:
+    </p>
+    <aside class="callout callout-key">
+      <p><strong>inode אחד בזיכרון לכל קובץ פעיל</strong> (<span dir="ltr">One In-Core Inode Per Active File</span>): גם אם 50 תהליכים פותחים את אותו קובץ בו-זמנית, יש בזיכרון רק <span dir="ltr">struct inode</span> אחד (משובץ ב-<span dir="ltr">struct ext4_inode_info</span>).</p>
+    </aside>
+    <p>איך מוצאים אותו מהר? <span class="term" data-term="inode-hashtable"><span dir="ltr">inode_hashtable</span></span> מאונדקסת לפי <span dir="ltr">hash(superblock, i_ino)</span>, ולכן <span dir="ltr">iget_locked()</span> מוצאת <span dir="ltr">inode</span> שכבר נמצא במטמון בזמן <span dir="ltr">O(1)</span> בלי לקרוא שוב מה-<span dir="ltr">NVM</span>.</p>
+    <p>שדות ה-<span dir="ltr">struct inode</span> שהשקף מציג (שקף 5 ושקף 7 קוראים לשדה <span dir="ltr">i_mapping</span>, ושקף 8 מציג את <span dir="ltr">i_data</span> כשורש מטמון הדפים; השקפים לא מסבירים את הקשר ביניהם):</p>
+    <table>
+      <thead><tr><th>שדה</th><th>מה הוא</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">unsigned long i_ino</span></td><td>מספר ה-<span dir="ltr">inode</span> (בדוגמה <span dir="ltr">655420</span>)</td></tr>
+        <tr><td><span dir="ltr">umode_t i_mode</span></td><td>סוג הקובץ והרשאות <span dir="ltr">rwx</span></td></tr>
+        <tr><td><span dir="ltr">kuid_t i_uid; kgid_t i_gid</span></td><td>הבעלים</td></tr>
+        <tr><td><span dir="ltr">loff_t i_size</span></td><td>הגודל הנוכחי בבתים</td></tr>
+        <tr><td><span dir="ltr">atomic_t i_count</span></td><td>מונה הפניות פעיל בתוך ה-<span dir="ltr">kernel</span></td></tr>
+        <tr><td><span dir="ltr">struct address_space i_data</span></td><td>שורש מטמון הדפים של הקובץ</td></tr>
+      </tbody>
+    </table>
+    <p>
+      שימו לב: <span dir="ltr">i_count</span> ו-<span dir="ltr">f_count</span> הם שני מונים שונים. <span dir="ltr">f_count</span> שייך ל-<span dir="ltr">struct file</span> וסופר כמה מתארים מצביעים עליו; <span dir="ltr">i_count</span> שייך ל-<span dir="ltr">struct inode</span> ונקרא בשקף "מונה הפניות פעיל בתוך ה-<span dir="ltr">kernel</span>". השקף לא מפרט מה מקדם אותו.
+    </p>
+    <aside class="callout callout-note">
+      <p>
+        בהרצאה 4 (<a href="10-open-file-tables.html">הפרק על שלוש הטבלאות</a>, צעד 4) ה-<span dir="ltr">inode</span> נשאר בזיכרון גם אחרי <span dir="ltr">close</span>, לגישה מהירה בעתיד. הרצאה 5 כותבת "<span dir="ltr">inode</span> לכל קובץ פעיל" ולא אומרת מתי הוא יוצא מהמטמון. השקפים לא סותרים זה את זה, אבל גם אין בהם כלל לפינוי.
+      </p>
+    </aside>
+    <p>
+      מטמון ה-<span dir="ltr">dentries</span> (<span dir="ltr">Dentry Cache</span>, <span dir="ltr">struct dentry</span>) הוא מטמון נוסף לחיפוש נתיבים. הוא שומר את שלבי החיפוש, למשל <span dir="ltr">"ex1" → "source_data_file" → Inode #655420</span>, ב-<span dir="ltr">dentry_hashtable</span>, כדי לא לסרוק שוב ושוב בלוקי תיקייה בדיסק.
+    </p>
+    <p><strong>תרגיל:</strong> 50 תהליכים פותחים בו-זמנית את <span dir="ltr">source_data_file</span>, כל אחד פעם אחת. כמה <span dir="ltr">struct inode</span>, כמה <span dir="ltr">struct file</span> וכמה רשומות מתאר (איברי <span dir="ltr">fd[]</span>, אחד בכל תהליך) קיימים לקובץ הזה בזיכרון?</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong> משתמשים בשקפים 7 ו-8: כל <span dir="ltr">open</span> יוצרת <span dir="ltr">struct file</span> משלה, ו-<span dir="ltr">inode</span> אחד בזיכרון לכל קובץ פעיל.</div>
+        <div class="reveal-step"><strong><span dir="ltr">inodes</span>:</strong> אחד. אין חשיבות לכמות התהליכים.</div>
+        <div class="reveal-step"><strong><span dir="ltr">struct file</span>:</strong> 50, אחד לכל <span dir="ltr">open</span> (פתיחות עצמאיות, כל אחת עם <span dir="ltr">f_pos</span> משלה), וכל אחד עם <span dir="ltr">f_count = 1</span>.</div>
+        <div class="reveal-step"><strong>איברי <span dir="ltr">fd[]</span>:</strong> 50, אחד בטבלת המתארים של כל תהליך.</div>
+        <div class="reveal-step"><strong>מה לקחת מכאן:</strong> 1 מול 50 מול 50. המיקום נפרד (50 רשומות), ופרטי הקובץ ותוכנו משותפים (<span dir="ltr">inode</span> אחד).</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 5, 7, 8; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 10 (להשוואה)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. מטמון הדפים: איך read ו-write מעבירים נתונים</h2>
+    <p>
+      <span class="term" data-term="page-cache">מטמון הדפים</span> (<span dir="ltr">Page Cache</span>, <span dir="ltr">struct address_space</span>) הוא המקום שבו תוכן הקובץ יושב ב-<span dir="ltr">RAM</span>. לפי שקף 8:
+    </p>
+    <ul>
+      <li>לכל <span dir="ltr">inode</span> יש <span class="term" data-term="xarray"><span dir="ltr">XArray</span></span> (עץ דמוי <span dir="ltr">radix</span>).</li>
+      <li>הוא ממפה אינדקסים לוגיים של דפי קובץ (<span dir="ltr">0, 1, 2…</span>) אל מסגרות פיזיות של <span dir="ltr">4 KB</span> ב-<span dir="ltr">RAM</span> (<span dir="ltr">struct page</span> / <span dir="ltr">folio</span>).</li>
+      <li>המסגרות האלה מחזיקות נתונים שנקראו מבלוקי הנתונים של <span dir="ltr">EXT4</span> ב-<span dir="ltr">SSD</span>, או שנכתבו אליהם.</li>
+    </ul>
+    <p>
+      מכיוון שהמטמון שייך ל-<span dir="ltr">inode</span>, ויש <span dir="ltr">inode</span> אחד לקובץ (הבלוק הקודם), כל התהליכים שפתחו את הקובץ חולקים אותו.
+      ומכאן שני כיווני הזרימה של קלט/פלט עם מטמון (<span dir="ltr">Buffered I/O Data Flow</span>):
+    </p>
+    <table>
+      <thead><tr><th></th><th>מה קורה לפי השקף</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">read()</span></td><td>מעתיקה בתים מ-<span dir="ltr">Page Cache</span> אל חוצץ המשתמש, ב-<span class="term" data-term="copy-to-user"><span dir="ltr">copy_to_user</span></span>. אם הדף לא במטמון (<span dir="ltr">cache miss</span>), ה-<span dir="ltr">VFS</span> קורא קודם בלוק של <span dir="ltr">4 KB</span> מה-<span dir="ltr">NVMe SSD</span> אל המטמון.</td></tr>
+        <tr><td><span dir="ltr">write()</span></td><td>מעתיקה מחוצץ המשתמש אל <span dir="ltr">Page Cache</span>, ב-<span class="term" data-term="copy-from-user"><span dir="ltr">copy_from_user</span></span>, ומסמנת את ה-<span dir="ltr">folio</span> כ-<span dir="ltr">PG_dirty</span> (<span class="term" data-term="dirty-page">דף מלוכלך</span>). את הדפים המלוכלכים כותבים אל ה-<span dir="ltr">SSD</span> חוטי כתיבה חוזרת של ה-<span dir="ltr">kernel</span> (<span class="term" data-term="writeback"><span dir="ltr">writeback</span></span>), באופן אסינכרוני.</td></tr>
+      </tbody>
+    </table>
+    <p>
+      שימו לב: בשני הכיוונים ה-<span dir="ltr">kernel</span> מעתיק בתים בין חוצץ התוכנית ל-<span dir="ltr">Page Cache</span>. לפי השקף, ה-<span dir="ltr">SSD</span> מופיע בזרימת ה-<span dir="ltr">read</span> רק כשדף חסר, ובזרימת ה-<span dir="ltr">write</span> רק בכתיבה החוזרת האסינכרונית (<span dir="ltr">writeback</span>), שאינה חלק מה-<span dir="ltr">write()</span> עצמה.
+    </p>
+    <p><strong>תרגיל:</strong> קובץ בגודל 100 בתים, שתכולתו נמצאת כולה בבלוק אחד של <span dir="ltr">4 KB</span>. תהליך פותח אותו וקורא בלולאה <span dir="ltr">read(fd, buf, 25)</span> חמש פעמים, ובזמן שהוא עדיין מחזיק את הקובץ פתוח, תהליך אחר פותח את אותו קובץ וקורא ממנו. כמה פעמים נקרא בלוק הנתונים של הקובץ מה-<span dir="ltr">SSD</span>, ומה מחזירה כל קריאה של התהליך הראשון? (הפתיחות עצמן קוראות מטא-נתונים, והן לא נספרות כאן.)</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong> משתמשים בשקף 8: דף שלא במטמון נקרא מה-<span dir="ltr">SSD</span> פעם אחת, ואז מוגש מהמטמון; המטמון שייך ל-<span dir="ltr">inode</span>; ו-<span dir="ltr">read</span> מחזירה את מספר הבתים שנקראו, כש-0 פירושו <span dir="ltr">EOF</span> (טבלת הסיכום של הרצאה 4).</div>
+        <div class="reveal-step"><strong>הקריאה הראשונה:</strong> דף 0 לא במטמון, אז ה-<span dir="ltr">VFS</span> קורא את הבלוק של <span dir="ltr">4 KB</span> מה-<span dir="ltr">SSD</span> אל המטמון (קריאה אחת של בלוק הנתונים), ו-25 הבתים הראשונים מועתקים למשתמש. הערך המוחזר: 25.</div>
+        <div class="reveal-step"><strong>קריאות 2, 3 ו-4:</strong> הדף כבר במטמון, בלי עוד גישה ל-<span dir="ltr">SSD</span>. מחזירות 25 כל אחת, עם <span dir="ltr">f_pos</span> של 50, 75 ו-100.</div>
+        <div class="reveal-step"><strong>קריאה 5:</strong> <span dir="ltr">f_pos = 100</span> שווה לגודל הקובץ, אז אין מה לקרוא: היא מחזירה 0 (<span dir="ltr">EOF</span>).</div>
+        <div class="reveal-step"><strong>התהליך השני:</strong> ה-<span dir="ltr">inode</span> אחד, ולכן גם ה-<span dir="ltr">XArray</span> אחד. הדף כבר שם, ואין עוד קריאה של בלוק הנתונים מה-<span dir="ltr">SSD</span>. בסך הכול <strong>קריאה אחת</strong> של בלוק הנתונים (והתהליך הראשון עדיין מחזיק את הקובץ פתוח).</div>
+      </div>
+    </div>
+    <aside class="callout callout-key">
+      <p><span dir="ltr">read</span>: <span dir="ltr">Page Cache</span> ← משתמש (<span dir="ltr">copy_to_user</span>), עם קריאה מה-<span dir="ltr">SSD</span> רק על החמצה. <span dir="ltr">write</span>: משתמש ← <span dir="ltr">Page Cache</span> (<span dir="ltr">copy_from_user</span>), עם סימון <span dir="ltr">PG_dirty</span>, והכתיבה ל-<span dir="ltr">SSD</span> בהמשך, בחוטי <span dir="ltr">writeback</span>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 8; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 11 (ערך ההחזרה של <span dir="ltr">read</span>)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. הסיכום: ארבע קומות של קלט/פלט לקבצים</h2>
+    <p>
+      שקף 9 מחבר את הכול לתרשים אחד, "ארכיטקטורת קלט/פלט קבצים בארבע קומות" (<span dir="ltr">Complete 4-Tier File I/O Architecture</span>), מהתוכנית ועד הדיסק:
+    </p>
+    <table>
+      <thead><tr><th>קומה</th><th>איפה</th><th>מה יש בה לפי השקף</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>מרחב המשתמש (<span dir="ltr">Ring 3</span>)</td><td>משתני <span dir="ltr">C</span> (<span dir="ltr">int fd = 3;</span>, <span dir="ltr">char buf[64];</span>) וקריאות ל-<span dir="ltr">glibc</span>: <span dir="ltr">open()</span>, <span dir="ltr">read()</span>, <span dir="ltr">write()</span>, <span dir="ltr">close()</span></td></tr>
+        <tr><td>2</td><td>לכל תהליך ב-<span dir="ltr">RAM</span> (<span dir="ltr">task_struct</span>)</td><td><span dir="ltr">fs->pwd</span> (<span dir="ltr">dentry</span> של התיקייה הנוכחית) ו-<span dir="ltr">files->fdt->fd[]</span>: <span dir="ltr">fd[0..2]</span> הם <span dir="ltr">stdio</span> ו-<span dir="ltr">fd[3]</span> מצביע אל <span dir="ltr">struct file</span></td></tr>
+        <tr><td>3</td><td>גלובלי ב-<span dir="ltr">RAM</span> (מטמוני <span dir="ltr">kernel 6.14</span>)</td><td>טבלת הקבצים הפתוחים (<span dir="ltr">struct file</span>, עם <span dir="ltr">f_pos</span>), מטמון ה-<span dir="ltr">inodes</span> (<span dir="ltr">struct inode</span>, עם <span dir="ltr">i_size</span>) ומטמון הדפים (<span dir="ltr">XArray</span>)</td></tr>
+        <tr><td>4</td><td><span dir="ltr">NVM</span> (<span dir="ltr">EXT4</span> על <span dir="ltr">NVMe SSD</span>)</td><td>מפת ה-<span dir="ltr">inodes</span> ומפת בלוקי הנתונים, טבלת ה-<span dir="ltr">inodes</span>, ואזור בלוקי הנתונים (בלוקים לוגיים של <span dir="ltr">4 KB</span>)</td></tr>
+      </tbody>
+    </table>
+    <p>המסלול של קריאה אחת דרך ארבע הקומות, לפי מה שהבלוקים הקודמים הראו:</p>
+    <ol>
+      <li><strong>קומה 1:</strong> התוכנית קוראת ל-<span dir="ltr">read(3, buf, 20)</span>.</li>
+      <li><strong>קומה 2:</strong> ה-<span dir="ltr">kernel</span> מוצא ב-<span dir="ltr">fd[3]</span> של <span dir="ltr">files->fdt</span> את ה-<span dir="ltr">struct file</span>.</li>
+      <li><strong>קומה 3:</strong> הוא בודק את <span dir="ltr">f_mode</span> ואת <span dir="ltr">f_pos</span> ב-<span dir="ltr">struct file</span>, מגיע דרך <span dir="ltr">f_inode</span> / <span dir="ltr">f_mapping</span> אל ה-<span dir="ltr">inode</span> ואל ה-<span dir="ltr">XArray</span> שלו, ומעתיק את הבתים אל התוכנית (<span dir="ltr">copy_to_user</span>).</li>
+      <li><strong>קומה 4:</strong> רק אם הדף חסר במטמון, בלוק של <span dir="ltr">4 KB</span> נקרא אליו מה-<span dir="ltr">SSD</span>.</li>
+    </ol>
+    <p>
+      שקף 9 מסיים בגשר להמשך: אחרי שכל רכיב בארבע הקומות הוגדר באופן כללי, ההרצאה ממלאת את אותו תרשים בערכים קונקרטיים מהמחשב של איציק (<span dir="ltr">/home/itzhak/SysProgramming/ex1</span>) ועוקבת צעד אחר צעד אחרי התוכנית <span dir="ltr">my_cp_prog</span>. המעקב הזה נמצא ב<a href="16-copy-program-trace.html">פרק תוכנית ההעתקה</a>.
+    </p>
+    <aside class="callout callout-key">
+      <p>ארבע קומות: התוכנית (<span dir="ltr">fd</span>, <span dir="ltr">buf</span>) ← מבני התהליך (<span dir="ltr">pwd</span>, <span dir="ltr">fd[]</span>) ← מטמוני המערכת (<span dir="ltr">struct file</span>, <span dir="ltr">struct inode</span>, דפים) ← הדיסק. הקומה האחרונה (ה-<span dir="ltr">SSD</span>) איטית בסדרי גודל מה-<span dir="ltr">RAM</span> (שקף 4), והמטמונים נועדו להגיע אליה כמה שפחות.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 4, 9</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">מתכנן מציע לשמור את <span dir="ltr">f_pos</span> של כל קריאה ישירות ב-<span dir="ltr">struct ext4_inode</span> שעל הדיסק, "כדי שהמיקום יישמר גם אחרי כיבוי". האם ההצעה טובה, ואם לא, מה הפגם המרכזי בה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="גודל ה-inode אינו הסיבה. הבעיה היא סוג המידע: מיקום קריאה הוא מצב ריצה של פתיחה מסוימת, ולא תכונה קבועה של הקובץ.">ה-<span dir="ltr">inode</span> שעל הדיסק קטן מדי להכיל עוד שדה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ה-inode שעל הדיסק מתאר את הקובץ עצמו (הרשאות, בעלים, גודל, extents), נכון לכל מי שיפתח אותו. המיקום תלוי בכל פתיחה בנפרד: שני תהליכים באותו קובץ צריכים שני מיקומים, ו-inode אחד לא יכול להחזיק את שניהם.">המיקום שייך לפתיחה מסוימת ולא לקובץ: לאותו קובץ יכולים להיות כמה מיקומים באותו זמן, והדיסק שומר רק תכונות קבועות של הקובץ</button></li>
+        <li><button data-feedback="הגישה לדיסק היא אכן בבלוקים של 4KB, אבל זו לא הסיבה לפגם. גם אילו הכתיבה הייתה זולה, מיקום של פתיחה אחת לא שייך ל-inode המשותף לכל הפתיחות.">אי אפשר לכתוב לדיסק פחות מבלוק של <span dir="ltr">4 KB</span>, והמיקום קטן מדי</button></li>
+        <li><button data-feedback="ההצעה לא עובדת: ה-inode אחד לכל הקובץ, אבל מיקום הוא נתון של כל פתיחה. שני תהליכים שקוראים את אותו קובץ היו מזיזים זה לזה את המיקום, ואי אפשר היה לתת לכל אחד מיקום משלו.">אין פגם: ה-<span dir="ltr">inode</span> אחד לכל קובץ, ולכן גם מיקום אחד לקובץ הוא הפשוט ביותר</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לתהליך פתוחים המתארים 0, 1, 2, 3, 4 ו-5. הוא קורא ל-<span dir="ltr">close(1)</span> ומיד אחר כך ל-<span dir="ltr">open()</span> שמצליחה. איזה מתאר היא מחזירה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ה-kernel לא ממשיך אחרי המתאר הגבוה ביותר. הכלל הוא האינדקס הנמוך ביותר שאינו בשימוש, גם אם הוא היה פעם stdout.">6, כי מקבלים תמיד את המתאר הבא אחרי האחרון</button></li>
+        <li><button data-feedback="3, 4 ו-5 תפוסים, ולכן המתאר הנמוך ביותר שפנוי אינו 3. הוא החור ש-close(1) פתחה.">3, כי המתאר הנמוך ביותר שאפשר להקצות הוא תמיד 3</button></li>
+        <li><button data-correct="true" data-feedback="נכון. open_fds מסמנת שרק 1 התפנה. הכלל קובע שה-kernel מקצה את האינדקס הלא-שלילי הנמוך ביותר שאינו בשימוש, כלומר 1.">1, כי זה האינדקס הנמוך ביותר שאינו בשימוש אחרי ה-<span dir="ltr">close</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">תהליך פותח את אותו קובץ פעמיים: <span dir="ltr">fd 3</span> עם <span dir="ltr">O_RDONLY</span> ו-<span dir="ltr">fd 4</span> עם <span dir="ltr">O_WRONLY</span>. הוא מריץ <span dir="ltr">write(3, buf, 10)</span> ו-<span dir="ltr">write(4, buf, 10)</span>. מה קורה לכל אחת, ולמה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="אילו ההרשאה נקבעה ב-inode, שתי הכתיבות היו מקבלות אותה תוצאה. אבל הבדיקה היא לפי f_mode, ו-f_mode שייך ל-struct file, ולכל open יש struct file משלה. לכן fd 3 נדחית עם EBADF בלי קשר ל-fd 4.">שתיהן מצליחות, כי יש <span dir="ltr">inode</span> אחד והוא מאפשר כתיבה</button></li>
+        <li><button data-feedback="ה-kernel לא מחכה לריקון מטמון: write על fd 3 נדחית מיד עם EBADF, כי FMODE_WRITE חסר ב-struct file שלו. השגיאה לא נדחית עד ה-writeback.">שתיהן מגיעות למטמון הדפים, והשגיאה של <span dir="ltr">fd 3</span> מופיעה רק ב-<span dir="ltr">writeback</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. f_mode נשמר ב-struct file, ולא ב-inode, ולכל open יש struct file משלה. write(3) נדחית עם EBADF לפני שה-kernel נוגע ב-inode, ו-write(4) עוברת את הבדיקה ומעתיקה למטמון הדפים.">רק <span dir="ltr">write(4)</span> מצליחה; <span dir="ltr">write(3)</span> נדחית עם <span dir="ltr">EBADF</span>, כי <span dir="ltr">f_mode</span> שייך ל-<span dir="ltr">struct file</span> של כל <span dir="ltr">open</span> ולא ל-<span dir="ltr">inode</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">תהליך <span dir="ltr">P1</span> קורא פעמיים ל-<span dir="ltr">open("data")</span> על אותו קובץ. תהליך <span dir="ltr">P2</span> קורא פעם אחת ל-<span dir="ltr">open("data")</span> ואז ל-<span dir="ltr">fork()</span>. כמה <span dir="ltr">struct inode</span> וכמה <span dir="ltr">struct file</span> קיימים לקובץ הזה, ומה <span dir="ltr">f_count</span> של ה-<span dir="ltr">struct file</span> ש-<span dir="ltr">P2</span> פתח?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="fork לא יוצר struct file חדש ולא inode חדש: הוא משכפל את טבלת המתארים. ויש שלוש פתיחות עצמאיות (שתיים של P1, אחת של P2), לא ארבע.">4 <span dir="ltr">inodes</span>, 4 <span dir="ltr">struct file</span>, ו-<span dir="ltr">f_count = 1</span></button></li>
+        <li><button data-feedback="inode אחד אכן, אבל כל open יוצרת struct file משלה, ולכן יש שלושה ולא אחד. ו-f_count הוא 2 בגלל ה-fork, לא 3.">1 <span dir="ltr">inode</span>, 1 <span dir="ltr">struct file</span>, ו-<span dir="ltr">f_count = 3</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. ל-open יש רשומה משלה: שתיים של P1 ואחת של P2, סך הכול 3. ה-inode אחד לקובץ. אחרי fork שני מתארי P2 (האב והבן) מצביעים על אותה רשומה, אז f_count שלה 2, וה-f_count של שתי הרשומות של P1 הוא 1 כל אחד.">1 <span dir="ltr">inode</span>, 3 <span dir="ltr">struct file</span>, ו-<span dir="ltr">f_count = 2</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">תהליך <span dir="ltr">W</span> כותב 20 בתים לקובץ, ומיד אחר כך, לפני שחוטי ה-<span dir="ltr">writeback</span> רצו, תהליך אחר <span dir="ltr">R</span>, שפתח את אותו קובץ בנפרד, קורא את אותו אזור. מה <span dir="ltr">R</span> מקבל?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="read קוראת מ-Page Cache, לא ישירות מה-SSD, כל עוד הדף שם. הדף שלו כבר מכיל את הבתים החדשים (מסומן PG_dirty), וכאן יש רק inode אחד, ולכן רק מטמון אחד.">את התוכן הישן, כי ה-<span dir="ltr">SSD</span> עוד לא עודכן</button></li>
+        <li><button data-correct="true" data-feedback="נכון. write של W העתיקה את הבתים לדף במטמון הדפים של ה-inode, ו-read של R מעתיקה מאותו דף: יש inode אחד, ולכן XArray אחד. ההבדל בין struct file של שניהם לא משפיע על התוכן.">את הבתים החדשים, כי שניהם עוברים דרך אותו מטמון דפים של אותו <span dir="ltr">inode</span></button></li>
+        <li><button data-feedback="שום דבר בשקף לא מחייב המתנה ל-writeback לפני read. write כבר מסרה את הנתונים למטמון, ו-read קוראת משם.">שגיאה, עד שה-<span dir="ltr">writeback</span> יסיים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q"><span dir="ltr">write(fd, buf, 20)</span> חזרה בהצלחה, ובדיקה ישירה של בלוק הנתונים על ה-<span dir="ltr">SSD</span> נעשית מיד אחריה, לפני שחוטי ה-<span dir="ltr">writeback</span> רצו. מה הבדיקה תמצא, ומה ההשלכה לתוכנית שמניחה ש-<span dir="ltr">write</span> שחזרה פירושה שהנתונים כבר על הדיסק?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="כתיבה ל-SSD אינה חלק מה-write עצמה: write מעתיקה לדף במטמון ומסמנת PG_dirty, והכתיבה לדיסק נעשית אחר כך, אסינכרונית.">את הבתים החדשים, כי ערך ההחזרה של <span dir="ltr">write</span> מאשר שהם נכתבו לדיסק</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ההחזרה של write מעידה שהבתים הועתקו לדף במטמון (PG_dirty), לא שהם ב-SSD. עד ש-writeback יכתוב אותם, הבלוק על ה-SSD עוד לא מכיל אותם, ולכן ההנחה של התוכנית שגויה.">עדיין את התוכן הישן: הבתים החדשים רק בדף מלוכלך במטמון, והנחת התוכנית שגויה</button></li>
+        <li><button data-feedback="write כבר העתיקה את הבתים מ-buf אל דף במטמון ה-kernel, והדף מסומן PG_dirty. הם לא 'באוויר', אבל הם גם לא עוד על ה-SSD.">אין בלוק כזה עדיין, כי ה-<span dir="ltr">kernel</span> עוד לא קיבל את הבתים מ-<span dir="ltr">buf</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בתהליך <span dir="ltr">P1</span> המתאר <span dir="ltr">fd 4</span> פתוח על <span dir="ltr">a.txt</span>. תהליך <span dir="ltr">P2</span>, שלא נוצר מ-<span dir="ltr">P1</span> ב-<span dir="ltr">fork</span>, קורא ל-<span dir="ltr">open("b.txt", O_RDONLY)</span> ומקבל גם הוא <span dir="ltr">fd 4</span>. מה <span dir="ltr">read(4, buf, 10)</span> ב-<span dir="ltr">P2</span> תקרא?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="המספר 4 הוא רק מקום במערך המתארים של התהליך הקורא. מערך המתארים שייך ל-files_struct של כל תהליך בנפרד, ולכן אותו מספר בשני תהליכים לא מצביע בהכרח על אותו struct file.">בתים מ-<span dir="ltr">a.txt</span>, כי <span dir="ltr">fd 4</span> כבר תפוס במערכת על ידי <span dir="ltr">P1</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. לכל תהליך task_struct משלו, ודרך השדה files טבלת מתארים משלו. fd 4 של P2 מצביע על ה-struct file ש-open פתחה עבור b.txt, בלי קשר ל-fd 4 של P1.">בתים מ-<span dir="ltr">b.txt</span>, כי לכל תהליך טבלת מתארים משלו</button></li>
+        <li><button data-feedback="open לא נכשלת בגלל שמספר מתאר תפוס בתהליך אחר. היא בוחרת את המקום הפנוי הנמוך ביותר בטבלה של התהליך הקורא בלבד, ושם 4 היה פנוי.">שום דבר: <span dir="ltr">open</span> של <span dir="ltr">P2</span> הייתה צריכה להיכשל, כי שני תהליכים לא יכולים להחזיק אותו מספר מתאר</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לתהליך פתוחים 64 מתארים (0 עד 63), והמערך המוטבע <span dir="ltr">fd_array[64]</span> מלא. הוא קורא שוב ל-<span dir="ltr">open()</span> על קובץ קיים. האם הקריאה יכולה להצליח, ומה קובע מתי ייגמר המקום?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="64 הוא גודל המערך המוטבע, לא גבול. מעבר ל-64 המתארים הראשונים יש התרחבות דינמית.">לא, הפתיחה תיכשל בהכרח, כי אין עוד מקום ב-<span dir="ltr">fd_array</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. fd_array משמש ל-64 המתארים הראשונים; מעבר להם יש התרחבות דינמית עד RLIMIT_NOFILE, ושם נגמר המקום. המתאר החדש יהיה 64, המקום הפנוי הנמוך ביותר.">כן, היא יכולה לקבל את מתאר 64; הגבול הוא <span dir="ltr">RLIMIT_NOFILE</span></button></li>
+        <li><button data-feedback="שום מבנה בהרצאה לא סוגר מתארים מעצמו. כל מתאר נשאר תפוס עד close, והטבלה מתרחבת במקום.">כן, כי ה-<span dir="ltr">kernel</span> סוגר אוטומטית את המתאר הישן ביותר ומשתמש במקום שלו</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

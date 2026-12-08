@@ -25,7 +25,7 @@ window.STUDY_HUB = {
           desc: 'תהליך ה-KDD, עצי החלטה, הערכת מודלים, אשכולות, ייצוג ידע, טקסט ותמונה, רשתות נוירונים, רשתות חברתיות ואבטחת סייבר.',
           chips: ['ד״ר שולה שצמן', 'בהמשך הסמסטר: עוד 6 נושאים'] },
         { slug: 'system-programming', title: 'תכנות מערכות', titleEn: 'System Programming',
-          mark: 'ת', color: 'clay', chapters: 14,
+          mark: 'ת', color: 'clay', chapters: 17,
           desc: 'מערכת ההפעלה וה-kernel, מצבי המעבד, מהמחשב הריק עד מערכת מותקנת, מערכת הקבצים EXT4 וקריאות מערכת לעבודה עם קבצים.',
           chips: ['יצחק נודלר', 'בהמשך הסמסטר: עוד 11 נושאים'] },
         { slug: 'algorithm-design', title: 'שיטות בתכנון אלגוריתמים', titleEn: 'Methods in Algorithm Design',

@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מעקב מלא: תוכנית ההעתקה my_cp_prog</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="16-copy-program-trace">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: תוכנית שלמה, קריאה אחר קריאה</h2>
+    <p>
+      <a href="10-open-file-tables.html">הפרק על שלוש הטבלאות</a> עקב אחרי תוכנית קצרה: <span dir="ltr">open</span> של <span dir="ltr">log.txt</span>, <span dir="ltr">read</span> של 40 בתים ו-<span dir="ltr">close</span>.
+      הפרק הזה עוקב אחרי תוכנית שלמה, <span dir="ltr">my_cp_prog</span>, שמעתיקה קובץ קיים של 100 בתים לקובץ חדש, בעזרת חוצץ (<span dir="ltr">buf</span>) של 64 בתים.
+      כל קריאה בתוכנית נבדקת בארבעה אזורים בו זמנית: המרחב של התוכנית (<span dir="ltr">USER SPACE</span>), המבנים של התהליך בזיכרון (<span dir="ltr">PER-TASK RAM</span>), הזיכרון המשותף של ה-<span dir="ltr">kernel</span> (<span dir="ltr">GLOBAL KERNEL RAM</span>) והדיסק (<span dir="ltr">NVM</span>, ה-<span dir="ltr">SSD</span> עם <span dir="ltr">EXT4</span>).
+    </p>
+    <p>
+      המספרים נבחרו כך שגודל הקובץ אינו מתחלק בגודל החוצץ: 100 = 64 + 36. לכן הלולאה רצה פעמיים עם נתונים, ובקריאה שלישית מגיע הסוף. את המבנים עצמם (<span class="term" data-term="task-struct"><span dir="ltr">task_struct</span></span>, <span dir="ltr">struct file</span>, מטמון ה-<span dir="ltr">inodes</span> ומטמון הדפים) מסביר <a href="15-kernel-memory-structures.html">פרק 15</a>; כאן הם מופיעים בפעולה.
+    </p>
+    <p>מה חדש כאן, לעומת הפרק על <span dir="ltr">log.txt</span>:</p>
+    <ol>
+      <li><span dir="ltr">open</span> עם <span dir="ltr">O_CREAT</span> שיוצרת קובץ שלא היה קיים: שינויים בדיסק עוד לפני שנכתב בית אחד (בלוק 6).</li>
+      <li>קריאה שמגיעה לדיסק פעם אחת, וקריאה שנייה שנענית מהזיכרון בלבד (בלוקים 7 ו-9).</li>
+      <li><span dir="ltr">write</span>, שבפרק על שלוש הטבלאות (פרק 10) הופיעה רק בטבלת הסיכום, ועכשיו נראית בתוך הרצף: היא מלכלכת דף בזיכרון ולא כותבת מיד לדיסק (בלוק 8).</li>
+      <li>קריאה קצרה, ולמה ל-<span dir="ltr">write</span> מעבירים את <span dir="ltr">bytes_read</span> ולא את <span dir="ltr">BUF_SIZE</span> (בלוק 9).</li>
+      <li>סוף הקובץ כתנאי שה-<span dir="ltr">kernel</span> בודק, ולא כבית שנשמר בדיסק (בלוק 10).</li>
+      <li><span dir="ltr">close</span>, והכתיבה לדיסק שהשקף מציג בצעד הזה (בלוק 11).</li>
+    </ol>
+    <aside class="callout callout-note">
+      <p>הדוגמה כאן שונה מזו שבפרק 10: תהליך אחר (<span dir="ltr">PID 4120</span> ולא <span dir="ltr">2410</span>), קבצים אחרים, ומספרי <span dir="ltr">inode</span> ובלוקים אחרים (כאן <span dir="ltr">#655420</span> ו-<span dir="ltr">#2621450</span>, שם <span dir="ltr">#5120</span> ו-<span dir="ltr">#9400</span>). אלה שתי דוגמאות של אותו מנגנון, ולא תיקון של אחת על ידי השנייה.</p>
+    </aside>
+    <aside class="callout callout-key">
+      <p>הפרק עוקב אחרי <span dir="ltr">fd 3</span> ו-<span dir="ltr">fd 4</span>, אחרי שני ערכי <span dir="ltr">f_pos</span> ואחרי <span dir="ltr">i_size</span> של הקובץ החדש, צעד אחר צעד, עד שכל מה שנכתב מגיע לדיסק.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 10–19</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. הזירה: עץ התיקיות ומה שכבר קיים בדיסק</h2>
+    <p>
+      המשתמש <span dir="ltr">itzhak</span> (<span dir="ltr">UID = 1000</span>, <span dir="ltr">Primary GID = 1000</span>) עובד בתיקייה <span dir="ltr">/home/itzhak/SysProgramming/ex1</span>
+      על מחיצת <span dir="ltr">EXT4</span> בהתקן <span dir="ltr">/dev/nvme0n1p3</span>. כך נראים האובייקטים בדיסק לפני שהתוכנית רצה:
+    </p>
+    <table>
+      <thead><tr><th>נתיב</th><th><span dir="ltr">Inode</span></th><th>מה כתוב בשקף</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">/</td><td dir="ltr">#2</td><td>תיקיית השורש (<span dir="ltr">Root Directory</span>)</td></tr>
+        <tr><td dir="ltr">/home</td><td dir="ltr">#655361</td><td></td></tr>
+        <tr><td dir="ltr">/home/itzhak</td><td dir="ltr">#655362</td><td><span dir="ltr">uid=1000</span></td></tr>
+        <tr><td dir="ltr">SysProgramming</td><td dir="ltr">#655410</td><td></td></tr>
+        <tr><td dir="ltr">ex1</td><td dir="ltr">#655415</td><td>קובץ תיקייה (<span dir="ltr">S_IFDIR</span>, <span dir="ltr">mode 0755</span>). בלוק הנתונים <span dir="ltr">#2621440</span> ממפה את <span dir="ltr">'.'</span>, <span dir="ltr">'..'</span>, <span dir="ltr">'source_data_file'</span>, <span dir="ltr">'my_cp_prog.c'</span> ו-<span dir="ltr">'my_cp_prog'</span></td></tr>
+        <tr><td dir="ltr">source_data_file</td><td dir="ltr">#655420</td><td>קובץ רגיל קיים (<span dir="ltr">S_IFREG</span>, <span dir="ltr">mode 0644</span>, <span dir="ltr">uid=1000</span>, <span dir="ltr">i_size = 100 bytes</span>). ה-<span class="term" data-term="extent">Extent</span> שלו מצביע על בלוק לוגי <span dir="ltr">#2621450</span>, ובו 100 בתים של תוכן</td></tr>
+        <tr><td dir="ltr">my_cp_prog.c</td><td dir="ltr">#655421</td><td>קוד המקור שאיציק כתב</td></tr>
+        <tr><td dir="ltr">my_cp_prog</td><td dir="ltr">#655422</td><td>קובץ ריצה מסוג <span dir="ltr">ELF</span>, נוצר מ-<span dir="ltr">gcc my_cp_prog.c -o my_cp_prog</span>, <span dir="ltr">mode 0755</span></td></tr>
+      </tbody>
+    </table>
+    <p>
+      ההקשר של ההרצה: ה-<span dir="ltr">pwd</span> של ה-<span dir="ltr">shell</span> של איציק הוא <span dir="ltr">/home/itzhak/SysProgramming/ex1</span>, והוא מריץ <span dir="ltr">./my_cp_prog</span>.
+      הקובץ <span dir="ltr">dest_data_file</span> עדיין לא קיים בשום מקום.
+    </p>
+    <aside class="callout callout-key">
+      <p>נקודת המוצא: <span dir="ltr">source_data_file</span> ב-<span dir="ltr">inode #655420</span>, 100 בתים בבלוק <span dir="ltr">#2621450</span>, בתוך התיקייה <span dir="ltr">ex1</span> (<span dir="ltr">inode #655415</span>, בלוק <span dir="ltr">#2621440</span>). אין עדיין קובץ יעד.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 10</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. הקוד שורה אחר שורה</h2>
+    <p>השקף מציג את הקובץ <span dir="ltr">/home/itzhak/SysProgramming/ex1/my_cp_prog.c</span>:</p>
+<pre><code>#include &lt;fcntl.h&gt; // open(), O_RDONLY, O_WRONLY, O_CREAT, O_TRUNC
+#include &lt;unistd.h&gt; // read(), write(), close()
+#define BUF_SIZE 64
+
+int main(void) {
+    char buf[BUF_SIZE];
+    ssize_t bytes_read;
+
+    // Step 1: Open existing source file (relative to pwd = ex1)
+    int fd_src = open("source_data_file", O_RDONLY);
+    if (fd_src &lt; 0) return 1;
+
+    // Step 2: Create &amp; open destination file (mode 0644)
+    int fd_dst = open("dest_data_file", O_WRONLY | O_CREAT | O_TRUNC, 0644);
+    if (fd_dst &lt; 0) { close(fd_src); return 1; }
+
+    // Steps 3–6: Copy loop (64B + 36B + 0B EOF = 3 read() syscalls)
+    while ((bytes_read = read(fd_src, buf, BUF_SIZE)) &gt; 0) {
+        write(fd_dst, buf, bytes_read);
+    }
+
+    // Step 7: Release open file descriptions &amp; FDs
+    close(fd_src);
+    close(fd_dst);
+    return 0;
+}</code></pre>
+    <p>ההסברים שבצד הקוד, בעברית:</p>
+    <ul>
+      <li>
+        <strong>נתיבים יחסיים.</strong> גם <span dir="ltr">"source_data_file"</span> וגם <span dir="ltr">"dest_data_file"</span> אינם מתחילים ב-<span dir="ltr">/</span>,
+        ולכן ה-<span dir="ltr">kernel</span> מתחיל את פענוח הנתיב ב-<span dir="ltr">task_struct-&gt;fs-&gt;pwd</span>, כלומר ב-<span dir="ltr">ex1</span> (<span dir="ltr">Inode #655415</span>).
+        השדה <span dir="ltr">pwd</span> מוסבר ב<a href="15-kernel-memory-structures.html">פרק 15</a>.
+      </li>
+      <li>
+        <strong>הדגלים.</strong> <span dir="ltr">O_RDONLY</span> פותח לקריאה בלבד.
+        הצירוף <span dir="ltr">O_WRONLY</span> | <span class="term" data-term="o-creat"><span dir="ltr">O_CREAT</span></span> | <span dir="ltr">O_TRUNC</span> יוצר את <span dir="ltr">dest_data_file</span> אם הוא לא קיים, או מקצר אותו ל-0 אם הוא קיים (<span class="term" data-term="o-trunc"><span dir="ltr">O_TRUNC</span></span>),
+        עם ביטי הרשאה <span dir="ltr">0644</span>, אחרי הסינון של <span dir="ltr">umask</span>.
+      </li>
+      <li>
+        <strong>למה 100 בתים ו-64 בתים.</strong> השילוב נותן לולאה של שלוש קריאות בדיוק: קריאה 1 מחזירה 64 (<span dir="ltr">f_pos</span> מ-0 ל-64), קריאה 2 מחזירה 36 (מ-64 ל-100), וקריאה 3 מחזירה 0 (סוף הקובץ).
+      </li>
+    </ul>
+    <p>זה אותו רצף בטבלה, כולל מה קורה ל-<span dir="ltr">write</span> בכל סבב:</p>
+    <table>
+      <thead><tr><th>סבב</th><th><span dir="ltr">read(fd_src, buf, 64)</span> מחזירה</th><th><span dir="ltr">f_pos</span> של המקור</th><th><span dir="ltr">write</span></th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td dir="ltr">64</td><td dir="ltr">0 → 64</td><td><span dir="ltr">write(fd_dst, buf, 64)</span></td></tr>
+        <tr><td>2</td><td dir="ltr">36</td><td dir="ltr">64 → 100</td><td><span dir="ltr">write(fd_dst, buf, 36)</span></td></tr>
+        <tr><td>3</td><td dir="ltr">0</td><td dir="ltr">נשאר 100</td><td>לא נקראת: התנאי <span dir="ltr">0 &gt; 0</span> שקרי והלולאה נגמרת</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-note">
+      <p>השקף כותב שביטי ההרשאה <span dir="ltr">0644</span> עוברים סינון של <span dir="ltr">umask</span>, אבל אינו מסביר מה זה <span dir="ltr">umask</span> ואינו מציג אותו בהמשך הרצף. לכן הוא לא נדון כאן מעבר לציון הזה.</p>
+    </aside>
+    <p><strong>תרגיל: כמה קריאות מערכת מבצעת התוכנית?</strong> ספרו את כל הקריאות מסוגים <span dir="ltr">open</span>, <span dir="ltr">read</span>, <span dir="ltr">write</span> ו-<span dir="ltr">close</span> בהרצה תקינה על הקובץ של 100 בתים.</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong> הספירה משתמשת רק בקוד ובטבלת הסבבים שלמעלה.</div>
+        <div class="reveal-step"><strong><span dir="ltr">open</span>:</strong> שתיים, אחת למקור ואחת ליעד.</div>
+        <div class="reveal-step"><strong><span dir="ltr">read</span>:</strong> שלוש (64, 36 ו-0), כמו שהערה בקוד מציינת.</div>
+        <div class="reveal-step"><strong><span dir="ltr">write</span>:</strong> שתיים בלבד. בסבב השלישי <span dir="ltr">read</span> מחזירה 0, והגוף של הלולאה לא רץ.</div>
+        <div class="reveal-step"><strong><span dir="ltr">close</span>:</strong> שתיים.</div>
+        <div class="reveal-step"><strong>סך הכול:</strong> 2 + 3 + 2 + 2 = <strong>9</strong> קריאות מערכת. שימו לב ש-3 קריאות <span dir="ltr">read</span> מול 2 קריאות <span dir="ltr">write</span> הן תוצאה ישירה של הקריאה האחרונה, שמחזירה 0.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 11</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. צעד 0: מצב ההתחלה, לפני ה-open הראשונה</h2>
+    <p>
+      התהליך כבר קיים (<span dir="ltr">PID 4120</span>) ועומד להיכנס ל-<span dir="ltr">main()</span>. ה-<span dir="ltr">kernel</span> אתחל לו <span dir="ltr">task_struct</span> שירש את ה-<span dir="ltr">pwd</span> ואת המתארים 0, 1 ו-2.
+      כך נראים ארבעת האזורים:
+    </p>
+    <table>
+      <thead><tr><th>אזור</th><th>המצב</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">USER SPACE</span> (<span dir="ltr">PID 4120</span>)</td><td>מצביע ההוראות נכנס ל-<span dir="ltr">main()</span>. במחסנית: <span dir="ltr">char buf[64]</span> לא מאותחל, <span dir="ltr">fd_src = ?</span>, <span dir="ltr">fd_dst = ?</span>. ההוראה הבאה: <span dir="ltr">open("source_data_file", O_RDONLY)</span>.</td></tr>
+        <tr><td><span dir="ltr">PER-TASK RAM</span> (<span dir="ltr">task_struct</span>)</td><td><span dir="ltr">cred: euid=1000, egid=1000</span><br><span dir="ltr">fs-&gt;pwd → dentry("ex1") [Ino #655415]</span><br><span dir="ltr">files-&gt;fdt-&gt;fd[]: fd[0], fd[1], fd[2] → file_tty (/dev/pts/0)</span><br><span dir="ltr">fd[3] → NULL</span>, <span dir="ltr">fd[4] → NULL</span></td></tr>
+        <tr><td><span dir="ltr">GLOBAL KERNEL RAM</span></td><td><strong>טבלת הקבצים הפתוחים:</strong> <span dir="ltr">file_tty (f_count = 3)</span>, ועדיין אין רשומות למקור או ליעד.<br><strong>מטמון ה-<span dir="ltr">inodes</span>:</strong> <span dir="ltr">#655415 ("ex1")</span> ו-<span dir="ltr">#655422 ("my_cp_prog")</span>. <span dir="ltr">Inode #655420</span> לא בזיכרון.<br><strong>מטמון הדפים:</strong> אין דפים של <span dir="ltr">#655420</span>.</td></tr>
+        <tr><td><span dir="ltr">NVM</span> (<span dir="ltr">EXT4 SSD</span>)</td><td>התיקייה <span dir="ltr">ex1</span> (<span dir="ltr">Ino #655415</span>), בלוק <span dir="ltr">#2621440</span>, מחזיקה את <span dir="ltr">source_data_file (#655420)</span>, <span dir="ltr">my_cp_prog.c (#655421)</span> ו-<span dir="ltr">my_cp_prog (#655422)</span>.<br><span dir="ltr">Inode #655420</span>: <span dir="ltr">size=100</span>, בלוק <span dir="ltr">#2621450</span>.<br><span dir="ltr">Inode #655423: FREE (0)</span>.</td></tr>
+      </tbody>
+    </table>
+    <p>
+      שלושה פרטים שחשוב לשים לב אליהם. ראשית, שני המתארים הפנויים הראשונים הם 3 ו-4, ולכן כך ימוספרו שני הקבצים (<a href="15-kernel-memory-structures.html">הכלל של המתאר הפנוי הנמוך ביותר</a>).
+      שנית, <span dir="ltr">inode #655423</span> מסומן כפנוי: זה ה-<span dir="ltr">inode</span> שיוקצה לקובץ היעד בצעד 2.
+      ושלישית, ה-<span dir="ltr">inode</span> של המקור עדיין לא בזיכרון, ולכן גם אין שום דף שלו במטמון הדפים.
+    </p>
+    <aside class="callout callout-note">
+      <p>בהרצאה 4 (עמ׳ 7) טבלת הקבצים הפתוחים "מחזיקה רשומות של המסוף עבור 0, 1, 2" (<span dir="ltr">Holds terminal entries for 0, 1, 2</span>). בהרצאה 5 (עמ׳ 5–6) המתארים <span dir="ltr">fd[0..2]</span> מוצגים כ-<span dir="ltr">struct file*</span> של <span dir="ltr">stdin</span>, <span dir="ltr">stdout</span> ו-<span dir="ltr">stderr</span> (כפי ש<a href="15-kernel-memory-structures.html">פרק 15</a> מלמד), ושקף 12 מציג אותם כרשומה אחת, <span dir="ltr">file_tty</span>, עם <span dir="ltr">f_count = 3</span>. ההבדל: "רשומות" ברבים בהרצאה 4, מול רשומה אחת משותפת לשלושה מתארים בשקף 12. השקפים אינם מסבירים אותו, וגם לא למה דווקא <span dir="ltr">#655415</span> ו-<span dir="ltr">#655422</span> כבר נמצאים במטמון ה-<span dir="ltr">inodes</span>.</p>
+    </aside>
+    <aside class="callout callout-key">
+      <p>צעד 0: <span dir="ltr">fd[0..2] → file_tty</span> (<span dir="ltr">f_count = 3</span>), <span dir="ltr">fd[3]</span> ו-<span dir="ltr">fd[4]</span> ריקים, הקובץ <span dir="ltr">#655420</span> לא בזיכרון, ו-<span dir="ltr">inode #655423</span> פנוי בדיסק.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 5–6, 12; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 7</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. צעד 1: open("source_data_file", O_RDONLY) מחזירה 3</h2>
+<pre><code>fd_src = open("source_data_file", O_RDONLY);</code></pre>
+    <p>
+      ספריית <span class="term" data-term="glibc"><span dir="ltr">glibc</span></span> מעבירה ל-<span dir="ltr">kernel</span> את הקריאה <span dir="ltr">openat(AT_FDCWD, "source_data_file", O_RDONLY)</span>, והערך המוחזר הוא <span dir="ltr">fd_src = 3</span>.
+      מה שקורה בארבעת האזורים:
+    </p>
+    <table>
+      <thead><tr><th>אזור</th><th>מה קרה</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">PER-TASK RAM</span></td><td>החיפוש התחיל ב-<span dir="ltr">fs-&gt;pwd</span> (<span dir="ltr">Inode #655415</span>).<br>בדיקת הרשאות (<span class="term" data-term="dac"><span dir="ltr">DAC</span></span>): <span dir="ltr">euid(1000) == i_uid(1000)</span> ו-<span dir="ltr">mode 0644</span> מתיר קריאה ✓.<br><span dir="ltr">fd[0..2] → file_tty</span>, <strong><span dir="ltr">fd[3] → file_src</span> [חדש]</strong>, <span dir="ltr">fd[4] → NULL</span>.</td></tr>
+        <tr><td><span dir="ltr">GLOBAL KERNEL RAM</span></td><td><strong>טבלת הקבצים הפתוחים [חדש]:</strong> <span dir="ltr">file_src (struct file)</span> עם <span dir="ltr">f_inode → Inode #655420</span>, <span dir="ltr">f_flags = O_RDONLY</span>, <span dir="ltr">f_pos = 0</span>, <span dir="ltr">f_count = 1</span>.<br><strong>מטמון ה-<span dir="ltr">inodes</span> [חדש]:</strong> <span dir="ltr">Inode #655420</span> נטען מהדיסק (<span dir="ltr">i_size=100</span>, <span dir="ltr">i_count=1</span>).<br><strong>מטמון ה-<span class="term" data-term="dentry"><span dir="ltr">dentries</span></span>:</strong> הרשומה <span dir="ltr">"source_data_file"</span>.</td></tr>
+        <tr><td><span dir="ltr">NVM</span></td><td>נקרא בלוק <span dir="ltr">#2621440</span> (התיקייה <span dir="ltr">ex1</span>) כדי למצוא את <span dir="ltr">"source_data_file"</span> ← <span dir="ltr">Inode #655420</span>.<br>נקרא <span dir="ltr">Inode #655420</span> מטבלת ה-<span dir="ltr">inodes</span>.<br><strong>בלוק הנתונים <span dir="ltr">#2621450</span> עדיין לא נקרא</strong>: הקריאה שלו נדחית עד ה-<span dir="ltr">read()</span> הראשונה.</td></tr>
+      </tbody>
+    </table>
+    <p>
+      מה מבדיל את הצעד הזה מצעד 2: כאן הדיסק רק <em>נקרא</em>, פעמיים, ושום דבר בו לא משתנה. ה-<span dir="ltr">open</span> הזו קראה את בלוק התיקייה כדי למצוא את השם, וקראה את ה-<span dir="ltr">inode</span>, אבל לא נגעה בתוכן הקובץ.
+      התוכן יגיע לזיכרון רק כשמישהו יבקש אותו.
+    </p>
+    <aside class="callout callout-key">
+      <p>אחרי <span dir="ltr">open</span> של קובץ קיים: <span dir="ltr">fd 3 → file_src → Inode #655420</span>, עם <span dir="ltr">f_pos = 0</span> ו-<span dir="ltr">f_count = 1</span>. נקראו מהדיסק בלוק התיקייה וה-<span dir="ltr">inode</span> בלבד; בלוק הנתונים <span dir="ltr">#2621450</span> לא.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 11, 13</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. צעד 2: open עם O_CREAT | O_TRUNC יוצרת קובץ חדש ומחזירה 4</h2>
+<pre><code>fd_dst = open("dest_data_file", O_WRONLY | O_CREAT | O_TRUNC, 0644);</code></pre>
+    <p>
+      הקובץ <span dir="ltr">dest_data_file</span> לא קיים, ולכן <span dir="ltr">O_CREAT</span> גורמת ל-<span dir="ltr">kernel</span> ליצור אותו. זה ההבדל המרכזי מצעד 1: כאן הדיסק <em>משתנה</em>.
+      הדגל <span dir="ltr">O_CREAT</span> מבקש את היצירה, והביטים <span dir="ltr">0644</span> הם ההרשאות של הקובץ החדש.
+      לפני שהוא נוצר, נבדקת הרשאת כתיבה על התיקייה שמכילה אותו, <span dir="ltr">ex1</span> (<span dir="ltr">#655415</span>), ובשקף היא עוברת ✓.
+    </p>
+    <p>ארבעת השינויים בדיסק (<span dir="ltr">EXT4 + jbd2</span>), לפי השקף:</p>
+    <ol>
+      <li><strong><span class="term" data-term="bitmap">מפת הביטים</span> של ה-<span dir="ltr">inodes</span>:</strong> ביט <span dir="ltr">#655423</span> משתנה מ-0 ל-1. זה ה-<span dir="ltr">inode</span> שבצעד 0 סומן כפנוי.</li>
+      <li><strong><span class="term" data-term="inode-table">טבלת ה-<span dir="ltr">inodes</span></span>:</strong> <span dir="ltr">Inode #655423</span> מאותחל, עם <span dir="ltr">i_size=0</span> ו-0 בלוקי נתונים.</li>
+      <li><strong>בלוק התיקייה <span dir="ltr">ex1</span> (<span dir="ltr">#2621440</span>):</strong> נוספת <span class="term" data-term="directory-entry">רשומת תיקייה</span> (<span dir="ltr">dir_entry_2</span>) שממפה את <span dir="ltr">"dest_data_file"</span> ל-<span dir="ltr">#655423</span>.</li>
+      <li><strong>היומן:</strong> השינויים נרשמים ב-<span class="term" data-term="journaling">יומן <span dir="ltr">jbd2</span></span>.</li>
+    </ol>
+    <p>ובזיכרון נוצרים שני דברים חדשים, ובטבלת המתארים נתפס מקום חדש:</p>
+    <table>
+      <thead><tr><th>אזור</th><th>מה קרה</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">PER-TASK RAM</span></td><td><span dir="ltr">fd[0..2] → file_tty</span>, <span dir="ltr">fd[3] → file_src</span>, <strong><span dir="ltr">fd[4] → file_dst</span> [חדש]</strong>, <span dir="ltr">fd[5] → NULL</span>.</td></tr>
+        <tr><td><span dir="ltr">GLOBAL KERNEL RAM</span></td><td><strong>טבלת הקבצים הפתוחים [חדש]:</strong> <span dir="ltr">file_dst (struct file)</span> עם <span dir="ltr">f_inode → Inode #655423</span>, <span dir="ltr">f_flags = O_WRONLY</span>, <span dir="ltr">f_pos = 0</span>, <span dir="ltr">f_count = 1</span>.<br><strong>מטמון ה-<span dir="ltr">inodes</span> [חדש]:</strong> <span dir="ltr">Inode #655423</span> עם <span dir="ltr">i_size = 0</span> ו-<span dir="ltr">i_mode = 0100644</span>.</td></tr>
+        <tr><td><span dir="ltr">USER SPACE</span></td><td><span dir="ltr">fd_src = 3</span>, <span dir="ltr">fd_dst = 4</span> (המקום הפנוי הנמוך ביותר אחרי 0, 1, 2 ו-3).</td></tr>
+      </tbody>
+    </table>
+    <p>
+      שימו לב שבזיכרון <span dir="ltr">i_size</span> של הקובץ החדש הוא 0, ובדיסק ה-<span dir="ltr">inode</span> החדש כולל 0 בלוקי נתונים: הקובץ קיים בתיקייה וריק.
+      עד כאן לא הוקצה לו שום בלוק נתונים.
+    </p>
+    <aside class="callout callout-note">
+      <p>השקף מציג <span dir="ltr">f_flags = O_WRONLY</span> בלבד עבור <span dir="ltr">file_dst</span>, בלי <span dir="ltr">O_CREAT</span> ו-<span dir="ltr">O_TRUNC</span>. השקף אינו מסביר את זה, וגם לא את הערך <span dir="ltr">0100644</span> של <span dir="ltr">i_mode</span>, ולכן הם מצוטטים כאן כפי שהם.</p>
+    </aside>
+    <aside class="callout callout-key">
+      <p><span dir="ltr">open</span> עם <span dir="ltr">O_CREAT</span> על קובץ שלא קיים: ארבעה שינויים בדיסק (מפת ביטים, טבלת <span dir="ltr">inodes</span>, רשומת תיקייה ויומן), <span dir="ltr">struct file</span> חדש ו-<span dir="ltr">inode</span> חדש בזיכרון, ו-<span dir="ltr">fd 4</span>. הקובץ נוצר ריק.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 11, 14</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. צעד 3: read(3, buf, 64) מחזירה 64, ומפספסת במטמון הדפים</h2>
+<pre><code>bytes_read = read(3, buf, 64);</code></pre>
+    <p>
+      זו הפעם הראשונה שמישהו מבקש תוכן של <span dir="ltr">source_data_file</span>. אין עדיין אף דף שלו במטמון הדפים (צעד 0), ולכן זו
+      <span class="term" data-term="page-cache-miss">החטאה במטמון הדפים</span> (<span dir="ltr">Page Cache Miss</span>): ה-<span dir="ltr">kernel</span> חייב להביא את הנתונים מהדיסק לפני שיחזיר תשובה.
+    </p>
+    <table>
+      <thead><tr><th>אזור</th><th>מה קרה</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">PER-TASK RAM</span></td><td>ה-<span dir="ltr">kernel</span> ניגש ל-<span dir="ltr">fd[3]</span> ועוקב אחרי המצביע אל <span dir="ltr">file_src</span>. הוא בודק ש-<span dir="ltr">f_mode</span> כולל <span dir="ltr">FMODE_READ</span> ✓. מצביעי הטבלה לא השתנו.</td></tr>
+        <tr><td><span dir="ltr">NVM</span></td><td><span dir="ltr">NVMe DMA Read</span>: בלוק לוגי <span dir="ltr">#2621450</span> (4,096 בתים) נקרא מה-<span dir="ltr">SSD</span> אל מטמון הדפים.</td></tr>
+        <tr><td><span dir="ltr">GLOBAL KERNEL RAM</span></td><td><strong>מטמון הדפים של <span dir="ltr">#655420</span>:</strong> דף 0 הוקצה בזיכרון ונמלא ב-<span dir="ltr">4KB</span> מה-<span dir="ltr">SSD</span>. הבתים <span dir="ltr">[0..63]</span> הועתקו ל-<span dir="ltr">buf</span> דרך <span class="term" data-term="copy-to-user"><span dir="ltr">copy_to_user()</span></span>.<br><strong>טבלת הקבצים הפתוחים:</strong> <span dir="ltr">file_src.f_pos: 0 → 64</span>. ו-<span dir="ltr">file_dst.f_pos</span> עדיין 0.</td></tr>
+        <tr><td><span dir="ltr">USER SPACE</span></td><td><span dir="ltr">bytes_read = 64</span>, ו-<span dir="ltr">buf[0..63]</span> מחזיק את הבתים 0..63 של הקובץ.</td></tr>
+      </tbody>
+    </table>
+    <p>
+      הנקודה החשובה: התוכנית ביקשה 64 בתים, אבל מהדיסק הובא בלוק שלם של 4,096 בתים, כי זה גודל היחידה שה-<span dir="ltr">kernel</span> קורא מהדיסק (בלוק לוגי של <span dir="ltr">4KB</span>, כמו ב<a href="06-ext4-layout.html">פרק על <span dir="ltr">EXT4</span></a>).
+      בקובץ של 100 בתים כל התוכן נמצא בבלוק הזה, ולכן אחרי הקריאה הראשונה כל 100 הבתים כבר בזיכרון. הקריאה הבאה לא תצטרך את הדיסק.
+    </p>
+    <aside class="callout callout-note">
+      <p>השקף מכנה את התועלת הזו <span class="term" data-term="read-ahead"><span dir="ltr">Read-Ahead Benefit</span></span> ומסביר אותה במשפט אחד: כל 100 הבתים של הקובץ נמצאים עכשיו במטמון הדפים, לקריאות הבאות. השקף אינו מתאר מנגנון נפרד של קריאה מוקדמת, ולכן כאן מוצג רק מה שהוא כותב.</p>
+    </aside>
+    <aside class="callout callout-key">
+      <p>קריאה ראשונה = החטאה: בלוק של 4,096 בתים עולה מהדיסק למטמון הדפים, 64 בתים מועתקים ל-<span dir="ltr">buf</span>, ו-<span dir="ltr">f_pos</span> של המקור עובר ל-64. הקובץ כולו (100 בתים) כבר במטמון.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 4, 8, 12, 15</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. צעד 4: write(4, buf, 64) מחזירה 64, ועדיין לא כותבת לדיסק</h2>
+<pre><code>write(4, buf, 64);</code></pre>
+    <p>
+      הכתיבה נכנסת למטמון הדפים של הקובץ <em>החדש</em>, <span dir="ltr">#655423</span>, ולא לדיסק:
+    </p>
+    <table>
+      <thead><tr><th>אזור</th><th>מה קרה</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">PER-TASK RAM</span></td><td>ה-<span dir="ltr">kernel</span> ניגש ל-<span dir="ltr">fd[4]</span> ועוקב אחרי המצביע אל <span dir="ltr">file_dst</span>. הוא בודק ש-<span dir="ltr">f_mode</span> כולל <span dir="ltr">FMODE_WRITE</span> ✓.</td></tr>
+        <tr><td><span dir="ltr">GLOBAL KERNEL RAM</span></td><td><strong>מטמון הדפים של <span dir="ltr">#655423</span> [חדש]:</strong> דף 0 הוקצה בזיכרון. <span dir="ltr">copy_from_user()</span> (הכיוון ההפוך מ-<span dir="ltr">copy_to_user</span>) כתבה 64 בתים באופסט 0, והדף סומן <span dir="ltr">PG_dirty</span>.<br><strong>טבלת הקבצים הפתוחים:</strong> <span dir="ltr">file_dst.f_pos: 0 → 64</span>.<br><strong><span dir="ltr">Inode #655423</span>:</strong> <span dir="ltr">i_size: 0 → 64</span>.</td></tr>
+        <tr><td><span dir="ltr">NVM</span></td><td><span class="term" data-term="delayed-allocation">הקצאה נדחית</span> (<span dir="ltr">Delayed Allocation, delalloc</span>): <span dir="ltr">EXT4</span> משריין בזיכרון בלוק לוגי אחד (בלוק <span dir="ltr">#2621451</span>) לקובץ, בלי כתיבה ל-<span dir="ltr">SSD</span>; הנתונים עצמם נמצאים בינתיים בדף המלוכלך.<br>הדף המלוכלך (<span class="term" data-term="dirty-page"><span dir="ltr">dirty page</span></span>) ייכתב לבלוק <span dir="ltr">#2621451</span> בזמן <span class="term" data-term="writeback"><span dir="ltr">writeback</span></span> או <span dir="ltr">fsync()</span>.</td></tr>
+        <tr><td><span dir="ltr">USER SPACE</span></td><td><span dir="ltr">write</span> מחזירה 64, והלולאה ממשיכה לסבב 2.</td></tr>
+      </tbody>
+    </table>
+    <p>
+      ההבדל מהקריאה בצעד 3 בולט. הקריאה חייבת להביא את הנתונים לפני שהיא חוזרת, ולכן היא הגיעה לדיסק.
+      הכתיבה, לעומת זאת, חוזרת ברגע שהבתים הועתקו לדף בזיכרון. הדף מסומן כמלוכלך: הוא שונה בזיכרון ועוד לא נכתב לדיסק, והבלוק ששוריין לו עדיין לא נכתב אליו דבר.
+      שתי עובדות נוספות: <span dir="ltr">i_size</span> של הקובץ החדש כבר גדל ל-64 (קריאה, לעומת זאת, לא משנה אותו, לפי <span dir="ltr">lecture-04.pdf</span> עמ׳ 11), ו-<span dir="ltr">f_pos</span> של היעד זז, אבל <span dir="ltr">f_pos</span> של המקור נשאר 64 במקומו (עמ׳ 15, 17).
+    </p>
+    <aside class="callout callout-key">
+      <p><span dir="ltr">write</span> מחזירה 64 כשהבתים נמצאים בדף מלוכלך במטמון הדפים. בלוק <span dir="ltr">#2621451</span> שוריין בזיכרון, והכתיבה לדיסק נדחית ל-<span dir="ltr">writeback</span> או ל-<span dir="ltr">fsync()</span>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 15–17; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 11</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. צעד 5: קריאה קצרה של 36 בתים, והכתיבה של בדיוק 36</h2>
+<pre><code>bytes_read = read(3, buf, 64);   // returns 36
+write(4, buf, 36);               // writes exactly 36 bytes</code></pre>
+    <p>
+      בסבב 2 נשארו בקובץ רק 36 בתים (100 − 64 = 36), ולכן <span dir="ltr">read</span> מחזירה 36 במקום 64. זו
+      <span class="term" data-term="short-read">קריאה קצרה</span> (<span dir="ltr">short read</span>): פחות בתים ממה שהתבקש, כי אין יותר.
+      והפעם הדף של המקור כבר במטמון: זו <span class="term" data-term="page-cache-hit">פגיעה במטמון הדפים</span> (<span dir="ltr">Page Cache Hit</span>).
+    </p>
+    <table>
+      <thead><tr><th>אזור</th><th>מה קרה</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">USER SPACE</span></td><td>1) <span dir="ltr">read(3, buf, 64)</span> מחזירה 36 (קריאה קצרה, כי נשארו רק 36 בתים).<br>2) <span dir="ltr">write(4, buf, 36)</span> כותבת בדיוק 36 בתים, לא 64.</td></tr>
+        <tr><td><span dir="ltr">GLOBAL KERNEL RAM</span></td><td><strong>פגיעה בדף של <span dir="ltr">#655420</span>:</strong> הבתים <span dir="ltr">[64..99]</span> הועתקו מדף 0 שבזיכרון (0 קריאות מה-<span dir="ltr">SSD</span>). <span dir="ltr">file_src.f_pos: 64 → 100</span>.<br><strong>מטמון הדפים של <span dir="ltr">#655423</span>:</strong> הבתים <span dir="ltr">[64..99]</span> נכתבו. <span dir="ltr">file_dst.f_pos: 64 → 100</span>. <span dir="ltr">Inode #655423.i_size → 100</span>.</td></tr>
+        <tr><td><span dir="ltr">NVM</span></td><td>אפס קלט/פלט לדיסק בסבב 2. דף 0 של המקור ודף 0 של היעד נענו במהירות הזיכרון (<span dir="ltr">DDR5</span>) דרך מטמון הדפים.</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-exam">
+      <p>השקף מדגיש ב"שיעור C מכריע" (<span dir="ltr">Crucial C Lesson</span>): תמיד להעביר ל-<span dir="ltr">write()</span> את <span dir="ltr">bytes_read</span> (כאן 36), ולעולם לא את <span dir="ltr">BUF_SIZE</span> (64), כדי לא לכתוב 28 בתים ישנים (<span dir="ltr">stale</span>).</p>
+    </aside>
+    <p>
+      למה זה מכריע: <span dir="ltr">read</span> ממלאת מ-<span dir="ltr">buf</span> רק את מספר הבתים שהחזירה, כלומר 36. שאר 28 הבתים של <span dir="ltr">buf</span> (64 − 36 = 28) נשארו מהסבב הקודם.
+      <span dir="ltr">write(fd_dst, buf, BUF_SIZE)</span> הייתה כותבת את כולם לקובץ היעד.
+    </p>
+    <p><strong>תרגיל:</strong> בהנחה שהשורה בלולאה הייתה <span dir="ltr">write(fd_dst, buf, BUF_SIZE)</span>. מה הגודל של קובץ היעד בסוף, ומה ערך <span dir="ltr">f_pos</span> של היעד אחרי סבב 2?</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong> הכללים: <span dir="ltr">write</span> מקדמת את <span dir="ltr">f_pos</span> ומעדכנת את <span dir="ltr">i_size</span> לפי מספר הבתים שנכתבו (עמ׳ 16), ו-28 הבתים הישנים הם מה שהשקף מזהיר מפניו (עמ׳ 17).</div>
+        <div class="reveal-step"><strong>סבב 1:</strong> לא משתנה, <span dir="ltr">write</span> כותבת 64 בתים. <span dir="ltr">f_pos = 64</span>, <span dir="ltr">i_size = 64</span>.</div>
+        <div class="reveal-step"><strong>סבב 2:</strong> <span dir="ltr">read</span> עדיין מחזירה 36, אבל <span dir="ltr">write</span> כותבת 64. <span dir="ltr">f_pos</span> של היעד: 64 + 64 = <strong>128</strong>, ו-<span dir="ltr">i_size</span> גם הוא 128.</div>
+        <div class="reveal-step"><strong>התוצאה:</strong> קובץ יעד של 128 בתים במקום 100. 128 − 100 = 28: בדיוק 28 הבתים הישנים שהשקף מזהיר מהם.</div>
+        <div class="reveal-step"><strong>הקריאה השלישית:</strong> לא מושפעת. <span dir="ltr">f_pos</span> של המקור נשאר 100, ו-<span dir="ltr">read</span> מחזירה 0 כרגיל. הטעות נמצאת רק בגודל של היעד.</div>
+      </div>
+    </div>
+    <aside class="callout callout-key">
+      <p>סבב 2: <span dir="ltr">read</span> מחזירה 36 מהזיכרון בלבד, ללא דיסק. <span dir="ltr">write</span> חייבת לקבל את <span dir="ltr">bytes_read</span>. בסוף שני ערכי <span dir="ltr">f_pos</span> הם 100, ו-<span dir="ltr">i_size</span> של היעד הוא 100.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 16–17</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. צעד 6: סוף הקובץ הוא תנאי, לא בית ששמור בדיסק</h2>
+<pre><code>bytes_read = read(3, buf, 64);   // returns 0</code></pre>
+    <p>
+      הקריאה השלישית מחזירה 0. מה שה-<span dir="ltr">kernel</span> עושה הוא השוואה בין שני מספרים:
+    </p>
+    <table>
+      <thead><tr><th>מה נבדק</th><th>הערך</th><th>איפה הוא שמור</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">file_src.f_pos</td><td dir="ltr">100</td><td>הרשומה בטבלת הקבצים הפתוחים</td></tr>
+        <tr><td dir="ltr">Inode #655420.i_size</td><td dir="ltr">100</td><td>ה-<span dir="ltr">inode</span> במטמון ה-<span dir="ltr">inodes</span></td></tr>
+      </tbody>
+    </table>
+    <p>
+      התוצאה: 0 בתים זמינים, ולכן <span dir="ltr">bytes_read = 0</span>, התנאי <span dir="ltr">0 &gt; 0</span> שקרי והלולאה יוצאת בנקיות.
+      השקף מדגיש: <span class="term" data-term="eof"><span dir="ltr">EOF</span></span> <em>אינו</em> בית מיוחד ששמור בדיסק. זה תנאי שה-<span dir="ltr">kernel</span> מזהה כש-<span dir="ltr">f_pos &gt;= inode-&gt;i_size</span>.
+      ההשוואה מחברת שני חלקים שהוסברו בנפרד: המיקום הנוכחי שייך לפתיחה (<span dir="ltr">f_pos</span> ברשומה), והגודל שייך לקובץ (<span dir="ltr">i_size</span> ב-<span dir="ltr">inode</span>).
+    </p>
+    <ul>
+      <li><strong>אין גישה לדיסק</strong> בצעד הזה, כי ההשוואה נעשית כולה בזיכרון.</li>
+      <li><strong>המצב לא משתנה:</strong> <span dir="ltr">file_src.f_pos = 100</span>, <span dir="ltr">file_dst.f_pos = 100</span>, <span dir="ltr">Inode #655423.i_size = 100</span>.</li>
+      <li><strong>הצעד הבא</strong> ב-<span dir="ltr">main()</span>: <span dir="ltr">close(fd_src)</span> ו-<span dir="ltr">close(fd_dst)</span>.</li>
+    </ul>
+    <p><strong>תרגיל:</strong> קובץ מקור של 130 בתים, אותו חוצץ של 64. כמה קריאות <span dir="ltr">read</span> יהיו, מה כל אחת מחזירה, ומה <span dir="ltr">f_pos</span> של המקור אחרי כל אחת? כמה קריאות <span dir="ltr">write</span> ובאילו גדלים?</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong> הכלל: <span dir="ltr">read</span> מחזירה עד 64 בתים ומקדמת את <span dir="ltr">f_pos</span>; כש-<span dir="ltr">f_pos &gt;= i_size</span> היא מחזירה 0.</div>
+        <div class="reveal-step"><strong>קריאה 1:</strong> מחזירה 64, <span dir="ltr">f_pos</span> = 64.</div>
+        <div class="reveal-step"><strong>קריאה 2:</strong> מחזירה 64, <span dir="ltr">f_pos</span> = 128.</div>
+        <div class="reveal-step"><strong>קריאה 3:</strong> נשארו 130 − 128 = 2 בתים. היא מחזירה 2 (קריאה קצרה), <span dir="ltr">f_pos</span> = 130.</div>
+        <div class="reveal-step"><strong>קריאה 4:</strong> <span dir="ltr">f_pos</span> = 130 ו-<span dir="ltr">i_size</span> = 130, לכן 130 &gt;= 130 מחזירה 0, וזה סוף הקובץ.</div>
+        <div class="reveal-step"><strong>כתיבות:</strong> שלוש, בגדלים 64, 64 ו-2. הסכום 64 + 64 + 2 = 130, בדיוק הגודל של המקור. הקריאה הרביעית לא גורמת לכתיבה.</div>
+      </div>
+    </div>
+    <aside class="callout callout-key">
+      <p>סוף הקובץ = <span dir="ltr">f_pos &gt;= i_size</span>, והתוצאה היא <span dir="ltr">read</span> שמחזירה 0. שום בית מיוחד לא נשמר בדיסק, ושום גישה לדיסק לא נדרשת כדי לגלות את הסוף.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 11, 18</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. צעד 7: close(3) ו-close(4), ומה שהשקף מציג בדיסק</h2>
+<pre><code>close(3);   // returns 0
+close(4);   // returns 0
+return 0;</code></pre>
+    <table>
+      <thead><tr><th>אזור</th><th>מה קרה</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">PER-TASK RAM</span></td><td><span dir="ltr">fd[0..2] → file_tty</span>, <span dir="ltr">fd[3] → NULL</span> [נוקה], <span dir="ltr">fd[4] → NULL</span> [נוקה].<br>הביטים 3 ו-4 במפת <span dir="ltr">open_fds</span> חזרו ל-0.</td></tr>
+        <tr><td><span dir="ltr">GLOBAL KERNEL RAM</span> [שוחרר]</td><td><span dir="ltr">file_src.f_count: 1 → 0</span> ו-<span dir="ltr">file_dst.f_count: 1 → 0</span>. שתי הרשומות שוחררו חזרה ל-<span dir="ltr">filp_cachep</span>.<br>שני ה-<span dir="ltr">inodes</span> (<span dir="ltr">#655420</span> ו-<span dir="ltr">#655423</span>) ומטמון הדפים שלהם נשארים בזיכרון לשימוש חוזר מהיר.</td></tr>
+        <tr><td><span dir="ltr">NVM</span> [נכתב]</td><td><span dir="ltr">Writeback</span> מוריד לדיסק:<br>1. בלוק נתונים <span dir="ltr">#2621451</span>: נכתבו אליו 100 הבתים של <span dir="ltr">dest_data_file</span>.<br>2. <span dir="ltr">Inode #655423</span> מתעדכן: <span dir="ltr">i_size=100</span>, ו-<span dir="ltr">Extent → Block #2621451</span>.<br>3. העדכון נרשם (<span dir="ltr">Committed</span>) ביומן <span dir="ltr">jbd2</span>.</td></tr>
+        <tr><td><span dir="ltr">USER SPACE</span></td><td>המתארים 3 ו-4 כבר לא תקפים ב-<span dir="ltr">PID 4120</span>: קריאה נוספת, <span dir="ltr">read(3)</span>, תחזיר <span dir="ltr">-1</span> עם <span class="term" data-term="errno"><span dir="ltr">errno=EBADF</span></span>.</td></tr>
+      </tbody>
+    </table>
+    <p>
+      שלושה דברים קורים כאן. הרשומות בטבלת הקבצים הפתוחים משתחררות כי המונה הגיע ל-0, בדיוק כמו ב<a href="10-open-file-tables.html">צעד 4 בפרק 10</a>.
+      הבלוק <span dir="ltr">#2621451</span>, שבצעד 4 רק שוריין בזיכרון, מקבל לראשונה תוכן בדיסק: 100 הבתים של הקובץ החדש.
+      וה-<span dir="ltr">inode</span> בדיסק, שנוצר בצעד 2 עם <span dir="ltr">i_size=0</span> ובלי בלוקי נתונים, מתעדכן לגודל 100 ולמצביע אל הבלוק.
+    </p>
+    <aside class="callout callout-note">
+      <p>בפרק 10 נכתב ש-<span dir="ltr">struct file</span> משתחרר ל"מקצה ה-<span dir="ltr">slab</span> של ה-<span dir="ltr">kernel</span>". בהרצאה 5 מופיע השם <span dir="ltr">filp_cachep</span>, שהוא ה-<span dir="ltr">slab cache</span> שממנו מוקצה <span dir="ltr">struct file</span> (עמ׳ 5 ו-7). אלה שני ניסוחים של אותו שחרור.</p>
+    </aside>
+    <aside class="callout callout-note">
+      <p>השקף מציג את הכתיבה לדיסק תחת צעד 7 (<span dir="ltr">close</span>), ושקף 8 כותב שחוטי <span dir="ltr">writeback</span> של ה-<span dir="ltr">kernel</span> מרוקנים דפים מלוכלכים באופן אסינכרוני. שקף 16 מציין "<span dir="ltr">writeback</span> או <span dir="ltr">fsync()</span>". השקפים אינם קובעים מתי בדיוק מתבצעת הכתיבה ביחס ל-<span dir="ltr">close</span>, ולכן הפרק לא קובע זאת.</p>
+    </aside>
+    <aside class="callout callout-key">
+      <p>אחרי שני ה-<span dir="ltr">close</span>: המתארים 3 ו-4 פנויים, שתי רשומות <span dir="ltr">struct file</span> שוחררו, ה-<span dir="ltr">inodes</span> והדפים נשארים במטמון, ובדיסק מוצגים בצעד הזה בלוק הנתונים <span dir="ltr">#2621451</span> (100 בתים), עדכון ה-<span dir="ltr">inode #655423</span> ורישום ביומן.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 5, 7, 8, 16, 19; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 10</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>12. כל הרצף בטבלה אחת</h2>
+    <p>מה השתנה אחרי כל צעד, בשמונת הצעדים (0–7) של ההרצאה:</p>
+    <table>
+      <thead><tr><th>צעד</th><th>טבלת ה-FD</th><th><span dir="ltr">f_pos</span> (מקור / יעד)</th><th><span dir="ltr">i_size</span> של היעד</th><th>מטמון הדפים</th><th>דיסק</th></tr></thead>
+      <tbody>
+        <tr><td>0. התחלה</td><td>0–2 על <span dir="ltr">file_tty</span>; 3, 4 פנויים</td><td>אין רשומות</td><td><span dir="ltr">inode #655423</span> פנוי</td><td>אין דפים של <span dir="ltr">#655420</span></td><td><span dir="ltr">inode #655423</span> פנוי; בתיקייה <span dir="ltr">ex1</span> שלושה קבצים</td></tr>
+        <tr><td>1. <span dir="ltr">open</span> של המקור</td><td><span dir="ltr">fd 3 → file_src</span></td><td>0 / אין</td><td>אין</td><td>אין</td><td>נקראו בלוק התיקייה ו-<span dir="ltr">inode #655420</span>; הנתונים לא</td></tr>
+        <tr><td>2. <span dir="ltr">open</span> של היעד</td><td><span dir="ltr">fd 4 → file_dst</span></td><td>0 / 0</td><td>0</td><td>אין</td><td>4 שינויים: מפת ביטים, <span dir="ltr">inode</span>, רשומת תיקייה, יומן</td></tr>
+        <tr><td>3. <span dir="ltr">read</span> ← 64</td><td>ללא שינוי</td><td>64 / 0</td><td>0</td><td>דף 0 של <span dir="ltr">#655420</span> (החטאה)</td><td>נקרא בלוק <span dir="ltr">#2621450</span> (4,096 בתים)</td></tr>
+        <tr><td>4. <span dir="ltr">write</span> ← 64</td><td>ללא שינוי</td><td>64 / 64</td><td>64</td><td>דף 0 של <span dir="ltr">#655423</span>, מלוכלך</td><td>בלוק <span dir="ltr">#2621451</span> שוריין בזיכרון; אין כתיבה</td></tr>
+        <tr><td>5. <span dir="ltr">read</span> ← 36, <span dir="ltr">write</span> ← 36</td><td>ללא שינוי</td><td>100 / 100</td><td>100</td><td>פגיעה; הבתים 64..99 נכתבו ליעד</td><td>אפס קלט/פלט</td></tr>
+        <tr><td>6. <span dir="ltr">read</span> ← 0</td><td>ללא שינוי</td><td>100 / 100</td><td>100</td><td>ללא שינוי</td><td>אין גישה</td></tr>
+        <tr><td>7. <span dir="ltr">close</span> × 2</td><td>3, 4 → <span dir="ltr">NULL</span></td><td>הרשומות שוחררו (<span dir="ltr">f_count</span> 1 → 0)</td><td>100 (בדיסק)</td><td>נשאר בזיכרון</td><td><span dir="ltr">Writeback</span>: בלוק <span dir="ltr">#2621451</span>, עדכון <span dir="ltr">inode</span>, <span dir="ltr">jbd2</span></td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>רק צעד 3 הביא מהדיסק את תוכן קובץ המקור (צעד 1 קרא רק את בלוק התיקייה ואת ה-<span dir="ltr">inode</span>). הכתיבות מופיעות בדיסק רק בצעד 7, וה-<span dir="ltr">open</span> של היעד היא הצעד היחיד שמשנה את הדיסק לפני כן.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 12–19</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>13. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">קובץ המקור הוא בגודל 200 בתים, <span dir="ltr">BUF_SIZE</span> עדיין 64, והלולאה זהה. מה ירוץ?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="קריאה קצרה (כאן 8 בתים) לא עוצרת את הלולאה. התנאי הוא bytes_read &gt; 0, ו-8 גדול מ-0, ולכן write רצה ועוד קריאה אחת, שמחזירה 0.">4 קריאות: 64, 64, 64, 8. הקריאה הקצרה מסיימת את הלולאה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. 3 × 64 = 192, ונשארים 200 − 192 = 8 בתים, שהם הקריאה הקצרה הרביעית. רק הקריאה החמישית, שבה f_pos = 200 = i_size, מחזירה 0 והלולאה נגמרת.">5 קריאות: 64, 64, 64, 8, 0. הלולאה נעצרת רק כש-<span dir="ltr">read</span> מחזירה 0</button></li>
+        <li><button data-feedback="200 לא מתחלק ב-64, אבל השארית לא הולכת לאיבוד: היא חוזרת כקריאה קצרה, כמו 36 בדוגמה של 100 בתים.">4 קריאות: 64, 64, 64, 0, והשארית של 8 בתים אובדת</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">קובץ מקור של 150 בתים, <span dir="ltr">BUF_SIZE</span> = 64, והשורה בלולאה היא <span dir="ltr">write(fd_dst, buf, BUF_SIZE)</span>. כמה בתים ייכתבו ליעד בסך הכול, וכמה מהם ישנים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הקריאה האחרונה עם נתונים מחזירה רק 22 בתים (150 − 128), אבל write מקבלת 64, ולכן נכתבים יותר מ-150. ה-kernel לא מקצר את הכתיבה לפי גודל המקור.">150 בתים, כי ה-kernel כותב ליעד רק כמה שיש במקור</button></li>
+        <li><button data-feedback="כל קריאה עם נתונים מובילה לכתיבה אחת של 64, כולל הקריאה הקצרה. הקריאות עם נתונים הן שלוש (64, 64, 22), לא שתיים.">128 בתים: רק שתי הקריאות המלאות נכתבות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הקריאות מחזירות 64, 64, 22 ואז 0, ולכן יש שלוש כתיבות של 64: 3 × 64 = 192. 192 − 150 = 42 בתים ישנים, כלומר 64 − 22 בסוף החוצץ.">192 בתים, ו-42 מהם ישנים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">החשמל נופל אחרי צעד 5 (שני הסבבים עם נתונים), לפני ה-<span dir="ltr">close</span> וגם לפני ש-<span dir="ltr">writeback</span> כלשהו רץ. מה נמצא בדיסק בבלוק <span dir="ltr">#2621451</span>, ומה <span dir="ltr">i_size</span> של ה-<span dir="ltr">inode #655423</span> בדיסק?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ה-i_size של 100 קיים רק בזיכרון (במטמון ה-inodes). בדיסק ה-inode עודכן רק בצעד 7. ובלוק #2621451 רק שוריין בזיכרון ולא נכתב.">הבלוק מחזיק את 100 הבתים, ו-i_size בדיסק הוא 100</button></li>
+        <li><button data-feedback="הכתיבה לבלוק נדחית ל-writeback או fsync(), ולכן הבלוק לא מחזיק את הבתים. ו-i_size בדיסק עדיין כפי שנקבע ביצירה: 0.">הבלוק מחזיק את 100 הבתים, אבל i_size בדיסק עדיין 0</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ביצירה (צעד 2) ה-inode בדיסק הותחל עם i_size=0 ובלי בלוקי נתונים. צעדים 4 ו-5 שינו רק זיכרון: דף מלוכלך, i_size בזיכרון, ושריון הבלוק. העדכון בדיסק מופיע רק בצעד 7, ולכן הנתונים אבדו.">אין בבלוק נתונים של הקובץ, ו-<span dir="ltr">i_size</span> בדיסק עדיין 0</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">קובץ מקור של בדיוק 64 בתים, אותו חוצץ של 64. כמה קריאות <span dir="ltr">read</span> מבצעת התוכנית?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="אחרי הקריאה הראשונה התוכנית לא יודעת שהקובץ נגמר: התנאי בלולאה רואה 64, ולכן הלולאה ממשיכה. רק קריאה נוספת, שמחזירה 0, מסיימת אותה.">קריאה אחת, כי 64 בתים ממלאים את החוצץ בדיוק והקובץ נגמר</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הקריאה הראשונה מחזירה 64 ו-f_pos = 64. בקריאה השנייה f_pos = 64 ו-i_size = 64, אז f_pos &gt;= i_size ומוחזר 0: זה סוף הקובץ. אין כאן קריאה קצרה, כי 64 מתחלק בדיוק.">שתיים: 64, ואז 0</button></li>
+        <li><button data-feedback="קריאה קצרה מופיעה רק כשנשארו בין 1 ל-63 בתים, כמו 36 בדוגמה של 100 בתים. כאן אחרי הקריאה הראשונה לא נשארו בתים, ולכן אין קריאה קצרה.">שלוש, כמו בשקף, כי תמיד יש קריאה קצרה לפני הסוף</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בין סוף צעד 2 לתחילת צעד 7, אילו צעדים כותבים משהו ל-<span dir="ltr">SSD</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="צעדים 4 ו-5 כותבים לדפים במטמון הדפים. הדיסק לא נכתב: הבלוק רק שוריין, והדף ייכתב ב-writeback או ב-fsync().">צעדים 4 ו-5, כי אלה צעדי ה-write</button></li>
+        <li><button data-correct="true" data-feedback="נכון. צעד 3 רק קורא מהדיסק, צעד 4 מלכלך דף ומשריין בלוק, בצעד 5 אפס קלט/פלט, ובצעד 6 אין גישה לדיסק. הכתיבה לדיסק מופיעה רק בצעד 7.">אף צעד: צעד 3 רק קורא, צעדים 4 ו-5 עובדים בזיכרון, וצעד 6 לא ניגש לדיסק</button></li>
+        <li><button data-feedback="צעד 3 מביא בלוק מהדיסק אל הזיכרון, כלומר קורא. הוא לא כותב ל-SSD דבר.">צעד 3, כי הבאת בלוק של 4,096 בתים משנה את הדיסק</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">איציק מריץ את התוכנית מתיקייה אחרת, <span dir="ltr">/home/itzhak</span>, בעזרת הנתיב <span dir="ltr">SysProgramming/ex1/my_cp_prog</span>. הקבצים נשארו ב-<span dir="ltr">ex1</span>, ובתיקייה <span dir="ltr">/home/itzhak</span> אין קובץ בשם <span dir="ltr">source_data_file</span>. מה קורה לשורה <span dir="ltr">open("source_data_file", O_RDONLY)</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ה-kernel לא מחפש ליד קובץ הריצה. נתיב יחסי מתחיל ב-fs-&gt;pwd של התהליך, וה-pwd הוא התיקייה שבה ה-shell עמד בזמן ההרצה.">היא מצליחה: ה-<span dir="ltr">kernel</span> מחפש את הקובץ בתיקייה שבה נמצא <span dir="ltr">my_cp_prog</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. הנתיב אינו מתחיל ב-/, ולכן הפענוח מתחיל ב-fs-&gt;pwd, שהתהליך ירש מה-shell: כאן /home/itzhak. כשאין שם source_data_file, open מחזירה מספר שלילי והתוכנית חוזרת עם 1 לפני שהיא פותחת את קובץ היעד.">היא נכשלת: הפענוח מתחיל ב-<span dir="ltr">/home/itzhak</span>, ולא מוצא את הקובץ; התוכנית חוזרת עם 1 לפני שנוצר קובץ יעד</button></li>
+        <li><button data-feedback="נתיב יחסי לא מתחיל מהשורש. רק נתיב שמתחיל ב-/ מתחיל ב-/. נתיב יחסי מתחיל ב-fs-&gt;pwd.">היא מצליחה: נתיב ללא <span dir="ltr">/</span> מתחיל תמיד בתיקיית השורש</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בתוכנית משנים את הקריאה ל-<span dir="ltr">read(fd_src, buf, 30)</span> (ו-<span dir="ltr">write(fd_dst, buf, bytes_read)</span>), על קובץ של 100 בתים. אילו כתיבות יבוצעו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הכתיבה האחרונה אינה של 0 בתים: כש-read מחזירה 0 התנאי bytes_read &gt; 0 שקרי והגוף של הלולאה לא רץ.">5 כתיבות, האחרונה של 0 בתים</button></li>
+        <li><button data-feedback="30 × 4 = 120, יותר מ-100. הקריאה הרביעית מחזירה רק מה שנשאר: 100 − 90 = 10.">4 כתיבות של 30 בתים כל אחת</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הקריאות מחזירות 30, 30, 30, 10 ואז 0 (f_pos: 30, 60, 90, 100). לכן ארבע כתיבות, 30, 30, 30 ו-10: סכום 100, בדיוק גודל המקור.">4 כתיבות: 30, 30, 30 ו-10</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">הקריאה השנייה, <span dir="ltr">open("dest_data_file", ...)</span>, נכשלת ומחזירה מספר שלילי (למשל בגלל שבדיקת הרשאת הכתיבה על <span dir="ltr">ex1</span> נכשלה). לפי הקוד, מה מצב המתארים כשהתוכנית חוזרת עם 1?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הקוד קורא ל-close(fd_src) לפני return 1 בדיוק במקרה הזה. אחרת fd 3 היה נשאר פתוח עם f_count = 1.">fd 3 נשאר פתוח, כי ה-return מדלג על כל ה-close</button></li>
+        <li><button data-correct="true" data-feedback="נכון. fd_dst לא נוצר: אין fd 4 ואין file_dst. close(fd_src) מורידה את f_count של file_src מ-1 ל-0 ומנקה את fd[3].">אין fd 4 ו-<span dir="ltr">file_dst</span>; <span dir="ltr">close(fd_src)</span> מנקה את <span dir="ltr">fd[3]</span> ו-<span dir="ltr">f_count</span> של <span dir="ltr">file_src</span> יורד ל-0</button></li>
+        <li><button data-feedback="file_dst לא נוצר, כי ה-open שלו נכשלה. אין מה לסגור ואין מה לשחרר עבור היעד. רק המקור היה פתוח.">שתי הרשומות, <span dir="ltr">file_src</span> ו-<span dir="ltr">file_dst</span>, משוחררות ב-<span dir="ltr">close</span></button></li>
+      </ul>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 6, 10–19</p>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

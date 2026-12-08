@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>lseek וקבצים דלילים, dup2, ועוד קריאות מערכת</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="17-lseek-dup2-and-metadata">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: המיקום בקובץ שייך לרשומה, ולכן אפשר להזיז אותו, לשתף אותו ולעקוף אותו</h2>
+    <p>
+      <a href="16-copy-program-trace.html">המעקב אחרי התוכנית <span dir="ltr">my_cp_prog</span></a> השתמש בארבע קריאות בלבד: <span dir="ltr">open</span>, <span dir="ltr">read</span>, <span dir="ltr">write</span> ו-<span dir="ltr">close</span>.
+      בכולן <span class="term" data-term="f-pos"><span dir="ltr">f_pos</span></span>, המיקום הנוכחי בקובץ, זז רק ב-<span dir="ltr">read</span> וב-<span dir="ltr">write</span>, וה-<span dir="ltr">kernel</span> הוא שהזיז אותו.
+      שלושת השקפים האחרונים של ההרצאה (עמ׳ 20–22) מוסיפים קריאות מערכת נוספות, ורובן נשענות על עובדה אחת מ<a href="10-open-file-tables.html">הפרק על שלוש הטבלאות</a>:
+      <span dir="ltr">f_pos</span> שמור ב-<span dir="ltr">struct file</span> בזיכרון, לא ב-<span dir="ltr">fd</span> ולא ב-<span dir="ltr">inode</span>.
+    </p>
+    <p>מה שנובע מכך, והפרק עובר עליו לפי הסדר:</p>
+    <ol>
+      <li><strong>אפשר להזיז את <span dir="ltr">f_pos</span> במפורש</strong>, בלי להעביר אף בית: זו <span class="term" data-term="lseek"><span dir="ltr">lseek</span></span>. מכאן גם נובעים <strong>קבצים דלילים</strong> (<span dir="ltr">Sparse Files</span>): קובץ שגודלו גדול בהרבה ממספר הבלוקים שהוא תופס בדיסק.</li>
+      <li><strong>אפשר שכמה מתארים יצביעו על אותה רשומה</strong>, ואז הם חולקים גם את <span dir="ltr">f_pos</span>: בתוך תהליך אחד זה <span class="term" data-term="dup2"><span dir="ltr">dup2</span></span>, ובין אב לבן זה <span dir="ltr">fork()</span>.</li>
+      <li><strong>קריאות שלא מעבירות בתים בין המאגר של התוכנית לקובץ</strong>, כמו <span dir="ltr">read</span> ו-<span dir="ltr">write</span>: <span dir="ltr">stat</span>, <span dir="ltr">fchmod</span> ו-<span dir="ltr">fchown</span> עוסקות ב-<span dir="ltr">inode</span>; <span dir="ltr">unlink</span> עוסקת ברשומת תיקייה וב-<span dir="ltr">inode</span>; ו-<span dir="ltr">fsync</span> מוציאה לדיסק נתונים שכבר נכתבו.</li>
+    </ol>
+    <aside class="callout callout-key">
+      <p>שני הרעיונות הראשונים נשענים על מקום אחד: <span dir="ltr">f_pos</span> ו-<span dir="ltr">f_count</span> יושבים ב-<span dir="ltr">struct file</span>. <span dir="ltr">lseek</span> משנה את <span dir="ltr">f_pos</span> שלו, ו-<span dir="ltr">dup2</span> ו-<span dir="ltr">fork</span> גורמים לשני מתארים לשתף אותו.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 20–22</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. lseek: להזיז את f_pos בלי להעביר נתונים</h2>
+    <p>
+      השקף (<span dir="ltr">Related File System Calls: lseek() &amp; Random-Access Positioning</span>) מגדיר את הקריאה כשינוי מפורש של <span dir="ltr">struct file→f_pos</span> בלי העברת בתים:
+    </p>
+<pre><code>off_t lseek(int fd, off_t offset, int whence)</code></pre>
+    <p>הפרמטר <span dir="ltr">whence</span> קובע ממה סופרים את ה-<span dir="ltr">offset</span>. שלושת הערכים, עם הדוגמה שהשקף נותן לכל אחד:</p>
+    <table>
+      <thead><tr><th><span dir="ltr">whence</span></th><th><span dir="ltr">f_pos</span> החדש</th><th>הדוגמה בשקף</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">SEEK_SET</td><td dir="ltr">offset</td><td>מיקום מוחלט מתחילת הקובץ. <span dir="ltr">lseek(3, 0, SEEK_SET)</span> מחזירה להתחלה.</td></tr>
+        <tr><td dir="ltr">SEEK_CUR</td><td dir="ltr">f_pos + offset</td><td>יחסית למיקום הנוכחי. <span dir="ltr">lseek(3, 0, SEEK_CUR)</span> שואלת מהו המיקום הנוכחי.</td></tr>
+        <tr><td dir="ltr">SEEK_END</td><td dir="ltr">i_size + offset</td><td>יחסית לסוף הקובץ הנוכחי. <span dir="ltr">lseek(3, 0, SEEK_END)</span> מחזירה את גודל הקובץ הכולל בבתים.</td></tr>
+      </tbody>
+    </table>
+    <p>
+      הערך המוחזר של <span dir="ltr">lseek</span> הוא המיקום החדש (<span dir="ltr">off_t</span>), כפי שמופיע בטבלת הסיכום של הרצאה 4 ב<a href="10-open-file-tables.html">פרק על שלוש הטבלאות</a>.
+      בגלל זה כל הדוגמאות בטבלה מחזירות משהו: <span dir="ltr">SEEK_CUR</span> עם 0 מחזירה את המיקום בלי לשנות אותו, <span dir="ltr">SEEK_END</span> עם 0 מחזירה את <span dir="ltr">i_size</span>, וגם <span dir="ltr">SEEK_SET</span> מחזירה (0); השקף מנסח רק שתיים מהן כשאלה.
+    </p>
+    <p>שתי הגבלות שהשקף מציין במפורש:</p>
+    <ul>
+      <li><strong>פעולה של זיכרון בלבד</strong> (<span dir="ltr">Pure RAM Operation</span>): <span dir="ltr">lseek</span> משנה רק את המספר של 64 סיביות, <span dir="ltr">f_pos</span>, בתוך <span dir="ltr">struct file</span> שבזיכרון. אין אף גישה לדיסק.</li>
+      <li><strong>מתארים שאי אפשר לחפש בהם</strong> (<span dir="ltr">Non-Seekable Descriptors</span>): על צינורות (<span dir="ltr">pipes</span>), <span dir="ltr">FIFOs</span>, שקעים (<span dir="ltr">sockets</span>) ומסופים (<span dir="ltr">terminals</span>) הקריאה נכשלת ומחזירה <span dir="ltr">-1</span> עם <span dir="ltr">errno = ESPIPE</span>. השקף לא מסביר למה.</li>
+    </ul>
+    <aside class="callout callout-exam">
+      <p>השקף מדגיש בסימן קריאה ש-<span dir="ltr">lseek</span> "מבצעת אפס קלט/פלט לדיסק" (<span dir="ltr">zero disk I/O!</span>). היא לא קוראת ולא כותבת: היא רק מחליפה מספר ברשומה. גם הערך <span dir="ltr">SEEK_END</span> אינו קורא את הקובץ: הוא משתמש ב-<span dir="ltr">i_size</span> שכבר נמצא ב-<span dir="ltr">inode</span> שבזיכרון.</p>
+    </aside>
+    <aside class="callout callout-note">
+      <p>השקף לא מזכיר מה קורה עם <span dir="ltr">offset</span> שלילי, ולא מראה הזזה אל מעבר לסוף בלי כתיבה אחריה. אבל מהכלל "רק <span dir="ltr">f_pos</span> משתנה" נובע ש-<span dir="ltr">i_size</span> לא משתנה בהזזה; הוא משתנה רק ב-<span dir="ltr">write</span> (הרצאה 4, עמ׳ 11).</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 20; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 11</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. תרגיל: לעקוב אחרי f_pos ואחרי הערך המוחזר</h2>
+    <p>
+      חוזרים ל<a href="16-copy-program-trace.html">מעקב אחרי <span dir="ltr">my_cp_prog</span></a>, לרגע שאחרי הקריאה הראשונה מ-<span dir="ltr">source_data_file</span>: גודלו 100 בתים (<span dir="ltr">i_size = 100</span>), המתאר הוא <span dir="ltr">fd 3</span>, ו-<span dir="ltr">f_pos = 64</span>.
+      התוכנית מריצה את הרצף הבא (<span dir="ltr">buf</span> בגודל 64 בתים לפחות):
+    </p>
+<pre><code>lseek(3, 0, SEEK_CUR);    /* (א) */
+lseek(3, 10, SEEK_CUR);   /* (ב) */
+read(3, buf, 64);         /* (ג) */
+lseek(3, 0, SEEK_END);    /* (ד) */
+read(3, buf, 64);         /* (ה) */
+lseek(3, 0, SEEK_SET);    /* (ו) */</code></pre>
+    <p><strong>נסו בעצמכם:</strong> מה מחזירה כל שורה, מה <span dir="ltr">f_pos</span> אחריה, ואילו מהן פונות לדיסק?</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong> משתמשים בנוסחאות של שלושת הערכים, ב<a href="10-open-file-tables.html">כלל הקריאה</a> (קוראים עד <span dir="ltr">count</span> בתים מ-<span dir="ltr">f_pos</span>, ו-<span dir="ltr">f_pos ≥ i_size</span> אומר <span dir="ltr">EOF</span>), ובכך שכל 100 הבתים כבר נמצאים במטמון הדפים אחרי הקריאה הראשונה (שקף 15).</div>
+        <div class="reveal-step"><strong>(א)</strong> <span dir="ltr">SEEK_CUR</span> עם 0: <span dir="ltr">64 + 0 = 64</span>. מחזירה 64, ו-<span dir="ltr">f_pos</span> נשאר 64.</div>
+        <div class="reveal-step"><strong>(ב)</strong> <span dir="ltr">64 + 10 = 74</span>. מחזירה 74, ו-<span dir="ltr">f_pos = 74</span>.</div>
+        <div class="reveal-step"><strong>(ג)</strong> נשארו <span dir="ltr">100 − 74 = 26</span> בתים, פחות מ-64 שהתבקשו, אז זו קריאה קצרה: מחזירה <strong>26</strong>, ו-<span dir="ltr">f_pos = 74 + 26 = 100</span>.</div>
+        <div class="reveal-step"><strong>(ד)</strong> <span dir="ltr">SEEK_END</span> עם 0: <span dir="ltr">100 + 0 = 100</span>. מחזירה 100 (גודל הקובץ), ו-<span dir="ltr">f_pos</span> נשאר 100.</div>
+        <div class="reveal-step"><strong>(ה)</strong> <span dir="ltr">f_pos = 100 ≥ i_size = 100</span>: אין בתים זמינים, והקריאה מחזירה <strong>0</strong> (<span dir="ltr">EOF</span>).</div>
+        <div class="reveal-step"><strong>(ו)</strong> <span dir="ltr">SEEK_SET</span> עם 0: מחזירה 0, ו-<span dir="ltr">f_pos = 0</span>. הקריאה הבאה תתחיל שוב מתחילת הקובץ.</div>
+        <div class="reveal-step"><strong>מה לקחת מכאן:</strong> ארבע מהשורות הן <span dir="ltr">lseek</span> וגם הן לא פונות לדיסק. שתי הקריאות (ג) ו-(ה) לא פונות לדיסק משום שהנתונים כבר במטמון הדפים או שאין נתונים בכלל. ושימו לב ש-<span dir="ltr">lseek(3, 0, SEEK_END)</span> גם <em>מזיזה</em> את <span dir="ltr">f_pos</span> לסוף, לא רק מחזירה את הגודל.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 15, 18, 20; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 11</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. קבצים דלילים: חור בקובץ שלא תופס בלוקים</h2>
+    <p>
+      אם <span dir="ltr">lseek</span> רק מחליפה מספר, מה יקרה אם מזיזים את <span dir="ltr">f_pos</span> רחוק מעבר לסוף הקובץ ואז כותבים? השקף נותן דוגמה בשם
+      "יצירת חור באמצעות <span dir="ltr">lseek</span> ו-<span dir="ltr">write</span>" (<span dir="ltr">Sparse Files: Hole Creation via lseek + write</span>):
+    </p>
+<pre><code>int fd = open("sparse.bin", O_WRONLY | O_CREAT, 0644);
+lseek(fd, 1048576, SEEK_SET);  // Seek 1 MB past EOF
+write(fd, "X", 1);             // Write 1 byte at 1 MB</code></pre>
+    <p>והתוצאה, כפי שהשקף כותב אותה:</p>
+    <table>
+      <thead><tr><th>מה נמדד</th><th>הערך</th><th>איך מגיעים אליו</th></tr></thead>
+      <tbody>
+        <tr><td>גודל הקובץ (<span dir="ltr">inode→i_size</span>)</td><td dir="ltr">1,048,577 bytes</td><td><span dir="ltr">1,048,576</span> (ה-<span dir="ltr">1 MB</span> שאליו זזו) ועוד בית אחד שנכתב</td></tr>
+        <tr><td>בלוקים שהוקצו בדיסק (<span dir="ltr">Allocated NVM blocks</span>)</td><td dir="ltr">1 block (4 KB)</td><td>רק הבלוק שמחזיק את הבית <span dir="ltr">"X"</span></td></tr>
+        <tr><td>קריאה מתוך ה-<span dir="ltr">1 MB</span> שלפני ה-<span dir="ltr">"X"</span></td><td>אפסים</td><td>בלי שום בלוק בדיסק</td></tr>
+      </tbody>
+    </table>
+    <p>
+      הקובץ "גדול" ב-<span dir="ltr">i_size</span> אבל כמעט ריק בדיסק. החלק שלא נכתב נקרא <strong>חור</strong> (<span dir="ltr">hole</span>), וקובץ שיש בו חורים הוא <span class="term" data-term="sparse-file">קובץ דליל</span>.
+      ה-<span class="term" data-term="lseek"><span dir="ltr">lseek</span></span> לבדה לא יצרה שום דבר: היא הזיזה את <span dir="ltr">f_pos</span> בזיכרון. רק ה-<span dir="ltr">write</span> שאחריה כתב בית ב-<span dir="ltr">f_pos</span> החדש, ולכן רק בגללה <span dir="ltr">i_size</span> גדל ובסוף הוקצה בלוק אחד.
+    </p>
+    <h3>איך EXT4 מייצג את החור</h3>
+    <p>
+      לפי השקף, <span class="term" data-term="extent">עץ ה-<span dir="ltr">extents</span></span> של <span dir="ltr">EXT4</span> ממפה את בלוק הקובץ הלוגי 256 לבלוק נתונים פיזי, ומשאיר את הבלוקים הלוגיים <span dir="ltr">0..255</span> בלי מיפוי. חור הוא פשוט טווח בלוקים שאין להם שום רשומה בעץ.
+      המספרים מתיישבים עם הדוגמה, בשני חישובים:
+    </p>
+    <ul>
+      <li>הבית <span dir="ltr">"X"</span> נכתב במיקום <span dir="ltr">1,048,576</span>. עם בלוקים של <span dir="ltr">4 KB</span> (<span dir="ltr">4,096</span> בתים), <span dir="ltr">1,048,576 ÷ 4,096 = 256</span>, כלומר הבית הראשון של בלוק לוגי 256.</li>
+      <li>לפניו נשארו הבלוקים הלוגיים מ-0 עד 255, שהם <span dir="ltr">256</span> בלוקים, ואף אחד מהם לא מופה: זה החור.</li>
+    </ul>
+    <aside class="callout callout-exam">
+      <p>השקף מדגיש בסימן קריאה שהוקצה <strong>רק בלוק אחד</strong> (<span dir="ltr">ONLY 1 block (4 KB)!</span>), למרות שהקובץ "גדול" ב-<span dir="ltr">1 MB</span>. הגודל (<span dir="ltr">i_size</span>) והמקום שתפוס בדיסק הם שני דברים שונים.</p>
+    </aside>
+    <aside class="callout callout-note">
+      <p>השקף מונה שלושה שימושים מעשיים: תמונות דיסק של מכונות וירטואליות (<span dir="ltr">qcow2/raw</span>), קבצי מסדי נתונים, ו-<span dir="ltr">core dumps</span>. הוא לא מסביר אף אחד מהם.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 20</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. dup2: להפנות את הפלט אל קובץ</h2>
+    <p>
+      שקף 21 (<span dir="ltr">Sharing Open File Descriptions: dup2() and fork()</span>) עונה על השאלה למה כמה מתארים, באותו תהליך או בין אב לבן, יכולים לחלוק <span dir="ltr">struct file</span> אחת. המקרה הראשון, <span dir="ltr">Case A</span>,
+      הוא הפניית קלט/פלט של מעטפת (<span dir="ltr">Shell I/O Redirection</span>) באמצעות <span dir="ltr">dup2(3, 1)</span>.
+    </p>
+    <p>
+      לפי השקף, <span dir="ltr">dup2(3, 1)</span> סוגרת את <span dir="ltr">fd[1]</span> הישן ומעתיקה אליו את המצביע שב-<span dir="ltr">fd[3]</span>. המספר הראשון בקריאה הוא המתאר שממנו מעתיקים (3), והשני הוא המתאר שמקבל את ההעתק (1).
+      השקף מראה רק את המצב אחרי הקריאה, ואת ירידת המונה ב-<span dir="ltr">close(3)</span>. שתי השורות האחרות בטבלה הן השלמה שאינה מהשקף: ב"לפני" רק <span dir="ltr">fd[1] → file_tty</span> נתמך (שקף 12, ששם <span dir="ltr">fd 0..2</span> מצביעים על <span dir="ltr">file_tty</span>), וב"אחרי <span dir="ltr">close(1)</span>" השקף אומר רק שה-<span dir="ltr">struct file</span> נשארת חיה עד שגם <span dir="ltr">fd 1</span> נסגר.
+    </p>
+    <table>
+      <thead><tr><th>רגע</th><th><span dir="ltr">fd[1]</span></th><th><span dir="ltr">fd[3]</span></th><th><span dir="ltr">struct file</span> (<span dir="ltr">file_dst</span>)</th></tr></thead>
+      <tbody>
+        <tr><td>לפני <span dir="ltr">dup2(3, 1)</span> (השלמה, לא מהשקף)</td><td dir="ltr">→ file_tty</td><td dir="ltr">→ file_dst</td><td dir="ltr">f_count = 1</td></tr>
+        <tr><td>אחרי <span dir="ltr">dup2(3, 1)</span> (שקף 21)</td><td dir="ltr">→ file_dst</td><td dir="ltr">→ file_dst</td><td dir="ltr">f_count = 2, inode #655423</td></tr>
+        <tr><td>אחרי <span dir="ltr">close(3)</span> (שקף 21)</td><td dir="ltr">→ file_dst</td><td>נוקה</td><td dir="ltr">f_count = 1</td></tr>
+        <tr><td>אחרי <span dir="ltr">close(1)</span> (השלמה, לא מהשקף)</td><td>נוקה</td><td>נוקה</td><td dir="ltr">f_count = 0</td></tr>
+      </tbody>
+    </table>
+    <p>ומה זה נותן, לפי שלוש הנקודות בשקף:</p>
+    <ul>
+      <li><strong>ההפניה:</strong> <span dir="ltr">printf()</span> כותבת ל-<span dir="ltr">fd 1</span>, ו"הפלט נוחת בצורה חלקה" ב-<span dir="ltr">dest_data_file</span>. התוכנית ממשיכה לכתוב ל-<span dir="ltr">fd 1</span> כמו תמיד, אבל הרשומה שמאחוריו היא עכשיו של הקובץ.</li>
+      <li><strong>מיקום אחד</strong> (<span dir="ltr">Unified Offset</span>): כתיבות ל-<span dir="ltr">fd 1</span> ול-<span dir="ltr">fd 3</span> מקדמות את אותו <span dir="ltr">f_pos</span>, כי שני המתארים מצביעים על אותה <span dir="ltr">struct file</span>.</li>
+      <li><strong>ספירת הפניות</strong> (<span dir="ltr">Reference Counting</span>): <span dir="ltr">close(3)</span> מורידה את <span dir="ltr">f_count</span> מ-2 ל-1, וה-<span dir="ltr">struct file</span> נשארת חיה עד שגם <span dir="ltr">fd 1</span> נסגר.</li>
+    </ul>
+    <p>
+      את <span class="term" data-term="f-count"><span dir="ltr">f_count</span></span> ואת שחרור הרשומה כשהוא מגיע ל-0 כבר הציגו הפרק על שלוש הטבלאות והפרק <a href="11-stdio-and-fork.html">על <span dir="ltr">FILE*</span> ו-<span dir="ltr">fork</span></a>: כאן אותו מנגנון, רק שהמתארים המשתפים נמצאים באותה טבלת FD.
+      טבלת הסיכום של שקף 22 מציגה את <span dir="ltr">dup()</span> ו-<span dir="ltr">dup2()</span> בשורה אחת: "משכפלות רשומה של מתאר פתוח כך שתצביע על אותה <span dir="ltr">struct file</span> (<span dir="ltr">f_count++</span>)".
+    </p>
+    <aside class="callout callout-warn">
+      <p>שקף 21 משתמש בשמים ובמספרים של <a href="16-copy-program-trace.html">המעקב אחרי <span dir="ltr">my_cp_prog</span></a>: <span dir="ltr">file_dst</span> ו-<span dir="ltr">Inode #655423</span>, ובמקרה <span dir="ltr">Case B</span> גם <span dir="ltr">PID 4120</span> ו-<span dir="ltr">Inode #655420</span>. אבל ב-<span dir="ltr">Case A</span> הוא שם את <span dir="ltr">file_dst</span> ב-<span dir="ltr">fd[3]</span>, ואילו בשקף 14 <span dir="ltr">file_dst</span> ב-<span dir="ltr">fd 4</span> ו-<span dir="ltr">fd 3</span> הוא <span dir="ltr">file_src</span>. השקף לא מסביר את ההבדל.</p>
+    </aside>
+    <aside class="callout callout-key">
+      <p><span dir="ltr">dup2(3, 1)</span>: שני מתארים, <span dir="ltr">struct file</span> אחת, <span dir="ltr">f_count = 2</span>, <span dir="ltr">f_pos</span> אחד. מה שנכתב דרך אחד מהם מקדם את המיקום של השני.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 12, 14, 21, 22</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. תרגיל: מי כותב איפה אחרי dup2</h2>
+    <p>
+      תוכנית פתחה לכתיבה קובץ חדש וריק (<span dir="ltr">i_size = 0</span>) וקיבלה אותו ב-<span dir="ltr">fd 3</span>, עם <span dir="ltr">f_pos = 0</span> ו-<span dir="ltr">f_count = 1</span>. אחר כך היא מריצה:
+    </p>
+<pre><code>dup2(3, 1);
+write(1, "AB", 2);
+write(3, "CD", 2);
+close(3);
+write(1, "EF", 2);
+close(1);</code></pre>
+    <p><strong>נסו בעצמכם:</strong> מה תוכן הקובץ בסוף, מה <span dir="ltr">f_pos</span> אחרי כל כתיבה, ומה <span dir="ltr">f_count</span> אחרי כל שורה?</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong> משתמשים בכללים של שקף 21 ושל טבלת הסיכום של הרצאה 4: שני המתארים חולקים <span dir="ltr">struct file</span> ו-<span dir="ltr">f_pos</span>, <span dir="ltr">write</span> מקדמת את <span dir="ltr">f_pos</span> ומעדכנת את <span dir="ltr">i_size</span>, ו-<span dir="ltr">close</span> מורידה את <span dir="ltr">f_count</span>.</div>
+        <div class="reveal-step"><strong><span dir="ltr">dup2(3, 1)</span>:</strong> <span dir="ltr">fd 1</span> מצביע עכשיו על אותה רשומה. <span dir="ltr">f_count = 2</span>.</div>
+        <div class="reveal-step"><strong><span dir="ltr">write(1, "AB", 2)</span>:</strong> כותבת בבתים 0 ו-1. <span dir="ltr">f_pos = 2</span>, <span dir="ltr">i_size = 2</span>.</div>
+        <div class="reveal-step"><strong><span dir="ltr">write(3, "CD", 2)</span>:</strong> לא מתחילה מ-0. <span dir="ltr">f_pos</span> משותף, אז היא כותבת בבתים 2 ו-3. <span dir="ltr">f_pos = 4</span>, <span dir="ltr">i_size = 4</span>. התוכן: <span dir="ltr">ABCD</span>.</div>
+        <div class="reveal-step"><strong><span dir="ltr">close(3)</span>:</strong> <span dir="ltr">f_count</span> יורד מ-2 ל-1. הרשומה נשארת, ו-<span dir="ltr">fd 1</span> עדיין תקף.</div>
+        <div class="reveal-step"><strong><span dir="ltr">write(1, "EF", 2)</span>:</strong> עובדת, ממשיכה מ-<span dir="ltr">f_pos = 4</span> ומסתיימת ב-<span dir="ltr">f_pos = 6</span>. התוכן: <span dir="ltr">ABCDEF</span>.</div>
+        <div class="reveal-step"><strong><span dir="ltr">close(1)</span>:</strong> <span dir="ltr">f_count</span> יורד מ-1 ל-0, והרשומה משתחררת.</div>
+        <div class="reveal-step"><strong>מה לקחת מכאן:</strong> <span dir="ltr">AB</span> ו-<span dir="ltr">CD</span> לא דרסו זה את זה, כי המיקום שמור ברשומה ולא במתאר. ו-<span dir="ltr">close(3)</span> לא סגרה את הקובץ בפועל, כי עוד מתאר הצביע עליו.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 21; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 11</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. fork(): אותו רעיון, בין תהליכים</h2>
+    <p>
+      המקרה השני בשקף 21, <span dir="ltr">Case B</span>, הוא יצירת תהליך עם <span dir="ltr">fork()</span>. האב (<span dir="ltr">PID 4120</span>) והבן (<span dir="ltr">PID 4121</span>) מחזיקים כל אחד מתאר <span dir="ltr">fd[3]</span>, ושניהם מצביעים על
+      <span dir="ltr">struct file</span> משותפת אחת (<span dir="ltr">f_count = 2</span>, עם <span dir="ltr">f_pos</span> אחד), שמצביעה על <span dir="ltr">In-Core Inode #655420</span>.
+    </p>
+    <p>מה שהשקף מוסיף על הפעולה עצמה:</p>
+    <ul>
+      <li><strong><span dir="ltr">dup_fd()</span> בגרסת <span dir="ltr">kernel 6.14</span>:</strong> <span dir="ltr">fork()</span> משכפלת את מערך ה-<span dir="ltr">files_struct</span> של האב, מעתיקה את המצביעים <span dir="ltr">struct file*</span> ומגדילה את <span dir="ltr">f_count</span>.</li>
+      <li><strong>הבטחת פלט משולב</strong> (<span dir="ltr">Interleaved Output Guarantee</span>): כיוון ש-<span dir="ltr">f_pos</span> משותף ומוגן על ידי <span class="term" data-term="f-pos-lock"><span dir="ltr">f_pos_lock</span></span>, הכתיבות של האב והבן מתווספות זו אחר זו בלי שאחת תדרוס את השנייה.</li>
+    </ul>
+    <p>
+      את הפעולה עצמה (שכפול טבלת ה-FD בלי שכפול הרשומה, <span dir="ltr">f_pos</span> משותף, וסגירה אצל אחד שמורידה את <span dir="ltr">f_count</span> מ-2 ל-1) מסביר
+      <a href="11-stdio-and-fork.html">הפרק על <span dir="ltr">FILE*</span> ו-<span dir="ltr">fork</span></a>, ולכן היא לא חוזרת כאן. מה שחדש הוא ההשוואה בין שני המקרים של השקף:
+    </p>
+    <table>
+      <thead><tr><th></th><th><span dir="ltr">Case A:</span> <span dir="ltr">dup2(3, 1)</span></th><th><span dir="ltr">Case B:</span> <span dir="ltr">fork()</span></th></tr></thead>
+      <tbody>
+        <tr><td>מי מחזיק את שני המתארים</td><td>אותו תהליך, שתי כניסות בטבלת FD אחת (<span dir="ltr">fd[1]</span> ו-<span dir="ltr">fd[3]</span>)</td><td>שני תהליכים, בכל אחד טבלת FD משלו (<span dir="ltr">fd[3]</span> ו-<span dir="ltr">fd[3]</span>)</td></tr>
+        <tr><td>מה גורם לשיתוף</td><td>העתקת המצביע מ-<span dir="ltr">fd[3]</span> אל <span dir="ltr">fd[1]</span></td><td><span dir="ltr">dup_fd()</span> מעתיקה את מערך המצביעים של האב</td></tr>
+        <tr><td>מה קורה ל-<span dir="ltr">f_count</span></td><td>עולה ל-2</td><td>עולה ל-2</td></tr>
+        <tr><td>מה משותף</td><td><span dir="ltr">struct file</span>, ובכלל זה <span dir="ltr">f_pos</span></td><td><span dir="ltr">struct file</span>, ובכלל זה <span dir="ltr">f_pos</span></td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-note">
+      <p>גם כאן המספרים שונים מאלה של הרצאה 4: בשקף של הרצאה 4 האב הוא <span dir="ltr">PID 2410</span>, הבן <span dir="ltr">PID 2411</span> והרשומה המשותפת <span dir="ltr">Entry #71</span> של <span dir="ltr">log.txt</span>. בהרצאה 5 האב הוא <span dir="ltr">PID 4120</span> (ה-<span dir="ltr">PID</span> של <span dir="ltr">my_cp_prog</span> בשקף 12), הבן <span dir="ltr">PID 4121</span> וה-<span dir="ltr">inode</span> הוא <span dir="ltr">#655420</span> (זה ה-<span dir="ltr">inode</span> של <span dir="ltr">source_data_file</span> במעקב). זה אותו עיקרון בשתי דוגמאות שונות, לא סתירה. מה שהרצאה 5 מוסיפה הוא השם <span dir="ltr">dup_fd()</span> וה-<span dir="ltr">f_pos_lock</span>.</p>
+    </aside>
+    <aside class="callout callout-key">
+      <p><span dir="ltr">dup2</span> ו-<span dir="ltr">fork</span> עושות את אותו דבר לרשומה: שני מצביעים, <span dir="ltr">struct file</span> אחת, <span dir="ltr">f_count = 2</span>. ההבדל הוא רק מי מחזיק את המצביעים: תהליך אחד או שניים.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 21; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 14</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. טבלת הסיכום: stat, unlink, fsync, fchmod ו-fchown</h2>
+    <p>
+      שקף 22 (<span dir="ltr">Core POSIX File System Calls &amp; stdio Comparison</span>) מסכם חמש שורות של קריאות מערכת, והפעם לפי מה שה-<span dir="ltr">kernel</span> משנה, לא לפי הערך המוחזר. השורות כפי שהן:
+    </p>
+    <table>
+      <thead><tr><th>הקריאה (<span dir="ltr">System Call</span>)</th><th>היעד ב-<span dir="ltr">kernel</span> (<span dir="ltr">Primary Kernel Target</span>)</th><th>הפעולה וההשפעה (<span dir="ltr">Key Action &amp; NVM / RAM Effect</span>)</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">stat() / fstat()</td><td dir="ltr">struct inode (RAM/NVM)</td><td dir="ltr">Populates struct stat (st_ino, st_mode, st_uid, st_size, st_blocks) without opening or reading data.</td></tr>
+        <tr><td dir="ltr">unlink(pathname)</td><td dir="ltr">Parent dir + Inode</td><td dir="ltr">Removes dir_entry_2 from parent dir; decrements i_links_count; frees Inode &amp; blocks when links==0 &amp; f_count==0.</td></tr>
+        <tr><td dir="ltr">fsync(int fd)</td><td dir="ltr">Page Cache + jbd2</td><td dir="ltr">Forces immediate flush of all dirty Page Cache blocks and Inode metadata for fd to physical NVMe SSD.</td></tr>
+        <tr><td dir="ltr">fchmod() / fchown()</td><td dir="ltr">struct inode (i_mode/uid)</td><td dir="ltr">Updates permission bits or owner UID/GID in Inode and logs metadata update via jbd2.</td></tr>
+        <tr><td dir="ltr">dup() / dup2()</td><td dir="ltr">task_struct->files->fdt</td><td dir="ltr">Duplicates an open file descriptor entry to point to the same struct file (f_count++).</td></tr>
+      </tbody>
+    </table>
+    <p>ובעברית, שורה אחר שורה:</p>
+    <ul>
+      <li><strong><span class="term" data-term="stat-call"><span dir="ltr">stat()</span> / <span dir="ltr">fstat()</span></span></strong>: ממלאת מבנה <span dir="ltr">struct stat</span> בנתונים מה-<span dir="ltr">inode</span> (מספר ה-<span dir="ltr">inode</span>, מצב והרשאות, <span dir="ltr">UID</span>, גודל ומספר בלוקים), בלי לפתוח את הקובץ ובלי לקרוא את תוכנו. השקף לא מפרט במה <span dir="ltr">fstat</span> שונה מ-<span dir="ltr">stat</span>.</li>
+      <li><strong><span class="term" data-term="unlink"><span dir="ltr">unlink(pathname)</span></span></strong>: מסירה את רשומת התיקייה (<span dir="ltr">dir_entry_2</span>) מתיקיית האב ומורידה את <span dir="ltr">i_links_count</span>. את ה-<span dir="ltr">inode</span> ואת הבלוקים היא משחררת רק כשמתקיימים <em>שני</em> תנאים יחד: <span dir="ltr">links == 0</span> וגם <span dir="ltr">f_count == 0</span>.</li>
+      <li><strong><span class="term" data-term="fsync"><span dir="ltr">fsync(fd)</span></span></strong>: כופה מיד כתיבה של כל הדפים המלוכלכים של הקובץ שמאחורי ה-<span dir="ltr">fd</span> ב<span class="term" data-term="page-cache">מטמון הדפים</span>, ושל המטא-דאטה של ה-<span dir="ltr">inode</span>, אל ה-<span dir="ltr">SSD</span> הפיזי (<span dir="ltr">NVMe</span>).</li>
+      <li><strong><span dir="ltr">fchmod()</span> / <span dir="ltr">fchown()</span></strong>: משנות את ביטי ההרשאה או את הבעלים (<span dir="ltr">UID/GID</span>) ב-<span dir="ltr">inode</span>, ורושמות את עדכון המטא-דאטה ב-<span dir="ltr">jbd2</span>.</li>
+      <li><strong><span dir="ltr">dup()</span> / <span dir="ltr">dup2()</span></strong>: משכפלות רשומה בטבלת ה-FD כך שתצביע על אותה <span dir="ltr">struct file</span>, ו-<span dir="ltr">f_count</span> עולה ב-1. המקרה המפורט נמצא בבלוק על <span dir="ltr">dup2</span> למעלה.</li>
+    </ul>
+    <p>
+      שני קשרים לפרקים הקודמים. <span dir="ltr">fsync</span> היא אחת משתי הדרכים שבהן, לפי שקף 16 של <a href="16-copy-program-trace.html">המעקב אחרי <span dir="ltr">my_cp_prog</span></a>, דף מלוכלך מגיע לדיסק: <span dir="ltr">writeback</span> או <span dir="ltr">fsync()</span>.
+      ו-<span dir="ltr">unlink</span> היא ההפך של יצירת קובץ בצעד 2 של המעקב: שם נוספה רשומת תיקייה (<span dir="ltr">dir_entry_2</span>) ל-<span dir="ltr">ex1</span>, וכאן היא מוסרת.
+    </p>
+    <aside class="callout callout-key">
+      <p>אף אחת מהקריאות בטבלה לא מעבירה בתים בין המאגר של התוכנית לקובץ כמו <span dir="ltr">read</span> ו-<span dir="ltr">write</span>. <span dir="ltr">stat</span> קוראת מה-<span dir="ltr">inode</span>, <span dir="ltr">fchmod</span> ו-<span dir="ltr">fchown</span> משנות אותו, <span dir="ltr">unlink</span> עוסקת ברשומת תיקייה וב-<span dir="ltr">inode</span>, ו-<span dir="ltr">fsync</span> מוציאה לדיסק נתונים שכבר נכתבו.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 22 (ועמ׳ 14, 16 לקשרים)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. תרגיל: unlink על קובץ שעדיין פתוח</h2>
+    <p>
+      לקובץ <span dir="ltr">notes.txt</span> יש קישור אחד בלבד (<span dir="ltr">i_links_count = 1</span>). תהליך אחד פתח אותו ומחזיק <span dir="ltr">fd 3</span> אליו (<span dir="ltr">f_count = 1</span>). אז מריצים <span dir="ltr">unlink("notes.txt")</span>, ורק אחר כך התהליך קורא ל-<span dir="ltr">close(3)</span>.
+    </p>
+    <p><strong>נסו בעצמכם:</strong> מה המצב אחרי ה-<span dir="ltr">unlink</span>, ומה המצב אחרי ה-<span dir="ltr">close</span>? ומה היה קורה אילו לקובץ היו שני קישורים (<span dir="ltr">i_links_count = 2</span>) והתהליך לא היה פותח אותו בכלל?</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong> משתמשים בשורת <span dir="ltr">unlink</span> של שקף 22: מסירה את <span dir="ltr">dir_entry_2</span> מהתיקייה, מורידה את <span dir="ltr">i_links_count</span>, ומשחררת את ה-<span dir="ltr">inode</span> והבלוקים רק כש-<span dir="ltr">links == 0</span> <em>וגם</em> <span dir="ltr">f_count == 0</span>. ועוד: <span dir="ltr">close</span> מורידה את <span dir="ltr">f_count</span> (שקף 19).</div>
+        <div class="reveal-step"><strong>אחרי <span dir="ltr">unlink</span>:</strong> רשומת התיקייה הוסרה (אי אפשר עוד לפתוח את הקובץ לפי השם), ו-<span dir="ltr">i_links_count</span> ירד מ-1 ל-0. אבל <span dir="ltr">f_count = 1</span>, ולכן אחד משני התנאים לא מתקיים: ה-<span dir="ltr">inode</span> והבלוקים <strong>לא</strong> משוחררים.</div>
+        <div class="reveal-step"><strong>אחרי <span dir="ltr">close(3)</span>:</strong> <span dir="ltr">f_count</span> יורד מ-1 ל-0. עכשיו <span dir="ltr">links == 0</span> וגם <span dir="ltr">f_count == 0</span>, ושני התנאים מתקיימים: ה-<span dir="ltr">inode</span> והבלוקים משוחררים.</div>
+        <div class="reveal-step"><strong>בגרסה עם שני קישורים, בלי פתיחה:</strong> <span dir="ltr">unlink</span> מסירה רשומת תיקייה אחת, ו-<span dir="ltr">i_links_count</span> יורד מ-2 ל-1. <span dir="ltr">links ≠ 0</span>, אז שום דבר לא משוחרר. הקובץ עדיין קיים תחת השם השני.</div>
+        <div class="reveal-step"><strong>מה לקחת מכאן:</strong> קובץ משתחרר רק כשאין לו יותר שמות בתיקיות וגם אין לו יותר מתארים פתוחים. שני המונים, <span dir="ltr">i_links_count</span> ו-<span dir="ltr">f_count</span>, שניהם צריכים להגיע ל-0.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 19, 22</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. השוואה קצרה: קריאות מערכת מול stdio</h2>
+    <p>
+      השקף מסתיים בהשוואה בין קריאות מערכת בלי חוצץ (<span dir="ltr">open/read/write</span>) לבין <span dir="ltr">stdio</span> עם חוצץ (<span dir="ltr">fopen/fread/fwrite</span>), שעוטף <span dir="ltr">int fd</span> ומאגד קריאות קטנות לפחות קריאות מערכת.
+      ההשוואה המלאה נמצאת ב<a href="11-stdio-and-fork.html">פרק על <span dir="ltr">FILE*</span> מול <span dir="ltr">fd</span></a>.
+    </p>
+    <aside class="callout callout-note">
+      <p>גודל החוצץ של <span dir="ltr">FILE</span>: שקף 22 של הרצאה 5 אומר <span dir="ltr">8 KB</span>, ושקף 12 של הרצאה 4 אומר <span dir="ltr">4KB/8KB</span>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 11, 22; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 12</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">הקובץ <span dir="ltr">data.bin</span> בגודל 100 בתים. תוכנית מריצה <span dir="ltr">lseek(fd, 200, SEEK_SET)</span> ונסגרת, בלי לכתוב כלום. מה קרה לקובץ?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="lseek משנה רק את f_pos ברשומה שבזיכרון. גודל הקובץ משתנה בכתיבה, לא בהזזה של המיקום.">גודלו עלה ל-200 והוא התמלא באפסים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. lseek הזיזה רק את f_pos, שהוא מספר בזיכרון, ל-200. i_size נשאר 100: לפי שקף 20 רק f_pos משתנה, ולפי הרצאה 4 רק write משנה את i_size. גם לא היתה שום גישה לדיסק. רק write אחריה היתה מגדילה את הקובץ, כמו בדוגמת הקובץ הדליל.">שום דבר: <span dir="ltr">i_size</span> נשאר 100, ורק <span dir="ltr">f_pos</span> היה 200 בזיכרון</button></li>
+        <li><button data-feedback="ESPIPE שמור למתארים שאי אפשר לחפש בהם: צינורות, FIFOs, שקעים ומסופים. קובץ רגיל אפשר להזיז, גם מעבר לסוף.">הקריאה נכשלה עם <span dir="ltr">ESPIPE</span>, כי 200 גדול מגודל הקובץ</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">תוכנית קראה 30 בתים מקובץ בגודל 100 בתים (<span dir="ltr">f_pos = 30</span>), ועכשיו היא צריכה לדעת את גודל הקובץ וגם להמשיך לקרוא מהבית ה-30. איזה רצף עושה את שני הדברים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="SEEK_END מחזירה את הגודל אבל גם מציבה f_pos = i_size + 0, כלומר 100. בלי החזרה, הקריאה הבאה תחזיר 0 (EOF).">‏<span dir="ltr">size = lseek(fd, 0, SEEK_END);</span> ואז <span dir="ltr">read(fd, buf, 10)</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. SEEK_END עם 0 מחזירה 100 אבל מזיזה את f_pos ל-100. כדי להמשיך מ-30 צריך להחזיר אותו במפורש ב-SEEK_SET עם 30.">‏<span dir="ltr">size = lseek(fd, 0, SEEK_END); lseek(fd, 30, SEEK_SET);</span> ואז <span dir="ltr">read</span></button></li>
+        <li><button data-feedback="SEEK_CUR עם 0 מחזירה את המיקום הנוכחי, 30, לא את הגודל. היא משאירה את f_pos במקומו, אבל לא עונה על השאלה על הגודל.">‏<span dir="ltr">size = lseek(fd, 0, SEEK_CUR);</span> ואז <span dir="ltr">read</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">קובץ חדש. התוכנית מריצה <span dir="ltr">lseek(fd, 8192, SEEK_SET)</span> ואחריה <span dir="ltr">write(fd, "Z", 1)</span>. בבלוקים של <span dir="ltr">4 KB</span> (<span dir="ltr">4,096</span> בתים), מה נכון על הקובץ?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="כאן, בקובץ חדש, הגודל הוא המיקום שבו נכתב הבית ועוד 1, לא כמות הבתים שנכתבו. הבית נכתב במיקום 8192, אז i_size גדול בהרבה.">הגודל 1 בית, כי נכתב בית אחד</button></li>
+        <li><button data-correct="true" data-feedback="נכון. 8192 + 1 = 8193. הבית נכתב במיקום 8192, ו-8192 ÷ 4096 = 2, כלומר בלוק לוגי 2. הבלוקים הלוגיים 0 ו-1 נשארים בלי מיפוי (חור), ורק בלוק אחד מוקצה בדיסק.">הגודל 8193 בתים; רק בלוק לוגי 2 ממופה, ובלוקים 0 ו-1 הם חור</button></li>
+        <li><button data-feedback="גודל הקובץ נכון (8193) אבל הקצאת בלוקים לא נעשית לפי כמה בלוקים הקובץ פורש. הבלוקים 0 ו-1 לא נכתבו אף פעם, ולכן אין להם מיפוי ואין להם בלוק בדיסק.">הגודל 8193 בתים, ושלושה בלוקים מוקצים בדיסק, כי הקובץ משתרע על שלושה בלוקים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">קובץ חדש וריק פתוח לכתיבה ב-<span dir="ltr">fd 3</span>. התוכנית מריצה <span dir="ltr">dup2(3, 1)</span>, כותבת <span dir="ltr">write(3, "abcd", 4)</span>, ואז <span dir="ltr">lseek(3, 0, SEEK_SET)</span> ו-<span dir="ltr">write(1, "XY", 2)</span>. מה תוכן הקובץ?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה היה נכון אילו ל-fd 1 היה f_pos משלו, ששמר את 4 מהכתיבה הקודמת. אבל ה-lseek על fd 3 שינתה את ה-f_pos של ה-struct file המשותפת.">‏<span dir="ltr">abcdXY</span>: הכתיבה דרך <span dir="ltr">fd 1</span> ממשיכה מהמקום שבו <span dir="ltr">fd 3</span> סיים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. fd 1 ו-fd 3 מצביעים על אותה struct file, ולכן f_pos אחד. ה-lseek החזירה אותו ל-0, ו-write(1) כתבה שם ודרסה את שני הבתים הראשונים: XYcd.">‏<span dir="ltr">XYcd</span>: ה-<span dir="ltr">lseek</span> דרך <span dir="ltr">fd 3</span> הזיזה גם את המיקום של <span dir="ltr">fd 1</span></button></li>
+        <li><button data-feedback="dup2 לא יוצרת קובץ חדש ולא רשומה חדשה. היא מעתיקה את המצביע, ו-f_count עולה ל-2, ושני המתארים כותבים לאותו קובץ.">‏<span dir="ltr">abcd</span> בקובץ אחד ו-<span dir="ltr">XY</span> בקובץ נפרד</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">האב פתח קובץ בגודל 100 בתים ב-<span dir="ltr">fd 3</span> וקרא 20 בתים (<span dir="ltr">f_pos = 20</span>). הוא קרא ל-<span dir="ltr">fork()</span>. הבן הריץ <span dir="ltr">lseek(3, 0, SEEK_SET)</span>. עכשיו האב מריץ <span dir="ltr">read(3, buf, 10)</span>. אילו בתים הוא מקבל?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה היה נכון רק אילו לאב היה f_pos פרטי. אחרי fork הרשומה משותפת, ו-lseek של הבן שינתה את ה-f_pos שלה.">הבתים <span dir="ltr">[20..29]</span>, כי ל-<span dir="ltr">lseek</span> של הבן אין השפעה על האב</button></li>
+        <li><button data-correct="true" data-feedback="נכון. fork שכפלה את טבלת ה-FD אבל לא את struct file, ולכן f_pos אחד לשניהם. lseek של הבן החזירה אותו ל-0, והקריאה של האב מתחילה משם.">הבתים <span dir="ltr">[0..9]</span>, כי <span dir="ltr">f_pos</span> משותף וה-<span dir="ltr">lseek</span> של הבן החזירה אותו להתחלה</button></li>
+        <li><button data-feedback="f_pos_lock מגן על f_pos כדי שכתיבות לא ידרסו זו את זו. הוא לא גורם לקריאה להיכשל, וה-lseek של הבן כבר הסתיימה לפני הקריאה של האב.">הקריאה נכשלת, כי הבן שינה את <span dir="ltr">f_pos</span> שהאב משתמש בו</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לקובץ שני קישורים (<span dir="ltr">i_links_count = 2</span>), ותהליך מחזיק אותו פתוח (<span dir="ltr">f_count = 1</span>). מריצים <span dir="ltr">unlink</span> על שני השמות, זה אחר זה, ורק אחר כך התהליך סוגר את המתאר. מתי מתקיימים שני התנאים לשחרור ה-<span dir="ltr">inode</span> והבלוקים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="אחרי ה-unlink הראשון i_links_count הוא 1, לא 0, ולכן הקובץ עדיין מחובר לתיקייה בשם השני.">אחרי ה-<span dir="ltr">unlink</span> הראשון, כי הוסר שם אחד</button></li>
+        <li><button data-feedback="אחרי ה-unlink השני links == 0, אבל f_count עדיין 1. השחרור דורש את שני התנאים יחד.">אחרי ה-<span dir="ltr">unlink</span> השני, כי אין יותר שמות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. אחרי שני ה-unlink: links == 0 אבל f_count = 1, אז שום דבר לא משוחרר. רק אחרי close, כש-f_count יורד ל-0, שני התנאים מתקיימים יחד.">רק אחרי <span dir="ltr">close</span>, כש-<span dir="ltr">links == 0</span> וגם <span dir="ltr">f_count == 0</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">תוכנית כותבת רשומה עם <span dir="ltr">write(4, buf, 64)</span>, שחוזרת עם 64, ורק אז מודיעה למשתמש "נשמר". באיזה רגע הנתונים והמטא-דאטה של ה-<span dir="ltr">inode</span> מובטח שנכתבו ל-<span dir="ltr">SSD</span> הפיזי?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ב-write הבתים הועתקו למטמון הדפים והדף סומן מלוכלך (שקף 16). הוא יגיע ל-SSD ב-writeback או ב-fsync(), לא בהכרח כבר כשה-write חזרה.">כשה-<span dir="ltr">write</span> חזרה עם 64</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי שקף 22 fsync(fd) כופה מיד כתיבה של כל הדפים המלוכלכים של הקובץ ושל מטא-דאטה של ה-inode אל ה-SSD, ולכן רק אחרי שחזרה אפשר להודיע 'נשמר'. עד אז הדף יכול להיות עדיין מלוכלך במטמון.">כש-<span dir="ltr">fsync(4)</span> חזרה</button></li>
+        <li><button data-feedback="lseek לא כותבת כלום לדיסק: היא רק משנה את f_pos בזיכרון, בלי שום גישה לדיסק (שקף 20).">אחרי קריאה ל-<span dir="ltr">lseek(4, 0, SEEK_SET)</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">תוכנית קוראת <span dir="ltr">size = lseek(0, 0, SEEK_END)</span> כדי לדעת את גודל הקלט שלה. בהרצה אחת <span dir="ltr">fd 0</span> מופנה לקובץ רגיל בן 100 בתים, ובהרצה אחרת הקלט מגיע דרך צינור (<span dir="ltr">pipe</span>). מה יחזיר <span dir="ltr">lseek</span> בכל אחת?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="על צינור lseek לא מחזירה גודל: צינורות הם בין המתארים שאי אפשר לחפש בהם, והקריאה נכשלת.">100 בשתי ההרצות, כי <span dir="ltr">SEEK_END</span> תמיד מחזירה את הגודל</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בקובץ SEEK_END מחזירה i_size + 0 = 100. צינור הוא מתאר שאי אפשר לחפש בו, ולכן הקריאה מחזירה -1 עם errno = ESPIPE.">‏<span dir="ltr">100</span> על הקובץ, ו-<span dir="ltr">-1</span> עם <span dir="ltr">errno = ESPIPE</span> על הצינור</button></li>
+        <li><button data-feedback="על קובץ רגיל lseek עובדת ומחזירה את המיקום החדש. ESPIPE שמור למתארים שאי אפשר לחפש בהם, לא לקבצים.">‏<span dir="ltr">-1</span> עם <span dir="ltr">errno = ESPIPE</span> בשתי ההרצות, כי <span dir="ltr">fd 0</span> הוא קלט</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>
