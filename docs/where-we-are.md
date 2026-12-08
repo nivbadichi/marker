@@ -214,3 +214,9 @@
   the slides show them. The syllabus PDF is kept off the site, and the cloud course's materials page stays
   empty (his choice).
 - One interactive example: an IPv4 address in binary with a prefix slider (chapter 7).
+- 2026-12-08, last pass: an empty materials page now tells visitors the materials will appear once added
+  (it used to give build instructions), and six lesson lines in three courses that still spoke as "we"
+  were reworded (quotes of slides and students left as quotes). Live, checked on the site.
+- The three open points about the cloud course (which limits list some services belong to, alone or in
+  pairs for the presentation, the Ubuntu support wording) are dropped by the owner's word: the pages keep
+  what the slides say.
