@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>בקרת זרימה: if ו-while</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="06-flow-control">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: להחליט מה רץ, וכמה פעמים</h2>
+    <p>
+      עד עכשיו כל שורה רצה פעם אחת, לפי הסדר. בקרת זרימה (<span dir="ltr">flow control</span>) משנה את זה בשתי דרכים:
+      <span dir="ltr">if</span> מחליט <strong>אם</strong> קטע קוד ירוץ, ו-<span dir="ltr">while</span> מחליט <strong>כמה פעמים</strong>.
+    </p>
+    <p>
+      ובפייתון אין סוגריים מסולסלים שמסמנים איפה קטע קוד מתחיל ונגמר. את זה עושה ההזחה (<span dir="ltr">indentation</span>), ולכן היא לא עניין של סגנון אלא חלק מהתחביר.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 57</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. ההזחה היא הבלוק</h2>
+<pre><code>if condition_1:
+    action_1
+elif condition_2:
+    action_2
+else:
+    fallback_action</code></pre>
+    <ul>
+      <li><strong>הנקודתיים פותחות <span class="term" data-term="block">בלוק</span>.</strong> כל שורת <span dir="ltr">if</span>, <span dir="ltr">elif</span>, <span dir="ltr">else</span> ו-<span dir="ltr">while</span> נגמרת ב-<span dir="ltr">:</span>.</li>
+      <li><strong>השורות המוזחות שייכות לבלוק.</strong> הבלוק נגמר איפה שההזחה נגמרת.</li>
+      <li><strong>4 רווחים לכל רמה</strong>, לפי התקן של פייתון (<span dir="ltr">PEP 8</span>). ערבוב של טאבים ורווחים גורם לשגיאות.</li>
+    </ul>
+    <aside class="callout callout-note">
+      <p>רק ה-<span dir="ltr">if</span> חובה. <span dir="ltr">elif</span> ו-<span dir="ltr">else</span> הם רשות, ואפשר לשרשר כמה <span dir="ltr">elif</span> שרוצים.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 58</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. if, elif, else, שורה אחרי שורה</h2>
+<pre><code>from random import random
+num = random()
+print(num)
+if num &gt; 0.5:
+    if num &lt; 0.75:
+        print("good")
+    else:
+        print("great")
+elif num &gt; 0.25:
+    print("poor")
+else:
+    print("awful")</code></pre>
+    <p><span dir="ltr">random()</span> מחזיר מספר בין 0 ל-1. השקף עוקב אחרי ריצה שבה יצא <span dir="ltr">0.62</span>:</p>
+    <ol>
+      <li><span dir="ltr">print(num)</span> מציג <span dir="ltr">0.62</span>, כדי לראות מה יצא בריצה הזו.</li>
+      <li><span dir="ltr">0.62 &gt; 0.5</span> הוא <span dir="ltr">True</span>: פייתון נכנסת לבלוק הזה <strong>ומדלגת</strong> על ה-<span dir="ltr">elif</span> וה-<span dir="ltr">else</span> שמתחתיו.</li>
+      <li>בפנים יש <span dir="ltr">if</span> מקונן, רמה אחת עמוק יותר: <span dir="ltr">0.62 &lt; 0.75</span> הוא <span dir="ltr">True</span> גם כן.</li>
+      <li>ולכן מודפס <span dir="ltr">good</span>. ריצה נוספת של התא תיתן מספר חדש, ואולי מילה חדשה.</li>
+    </ol>
+    <aside class="callout callout-key">
+      <p>בשרשרת <span dir="ltr">if / elif / else</span> רץ <strong>לכל היותר בלוק אחד</strong>: הראשון שהתנאי שלו נכון. ה-<span dir="ltr">elif</span> נבדק רק אם כל מה שמעליו נכשל.</p>
+    </aside>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">נסו: מה יודפס בריצה שבה num הוא 0.3? ו-0.9?</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>0.3:</strong> <span dir="ltr">0.3 &gt; 0.5</span> נכשל, אז עוברים ל-<span dir="ltr">elif</span>: <span dir="ltr">0.3 &gt; 0.25</span> נכון, ומודפס <span dir="ltr">poor</span>. ה-<span dir="ltr">else</span> לא נבדק בכלל.</div>
+        <div class="reveal-step"><strong>0.9:</strong> <span dir="ltr">0.9 &gt; 0.5</span> נכון, נכנסים לבלוק. ה-<span dir="ltr">if</span> המקונן <span dir="ltr">0.9 &lt; 0.75</span> נכשל, ולכן ה-<span dir="ltr">else</span> המקונן רץ: <span dir="ltr">great</span>.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 59–63</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. while חוזר עד שהבדיקה נכשלת</h2>
+<pre><code>i = 1
+prod = 1
+while(i &lt; 11):
+    prod *= i
+    i += 1
+else:
+    print("{:,}".format(prod))</code></pre>
+    <table>
+      <thead><tr><th dir="ltr">i</th><th dir="ltr">prod</th><th>מה קורה</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>1</td><td>קודם הבדיקה: <span dir="ltr">1 &lt; 11</span> נכון, ולכן גוף הלולאה רץ.</td></tr>
+        <tr><td>2</td><td>2</td><td>כל סיבוב מכפיל את <span dir="ltr">prod</span> ב-<span dir="ltr">i</span>, ואז מוסיף 1 ל-<span dir="ltr">i</span>. ואז הבדיקה רצה שוב.</td></tr>
+        <tr><td>3</td><td>6</td><td></td></tr>
+        <tr><td>4</td><td>24</td><td></td></tr>
+        <tr><td>...</td><td>...</td><td></td></tr>
+        <tr><td>11</td><td dir="ltr">3,628,800</td><td>כש-<span dir="ltr">i</span> מגיע ל-11, <span dir="ltr">11 &lt; 11</span> הוא <span dir="ltr">False</span>. הלולאה נגמרת וה-<span dir="ltr">else</span> רץ.</td></tr>
+      </tbody>
+    </table>
+    <p>
+      התוצאה היא מכפלת המספרים 1 עד 10. <span dir="ltr">"{:,}"</span> מציג אותה עם פסיקים בין קבוצות האלפים: <span dir="ltr">3,628,800</span>.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 64–66</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. break מדלג על ה-else</h2>
+<pre><code>i = 1
+prod = 1
+while(i &lt; 11):
+    prod *= i
+    if prod &gt;= 100000:
+        break
+    i += 1
+else:
+    print("{:,}".format(prod))
+print(i)</code></pre>
+    <p>
+      כש-<span dir="ltr">i</span> הוא 9, <span dir="ltr">prod</span> מגיע ל-<span dir="ltr">362,880</span>, שזה לפחות <span dir="ltr">100000</span>.
+      <span class="term" data-term="break">break</span> יוצא מהלולאה מיד, עוד לפני <span dir="ltr">i += 1</span>. לכן ה-<span dir="ltr">else</span> לא רץ ולא מודפסת המכפלה, וה-<span dir="ltr">print(i)</span> שאחרי הלולאה מדפיס <span dir="ltr">9</span>.
+    </p>
+    <aside class="callout callout-key">
+      <p>ה-<span dir="ltr">else</span> של לולאה רץ רק כשהבדיקה הפכה ל-<span dir="ltr">False</span> מעצמה. יציאה עם <span dir="ltr">break</span> מדלגת עליו. כך ה-<span dir="ltr">else</span> מספר איך הלולאה נגמרה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 67</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">בקוד של השקף (good / great / poor / awful), מה יודפס כש-<span dir="ltr">num</span> הוא בדיוק <span dir="ltr">0.5</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="good דורש קודם ש-num &gt; 0.5 יתקיים. 0.5 אינו גדול מ-0.5, ולכן לא נכנסים לבלוק הראשון בכלל.">good</button></li>
+        <li><button data-correct="true" data-feedback="נכון. 0.5 &gt; 0.5 הוא False, אז עוברים ל-elif: 0.5 &gt; 0.25 הוא True, ומודפס poor.">poor</button></li>
+        <li><button data-feedback="else רץ רק אם כל התנאים שמעליו נכשלו. כאן ה-elif (0.5 &gt; 0.25) מצליח.">awful</button></li>
+        <li><button data-feedback="בשרשרת if/elif/else רץ לכל היותר בלוק אחד, הראשון שהתנאי שלו נכון.">poor ואחריו awful</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ובאותו קוד, מה יודפס כש-<span dir="ltr">num</span> הוא <span dir="ltr">0.75</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="good דורש num &lt; 0.75, ו-0.75 אינו קטן מ-0.75.">good</button></li>
+        <li><button data-correct="true" data-feedback="נכון. 0.75 &gt; 0.5 נכון, נכנסים לבלוק. 0.75 &lt; 0.75 שקרי, ולכן ה-else המקונן רץ: great.">great</button></li>
+        <li><button data-feedback="ה-elif נבדק רק כשה-if הראשון נכשל. כאן 0.75 &gt; 0.5 מצליח, אז ה-elif לא נבדק בכלל.">poor</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה יודפס?</p>
+<pre><code>i = 1
+total = 0
+while i &lt; 5:
+    total += i
+    i += 1
+else:
+    print(total, i)</code></pre>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הלולאה מוסיפה את i לפני שהיא מגדילה אותו, והבדיקה i &lt; 5 עוצרת לפני 5. כלומר 1+2+3+4, לא עד 5.">15 5</button></li>
+        <li><button data-correct="true" data-feedback="נכון. total מקבל 1+2+3+4 = 10. כש-i מגיע ל-5 הבדיקה נכשלת, הלולאה נגמרת מעצמה, וה-else מדפיס 10 5.">10 5</button></li>
+        <li><button data-feedback="i ממשיך לגדול גם בסיבוב האחרון, ולכן ביציאה הוא 5, לא 4.">10 4</button></li>
+        <li><button data-feedback="else של לולאה רץ כשהבדיקה נכשלת מעצמה, וזה בדיוק מה שקורה כאן. רק break היה מדלג עליו.">כלום, כי else רץ רק אם הלולאה לא רצה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה יודפס?</p>
+<pre><code>i = 0
+while i &lt; 10:
+    i += 3
+    if i &gt; 5:
+        break
+else:
+    print("done")
+print(i)</code></pre>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הלולאה נגמרה ב-break, ולכן ה-else לא רץ ו-done לא מודפס.">done ואז 6</button></li>
+        <li><button data-correct="true" data-feedback="נכון. i עובר 3 ואז 6. ב-6 התנאי i &gt; 5 מתקיים, break יוצא מיד ומדלג על ה-else. מודפס רק 6.">רק 6</button></li>
+        <li><button data-feedback="ב-i = 6 כבר מתקיים i &gt; 5, ו-break עוצר את הלולאה. היא לא מגיעה ל-12.">רק 12</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה יודפס?</p>
+<pre><code>i = 20
+while i &lt; 10:
+    i += 1
+else:
+    print("else", i)</code></pre>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. הבדיקה 20 &lt; 10 נכשלת כבר בפעם הראשונה, אז הגוף לא רץ אף פעם. אבל הלולאה נגמרה בלי break, ולכן ה-else רץ: else 20.">else 20</button></li>
+        <li><button data-feedback="ה-else לא תלוי בכך שהגוף רץ: הוא רץ בכל פעם שהבדיקה נכשלת מעצמה, גם בפעם הראשונה.">כלום</button></li>
+        <li><button data-feedback="הגוף (i += 1) לא רץ אף פעם, כי הבדיקה נכשלת מההתחלה. i נשאר 20.">else 21</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">איזה מהקטעים האלה יגרום לשגיאה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="if בלי elif ובלי else חוקי לגמרי: רק ה-if חובה.">if x &gt; 0: ואחריו שורה מוזחת print(x), בלי else</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בלי נקודתיים בסוף שורת ה-if לא נפתח בלוק, וזו שגיאת תחביר. כל שורת if, elif, else ו-while נגמרת ב-:.">if x &gt; 0 ואחריו שורה מוזחת print(x)</button></li>
+        <li><button data-feedback="elif חוקי גם בלי else אחריו: גם elif וגם else הם רשות.">if, אחריו elif, בלי else, כולם עם נקודתיים ושורות מוזחות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בלולאה של השקף עם <span dir="ltr">break</span>, מה היה קורה אם הסף היה <span dir="ltr">prod &gt;= 10000000</span> (עשרה מיליון) במקום <span dir="ltr">100000</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. המכפלה המקסימלית היא 3,628,800, פחות מעשרה מיליון, אז break לא מופעל אף פעם. הלולאה נגמרת מעצמה ב-i = 11, ה-else מדפיס 3,628,800, ואחריו מודפס 11.">יודפס 3,628,800 ואחריו 11</button></li>
+        <li><button data-feedback="break מופעל רק אם התנאי מתקיים. כאן המכפלה לעולם לא מגיעה לעשרה מיליון.">יודפס 9, כמו בשקף</button></li>
+        <li><button data-feedback="הבדיקה i &lt; 11 עדיין עוצרת את הלולאה כש-i מגיע ל-11, גם בלי break.">הלולאה לא תיגמר לעולם</button></li>
+      </ul>
+    </div>
+
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

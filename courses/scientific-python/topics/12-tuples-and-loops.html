@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>טאפלים ולולאות for</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="12-tuples-and-loops">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: רצף שאי אפשר לשנות, ולולאה שעוברת על כל רצף</h2>
+    <p>
+      <span class="term" data-term="tuple">טאפל</span> (<span dir="ltr">tuple</span>) הוא "כמו רשימה, אבל אי אפשר לשנות אותו": יש לו סדר, אפשר לקרוא ממנו באינדקס ובחיתוך, אבל אי אפשר להחליף בו איבר.
+      ובחצי השני של הפרק: לולאת <span dir="ltr">for</span>, הדרך של פייתון לבקר בכל איבר של רצף, בלי מונה.
+    </p>
+    <p>שני הנושאים נפגשים ב<span class="term" data-term="sequence-unpacking">פריקה</span>: הכנסת האיברים של רצף לכמה שמות בבת אחת, שמשמשת גם בתוך לולאות.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 41, 49</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. טאפל לא משתנה</h2>
+<pre><code>t1 = tuple()     # ()
+t2 = ()          # ()
+t3 = (1,2,3)     # (1, 2, 3)
+mixedTuple[0]        # 17
+mixedTuple[0] = 18   # TypeError: 'tuple' object does not support item assignment</code></pre>
+    <p>אינדקס וחיתוך עובדים בדיוק כמו ברשימה. השמה לאיבר לא.</p>
+    <h3>כלי הרצף על טאפל</h3>
+<pre><code>mixedTuple = (17, 13.37, 'tuple', 543265e-3, True, ('\n',0,False), [t1,t2,t3], None)
+len(mixedTuple)             # 8
+True in mixedTuple          # True
+False not in mixedTuple     # True
+mixedTuple.index('tuple')   # 2
+mixedTuple[3]               # 543.265</code></pre>
+    <p>
+      <span dir="ltr">False</span> יושב בתוך הטאפל הפנימי, לא ברמה העליונה, ולכן <span dir="ltr">False not in mixedTuple</span> הוא <span dir="ltr">True</span>.
+      זה אותו כלל כמו <span dir="ltr">"Alice"</span> ברשימה המקוננת: <span dir="ltr">in</span> בודק רק את האיברים הישירים.
+    </p>
+    <h3>להמיר הלוך ושוב</h3>
+<pre><code>stringTuple = tuple("This also works")   # ('T', 'h', 'i', 's', ' ', 'a', ...)
+tupleList = list(stringTuple)            # &lt;class 'list'&gt;
+listTuple = tuple(tupleList)             # &lt;class 'tuple'&gt;
+"".join(listTuple)                       # 'This also works'</code></pre>
+    <p><span dir="ltr">tuple()</span>, <span dir="ltr">list()</span> ו-<span dir="ltr">str.join()</span> ממירים בין סוגי רצף, איבר אחרי איבר.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 42–44</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. אריזה ופריקה</h2>
+<pre><code>courseDetails = 'Scientific Programming in Python', 3, 3, ['3502826','3502811']
+type(courseDetails)    # &lt;class 'tuple'&gt;
+
+name, credits, hours, prerequisites = courseDetails
+# credits: 3, hours: 3
+
+name, credits = courseDetails
+# ValueError: too many values to unpack</code></pre>
+    <ul>
+      <li><strong>אריזה</strong> (<span dir="ltr">packing</span>): הפסיקים אורזים את ארבעת הערכים לטאפל אחד. הסוגריים העגולים לא חובה.</li>
+      <li><strong>פריקה</strong> (<span dir="ltr">unpacking</span>): שם אחד לכל איבר, לפי המקום.</li>
+      <li>המספרים חייבים להתאים: ארבעה ערכים לא נכנסים לשני שמות.</li>
+    </ul>
+<pre><code>a,b,c = [1,2,3]
+d,e,f = "def"
+print(a,b,c,d,e,f)     # 1 2 3 d e f</code></pre>
+    <p>כל רצף נפרק באותה דרך: גם רשימה וגם מחרוזת. ולפי השקף, זה כבר נעשה קודם, כשפונקציה החזירה כמה ערכים.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 45–48</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. הצורה של for</h2>
+<pre><code>for &lt;item&gt; in &lt;iterable&gt;:
+    &lt;do something&gt;
+else:
+    &lt;after the loop&gt;</code></pre>
+    <p>
+      ה-<span class="term" data-term="for-loop"><span dir="ltr">for</span></span> של פייתון היא לולאת "לכל איבר" (<span dir="ltr">for-each</span>): אין בה <span dir="ltr">(init; condition; step)</span> כמו ב-<span dir="ltr">C</span> או <span dir="ltr">Java</span>, ואין צורך במונה. פייתון מוסרת כל איבר בתורו.
+      ה-<span dir="ltr">else</span> לא חובה: הוא רץ כשהלולאה מסתיימת, ומדולג אם היא נגמרה ב-<span dir="ltr">break</span>.
+    </p>
+<pre><code>fruits = ["apples", "oranges", "bananas", "lemons"]
+for fruit in fruits:
+    print(fruit)
+else:
+    print("No more fruits.")</code></pre>
+    <p>בכל סיבוב <span dir="ltr">fruit</span> מקבל את האיבר הבא והגוף רץ: <span dir="ltr">apples</span>, <span dir="ltr">oranges</span>, <span dir="ltr">bananas</span>, <span dir="ltr">lemons</span>. הרשימה נגמרת, ולכן ה-<span dir="ltr">else</span> רץ פעם אחת ומדפיס <span dir="ltr">No more fruits.</span></p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 50–56</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. לולאה על מחרוזת, ו-enumerate</h2>
+<pre><code>num = 0
+for char in "171337984230423":
+    num += int(char)
+# num is 57</code></pre>
+    <p>
+      <span dir="ltr">char</span> הוא מחרוזת, ולכן <span dir="ltr">int(char)</span> הופך את <span dir="ltr">'7'</span> ל-7 לפני החיבור.
+      <span dir="ltr">1+7+1+3+3+7+9+8+4+2+3+0+4+2+3 = 57</span>.
+    </p>
+<pre><code>num = 0
+for i,char in enumerate("171337984230423"):
+    num += int(char) if i%3 == 0 else 0
+# num is 19</code></pre>
+    <p>
+      <span class="term" data-term="enumerate"><span dir="ltr">enumerate()</span></span> מוסר גם את האינדקס, וכל סיבוב נפרק לשני שמות: <span dir="ltr">i</span> ו-<span dir="ltr">char</span>.
+      רק <span dir="ltr">i = 0, 3, 6, 9, 12</span> נספרים: <span dir="ltr">1+3+9+2+4 = 19</span>.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 57–58</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. range: לספור בלי רשימה</h2>
+    <table>
+      <thead><tr><th>הקוד</th><th>מה מודפס</th><th>הכלל</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">for i in range(5): print(i)</td><td dir="ltr">0 1 2 3 4</td><td><span dir="ltr">range(stop)</span> סופר מ-0 עד <span dir="ltr">stop - 1</span>.</td></tr>
+        <tr><td dir="ltr">for i in range(2,5): print(i)</td><td dir="ltr">2 3 4</td><td><span dir="ltr">range(start, stop)</span>: ההתחלה נכללת, הסוף לא, בדיוק כמו בחיתוך.</td></tr>
+        <tr><td dir="ltr">for i in range(0,10,2): print(i)</td><td dir="ltr">0 2 4 6 8</td><td>המספר השלישי הוא הצעד.</td></tr>
+      </tbody>
+    </table>
+    <h3>break מדלג על ה-else</h3>
+<pre><code>veggies = ['cucumber','lettuce','celery','eggplant','pepper','squash']
+for i in range(len(veggies)):
+    if i > 4:
+        break
+    print(veggies[i])
+else:
+    print("No more veggies.")</code></pre>
+    <p>ב-<span dir="ltr">i = 5</span> הלולאה נשברת, ולכן <span dir="ltr">squash</span> לא מודפס ובלוק ה-<span dir="ltr">else</span> מדולג.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 59–62</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. לשנות איברים לפי אינדקס</h2>
+<pre><code>for i in range(len(veggies)):
+    veggies[i] = veggies[i].upper()
+# ['CUCUMBER', 'LETTUCE', 'CELERY', 'EGGPLANT', 'PEPPER', 'SQUASH']</code></pre>
+    <aside class="callout callout-warn">
+      <p>השמה למשתנה הלולאה לא משנה כלום ברשימה: ב-<span dir="ltr">for v in veggies: v = v.upper()</span> השם <span dir="ltr">v</span> פשוט מקבל ערך חדש, והרשימה נשארת כמו שהייתה. כשצריך לכתוב בחזרה, עוברים על האינדקסים ומשנים את <span dir="ltr">veggies[i]</span>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 63</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. list comprehension</h2>
+<pre><code>numbers = [12, 14, 99, 100, 32, 6, 11, 5, 16, 89]
+
+squares = []
+for num in numbers:
+    squares.append(num**2)
+
+squaresComp = [num**2 for num in numbers]
+# [144, 196, 9801, 10000, 1024, 36, 121, 25, 256, 7921]</code></pre>
+    <p>
+      הדרך של הלולאה: מתחילים מרשימה ריקה ומוסיפים ריבוע אחד בכל סיבוב (בסיבוב הראשון <span dir="ltr">num</span> הוא 12 ונוסף 144; בשני 14 ונוסף 196; וכן הלאה).
+      <span class="term" data-term="list-comprehension">list comprehension</span> עושה את כל זה בשורה אחת: <span dir="ltr">[expression for item in iterable]</span>.
+    </p>
+<pre><code>[(num**2 if num % 2 == 0 else num) for num in numbers]
+# [144, 196, 99, 10000, 1024, 36, 11, 5, 256, 89]</code></pre>
+    <p>תנאי <span dir="ltr">if/else</span> בחלק הביטוי משנה כל איבר: מספרים זוגיים עולים בריבוע, ואי-זוגיים עוברים כמו שהם.</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">נסו: איך כותבים בשורה אחת רשימה של האורכים של ["one", "three", "five"]?</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step">הביטוי הוא מה שרוצים לקבל לכל איבר: <span dir="ltr">len(w)</span>. האוסף הוא הרשימה.</div>
+        <div class="reveal-step"><span dir="ltr">[len(w) for w in ["one", "three", "five"]]</span> נותן <span dir="ltr">[3, 5, 4]</span>.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 64–68</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">מה הטיפוס של <span dir="ltr">q</span> אחרי <span dir="ltr">q = 10, 20</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. הפסיקים אורזים את הערכים לטאפל, והסוגריים לא חובה, כמו courseDetails בשקף.">tuple, והערך (10, 20)</button></li>
+        <li><button data-feedback="רשימה נוצרת רק עם סוגריים מרובעים או list(). כאן יש רק פסיקים.">list, והערך [10, 20]</button></li>
+        <li><button data-feedback="אין כאן שגיאה: שני ערכים עם פסיק הם אריזה לטאפל.">שגיאה, כי לשם אחד אי אפשר לתת שני ערכים</button></li>
+        <li><button data-feedback="פייתון לא בוחרת אחד מהערכים; היא אורזת את שניהם.">int, והערך 20</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה קורה ב-<span dir="ltr">x, y = "hi"</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="מחרוזת היא רצף, וכל רצף אפשר לפרוק, כמו d,e,f = &quot;def&quot; בשקף.">שגיאה, כי אפשר לפרוק רק טאפלים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. למחרוזת יש שני תווים ויש שני שמות, ולכן x מקבל 'h' ו-y מקבל 'i'.">x הוא 'h' ו-y הוא 'i'</button></li>
+        <li><button data-feedback="פריקה מחלקת את הרצף איבר לכל שם, לפי המקום. היא לא מעתיקה את כל הרצף לכל שם.">x ו-y שניהם 'hi'</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">פונקציה מחזירה שלושה ערכים, וכותבים <span dir="ltr">first, second = get_values()</span>. מה יקרה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="פייתון לא זורקת ערכים בשקט. המספרים חייבים להתאים.">first ו-second מקבלים את שני הראשונים, והשלישי נזרק</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בפריקה צריך שם אחד לכל ערך. שלושה ערכים לא נכנסים לשני שמות, כמו name, credits = courseDetails בשקף.">ValueError: too many values to unpack</button></li>
+        <li><button data-feedback="אין דרך לשלוח שני ערכים לשם אחד בפריקה; כל שם מקבל ערך אחד.">second מקבל טאפל של שני הערכים האחרונים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה מדפיס <span dir="ltr">for i in range(3, 10, 3): print(i)</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. מתחילים ב-3, צעד של 3, ועוצרים לפני 10: 3, 6, 9.">3 6 9</button></li>
+        <li><button data-feedback="הסוף, 10, לא נכלל, וגם 12 עובר אותו. אחרי 9 הצעד הבא הוא 12, שכבר מחוץ לטווח.">3 6 9 12</button></li>
+        <li><button data-feedback="המספר הראשון הוא ההתחלה, לא הצעד, ו-range מתחיל ממנו.">0 3 6 9</button></li>
+        <li><button data-feedback="עם שלושה מספרים, השלישי הוא הצעד. בלעדיו היה יוצא 3 עד 9 בצעדים של 1.">3 4 5 6 7 8 9</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה תהיה <span dir="ltr">words</span> בסוף?</p>
+<pre><code>words = ["a", "b"]
+for w in words:
+    w = w * 2</code></pre>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההשמה ל-w משנה רק את השם w. הרשימה לא נוגעת בה, כמו בהערה על veggies בשקף.">['aa', 'bb']</button></li>
+        <li><button data-correct="true" data-feedback="נכון. משתנה הלולאה מקבל ערך חדש, אבל זה לא כותב בחזרה לרשימה. כדי לשנות צריך words[i] = ... עם range(len(words)).">['a', 'b']</button></li>
+        <li><button data-feedback="* 2 על מחרוזת מכפיל את המחרוזת, אבל גם זה לא נכתב לרשימה: רק w השתנה.">['a', 'b', 'a', 'b']</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה מודפס?</p>
+<pre><code>for k in [1, 2, 3]:
+    if k == 2:
+        break
+else:
+    print("done")
+print("after")</code></pre>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ה-else של לולאה רץ רק כשהיא נגמרת לבד. כאן היא נגמרה ב-break.">done ואז after</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ב-k = 2 הלולאה נשברת, ולכן ה-else מדולג, והקוד ממשיך לשורה שאחרי הלולאה.">רק after</button></li>
+        <li><button data-feedback="break יוצא מהלולאה בלבד, לא מכל התוכנית. השורה שאחרי הלולאה רצה.">כלום</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה נותן <span dir="ltr">[w.upper() if len(w) &gt; 3 else w for w in ["one", "three", "five"]]</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="if/else לפני ה-for לא מסנן איברים; הוא קובע מה לשים במקום כל אחד. one לא נעלם, הוא פשוט נשאר כמו שהוא.">['THREE', 'FIVE']</button></li>
+        <li><button data-correct="true" data-feedback="נכון. one באורך 3, ולכן נשאר כמו שהוא; three ו-five ארוכות מ-3 ועוברות ל-upper. בדיוק כמו המספרים הזוגיים בשקף.">['one', 'THREE', 'FIVE']</button></li>
+        <li><button data-feedback="התנאי בודק len(w) > 3, ו-one באורך 3 בלבד, ולכן היא לא עוברת ל-upper.">['ONE', 'THREE', 'FIVE']</button></li>
+      </ul>
+    </div>
+
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

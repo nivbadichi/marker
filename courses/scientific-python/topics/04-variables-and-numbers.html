@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>משתנים, טיפוסים ומספרים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="04-variables-and-numbers">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: פייתון עונה מיד, ומחליטה על הטיפוס לבד</h2>
+    <p>
+      פייתון היא <span class="term" data-term="interpreted">שפה מפורשת</span> (<span dir="ltr">Interpreted language</span>): היא מריצה את הקוד שורה אחר שורה, בלי שלב הידור נפרד.
+      במחברת זה נראה כך: כותבים ביטוי בתא, מריצים, והתשובה מופיעה מתחתיו.
+    </p>
+<pre><code>2+2      # 4
+a=2+2    # (no output)
+a        # 4</code></pre>
+    <p>
+      השורה השנייה לא מדפיסה כלום, כי השמה (<span dir="ltr">assignment</span>) לא מחזירה תוצאה להצגה: הערך נכנס ל"קופסה" בשם <span dir="ltr">a</span>.
+      בתא הבא <span dir="ltr">a</span> עדיין שם. משתנים נשארים בחיים לאורך כל הסשן של המחברת, לא רק בתא שבו נוצרו.
+    </p>
+    <p>
+      שני דברים שמי שבא מ-<span dir="ltr">C</span> או <span dir="ltr">Java</span> צריך לשכוח: אין הצהרה על טיפוס, ואין <span dir="ltr">++</span>.
+      הפרק עובר על המשתנים והטיפוסים, על שלוש דרכי החלוקה, על המרה בין טיפוסים ועל ההבדל בין <span dir="ltr">==</span> ל-<span dir="ltr">is</span>.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 2–7</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. אין ++ בפייתון</h2>
+<pre><code>b++       # SyntaxError: invalid syntax
+b += 1    # the Python way
+print(b)  # 17</code></pre>
+    <p>
+      בשקף <span dir="ltr">b</span> היה 16 (מהשורה <span dir="ltr">b = a**2</span>, כש-<span dir="ltr">a</span> הוא 4; <span dir="ltr">**</span> הוא חזקה).
+      <span dir="ltr">+=</span> מחבר לערך ושומר את התוצאה בחזרה באותו משתנה, ולכן <span dir="ltr">b</span> הופך ל-17.
+    </p>
+    <aside class="callout callout-warn">
+      <p><span dir="ltr">b++</span> הוא לא "פעולה שלא עובדת", אלא שגיאת תחביר: פייתון עוצרת עוד לפני שהיא מריצה את התא.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 7</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. שם אחד, שלושה טיפוסים: טיפוסים דינמיים</h2>
+<pre><code>myVar = 33
+print(type(myVar))   # &lt;class 'int'&gt;
+myVar = 1.1
+print(type(myVar))   # &lt;class 'float'&gt;
+myVar = 'a'
+print(type(myVar))   # &lt;class 'str'&gt;</code></pre>
+    <p>
+      פייתון קוראת את הערך ומחליטה לפיו מה הטיפוס. אף פעם לא מצהירים עליו.
+      אותו שם קיבל ערך חדש, ואיתו טיפוס חדש. פייתון בודקת טיפוסים <strong>בזמן ריצה</strong>, לא לפני.
+    </p>
+    <aside class="callout callout-key">
+      <p>זה <span class="term" data-term="dynamic-typing">טיפוסיות דינמית</span> (<span dir="ltr">dynamic typing</span>): השם (התווית) נשאר, וסוג הערך שמאחוריו יכול להתחלף.</p>
+    </aside>
+    <h3>חוקי שמות</h3>
+    <table>
+      <thead><tr><th>מותר</th><th>אסור</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">my_var</td><td dir="ltr">2price</td></tr>
+        <tr><td dir="ltr">_count</td><td dir="ltr">my-var</td></tr>
+        <tr><td dir="ltr">price2</td><td dir="ltr">my var</td></tr>
+      </tbody>
+    </table>
+    <p>
+      שם מתחיל באות או בקו תחתון; אחר כך מותרים אותיות, ספרות וקווים תחתונים. ואותיות גדולות וקטנות נחשבות שונות:
+      <span dir="ltr">age</span> ו-<span dir="ltr">Age</span> הם שני משתנים שונים.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 9–12</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. int ו-float: ביטים, ונקודה אחת שמשנה הכול</h2>
+<pre><code>bin(42)              # '0b101010'
+(42).bit_length()    # 6</code></pre>
+    <p>
+      מספר שלם (<span dir="ltr">int</span>) נשמר כביטים: 42 בבינארי הוא <span dir="ltr">101010</span>, שישה ביטים.
+      הסוגריים סביב 42 הם מה שמאפשר לקרוא למתודה על מספר.
+    </p>
+<pre><code>fminutes = 415.
+print(type(fminutes))   # &lt;class 'float'&gt;
+nminutes = 415
+print(type(nminutes))   # &lt;class 'int'&gt;</code></pre>
+    <p><span dir="ltr">415.</span> ו-<span dir="ltr">415</span> נראים כמעט אותו דבר, אבל הנקודה בסוף הופכת את הראשון ל-<span dir="ltr">float</span>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 13–14</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. שלוש דרכים לחלק</h2>
+    <p>השאלה בשקף: 415 דקות, כמה שעות זה?</p>
+    <table>
+      <thead><tr><th>אופרטור</th><th>שם</th><th>הקוד</th><th>התוצאה</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">/</td><td>חלוקה אמיתית (<span dir="ltr">true division</span>)</td><td dir="ltr">nminutes / 60</td><td dir="ltr">6.916666666666667</td></tr>
+        <tr><td dir="ltr">//</td><td><span class="term" data-term="floor-division">חלוקה שלמה</span> (<span dir="ltr">floor division</span>)</td><td dir="ltr">nminutes // 60</td><td dir="ltr">6</td></tr>
+        <tr><td dir="ltr">%</td><td><span class="term" data-term="modulus">שארית</span> (<span dir="ltr">modulus</span>)</td><td dir="ltr">nminutes % 60</td><td dir="ltr">55</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><span dir="ltr">/</span> תמיד מחזיר <span dir="ltr">float</span>, גם כששני המספרים שלמים.</li>
+      <li><span dir="ltr">//</span> מעגל כלפי מטה לשעות שלמות. עם <span dir="ltr">int</span> מקבלים <span dir="ltr">int</span>; <span dir="ltr">415. // 60</span> נותן <span dir="ltr">6.0</span>.</li>
+      <li><span dir="ltr">%</span> נותן את מה שנשאר: 415 דקות הן 6 שעות ו-55 דקות.</li>
+    </ul>
+    <aside class="callout callout-key">
+      <p><span dir="ltr">//</span> ו-<span dir="ltr">%</span> הולכים יחד: <span dir="ltr">//</span> אומר כמה פעמים שלמות נכנס המחלק, ו-<span dir="ltr">%</span> אומר מה נשאר אחרי זה.</p>
+    </aside>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">נסו: 200 דקות, כמה שעות ודקות?</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><span dir="ltr">200 // 60</span> הוא <span dir="ltr">3</span>: שלוש שעות שלמות (180 דקות).</div>
+        <div class="reveal-step"><span dir="ltr">200 % 60</span> הוא <span dir="ltr">20</span>: מה שנשאר אחרי 180.</div>
+        <div class="reveal-step">ובדיקה: <span dir="ltr">3 * 60 + 20 = 200</span>. ואילו <span dir="ltr">200 / 60</span> היה נותן <span dir="ltr">3.3333333333333335</span>, מספר אחד שלא מפריד בין השעות לדקות.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 15–17</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. להמיר טיפוס בעצמכם</h2>
+<pre><code>int(6.0)     # 6
+float(6)     # 6.0
+str(44.12)   # '44.12'</code></pre>
+    <p>
+      <span class="term" data-term="casting">המרת טיפוס</span> נעשית בקריאה לשם הטיפוס כפונקציה.
+    </p>
+    <aside class="callout callout-warn">
+      <p><span dir="ltr">int()</span> חותך את החלק העשרוני. הוא <strong>לא</strong> מעגל: <span dir="ltr">int(6.9)</span> הוא 6, לא 7.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 18</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. אותו ערך, אותו אובייקט? == מול is</h2>
+    <p>בשקף: <span dir="ltr">fhours = 6.0</span> (<span dir="ltr">float</span>) ו-<span dir="ltr">nhours = 6</span> (<span dir="ltr">int</span>).</p>
+    <table>
+      <thead><tr><th>הבדיקה</th><th>התוצאה</th><th>למה</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">fhours == nhours</td><td dir="ltr">True</td><td><span dir="ltr">==</span> משווה ערכים, ו-6.0 שווה ל-6.</td></tr>
+        <tr><td dir="ltr">type(fminutes) == type(nminutes)</td><td dir="ltr">False</td><td>הטיפוסים עצמם שונים: <span dir="ltr">float</span> מול <span dir="ltr">int</span>.</td></tr>
+        <tr><td dir="ltr">fhours is nhours</td><td dir="ltr">False</td><td><span dir="ltr">is</span> בודק <span class="term" data-term="identity">זהות</span>: האם זה אותו אובייקט בדיוק. אלה שני אובייקטים שונים.</td></tr>
+        <tr><td dir="ltr">nhours2 = int(fhours)<br>nhours2 is nhours</td><td dir="ltr">True</td><td>מספרים שלמים קטנים נשמרים במטמון, ולכן שני ה-6 הם אותו אובייקט.</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>הכלל מהשקף: משווים ערכים עם <span dir="ltr">==</span>, ושומרים את <span dir="ltr">is</span> ל-<span dir="ltr">None</span>. התוצאה <span dir="ltr">True</span> בשורה האחרונה היא פרט של המטמון, לא סיבה להשוות מספרים עם <span dir="ltr">is</span>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 19</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">סרט נמשך 250 דקות. מה מדפיס <span dir="ltr">print(250 // 60, 250 % 60)</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זו התוצאה של חלוקה אמיתית עם /, שמחזירה מספר עשרוני אחד. // ו-% מחזירים שני חלקים נפרדים.">4.166666666666667</button></li>
+        <li><button data-correct="true" data-feedback="נכון. // סופר כמה פעמים שלמות 60 נכנס ב-250 (ארבע, כלומר 240 דקות), ו-% נותן את מה שנשאר: 10.">4 10</button></li>
+        <li><button data-feedback="// מעגל כלפי מטה, לא לשלם הקרוב. 250 חלקי 60 הוא 4.17, ולמטה זה 4.">5 10</button></li>
+        <li><button data-feedback="% לא נותן את השבר העשרוני (0.17) אלא את מספר הדקות שנשארו אחרי 4 שעות שלמות.">4 0.17</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה הטיפוס של <span dir="ltr">y</span> אחרי <span dir="ltr">x = 7.</span> ואז <span dir="ltr">y = x // 2</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="// אכן מוריד את החלק העשרוני, אבל הוא שומר על הטיפוס: אם אחד המספרים float, התוצאה float. כמו 415. // 60 שנותן 6.0.">int, כי // תמיד נותן מספר שלם</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הנקודה ב-7. הופכת את x ל-float, ו-// עם float מחזיר float: y הוא 3.0.">float, והערך הוא 3.0</button></li>
+        <li><button data-feedback="3.5 היה יוצא מחלוקה אמיתית עם /. // מעגל כלפי מטה.">float, והערך הוא 3.5</button></li>
+        <li><button data-feedback="אין כאן שום מחרוזת: 7. הוא מספר, הנקודה רק הופכת אותו ל-float.">str, כי יש נקודה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה מחזיר <span dir="ltr">int(-2.7)</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="-3 היה יוצא מעיגול למספר הקרוב. int() לא מעגל, הוא חותך את החלק העשרוני.">-3, כי זה המספר השלם הקרוב</button></li>
+        <li><button data-correct="true" data-feedback="נכון. int() חותך את מה שאחרי הנקודה, כמו ש-int(6.9) הוא 6. כשחותכים את .7 מ-2.7- נשאר 2-.">-2</button></li>
+        <li><button data-feedback="int() ממיר את הערך גם כשיש בו שבר: הוא פשוט זורק את השבר. שגיאה הייתה יוצאת רק מקלט שאינו מספר.">שגיאה, כי למספר יש חלק עשרוני</button></li>
+        <li><button data-feedback="int() לא נוגע בסימן. הוא רק חותך את החלק העשרוני.">2</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">אחרי <span dir="ltr">v = 5</span> ואז <span dir="ltr">v = v / 5</span>, מה יחזיר <span dir="ltr">type(v)</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="v התחיל כ-int, אבל בפייתון הטיפוס שייך לערך ולא לשם. הערך החדש הוא תוצאה של /.">&lt;class 'int'&gt;, כי v הוגדר כ-int</button></li>
+        <li><button data-correct="true" data-feedback="נכון. / תמיד מחזיר float, והשם v פשוט מצביע עכשיו על הערך החדש 1.0. זו טיפוסיות דינמית.">&lt;class 'float'&gt;</button></li>
+        <li><button data-feedback="פייתון לא בודקת מראש שהטיפוס נשמר: מותר להכניס לאותו שם ערך מטיפוס אחר.">TypeError, כי אי אפשר לשנות טיפוס של משתנה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">איזה מהשמות האלה הוא שם חוקי למשתנה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="שם לא יכול להתחיל בספרה, כמו 2price בשקף.">3rd_place</button></li>
+        <li><button data-feedback="מקף אסור בשם: פייתון תקרא את זה כחיסור, כמו my-var בשקף.">total-sum</button></li>
+        <li><button data-correct="true" data-feedback="נכון. מתחיל בקו תחתון, ואחריו אותיות וספרה: כל התווים מותרים.">_total2</button></li>
+        <li><button data-feedback="רווח מפריד את זה לשני שמות, ולכן זה לא שם אחד חוקי, כמו my var בשקף.">total sum</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בתא אחד כותבים <span dir="ltr">a = 3*3</span> ומריצים, ובתא הבא <span dir="ltr">a + 1</span>. מה קורה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="המשתנה לא נעלם בסוף התא: משתנים נשארים בחיים לכל הסשן.">שגיאה, כי a הוגדר בתא אחר</button></li>
+        <li><button data-correct="true" data-feedback="נכון. התא הראשון לא מציג כלום (השמה לא מחזירה פלט), אבל a שמור, והתא השני מציג 10.">התא הראשון לא מציג כלום, והשני מציג 10</button></li>
+        <li><button data-feedback="השמה לא מציגה את הערך שנשמר: בשקף a=2+2 נתן (no output).">התא הראשון מציג 9, והשני מציג 10</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ידוע ש-<span dir="ltr">x = 5.0</span> ו-<span dir="ltr">y = 5</span>. איזו בדיקה מתאימה לשאלה "האם יש להם אותו ערך"?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. == משווה ערכים, ו-5.0 שווה ל-5, ולכן התשובה True.">x == y</button></li>
+        <li><button data-feedback="is בודק אם זה אותו אובייקט בדיוק, וזה float מול int: שני אובייקטים שונים. התשובה תהיה False למרות שהערכים שווים.">x is y</button></li>
+        <li><button data-feedback="זה משווה את הטיפוסים, לא את הערכים, ונותן False כי float אינו int.">type(x) == type(y)</button></li>
+      </ul>
+    </div>
+
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

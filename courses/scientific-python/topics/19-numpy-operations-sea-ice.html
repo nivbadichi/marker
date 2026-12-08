@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פעולות על מערכים ונתוני קרח הים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="19-numpy-operations-sea-ice">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: עובדים על כל המערך בבת אחת</h2>
+    <p>
+      כותרת היחידה בשקפים אומרת את זה במשפט אחד: <span dir="ltr">Work on the whole array at once</span>.
+      במקום לולאה שעוברת איבר אחר איבר, כותבים פעולה אחת על המערך, ו-<span dir="ltr">NumPy</span> מריצה אותה על כל האיברים, ב-<span dir="ltr">C</span>.
+    </p>
+    <p>
+      החלק הראשון של הפרק עובר על הכלים: אינדקס עם רשימה, השוואה, מערכים אקראיים, סטטיסטיקה ופונקציות על כל איבר.
+      החלק השני מפעיל אותם על נתונים אמיתיים: 40 שנה של מדידות לוויין של <strong>קרח הים</strong> בשני הקטבים.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>, עמ׳ 56, 66</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. אינדקס עם רשימה, והשוואה איבר מול איבר</h2>
+<pre><code>a = np.arange(10)               # [0 1 2 3 4 5 6 7 8 9]
+l = [0, 1, 2, 3, 4, 0, 1, 2, 3, 4]
+b = a[l]                        # [0 1 2 3 4 0 1 2 3 4]
+a == b
+# [ True  True  True  True  True False False False False False]</code></pre>
+    <ul>
+      <li>רשימה של אינדקסים בוחרת את האיברים האלה, <strong>בסדר הזה</strong>, וחזרות מותרות. התוצאה היא מערך חדש באורך הרשימה.</li>
+      <li><span dir="ltr">==</span> בין שני מערכים משווה איבר מול איבר, ומחזיר מערך של <span dir="ltr">True</span> ו-<span dir="ltr">False</span>, לא תשובה אחת.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>, עמ׳ 57–58</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. מערכים אקראיים</h2>
+<pre><code>rand = np.random.rand(6, 6) * 2 * np.pi          # floats in [0, 2*pi)
+randint = np.random.randint(1, 20, size=(5, 5))  # ints 1 to 19</code></pre>
+    <ul>
+      <li><span dir="ltr">np.random.rand(6, 6)</span> נותן 36 מספרים עשרוניים בין 0 ל-1. הכפל ב-<span dir="ltr">2 * np.pi</span> מותח אותם לטווח 0 עד 6.28.</li>
+      <li>ב-<span dir="ltr">randint</span> הסוף (20) לא נכלל, כמו ב-<span dir="ltr">range()</span>: המספרים הם 1 עד 19.</li>
+      <li>המספרים יוצאים שונים בכל הרצה.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>, עמ׳ 59</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. חשבון וסטטיסטיקה על מערך שלם</h2>
+    <p>בשקף יצאה מטריצת <span dir="ltr">randint</span> הזו (בהרצה שלכם המספרים יהיו אחרים):</p>
+<pre><code>[[12 14  2  4 18]
+ [ 1  1 11  7  7]
+ [17  8 13 18 18]
+ [ 9 12 18  9  9]
+ [ 7  2  9  6 15]]</code></pre>
+    <table>
+      <thead><tr><th>הקוד</th><th>התוצאה</th><th>מה קרה</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">randint[0] + randint[1]</td><td dir="ltr">[13 15 13 11 25]</td><td><span dir="ltr">+</span> מחבר איבר מול איבר, בלי לולאה</td></tr>
+        <tr><td dir="ltr">randint.sum()</td><td dir="ltr">247</td><td>סכום כל 25 האיברים</td></tr>
+        <tr><td dir="ltr">randint.mean()</td><td dir="ltr">9.88</td><td><span dir="ltr">247 / 25</span></td></tr>
+        <tr><td dir="ltr">randint.std()</td><td dir="ltr">5.44</td><td>סטיית התקן של כל 25 האיברים</td></tr>
+        <tr><td dir="ltr">np.median(randint)</td><td dir="ltr">9.0</td><td>האמצע של 25 הערכים אחרי מיון</td></tr>
+        <tr><td dir="ltr">np.unique(randint)</td><td dir="ltr">[ 1  2  4  6  7  8  9 11 12 13 14 15 17 18]</td><td>כל ערך פעם אחת, ממוין: 25 מספרים, 14 ערכים שונים</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-warn">
+      <p><span dir="ltr">sum</span>, <span dir="ltr">max</span>, <span dir="ltr">min</span>, <span dir="ltr">mean</span> ו-<span dir="ltr">std</span> הן מתודות של המערך. החציון לא: הוא יושב על <span dir="ltr">np</span>, ולכן כותבים <span dir="ltr">np.median(randint)</span> ולא <span dir="ltr">randint.median()</span>. כך גם <span class="term" data-term="np-unique"><span dir="ltr">np.unique</span></span>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>, עמ׳ 60–64</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. פונקציה על כל איבר</h2>
+<pre><code>rand_sort = np.sort(rand.reshape(-1))   # 6x6 -&gt; 36 numbers, sorted
+sinus = np.sin(rand_sort)
+plt.plot(rand_sort, sinus)</code></pre>
+    <p>
+      <span dir="ltr">np.sin</span> רץ על כל 36 המספרים בבת אחת ומחזיר מערך של 36 תוצאות.
+      <span dir="ltr">reshape(-1)</span> משטח את המטריצה לממד אחד, והמיון חשוב לציור: ערכי <span dir="ltr">x</span> ממוינים גורמים לקו להימתח משמאל לימין, ויוצא גל הסינוס בין 0 ל-<span dir="ltr">2π</span>.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>, עמ׳ 65</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. נתוני קרח הים: הקובץ</h2>
+<pre><code>Date,Dataset,hemisphere,Extent
+1978-10-26 00:00:00,nsidc0051,north,10.231
+1978-10-28 00:00:00,nsidc0051,north,10.42
+...</code></pre>
+    <table>
+      <thead><tr><th>עמודה</th><th>מה יש בה</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">Date</td><td>יום המדידה. השעה תמיד <span dir="ltr">00:00:00</span>. בתחילת הקובץ יש מדידה כל יומיים, ולכן יש ימים חסרים.</td></tr>
+        <tr><td dir="ltr">Dataset</td><td>שם מאגר הלוויין שממנו באה השורה (<span dir="ltr">nsidc0051</span> או <span dir="ltr">nsidc0081</span>). הקוד לא משתמש בה.</td></tr>
+        <tr><td dir="ltr">hemisphere</td><td><span dir="ltr">north</span> או <span dir="ltr">south</span>. שני הקטבים באותו קובץ, ולכן הקוד צריך לפצל לפי העמודה הזו.</td></tr>
+        <tr><td dir="ltr">Extent</td><td>שטח האוקיינוס המכוסה בקרח, במיליוני קמ״ר. <span dir="ltr">10.231</span> הם בערך 10.2 מיליון קמ״ר. זה המספר שמציירים.</td></tr>
+      </tbody>
+    </table>
+    <p>
+      זה הקובץ <span dir="ltr">sea-ice-fixed.csv</span>, שנוצר בפרק על ביטויים רגולריים מהקובץ המקורי.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>, עמ׳ 67–71</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. קריאת הקובץ לשני מילונים</h2>
+<pre><code>date = {'north': [], 'south': []}
+extent = {'north': [], 'south': []}
+with open(sea_ice_path) as file:
+    for d in csv.DictReader(file):
+        extent[d['hemisphere']].append(d['Extent'])
+        date[d['hemisphere']].append(d['Date'])</code></pre>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת המעקב">מעקב אחרי השורה הראשונה</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>לפני הלולאה:</strong> שני מילונים, ובכל אחד רשימה ריקה לכל חצי כדור.</div>
+        <div class="reveal-step"><strong><span dir="ltr">DictReader</span></strong> הופך את השורה הראשונה למילון, עם המפתחות משורת הכותרת: <span dir="ltr">{'Date': '1978-10-26 00:00:00', 'Dataset': 'nsidc0051', 'hemisphere': 'north', 'Extent': '10.231'}</span>.</div>
+        <div class="reveal-step"><strong><span dir="ltr">d['hemisphere']</span></strong> הוא <span dir="ltr">'north'</span>, ולכן הוא בוחר את הרשימה <span dir="ltr">extent['north']</span>, ו-<span dir="ltr">'10.231'</span> נכנס לסופה.</div>
+        <div class="reveal-step"><strong>אותו דבר לתאריך:</strong> <span dir="ltr">date['north']</span> מקבל <span dir="ltr">'1978-10-26 00:00:00'</span>. השורה הראשונה גמורה, והלולאה עוברת לשנייה.</div>
+        <div class="reveal-step"><strong>אחרי הלולאה:</strong> רשימה לכל חצי כדור, מלאה <strong>מחרוזות</strong>: <span dir="ltr">'10.231'</span> ולא <span dir="ltr">10.231</span>. הצעד הבא הוא להפוך אותן למספרים.</div>
+      </div>
+    </div>
+    <p>הקריאה עצמה היא פייתון רגיל מ<a href="10-files-csv-json.html">פרק הקבצים</a>: <span dir="ltr">with open</span> סוגר את הקובץ בסוף הבלוק, ו-<span dir="ltr">DictReader</span> נותן כל שורה כמילון.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>, עמ׳ 72–78</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. מטקסט למספרים ולתאריכים</h2>
+<pre><code>n_extent = np.array(extent['north'], dtype='f')
+# [10.231 10.42 ... 11.486]
+np.array(date['north'], dtype='datetime64')
+# ['1978-10-26T00:00:00' ...]
+n_date = np.array(date['north'], dtype='datetime64[D]')
+# ['1978-10-26' '1978-10-28' ...]</code></pre>
+    <p>
+      ה-CSV נותן מחרוזות, וה-<span dir="ltr">dtype</span> ממיר אותן בזמן שהמערך נוצר: <span dir="ltr">'f'</span> הוא <span dir="ltr">float32</span>, ו-<span class="term" data-term="datetime64"><span dir="ltr">datetime64</span></span> הוא תאריך.
+      <span dir="ltr">[D]</span> שומר רק את היום; <span dir="ltr">[Y]</span> היה שומר רק את השנה.
+    </p>
+    <h3>תאריכים הם מספרים</h3>
+<pre><code>n_date[5] - n_date[0]                    # 10 days
+n_date &lt; np.datetime64('1978-10-27')     # array([ True, False, False, ...])
+np.unique(n_date.astype('datetime64[Y]'))
+# ['1978' '1979' ... '2019']</code></pre>
+    <p>
+      חיסור תאריכים נותן פרק זמן. השוואה נותנת מערך של <span dir="ltr">True</span> ו-<span dir="ltr">False</span>, אחד לכל תאריך.
+      והמרה ל-<span dir="ltr">[Y]</span> ואחריה <span dir="ltr">np.unique</span> נותנת את רשימת השנים שבקובץ.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>, עמ׳ 79–80</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. הציור, ומספר אחד לכל שנה</h2>
+<pre><code>plt.plot(n_date, n_extent)
+plt.plot(s_date, s_extent)</code></pre>
+    <p>
+      בצפון הקרח עולה כל חורף ויורד כל קיץ, והשפל של הקיץ הולך ושוקע: ב-2012 הוא הגיע לבערך 3.4.
+      הדרום מתנדנד הרבה יותר: כמעט אין קרח בפברואר, ו-18 עד 20 מיליון קמ״ר בספטמבר.
+    </p>
+<pre><code>years = np.unique(n_date.astype('datetime64[Y]'))
+extents = {"n": [], "s": []}
+for y in years[1:]:
+    nind = np.where(n_date &lt; y)
+    sind = np.where(s_date &lt; y)
+    extents['n'].append(n_extent[nind].mean())
+    extents['s'].append(s_extent[sind].mean())</code></pre>
+    <p>
+      <span class="term" data-term="np-where"><span dir="ltr">np.where(condition)</span></span> מחזיר את האינדקסים שבהם התנאי <span dir="ltr">True</span>, ואז אינדקס עם התוצאה בוחר בדיוק את המדידות האלה.
+      בגרף של השקף הממוצע בצפון יורד בהתמדה, ובדרום נשאר בערך אותו דבר.
+    </p>
+    <aside class="callout callout-note">
+      <p>כדאי לקרוא את התנאי בדיוק: <span dir="ltr">n_date &lt; y</span> בוחר את <strong>כל</strong> המדידות שלפני תחילת שנה <span dir="ltr">y</span>, מתחילת הקובץ. לכן כל נקודה בגרף היא ממוצע מצטבר של כל השנים עד <span dir="ltr">y</span>, ולא ממוצע של שנה אחת בלבד.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>, עמ׳ 81–83; <span dir="ltr">notebook-numpy.ipynb</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. לערבב ולהחזיר לסדר: permutation ו-argsort</h2>
+<pre><code>perm = np.random.permutation(date_shuffle.size)
+date_shuffle = date_shuffle[perm]
+extent_shuffle = extent_shuffle[perm]</code></pre>
+    <p>
+      <span dir="ltr">permutation</span> מערבב <strong>מיקומים</strong>. משתמשים באותה פרמוטציה על שני המערכים, ולכן כל תאריך נשאר עם ה-<span dir="ltr">extent</span> שלו. בגרף הנקודות כבר לא מסודרות לפי זמן, והקו קופץ הלוך ושוב.
+    </p>
+<pre><code>dates = np.array(['2019-06-01', '1978-10-28', '2001-01-28', '1978-10-26'],
+                 dtype='datetime64[D]')
+order = dates.argsort()    # array([3, 1, 2, 0])
+dates[order]               # ['1978-10-26' '1978-10-28' '2001-01-28' '2019-06-01']</code></pre>
+    <p>
+      <span class="term" data-term="argsort"><span dir="ltr">argsort</span></span> לא ממיין. הוא מחזיר את המיקומים <strong>שהיו ממיינים</strong> את המערך:
+      במיקום 3 יושב התאריך המוקדם ביותר, ולכן 3 ראשון; אחריו 1, אחריו 2, ובסוף 0.
+      אינדקס עם הסדר הזה נותן את המערך הממוין, ואם משתמשים בו גם על <span dir="ltr">extent</span>, הזוגות נשארים מתואמים.
+    </p>
+<pre><code>dateorder = date_shuffle.argsort()
+plt.plot(date_shuffle[dateorder], extent_shuffle[dateorder])
+# identical to the original plot</code></pre>
+    <aside class="callout callout-key">
+      <p>כשיש שני מערכים מתואמים (תאריך ומדידה), כל שינוי סדר נעשה עם <strong>אותו</strong> מערך מיקומים על שניהם: <span dir="ltr">perm</span> לערבוב, <span dir="ltr">argsort</span> להחזרה לסדר. כך אף זוג לא מתפרק.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>, עמ׳ 84–88</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">ל-<span dir="ltr">x = np.array([3, 8, 1, 9])</span>. מה מחזיר <span dir="ltr">x[[3, 0, 0]]</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="רשימה של אינדקסים לא בוחרת את הערכים 3 ו-0: היא בוחרת את האיברים שבמיקומים 3, 0 ו-0.">[3 0 0]</button></li>
+        <li><button data-correct="true" data-feedback="נכון. מיקום 3 הוא 9, מיקום 0 הוא 3, ושוב 3: חזרות מותרות, והסדר הוא סדר הרשימה.">[9 3 3]</button></li>
+        <li><button data-feedback="חזרות מותרות באינדקס עם רשימה, כמו [0, 1, 2, 3, 4, 0, ...] בשקף.">IndexError, כי 0 מופיע פעמיים</button></li>
+        <li><button data-feedback="אינדקס עם רשימה מחזיר מערך חדש באורך הרשימה, לא מספר אחד ולא את המערך כולו.">[9 3]</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה מחזיר <span dir="ltr">np.array([5, 1, 4, 2]).argsort()</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה המערך הממוין עצמו. argsort לא ממיין: הוא מחזיר מיקומים.">[1 2 4 5]</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הקטן ביותר (1) במיקום 1, אחריו 2 במיקום 3, אחריו 4 במיקום 2, ואחריו 5 במיקום 0. אינדקס עם [1 3 2 0] נותן [1 2 4 5].">[1 3 2 0]</button></li>
+        <li><button data-feedback="זה הדירוג של כל איבר (5 הוא הרביעי בגודל, וכו'). argsort נותן את ההפך: באיזה מיקום יושב הראשון, השני וכן הלאה.">[3 0 2 1]</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מישהי מערבבת את נתוני קרח הים כך: <span dir="ltr">date_s = n_date[np.random.permutation(n_date.size)]</span> ו-<span dir="ltr">extent_s = n_extent[np.random.permutation(n_extent.size)]</span>. מה הבעיה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. כל קריאה ל-permutation מייצרת סדר אקראי אחר. כל תאריך מקבל extent של יום אחר, והנתונים הרוסים. בשקף נוצרת פרמוטציה אחת, perm, ומשתמשים בה על שני המערכים.">שתי פרמוטציות שונות מפרקות את הזוגות של תאריך ומדידה</button></li>
+        <li><button data-feedback="אורך המערכים לא משתנה: פרמוטציה רק מסדרת מחדש את המיקומים.">המערכים יוצאים באורכים שונים</button></li>
+        <li><button data-feedback="אפשר להחזיר לסדר את התאריכים עם argsort, אבל המדידות כבר מוצמדות לתאריכים הלא נכונים, ושום מיון לא יחבר אותן מחדש.">אין בעיה: argsort על התאריכים יחזיר את הכול לסדר</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה מחזיר <span dir="ltr">np.datetime64('2026-12-08') - np.datetime64('2026-11-26')</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. חיסור תאריכים נותן פרק זמן, כמו n_date[5] - n_date[0] שנתן 10 days בשקף. מ-26 בנובמבר עד 8 בדצמבר יש 12 ימים.">12 days</button></li>
+        <li><button data-feedback="datetime64 הוא לא מחרוזת: אפשר לחסר תאריכים, והתוצאה היא פרק זמן.">TypeError, אי אפשר לחסר מחרוזות</button></li>
+        <li><button data-feedback="NumPy לא מחסרת ספרות בנפרד: היא מחשבת את פרק הזמן בין שני התאריכים.">-18 days</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה מחזיר <span dir="ltr">np.where(np.array([5, 1, 7, 3]) &gt; 2)</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="אלה הערכים שעומדים בתנאי. np.where מחזיר את המיקומים שלהם; כדי לקבל את הערכים, עושים אינדקס עם התוצאה.">את הערכים 5, 7 ו-3</button></li>
+        <li><button data-correct="true" data-feedback="נכון. 5 במיקום 0, 7 במיקום 2 ו-3 במיקום 3 גדולים מ-2. בקוד של קרח הים n_extent[nind] משתמש בדיוק באינדקסים האלה.">את המיקומים 0, 2 ו-3</button></li>
+        <li><button data-feedback="זה מה שמחזירה ההשוואה עצמה (arr > 2). np.where הופך אותה לרשימת המיקומים שבהם יש True.">[ True False  True  True]</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">אחרי הקריאה עם <span dir="ltr">DictReader</span>, למה לא מחשבים מיד ממוצע על <span dir="ltr">extent['north']</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. כל מה שה-CSV נותן הוא טקסט: '10.231' ולא 10.231. לכן בונים את המערך עם dtype='f', שממיר את המחרוזות למספרים.">הערכים הם מחרוזות, וצריך קודם להמיר אותם למספרים</button></li>
+        <li><button data-feedback="ממוצע של שני חצאי הכדור יחד באמת לא היה הגיוני, אבל הקוד כבר פיצל אותם: extent['north'] הוא רק הצפון.">הרשימה מערבבת צפון ודרום</button></li>
+        <li><button data-feedback="הרשימה מלאה מאוד: שורה לכל מדידה בצפון. הבעיה היא סוג הערכים, לא כמותם.">הרשימה ריקה עד שסוגרים את הקובץ</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לפי הקוד של "מספר אחד לכל שנה", מה בדיוק מייצגת הנקודה של השנה 1990 בגרף?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="התנאי הוא n_date < y, ולא בדיקה שהתאריך בתוך שנה y. הוא תופס גם את כל השנים הקודמות.">ממוצע המדידות של השנה 1990 בלבד</button></li>
+        <li><button data-correct="true" data-feedback="נכון. n_date < 1990 בוחר כל מדידה שלפני תחילת 1990, מאז 1978. כל נקודה היא ממוצע מצטבר, ולכן השינוי בגרף מתון יותר מהשינוי בין שנה לשנה.">ממוצע כל המדידות מתחילת הקובץ ועד לפני 1990</button></li>
+        <li><button data-feedback="אין בקוד מינימום: mean() מחשב ממוצע.">השפל של הקיץ ב-1990</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה הדרך הנכונה לחשב חציון של מערך <span dir="ltr">arr</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="mean, sum ו-std הן מתודות של המערך, אבל median לא: הניסיון ייתן AttributeError.">arr.median()</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי השקף, החציון יושב על np ולא על המערך: np.median(randint) נתן 9.0.">np.median(arr)</button></li>
+        <li><button data-feedback="הממוצע והחציון הם מדדים שונים: בשקף הממוצע היה 9.88 והחציון 9.0.">arr.mean(), כי זה אותו דבר</button></li>
+      </ul>
+    </div>
+
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

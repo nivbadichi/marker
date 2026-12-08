@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קבצים, CSV ו-JSON</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="10-files-csv-json">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: נתונים שחיים יותר מהתוכנית</h2>
+    <p>
+      משתנה נעלם כשהתוכנית נגמרת. קובץ נשאר. פייתון ניגשת לקבצים דרך <span dir="ltr">open()</span>, שמחזירה אובייקט קובץ; קוראים ממנו או כותבים אליו, וסוגרים.
+      הפרק עובר על קבצי טקסט, על ה<span class="term" data-term="cursor">סמן</span> שזוכר איפה עומדים בקובץ, על מצבי הפתיחה, ועל שני פורמטים של נתונים: <span dir="ltr">CSV</span> ו-<span dir="ltr">JSON</span>.
+    </p>
+<pre><code>file = open(gdrive_path + "Lorem.txt")
+print(file.read())     # Lorem ipsum dolor sit amet, sed in quaeque...
+file.close()
+
+open(gdrive_path + "lorem.txt")   # FileNotFoundError</code></pre>
+    <p>
+      <span dir="ltr">Lorem.txt</span> ו-<span dir="ltr">lorem.txt</span> הם קבצים שונים: שמות קבצים רגישים לאותיות גדולות וקטנות.
+      (<span dir="ltr">gdrive_path</span> הוא התיקייה ב-<span dir="ltr">Google Drive</span> שהמחברת מחברת אליה בתחילתה.)
+    </p>
+    <aside class="callout callout-warn">
+      <p><strong>תמיד סוגרים קבצים.</strong> קבצים הם משאב מוגבל של מערכת ההפעלה. קובץ שנשאר פתוח יכול לחסום גישה אליו בהמשך, או להשחית נתונים.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 44–45; <span dir="ltr">notebook-files.ipynb</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. מצבי פתיחה</h2>
+    <p>המצב הוא הארגומנט השני: <span dir="ltr">open("python.txt", "w")</span>.</p>
+    <table>
+      <thead><tr><th>מצב</th><th>מה הוא עושה</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">"r"</td><td>קריאה (ברירת המחדל)</td></tr>
+        <tr><td dir="ltr">"w"</td><td>כתיבה; <strong>מוחק את הקובץ קודם</strong></td></tr>
+        <tr><td dir="ltr">"w+"</td><td>כתיבה וקריאה; גם הוא מוחק</td></tr>
+        <tr><td dir="ltr">"a"</td><td>הוספה לסוף הקובץ (<span dir="ltr">append</span>)</td></tr>
+        <tr><td dir="ltr">"a+"</td><td>הוספה וקריאה</td></tr>
+        <tr><td dir="ltr">"b"</td><td>בינארי, למשל <span dir="ltr">"rb"</span> לתמונות</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 46</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. הסמן בקובץ</h2>
+    <p>אובייקט הקובץ מחזיק סמן: המקום שממנו תתחיל הקריאה הבאה. כשפותחים את הקובץ, הסמן בהתחלה ממש.</p>
+    <table>
+      <thead><tr><th>הפעולה</th><th>מה חוזר</th><th>איפה הסמן אחריה</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">file.read()</td><td dir="ltr">'Lorem ipsum dolor sit amet, ...'</td><td>בסוף. <span dir="ltr">read()</span> בלי מספר קורא הכול מהסמן עד הסוף</td></tr>
+        <tr><td dir="ltr">file.read()</td><td dir="ltr">''</td><td>עדיין בסוף: אין מה לקרוא, ולכן מחרוזת ריקה</td></tr>
+        <tr><td dir="ltr">file.seek(0)</td><td></td><td>בחזרה במקום 0</td></tr>
+        <tr><td dir="ltr">file.read(1)</td><td dir="ltr">'L'</td><td>אחרי תו אחד</td></tr>
+        <tr><td dir="ltr">file.read(1)</td><td dir="ltr">'o'</td><td>ממשיך מאיפה שעצר</td></tr>
+        <tr><td dir="ltr">file.read(3)</td><td dir="ltr">'rem'</td><td>שלושה תווים קדימה</td></tr>
+        <tr><td dir="ltr">file.readline()</td><td dir="ltr">' ipsum dolor sit amet, ... et.\n'</td><td>בתחילת השורה הבאה. <span dir="ltr">readline()</span> קורא עד סוף השורה, כולל <span dir="ltr">\n</span></td></tr>
+        <tr><td dir="ltr">for line in file:</td><td dir="ltr">'\n', 'Reque ...\n', '\n', 'Est ei ...'</td><td>לולאה נותנת את השורות שנשארו אחת אחת; שורה ריקה מגיעה כ-<span dir="ltr">'\n'</span></td></tr>
+        <tr><td dir="ltr">file.close()</td><td></td><td>סיום: מערכת ההפעלה משחררת את הקובץ</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>כל קריאה מתחילה מהסמן ומזיזה אותו. מכאן שתי התופעות שמבלבלות בהתחלה: <span dir="ltr">read()</span> שני מחזיר <span dir="ltr">''</span>, ו-<span dir="ltr">readline()</span> אחרי <span dir="ltr">read(5)</span> מחזיר רק את <strong>המשך</strong> השורה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 47–56</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. מצבי כתיבה, אחד אחד</h2>
+<pre><code>wFile = open("python.txt","w")
+wFile.write("Scientific programming with Python\n")
+print(wFile.read())   # UnsupportedOperation: not readable</code></pre>
+    <p><span dir="ltr">"w"</span> הוא כתיבה בלבד: הטקסט נכתב, אבל קריאה מאותו אובייקט נכשלת.</p>
+<pre><code>wFile = open("python.txt","w+")
+wFile.write("Scientific programming with Python\n")
+wFile.seek(0)         # move the cursor back to the start
+print(wFile.read())   # Scientific programming with Python</code></pre>
+    <p><span dir="ltr">"w+"</span> כותב וקורא. אחרי הכתיבה הסמן בסוף, ולכן <span dir="ltr">seek(0)</span> מחזיר אותו להתחלה לפני הקריאה.</p>
+<pre><code>aFile = open("python.txt","a+")   # after writing the line again
+print(aFile.read())               # ''
+aFile.write("More scientific programming with Python!\n")
+aFile.seek(0)
+print(aFile.read())
+# Scientific programming with Python
+# More scientific programming with Python!</code></pre>
+    <p><span dir="ltr">"a+"</span> שומר את מה שכבר יש, ומתחיל עם הסמן <strong>בסוף</strong>. לכן ה-<span dir="ltr">read()</span> הראשון ריק.</p>
+    <aside class="callout callout-warn">
+      <p>לפי המחברת, כתיבה לקובץ קיים ב-<span dir="ltr">"w"</span> או <span dir="ltr">"w+"</span> דורסת אותו לגמרי ומציבה את הסמן בתחילת הקובץ שהתרוקן. כדי להוסיף בלי למחוק, משתמשים ב-<span dir="ltr">"a"</span> או <span dir="ltr">"a+"</span>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 57–59; <span dir="ltr">notebook-files.ipynb</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. עדיף with</h2>
+<pre><code>with open("python.txt","a+") as aFile:
+    aFile.write("Even more scientific programming with Python!\n")
+    aFile.seek(0)
+    print(aFile.read())
+# closed here</code></pre>
+    <p>
+      <span class="term" data-term="with"><span dir="ltr">with</span></span> סוגר את הקובץ כשהבלוק נגמר, <strong>גם אם קרתה שגיאה בתוכו</strong>.
+      שתי הדרכים מדפיסות את הקובץ, אבל <span dir="ltr">with</span> לא יכול לשכוח לסגור.
+    </p>
+    <table>
+      <thead><tr><th>לפתוח ולסגור לבד</th><th>לתת ל-<span dir="ltr">with</span> לעשות את זה</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">f = open("python.txt")<br>print(f.read())<br>f.close()</td><td dir="ltr">with open("python.txt") as f:<br>&nbsp;&nbsp;&nbsp;&nbsp;print(f.read())</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 60–61</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. CSV: טבלה שנשמרה כטקסט</h2>
+    <p>
+      ב-<span class="term" data-term="csv"><span dir="ltr">CSV</span></span> הערכים מופרדים בפסיקים, שורה של הטבלה בכל שורה של הקובץ.
+      הקובץ <span dir="ltr">world_countries.csv</span> במחברת: 21 עמודות, והשקף מראה ארבע מהן.
+    </p>
+<pre><code>import csv
+with open(gdrive_path + "world_countries.csv") as file:
+    reader = csv.reader(file)
+    for row in reader:
+        print(row)
+
+# ['Country', 'Code', 'Region', 'Population', ...]
+# ['Afghanistan', 'AFG', 'ASIA (EX. NEAR EAST)', '31056997', ...]</code></pre>
+    <ul>
+      <li><span dir="ltr">csv.reader</span> נותן כל שורה כ<strong>רשימה של מחרוזות</strong>. השורה הראשונה היא הכותרת.</li>
+      <li><strong>כל ערך הוא מחרוזת, גם המספרים</strong>: <span dir="ltr">'31056997'</span>, לא <span dir="ltr">31056997</span>.</li>
+    </ul>
+    <h3>DictReader: שורות כמילונים</h3>
+<pre><code>with open(gdrive_path + "world_countries.csv", 'r') as file:
+    csv_dict = csv.DictReader(file)
+    for row in csv_dict:
+        countries.append(dict(row))
+
+# {'Country': 'Afghanistan', 'Code': 'AFG', 'Region': 'ASIA (EX. NEAR EAST)', ...}
+
+for row in countries:
+    print(row["Country"]," - ",row["Code"])
+# Afghanistan  -  AFG
+# Albania  -  ALB</code></pre>
+    <p>
+      <span class="term" data-term="dictreader"><span dir="ltr">DictReader</span></span> משתמש בשורת הכותרת כמפתחות, וכל שורה הופכת למילון.
+      כך שולפים ערך לפי שם העמודה, במקום לספור מיקומים.
+    </p>
+    <h3>וכתיבה: DictWriter</h3>
+<pre><code>fieldnames = [key for key in countries[0].keys()]
+with open("some_countries.csv","w") as file:
+    writer = csv.DictWriter(file,fieldnames)
+    writer.writeheader()
+    for i,country in enumerate(countries):
+        if i % 2 == 0:
+            writer.writerow(country)</code></pre>
+    <p>
+      המחברת כותבת קובץ חדש עם אותן עמודות: <span dir="ltr">writeheader()</span> כותב את שורת הכותרת, ו-<span dir="ltr">writerow</span> כותב מילון אחד כשורה. התנאי <span dir="ltr">i % 2 == 0</span> שומר רק כל מדינה שנייה (אינדקס 0, 2, 4 ...).
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 62–66; <span dir="ltr">notebook-files.ipynb</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. JSON: מילונים בתוך מילונים</h2>
+<pre><code>import json
+with open(gdrive_path + "halflife.json") as file:
+    data = json.load(file)
+
+data.keys()                      # dict_keys(['220'])
+data['220'].keys()               # dict_keys(['success', 'data'])
+data['220']['data'].keys()       # dict_keys(['type', 'name', 'steam_appid', ...])
+data['220']['data']['name']      # 'Half-Life 2'</code></pre>
+    <p>
+      <span dir="ltr">json.load()</span> הופך את הקובץ לפייתון רגיל: מילונים, רשימות, מחרוזות, מספרים, <span dir="ltr">True</span> ו-<span dir="ltr">False</span>.
+      לקובץ <span dir="ltr">halflife.json</span> יש מפתח חיצוני אחד, <span dir="ltr">'220'</span> (אותו מספר שמופיע בפנים כ-<span dir="ltr">steam_appid</span>); רמה אחת פנימה יש דגל <span dir="ltr">success</span> ואת נתוני המשחק; ובפנים הכול: שם, ז'אנרים, תאריך יציאה ועוד.
+    </p>
+    <aside class="callout callout-key">
+      <p>משרשרים מפתחות כדי לרדת פנימה: <strong>זוג סוגריים אחד לכל רמה</strong>. <span dir="ltr">data['220']['data']['name']</span> הוא שלוש רמות.</p>
+    </aside>
+    <h3>כתיבת JSON</h3>
+<pre><code>output = data['220']['data']
+del output['screenshots']
+del output['movies']
+with open("halflife_data.json", "w") as file:
+    json.dump(output, file, indent=4)</code></pre>
+    <p>
+      <span dir="ltr">del</span> מוחק מפתחות שלא צריך. <span dir="ltr">indent=4</span> משנה רק את <strong>מראה</strong> הקובץ (כל מפתח בשורה, עם הזחה), לא את התוכן.
+      בלעדיו הכול נכתב בשורה אחת: <span dir="ltr">{"type": "game", "name": ...}</span>.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 67–72; <span dir="ltr">notebook-files.ipynb</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">בקובץ <span dir="ltr">notes.txt</span> כתוב <span dir="ltr">Hello world</span> ואחריו עוד שורות. מה יחזירו שלוש הקריאות?</p>
+<pre><code>f = open("notes.txt")
+a = f.read(1)
+b = f.read(3)
+c = f.readline()</code></pre>
+      <ul class="quiz-opts">
+        <li><button data-feedback="כל קריאה ממשיכה מהסמן, לא מההתחלה. read(3) לא חוזר ל-H.">'H', 'Hel', 'Hello world\n'</button></li>
+        <li><button data-correct="true" data-feedback="נכון. read(1) לוקח את H, read(3) ממשיך עם ell, ו-readline() קורא את מה שנשאר מהשורה, כולל \n: 'o world\n'. כמו L, o, rem ואז המשך השורה בשקף.">'H', 'ell', 'o world\n'</button></li>
+        <li><button data-feedback="readline() קורא רק עד סוף השורה הנוכחית, והסמן עדיין באמצע השורה הראשונה.">'H', 'ell', השורה השנייה של הקובץ</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה מדפיס הקוד, אם <span dir="ltr">log.txt</span> לא ריק?</p>
+<pre><code>f = open("log.txt")
+print(len(f.read()) &gt; 0)
+print(len(f.read()) &gt; 0)</code></pre>
+      <ul class="quiz-opts">
+        <li><button data-feedback="אחרי read() הראשון הסמן בסוף הקובץ, והקריאה השנייה מקבלת מחרוזת ריקה.">True, True</button></li>
+        <li><button data-correct="true" data-feedback="נכון. read() הראשון קרא הכול והסמן נשאר בסוף, כך שהשני מחזיר '' שאורכה 0. כדי לקרוא שוב צריך seek(0).">True, False</button></li>
+        <li><button data-feedback="read() שני לא זורק שגיאה בסוף הקובץ: הוא פשוט מחזיר מחרוזת ריקה.">True, ואז שגיאה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">תוכנית רושמת שורה ביומן <span dir="ltr">log.txt</span> בכל הרצה, ורוצים לשמור את השורות של ההרצות הקודמות. באיזה מצב לפתוח?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="&quot;w&quot; מוחק את הקובץ קודם, כך שכל הרצה תמחק את היומן הקודם.">&quot;w&quot;</button></li>
+        <li><button data-correct="true" data-feedback="נכון. &quot;a&quot; מוסיף לסוף הקובץ ושומר את מה שכבר יש בו.">&quot;a&quot;</button></li>
+        <li><button data-feedback="&quot;w+&quot; גם הוא מוחק את הקובץ קודם; ה-+ רק מוסיף אפשרות לקרוא.">&quot;w+&quot;</button></li>
+        <li><button data-feedback="&quot;r&quot; מיועד לקריאה בלבד; כתיבה בו תיכשל.">&quot;r&quot;</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה מדפיס הקוד?</p>
+<pre><code>f = open("python.txt", "w+")
+f.write("Scientific\n")
+print(repr(f.read()))</code></pre>
+      <ul class="quiz-opts">
+        <li><button data-feedback="read() מתחיל מהסמן, ואחרי write הסמן נמצא אחרי הטקסט שנכתב, בסוף הקובץ.">'Scientific\n'</button></li>
+        <li><button data-correct="true" data-feedback="נכון. &quot;w+&quot; מאפשר קריאה, אבל אחרי הכתיבה הסמן בסוף, ולכן read() מחזיר ''. זו בדיוק הסיבה שבשקף יש seek(0) לפני הקריאה.">''</button></li>
+        <li><button data-feedback="UnsupportedOperation קורה ב-&quot;w&quot; בלבד. &quot;w+&quot; כן מאפשר קריאה.">UnsupportedOperation: not readable</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">קוראים את <span dir="ltr">world_countries.csv</span> עם <span dir="ltr">DictReader</span>, ובשורה של אפגניסטן כותבים <span dir="ltr">row["Population"] + 1</span>. מה קורה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ב-CSV כל ערך מגיע כמחרוזת, גם כשהוא נראה כמו מספר, ולכן אין כאן חיבור של מספרים.">מקבלים 31056998</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הערך הוא המחרוזת '31056997', ו-+ בין מחרוזת למספר נכשל. צריך קודם int(row[&quot;Population&quot;]).">TypeError, כי הערך הוא מחרוזת</button></li>
+        <li><button data-feedback="+ לא מחבר מחרוזת עם מספר אוטומטית; צריך להמיר במפורש, למשל int(...) או str(...).">מקבלים '310569971'</button></li>
+        <li><button data-feedback="המפתח Population קיים: הוא בא משורת הכותרת של הקובץ.">KeyError</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">איך מגיעים לשם הז'אנר הראשון של המשחק ב-<span dir="ltr">halflife.json</span>, אם <span dir="ltr">genres</span> הוא רשימה של מילונים שבכל אחד יש מפתח <span dir="ltr">'description'</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="genres לא נמצא ברמה של data['220']: הוא בפנים, תחת המפתח 'data'.">data['220']['genres'][0]['description']</button></li>
+        <li><button data-correct="true" data-feedback="נכון. זוג סוגריים לכל רמה: '220', אחר כך 'data', אחר כך 'genres', אחר כך אינדקס 0 ברשימה, ואז 'description'. התוצאה במחברת היא 'Action'.">data['220']['data']['genres'][0]['description']</button></li>
+        <li><button data-feedback="genres היא רשימה, לא מילון, ולכן אין לה מפתח 'description'. קודם בוחרים איבר עם [0].">data['220']['data']['genres']['description']</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">שני קבצים נכתבו עם <span dir="ltr">json.dump</span> מאותו מילון: אחד עם <span dir="ltr">indent=4</span> ואחד בלי. מה ההבדל כשקוראים אותם בחזרה עם <span dir="ltr">json.load</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. indent משנה רק איך הקובץ נראה לעין: שורות והזחות. התוכן, ולכן גם המילון שחוזר, זהה.">אין הבדל: מקבלים אותו מילון</button></li>
+        <li><button data-feedback="ההזחה לא נשמרת כחלק מהנתונים; json.load קורא את אותם מפתחות וערכים בשני המקרים.">בקובץ עם indent הערכים יחזרו עם רווחים</button></li>
+        <li><button data-feedback="json.load קורא את שני הפורמטים: גם שורה אחת וגם קובץ מוזח.">הקובץ בלי indent לא ייקרא, כי הוא בשורה אחת</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בתוך בלוק <span dir="ltr">with open("data.txt") as f:</span> נזרקת שגיאה באמצע. מה מצב הקובץ אחרי זה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה בדיוק מה ש-with מונע: הוא סוגר את הקובץ גם כשהבלוק נגמר בשגיאה.">פתוח, כי close() לא הגיע לרוץ</button></li>
+        <li><button data-correct="true" data-feedback="נכון. with סוגר את הקובץ כשהבלוק נגמר, גם אם קרתה שגיאה בתוכו. זה היתרון שלו על open ו-close ידניים.">סגור, כי with סוגר אותו גם כשיש שגיאה</button></li>
+        <li><button data-feedback="with לא מוחק קבצים; הוא רק סוגר אותם.">נמחק</button></li>
+      </ul>
+    </div>
+
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

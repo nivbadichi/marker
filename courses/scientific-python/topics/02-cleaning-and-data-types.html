@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ניקוי נתונים וסוגי תכונות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="02-cleaning-and-data-types">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: נתונים אמיתיים מגיעים מלוכלכים</h2>
+    <p>
+      בשלב הניהול (<span dir="ltr">Manage</span>) של מחזור החיים מנקים את הנתונים לפני שמנתחים אותם. ההרצאה מציגה את זה על מאגר מחירי בתים מ-<span dir="ltr">Ames, Iowa</span> (2010), ואז מונה חמישה צעדי ניקוי.
+    </p>
+    <p>
+      אחרי הניקוי באה שאלה שנייה: איזה סוג נתון יש בכל עמודה? מספר שנמדד, מספר שנספר, תווית בלי סדר או תווית עם סדר. הסוג קובע מה מותר לעשות עם העמודה, וגם את הדרישות של פרויקט הגמר.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01.pdf</span>, עמ׳ 35–37, 44</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. חמשת צעדי הניקוי</h2>
+    <ol>
+      <li><strong>להוריד עמודות ריקות.</strong> בשקף, עמודת "שם אמצעי" כמעט ריקה כולה, לצד עמודת הציון. עמודה שכמעט כולה ריקה כמעט לא מספרת כלום, ולכן מורידים אותה.</li>
+      <li><strong>למזג עמודות כפולות.</strong> רוחב ואורך של חדר (למשל <span dir="ltr">3m</span> ו-<span dir="ltr">4m</span>) הופכים לעמודה אחת של שטח (<span dir="ltr">12 m²</span>). שתי עמודות שמתארות דבר אחד הופכות לאחת. אותו רעיון: מדינה, עיר ומיקוד הופכים ל"מיקום".</li>
+      <li><strong>לפצל עמודה.</strong> זמן ההגשה <span dir="ltr">2026-10-25 23:58</span> מתפצל ליום (<span dir="ltr">Sun</span>) ולשעה (23). עכשיו אפשר לשאול: האם מי שמגיש מאוחר בלילה מצליח פחות?</li>
+      <li><strong>לנרמל את התכונות</strong> (<span dir="ltr">Scale your features</span>). הבלוק הבא מפרט.</li>
+      <li><strong>לשים לב לחריגים</strong> (<span dir="ltr">outliers</span>). בשקף: הגשה של 900 שעות לפני המועד? טעות הקלדה או אמת? בודקים לפני שמוחקים. בדרך כלל מגלים חריגים תוך כדי חקירת הנתונים.</li>
+    </ol>
+    <aside class="callout callout-warn">
+      <p>חריג הוא לא בהכרח טעות. ההנחיה בשקף היא לבדוק אותו לפני שמוחקים: ערך קיצוני אמיתי הוא מידע.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01.pdf</span>, עמ׳ 37–42</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. נרמול לטווח 0 עד 1</h2>
+    <p>
+      בשקף שתי תכונות: כמה שעות לפני המועד הוגשה המטלה, והציון. השעות נעות בין 2 ל-70, והציונים בין 75 ל-92.
+      אם משווים אותן כמו שהן, התכונה עם המספרים הגדולים "מנצחת" רק בגלל היחידות שלה. <span class="term" data-term="min-max-scaling">הנרמול</span> מביא את שתיהן לאותו טווח:
+    </p>
+<pre><code>x = (x - min) / (max - min)</code></pre>
+    <table>
+      <thead><tr><th>סטודנט</th><th>שעות מוקדם</th><th>ציון</th><th>שעות, אחרי</th><th>ציון, אחרי</th></tr></thead>
+      <tbody>
+        <tr><td>דנה</td><td>70</td><td>88</td><td>1.00</td><td>0.76</td></tr>
+        <tr><td>עומר</td><td>2</td><td>92</td><td>0.00</td><td>1.00</td></tr>
+        <tr><td>נועה</td><td>30</td><td>75</td><td>0.41</td><td>0.00</td></tr>
+      </tbody>
+    </table>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">איך יצא 0.41 לנועה ו-0.76 לדנה?</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>השעות של נועה:</strong> המינימום 2, המקסימום 70. <span dir="ltr">(30 - 2) / (70 - 2) = 28 / 68 ≈ 0.41</span>.</div>
+        <div class="reveal-step"><strong>הציון של דנה:</strong> המינימום 75, המקסימום 92. <span dir="ltr">(88 - 75) / (92 - 75) = 13 / 17 ≈ 0.76</span>.</div>
+        <div class="reveal-step">שימו לב: הערך הקטן ביותר בכל עמודה הופך תמיד ל-0, והגדול ביותר ל-1. כל השאר נופלים ביניהם, לפי המרחק היחסי שלהם מהמינימום.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01.pdf</span>, עמ׳ 41</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. סוגי הנתונים</h2>
+    <p>השקף מחלק כל תכונה לאחד מארבעה סוגים, בשתי משפחות:</p>
+    <table>
+      <thead><tr><th>משפחה</th><th>סוג</th><th>מה מאפיין אותו</th><th>הדוגמאות בשקף</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="2"><span class="term" data-term="numerical">מספרי</span> (<span dir="ltr">Numerical</span>)</td><td><span class="term" data-term="continuous">רציף</span> (<span dir="ltr">Continuous</span>)</td><td>נמדד על סקאלה: כל ערך באמצע אפשרי</td><td>גובה <span dir="ltr">1.72 m</span>, טמפרטורה <span dir="ltr">23.4°C</span>, שעות לפני המועד 3.25</td></tr>
+        <tr><td><span class="term" data-term="discrete">בדיד</span> (<span dir="ltr">Discrete</span>)</td><td>נספר: מספרים שלמים בלבד</td><td>קורסים שנלקחו 5, הגשות 3, סטודנטים בכיתה 42</td></tr>
+        <tr><td rowspan="2"><span class="term" data-term="categorical">קטגורי</span> (<span dir="ltr">Categorical</span>)</td><td><span class="term" data-term="nominal">שמי</span> (<span dir="ltr">Nominal</span>)</td><td>תוויות בלי סדר טבעי</td><td>צבע (כחול), מותג רכב (<span dir="ltr">Kia</span>), סוג פרח (<span dir="ltr">Setosa</span>)</td></tr>
+        <tr><td><span class="term" data-term="ordinal">סדור</span> (<span dir="ltr">Ordinal</span>)</td><td>תוויות עם סדר טבעי, אבל המרווחים ביניהן לא נמדדים</td><td>שביעות רצון, רמת הכנסה (נמוכה, בינונית, גבוהה), סולם כאב (קל עד חמור)</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>שתי שאלות הבדיקה מהשקפים: <strong>"אפשר שיהיה חצי?"</strong> אם לא, זה בדיד; אם 1.5 אפשרי, זה רציף. <strong>"אפשר למיין מנמוך לגבוה?"</strong> אם לא, זה שמי; אם כן, אבל המרווחים לא נמדדים, זה סדור.</p>
+    </aside>
+    <p>בכל אחד מהשקפים האלה מופיעה המשימה "תורכם": למצוא עוד תכונה מכל סוג מהחיים שלכם.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01.pdf</span>, עמ׳ 44–48</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. מה זה אומר לפרויקט הגמר</h2>
+    <p>פרויקט הגמר (30% מהציון) מתחיל בבחירת מאגר נתונים, והשקף מגדיר מה המאגר צריך לכלול:</p>
+    <ul>
+      <li><strong>לפחות 10 תכונות.</strong></li>
+      <li><strong>לפחות 5 מספריות</strong> (רציפות או בדידות).</li>
+      <li><strong>לפחות 2 קטגוריות</strong> (שמיות או סדורות).</li>
+      <li><strong>תכונת מחלקה אחת</strong> (<span dir="ltr">class feature</span>).</li>
+    </ul>
+    <p>
+      הצגת המאגר בכיתה: 26/11 ו-1/12. מועד הגשת הניתוח מופיע בשקף כ-<span dir="ltr">???</span>, כלומר עוד לא נקבע.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01.pdf</span>, עמ׳ 54–55</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">מנרמלים לטווח 0 עד 1 עמודה של זמני ריצה: הערכים 10, 25 ו-40 דקות. מה הערך החדש של 25?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="25/40 מחלק במקסימום בלבד. הנוסחה מחסירה קודם את המינימום, ומחלקת בטווח (max - min).">0.625</button></li>
+        <li><button data-correct="true" data-feedback="נכון. (25 - 10) / (40 - 10) = 15 / 30 = 0.5. 25 נמצא בדיוק באמצע בין המינימום למקסימום.">0.5</button></li>
+        <li><button data-feedback="0.25 הוא 25 חלקי 100, אבל הנרמול לא תלוי באחוזים אלא במינימום ובמקסימום של העמודה.">0.25</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">אחרי נרמול, איזו טענה נכונה תמיד?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. min הופך ל-(min - min)/(max - min) = 0, ו-max הופך ל-(max - min)/(max - min) = 1. כך יצאו עומר 0.00 ודנה 1.00 בשעות.">הערך הקטן בעמודה הופך ל-0, והגדול ל-1</button></li>
+        <li><button data-feedback="הנרמול שומר על הסדר ועל המרחקים היחסיים, אבל לא משווה את כל הערכים. בשקף נועה קיבלה 0.41, לא 0.5.">כל הערכים מתפזרים במרווחים שווים</button></li>
+        <li><button data-feedback="הנרמול לא משנה את הסדר: מי שהיה הכי מוקדם נשאר הכי מוקדם, רק בסקאלה אחרת.">הסדר בין הערכים יכול להתהפך</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה הסוג של התכונה "מספר הילדים במשפחה"?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="רציף הוא נמדד, וכל ערך באמצע אפשרי. אי אפשר שיהיו 2.5 ילדים.">מספרי רציף</button></li>
+        <li><button data-correct="true" data-feedback="נכון. זה נספר, ואין 'חצי ילד': לפי שאלת השקף זה בדיד, כמו מספר הסטודנטים בכיתה.">מספרי בדיד</button></li>
+        <li><button data-feedback="התכונה היא כמות שאפשר לחשב איתה, לא תווית. מספרים שנספרים הם מספריים.">קטגורי סדור</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה הסוג של "דרגת חומרה של באג: נמוכה, בינונית, קריטית"?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="שמי הוא תוויות בלי סדר. כאן ברור שקריטית חמורה מנמוכה.">קטגורי שמי</button></li>
+        <li><button data-correct="true" data-feedback="נכון. אלה תוויות שאפשר למיין, אבל המרחק בין נמוכה לבינונית לא נמדד ולא חייב להיות שווה למרחק בין בינונית לקריטית. בדיוק כמו רמת הכנסה בשקף.">קטגורי סדור</button></li>
+        <li><button data-feedback="אפשר לתת לדרגות מספרים 1, 2, 3, אבל אלה רק תוויות: המרווחים ביניהן לא נמדדים.">מספרי בדיד</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">במאגר יש עמודה "מיקוד" (5 ספרות, למשל 52001). איזה סוג היא?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="למיקוד יש ספרות, אבל אין משמעות לחשב איתו: ממוצע של שני מיקודים לא אומר כלום, וגם הפרש ביניהם לא.">מספרי בדיד, כי הוא מספר שלם</button></li>
+        <li><button data-correct="true" data-feedback="נכון. מיקוד הוא תווית שמסמנת אזור. אין סדר טבעי של 'נמוך לגבוה', ולכן הוא שמי, כמו מותג רכב. השקף גם מציע לאחד מדינה, עיר ומיקוד לעמודת 'מיקום'.">קטגורי שמי</button></li>
+        <li><button data-feedback="אפשר למיין מיקודים לפי הספרות, אבל לסדר הזה אין משמעות של 'פחות' ו'יותר'.">קטגורי סדור</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בעמודת "גיל" של מאגר לקוחות מופיע לקוח בן 240. מה עושים לפי ההרצאה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההנחיה בשקף היא לבדוק לפני שמוחקים. ערך כזה הוא כנראה טעות, אבל מבררים קודם.">מוחקים מיד, כי זה חריג</button></li>
+        <li><button data-correct="true" data-feedback="נכון. 'טעות הקלדה או אמת? בודקים לפני שמוחקים'. כאן כנראה הוקלד 24, אבל זה מתברר בבדיקה, לא בהנחה.">בודקים אם זו טעות הקלדה או ערך אמיתי, ורק אז מחליטים</button></li>
+        <li><button data-feedback="נרמול לא פותר חריג: הוא רק מכווץ את כל השאר לפינה, כי ה-240 יהפוך ל-1 וכל השאר יידחסו ליד 0.">מנרמלים את העמודה, והחריג כבר לא יפריע</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מאגר לפרויקט: 12 תכונות, מהן 8 מספריות, תכונה קטגורית אחת, ותכונת מחלקה. מה חסר לפי השקף?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="12 תכונות עומדות בדרישה של לפחות 10.">עוד תכונות, כי צריך לפחות 15</button></li>
+        <li><button data-correct="true" data-feedback="נכון. 8 מספריות עומדות בדרישה של 5 לפחות, אבל צריך לפחות 2 קטגוריות, ויש רק אחת.">עוד תכונה קטגורית אחת לפחות</button></li>
+        <li><button data-feedback="8 מספריות הן יותר מהמינימום (5). הבעיה בצד הקטגורי.">עוד תכונות מספריות</button></li>
+      </ul>
+    </div>
+
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

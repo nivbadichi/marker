@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מחלקות ומתודות dunder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="09-classes-and-dunders">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: טיפוסים משלכם, נתונים והפונקציות שעובדות עליהם</h2>
+    <p>
+      <span class="term" data-term="class">מחלקה</span> (<span dir="ltr">class</span>) היא תבנית. כל קריאה לה בונה <span class="term" data-term="object">אובייקט</span> חדש לפי התבנית.
+      למחלקה יש משתנים (הנתונים) ומתודות (פונקציות שעובדות על הנתונים).
+    </p>
+<pre><code>class Dummy:
+    x = "dummy"
+    y = "hi"
+
+    def printMe(self):
+        print(self.x)
+
+d = Dummy()     # a new object
+d.printMe()     # dummy
+print(d)        # &lt;__main__.Dummy object at 0x7a...&gt;
+Dummy.x         # 'dummy'</code></pre>
+    <p>
+      <span dir="ltr">Dummy()</span> בונה אובייקט חדש מהתבנית. <span class="term" data-term="self"><span dir="ltr">self</span></span> הוא האובייקט הזה, ופייתון מעבירה אותו למתודה בשבילכם: כותבים <span dir="ltr">d.printMe()</span> בלי ארגומנט.
+      ו-<span dir="ltr">print(d)</span> מראה רק כתובת בזיכרון, כי פייתון עוד לא יודעת איך להציג <span dir="ltr">Dummy</span>. סוף הפרק פותר את זה.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 23–24</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. ערך של המחלקה, או ערך משלו?</h2>
+    <p>שני אובייקטים מאותה מחלקה, <span dir="ltr">d1</span> ו-<span dir="ltr">d2</span>. לאף אחד מהם עוד אין <span dir="ltr">x</span> משלו, ולכן שניהם קוראים את ה-<span dir="ltr">x</span> של המחלקה.</p>
+    <table>
+      <thead><tr><th>הקוד</th><th><span dir="ltr">Dummy.x</span></th><th><span dir="ltr">d1.x</span></th><th><span dir="ltr">d2.x</span></th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">d1 = Dummy(); d2 = Dummy()</td><td dir="ltr">'dummy'</td><td>אין משלו, קורא מהמחלקה</td><td>אין משלו, קורא מהמחלקה</td></tr>
+        <tr><td dir="ltr">Dummy.x = "Another dummy"</td><td dir="ltr">'Another dummy'</td><td dir="ltr">'Another dummy'</td><td dir="ltr">'Another dummy'</td></tr>
+        <tr><td dir="ltr">d1.x = 100</td><td dir="ltr">'Another dummy'</td><td><span dir="ltr">100</span>, משלו</td><td dir="ltr">'Another dummy'</td></tr>
+        <tr><td dir="ltr">Dummy.x = "Yet another dummy"</td><td dir="ltr">'Yet another dummy'</td><td><span dir="ltr">100</span>, לא מושפע</td><td dir="ltr">'Yet another dummy'</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>שינוי במחלקה נראה בכל אובייקט שקורא ממנה. השמה דרך אובייקט (<span dir="ltr">d1.x = 100</span>) נותנת לו <span dir="ltr">x</span> משלו, ומאותו רגע ה-<span dir="ltr">x</span> של המחלקה כבר לא מגיע אליו.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 25–28</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. ‎__init__ מכין כל אובייקט חדש</h2>
+<pre><code>class Vector:
+    x,y,z = (0,0,0)
+    def __init__(self,x=0,y=0,z=0):
+        if type(x) in (int,float):
+            self.x = x
+        # same check for y and z
+
+v = Vector(2,4,4)
+print(v.x,v.y,v.z)       # 2 4 4
+vbad = Vector("2",4,4)
+print(vbad.x,vbad.y)     # 0 4</code></pre>
+    <p>
+      <span dir="ltr">Vector(2,4,4)</span> קורא ל-<span class="term" data-term="init"><span dir="ltr">__init__</span></span>, עם <span dir="ltr">self</span> שהוא האובייקט החדש. כל מתודה מקבלת את <span dir="ltr">self</span> כפרמטר הראשון שלה, וצריך לכתוב אותו בהגדרה.
+      <span dir="ltr">"2"</span> הוא מחרוזת, הבדיקה נכשלת, ולכן <span dir="ltr">x</span> של <span dir="ltr">vbad</span> נשאר עם ברירת המחדל של המחלקה, 0.
+    </p>
+    <h3>מתודות עובדות דרך self</h3>
+<pre><code>def multiply(self,m):
+    if type(m) in (float,int):
+        self.x *= m
+        self.y *= m
+        self.z *= m
+
+def length(self):
+    return self.math.sqrt(self.x**2+self.y**2+self.z**2)
+
+v.multiply(3)
+print(v.x,v.y,v.z)   # 6 12 12
+v.length()           # 18.0</code></pre>
+    <p>
+      <span dir="ltr">multiply</span> משנה את האובייקט עצמו, ולא מחזירה כלום. <span dir="ltr">length</span> מחשבת שורש של סכום הריבועים: <span dir="ltr">36+144+144 = 324</span>, והשורש הוא 18.
+      (במחברת המחלקה מתחילה ב-<span dir="ltr">import math</span>, ולכן אפשר לכתוב <span dir="ltr">self.math.sqrt</span>.)
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 29–30; <span dir="ltr">notebook-functions.ipynb</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. מתודות dunder מלמדות את פייתון את הטיפוס שלכם</h2>
+    <p>
+      <span class="term" data-term="dunder">מתודות dunder</span> (<span dir="ltr">double underscore</span>, קו תחתון כפול משני הצדדים) הן מתודות שפייתון קוראת להן בעצמה, כשכותבים פעולה רגילה.
+      המחברת מגדירה כל אחת כפונקציה ומצמידה אותה למחלקה, למשל <span dir="ltr">Vector.__str__ = VectorString</span>.
+    </p>
+    <table>
+      <thead><tr><th>כותבים</th><th>פייתון קוראת ל-</th><th>התוצאה בשקף</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">print(v)</td><td dir="ltr">v.__str__()</td><td dir="ltr">(6,12,12)</td></tr>
+        <tr><td dir="ltr">v + v1</td><td dir="ltr">v.__add__(v1)</td><td dir="ltr">(106,112,12)</td></tr>
+        <tr><td dir="ltr">v[1]</td><td dir="ltr">v.__getitem__(1)</td><td dir="ltr">12</td></tr>
+        <tr><td dir="ltr">for i in v:</td><td dir="ltr">v.__iter__()</td><td dir="ltr">6, 12, 12</td></tr>
+        <tr><td dir="ltr">v2 == v3</td><td dir="ltr">v2.__eq__(v3)</td><td dir="ltr">True</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><strong><span dir="ltr">__str__</span></strong>: <span dir="ltr">print()</span> מבקש מהאובייקט את הייצוג שלו כמחרוזת. מחזירים <span dir="ltr">"(x,y,z)"</span>, ו-<span dir="ltr">print(v)</span> סוף סוף נראה נכון.</li>
+      <li><strong><span dir="ltr">__add__</span></strong>: <span dir="ltr">+</span> קורא ל-<span dir="ltr">__add__</span> של האובייקט ש<strong>משמאל</strong>. <span dir="ltr">v1</span> הוא <span dir="ltr">(100,100,0)</span>, ולכן הסכום <span dir="ltr">(106,112,12)</span>.</li>
+      <li><strong><span dir="ltr">__getitem__</span></strong>: <span dir="ltr">[ ]</span> קורא לה. הגרסה במחברת מקבלת 0 עד 2, ‎-3 עד ‎-1, או <span dir="ltr">'x'</span>, <span dir="ltr">'y'</span>, <span dir="ltr">'z'</span>.</li>
+      <li><strong><span dir="ltr">__iter__</span></strong>: לולאת <span dir="ltr">for</span> קוראת לה. <span dir="ltr">Vector</span> מחזיר איטרטור על הטאפל <span dir="ltr">(x, y, z)</span>.</li>
+      <li><strong><span dir="ltr">__eq__</span></strong>: בלעדיה, <span dir="ltr">==</span> בודק רק אם זה אותו אובייקט בדיוק, ולכן שני וקטורים שווים נתנו <span dir="ltr">False</span>.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 31–35; <span dir="ltr">notebook-functions.ipynb</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. הצד השמאלי מחליט</h2>
+    <p>ה-<span dir="ltr">__add__</span> של המחברת מטפל בשלושה מקרים: <span dir="ltr">Vector</span>, מספר, וכל דבר אחר (מחבר כמחרוזת).</p>
+<pre><code>def VectorAdd(self,other):
+    res = Vector()
+    if type(other) == Vector:
+        res.x = self.x + other.x
+        res.y = self.y + other.y
+        res.z = self.z + other.z
+    elif type(other) in (int,float):
+        res.x = self.x + other
+        res.y = self.y + other
+        res.z = self.z + other
+    else:
+        res = str(self) +" "+ str(other)
+    return res
+Vector.__add__ = VectorAdd</code></pre>
+    <table>
+      <thead><tr><th>הביטוי (<span dir="ltr">v1 = (100,100,0)</span>)</th><th>התוצאה</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">v1 + 5</td><td dir="ltr">(105,105,5)</td></tr>
+        <tr><td dir="ltr">v1 + "is a vector"</td><td dir="ltr">'(100,100,0) is a vector'</td></tr>
+        <tr><td dir="ltr">v1 + True</td><td dir="ltr">'(100,100,0) True'</td></tr>
+        <tr><td dir="ltr">5 + v1</td><td dir="ltr">TypeError: unsupported operand</td></tr>
+      </tbody>
+    </table>
+    <p>
+      <span dir="ltr">v1 + 5</span> מריץ את <span dir="ltr">v1.__add__(5)</span>. ב-<span dir="ltr">5 + v1</span> ה-<span dir="ltr">int</span> בא ראשון, ול-<span dir="ltr">int</span> אין מושג מה זה <span dir="ltr">Vector</span>.
+      ו-<span dir="ltr">True</span>? הטיפוס שלו הוא <span dir="ltr">bool</span>, לא <span dir="ltr">int</span> ולא <span dir="ltr">float</span>, ולכן הוא נופל ל-<span dir="ltr">else</span> ומחובר כמחרוזת.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 32, 36; <span dir="ltr">notebook-functions.ipynb</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. קריאה עם [ ], אבל לא כתיבה</h2>
+<pre><code>def VectorAccess(self,item):
+    res=None
+    vec = (self.x,self.y,self.z)
+    vecD = {"x":self.x, "y":self.y, "z":self.z}
+    if type(item)== int and -3 &lt;= item &lt; 3:
+        res= vec[item]
+    elif type(item) == str and item in tuple("xyz"):
+        res= vecD[item]
+    return res
+Vector.__getitem__ = VectorAccess</code></pre>
+    <table>
+      <thead><tr><th>הקריאה (<span dir="ltr">v = (6,12,12)</span>)</th><th>התוצאה</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">v[1]</td><td dir="ltr">12</td></tr>
+        <tr><td dir="ltr">v[-3]</td><td dir="ltr">6</td></tr>
+        <tr><td dir="ltr">v["xy"]</td><td dir="ltr">None</td></tr>
+        <tr><td dir="ltr">v[8]</td><td dir="ltr">None</td></tr>
+        <tr><td dir="ltr">v["y"]</td><td dir="ltr">12</td></tr>
+        <tr><td dir="ltr">v[False]</td><td dir="ltr">None</td></tr>
+        <tr><td dir="ltr">v1[2] = 100</td><td dir="ltr">TypeError: no item assignment</td></tr>
+      </tbody>
+    </table>
+    <p>
+      כל מה שלא עובר את הבדיקות מחזיר <span dir="ltr">None</span>, בלי שגיאה. קריאה עובדת; כתיבה לא, כי היא דורשת dunder אחר, <span dir="ltr">__setitem__</span>.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 37; <span dir="ltr">notebook-functions.ipynb</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. next(): ערך אחד בכל פעם</h2>
+<pre><code>magicList = [1,1,2,3,5,8,13,21,34,55,89]
+iterator = iter(magicList)   # &lt;list_iterator object&gt;
+next(iterator)               # 1
+next(iterator)               # 1
+# four more calls: 2 3 5 8
+# five more calls: 13 21 34 55 89
+next(iterator)               # StopIteration</code></pre>
+    <ul>
+      <li><span dir="ltr">iter()</span> נותן <span class="term" data-term="iterator">איטרטור</span>. הוא זוכר איפה הוא נמצא, ומתחיל לפני הערך הראשון.</li>
+      <li><span dir="ltr">next()</span> מוסר את הערך הנוכחי ומתקדם. איטרטור אף פעם לא חוזר אחורה.</li>
+      <li>אחרי הערך האחרון, קריאה נוספת זורקת <span dir="ltr">StopIteration</span>. לולאת <span dir="ltr">for</span> תופסת אותה בשבילכם ופשוט עוצרת.</li>
+    </ul>
+    <aside class="callout callout-note">
+      <p>זה מה שה-<span dir="ltr">__iter__</span> של <span dir="ltr">Vector</span> עושה: <span dir="ltr">return iter((self.x,self.y,self.z))</span>. המחלקה לא בונה איטרטור משלה; היא נשענת על האיטרטור של הטאפל.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 38–43; <span dir="ltr">notebook-functions.ipynb</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">מה מדפיס הקוד?</p>
+<pre><code>class Counter:
+    n = 0
+
+a = Counter()
+b = Counter()
+a.n = 5
+Counter.n = 10
+print(a.n, b.n)</code></pre>
+      <ul class="quiz-opts">
+        <li><button data-feedback="השמה למחלקה לא דורסת ערך שהאובייקט כבר קיבל משלו. a.n = 5 נתן ל-a משתנה משלו.">10 10</button></li>
+        <li><button data-correct="true" data-feedback="נכון. a קיבל n משלו (5), ולכן השינוי במחלקה לא מגיע אליו. ל-b אין n משלו, והוא קורא מהמחלקה את 10. בדיוק כמו d1 ו-d2 בשקף.">5 10</button></li>
+        <li><button data-feedback="b לא קיבל אף פעם n משלו, ולכן הוא רואה כל שינוי במחלקה, כולל ה-10.">5 0</button></li>
+        <li><button data-feedback="a.n = 5 לא משנה את המחלקה: הוא יוצר n רק לאובייקט a.">5 5</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה יהיו <span dir="ltr">x</span>, <span dir="ltr">y</span> ו-<span dir="ltr">z</span> של <span dir="ltr">Vector(1.5, "y", 3)</span>, עם ה-<span dir="ltr">__init__</span> מהשקף?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="__init__ לא זורק שגיאה על טיפוס לא מתאים: הוא פשוט מדלג על ההשמה.">TypeError, כי &quot;y&quot; אינו מספר</button></li>
+        <li><button data-correct="true" data-feedback="נכון. 1.5 הוא float ו-3 הוא int, ולכן הם נשמרים. &quot;y&quot; הוא מחרוזת, הבדיקה נכשלת, ו-y נשאר עם ברירת המחדל של המחלקה, 0. כמו vbad עם &quot;2&quot;.">1.5, 0, 3</button></li>
+        <li><button data-feedback="הבדיקה type(x) in (int,float) מקבלת גם float, ולכן 1.5 נשמר כמו שהוא.">0, 0, 3</button></li>
+        <li><button data-feedback="אין כאן המרה: __init__ רק בודק את הטיפוס ומחליט אם לשמור, הוא לא הופך מחרוזת לאות או למספר.">1.5, 'y', 3</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q"><span dir="ltr">u = Vector(1,2,3)</span>, עם <span dir="ltr">__add__</span> ו-<span dir="ltr">__str__</span> מהמחברת. מה יקרה ב-<span dir="ltr">print(u + 2)</span> וב-<span dir="ltr">print(2 + u)</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="+ לא סימטרי כאן: פייתון קוראת ל-__add__ של הצד השמאלי, וב-2 + u זה int.">שניהם מדפיסים (3,4,5)</button></li>
+        <li><button data-correct="true" data-feedback="נכון. u + 2 מריץ את u.__add__(2), ו-2 הוא int, אז מקבלים (3,4,5). ב-2 + u ה-int משמאל ולא מכיר את Vector: TypeError, כמו 5 + v1 בשקף.">הראשון מדפיס (3,4,5), השני זורק TypeError</button></li>
+        <li><button data-feedback="2 הוא int, ולכן u + 2 נכנס לענף של המספרים ולא לענף של המחרוזות.">הראשון מדפיס '(1,2,3) 2', השני זורק TypeError</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">עם <span dir="ltr">__getitem__</span> של המחברת ו-<span dir="ltr">u = Vector(1,2,3)</span>: מה מחזיר <span dir="ltr">u[3]</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ה-__getitem__ של המחברת לא ניגש ישר לטאפל עם 3: הוא קודם בודק -3 &lt;= item &lt; 3, והבדיקה הזו נכשלת, אז לא נזרקת שגיאה.">IndexError</button></li>
+        <li><button data-feedback="אינדקס 3 הוא מחוץ לטווח 0 עד 2. 3 הוא הערך של z, שנמצא באינדקס 2.">3</button></li>
+        <li><button data-correct="true" data-feedback="נכון. 3 לא עובר את הבדיקה -3 &lt;= item &lt; 3, הוא גם לא מחרוזת, ולכן res נשאר None. כמו v[8] בשקף.">None</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לפני שהוגדרה <span dir="ltr">__eq__</span>, <span dir="ltr">Vector(1,2,3) == Vector(1,2,3)</span> החזיר <span dir="ltr">False</span>. למה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הערכים כן נשמרו נכון (1, 2, 3 בשניהם). הבעיה היא מה == בודק.">כי __init__ לא שמר את הערכים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בלי __eq__, == בודק רק אם זה אותו אובייקט בדיוק. אלה שני אובייקטים נפרדים, גם אם הערכים בהם זהים.">כי בלי __eq__, == בודק אם זה אותו אובייקט, ואלה שני אובייקטים שונים</button></li>
+        <li><button data-feedback="== לא משווה מחרוזות כאן: אין שום קריאה ל-__str__ בהשוואה.">כי == משווה את הייצוג של print, והוא היה כתובת זיכרון</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה מדפיס הקוד?</p>
+<pre><code>it = iter([10, 20, 30])
+next(it)
+for q in it:
+    print(q)</code></pre>
+      <ul class="quiz-opts">
+        <li><button data-feedback="האיטרטור זוכר איפה הוא עצר. next(it) כבר לקח את 10, והלולאה ממשיכה מאותו מקום.">10, 20, 30</button></li>
+        <li><button data-correct="true" data-feedback="נכון. next(it) לקח את 10, והאיטרטור לא חוזר אחורה. ה-for ממשיך עם 20 ו-30, ואז תופס את StopIteration בשקט ועוצר.">20, 30</button></li>
+        <li><button data-feedback="לולאת for תופסת את StopIteration בעצמה ופשוט מסתיימת, בלי שגיאה.">20, 30, ואז StopIteration</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ל-<span dir="ltr">Vector</span> הוגדרו <span dir="ltr">__init__</span>, <span dir="ltr">multiply</span> ו-<span dir="ltr">length</span> בלבד. מה צריך להוסיף כדי ש-<span dir="ltr">print(v)</span> יציג <span dir="ltr">(6,12,12)</span> במקום כתובת בזיכרון?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="__getitem__ מטפלת ב-[ ], לא בהדפסה.">__getitem__</button></li>
+        <li><button data-feedback="__iter__ מטפלת בלולאת for. print לא עובר על האיברים, הוא מבקש מחרוזת אחת.">__iter__</button></li>
+        <li><button data-correct="true" data-feedback="נכון. print() מבקש מהאובייקט את הייצוג שלו כמחרוזת דרך __str__, ובמחברת היא מחזירה &quot;({},{},{})&quot; עם x, y ו-z.">__str__ שמחזירה &quot;(x,y,z)&quot;</button></li>
+      </ul>
+    </div>
+
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

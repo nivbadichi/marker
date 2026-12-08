@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פונקציות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="07-functions">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: בלוק קוד עם קלט ופלט, שאפשר להפעיל שוב ושוב</h2>
+    <p>
+      <span class="term" data-term="function">פונקציה</span> היא בלוק קוד מאורגן שאפשר להשתמש בו שוב: היא מקבלת קלט (ארגומנטים), ו<strong>מחזירה</strong> פלט שנבנה מהם.
+      כבר פגשתם פונקציות מובנות של פייתון כמו <span dir="ltr">int()</span>, <span dir="ltr">print()</span> ו-<span dir="ltr">type()</span>. עכשיו כותבים פונקציות משלכם.
+    </p>
+<pre><code>def add(a,b):
+    total = a + b
+    return total
+
+print(add(12,-9))   # 3</code></pre>
+    <table>
+      <thead><tr><th>החלק</th><th>מה הוא עושה</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">def</span> + שם</td><td>פותח את ההגדרה</td></tr>
+        <tr><td>פרמטרים בתוך <span dir="ltr">( )</span></td><td>הקלטים, כאן <span dir="ltr">a</span> ו-<span dir="ltr">b</span></td></tr>
+        <tr><td>בלוק מוזח אחרי הנקודתיים</td><td>גוף הפונקציה</td></tr>
+        <tr><td><span class="term" data-term="return"><span dir="ltr">return</span></span></td><td>מחזיר ערך למי שקרא לפונקציה</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>לא מצהירים על טיפוס ההחזרה. פייתון דינמית, ולכן <span dir="ltr">add()</span> מחזירה פשוט את מה ש-<span dir="ltr">total</span> הוא באותו רגע: מספר כשמחברים מספרים, ומחרוזת כשמחברים מחרוזות.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 2–4; <span dir="ltr">notebook-functions.ipynb</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. כמה return, הראשון שרץ מנצח</h2>
+<pre><code>def strToBool(s):
+    test = s.lower()
+    if test == "false" or test == "f":
+        return False
+    elif s.lower() == "true" or test == "t":
+        return True
+    return None</code></pre>
+    <table>
+      <thead><tr><th>הקריאה</th><th>התוצאה</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">strToBool("FAlsE")</td><td dir="ltr">False</td></tr>
+        <tr><td dir="ltr">strToBool("true")</td><td dir="ltr">True</td></tr>
+        <tr><td dir="ltr">strToBool("t")</td><td dir="ltr">True</td></tr>
+        <tr><td dir="ltr">strToBool("F")</td><td dir="ltr">False</td></tr>
+        <tr><td dir="ltr">strToBool("Maybe")</td><td dir="ltr">None</td></tr>
+      </tbody>
+    </table>
+    <p>
+      ה-<span dir="ltr">return</span> הראשון שמתבצע מסיים את הפונקציה מיד; מה שאחריו לא רץ.
+      <span dir="ltr">lower()</span> הופך את הקלט לאותיות קטנות, ולכן גם <span dir="ltr">"FAlsE"</span> מזוהה.
+      אם אף תנאי לא התקיים, הפונקציה מגיעה לשורה האחרונה ומחזירה <span dir="ltr">None</span>.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 5</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. None: הדרך של פייתון לומר "אין ערך"</h2>
+<pre><code>print(None)               # None
+type(None)                # &lt;class 'NoneType'&gt;
+bool(None)                # False
+strToBool("fa") is None   # True</code></pre>
+    <p>
+      <span class="term" data-term="none"><span dir="ltr">None</span></span> הוא ה-<span dir="ltr">null</span> של פייתון. הוא נחשב <span dir="ltr">False</span> בתנאי, ובודקים אותו עם <span dir="ltr">is None</span>.
+      <span dir="ltr">"fa"</span> אינו אף אחת מהמילים ש-<span dir="ltr">strToBool</span> מכירה, ולכן היא מחזירה <span dir="ltr">None</span>.
+    </p>
+    <aside class="callout callout-note">
+      <p>המחברת מעירה שההשוואה ל-<span dir="ltr">null</span> אינה אחד לאחד: <span dir="ltr">None</span> הוא אובייקט בפני עצמו, מטיפוס <span dir="ltr">NoneType</span>. אבל השימוש דומה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 6; <span dir="ltr">notebook-functions.ipynb</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. להחזיר כמה ערכים: טאפל, או פריקה לשמות</h2>
+<pre><code>def calculate(a,b):
+    c1= a+b
+    c2= a-b
+    c3= a*b
+    c4= 0 if b == 0 else a/b
+    return c1, c2, c3, c4
+
+tup = calculate(80,15)          # (95, 65, 1200, 5.333333333333333)
+v1,v2,v3,v4 = calculate(10,0)   # v1=10 v2=10 v3=0 v4=0
+p1,p2 = calculate(11,12)        # ValueError: too many values to unpack</code></pre>
+    <ul>
+      <li><strong>לשם אחד</strong>: הערכים נוסעים יחד כ<span class="term" data-term="tuple-return">טאפל</span> (<span dir="ltr">tuple</span>) אחד.</li>
+      <li><strong>פריקה</strong> (<span dir="ltr">unpacking</span>): שם אחד לכל ערך, לפי הסדר. ב-<span dir="ltr">calculate(10,0)</span> המחלק <span dir="ltr">b</span> הוא 0, ולכן <span dir="ltr">c4</span> נופל לערך 0 במקום לחלק באפס.</li>
+      <li><strong>המספר חייב להתאים</strong>: ארבעה ערכים לא נכנסים לשני שמות.</li>
+    </ul>
+    <aside class="callout callout-note">
+      <p>השורה <span dir="ltr">c4= 0 if b == 0 else a/b</span> היא <span dir="ltr">if</span> בתוך ביטוי: הערך לפני <span dir="ltr">if</span> אם התנאי נכון, והערך אחרי <span dir="ltr">else</span> אם לא.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 7–9</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. ערכי ברירת מחדל</h2>
+<pre><code>def prints(s, caps=False):
+    s_ = str(s)
+    toPrint = s_.upper() if caps else s_
+    print(toPrint)
+
+prints("hi")              # hi
+prints("hi", True)        # HI
+prints(True, True)        # TRUE
+prints(5, False)          # 5
+prints("hello", 6666666)  # HELLO</code></pre>
+    <p>
+      משמיטים את <span dir="ltr">caps</span>, והוא <span dir="ltr">False</span>. כל ערך "אמיתי" מדליק אותו, גם <span dir="ltr">6666666</span>.
+      ו-<span dir="ltr">str(s)</span> בשורה הראשונה הוא מה שמאפשר להעביר גם מספר או <span dir="ltr">True</span>.
+    </p>
+    <aside class="callout callout-warn">
+      <p>הכלל: <strong>פרמטרים עם ברירת מחדל באים אחרונים.</strong> <span dir="ltr">def f(a, b=1)</span> עובד; <span dir="ltr">def f(a=1, b)</span> הוא שגיאה.</p>
+    </aside>
+    <p>המחברת מראה את זה על פונקציה עם שלוש ברירות מחדל:</p>
+<pre><code>def poly(a,b=1,c=1,d=0):
+    return str(a)+"x^3 + " + str(b) + "x^2 + " + str(c) + "x + " + str(d)
+
+poly(2)            # '2x^3 + 1x^2 + 1x + 0'
+poly(2,3)          # '2x^3 + 3x^2 + 1x + 0'
+poly(2, d=9)       # '2x^3 + 1x^2 + 1x + 9'
+poly(10,11,d=17)   # '10x^3 + 11x^2 + 1x + 17'
+# poly()           error: at least 1 param required
+# poly(2, b=8, 15) error: positional argument after keyword
+# poly(2, 7, b=12) error: b received multiple values</code></pre>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 10; <span dir="ltr">notebook-functions.ipynb</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. לתת שם לארגומנט</h2>
+<pre><code>calculate(2,4)        # (6, -2, 8, 0.5)
+calculate(b=2,a=4)    # (6, 2, 8, 2.0)</code></pre>
+    <p>
+      בלי שמות, הארגומנטים מוצבים לפי הסדר. <span class="term" data-term="keyword-argument">עם שמות</span>, הסדר לא משנה: <span dir="ltr">b=2, a=4</span> אומר ש-<span dir="ltr">a</span> הוא 4.
+      זו הסיבה שכל התוצאות השתנו: <span dir="ltr">4-2</span> הוא 2, ו-<span dir="ltr">4/2</span> הוא <span dir="ltr">2.0</span>.
+    </p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">נסו: מה מחזיר calculate(b=10, a=3)?</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step">השמות קובעים: <span dir="ltr">a = 3</span>, <span dir="ltr">b = 10</span>, בלי קשר לסדר הכתיבה.</div>
+        <div class="reveal-step"><span dir="ltr">c1 = 3+10 = 13</span>, <span dir="ltr">c2 = 3-10 = -7</span>, <span dir="ltr">c3 = 3*10 = 30</span>.</div>
+        <div class="reveal-step"><span dir="ltr">b</span> אינו 0, ולכן <span dir="ltr">c4 = 3/10 = 0.3</span>. התוצאה: <span dir="ltr">(13, -7, 30, 0.3)</span>.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 11</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. מספר ארגומנטים משתנה: ‎*args</h2>
+    <p>
+      מה אם רוצים פולינום מכל דרגה, ולא רק שלישית? פרמטר עם כוכבית לפניו (<span class="term" data-term="args"><span dir="ltr">*args</span></span>) מקבל כל מספר של ארגומנטים, ושומר אותם ב<strong>טאפל</strong>.
+      על הטאפל עוברים בלולאת <span dir="ltr">for</span>:
+    </p>
+<pre><code>def polynom(*coefficients):
+    res=[]
+    p = len(coefficients) - 1
+    for c in coefficients:
+        if type(c) in (int, float):   # only numbers
+            if c != 0:
+                if p!= 0 and p!=1:
+                    term = "{}x^{}".format(c,p)
+                elif p == 1:
+                    term = str(c)+"x"
+                else:
+                    term = str(c)
+                res.append(term)
+        p-=1
+    return " + ".join(res)
+
+polynom(5,4,3,2,1)    # '5x^4 + 4x^3 + 3x^2 + 2x + 1'
+polynom(0,13,0,37,0)  # '13x^3 + 37x'</code></pre>
+    <p>
+      <span dir="ltr">p</span> מתחיל בדרגה הגבוהה (מספר המקדמים פחות 1) ויורד ב-1 בכל סיבוב, <strong>גם</strong> כשהמקדם הוא 0 ומדלגים עליו.
+      זה מה שמשאיר כל מקדם בדרגה הנכונה. ב-<span dir="ltr">polynom(0,13,0,37,0)</span> האפסים נעלמים, אבל 13 עדיין שייך ל-<span dir="ltr">x^3</span>.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">notebook-functions.ipynb</span> (התאים של <span dir="ltr">polynom</span>); <span dir="ltr">lecture-03.pdf</span>, עמ׳ 73</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. docstring ו-help()</h2>
+<pre><code>def polynomial(*coefficients):
+    """
+    Returns a string representing
+    a polynomial expression with
+    given coefficients.
+    """
+    ...
+
+help(polynomial)</code></pre>
+    <p>
+      המחרוזת במירכאות משולשות שמיד מתחת ל-<span dir="ltr">def</span> היא ה-<span class="term" data-term="docstring"><span dir="ltr">docstring</span></span>.
+      <span dir="ltr">help()</span> מדפיס אותה, גם לקוד שלכם וגם לקוד של פייתון: <span dir="ltr">help(polynomial)</span> מציג את החתימה <span dir="ltr">polynomial(*coefficients)</span> ואת התיאור.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 22</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">מה מדפיס הקוד?</p>
+<pre><code>def sign(n):
+    if n > 0:
+        return "pos"
+    elif n &lt; 0:
+        return "neg"
+
+print(sign(0))</code></pre>
+      <ul class="quiz-opts">
+        <li><button data-feedback="אין בפונקציה return שמחזיר 0. כש-n הוא 0 אף תנאי לא מתקיים, והפונקציה מגיעה לסוף בלי להחזיר דבר.">0</button></li>
+        <li><button data-feedback="לא חסר שום דבר בתחביר: פונקציה שמגיעה לסוף בלי return מחזירה ערך, פשוט ערך מיוחד.">שגיאה, כי חסר return בסוף</button></li>
+        <li><button data-correct="true" data-feedback="נכון. 0 לא גדול מ-0 ולא קטן ממנו, אף return לא רץ, והפונקציה מחזירה None, כמו strToBool(&quot;Maybe&quot;) שהגיעה לסוף.">None</button></li>
+        <li><button data-feedback="אין else שמחזיר neg: ה-elif דורש n < 0, ו-0 לא קטן מ-0.">neg</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה יקרה בשורה <span dir="ltr">a, b, c = calculate(5, 5)</span>, כש-<span dir="ltr">calculate</span> היא הפונקציה מהפרק (ארבעה ערכים חוזרים)?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="פייתון לא זורקת את הערך האחרון בשקט: בפריקה המספר חייב להתאים בדיוק.">a, b, c מקבלים את שלושת הערכים הראשונים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ארבעה ערכים לא נכנסים לשלושה שמות, בדיוק כמו p1,p2 בשקף: ValueError: too many values to unpack.">ValueError, כי יש ארבעה ערכים ושלושה שמות</button></li>
+        <li><button data-feedback="c לא &quot;בולע&quot; את השאר. בלי כוכבית כל שם מקבל ערך אחד בדיוק, והמספרים חייבים להתאים.">c מקבל טאפל של שני הערכים האחרונים</button></li>
+        <li><button data-feedback="a היה מקבל את כל הטאפל רק אם היה שם אחד בצד שמאל, כמו tup = calculate(80,15).">a מקבל את כל הטאפל, ו-b ו-c נשארים ריקים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">איזו מההגדרות האלה חוקית?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="price בלי ברירת מחדל בא אחרי tax שיש לו. הכלל הוא שפרמטרים עם ברירת מחדל באים אחרונים.">def total(tax=0.17, price):</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הפרמטר בלי ברירת המחדל (price) ראשון, וזה עם ברירת המחדל (tax) אחרון, בדיוק כמו prints(s, caps=False).">def total(price, tax=0.17):</button></li>
+        <li><button data-feedback="גם כאן discount בלי ברירת מחדל בא אחרי tax שיש לו. זה אותו כלל כמו def f(a=1, b).">def total(price, tax=0.17, discount):</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה מחזיר <span dir="ltr">poly(3, c=5)</span>, כש-<span dir="ltr">def poly(a,b=1,c=1,d=0)</span> כמו במחברת?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. 3 נכנס ל-a לפי המיקום, c קיבל 5 לפי השם, ו-b ו-d נשארו עם ברירות המחדל 1 ו-0.">'3x^3 + 1x^2 + 5x + 0'</button></li>
+        <li><button data-feedback="5 לא נכנס ל-b: הוא הועבר עם השם c, ושם קובע לאיזה פרמטר הוא הולך, לא המיקום בשורה.">'3x^3 + 5x^2 + 1x + 0'</button></li>
+        <li><button data-feedback="אין כאן ארגומנט לפי מיקום אחרי ארגומנט עם שם, ולכן אין שגיאה. השגיאה הייתה קורית ב-poly(2, b=8, 15).">שגיאה: אי אפשר לדלג על b</button></li>
+        <li><button data-feedback="ערכי ברירת המחדל לא נעלמים: b ו-d שלא הועברו מקבלים 1 ו-0.">'3x^3 + x^2 + 5x'</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">למה <span dir="ltr">poly(2, 7, b=12)</span> נכשל?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="12 הוא מספר כמו כל מספר אחר; הבעיה היא לאן הוא הולך, לא מה הוא.">כי 12 אינו ערך חוקי ל-b</button></li>
+        <li><button data-correct="true" data-feedback="נכון. 7 כבר נכנס ל-b לפי המיקום (הארגומנט השני), ואז b=12 מנסה לתת ל-b ערך נוסף: b received multiple values, כמו שכתוב במחברת.">כי b מקבל ערך פעמיים: 7 לפי המיקום ו-12 לפי השם</button></li>
+        <li><button data-feedback="אסור רק ארגומנט לפי מיקום אחרי ארגומנט עם שם (poly(2, b=8, 15)). כאן הסדר הפוך, והסדר הזה מותר.">כי אסור לשים ארגומנט עם שם אחרי ארגומנטים בלי שם</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה מדפיס <span dir="ltr">prints("hi", 0)</span>, כש-<span dir="ltr">prints(s, caps=False)</span> כמו בשקף?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ערך שמועבר כמו 0 אכן מחליף את ברירת המחדל, אבל 0 עצמו נחשב שקר בתנאי. 6666666 הדליק את caps כי הוא לא 0.">HI, כי העבירו ערך ל-caps</button></li>
+        <li><button data-correct="true" data-feedback="נכון. if caps בודק אם הערך &quot;אמיתי&quot;. 0 נחשב False, ולכן s_ מודפס כמו שהוא.">hi</button></li>
+        <li><button data-feedback="caps לא חייב להיות True או False: הפונקציה בודקת רק אם הוא אמיתי או שקר, כמו שראיתם עם 6666666.">שגיאה, כי caps צריך להיות בוליאני</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">כותבים <span dir="ltr">def count(*items): return len(items)</span>. מה מחזיר <span dir="ltr">count(1, "a", [2, 3])</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הרשימה [2, 3] נכנסת כארגומנט אחד שלם, לא נפרשת לשני איברים.">4</button></li>
+        <li><button data-correct="true" data-feedback="נכון. *items אוסף את שלושת הארגומנטים לטאפל אחד: (1, 'a', [2, 3]), ואורכו 3.">3</button></li>
+        <li><button data-feedback="*items לא מקבל רק את הראשון: הוא אוסף את כל הארגומנטים, כל כמה שיהיו.">1</button></li>
+        <li><button data-feedback="אין כאן הגבלה על טיפוסים. הבדיקה type(c) in (int, float) הייתה בתוך polynom, לא חלק מ-*args עצמו.">שגיאה, כי הטיפוסים מעורבים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ב-<span dir="ltr">polynom</span> מהמחברת, למה <span dir="ltr">p-=1</span> כתוב מחוץ ל-<span dir="ltr">if c != 0</span> ולא בתוכו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="המיקום לא קשור למהירות: הוא קובע אם הדרגה יורדת גם על מקדמים שמדלגים עליהם.">כדי שהלולאה תרוץ מהר יותר</button></li>
+        <li><button data-correct="true" data-feedback="נכון. כל מקדם תופס דרגה, גם 0. אם p היה יורד רק על מקדמים שאינם 0, ב-polynom(0,13,0,37,0) ה-13 היה מקבל את הדרגה של 0 שלפניו (x^4) במקום x^3.">כי גם מקדם 0 תופס דרגה, אחרת המקדמים שאחריו יקבלו דרגה גבוהה מדי</button></li>
+        <li><button data-feedback="אם p יורד רק כשמוסיפים איבר, הדרגות של המקדמים שאחרי האפס יוצאות שגויות, לא תקינות.">זה לא משנה, התוצאה אותה תוצאה</button></li>
+      </ul>
+    </div>
+
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

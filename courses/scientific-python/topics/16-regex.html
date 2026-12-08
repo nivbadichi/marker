@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ביטויים רגולריים (Regex)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="16-regex">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: לחפש תבנית, לא מילה</h2>
+    <p>
+      חיפוש רגיל מוצא מילה מסוימת. אבל מה אם רוצים למצוא ירידת שורה? או למצוא <strong>את כל מספרי הטלפון</strong> בטקסט ולמחוק אותם בבת אחת?
+      אין מילה אחת לחפש: כל מספר שונה. מה שמשותף להם הוא <strong>הצורה</strong>: שלוש ספרות, מקף, שבע ספרות.
+    </p>
+    <p>
+      <span class="term" data-term="regex">ביטוי רגולרי</span> (<span dir="ltr">Regular Expression</span>, או <span dir="ltr">Regex</span>) הוא רצף תווים שמגדיר <strong>תבנית חיפוש</strong> בטקסט.
+      משתמשים בו כדי לחלץ נתונים מטקסט, ולבדוק אם מחרוזת מתאימה לתבנית או מכילה אותה. בפייתון הוא נמצא בחבילה המובנית <span dir="ltr">re</span>.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 56–61; <span dir="ltr">notebook-regex.ipynb</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. קריאת תבנית</h2>
+    <p>מספר טלפון כמו <span dir="ltr">054-2361188</span> אפשר לתאר כך:</p>
+<pre><code>\d\d\d-\d\d\d\d\d\d\d
+[0-9]{3}-\d{7}</code></pre>
+    <p>שתי השורות הן אותה תבנית. השנייה קצרה יותר. כך קוראים אותה, חלק אחרי חלק:</p>
+    <table>
+      <thead><tr><th>חלק</th><th>משמעות</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr"><code>[0-9]</code></td><td>ספרה אחת, מ-0 עד 9</td></tr>
+        <tr><td dir="ltr"><code>{3}</code></td><td>בדיוק 3 פעמים (את מה שלפניו)</td></tr>
+        <tr><td dir="ltr"><code>-</code></td><td>מקף אמיתי</td></tr>
+        <tr><td dir="ltr"><code>\d</code></td><td>ספרה אחת</td></tr>
+        <tr><td dir="ltr"><code>{7}</code></td><td>בדיוק 7 פעמים</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p><span dir="ltr">[0-9]</span> ו-<span dir="ltr">\d</span> הם שתי דרכים לכתוב אותו דבר: "ספרה אחת". ובאותו אופן, <span dir="ltr">\n</span> בתבנית הוא ירידת שורה, התו שחיפוש רגיל מתקשה למצוא.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 62–65</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. Regex בפייתון: findall, sub, search</h2>
+<pre><code>import re
+text = 'Call 054-2361188 or 052-1263400 today'
+
+re.findall(r'\d{3}-\d{7}', text)    # ['054-2361188', '052-1263400']
+re.sub(r'\d{3}-\d{7}', '', text)    # 'Call  or  today'
+re.search(r'\d{3}', text).group()   # '054' (first match only)</code></pre>
+    <ul>
+      <li><span dir="ltr">findall</span> מחזירה רשימה של <strong>כל</strong> ההתאמות.</li>
+      <li><span dir="ltr">sub</span> מחליפה כל התאמה במחרוזת אחרת. כאן במחרוזת ריקה, כלומר מוחקת את המספרים (הרווחים שמסביבם נשארים).</li>
+      <li><span dir="ltr">search</span> מחזירה רק את ההתאמה <strong>הראשונה</strong>, כאובייקט התאמה. <span dir="ltr">group()</span> מוציא ממנו את הטקסט שנמצא.</li>
+    </ul>
+    <p>
+      ה-<span dir="ltr">r</span> שלפני המרכאות הופך את המחרוזת ל<span class="term" data-term="raw-string">מחרוזת גולמית</span> (<span dir="ltr">raw string</span>):
+      פייתון לא נוגע בלוכסנים ההפוכים, ולכן ה-Regex מקבל <span dir="ltr">\d</span> כמו שנכתב, ולא תו מיוחד של פייתון.
+    </p>
+    <p>במחברת, עוד כמה פרטים על אותן פונקציות:</p>
+<pre><code>txt = "Scientific Programming in Python"
+x = re.search("P", txt)
+print(x.start(), x.end())       # 11 12
+print(re.search("Z", txt))      # None
+print(re.findall("P", txt))     # ['P', 'P']
+print(re.findall("Z", txt))     # []
+print(re.sub("i", "e", txt, 2)) # Sceentefic Programming in Python
+for m in re.finditer(re.compile("i"), txt):
+    print(m)                    # span=(2, 3), (6, 7), (8, 9), (19, 20), (23, 24)</code></pre>
+    <ul>
+      <li>כש-<span dir="ltr">search</span> לא מוצאת כלום היא מחזירה <span dir="ltr">None</span>, ו-<span dir="ltr">findall</span> מחזירה רשימה ריקה.</li>
+      <li><span dir="ltr">start()</span> ו-<span dir="ltr">end()</span> נותנים את מיקום ההתאמה. <span dir="ltr">end</span> הוא המקום שאחרי התו האחרון.</li>
+      <li>המספר <span dir="ltr">2</span> ב-<span dir="ltr">sub</span> מגביל את ההחלפה לשתי ההתאמות הראשונות. בלעדיו מוחלפות כולן.</li>
+      <li><span dir="ltr">finditer</span> עובר על כל ההתאמות אחת אחת, וכל אחת עם המיקום שלה.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 66; <span dir="ltr">notebook-regex.ipynb</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. Regex חמדן: * מול *?</h2>
+    <p>במחברת מחלצים קישורים מקטע <span dir="ltr">HTML</span> של תפריט אתר. <span dir="ltr">.</span> הוא כל תו, ו-<span dir="ltr">*</span> הוא "אפס פעמים או יותר":</p>
+<pre><code>re.finditer("&lt;a.*&gt;", html)
+# &lt;a href=&quot;/asia&quot;&gt;Asia&lt;/a&gt;&lt;/li&gt;
+
+re.finditer("&lt;a.*?&gt;", html)
+# &lt;a href=&quot;/asia&quot;&gt;</code></pre>
+    <p>
+      התוצאה הראשונה תופסת יותר מדי: היא ממשיכה עד ה-<span dir="ltr">&gt;</span> <strong>האחרון</strong> בשורה. זו <span class="term" data-term="greedy-match">התאמה חמדנית</span>:
+      Regex ממשיך לחפש התאמה ארוכה ככל האפשר, עד סוף השורה. <span dir="ltr">*?</span> הוא "אפס או יותר, אבל לעצור בהתאמה הראשונה", ולכן התוצאה השנייה עוצרת ב-<span dir="ltr">&gt;</span> הראשון.
+    </p>
+    <aside class="callout callout-warn">
+      <p>צריך להיות מדויקים מאוד לגבי מה רוצים לתפוס. <span dir="ltr">.*</span> בלי <span dir="ltr">?</span> יבלע כל מה שאפשר.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">notebook-regex.ipynb</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. קבוצות: לתפוס רק חלק מההתאמה</h2>
+    <p>
+      סוגריים <span dir="ltr">( )</span> בתבנית מגדירים <span class="term" data-term="capture-group">קבוצה</span>: חלק של ההתאמה שאפשר לשלוף לבד.
+      <span dir="ltr">group(0)</span> (או <span dir="ltr">group()</span>) הוא כל ההתאמה, <span dir="ltr">group(1)</span> הקבוצה הראשונה, וכן הלאה.
+    </p>
+<pre><code>menu = re.finditer('menu(-[^\s"]*)-(\d+)', html)
+for m in menu:
+    print(m.group(1), m.group(2))   # -item 899746</code></pre>
+    <table>
+      <thead><tr><th>חלק</th><th>משמעות</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr"><code>[^\s"]</code></td><td>כל תו <strong>חוץ</strong> מרווח לבן (<span dir="ltr">\s</span>: רווח, טאב, ירידת שורה) או מרכאות</td></tr>
+        <tr><td dir="ltr"><code>*</code></td><td>אפס פעמים או יותר</td></tr>
+        <tr><td dir="ltr"><code>(\d+)</code></td><td>קבוצה של ספרות</td></tr>
+      </tbody>
+    </table>
+    <p>
+      על <span dir="ltr">menu-item-899746</span> הקבוצה הראשונה היא <span dir="ltr">-item</span> והשנייה <span dir="ltr">899746</span>.
+      אפשר גם לתת לקבוצה שם: <span dir="ltr">(?P&lt;num&gt;\d+)</span>, ואז <span dir="ltr">m.group("num")</span> מחזיר בדיוק מה ש-<span dir="ltr">m.group(2)</span> החזיר.
+    </p>
+    <p>
+      ו-<span dir="ltr">\2</span> בתוך התבנית הוא <span class="term" data-term="backreference">הפניה לאחור</span>: הוא מתאים <strong>לאותו טקסט</strong> שקבוצה 2 כבר תפסה.
+      במחברת, <span dir="ltr">r'((menu(-[^\s"]*)-(?P&lt;num&gt;\d+)).*\2)'</span> מוצא קטע שמתחיל ב-<span dir="ltr">menu-item-899746</span> ונגמר באותו <span dir="ltr">menu-item-899746</span> בדיוק, בהמשך אותה שורה.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">notebook-regex.ipynb</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. מקרה אמיתי: לתקן קובץ של קרח ים</h2>
+    <p>
+      במחברת, הקובץ <span dir="ltr">sea-ice.csv</span> מתאר את היקף קרח הים לפי תאריך וחצי כדור. לכל שורה יש שלוש עמודות: <span dir="ltr">Extent</span>, <span dir="ltr">Source Data</span> ו-<span dir="ltr">hemisphere</span>.
+      הקריאה הראשונה עם <span dir="ltr">csv.DictReader</span> חושפת שלוש בעיות.
+    </p>
+    <p><strong>בעיה 1: רווחים בשמות העמודות.</strong> המפתח הוא <span dir="ltr">'     Extent'</span>, עם רווחים. מנקים כל מפתח וכל ערך עם <span dir="ltr">strip()</span>, והופכים את ההיקף למספר:</p>
+<pre><code>for entry in reader:
+    tmp = {}
+    for key in entry:
+        tmp[key.strip()] = entry[key].strip()
+    tmp['Extent'] = float(tmp['Extent'])
+    data.append(tmp)</code></pre>
+    <p>
+      <strong>בעיה 2: רשימה שהיא בעצם מחרוזת.</strong> <span dir="ltr">Source Data</span> נראה כמו רשימה של כתובות, אבל הוא מחרוזת, ולפעמים יש בו יותר מכתובת אחת.
+      רשימה היא אובייקט <span dir="ltr">JSON</span> תקין, אז אפשר להשתמש ב-<span dir="ltr">json.loads()</span>. אבל <span dir="ltr">JSON</span> לא מבין גרש בודד, ולכן קודם מחליפים אותו במרכאות:
+    </p>
+<pre><code>def parseList(s):
+    return json.loads(s.replace("'", '"'))</code></pre>
+    <p>
+      אחר כך יוצרים <strong>שורה אחת לכל כתובת</strong>: שורה עם שלוש כתובות הופכת לשלוש שורות עם אותו היקף ואותו חצי כדור.
+      מ-26,354 שורות יוצאות 28,400.
+    </p>
+    <p><strong>בעיה 3: התאריך ושם המאגר מסתתרים בתוך הכתובת.</strong> כאן נכנס Regex:</p>
+<pre><code>pDataset = "(nsidc\d*)"
+pDate = "(\d{8})[-_]"
+
+# '.../nsidc0051_gsfc.../arc/19781026-n07_v1.1_n.bin'
+# pDate    -&gt; '19781026'
+# pDataset -&gt; 'nsidc0051'</code></pre>
+    <p>
+      <span dir="ltr">pDate</span> מחפש שמונה ספרות שאחריהן מקף או קו תחתון, ושומר בקבוצה רק את הספרות. מחרוזת של שמונה ספרות הופכת לתאריך אמיתי עם
+      <span class="term" data-term="strptime"><span dir="ltr">strptime</span></span>, שמקבלת את המחרוזת ואת התבנית שלה:
+    </p>
+<pre><code>datetime.datetime.strptime("20000412", "%Y%m%d")   # 2000-04-12 00:00:00</code></pre>
+    <p>
+      לבסוף מסדרים את העמודות בסדר <span dir="ltr">Date, Dataset, hemisphere, Extent</span> (הרשימה <span dir="ltr">order = [2,3,1,0]</span>)
+      וכותבים קובץ חדש, <span dir="ltr">sea-ice-fixed.csv</span>, עם <span dir="ltr">csv.DictWriter</span>.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">notebook-regex.ipynb</span>; <span dir="ltr">sea-ice.csv</span>, <span dir="ltr">sea-ice-fixed.csv</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. איפה להתאמן</h2>
+    <p>ההרצאה ממליצה על שלושה עזרים:</p>
+    <ul>
+      <li><a href="https://regex101.com/" target="_blank" rel="noopener"><span dir="ltr">regex101.com</span></a>: כותבים תבנית וטקסט, ורואים מה נתפס.</li>
+      <li><a href="https://www.autoregex.xyz/" target="_blank" rel="noopener"><span dir="ltr">autoregex.xyz</span></a>: למי שמעדיף לא לכתוב לבד.</li>
+      <li>דף עזר (<span dir="ltr">Cheat Sheet</span>) של סימני Regex, בשקף 69.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 67–69</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">מה יחזיר <span dir="ltr">re.findall(r'\d{3}-\d{7}', 'Office: 03-5551234, mobile 054-1234567')</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="המספר הראשון מתחיל ב-03, שתי ספרות בלבד לפני המקף. {3} דורש בדיוק שלוש, ולכן הוא לא מתאים.">את שני המספרים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. רק 054-1234567 מתאים לצורה: שלוש ספרות, מקף, שבע ספרות. ל-03-5551234 יש שתי ספרות לפני המקף.">רק <span dir="ltr">['054-1234567']</span></button></li>
+        <li><button data-feedback="findall תמיד מחזירה רשימה, גם אם יש בה התאמה אחת בלבד. וכאן יש התאמה אחת.">רשימה ריקה, כי יש שני סוגי מספרים בטקסט</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה יחזיר <span dir="ltr">re.search(r'\d{3}', 'flat 7, code 4521, zip 61000').group()</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="7 היא ספרה אחת. \d{3} דורש שלוש ספרות ברצף.">'7'</button></li>
+        <li><button data-correct="true" data-feedback="נכון. search מחזירה רק את ההתאמה הראשונה. הרצף הראשון של שלוש ספרות מתחיל ב-4521, והתבנית לוקחת בדיוק שלוש מהן.">'452'</button></li>
+        <li><button data-feedback="{3} פירושו בדיוק שלוש ספרות. התבנית לא ממשיכה לספרה הרביעית.">'4521'</button></li>
+        <li><button data-feedback="search לא אוספת כמה התאמות. היא עוצרת בראשונה. רשימה של כולן נותנת findall.">'452', '610'</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה יחזיר <span dir="ltr">re.findall('&lt;b&gt;.*&lt;/b&gt;', '&lt;b&gt;one&lt;/b&gt; and &lt;b&gt;two&lt;/b&gt;')</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="כך היה עם .*? שעוצר בהתאמה הראשונה. .* בלי ? הוא חמדן.">שתי התאמות: <span dir="ltr">&lt;b&gt;one&lt;/b&gt;</span> ו-<span dir="ltr">&lt;b&gt;two&lt;/b&gt;</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. .* חמדן: הוא ממשיך הכי רחוק שאפשר, עד ה-&lt;/b&gt; האחרון בשורה, ולכן יוצאת התאמה אחת ארוכה. כמו &lt;a.*&gt; במחברת.">התאמה אחת: כל המחרוזת, מ-<span dir="ltr">&lt;b&gt;</span> הראשון עד <span dir="ltr">&lt;/b&gt;</span> האחרון</button></li>
+        <li><button data-feedback="המחרוזת הזו לא מופיעה בטקסט בכלל: בין כל זוג תגיות יש מילה. ו-.* חמדן, כך שהוא לוקח כמה שיותר, לא כמה שפחות.">התאמה אחת: <span dir="ltr">&lt;b&gt;&lt;/b&gt;</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה יחזיר <span dir="ltr">re.sub("a", "o", "banana", 2)</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זו התוצאה בלי המספר 2. הוא מגביל את ההחלפה לשתי ההתאמות הראשונות.">'bonono'</button></li>
+        <li><button data-correct="true" data-feedback="נכון. רק שתי ה-a הראשונות מוחלפות, והשלישית נשארת. כמו 'Sceentefic Programming' במחברת.">'bonona'</button></li>
+        <li><button data-feedback="הספירה מתחילה מתחילת המחרוזת, לא מהסוף.">'banono'</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q"><span dir="ltr">m = re.search(r'(\d{3})-(\d{7})', 'tel 052-1263400')</span>. מה זה <span dir="ltr">m.group(2)</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זו הקבוצה הראשונה. הקבוצות ממוספרות לפי סדר הסוגריים משמאל.">'052'</button></li>
+        <li><button data-correct="true" data-feedback="נכון. כל זוג סוגריים הוא קבוצה. הראשונה תופסת 052 והשנייה 1263400.">'1263400'</button></li>
+        <li><button data-feedback="זה group(0): כל ההתאמה. group(2) היא רק הקבוצה השנייה.">'052-1263400'</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה ימצא <span dir="ltr">re.search(r'(\d)\1', 'a1b22c3').group()</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="\1 הוא לא ספרה כלשהי, אלא אותה ספרה שהקבוצה תפסה. אחרי 1 בא b, לא 1.">'1b'</button></li>
+        <li><button data-correct="true" data-feedback="נכון. \1 היא הפניה לאחור: הוא דורש שוב בדיוק את מה שקבוצה 1 תפסה. המקום הראשון עם ספרה שחוזרת על עצמה מיד הוא 22.">'22'</button></li>
+        <li><button data-feedback="\1 לא מתאים לתו '1'. בתוך תבנית הוא הפניה לקבוצה הראשונה.">'1'</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בעמודה של קובץ אחר יש את המחרוזת <span dir="ltr">"['a.bin', 'b.bin']"</span>. <span dir="ltr">json.loads</span> עליה נכשל. למה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="רשימה היא אובייקט JSON תקין. הבעיה בסימן שמקיף כל מחרוזת בתוכה.">כי JSON לא תומך ברשימות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. JSON לא מבין גרש בודד. אחרי replace(&quot;'&quot;, '&quot;') אותה מחרוזת נטענת כרשימה של פייתון, כמו parseList במחברת.">כי המחרוזות בתוכה מוקפות בגרש בודד, ו-JSON דורש מרכאות</button></li>
+        <li><button data-feedback="רווחים אחרי פסיק לא מפריעים ל-JSON. הבעיה היא הגרשים.">כי יש רווח אחרי הפסיק</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בקובץ אחר התאריכים כתובים כמו <span dir="ltr">26/10/1978</span>. איזו תבנית מתאימה ל-<span dir="ltr">strptime</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זו התבנית של 19781026 במחברת: בלי לוכסנים, השנה קודם. היא לא תתאים למחרוזת עם לוכסנים.">"%Y%m%d"</button></li>
+        <li><button data-correct="true" data-feedback="נכון. התבנית מתארת את המחרוזת כמו שהיא: יום, לוכסן, חודש, לוכסן, שנה. התוצאה: 1978-10-26.">"%d/%m/%Y"</button></li>
+        <li><button data-feedback="כך היום והחודש מתחלפים: 26 היה צריך להיות חודש, ואין חודש 26.">"%m/%d/%Y"</button></li>
+      </ul>
+    </div>
+
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

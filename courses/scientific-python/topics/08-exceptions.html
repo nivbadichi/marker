@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חריגות: try, except, else ו-finally</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="08-exceptions">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: כשמשהו משתבש, לתפוס אותו במקום לקרוס</h2>
+    <p>
+      שגיאות לוגיות יכולות לקרות בזמן ריצה: אינדקס שלא קיים, מחרוזת שאי אפשר להפוך למספר. אלה נקראות <span class="term" data-term="exception">חריגות</span> (<span dir="ltr">Exceptions</span>).
+      בלי טיפול, חריגה עוצרת את התוכנית. עם <span dir="ltr">try/except</span> אפשר לתפוס אותה, לטפל בה, ולהמשיך.
+    </p>
+<pre><code>"Exception"[100]   # IndexError: string index out of range</code></pre>
+    <p>
+      הפרק עובר על צורת הבלוק, עוקב אחרי דוגמה אחת שורה אחר שורה פעמיים (פעם עם שגיאה ופעם בלי), ומסיים בפונקציה מהמחברת שמשתמשת בחריגה כדי להמיר מספרים בבטחה.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 12; <span dir="ltr">notebook-functions.ipynb</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. הצורה של try</h2>
+<pre><code>try:
+    risky_code
+except IndexError:
+    handle_that_error
+except:
+    handle_any_other
+else:
+    runs_if_no_error
+finally:
+    always_runs</code></pre>
+    <table>
+      <thead><tr><th>החלק</th><th>מתי הוא רץ</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">try</td><td>הקוד שעלול להיכשל</td></tr>
+        <tr><td dir="ltr">except</td><td>רק אם <span dir="ltr">try</span> נכשל. אפשר לציין סוג שגיאה (<span dir="ltr">except IndexError</span>), או לכתוב <span dir="ltr">except</span> בלי סוג לכל שגיאה אחרת</td></tr>
+        <tr><td dir="ltr">else</td><td>רק אם שום דבר לא נכשל</td></tr>
+        <tr><td dir="ltr">finally</td><td>תמיד. כאן שמים את הסידור והניקוי</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-note">
+      <p><span dir="ltr">else</span> ו-<span dir="ltr">finally</span> הם אופציונליים. המחברת מראה גם צורה שתופסת כמה סוגים יחד: <span dir="ltr">except (exception_type_1, exception_type_3):</span>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 13; <span dir="ltr">notebook-functions.ipynb</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. צעד אחר צעד: עם שגיאה</h2>
+<pre><code>x = "Exception"
+try:
+    print(x[100])
+except Exception as e:
+    print(type(e))
+else:
+    print(x)
+finally:
+    print(len(x))</code></pre>
+    <ol>
+      <li><span dir="ltr">x</span> היא המחרוזת <span dir="ltr">"Exception"</span>, באורך 9 תווים. פייתון נכנסת לבלוק <span dir="ltr">try</span>.</li>
+      <li><span dir="ltr">x[100]</span> לא קיים. נזרקת <span dir="ltr">IndexError</span>, <strong>ושאר ה-<span dir="ltr">try</span> מדולג</strong>.</li>
+      <li>פייתון מחפשת <span dir="ltr">except</span> מתאים. <span dir="ltr">Exception</span> מתאים לכל שגיאה, ו-<span dir="ltr">e</span> מחזיק אותה.</li>
+      <li>המטפל רץ ומדפיס <span dir="ltr">&lt;class 'IndexError'&gt;</span>. התוכנית ממשיכה. אין קריסה.</li>
+      <li><span dir="ltr">else</span> מדולג, כי משהו נכשל. <span dir="ltr">finally</span> תמיד רץ: <span dir="ltr">len(x)</span> הוא 9.</li>
+    </ol>
+<pre><code>&lt;class 'IndexError'&gt;
+9</code></pre>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 14–18</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. צעד אחר צעד: בלי שגיאה</h2>
+    <p>עכשיו משנים את השורה ל-<span dir="ltr">print(x[2])</span>:</p>
+    <ol>
+      <li>אין שגיאה הפעם, ולכן מודפס <span dir="ltr">c</span> (התו באינדקס 2 של <span dir="ltr">"Exception"</span>).</li>
+      <li><span dir="ltr">except</span> מדולג, ו-<span dir="ltr">else</span> רץ ומדפיס את <span dir="ltr">x</span>.</li>
+      <li><span dir="ltr">finally</span> רץ בכל מקרה.</li>
+    </ol>
+<pre><code>c
+Exception
+9</code></pre>
+    <aside class="callout callout-key">
+      <p>בדיוק אחד מבין <span dir="ltr">except</span> ו-<span dir="ltr">else</span> רץ: <span dir="ltr">except</span> כשהיה כישלון, <span dir="ltr">else</span> כשלא היה. <span dir="ltr">finally</span> רץ בשני המקרים.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 19–21</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. דוגמה מהמחברת: castNumber</h2>
+    <p>פונקציה שמקבלת כל דבר ומנסה להפוך אותו למספר. אם אי אפשר, היא מחזירה <span dir="ltr">None</span> במקום לקרוס:</p>
+<pre><code>def castNumber(param):
+    try:
+        fNum = float(param)
+        nNum = int(fNum)
+    except:
+        return None
+    else:
+        return nNum if nNum == fNum else fNum</code></pre>
+    <ul>
+      <li><span dir="ltr">float(param)</span> הוא הצעד שעלול להיכשל: מחרוזת כמו <span dir="ltr">"seven"</span> או טאפל כמו <span dir="ltr">(8,)</span> זורקים שגיאה, ו-<span dir="ltr">except</span> מחזיר <span dir="ltr">None</span>.</li>
+      <li>אם ההמרה הצליחה, <span dir="ltr">else</span> בוחר: אם המספר שלם (<span dir="ltr">int(fNum) == fNum</span>) מחזירים <span dir="ltr">int</span>, אחרת <span dir="ltr">float</span>.</li>
+    </ul>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">נסו: מה מחזירות castNumber("4.4"), castNumber("5e5") ו-castNumber("seven")?</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><span dir="ltr">"4.4"</span>: <span dir="ltr">float</span> מצליח (4.4), <span dir="ltr">int</span> נותן 4, ו-4 אינו 4.4, ולכן מוחזר <span dir="ltr">4.4</span>.</div>
+        <div class="reveal-step"><span dir="ltr">"5e5"</span>: זה 5 כפול 10 בחזקת 5, כלומר <span dir="ltr">500000.0</span>. החלק השלם שווה לו, ולכן מוחזר <span dir="ltr">500000</span> כ-<span dir="ltr">int</span>.</div>
+        <div class="reveal-step"><span dir="ltr">"seven"</span>: <span dir="ltr">float("seven")</span> נכשל, <span dir="ltr">except</span> רץ, ומוחזר <span dir="ltr">None</span>.</div>
+      </div>
+    </div>
+    <aside class="callout callout-note">
+      <p>במחברת, הפונקציה <span dir="ltr">polynomial</span> (הגרסה עם ה-<span dir="ltr">docstring</span>) משתמשת ב-<span dir="ltr">castNumber</span> כדי לקבל גם מקדמים שנכתבו כמחרוזת, כמו <span dir="ltr">"6"</span>, ולדלג על מה שלא מספר, כמו <span dir="ltr">"hello"</span>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">notebook-functions.ipynb</span> (התאים של <span dir="ltr">castNumber</span> ו-<span dir="ltr">polynomial</span>)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">מה מדפיס הקוד?</p>
+<pre><code>x = "Hi"
+try:
+    print("start")
+    print(x[5])
+    print("after")
+except IndexError:
+    print("short")
+else:
+    print("ok")
+finally:
+    print("done")</code></pre>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ברגע ש-x[5] נכשל, שאר ה-try מדולג, ולכן after לא מודפס. ו-else לא רץ כשהיה כישלון.">start, after, short, done</button></li>
+        <li><button data-correct="true" data-feedback="נכון. start מודפס לפני השגיאה, x[5] זורק IndexError ושאר ה-try מדולג, except מדפיס short, else מדולג, ו-finally תמיד רץ.">start, short, done</button></li>
+        <li><button data-feedback="השורה שלפני השגיאה כבר רצה: try מתבצע שורה אחר שורה עד הכישלון.">short, done</button></li>
+        <li><button data-feedback="except ו-else לא רצים יחד: else רק כשאין כישלון.">start, short, ok, done</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בקוד מהשקף, משנים את <span dir="ltr">x[100]</span> ל-<span dir="ltr">x[-1]</span>. מה יודפס?</p>
+<pre><code>x = "Exception"
+try:
+    print(x[-1])
+except Exception as e:
+    print(type(e))
+else:
+    print(x)
+finally:
+    print(len(x))</code></pre>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. x[-1] הוא התו האחרון, n, אז אין שגיאה: except מדולג, else מדפיס את x, ו-finally מדפיס 9.">n, Exception, 9</button></li>
+        <li><button data-feedback="אינדקס שלילי הוא חוקי: הוא סופר מהסוף. אין כאן IndexError.">&lt;class 'IndexError'&gt;, 9</button></li>
+        <li><button data-feedback="finally רץ תמיד, גם כשהכול הצליח.">n, Exception</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה מחזירה <span dir="ltr">castNumber("7.0")</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההמרה הצליחה, ולכן הפונקציה לא מחזירה None. היא מחזירה None רק כש-float() נכשל.">None, כי זו מחרוזת</button></li>
+        <li><button data-feedback="7.0 היה מוחזר רק אם int(fNum) היה שונה מ-fNum. כאן 7 שווה ל-7.0.">7.0</button></li>
+        <li><button data-correct="true" data-feedback="נכון. float(&quot;7.0&quot;) הוא 7.0, int נותן 7, ו-7 == 7.0 נכון, ולכן else מחזיר את הגרסה השלמה, 7.">7</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ב-<span dir="ltr">castNumber</span>, מה היה משתנה אם היו מעבירים את <span dir="ltr">return nNum if nNum == fNum else fNum</span> מתוך <span dir="ltr">else</span> לסוף בלוק ה-<span dir="ltr">try</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. השורה עצמה לא נכשלת אף פעם, ו-else רץ בדיוק כשה-try הצליח, אז במקרה הזה התוצאות זהות. else פשוט מפריד בין הקוד המסוכן לקוד שרץ אחריו.">כלום בתוצאות: השורה רצה רק אם ההמרה הצליחה בשני המקרים</button></li>
+        <li><button data-feedback="אם float() נכשל, השורות שאחריו ב-try מדולגות, ולכן ה-return לא ירוץ ולא יגרום לשגיאה.">הפונקציה הייתה קורסת על &quot;seven&quot;</button></li>
+        <li><button data-feedback="except מחזיר None עם return, ולכן אחרי except הפונקציה כבר הסתיימה; השורה לא הייתה רצה במקרה של כישלון.">הפונקציה הייתה מחזירה מספר גם על &quot;seven&quot;</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">איזה מהקלטים האלה יגרום ל-<span dir="ltr">castNumber</span> להחזיר <span dir="ltr">None</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="float(&quot;5e5&quot;) מצליח: זה 500000 בכתיב מדעי.">&quot;5e5&quot;</button></li>
+        <li><button data-feedback="float מתעלם מהרווח בסוף, וההמרה מצליחה: המחברת מנסה בדיוק את castNumber(&quot;6 &quot;), והתוצאה היא 6.">&quot;6 &quot;</button></li>
+        <li><button data-correct="true" data-feedback="נכון. float() לא יודע להמיר טאפל, נזרקת שגיאה, ו-except מחזיר None. המחברת מנסה בדיוק את (8,).">(8,)</button></li>
+        <li><button data-feedback="2.0 הוא כבר מספר; float מצליח, והפונקציה מחזירה 2.">2.0</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בכל ריצה של <span dir="ltr">try</span> עם <span dir="ltr">except</span>, <span dir="ltr">else</span> ו-<span dir="ltr">finally</span>, כמה מהבלוקים <span dir="ltr">except</span>, <span dir="ltr">else</span> ו-<span dir="ltr">finally</span> ירוצו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="finally לא תלוי בהצלחה. בשתי הריצות שבשקפים הוא רץ.">אחד: except או else</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בדיוק אחד מבין except ו-else (לפי אם היה כישלון), ותמיד גם finally. בשקפים: IndexError ו-9, או Exception ו-9.">שניים: except או else, ותמיד finally</button></li>
+        <li><button data-feedback="except ו-else לא רצים באותה ריצה: else רץ רק כשלא היה כישלון.">שלושה, תמיד</button></li>
+      </ul>
+    </div>
+
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

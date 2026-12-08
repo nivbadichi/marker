@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>התפלגות מוטה והתמרת לוג</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="14-log-transform">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: זנב ארוך מסתיר את רוב הנתונים</h2>
+    <p>
+      בהרבה מאגרים אמיתיים רוב הערכים קטנים, ומעטים גדולים מאוד. בהיסטוגרמה זה נראה כמו עמודות צפופות בצד אחד וזנב ארוך שנמתח לצד השני.
+      זו <span class="term" data-term="skew">התפלגות מוטה</span> (<span dir="ltr">skewed</span>), בניגוד להתפלגות נורמלית שנראית כמו פעמון סימטרי.
+      השקף מביא שתי דוגמאות של התפלגות מוטה: הכנסה ממוצעת, ומקרי מוות לפי גיל.
+    </p>
+    <p>
+      הבעיה בזנב ארוך: הציר צריך להגיע עד הערך הגדול ביותר, ולכן כל הערכים הרגילים נדחסים לפינה ואי אפשר לראות את הצורה שלהם.
+      הפתרון של ההרצאה הוא "להפוך ללוג" (<span dir="ltr">"LOGIFY"</span>): להציג במקום כל ערך את הלוג שלו. זו <span class="term" data-term="log-transform">התמרת לוג</span> (<span dir="ltr">log transform</span>).
+    </p>
+    <aside class="callout callout-key">
+      <p>לוג מקרב מאוד את הערכים הגדולים, וכמעט לא מזיז את הקטנים. כך זנב ארוך הופך לצורה שקרובה לפעמון, ואפשר לראות את הפרטים.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 2–5</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. סקאלה ליניארית: אותו צעד, אחוז שונה</h2>
+    <p>
+      על סקאלה ליניארית כל צעד מוסיף אותה כמות: 1, 2, 3, 4, 5. כל צעד הוא <span dir="ltr">+1</span>.
+      אבל באחוזים הצעדים לא שווים:
+    </p>
+    <table>
+      <thead><tr><th>הצעד</th><th>כמה נוסף</th><th>באחוזים</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">1 → 2</td><td dir="ltr">+1</td><td dir="ltr">+100%</td></tr>
+        <tr><td dir="ltr">2 → 3</td><td dir="ltr">+1</td><td dir="ltr">+50%</td></tr>
+        <tr><td dir="ltr">3 → 4</td><td dir="ltr">+1</td><td dir="ltr">+33.3%</td></tr>
+        <tr><td dir="ltr">4 → 5</td><td dir="ltr">+1</td><td dir="ltr">+25%</td></tr>
+      </tbody>
+    </table>
+    <p>
+      על סקאלת לוג זה הפוך: כל צעד הוא <strong>כפל</strong> קבוע. בבסיס 2 כל צעד מכפיל ב-2 (1, 2, 4, 8, 16), כלומר כל צעד הוא <span dir="ltr">+100%</span>.
+      בבסיס 10 כל צעד מכפיל ב-10 (10, 100, 1000, 10000), כלומר <span dir="ltr">+900%</span> בכל צעד.
+    </p>
+    <aside class="callout callout-key">
+      <p>בסקאלה ליניארית מרחק שווה הוא <strong>הפרש</strong> שווה. בסקאלת לוג מרחק שווה הוא <strong>יחס</strong> שווה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 6–9, 11–12</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. מה זה לוג?</h2>
+    <p>לוג עונה על שאלה אחת: <strong>כמה פעמים צריך להכפיל את הבסיס בעצמו כדי להגיע למספר?</strong></p>
+    <table>
+      <thead><tr><th>הלוג</th><th>התוצאה</th><th>למה</th></tr></thead>
+      <tbody>
+        <tr><td>לוג בבסיס 2 של 8</td><td dir="ltr">3</td><td dir="ltr">2 × 2 × 2 = 8</td></tr>
+        <tr><td>לוג בבסיס 10 של 1000</td><td dir="ltr">3</td><td dir="ltr">10 × 10 × 10 = 1000</td></tr>
+        <tr><td>לוג בבסיס 10 של 10</td><td dir="ltr">1</td><td dir="ltr">10 = 10</td></tr>
+        <tr><td>לוג של 1</td><td dir="ltr">0</td><td>בלי להכפיל בכלל</td></tr>
+      </tbody>
+    </table>
+    <p>
+      ולמה זה עוזר: על ציר ליניארי המיקום הוא הערך עצמו, ולכן 1, 10 ו-100 נדחסים ליד 0 כשהציר צריך להגיע ל-10000.
+      על ציר לוג המיקום הוא הלוג של הערך: 1, 10, 100, 1000, 10000 עומדים במקומות 0, 1, 2, 3, 4, במרחקים שווים.
+      הערכים הגדולים נמשכים פנימה הרבה, והקטנים כמעט לא זזים. כך זנב ארוך הופך לפעמון.
+    </p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">נסו: איפה יעמדו 100000 ו-0.1 על ציר לוג בבסיס 10?</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step">100000 הוא 10 כפול עצמו חמש פעמים, ולכן הוא במקום 5: צעד אחד אחרי 10000.</div>
+        <div class="reveal-step">0.1 הוא צעד אחד <strong>לפני</strong> 1 (חלוקה ב-10 במקום הכפלה), ולכן הוא במקום <span dir="ltr">-1</span>.</div>
+        <div class="reveal-step">בדיקה עם <span dir="ltr">NumPy</span>: <span dir="ltr">np.log10(100000)</span> מחזיר <span dir="ltr">5.0</span>, ו-<span dir="ltr">np.log10(0.1)</span> מחזיר <span dir="ltr">-1.0</span>.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 10, 13–16</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. לוג בפייתון (ספוילר: NumPy)</h2>
+<pre><code>np.log(np.e)      # 1.0   (natural log, base e)
+np.log10(1000)    # 3.0
+np.log2(8)        # 3.0
+np.log(0)         # -inf  (plus a warning)</code></pre>
+    <p>
+      <span dir="ltr">np.log</span> הוא לוג טבעי, בבסיס <span dir="ltr">e</span>. יש גם <span dir="ltr">np.log10</span> ו-<span dir="ltr">np.log2</span>.
+      הבסיס משנה את המספרים, אבל לא את הצורה: כל לוג מקרב ערכים גדולים באותו אופן.
+    </p>
+    <aside class="callout callout-warn">
+      <p>לוג עובד רק על מספרים חיוביים. <span dir="ltr">log(0)</span> הוא מינוס אינסוף (<span dir="ltr">-inf</span>, עם אזהרה), וערך שלילי נותן <span dir="ltr">nan</span>. לכן לפני התמרת לוג בודקים שאין בעמודה אפסים. במחברת, בתרגיל של מכירות משחקי הווידאו, מסירים קודם את האפסים ורק אז לוקחים לוג.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 17; <span dir="ltr">notebook-diamonds.ipynb</span>, התא של <span dir="ltr">data_hist_log</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. משקלי מוח: כשלוג אחד לא מספיק</h2>
+    <p>
+      המאגר <span dir="ltr">brain.csv</span> מכיל 26 בעלי חיים: משקל גוף בקילוגרמים ומשקל מוח בגרמים.
+    </p>
+<pre><code>brain = pd.read_csv(gdrive_path + 'brain.csv', index_col='Animal')
+brain.head()</code></pre>
+    <table>
+      <thead><tr><th dir="ltr">Animal</th><th dir="ltr">Body Weight</th><th dir="ltr">Brain Weight</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">Mountain beaver</td><td dir="ltr">1.35</td><td dir="ltr">465.0</td></tr>
+        <tr><td dir="ltr">Cow</td><td dir="ltr">465.00</td><td dir="ltr">423.0</td></tr>
+        <tr><td dir="ltr">Grey wolf</td><td dir="ltr">36.33</td><td dir="ltr">119.5</td></tr>
+        <tr><td dir="ltr">Goat</td><td dir="ltr">27.66</td><td dir="ltr">115.0</td></tr>
+        <tr><td dir="ltr">Guinea pig</td><td dir="ltr">1.04</td><td dir="ltr">5.5</td></tr>
+      </tbody>
+    </table>
+    <p>
+      השקף שואל מה מוזר בחמש השורות. התשובה: בונה הרים של 1.35 ק״ג עם מוח של 465 גרם, יותר מהמוח של פרה? זו טעות הקלדה; הערך האמיתי הוא בערך 8 גרם.
+      טעות כזו נתפסת רק כשמסתכלים על הנתונים.
+    </p>
+    <h3><span dir="ltr">describe()</span>: כמה ענקים</h3>
+    <p>
+      ממוצע משקל הגוף הוא <strong>4,600</strong> ק״ג, אבל החציון הוא רק <strong>54</strong> ק״ג, והמקסימום 87,000 ק״ג (ברכיוזאורוס).
+      כמה בעלי חיים ענקיים מושכים את הממוצע למעלה. גם במשקל המוח הממוצע (629 גרם) גבוה בהרבה מהחציון (156 גרם).
+    </p>
+    <aside class="callout callout-note">
+      <p>ממוצע גבוה בהרבה מהחציון הוא סימן לזנב ארוך של ערכים גדולים, עוד לפני שמציירים משהו.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 47–50</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. לצייר, להסיר את הענקים, או לוג על שני הצירים</h2>
+<pre><code>sns.jointplot(x='Body Weight', y='Brain Weight', kind='scatter', data=brain)</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/14-log-transform/brain-raw.png" alt="תרשים פיזור של משקל גוף מול משקל מוח: כמעט כל הנקודות דחוסות בפינה ליד אפס, ונקודה אחת רחוקה מאוד ימינה" loading="lazy">
+      <figcaption>משקל גוף מול משקל מוח, בלי שום שינוי. דינוזאור אחד של 87,000 ק״ג דוחס את כל השאר לפינה. מתוך <span dir="ltr">notebook-diamonds.ipynb</span>.</figcaption>
+    </figure>
+    <p>ניסיון ראשון: להוריד את הענקים.</p>
+<pre><code>b = brain.loc[(brain['Body Weight'] &lt; 6000)]</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/14-log-transform/brain-no-giants.png" alt="אותו תרשים פיזור אחרי הסרת בעלי החיים מעל 6000 ק״ג: הנקודות עדיין צפופות ליד אפס" loading="lazy">
+      <figcaption>בלי הענקים: טוב יותר, אבל רוב בעלי החיים עדיין צפופים ליד 0. מתוך <span dir="ltr">notebook-diamonds.ipynb</span>.</figcaption>
+    </figure>
+    <aside class="callout callout-warn">
+      <p>המסקנה של השקף: <strong>להסיר נתונים זה לא הפתרון.</strong> הסרה מעלימה בדיוק את בעלי החיים המעניינים, ועדיין לא מראה את הקשר.</p>
+    </aside>
+    <h3>המתאם מטעה</h3>
+<pre><code>brdf = brain.select_dtypes(np.number)
+brcorrMatrix = brdf.corr()
+sns.heatmap(brcorrMatrix, annot=True)</code></pre>
+    <p>
+      ה<span class="term" data-term="correlation">מתאם</span> בין משקל הגוף למשקל המוח יוצא <strong>‎-0.02</strong>: כאילו אין שום קשר.
+      אבל ברור שלבעלי חיים גדולים יותר יש מוח גדול יותר. הסקאלה היא שמסתירה את זה.
+    </p>
+    <h3>לוג על שני הצירים</h3>
+<pre><code>brain['log Brain'] = np.log(brain['Brain Weight'])
+brain['log Body'] = np.log(brain['Body Weight'])
+sns.jointplot(x='log Body', y='log Brain', kind='scatter', data=brain)</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/14-log-transform/brain-log-log.png" alt="תרשים פיזור של לוג משקל הגוף מול לוג משקל המוח: הנקודות יוצרות קו עולה ברור, ושלוש נקודות בצד ימין נמצאות מתחתיו" loading="lazy">
+      <figcaption>אחרי לוג על שני הצירים: קו עולה ברור. מתוך <span dir="ltr">notebook-diamonds.ipynb</span>.</figcaption>
+    </figure>
+    <p>
+      עכשיו רואים קו עולה. הדינוזאורים יושבים <strong>מתחת</strong> לקו (מוח קטן ביחס לגוף), ובני האדם הרבה <strong>מעליו</strong>.
+      והמתאם בין שתי עמודות הלוג קופץ מ-<span dir="ltr">-0.02</span> ל-<strong>0.71</strong>.
+    </p>
+    <aside class="callout callout-key">
+      <p>כששני המשתנים פרושים על פני סדרי גודל רבים (מעכבר ועד דינוזאור), לוג על ציר אחד לא מספיק: לוקחים לוג על שניהם. כך כל הנתונים נשארים, והקשר מופיע.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 51–55; <span dir="ltr">notebook-diamonds.ipynb</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">מה מחזיר <span dir="ltr">np.log10(100000)</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה מספר האפסים כפול 10. לוג סופר כמה פעמים מכפילים את הבסיס, לא כופל בו.">50.0</button></li>
+        <li><button data-correct="true" data-feedback="נכון. צריך להכפיל את 10 בעצמו חמש פעמים כדי להגיע ל-100000, ולכן הלוג בבסיס 10 הוא 5.">5.0</button></li>
+        <li><button data-feedback="np.log10 הוא בבסיס 10. 100000 הוא 10 בחזקת 5, ולכן התשובה 5, לא 10000.">10000.0</button></li>
+        <li><button data-feedback="-inf יוצא רק מלוג של 0. 100000 הוא מספר חיובי.">-inf</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">על ציר לוג, איזה זוג מחירים נמצא באותו מרחק זה מזה כמו 50 ו-100?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההפרש כאן הוא 50, כמו בזוג המקורי, אבל על ציר לוג מה שקובע הוא היחס: 150 הוא רק פי 1.5 מ-100.">100 ו-150</button></li>
+        <li><button data-correct="true" data-feedback="נכון. 100 הוא פי 2 מ-50, וגם 1000 הוא פי 2 מ-500. על ציר לוג יחס שווה הוא מרחק שווה, בדיוק כמו 400$ → 800$ ו-4,000$ → 8,000$ בשקף.">500 ו-1000</button></li>
+        <li><button data-feedback="פי 10 הוא צעד גדול יותר מפי 2. על ציר לוג בבסיס 10 זה צעד שלם, ואילו פי 2 הוא רק חלק ממנו.">50 ו-500</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בעמודת "מספר הורדות" של אפליקציות, חלק מהאפליקציות עם 0 הורדות. מה יקרה אם מריצים עליה <span dir="ltr">np.log</span> כמו שהיא?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="לוג של 1 הוא 0, אבל לוג של 0 אינו מוגדר: אין מספר פעמים שמכפילים את הבסיס ומגיעים ל-0.">האפסים יישארו 0</button></li>
+        <li><button data-correct="true" data-feedback="נכון. log(0) הוא ‎-inf עם אזהרה, וערכים כאלה יקלקלו היסטוגרמה וממוצע. לכן במחברת מסירים אפסים לפני לוג.">האפסים יהפכו ל-‎-inf, וצריך לטפל בהם לפני הלוג</button></li>
+        <li><button data-feedback="nan יוצא מערך שלילי. ל-0 התשובה היא ‎-inf. בכל מקרה צריך לטפל בהם לפני הלוג.">כל העמודה תהפוך ל-nan</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">במאגר שכר, הממוצע 18,000 והחציון 9,000. מה זה אומר על ההתפלגות, ומה כדאי לנסות לפני שמציירים היסטוגרמה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. ממוצע גבוה בהרבה מהחציון, כמו במשקלי הגוף (4,600 מול 54), אומר שמעטים עם ערכים ענקיים מושכים אותו למעלה. זנב ארוך כזה מתבהר עם התמרת לוג.">יש זנב ארוך של שכר גבוה; כדאי לנסות התמרת לוג</button></li>
+        <li><button data-feedback="בהתפלגות סימטרית כמו פעמון הממוצע והחציון קרובים. כאן הממוצע כפול מהחציון.">ההתפלגות סימטרית; אין מה לשנות</button></li>
+        <li><button data-feedback="הממוצע גבוה מהחציון, כלומר הזנב בצד של הערכים הגבוהים. וגם במקרה כזה השקף לא מציע להסיר נתונים, אלא לשנות סקאלה.">רוב האנשים מרוויחים הרבה; כדאי למחוק את השכר הנמוך</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">המתאם בין משקל הגוף למשקל המוח יצא ‎-0.02. מה המסקנה הנכונה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זו בדיוק המלכודת. המתאם הזה מושפע מכמה ענקים שדוחסים את כל השאר, ואחרי לוג יוצא 0.71.">אין קשר בין גודל הגוף לגודל המוח</button></li>
+        <li><button data-feedback="‎-0.02 קרוב מאוד ל-0, כלומר כמעט בלי קשר ליניארי, לא קשר הפוך. וגם זה מטעה כאן.">בעלי חיים גדולים יותר נוטים למוח קטן יותר</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הסקאלה מסתירה את הקשר: כמה ערכים עצומים שולטים בחישוב. על שני צירי לוג הקשר מופיע (0.71).">הסקאלה מסתירה את הקשר; צריך לבדוק שוב על סקאלת לוג</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בתרשים הלוג-לוג, נקודה אחת יושבת גבוה מאוד מעל הקו, ליד <span dir="ltr">log Body</span> קרוב ל-0. מה הכי סביר לבדוק קודם?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. זה בונה ההרים: 1.35 ק״ג עם מוח של 465 גרם, טעות הקלדה שהשקף מצביע עליה. נקודה חריגה מאוד היא קודם כל סיבה לבדוק את השורה.">אם יש טעות בנתונים של בעל החיים הזה</button></li>
+        <li><button data-feedback="אולי, אבל לפני מסקנה מדעית בודקים את השורה עצמה. כאן מדובר בטעות הקלדה: הערך האמיתי הוא בערך 8 גרם.">שזה בעל החיים הכי חכם במאגר</button></li>
+        <li><button data-feedback="לוג לא יוצר נקודות חריגות. הוא שומר על הסדר בין הערכים; נקודה חריגה אחרי לוג הייתה חריגה גם קודם.">שהתמרת הלוג קלקלה את הנקודה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">למה במאגר המוחות עושים לוג על <strong>שני</strong> הצירים, ולא רק על משקל הגוף?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="pandas מאפשרת לוג על כל עמודה מספרית חיובית. הסיבה היא בנתונים, לא בכלי.">כי אי אפשר לעשות לוג על עמודה אחת בלבד</button></li>
+        <li><button data-correct="true" data-feedback="נכון. גם משקל הגוף וגם משקל המוח פרושים על פני סדרי גודל רבים (משקל המוח: מ-0.4 גרם של עכבר ועד 5,712 גרם). לוג על ציר אחד היה משאיר את הציר השני דחוס.">כי גם משקל המוח פרוש על פני סדרי גודל רבים, ולא רק משקל הגוף</button></li>
+        <li><button data-feedback="לוג לא מוחק נתונים, וזה בדיוק היתרון שלו על פני הסרת הענקים.">כדי למחוק את הדינוזאורים מהתרשים</button></li>
+      </ul>
+    </div>
+
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

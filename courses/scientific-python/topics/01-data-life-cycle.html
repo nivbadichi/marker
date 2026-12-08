@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מחזור החיים של הנתונים: משאלה לנתונים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="01-data-life-cycle">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: לנתונים יש חיים, והם מתחילים בשאלה</h2>
+    <p>
+      המצגת הראשונה פותחת ברשת חברתית ושואלת: אילו נתונים היא אוספת? צפיות, עוקבים, לייקים, תגובות, שעת פרסום, ז׳אנר, צבע דומיננטי בתמונה ועוד.
+      חלק מהם <strong>גולמיים</strong> (<span dir="ltr">Raw</span>): נמדדים ישירות, כמו מספר הצפיות. חלק <strong>מעובדים</strong> (<span dir="ltr">Transformed</span>): מחושבים מהגולמיים, כמו מעורבות (<span dir="ltr">Engagement</span>), פוטנציאל רווח (<span dir="ltr">Monetizability</span>) וסוג טרנד.
+    </p>
+    <p>
+      מהשאלה "מה נאסף" הקורס עובר לשאלה גדולה יותר: מה קורה לנתונים מהרגע שמישהו מחליט לאסוף אותם ועד שהם נמחקים.
+      התשובה היא <span class="term" data-term="data-life-cycle">מחזור החיים של הנתונים</span>, שישה שלבים שחוזרים בכל שקף של ההרצאה.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01.pdf</span>, עמ׳ 5–9</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. ששת השלבים, על דוגמה אחת</h2>
+    <p>ההרצאה מלווה את כל השלבים בשאלה אחת מהמכללה: <strong>האם סטודנטים שמגישים מוקדם מקבלים ציונים טובים יותר?</strong></p>
+    <table>
+      <thead><tr><th>שלב</th><th>מה עושים בו</th><th>בדוגמת ההגשות</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">Plan</span> (תכנון)</td><td>בוחרים שאלה, ואת הנתונים שעונים עליה</td><td>האם מגישים מוקדמים מקבלים ציונים טובים יותר?</td></tr>
+        <tr><td><span dir="ltr">Capture</span> (איסוף)</td><td>אוספים: עוקבים, <span dir="ltr">APIs</span>, סורקים, מאגרים מוכנים</td><td>ה-<span dir="ltr">Moodle</span> רושם כל הגשה</td></tr>
+        <tr><td><span dir="ltr">Manage</span> (ניהול)</td><td>מנקים, מאחדים ושומרים בבטחה</td><td>טבלה אחת: סטודנט, מועד אחרון, זמן הגשה, ציון</td></tr>
+        <tr><td><span dir="ltr">Analyze</span> (ניתוח)</td><td>חוקרים, מציגים בגרפים, בונים מודלים</td><td>משווים את הציונים של מגישים מוקדמים ומאוחרים</td></tr>
+        <tr><td><span dir="ltr">Archive</span> (ארכוב)</td><td>מעבירים נתונים ישנים שכמעט לא משתמשים בהם לאחסון זול</td><td>הלוגים של השנה שעברה עוברים לארכיון</td></tr>
+        <tr><td><span dir="ltr">Destroy</span> (השמדה)</td><td>מוחקים את מה שאף אחד כבר לא צריך</td><td>רשומות ישנות שהמכללה כבר לא צריכה נמחקות</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>הסדר חשוב: הכול מתחיל בשאלה. השאלה קובעת אילו נתונים לאסוף, האיסוף קובע מה יש לנהל, והניהול קובע מה אפשר לנתח.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01.pdf</span>, עמ׳ 9–15</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. משאלה לנתונים</h2>
+    <p>כשהשאלה ידועה, שואלים אילו נתונים עונים עליה. לשאלת ההגשות צריך שלושה:</p>
+    <ul>
+      <li>זמן ההגשה (<span dir="ltr">Submission time</span>)</li>
+      <li>המועד האחרון (<span dir="ltr">Deadline</span>)</li>
+      <li>הציון (<span dir="ltr">Grade</span>)</li>
+    </ul>
+    <p>
+      "מוקדם" לא נמצא באף אחד מהם ישירות: מחשבים אותו. בשקף: <span dir="ltr">Early = deadline - submission time</span>.
+      זו בדיוק דוגמה לנתון מעובד, שנבנה משני נתונים גולמיים.
+    </p>
+    <p>ואחרי "מה" באות עוד שלוש שאלות, שהשקף מציג יחד:</p>
+    <table>
+      <thead><tr><th>השאלה</th><th>בדוגמה</th></tr></thead>
+      <tbody>
+        <tr><td>מי? (<span dir="ltr">Who</span>)</td><td>המכללה</td></tr>
+        <tr><td>איך? (<span dir="ltr">How</span>)</td><td>ה-<span dir="ltr">Moodle</span> רושם כל הגשה</td></tr>
+        <tr><td>מי אחראי? (<span dir="ltr">Who's responsible</span>)</td><td>מי רשאי לראות ציונים, ומי שומר עליהם?</td></tr>
+      </tbody>
+    </table>
+    <p>
+      ההרצאה חוזרת גם לרשת החברתית מתחילת השיעור ושואלת: מה הייתה השאלה שהחברה שאלה בשלב התכנון, שהביאה אותה לאסוף את כל הנתונים האלה?
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01.pdf</span>, עמ׳ 16–19</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. מנתונים לשאלה: מה אפשר לשאול עם IMDb?</h2>
+    <p>
+      לפעמים הכיוון הפוך: יש מאגר נתונים ענק, ושואלים מה אפשר לשאול איתו.
+      הדוגמה בשקף היא <span dir="ltr">IMDb</span>, נכון לספטמבר 2026: 34 מיליון כותרים, 243 מיליון אנשים ויותר מ-83 מיליון משתמשים רשומים. הנתונים מחולקים לכותרים, אנשים ודירוגים.
+    </p>
+    <p>ההרצאה מחלקת את השאלות לשני סוגים:</p>
+    <table>
+      <thead><tr><th>סוג</th><th>השאלה בשקף</th><th>איך עונים</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="2"><strong>לתאר</strong> (<span dir="ltr">Describe</span>)</td><td>בני כמה השחקנים?</td><td>סופרים את השחקנים לפי גיל</td></tr>
+        <tr><td>איפה מצלמים כל ז׳אנר?</td><td>מקבצים מקומות צילום לפי ז׳אנר: דרמה בדירה, בבית חולים ובבית משפט; אקשן ברחובות העיר, על גגות ובמדבר; קומדיה במשרד, בבית קפה ובפרברים</td></tr>
+        <tr><td rowspan="2"><strong>לחזות</strong> (<span dir="ltr">Predict</span>)</td><td>כמה ירוויח סרט חדש?</td><td>לומדים מסרטים קודמים (ז׳אנר, תקציב, שחקנים, חודש יציאה) וחוזים את ההכנסות והדירוג של הבא</td></tr>
+        <tr><td>איזה ציון תיתן נועה לסרט?</td><td>ממלאים את החסר לפי משתמשים בעלי טעם דומה</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>תיאור מסכם את מה שכבר קיים בנתונים. חיזוי משתמש במה שקיים כדי להעריך ערך שעוד לא ידוע.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01.pdf</span>, עמ׳ 20–25</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. איך אוספים נתונים</h2>
+    <p>השקפים של שלב האיסוף (<span dir="ltr">Capture</span>) מונים כמה מקורות:</p>
+    <ul>
+      <li><strong>עוקב</strong> (<span dir="ltr">Tracker</span>): רושם פעולות כשהן קורות, כמו ה-<span dir="ltr">Moodle</span> שרושם כל הגשה.</li>
+      <li><strong>זחלן / סורק</strong> (<span dir="ltr">Crawler / Scraper</span>): אוסף נתונים מדפי אינטרנט.</li>
+      <li><strong><span class="term" data-term="api">API</span></strong>: ממשק שבו שירות מוסר נתונים לתוכנות אחרות.</li>
+      <li><strong>מאגרים מוכנים</strong> (<span dir="ltr">Premade datasets</span>): למשל חיפוש המאגרים של <span dir="ltr">Google</span> ושוקי נתונים (<span dir="ltr">marketplace</span>).</li>
+      <li><strong>בעצמכם</strong> (<span dir="ltr">DIY</span>): לבנות עוקב, סורק או זחלן משלכם.</li>
+    </ul>
+    <p>ולבסוף אפשר <strong>לשלב כמה מקורות</strong> (<span dir="ltr">Combine data sources</span>). זה כוח גדול, וגם סכנה, כמו שמראה הסיפור הבא.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01.pdf</span>, עמ׳ 26–31</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. פרס נטפליקס: כשמשלבים מקורות</h2>
+    <ul>
+      <li>ב-2006 נטפליקס הציעה פרס של מיליון דולר למי שישפר את ההמלצות שלה ב-10%.</li>
+      <li>היא פרסמה 100 מיליון דירוגי סרטים מ-480 אלף מנויים.</li>
+      <li>השמות הוחלפו במזהי משתמש אקראיים. לכל דירוג נשמרו: הסרט, מספר הכוכבים (1–5) והתאריך.</li>
+    </ul>
+    <p>
+      ואז שילבו את זה עם <span dir="ltr">IMDb</span>: שם אנשים כותבים ביקורות עם השם האמיתי שלהם ועם תאריך.
+      משתמש אנונימי בנטפליקס (דירוגים ותאריכים) ועוד אדם ב-<span dir="ltr">IMDb</span> (שם אמיתי, ביקורות ותאריכים) יכולים להתברר כאותו אדם, וכך נחשפת כל היסטוריית הצפייה שלו.
+    </p>
+    <ul>
+      <li>כ-8 דירוגים עם תאריכים משוערים הספיקו כדי לזהות 99% מהאנשים.</li>
+      <li>דירוגים יכולים לחשוף דעות פוליטיות, דת ונטייה מינית.</li>
+      <li>ב-2009 הוגשה תביעה, וב-2010 התחרות השנייה בוטלה.</li>
+    </ul>
+    <aside class="callout callout-warn">
+      <p>הסרת השמות לא הפכה את הנתונים לאנונימיים. כל מקור לבדו נראה בטוח; השילוב שלהם הוא שחשף אנשים. זו הסיבה ששלב הניהול כולל "לשמור בבטחה", ושההרצאה חוזרת לנטפליקס בשלב ההשמדה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01.pdf</span>, עמ׳ 32–33 (לפי <span dir="ltr">Narayanan &amp; Shmatikov, IEEE Symposium on Security and Privacy, 2008</span>, כפי שמצוין בשקף)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">חנות מקוונת רוצה לדעת אם לקוחות שקונים בלילה מחזירים יותר מוצרים. איזה צעד שייך לשלב <span dir="ltr">Manage</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ניסוח השאלה הוא שלב התכנון (Plan): הוא קודם לכל השאר.">לנסח את השאלה "האם קונים ליליים מחזירים יותר?"</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ניהול הוא ניקוי, איחוד ושמירה בבטחה: לחבר את רשומות הקנייה לרשומות ההחזרה לטבלה אחת, כמו טבלת הסטודנטים, המועדים והציונים בדוגמה.">לאחד את רשומות ההזמנות ורשומות ההחזרות לטבלה אחת נקייה</button></li>
+        <li><button data-feedback="השוואה בין קבוצות היא ניתוח (Analyze), והוא מגיע אחרי שהנתונים כבר מנוהלים.">להשוות את אחוז ההחזרות בין קונים לילים ויומיים</button></li>
+        <li><button data-feedback="רישום אוטומטי של כל הזמנה הוא איסוף (Capture), כמו ה-Moodle שרושם כל הגשה.">לרשום כל הזמנה ברגע שהיא מתבצעת</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בדוגמת ההגשות, למה צריך גם את המועד האחרון וגם את זמן ההגשה, ולא רק את זמן ההגשה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. 'מוקדם' הוא נתון מעובד: Early = deadline - submission time. אותה שעת הגשה יכולה להיות מוקדמת למטלה אחת ומאוחרת לאחרת.">כי "מוקדם" מחושב מההפרש ביניהם, ואותה שעת הגשה יכולה להיות מוקדמת או מאוחרת לפי המועד</button></li>
+        <li><button data-feedback="המועד האחרון לא נועד לניקוי אלא לחישוב: בלעדיו אי אפשר לדעת אם הגשה הייתה מוקדמת.">כי המועד האחרון עוזר למחוק הגשות כפולות</button></li>
+        <li><button data-feedback="השאלה עוסקת במוקדמות ההגשה, והציון הוא הנתון השלישי. המועד האחרון לא משמש לחישוב הציון.">כי הציון מחושב לפי המועד האחרון</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">איזו מהשאלות הבאות על מאגר של שירות מוזיקה היא שאלת <strong>חיזוי</strong> ולא תיאור?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ספירה של מה שכבר קרה מתארת את הנתונים, כמו 'בני כמה השחקנים' בשקף.">כמה שירים הושמעו בכל ז׳אנר בשנה שעברה?</button></li>
+        <li><button data-feedback="קיבוץ לפי קטגוריה הוא תיאור, כמו קיבוץ מקומות צילום לפי ז׳אנר.">באילו שעות ביום מאזינים הכי הרבה לכל ז׳אנר?</button></li>
+        <li><button data-correct="true" data-feedback="נכון. זה כמו 'איזה ציון תיתן נועה': ערך שעוד לא קיים, שמשערים לפי משתמשים בעלי טעם דומה.">האם משתמש חדש יאהב שיר שעוד לא שמע?</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">חוקרת אוספת מחירי טיסות על ידי תוכנה שעוברת כל יום על אתרי חברות התעופה וקוראת את הדפים. באיזו דרך איסוף מדובר?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="API הוא ממשק שהשירות עצמו מציע לתוכנות. כאן התוכנה קוראת את דפי האתר עצמם.">API</button></li>
+        <li><button data-correct="true" data-feedback="נכון. תוכנה שעוברת על דפי אינטרנט ואוספת מהם נתונים היא זחלן / סורק (Crawler / Scraper).">זחלן / סורק</button></li>
+        <li><button data-feedback="מאגר מוכן הוא נתונים שמישהו כבר אסף וארז. כאן החוקרת אוספת בעצמה.">מאגר מוכן</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">חברה מפרסמת נתוני מסלולי ריצה של משתמשים, אחרי שהחליפה את השמות במזהים אקראיים. לפי לקח פרס נטפליקס, מה הסיכון?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הלקח של נטפליקס הוא בדיוק שהחלפת שמות לא מספיקה: מספיק מעט פרטים מזהים כדי לזהות אנשים.">אין סיכון, כי השמות הוחלפו</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בנטפליקס כ-8 דירוגים עם תאריכים זיהו 99% מהאנשים אחרי שילוב עם IMDb. גם כאן, שילוב עם מקור אחר (למשל מקום מגורים) יכול לחשוף מי עומד מאחורי כל מזהה.">שילוב עם מקור נוסף יכול לחשוף מי עומד מאחורי כל מזהה</button></li>
+        <li><button data-feedback="הבעיה בנטפליקס לא הייתה גודל הנתונים אלא האפשרות לחבר אותם למקור אחר.">הסיכון רק בכך שהקובץ גדול מדי</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות מתחיל לאסוף "כל מה שאפשר" מאפליקציה, בלי שאלה, ומתכנן להחליט אחר כך מה לעשות עם זה. איזה שלב דילגו עליו?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. Plan הוא השלב הראשון: בוחרים שאלה ואת הנתונים שעונים עליה. בלעדיו לא ברור מה לאסוף ולמה.">Plan</button></li>
+        <li><button data-feedback="דווקא את האיסוף הם עושים, ואפילו יותר מדי. מה שחסר הוא מה שקודם לו.">Capture</button></li>
+        <li><button data-feedback="ארכוב הוא שלב מאוחר, לנתונים ישנים. הבעיה כאן היא בהתחלה.">Archive</button></li>
+      </ul>
+    </div>
+
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

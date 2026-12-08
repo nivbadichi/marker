@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>רשימות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="11-lists">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: ארבעה מכלים, והרשימה היא ברירת המחדל</h2>
+    <p>ההרצאה על מבני נתונים פותחת בטבלה של ארבעה מכלים, כל אחד עם ההתנהגות שלו:</p>
+    <table>
+      <thead><tr><th>מכל</th><th>סדר</th><th>אפשר לשנות?</th><th>כפילויות</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">list [ ]</span></td><td>יש סדר</td><td>כן</td><td>מותרות</td></tr>
+        <tr><td><span dir="ltr">tuple ( )</span></td><td>יש סדר</td><td>לא</td><td>מותרות</td></tr>
+        <tr><td><span dir="ltr">set { }</span></td><td>אין סדר</td><td>כן</td><td>אין</td></tr>
+        <tr><td><span dir="ltr">dict {k: v}</span></td><td>סדר ההכנסה</td><td>כן</td><td>מפתחות ייחודיים</td></tr>
+      </tbody>
+    </table>
+    <p>
+      לפי השקף, מאז <span dir="ltr">Python 3.7</span> מילון זוכר את הסדר שבו המפתחות נוספו, ואילו לקבוצה אין סדר בכלל.
+      הפרק הזה עוסק ב<span class="term" data-term="list">רשימה</span> (<span dir="ltr">list</span>), "המכל שפונים אליו קודם" של פייתון: יש לה סדר, ואפשר לשנות אותה.
+      טאפלים נמצאים ב<a href="12-tuples-and-loops.html">פרק הבא</a>, וקבוצות ומילונים ב<a href="13-sets-and-dicts.html">פרק שאחריו</a>.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 2–3</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. ליצור רשימה</h2>
+<pre><code>l1 = list()                 # []
+l2 = []                     # []
+l3 = [1,2,3]                # [1, 2, 3]
+nestedList = [l1,l2,l3]     # [[], [], [1, 2, 3]]
+[nestedList, l1, [l2,l3]]   # [[[], [], [1, 2, 3]], [], [[], [1, 2, 3]]]</code></pre>
+    <p>
+      סוגריים מרובעים או <span dir="ltr">list()</span>. רשימה יכולה להכיל רשימות אחרות, בכל עומק, והטיפוסים בתוכה יכולים להתערבב.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 4</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. אינדקס וחיתוך: איבר אחד, או רשימה</h2>
+    <p>הדוגמה מהשקפים:</p>
+<pre><code>mixedList = ["John", "Doe", "m", 34, 1.82, ["Alice", "Bob"]]</code></pre>
+    <table>
+      <thead><tr><th>הקוד</th><th>התוצאה</th><th>מה קרה</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">mixedList[0]</td><td dir="ltr">'John'</td><td>אינדקס אחד נותן איבר אחד.</td></tr>
+        <tr><td dir="ltr">mixedList[3]</td><td dir="ltr">34</td><td>אינדקס 3 הוא האיבר הרביעי: המספר 34.</td></tr>
+        <tr><td dir="ltr">mixedList[3:4]</td><td dir="ltr">[34]</td><td>חיתוך תמיד מחזיר רשימה, גם עם איבר אחד: <span dir="ltr">[34]</span>, לא <span dir="ltr">34</span>.</td></tr>
+        <tr><td dir="ltr">mixedList[3:5]</td><td dir="ltr">[34, 1.82]</td><td>כמו במחרוזות: אינדקס הסיום 5 לא נכלל.</td></tr>
+        <tr><td dir="ltr">mixedList[-2:-1]</td><td dir="ltr">[1.82]</td><td>אינדקסים שליליים סופרים מהסוף.</td></tr>
+        <tr><td dir="ltr">mixedList[-1]</td><td dir="ltr">['Alice', 'Bob']</td><td>האיבר האחרון הוא בעצמו רשימה.</td></tr>
+        <tr><td dir="ltr">mixedList[-1][0]</td><td dir="ltr">'Alice'</td><td>אינדקס שוב כדי להיכנס פנימה: <span dir="ltr">[-1]</span> בוחר את הרשימה הפנימית, <span dir="ltr">[0]</span> בוחר את <span dir="ltr">'Alice'</span>.</td></tr>
+        <tr><td dir="ltr">mixedList[-1:]</td><td dir="ltr">[['Alice', 'Bob']]</td><td>חיתוך במקום אינדקס: רשימה שמכילה את הרשימה הפנימית.</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>השאלה שכדאי לשאול לפני כל ביטוי: האם יש כאן נקודתיים? אם כן, זה חיתוך, והתוצאה רשימה. אם לא, זה אינדקס, והתוצאה האיבר עצמו.</p>
+    </aside>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">השקף "Predict the output": נסו לפני שפותחים</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><span dir="ltr">mixedList[-2:]</span> הוא <span dir="ltr">[1.82, ['Alice', 'Bob']]</span>: חיתוך של שני האיברים האחרונים, ולכן רשימה.</div>
+        <div class="reveal-step"><span dir="ltr">mixedList[-2:][0]</span> הוא <span dir="ltr">1.82</span>: קודם חותכים לרשימה של שניים, ואז <span dir="ltr">[0]</span> לוקח את הראשון בה.</div>
+        <div class="reveal-step"><span dir="ltr">mixedList[-1:][0]</span> הוא <span dir="ltr">['Alice', 'Bob']</span>: החיתוך עוטף את הרשימה הפנימית ברשימה, ו-<span dir="ltr">[0]</span> מוציא אותה החוצה.</div>
+        <div class="reveal-step"><span dir="ltr">type(mixedList)</span> הוא <span dir="ltr">&lt;class 'list'&gt;</span>.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 5–14</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. שני שמות, רשימה אחת</h2>
+<pre><code>mutable = ["one", 2, 3.0]
+mutable[0] = "ONE"        # ['ONE', 2, 3.0]
+mutable2 = mutable        # no new list
+mutable2[1] = "two"
+print(mutable)            # ['ONE', 'two', 3.0]</code></pre>
+    <p>
+      רשימה היא <span class="term" data-term="mutable">ניתנת לשינוי</span> (<span dir="ltr">mutable</span>): אפשר להחליף איבר במקום.
+      אבל השורה <span dir="ltr">mutable2 = mutable</span> לא מעתיקה כלום. הרשימה נוצרה פעם אחת, ו-<span dir="ltr">mutable2</span> הוא פשוט שם שני לאותה רשימה.
+      משנים דרך אחד השמות, ושניהם רואים את השינוי. במחרוזות זה לא יכול לקרות, כי אי אפשר לשנות אותן.
+    </p>
+    <h3><span dir="ltr">list()</span> יוצר עותק אמיתי</h3>
+<pre><code>stringList = list("Python")
+stringList2 = list(stringList)
+stringList2[0] = "0"
+# stringList  is ['P', 'y', 't', 'h', 'o', 'n']
+# stringList2 is ['0', 'y', 't', 'h', 'o', 'n']</code></pre>
+    <table>
+      <thead><tr><th>הקוד</th><th>מה מתקבל</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">mutable2 = mutable</td><td>אותה רשימה, שם נוסף</td></tr>
+        <tr><td dir="ltr">list2 = list(list1)</td><td>רשימה חדשה, שנבנית איבר אחרי איבר</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-warn">
+      <p>ההשמה <span dir="ltr">=</span> בין שני שמות של רשימה היא המקור הנפוץ להפתעות: שינוי "בעותק" משנה גם את המקור, כי אין עותק. כשרוצים שתי רשימות נפרדות, בונים חדשה עם <span dir="ltr">list(...)</span>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 15–19</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. כלי הרצף עובדים גם על רשימות</h2>
+    <table>
+      <thead><tr><th>הקוד</th><th>התוצאה</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">len(mixedList)</td><td dir="ltr">6</td></tr>
+        <tr><td dir="ltr">34 in mixedList</td><td dir="ltr">True</td></tr>
+        <tr><td dir="ltr">"m" not in mixedList</td><td dir="ltr">False</td></tr>
+        <tr><td dir="ltr">mixedList.index("Doe")</td><td dir="ltr">1</td></tr>
+        <tr><td dir="ltr">"Alice" in mixedList</td><td dir="ltr">False</td></tr>
+        <tr><td dir="ltr">["Alice","Bob"] in mixedList</td><td dir="ltr">True</td></tr>
+        <tr><td dir="ltr">["Bob","Alice"] in mixedList</td><td dir="ltr">False</td></tr>
+      </tbody>
+    </table>
+    <p>
+      <span dir="ltr">"Alice"</span> נמצאת בתוך הרשימה הפנימית, לא ברמה העליונה, ולכן <span dir="ltr">in</span> לא מוצא אותה.
+      <span dir="ltr">in</span> בודק רק את האיברים של הרשימה עצמה. הרשימה <span dir="ltr">["Alice","Bob"]</span> היא איבר כזה, אבל <span dir="ltr">["Bob","Alice"]</span> לא: לרשימה יש סדר.
+    </p>
+    <h3>ממחרוזת לרשימה ובחזרה</h3>
+<pre><code>list("Python")              # ['P', 'y', 't', 'h', 'o', 'n']
+"192.168.1.1".split(".")    # ['192', '168', '1', '1']
+"192.168.1.1".split(".1")   # ['192', '68', '', '']
+data.split()                # ['Scientific', 'Programming', 'with', 'Python!']</code></pre>
+    <p>
+      <span dir="ltr">split(sep)</span> חותך מחרוזת לרשימה סביב המפריד, ו-<span dir="ltr">join</span> מדביק רשימה בחזרה למחרוזת אחת, עם המחרוזת שלפני הנקודה ביניהם.
+      פיצול לפי <span dir="ltr">".1"</span> משאיר חתיכות ריקות: <span dir="ltr">".1"</span> מופיע פעם אחרי <span dir="ltr">192</span>, ופעמיים ברצף בסוף, ובין שתי הופעות צמודות אין כלום.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 20–21</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. להגדיל רשימה: append, insert, extend ו-+</h2>
+<pre><code>list1 = ["Alice", "Bob"]
+list1.append("Dave")            # len 3
+list1.insert(2, "Charlie")      # len 4: Alice, Bob, Charlie, Dave
+list1.extend(["Eve", "Faith"])  # len 6
+list1.append(["Grace", "Heidi"])  # len 7
+list1.extend("Ivan")            # len 11: ... 'I', 'v', 'a', 'n'
+concat = list1 + ["Judy"]       # len(concat) 12, list1 still 11</code></pre>
+    <ul>
+      <li><span dir="ltr">append(x)</span> מוסיף איבר <strong>אחד</strong> בסוף. כשהוא מקבל רשימה, כל הרשימה נכנסת למקום אחד, כאיבר אחד.</li>
+      <li><span dir="ltr">insert(i, x)</span> שם את <span dir="ltr">x</span> באינדקס <span dir="ltr">i</span>. כל מה שאחריו זז מקום אחד ימינה (באינדקס).</li>
+      <li><span dir="ltr">extend(iterable)</span> מוסיף את האיברים של האוסף האחר, אחד אחד. מחרוזת היא גם אוסף כזה, ולכן <span dir="ltr">extend("Ivan")</span> מוסיף אות אחרי אות.</li>
+      <li><span dir="ltr">+</span> בונה רשימה <strong>חדשה</strong>, ו-<span dir="ltr">list1</span> נשארת עם 11 איברים. <span dir="ltr">list1 + "Judy"</span> נכשל: רשימה ועוד מחרוזת.</li>
+    </ul>
+    <aside class="callout callout-key">
+      <p>ההבדל בין <span class="term" data-term="append-vs-extend"><span dir="ltr">append</span> ל-<span dir="ltr">extend</span></span> הוא שאלת "כמה איברים נוספו": <span dir="ltr">append</span> תמיד אחד, <span dir="ltr">extend</span> כמספר האיברים במה שקיבל.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 22–28</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. להסיר: pop, remove ו-count</h2>
+<pre><code>list2 = [1,3,5,7,9]
+list2 = list2 * 4        # len 20: four copies glued together
+elem = list2.pop()       # 9, the last element
+elem3 = list2.pop(3)     # 7, the element at index 3
+list2[3]                 # 9: everything after index 3 moved left
+list2.remove(7)          # removes the first 7 it finds
+list2.count(9)           # 3</code></pre>
+    <ul>
+      <li><span dir="ltr">*</span> חוזר על רשימה: ארבעה עותקים מודבקים.</li>
+      <li><span dir="ltr">pop()</span> בלי אינדקס מוציא את האיבר האחרון <strong>ומחזיר</strong> אותו. <span dir="ltr">pop(i)</span> מוציא את האיבר באינדקס <span dir="ltr">i</span>.</li>
+      <li>אחרי <span dir="ltr">pop(3)</span> כל האיברים שאחרי אינדקס 3 זזים מקום אחד שמאלה (באינדקס), ולכן אינדקס 3 מחזיק עכשיו 9.</li>
+      <li><span dir="ltr">remove(x)</span> מוחק את ה-<span dir="ltr">x</span> <strong>הראשון</strong> שהוא מוצא. הוא מחפש לפי ערך, לא לפי אינדקס.</li>
+      <li><span dir="ltr">count(x)</span> אומר כמה פעמים <span dir="ltr">x</span> מופיע. גם למחרוזות יש אותו, למשל <span dir="ltr">count(" ")</span>.</li>
+    </ul>
+    <aside class="callout callout-warn">
+      <p><span dir="ltr">pop(3)</span> ו-<span dir="ltr">remove(3)</span> נראים דומים ועושים דברים שונים: הראשון מוציא את מה שיושב <strong>במקום</strong> 3, השני מוציא את <strong>הערך</strong> 3, איפה שהוא.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 29–35</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. מיון במקום, עם reverse ו-key</h2>
+<pre><code>numericalList.sort()   # [1, 2.2, 3.2, 7.11, 9, 12, 12.44, 65, ...]
+charList.sort()        # ['X', 'Y', 'Z', 'a', 'c', 'c', 'd', ...]
+[17, "5"].sort()       # TypeError: '&lt;' not supported between str and int</code></pre>
+    <ul>
+      <li>אפשר למיין רק איברים שאפשר להשוות: מספרים עם מספרים, מחרוזות עם מחרוזות.</li>
+      <li><span dir="ltr">sort()</span> משנה את הרשימה עצמה <strong>ומחזיר <span dir="ltr">None</span></strong>.</li>
+      <li>אותיות גדולות ממוינות לפני קטנות: <span dir="ltr">'X'</span> לפני <span dir="ltr">'a'</span>.</li>
+    </ul>
+<pre><code>codes = ["delta","alpha","foxtrot","beta","charlie"]
+codes.sort(reverse=True)  # ['foxtrot', 'delta', 'charlie', 'beta', 'alpha']
+codes.sort(key=len)       # from the original order:
+                          # ['beta', 'delta', 'alpha', 'foxtrot', 'charlie']
+codes.sort(True, len)     # TypeError</code></pre>
+    <p>
+      <span dir="ltr">reverse=True</span> ממיין בסדר יורד. <span class="term" data-term="sort-key"><span dir="ltr">key=len</span></span> משווה את האורכים במקום את האותיות:
+      <span dir="ltr">beta</span> (4), אחריה <span dir="ltr">delta</span> ו-<span dir="ltr">alpha</span> (5 כל אחת), ואחריהן <span dir="ltr">foxtrot</span> ו-<span dir="ltr">charlie</span> (7).
+      כשיש תיקו, האיברים שומרים על הסדר הקודם שלהם: <span dir="ltr">delta</span> נשארת לפני <span dir="ltr">alpha</span>, כי כך הן עמדו ברשימה המקורית.
+    </p>
+    <aside class="callout callout-note">
+      <p><span dir="ltr">sort</span> מקבלת רק ארגומנטים עם שם: <span dir="ltr">reverse=...</span> ו-<span dir="ltr">key=...</span>. שליחה לפי מקום, כמו <span dir="ltr">sort(True, len)</span>, נותנת <span dir="ltr">TypeError</span>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 36–40</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">מה מדפיס הקוד?</p>
+<pre><code>a = [1, 2, 3]
+b = a
+b.append(4)
+print(a)</code></pre>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה מה שהיה קורה אילו b = a הייתה יוצרת עותק. היא לא: b הוא שם שני לאותה רשימה.">[1, 2, 3]</button></li>
+        <li><button data-correct="true" data-feedback="נכון. b = a לא בונה רשימה חדשה, ולכן append דרך b משנה את הרשימה היחידה שקיימת, ו-a רואה את השינוי.">[1, 2, 3, 4]</button></li>
+        <li><button data-feedback="append לא מחזיר רשימה ולא מכפיל אותה; הוא מוסיף איבר אחד בסוף.">[1, 2, 3, 4, 1, 2, 3, 4]</button></li>
+        <li><button data-feedback="אין כאן שום שגיאה: מותר לשנות רשימה דרך כל שם שמצביע עליה.">שגיאה, כי b הוא עותק לקריאה בלבד</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">רוצים לשמור גיבוי של רשימת ציונים לפני שמשנים אותה. איזו שורה באמת שומרת גיבוי נפרד?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה עוד שם לאותה רשימה. כל שינוי ב-grades יופיע גם ב-backup, כמו mutable2 בשקף.">backup = grades</button></li>
+        <li><button data-correct="true" data-feedback="נכון. list() בונה רשימה חדשה איבר אחרי איבר, כמו stringList2 = list(stringList) בשקף, ושינוי באחת לא נוגע בשנייה.">backup = list(grades)</button></li>
+        <li><button data-feedback="append לא מחזיר את הרשימה אלא None, ולכן backup יהיה None. וגם הוא היה מכניס את כל grades כאיבר אחד.">backup = [].append(grades)</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">אחרי <span dir="ltr">x = ["red", "green"]</span>, מה יהיה <span dir="ltr">len(x)</span> אחרי <span dir="ltr">x.append(["blue", "pink"])</span>, ומה אחרי <span dir="ltr">x.extend(["blue", "pink"])</span> (כל אחד מההתחלה)?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="נכון רק ל-extend. append מכניס את הרשימה כולה כאיבר אחד, ולכן אחריו האורך 3.">4 ו-4</button></li>
+        <li><button data-correct="true" data-feedback="נכון. append מוסיף איבר אחד (הרשימה הפנימית), ו-extend מוסיף כל איבר בנפרד.">3 ו-4</button></li>
+        <li><button data-feedback="ההפך: append הוא זה שמוסיף רק איבר אחד, ו-extend מפרק את מה שקיבל.">4 ו-3</button></li>
+        <li><button data-feedback="שתי הפעולות משנות את הרשימה במקום; הן לא מחזירות רשימה חדשה ומשאירות את המקורית.">2 ו-2</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה תהיה <span dir="ltr">x</span> אחרי <span dir="ltr">x = ["ab"]</span> ואז <span dir="ltr">x.extend("cd")</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="extend לא מוסיף את המחרוזת כאיבר אחד; כך היה עושה append.">['ab', 'cd']</button></li>
+        <li><button data-correct="true" data-feedback="נכון. מחרוזת היא אוסף של תווים, ו-extend מוסיף כל איבר שלה בנפרד, כמו extend(&quot;Ivan&quot;) בשקף.">['ab', 'c', 'd']</button></li>
+        <li><button data-feedback="extend לא מדביק מחרוזות זו לזו; הוא מוסיף איברים לרשימה.">['abcd']</button></li>
+        <li><button data-feedback="אין שגיאה: extend מקבל כל דבר שאפשר לעבור עליו, ומחרוזת היא כזו. השגיאה בשקף הייתה ב-+ בין רשימה למחרוזת.">TypeError</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">עם <span dir="ltr">n = [10, 20, 30, 40]</span>, מה מחזירים <span dir="ltr">n[1:2]</span> ו-<span dir="ltr">n[1:2][0]</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="n[1:2] הוא חיתוך, ולכן הוא מחזיר רשימה, גם כשיש בה איבר אחד.">20 ו-20</button></li>
+        <li><button data-correct="true" data-feedback="נכון. החיתוך נותן רשימה עם איבר אחד, ו-[0] מוציא ממנה את האיבר, בדיוק כמו mixedList[-2:][0] בשקף.">[20] ו-20</button></li>
+        <li><button data-feedback="אינדקס הסיום 2 לא נכלל, ולכן 30 לא בחיתוך.">[20, 30] ו-20</button></li>
+        <li><button data-feedback="[0] מופעל על תוצאת החיתוך, לא על n המקורית. הראשון בתוצאת החיתוך הוא 20.">[20] ו-10</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה תהיה <span dir="ltr">m</span> אחרי <span dir="ltr">m = [5, 8, 5, 2, 5]</span> ואז <span dir="ltr">m.remove(5)</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. remove מוחק רק את ההופעה הראשונה של הערך, ושאר ה-5 נשארים.">[8, 5, 2, 5]</button></li>
+        <li><button data-feedback="remove לא מוחק את כל ההופעות, רק את הראשונה שהוא מוצא.">[8, 2]</button></li>
+        <li><button data-feedback="remove מחפש לפי ערך, לא לפי אינדקס. אילו זה היה pop(5) הייתה שגיאה, כי אין אינדקס 5 ברשימה של חמישה איברים.">[5, 8, 5, 2]</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה מדפיס הקוד?</p>
+<pre><code>p = [4, 9, 1]
+res = p.sort()
+print(res, p)</code></pre>
+      <ul class="quiz-opts">
+        <li><button data-feedback="sort לא מחזיר רשימה ממוינת; הוא ממיין את p עצמה ומחזיר None.">[1, 4, 9] [4, 9, 1]</button></li>
+        <li><button data-feedback="p אכן ממוינת, אבל res לא מקבל את הרשימה: sort מחזיר None.">[1, 4, 9] [1, 4, 9]</button></li>
+        <li><button data-correct="true" data-feedback="נכון. המיון קורה במקום, בתוך p, והערך המוחזר של sort הוא None.">None [1, 4, 9]</button></li>
+        <li><button data-feedback="המיון כן קרה: sort משנה את הרשימה עצמה. רק הערך המוחזר הוא None.">None [4, 9, 1]</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה תהיה <span dir="ltr">w</span> אחרי <span dir="ltr">w = ["kiwi", "fig", "banana", "plum"]</span> ואז <span dir="ltr">w.sort(key=len)</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה מיון לפי האותיות. key=len ממיין לפי האורך.">['banana', 'fig', 'kiwi', 'plum']</button></li>
+        <li><button data-correct="true" data-feedback="נכון. fig (3), אחריה kiwi ו-plum (4 כל אחת) בסדר שבו עמדו, ובסוף banana (6). בתיקו הסדר הקודם נשמר, כמו delta ו-alpha בשקף.">['fig', 'kiwi', 'plum', 'banana']</button></li>
+        <li><button data-feedback="בתיקו באורך הסדר הקודם נשמר, ו-kiwi עמדה לפני plum. המיון לא עובר לאותיות כדי לשבור תיקו.">['fig', 'plum', 'kiwi', 'banana']</button></li>
+        <li><button data-feedback="זה סדר יורד, שמתקבל רק עם reverse=True.">['banana', 'kiwi', 'plum', 'fig']</button></li>
+      </ul>
+    </div>
+
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>טיפוס, צורה ו-reshape</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="18-numpy-types-and-shape">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: כל איבר מאותו טיפוס, כל שורה באותו אורך</h2>
+    <p>
+      ה<a href="17-numpy-arrays.html">פרק הקודם</a> הראה שמערך <span dir="ltr">NumPy</span> הוא בלוק אחד של זיכרון. מזה נובעות שתי הגבלות, וכותרת היחידה בשקפים אומרת את שתיהן:
+      לכל האיברים יש <strong>טיפוס אחד</strong>, ולכל השורות יש <strong>אותו אורך</strong>.
+    </p>
+    <p>
+      הפרק עובר על מה ש-<span dir="ltr">NumPy</span> עושה כשהקלט לא עומד בהגבלות האלה, על קודי ה-<span dir="ltr">dtype</span>, על <span dir="ltr">shape</span>,
+      ועל <span dir="ltr">reshape</span>: אותם נתונים בצורה אחרת, בלי להעתיק אותם.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>, עמ׳ 44; <span dir="ltr">notebook-numpy.ipynb</span> ("Limitations")</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. טיפוס אחד לכולם</h2>
+<pre><code>np.array([1, 2.2, 3.3])    # array([1. , 2.2, 3.3])
+np.array([1, 2, "a"])      # array(['1', '2', 'a'], dtype='&lt;U21')
+np.array([1, 2, True])     # array([1, 2, 1])
+np.array([1, 2, print])    # array([1, 2, &lt;built-in function print&gt;], dtype=object)</code></pre>
+    <p>
+      <span dir="ltr">NumPy</span> בוחרת את הטיפוס האחד שיכול להחזיק את כל הערכים, וממירה בשקט את כל השאר:
+      ה-1 הופך ל-<span dir="ltr">1.</span> כשיש לידו שברים, המספרים הופכים למחרוזות כשיש לידם מחרוזת, ו-<span dir="ltr">True</span> הופך ל-1 ליד מספרים שלמים.
+      כשאין טיפוס מספרי שמתאים (פונקציה כמו <span dir="ltr">print</span>), המערך נהיה מערך של אובייקטים, <span dir="ltr">dtype=object</span>.
+    </p>
+    <aside class="callout callout-warn">
+      <p>אין שגיאה כשמערבבים טיפוסים: ההמרה שקטה. <span dir="ltr">np.array([1, 2, "a"])</span> נראה תמים, אבל מעכשיו גם 1 ו-2 הם מחרוזות, ואי אפשר לעשות עליהם חשבון.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>, עמ׳ 45</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. כל שורה באותו אורך</h2>
+<pre><code>np.array([[1, 2, 3], [1, [2]]])
+# ValueError: ... inhomogeneous shape
+np.array([[1, 2, 3], [1, [2]]], dtype=object)
+# array([list([1, 2, 3]), list([1, [2]])], dtype=object)</code></pre>
+    <p>
+      שורות באורכים שונים הן שגיאה. עם <span dir="ltr">dtype=object</span> המערך נבנה, אבל כבר לא כמטריצה: הוא מערך חד-ממדי של שתי רשימות פייתון רגילות.
+    </p>
+    <aside class="callout callout-note">
+      <p>לפי השקף והמחברת, גרסאות ישנות של <span dir="ltr">NumPy</span> עשו את ההמרה הזו בשקט. בגרסאות החדשות צריך לבקש אותה במפורש עם <span dir="ltr">dtype=object</span>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>, עמ׳ 46; <span dir="ltr">notebook-numpy.ipynb</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. קודי dtype</h2>
+    <p><span class="term" data-term="dtype"><span dir="ltr">dtype</span></span> הוא הטיפוס האחד של כל האיברים. כל טיפוס מקבל אות:</p>
+    <table>
+      <thead><tr><th>אות</th><th>טיפוס</th><th>אות</th><th>טיפוס</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">i</td><td>מספר שלם (<span dir="ltr">integer</span>)</td><td dir="ltr">M</td><td>תאריך ושעה (<span dir="ltr">datetime</span>)</td></tr>
+        <tr><td dir="ltr">u</td><td>שלם בלי סימן (<span dir="ltr">unsigned int</span>)</td><td dir="ltr">m</td><td>פרק זמן (<span dir="ltr">timedelta</span>)</td></tr>
+        <tr><td dir="ltr">f</td><td>עשרוני (<span dir="ltr">float</span>)</td><td dir="ltr">O</td><td>אובייקט (<span dir="ltr">object</span>)</td></tr>
+        <tr><td dir="ltr">b</td><td>בוליאני (<span dir="ltr">boolean</span>)</td><td dir="ltr">S</td><td>בתים (<span dir="ltr">bytes</span>)</td></tr>
+        <tr><td dir="ltr">c</td><td>מרוכב (<span dir="ltr">complex</span>)</td><td dir="ltr">U</td><td>מחרוזת <span dir="ltr">unicode</span></td></tr>
+      </tbody>
+    </table>
+    <p>
+      אות לסוג, ומספר לגודל בבתים: <span dir="ltr">'i8'</span> הוא שלם של 8 בתים (64 ביט), <span dir="ltr">'i1'</span> הוא שלם של בית אחד.
+      עכשיו ברור גם ה-<span dir="ltr">dtype='&lt;U21'</span> מהבלוק הקודם: <span dir="ltr">U</span> אומר מחרוזת.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>, עמ׳ 47</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. shape: האורך של כל ממד</h2>
+    <table>
+      <thead><tr><th>המערך</th><th><span dir="ltr">shape</span></th><th>מה זה אומר</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">arr0 = np.array(17)</td><td dir="ltr">()</td><td>אין ממדים: מספר בודד</td></tr>
+        <tr><td dir="ltr">arr1 = [1 2 3 4 5]</td><td dir="ltr">(5,)</td><td>ממד אחד באורך 5</td></tr>
+        <tr><td dir="ltr">arr2</td><td dir="ltr">(2, 3)</td><td>2 שורות, 3 עמודות</td></tr>
+        <tr><td dir="ltr">arr3</td><td dir="ltr">(2, 2, 3)</td><td>2 מטריצות של <span dir="ltr">2×3</span></td></tr>
+        <tr><td dir="ltr">ndmin=5</td><td dir="ltr">(1, 1, 2, 2, 3)</td><td>אותו <span dir="ltr">arr3</span>, עם שני ממדים בגודל 1 מבחוץ</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p><span class="term" data-term="shape"><span dir="ltr">shape</span></span> נותן את האורך של כל ממד, ו-<span dir="ltr">ndim</span> הוא מספר הכניסות ב-<span dir="ltr">shape</span>. מכפלת כל המספרים ב-<span dir="ltr">shape</span> היא מספר האיברים במערך.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>, עמ׳ 48</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. reshape: אותם נתונים, צורה חדשה</h2>
+<pre><code>flat = np.arange(1, 13)              # [ 1  2 ... 12], flat.shape -&gt; (12,)
+matrix = flat.reshape(4, 3)          # 4 rows of 3, filled row by row
+matrix3d = flat.reshape(2, 3, 2)     # 2 matrices, each 3 rows of 2
+matrix4d = flat.reshape(2, 2, 1, -1) # shape (2, 2, 1, 3)
+flat.reshape(5, -1)
+# ValueError: cannot reshape array of size 12 into shape (5,newaxis)</code></pre>
+    <ul>
+      <li><span dir="ltr">np.arange(1, 13)</span> מייצר את המספרים 1 עד 12. כמו <span dir="ltr">range()</span>, הסוף לא נכלל.</li>
+      <li><span class="term" data-term="reshape"><span dir="ltr">reshape</span></span> ממלא את הצורה החדשה <strong>שורה אחר שורה</strong>: <span dir="ltr">matrix</span> הוא <span dir="ltr">[[1 2 3] [4 5 6] [7 8 9] [10 11 12]]</span>.</li>
+      <li>המכפלה חייבת להישאר 12: <span dir="ltr">2 × 3 × 2 = 12</span>.</li>
+      <li><span dir="ltr">-1</span> אומר ל-<span dir="ltr">NumPy</span> לחשב את האורך הזה לבד: <span dir="ltr">12 / (2 × 2 × 1) = 3</span>.</li>
+      <li>12 לא מתחלק ל-5 שורות שוות, ולכן <span dir="ltr">reshape(5, -1)</span> נכשל.</li>
+    </ul>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">נסו: מה ה-shape של np.arange(24).reshape(2, -1, 3)?</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step">יש 24 איברים. הממדים הידועים הם 2 ו-3, ומכפלתם 6.</div>
+        <div class="reveal-step">ה-<span dir="ltr">-1</span> מקבל את מה שנשאר: <span dir="ltr">24 / 6 = 4</span>.</div>
+        <div class="reveal-step">התוצאה: <span dir="ltr">(2, 4, 3)</span>. שתי מטריצות של 4 שורות ו-3 עמודות. ובדיקה: <span dir="ltr">2 × 4 × 3 = 24</span>.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>, עמ׳ 49–53</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. reshape נותן מבט (view), לא העתק</h2>
+<pre><code>flat = np.arange(1, 13)
+matrix3d = flat.reshape(2, 3, 2)
+matrix = flat.reshape(4, 3)
+u_matrix = flat.reshape(-1, 6)
+flat.base       # None
+matrix.base     # [ 1  2  3 ... 12]   (this is flat)
+
+matrix3d[1, 1, 0] = 17
+flat            # [ 1  2  3  4  5  6  7  8 17 10 11 12]
+matrix          # row 2 is now [ 7  8 17]</code></pre>
+    <p>
+      <span dir="ltr">matrix3d</span>, <span dir="ltr">matrix</span> ו-<span dir="ltr">u_matrix</span> לא מעתיקים את המספרים: הם <span class="term" data-term="view">מבטים</span> (<span dir="ltr">views</span>) על <span dir="ltr">flat</span>.
+      התכונה <span dir="ltr">base</span> מראה על איזה מערך המבט נשען; במערך שהוא עצמו הבסיס, <span dir="ltr">base</span> הוא <span dir="ltr">None</span>.
+    </p>
+    <p>
+      משנים איבר דרך <span dir="ltr">matrix3d</span>, וכל המבטים רואים את השינוי, כי כולם חולקים בלוק זיכרון אחד.
+      האיבר <span dir="ltr">[1, 1, 0]</span> של <span dir="ltr">matrix3d</span> הוא האיבר התשיעי של <span dir="ltr">flat</span> (הערך 9), ולכן ב-<span dir="ltr">matrix</span> הוא מופיע בשורה 2, עמודה 2.
+    </p>
+    <aside class="callout callout-warn">
+      <p>זה ההבדל מרשימות: אצלן <span dir="ltr">list(x)</span> בונה רשימה חדשה. כאן צורה חדשה <strong>לא</strong> אומרת נתונים חדשים. שינוי דרך מבט אחד משנה את כולם.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>, עמ׳ 54–55; <span dir="ltr">notebook-numpy.ipynb</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">מה יוצא מ-<span dir="ltr">np.array([7, 2.5, False])</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="NumPy לא שומרת כל איבר בטיפוס שלו: יש טיפוס אחד לכולם. רק כשאין טיפוס מספרי מתאים, כמו עם print, יוצא object.">array([7, 2.5, False], dtype=object)</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הטיפוס היחיד שמחזיק את שלושתם הוא float: 7 הופך ל-7., ו-False הופך ל-0. (כמו ש-True הפך ל-1 בשקף).">array([7. , 2.5, 0. ])</button></li>
+        <li><button data-feedback="זה היה הכיוון ההפוך: NumPy לא זורקת מידע כדי להתאים ל-int. היא בוחרת את הטיפוס שיכול להחזיק את כולם.">array([7, 2, 0])</button></li>
+        <li><button data-feedback="ערבוב טיפוסים לא מפיל שגיאה: ההמרה שקטה.">שגיאה, כי יש שלושה טיפוסים שונים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ב-<span dir="ltr">ages = np.array([21, 23, "unknown"])</span> מנסים לחשב את הממוצע. למה זה ייכשל?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. בגלל המחרוזת, NumPy המירה בשקט את כל הערכים למחרוזות (dtype מסוג U), כמו [1, 2, &quot;a&quot;] בשקף. גם 21 ו-23 כבר אינם מספרים.">כל האיברים הפכו למחרוזות, כולל 21 ו-23</button></li>
+        <li><button data-feedback="NumPy לא מדלגת על ערכים: יש טיפוס אחד, וכל האיברים מומרים אליו.">NumPy מדלגת על "unknown" ומחשבת את הממוצע של 21 ו-23</button></li>
+        <li><button data-feedback="המערך נבנה בלי שום שגיאה; ההמרה שקטה. הבעיה מופיעה רק כשמנסים לעשות חשבון.">השגיאה כבר בבניית המערך</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה ה-<span dir="ltr">shape</span> של <span dir="ltr">np.array([[1, 2], [3, 4], [5, 6]])</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="shape מתחיל מהממד החיצוני: כמה רשימות פנימיות יש (שורות), ואז כמה איברים בכל אחת.">(2, 3)</button></li>
+        <li><button data-correct="true" data-feedback="נכון. שלוש רשימות פנימיות הן שלוש שורות, ובכל אחת שני איברים: (3, 2). ndim הוא 2, מספר הכניסות ב-shape.">(3, 2)</button></li>
+        <li><button data-feedback="זה מספר האיברים (size), לא הצורה. shape נותן אורך לכל ממד.">(6,)</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ל-<span dir="ltr">a = np.arange(24)</span>. איזו קריאה תיכשל?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="24 / 4 = 6, אז ה-1- הופך ל-6: צורה (4, 6).">a.reshape(4, -1)</button></li>
+        <li><button data-feedback="24 / (2 × 2) = 6: צורה (6, 2, 2). זה עובד.">a.reshape(-1, 2, 2)</button></li>
+        <li><button data-correct="true" data-feedback="נכון. 24 לא מתחלק ל-5 חלקים שווים, אז אין מספר שלם שה-1- יכול לקבל: ValueError, כמו reshape(5, -1) על 12 האיברים בשקף.">a.reshape(5, -1)</button></li>
+        <li><button data-feedback="2 × 3 × 4 = 24, בדיוק מספר האיברים.">a.reshape(2, 3, 4)</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה מדפיס הקוד?</p>
+<pre><code>w = np.arange(1, 7)
+v = w.reshape(3, 2)
+v[2, 1] = 0
+print(w)</code></pre>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה מה שהיה קורה אם reshape היה מעתיק. אבל v הוא מבט על w, והם חולקים זיכרון.">[1 2 3 4 5 6]</button></li>
+        <li><button data-correct="true" data-feedback="נכון. v הוא view של w. [2, 1] הוא שורה 2, עמודה 1, כלומר האיבר האחרון (6), והשינוי נראה גם ב-w.">[1 2 3 4 5 0]</button></li>
+        <li><button data-feedback="v מקבל את האיברים שורה אחר שורה: [[1 2] [3 4] [5 6]]. המקום [2, 1] הוא 6, לא 4.">[1 2 3 0 5 6]</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">אחרי הקוד של השאלה הקודמת, מה יחזיר <span dir="ltr">v.base is w</span>, ומה <span dir="ltr">w.base</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. base של מבט מצביע על המערך שהוא נשען עליו, w. ל-w עצמו אין בסיס אחר, ולכן w.base הוא None, כמו flat.base בשקף.">True, ו-None</button></li>
+        <li><button data-feedback="v לא העתק: reshape נותן מבט, ולכן v.base הוא w.">False, ו-None</button></li>
+        <li><button data-feedback="הכיוון הפוך: v נשען על w, לא w על v. w הוא הבסיס, ולכן אין לו base.">True, ו-v</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">למערך יש <span dir="ltr">shape</span> של <span dir="ltr">(2, 2, 1, 3)</span>. כמה ממדים וכמה איברים יש לו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ממד בגודל 1 עדיין ממד: ndim סופר כניסות ב-shape, לא רק את הגדולות מ-1.">3 ממדים ו-12 איברים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ארבע כניסות ב-shape, אז ndim הוא 4, ומספר האיברים הוא המכפלה 2 × 2 × 1 × 3 = 12. זו הצורה של matrix4d בשקף.">4 ממדים ו-12 איברים</button></li>
+        <li><button data-feedback="מספר האיברים הוא מכפלה של האורכים, לא סכום: 2 × 2 × 1 × 3.">4 ממדים ו-8 איברים</button></li>
+      </ul>
+    </div>
+
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

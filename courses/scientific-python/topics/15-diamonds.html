@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חקר מאגר היהלומים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="15-diamonds">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: לחקור מאגר אמיתי, עמודה אחרי עמודה</h2>
+    <p>
+      לפני שבונים מודל, מכירים את הנתונים. הפרק עובר עם ההרצאה על מאגר של 53,940 יהלומים ושואל שאלה אחת: <strong>מה קובע את המחיר?</strong>
+      בדרך מתגלים כל הדברים שמסתתרים במאגר אמיתי: התפלגות מוטה, היסטוגרמה שמטעה בגלל מספר העמודות, גדלים בלתי אפשריים, ערכים חריגים שמעוותים תרשים,
+      ותכונה שנראית כאילו היא מורידה את המחיר, כשבעצם תכונה אחרת היא שקובעת.
+    </p>
+    <p>הכלים: <span dir="ltr">pandas</span> לקריאה ולסינון, <span dir="ltr">seaborn</span> (<span dir="ltr">sns</span>) לתרשימים, ו-<span dir="ltr">NumPy</span> (<span dir="ltr">np</span>) ללוג.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 18</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. טעינה, ומה יש ביהלום</h2>
+<pre><code>diamonds = pd.read_csv(gdrive_path + 'diamonds.csv', index_col='#')
+diamonds.head()</code></pre>
+    <p><span dir="ltr">index_col='#'</span> משתמש בעמודת <span dir="ltr">#</span> של הקובץ עצמו כתוויות השורות.</p>
+    <table>
+      <thead><tr><th>עמודה</th><th>מה היא אומרת</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">carat</td><td>משקל. 100 נקודות הן קראט אחד.</td></tr>
+        <tr><td dir="ltr">cut</td><td>איכות הליטוש: <span dir="ltr">Fair</span>, <span dir="ltr">Good</span>, <span dir="ltr">Very Good</span>, <span dir="ltr">Premium</span>, <span dir="ltr">Ideal</span> (הטוב ביותר).</td></tr>
+        <tr><td dir="ltr">color</td><td>צבע: <span dir="ltr">D</span> חסר צבע (הטוב ביותר) עד <span dir="ltr">J</span>.</td></tr>
+        <tr><td dir="ltr">clarity</td><td>פגמים פנימיים: <span dir="ltr">IF</span> (הטוב ביותר) עד <span dir="ltr">I1</span>.</td></tr>
+        <tr><td dir="ltr">price</td><td>מחיר בדולרים.</td></tr>
+        <tr><td dir="ltr">x, y, z</td><td>אורך, רוחב וגובה במילימטרים.</td></tr>
+        <tr><td dir="ltr">depth</td><td>אחוז: <span dir="ltr">2z / (x + y)</span>.</td></tr>
+        <tr><td dir="ltr">table</td><td>רוחב החלק העליון ביחס לנקודה הרחבה ביותר.</td></tr>
+      </tbody>
+    </table>
+    <p>עשר עמודות: שבע מספריות ושלוש קטגוריות (<span dir="ltr">cut</span>, <span dir="ltr">color</span>, <span dir="ltr">clarity</span>).</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 19–22; <span dir="ltr">notebook-diamonds.ipynb</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. מבט ראשון: info() ו-describe()</h2>
+<pre><code>diamonds.info()
+diamonds.describe()</code></pre>
+    <p>
+      <span dir="ltr">info()</span> מראה 53,940 שורות, 10 עמודות, אין ערכים חסרים, ושלוש עמודות טקסט.
+      <span dir="ltr">describe()</span> מסכם כל עמודה מספרית: ממוצע, חציון (<span dir="ltr">50%</span>), מינימום ומקסימום.
+    </p>
+    <table>
+      <thead><tr><th></th><th dir="ltr">price</th><th dir="ltr">x</th><th dir="ltr">y</th><th dir="ltr">z</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">mean</td><td dir="ltr">3,933</td><td dir="ltr">5.73</td><td dir="ltr">5.73</td><td dir="ltr">3.54</td></tr>
+        <tr><td dir="ltr">50%</td><td dir="ltr">2,401</td><td dir="ltr">5.70</td><td dir="ltr">5.71</td><td dir="ltr">3.53</td></tr>
+        <tr><td dir="ltr">min</td><td dir="ltr">326</td><td dir="ltr">0.00</td><td dir="ltr">0.00</td><td dir="ltr">0.00</td></tr>
+        <tr><td dir="ltr">max</td><td dir="ltr">18,823</td><td dir="ltr">10.74</td><td dir="ltr">58.90</td><td dir="ltr">31.80</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>שני רמזים עוד לפני כל תרשים: המחיר הממוצע גבוה בהרבה מהחציון (זנב ארוך), ויש יהלומים שגודלם 0 מ״מ, גודל בלתי אפשרי.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 23</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. המחיר מוטה ימינה, ולוג מתקן</h2>
+<pre><code>sns.histplot(diamonds.price, bins=100, kde=True)</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/15-diamonds/price-hist.png" alt="היסטוגרמה של מחירי היהלומים: עמודות גבוהות מאוד מתחת ל-2,000 דולר וזנב ארוך שיורד עד כ-18,000" loading="lazy">
+      <figcaption>היסטוגרמת המחירים: רוב היהלומים זולים, ומעטים יקרים מאוד. מתוך <span dir="ltr">notebook-diamonds.ipynb</span>.</figcaption>
+    </figure>
+    <p>
+      רוב היהלומים זולים ומעטים יקרים מאוד. כמו בשקף על <span class="term" data-term="skew">התפלגות מוטה</span>: השכיח קטן מהחציון, והחציון (2,401) קטן מהממוצע (3,933).
+      <span dir="ltr">kde=True</span> מוסיף קו חלק שמתאר את צורת ההתפלגות.
+    </p>
+<pre><code>sns.histplot(np.log(diamonds.price), bins=100, kde=True)</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/15-diamonds/log-price-hist.png" alt="היסטוגרמה של לוג המחיר: הצורה קרובה יותר לפעמון, בטווח של בערך 6 עד 10" loading="lazy">
+      <figcaption>אחרי <span dir="ltr">np.log()</span> הזנב נמשך פנימה והצורה קרובה לפעמון. מתוך <span dir="ltr">notebook-diamonds.ipynb</span>.</figcaption>
+    </figure>
+    <p>מה הלוג נותן כאן, לפי השקף:</p>
+    <ul>
+      <li><strong>רואים את הצורה:</strong> ההטיה כבר לא מסתירה את הפיזור ואת המרכז של המחירים.</li>
+      <li><strong>הפרשים יחסיים:</strong> מ-400$ ל-800$ הוא אותו צעד כמו מ-4,000$ ל-8,000$: בשניהם המחיר מוכפל.</li>
+      <li><strong>מוכן למודלים:</strong> הרבה מודלים סטטיסטיים מניחים נתונים בהתפלגות נורמלית.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 24–26</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. כמה עמודות בהיסטוגרמה? הסיפור משתנה</h2>
+<pre><code>sns.histplot(diamonds.carat, bins=100)
+diamonds.carat.value_counts()</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/15-diamonds/carat-100-bins.png" alt="היסטוגרמה של משקל הקראט עם 100 עמודות: העמודה הגבוהה ביותר מגיעה לכמעט 9,000" loading="lazy">
+      <figcaption>משקל בקראטים, 100 עמודות. העמודה הגבוהה מגיעה ל-8,792. מתוך <span dir="ltr">notebook-diamonds.ipynb</span>.</figcaption>
+    </figure>
+    <p>
+      השקף שואל: העמודה הגבוהה ביותר היא 8,792, אבל <span dir="ltr">value_counts()</span> מראה שאף משקל לא מופיע יותר מ-2,604 פעמים (0.30 קראט). איך?
+    </p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step">המשקלים במאגר הם מ-0.2 עד 5.01 קראט. עם <span dir="ltr">bins=100</span> כל עמודה רוחבה בערך 0.048 קראט.</div>
+        <div class="reveal-step">לכן חמישה משקלים פופולריים נופלים לאותה עמודה: 0.30 (2,604), 0.31 (2,249), 0.32 (1,840), 0.33 (1,189) ו-0.34 (910).</div>
+        <div class="reveal-step">ביחד: 8,792. העמודה סופרת טווח, לא ערך אחד.</div>
+      </div>
+    </div>
+    <p>שתי דרכים לראות את המשקלים האהובים:</p>
+<pre><code>sns.histplot(diamonds.carat, bins=1000)          # narrow bars
+sns.histplot(diamonds.carat.round(1), bins=100)  # group on purpose</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/15-diamonds/carat-1000-bins.png" alt="היסטוגרמה של משקל הקראט עם 1000 עמודות: פסגות חדות ליד 0.3, 0.7, 1, 1.5 ו-2" loading="lazy">
+      <figcaption>עם 1000 עמודות רואים את המשקלים האהובים: 0.3, 0.7, 1, 1.5 ו-2 קראט. מתוך <span dir="ltr">notebook-diamonds.ipynb</span>.</figcaption>
+    </figure>
+    <p>
+      עם <span dir="ltr">bins=1000</span> העמודות צרות מספיק כדי להפריד בין המשקלים. לחלופין, <span dir="ltr">round(1)</span> מקבץ משקלים קרובים <strong>בכוונה</strong>, וכל עמודה נראית היא ערך אחד (0.3, 0.4 וכו׳).
+    </p>
+    <aside class="callout callout-warn">
+      <p>צורת ההיסטוגרמה תלויה במספר העמודות (<span class="term" data-term="bins"><span dir="ltr">bins</span></span>). לפני שמסיקים משהו מעמודה גבוהה, שואלים כמה ערכים שונים נכנסו לתוכה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 27–30</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. אורך מול רוחב: לנקות גדלים בלתי אפשריים</h2>
+<pre><code>sns.jointplot(x='x', y='y', data=diamonds, xlim=[0,10], ylim=[0,10])</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/15-diamonds/x-vs-y.png" alt="תרשים פיזור של אורך מול רוחב: רוב הנקודות על האלכסון, כמה נקודות מחוצה לו ונקודה בראשית הצירים" loading="lazy">
+      <figcaption>אורך (<span dir="ltr">x</span>) מול רוחב (<span dir="ltr">y</span>), עם היסטוגרמה לכל ציר. מתוך <span dir="ltr">notebook-diamonds.ipynb</span>.</figcaption>
+    </figure>
+    <p>
+      <span class="term" data-term="jointplot"><span dir="ltr">jointplot</span></span> מצייר תרשים פיזור, ובשוליים היסטוגרמה לכל ציר. מה רואים:
+    </p>
+    <ul>
+      <li>רוב הנקודות על האלכסון: יהלומים עגולים, שבהם האורך שווה לרוחב.</li>
+      <li>נקודות מחוץ לקו: יהלומים בחיתוך לא עגול.</li>
+      <li>נקודות ב-0: גדלים בלתי אפשריים.</li>
+    </ul>
+<pre><code>diamonds = diamonds.loc[((diamonds.y-diamonds.x).abs()&lt;0.1) &amp; (diamonds.x&gt;1)]</code></pre>
+    <p>
+      התנאי משאיר רק שורות שבהן ההפרש בין הרוחב לאורך קטן מ-0.1 מ״מ (עגול) <strong>וגם</strong> האורך גדול מ-1 מ״מ (גודל אמיתי).
+      <span dir="ltr">&amp;</span> מחבר את שני התנאים, וכל תנאי בסוגריים משלו. נשארות 52,015 שורות (1,925 הוסרו).
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 31–33</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. גובה, עומק ושולחן מול המחיר</h2>
+<pre><code>sns.scatterplot(x='z', y='price', data=diamonds)</code></pre>
+    <p>
+      יהלום אחד עם <span dir="ltr">z = 31.8</span> מ״מ מותח את הציר, וכל השאר נדחסים לרצועה דקה. האם הגובה משפיע על המחיר? אי אפשר לדעת מהתרשים הזה.
+    </p>
+<pre><code>sns.jointplot(x='depth', y='price', data=diamonds)
+sns.jointplot(x='table', y='price', data=diamonds)</code></pre>
+    <p>בשני אלה אין דפוס: לעומק (<span dir="ltr">depth</span>) ולשולחן (<span dir="ltr">table</span>) כמעט אין השפעה על המחיר.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 34–35</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. מתאם: אילו תכונות הולכות עם המחיר?</h2>
+    <p dir="ltr" style="text-align:center"><code>corr(x, y) = cov(x, y) / (std(x) · std(y))</code></p>
+    <p>
+      ה<span class="term" data-term="correlation">מתאם</span> הוא מספר בין <span dir="ltr">-1</span> ל-<span dir="ltr">1</span>. <strong>הסימן</strong> הוא הכיוון: קרוב ל-1, שני המשתנים עולים יחד; קרוב ל-<span dir="ltr">-1</span>, אחד עולה כשהשני יורד.
+      <strong>הגודל</strong> הוא החוזק. קרוב ל-0: אין קשר ליניארי.
+    </p>
+<pre><code>df = diamonds.select_dtypes(np.number)
+corrMatrix = df.corr()
+sns.heatmap(corrMatrix, annot=True)</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/15-diamonds/corr-heatmap.png" alt="מפת חום של מטריצת המתאמים בין העמודות המספריות; בשורת המחיר: carat 0.92, x ו-y 0.89, z 0.87" loading="lazy">
+      <figcaption>מטריצת המתאמים. <span dir="ltr">symmetry</span> היא עמודה שהמחברת מוסיפה: <span dir="ltr">x / y</span>. מתוך <span dir="ltr">notebook-diamonds.ipynb</span>.</figcaption>
+    </figure>
+    <p>
+      <span dir="ltr">select_dtypes(np.number)</span> בוחר רק את העמודות המספריות, ו-<span dir="ltr">corr()</span> משווה כל זוג מהן.
+      בשורת המחיר: <span dir="ltr">carat</span> 0.92, <span dir="ltr">x</span> ו-<span dir="ltr">y</span> 0.89, <span dir="ltr">z</span> 0.87. כל השאר קרובים ל-0.
+    </p>
+    <p>השקף שואל: ל-<span dir="ltr">z</span> מתאם של 0.87, אבל תרשים הפיזור שלו נראה שטוח. מה פספסנו בתרשים?</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step">התרשים נראה שטוח בגלל ערכים חריגים: יהלום אחד של 31.8 מ״מ (ויהלומים עם גובה 0) מתחו את הציר.</div>
+        <div class="reveal-step">מסננים אותם: <span dir="ltr">diamonds = diamonds.loc[(diamonds.z&lt;30) &amp; (diamonds.z&gt;0)]</span>.</div>
+        <div class="reveal-step">אחרי הסינון <span dir="ltr">z</span> מתנהג בדיוק כמו <span dir="ltr">x</span> ו-<span dir="ltr">carat</span>. החריגים עיוותו את נקודת המבט.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 36–39</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. תכונות קטגוריות: ספירה ו-violin plot</h2>
+<pre><code>print(diamonds.cut.unique())
+# ['Ideal' 'Premium' 'Good' 'Very Good' 'Fair']
+cut_order = ['Fair', 'Good', 'Very Good', 'Premium', 'Ideal']</code></pre>
+    <p>
+      לקטגוריות אין היסטוגרמה: משתמשים בתרשים עמודות ובתרשים כינור.
+      <span dir="ltr">unique()</span> מחזיר את הקטגוריות בסדר שבו הופיעו לראשונה. לתרשים רוצים סדר איכות, אז כותבים אותו ידנית ברשימה.
+    </p>
+<pre><code>diamonds.cut.value_counts().reindex(cut_order).plot.bar()</code></pre>
+    <p>
+      <span dir="ltr">value_counts()</span> סופר כמה יש מכל קטגוריה, ו-<span dir="ltr">reindex(cut_order)</span> מסדר את הספירות לפי הרשימה.
+      <span dir="ltr">Ideal</span> הוא בהפרש הכי נפוץ: 21,299, מול 1,267 בלבד של <span dir="ltr">Fair</span>.
+    </p>
+<pre><code>sns.violinplot(x='cut', y='price', order=cut_order, data=diamonds)</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/15-diamonds/cut-vs-price.png" alt="חמישה תרשימי כינור של המחיר לפי איכות הליטוש; לליטוש Ideal חלק רחב במחירים נמוכים" loading="lazy">
+      <figcaption>המחיר לפי איכות הליטוש. מתוך <span dir="ltr">notebook-diamonds.ipynb</span>.</figcaption>
+    </figure>
+    <p>
+      <span class="term" data-term="violin-plot">תרשים כינור</span> (<span dir="ltr">violin plot</span>) הוא כמו היסטוגרמה שהופכים על הצד: איפה שהוא רחב, יש הרבה יהלומים במחיר הזה.
+      והשקף שואל: <span dir="ltr">Ideal</span>, הליטוש הטוב ביותר, הוא עם המחיר החציוני הנמוך ביותר. למה?
+    </p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step">מציירים את הליטוש מול הגודל במקום מול המחיר: <span dir="ltr">sns.violinplot(x='cut', y='x', order=cut_order, data=diamonds)</span>.</div>
+        <div class="reveal-step">יהלומי <span dir="ltr">Ideal</span> קטנים יותר: אורך חציוני 5.2 מ״מ, מול 6.2 ב-<span dir="ltr">Fair</span>.</div>
+        <div class="reveal-step">והגודל הוא שמניע את המחיר (מתאם 0.89 ל-<span dir="ltr">x</span>, 0.92 למשקל). הליטוש לא מוריד את המחיר; היהלומים עם הליטוש הזה פשוט קטנים יותר.</div>
+      </div>
+    </div>
+    <figure class="pdf-figure">
+      <img src="../figures/15-diamonds/cut-vs-x.png" alt="חמישה תרשימי כינור של האורך במילימטרים לפי איכות הליטוש; ל-Ideal חציון נמוך יותר" loading="lazy">
+      <figcaption>האורך לפי איכות הליטוש: יהלומי <span dir="ltr">Ideal</span> קטנים יותר. מתוך <span dir="ltr">notebook-diamonds.ipynb</span>.</figcaption>
+    </figure>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 40–43</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. צבע: אותה מלכודת</h2>
+<pre><code>print(diamonds.color.unique())   # ['E' 'I' 'J' 'H' 'F' 'G' 'D']
+color_order = diamonds.color.unique().tolist()
+color_order.sort()
+print(color_order)               # ['D', 'E', 'F', 'G', 'H', 'I', 'J']</code></pre>
+    <p>
+      <span dir="ltr">D</span> חסר צבע (הטוב ביותר), ול-<span dir="ltr">J</span> הכי הרבה צבע. כאן הסדר האלפביתי הוא במקרה גם סדר האיכות, ולכן מספיק למיין.
+      בספירה, <span dir="ltr">G</span> הצבע הנפוץ ביותר ו-<span dir="ltr">J</span> הנדיר ביותר.
+    </p>
+<pre><code>sns.violinplot(x='color', y='price', order=color_order, data=diamonds)</code></pre>
+    <p>
+      צבע גרוע יותר, מחיר גבוה יותר?! זו אותה מלכודת כמו בליטוש: יהלומי <span dir="ltr">J</span> גדולים יותר. משקל חציוני 1.09 קראט, מול 0.53 ב-<span dir="ltr">D</span>.
+    </p>
+    <aside class="callout callout-key">
+      <p>כשתכונה אחת נראית כאילו היא פועלת "הפוך", בודקים אם היא קשורה לתכונה אחרת שמניעה את התוצאה. כאן הגודל מסביר גם את הליטוש וגם את הצבע.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 44–46</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">מציירים את היסטוגרמת המשקלים עם <span dir="ltr">bins=20</span> במקום 100. מה יקרה לעמודה הגבוהה ביותר, לעומת 8,792?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="2,604 הוא מספר היהלומים במשקל אחד בדיוק. עמודה בהיסטוגרמה סופרת טווח, ועם פחות עמודות הטווח רק גדל.">היא תרד ל-2,604, המשקל הנפוץ ביותר</button></li>
+        <li><button data-correct="true" data-feedback="נכון. עם 20 עמודות כל עמודה רחבה בערך 0.24 קראט, ולכן היא מכילה את כל הטווח 0.30–0.34 ועוד משקלים לידו. היא תהיה לפחות 8,792.">היא תהיה לפחות באותו גובה, כי כל עמודה רחבה יותר ואוספת יותר משקלים</button></li>
+        <li><button data-feedback="מספר היהלומים לא משתנה, אבל החלוקה שלהם לעמודות כן. הגובה תלוי ברוחב העמודה.">היא תישאר בדיוק 8,792, כי הנתונים אותם נתונים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">אחרי הסינון <span dir="ltr">((diamonds.y-diamonds.x).abs()&lt;0.1) &amp; (diamonds.x&gt;1)</span>, איזה יהלום נשאר במאגר?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. ההפרש בין 6.05 ל-6.00 הוא 0.05, קטן מ-0.1, והאורך 6.00 גדול מ-1. שני התנאים מתקיימים.">x = 6.00, y = 6.05</button></li>
+        <li><button data-feedback="ההפרש 0, אבל x = 0 לא גדול מ-1. התנאי השני נועד בדיוק לגדלים בלתי אפשריים כאלה.">x = 0.00, y = 0.00</button></li>
+        <li><button data-feedback="האורך אמיתי, אבל ההפרש בין הרוחב לאורך הוא 1.5 מ״מ: יהלום לא עגול, והסינון משאיר רק עגולים.">x = 7.00, y = 5.50</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ב-<span dir="ltr">describe()</span> של מאגר דירות, הממוצע של "מספר חדרים" הוא 3.6, אבל המקסימום 340. מה הצעד הנכון?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="מחיקה בלי בדיקה עלולה להעלים נתון אמיתי, כמו שהלוג בפרק הקודם הראה: הסרת ערכים היא לא תמיד התשובה. קודם בודקים אם זו טעות או ערך אמיתי.">למחוק מיד את כל השורות עם יותר מ-10 חדרים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. כמו z = 31.8 ו-y = 58.9 ביהלומים, ערך כזה הוא חשוד: קודם בודקים את השורה, ורק אחר כך מחליטים. ערך כזה גם יעוות כל תרשים פיזור ויגרום לכל השאר להיראות שטוח.">לבדוק את השורה הזו: זה כנראה ערך חריג או שגיאה, והוא יעוות תרשימים</button></li>
+        <li><button data-feedback="הממוצע 3.6 לא מבטיח שהנתונים תקינים. ערך אחד קיצוני יכול להסתתר בממוצע ועדיין לעוות תרשים שלם.">כלום, הממוצע נראה הגיוני</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">במאגר מכוניות משומשות, למכוניות במצב "מצוין" יש המחיר החציוני הנמוך ביותר. מה הכי כדאי לבדוק?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="לפני שמסיקים שהמאגר שגוי, בודקים אם יש הסבר בנתונים עצמם, כמו ביהלומים.">שהעמודה מקודדת הפוך, ו"מצוין" בעצם אומר "גרוע"</button></li>
+        <li><button data-correct="true" data-feedback="נכון. זו המלכודת של Ideal ושל J: תכונה שנראית כאילו היא מורידה את המחיר, כשבעצם תכונה אחרת (כאן אולי גודל או דגם) שונה בין הקבוצות ומניעה את המחיר.">אם המכוניות במצב מצוין שונות בתכונה אחרת שמשפיעה על המחיר, כמו גודל או דגם</button></li>
+        <li><button data-feedback="ההסבר הזה מתעלם מכל שאר התכונות. ביהלומים, Ideal זול יותר כי הוא קטן יותר, לא כי ליטוש טוב פוגע בערך.">שמצב טוב מוריד את ערך המכונית</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">למה ההרצאה כותבת את <span dir="ltr">cut_order</span> ביד, אבל את סדר הצבעים מקבלת במיון?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. sorted על הליטושים נותן Fair, Good, Ideal, Premium, Very Good: Ideal באמצע. בצבעים, D עד J באלפבית הם במקרה גם סדר האיכות.">כי מיון אלפביתי של הליטושים לא יוצא סדר איכות, ושל הצבעים במקרה כן</button></li>
+        <li><button data-feedback="אפשר למיין כל רשימת מחרוזות. השאלה היא אם הסדר שיוצא הוא הסדר שרוצים.">כי אי אפשר למיין מחרוזות עם רווח, כמו Very Good</button></li>
+        <li><button data-feedback="unique() מחזיר את הקטגוריות בסדר שבו הופיעו לראשונה במאגר, וזה לא סדר איכות לא בליטוש ולא בצבע.">כי unique() כבר מחזיר את הצבעים בסדר הנכון</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">במאגר מכוניות, המתאם בין גיל המכונית למחיר הוא ‎-0.9. מה זה אומר?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="מספר קרוב ל-0 היה אומר שאין קשר ליניארי. ‎-0.9 רחוק מאוד מ-0.">כמעט אין קשר בין הגיל למחיר</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הגודל (0.9) הוא החוזק, והסימן השלילי הוא הכיוון: כשהגיל עולה, המחיר יורד.">קשר חזק: ככל שהמכונית מבוגרת יותר, המחיר נמוך יותר</button></li>
+        <li><button data-feedback="הסימן הוא הכיוון. מינוס אומר שהם נעים בכיוונים הפוכים.">קשר חזק: מכוניות מבוגרות יקרות יותר</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בתרשים כינור של מחיר לפי קטגוריה, החלק של קטגוריה אחת רחב מאוד ליד 1,000$. מה זה אומר?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. תרשים כינור הוא היסטוגרמה על הצד: רוחב בגובה מסוים אומר שהרבה פריטים בקטגוריה נמצאים במחיר הזה.">שהרבה פריטים בקטגוריה הזו עולים בערך 1,000$</button></li>
+        <li><button data-feedback="רוחב הכינור לא מראה את הטווח, אלא כמה פריטים יש בכל ערך. הטווח הוא האורך של הכינור לאורך הציר.">שטווח המחירים בקטגוריה הזו רחב</button></li>
+        <li><button data-feedback="החציון מסומן בכינור כקו, אבל רוחב לא מסמן חציון. החציון יכול להיות במקום אחר.">שהמחיר החציוני בקטגוריה הוא בדיוק 1,000$</button></li>
+      </ul>
+    </div>
+
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

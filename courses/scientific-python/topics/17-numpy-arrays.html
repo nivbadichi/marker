@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מערכי NumPy: ממדים ואינדקסים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="17-numpy-arrays">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: בלוק אחד של זיכרון, טיפוס אחד, חשבון מהיר</h2>
+    <p>
+      <span dir="ltr">NumPy</span> (<span dir="ltr">Numerical Python</span>) נותנת לפייתון סוג חדש של מערך, ה-<span class="term" data-term="ndarray"><span dir="ltr">ndarray</span></span>.
+      ההבדל מרשימה רגילה הוא איך הנתונים יושבים בזיכרון:
+    </p>
+    <table>
+      <thead><tr><th>רשימה של פייתון</th><th><span dir="ltr">ndarray</span> של <span dir="ltr">NumPy</span></th></tr></thead>
+      <tbody>
+        <tr><td>כל איבר הוא אובייקט נפרד, איפשהו בזיכרון</td><td>בלוק רציף אחד של זיכרון</td></tr>
+        <tr><td>כל תערובת של טיפוסים</td><td>טיפוס אחד לכל האיברים</td></tr>
+        <tr><td>הלולאות רצות בפייתון</td><td>החשבון רץ ב-<span dir="ltr">C</span>, על כל המערך בבת אחת</td></tr>
+      </tbody>
+    </table>
+    <p>העבודה הכבדה רצה ב-<span dir="ltr">C</span> ולא בפייתון, ולכן מערכי <span dir="ltr">NumPy</span> מהירים בהרבה מרשימות.</p>
+<pre><code>import numpy as np
+li = [1, 2, 3, 4, 5]
+arr1 = np.array(li)
+print(li)          # [1, 2, 3, 4, 5]
+print(arr1)        # [1 2 3 4 5]
+type(arr1)         # &lt;class 'numpy.ndarray'&gt;
+repr(arr1)         # array([1, 2, 3, 4, 5])</code></pre>
+    <p>
+      <span dir="ltr">np.array()</span> היא פונקציה שמחזירה <span dir="ltr">ndarray</span>; היא לא שם המחלקה עצמה.
+      <span dir="ltr">print()</span> מציג את המערך עם רווחים ובלי פסיקים, וכך קל להבחין בינו לבין רשימה.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>, עמ׳ 2–5; <span dir="ltr">notebook-numpy.ipynb</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. ממדים: ndim ו-ndmin</h2>
+<pre><code>arr0 = np.array(17)                              # arr0.ndim -&gt; 0
+arr1 = np.array([1, 2, 3, 4, 5])                 # arr1.ndim -&gt; 1
+arr2 = np.array([[1, 2, 3], [4, 5, 6]])          # arr2.ndim -&gt; 2
+arr3 = np.array([[[1,2,3],[4,5,6]],
+                 [[1,2,3],[4,5,6]]])             # arr3.ndim -&gt; 3</code></pre>
+    <table>
+      <thead><tr><th>ממד</th><th>ממה בונים אותו</th><th>מה זה</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>מספר בודד</td><td>מערך של ערך אחד</td></tr>
+        <tr><td>1</td><td>רשימה של מספרים</td><td>וקטור</td></tr>
+        <tr><td>2</td><td>רשימה של רשימות</td><td>שורות ועמודות: מטריצה</td></tr>
+        <tr><td>3</td><td>רשימה של רשימות של רשימות</td><td>כאן: שתי מטריצות של <span dir="ltr">2×3</span></td></tr>
+      </tbody>
+    </table>
+    <p>
+      <span class="term" data-term="ndim"><span dir="ltr">ndim</span></span> הוא מספר הממדים. הארגומנט <span dir="ltr">ndmin</span> מוסיף ממדים בגודל 1 <strong>מבחוץ</strong>, עד שיש למערך לפחות המספר שביקשו:
+    </p>
+<pre><code>arr = np.array(arr3, ndmin=5)
+arr.ndim     # 5
+arr.shape    # (1, 1, 2, 2, 3)</code></pre>
+    <p>הנתונים לא השתנו: עדיין שתי מטריצות של <span dir="ltr">2×3</span>, רק עטופות בעוד שתי שכבות של גודל 1.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>, עמ׳ 6–10</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. אינדקס: מספר אחד לכל ממד, מופרדים בפסיקים</h2>
+    <h3>מערך חד-ממדי</h3>
+    <p>בדיוק כמו ברשימה: <span dir="ltr">arr1[0]</span> הוא 1, <span dir="ltr">arr1[-1]</span> הוא 5, וחיתוך <span dir="ltr">arr1[1:3]</span> מחזיר מערך <span dir="ltr">[2 3]</span> (האינדקס 3 לא נכלל). <span dir="ltr">arr1[1:1]</span> מחזיר מערך ריק, בלי שגיאה: אין כלום בין התחלה לסוף שווים.</p>
+    <h3>מערך דו-ממדי</h3>
+    <table>
+      <thead><tr><th></th><th>עמודה 0</th><th>עמודה 1</th><th>עמודה 2</th></tr></thead>
+      <tbody>
+        <tr><th>שורה 0</th><td>1</td><td>2</td><td>3</td></tr>
+        <tr><th>שורה 1</th><td>4</td><td>5</td><td>6</td></tr>
+      </tbody>
+    </table>
+<pre><code>arr2[0]          # [1 2 3]       one index picks a row
+arr2[1, 0]       # 4             [row, column]
+arr2[-1, 1]      # 5             -1 is the last row
+arr2[1:3]        # [[4 5 6]]     a slice never goes out of range
+arr2[0:3, 1:2]   # [[2]
+                 #  [5]]         all rows, only column 1, still 2-D</code></pre>
+    <p>
+      <span dir="ltr">arr2[1, 0]</span> נותן את אותה תוצאה כמו <span dir="ltr">arr2[1][0]</span>, אבל מהר יותר.
+      ב-<span dir="ltr">arr2[1:3]</span> קיימת רק שורה 1, ובכל זאת אין שגיאה: חיתוך אף פעם לא חורג מהגבולות.
+    </p>
+    <h3>מערך תלת-ממדי</h3>
+<pre><code>arr3[0]              # [[1 2 3]
+                     #  [4 5 6]]    the first index picks a matrix
+arr3[1, 0]           # [1 2 3]      matrix 1, row 0
+arr3[-1, 1, 0]       # 4            matrix, row, column
+arr3[1, 0:1, -1:]    # [[3]]        two slices keep two dimensions
+arr3[-1][1][0]       # 4            works, but builds a new array at every step</code></pre>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>, עמ׳ 11–26</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. מספר מוריד ממד, חיתוך שומר אותו</h2>
+    <p>השקף מבקש לחזות ארבע תוצאות על <span dir="ltr">arr2 = np.array([[1, 2, 3], [4, 5, 6]])</span>, ולשאול על כל אחת כמה ממדים יש לה:</p>
+<pre><code>arr2[0, -1]
+arr2[:, 0]
+arr2[1, 1:]
+arr2[-1]</code></pre>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong><span dir="ltr">arr2[0, -1]</span> → <span dir="ltr">3</span>.</strong> שורה 0, העמודה האחרונה. שני מספרים מורידים את שני הממדים: 0 ממדים, מספר בודד.</div>
+        <div class="reveal-step"><strong><span dir="ltr">arr2[:, 0]</span> → <span dir="ltr">[1 4]</span>.</strong> כל השורות, עמודה 0. החיתוך <span dir="ltr">:</span> שומר ממד אחד, והמספר 0 מוריד אחד: ממד 1, העמודה הראשונה.</div>
+        <div class="reveal-step"><strong><span dir="ltr">arr2[1, 1:]</span> → <span dir="ltr">[5 6]</span>.</strong> שורה 1 היא מספר, <span dir="ltr">1:</span> הוא חיתוך: נשאר ממד אחד, עמודות 1 ו-2.</div>
+        <div class="reveal-step"><strong><span dir="ltr">arr2[-1]</span> → <span dir="ltr">[4 5 6]</span>.</strong> אינדקס אחד, השורה האחרונה. ממד 1.</div>
+      </div>
+    </div>
+    <aside class="callout callout-key">
+      <p>הכלל: כל <strong>מספר</strong> באינדקס מוריד את הממד שלו, וכל <strong>חיתוך</strong> (גם חיתוך שיש בו ערך אחד בלבד) שומר אותו. מספר הממדים של התוצאה הוא מספר הממדים של המערך פחות מספר המספרים באינדקס.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>, עמ׳ 27–31</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. כמה יותר מהר?</h2>
+    <p>השקף מודד עם <span dir="ltr">%%timeit</span>, שמריץ תא פעמים רבות ומדווח את הממוצע:</p>
+    <table>
+      <thead><tr><th>מה מודדים</th><th>הדרך האיטית</th><th>הדרך של <span dir="ltr">NumPy</span></th><th>פי כמה</th></tr></thead>
+      <tbody>
+        <tr><td>אינדקס בתלת-ממד</td><td dir="ltr">arr3[-1][1][0] · 585 ns</td><td dir="ltr">arr3[-1, 1, 0] · 151 ns</td><td>בערך פי 4</td></tr>
+        <tr><td>ריבוע של 1000 מספרים</td><td dir="ltr">[i**2 for i in range(1000)] · 71.7 µs</td><td dir="ltr">np.arange(1000)**2 · 6.73 µs</td><td>בערך פי 10</td></tr>
+      </tbody>
+    </table>
+    <p>
+      בשורה הראשונה, כל זוג סוגריים <span dir="ltr">[ ]</span> בונה מערך חדש בדרך, ואילו אינדקס עם פסיקים הולך ישר לאיבר.
+      בשורה השנייה, <span dir="ltr">**2</span> על מערך שלם רץ ב-<span dir="ltr">C</span>, בלי לולאה של פייתון. זה מה שנקרא חשבון <span class="term" data-term="vectorized">וקטורי</span> (<span dir="ltr">vectorized</span>).
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>, עמ׳ 32</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. מעבר על האיברים: for, nditer ו-ndenumerate</h2>
+<pre><code>iterarray = np.array([[[1, 2, 3], [4, 5, 6]],
+                      [[7, 8, 9], [10, 11, 12]]])
+for x in iterarray:
+    print(x)          # each x is a whole 2x3 matrix (two passes)</code></pre>
+    <p>
+      לולאת <span dir="ltr">for</span> רגילה עוברת רק על הממד <strong>הראשון</strong>. כדי להגיע למספרים בודדים צריך לולאה לכל ממד: שלושה ממדים, שלוש לולאות מקוננות.
+    </p>
+<pre><code>for x in np.nditer(iterarray):
+    print(x)          # 1 2 3 ... 12, one loop
+
+for i, x in np.ndenumerate(iterarray):
+    print(i, x)       # (0, 0, 0) 1   (0, 0, 1) 2 ... (1, 1, 1) 11 ...</code></pre>
+    <ul>
+      <li><span class="term" data-term="nditer"><span dir="ltr">np.nditer</span></span> עובר על כל איבר, לא משנה כמה ממדים יש. לולאה אחת.</li>
+      <li><span class="term" data-term="ndenumerate"><span dir="ltr">np.ndenumerate</span></span> נותן גם את המיקום: (מטריצה, שורה, עמודה). <span dir="ltr">(1, 1, 1)</span> הוא מטריצה 1, שורה 1, עמודה 1, ושם יושב 11.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>, עמ׳ 33–38</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. מערך אפשר לשנות, אבל לא את הטיפוס ולא את הצורה</h2>
+<pre><code>n_array = np.array(((1, 2, 3), (4, 5, 6)))
+n_array[0, 1] = 100             # [[  1 100   3]
+                                #  [  4   5   6]]
+n_array[1] = np.array([7, 8, 9])  # a whole row, same length
+n_array[0] = "hello"
+# ValueError: invalid literal for int() with base 10: 'hello'
+n_array[1] = np.array([7, 8, 9, 10])
+# ValueError: could not broadcast input array from shape (4,) into shape (3,)</code></pre>
+    <p>
+      מערך הוא <strong>mutable</strong>: מותר להחליף איבר במקומו, ואפילו שורה שלמה בשורה באותו אורך.
+      אבל המערך הזה מחזיק רק <span dir="ltr">int</span>, ולכן מחרוזת לא נכנסת; ושורה של 3 לא יכולה לקבל 4 ערכים.
+    </p>
+    <aside class="callout callout-warn">
+      <p>הטיפוס והצורה נקבעים כשהמערך נוצר. שינוי איבר לא יכול לשנות אותם, ולכן שתי ההשמות האחרונות נכשלות עם <span dir="ltr">ValueError</span>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>, עמ׳ 39–43</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
+    <p>בשאלות 1 עד 4: <span dir="ltr">m = np.array([[10, 20, 30, 40], [50, 60, 70, 80], [90, 100, 110, 120]])</span>, שלוש שורות וארבע עמודות.</p>
+
+    <div class="quiz">
+      <p class="quiz-q">מה מחזיר <span dir="ltr">m[1, 2]</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה האיבר בשורה 2 ועמודה 1. הסדר הוא [שורה, עמודה]: המספר הראשון בוחר שורה.">100</button></li>
+        <li><button data-correct="true" data-feedback="נכון. שורה 1 היא [50 60 70 80], ועמודה 2 בה היא 70. הספירה מתחילה מ-0 בשני הממדים.">70</button></li>
+        <li><button data-feedback="20 הוא שורה 0, עמודה 1. הספירה מתחילה מ-0, אז שורה 1 היא השורה השנייה.">20</button></li>
+        <li><button data-feedback="אינדקס עם פסיק הוא הדרך המומלצת בשקף, לא שגיאה: [row, column].">שגיאה: צריך לכתוב m[1][2]</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה מחזיר <span dir="ltr">m[:, 1]</span>, וכמה ממדים יש לתוצאה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זו שורה 1. החיתוך : במקום הראשון אומר כל השורות, ו-1 במקום השני בוחר עמודה.">[50 60 70 80], ממד 1</button></li>
+        <li><button data-correct="true" data-feedback="נכון. כל השורות, עמודה 1: 20, 60, 100. המספר 1 מוריד את ממד העמודות, והחיתוך : שומר את ממד השורות, אז נשאר ממד אחד.">[ 20  60 100], ממד 1</button></li>
+        <li><button data-feedback="הערכים נכונים, אבל המספר 1 מוריד ממד. תוצאה דו-ממדית הייתה יוצאת רק מחיתוך בשני המקומות, למשל m[:, 1:2].">[[20] [60] [100]], שני ממדים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה ה-<span dir="ltr">shape</span> של <span dir="ltr">m[0:2, 3:]</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה היה נכון אם שני האינדקסים היו מספרים. כאן שניהם חיתוכים, וחיתוך שומר את הממד שלו גם כשיש בו ערך אחד.">(2,)</button></li>
+        <li><button data-correct="true" data-feedback="נכון. 0:2 נותן שתי שורות, 3: נותן עמודה אחת (העמודה האחרונה), ושני החיתוכים שומרים שני ממדים: [[40] [80]]. כמו arr3[1, 0:1, -1:] שנתן [[3]].">(2, 1)</button></li>
+        <li><button data-feedback="3: מתחיל בעמודה 3 ולוקח עד הסוף, ויש רק ארבע עמודות (0 עד 3), אז זו עמודה אחת בלבד.">(2, 3)</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">כותבים <span dir="ltr">m[1] = np.array([1, 2, 3])</span>. מה קורה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="NumPy לא משנה צורה של מערך קיים בהשמה. שורה של m יש בה ארבעה מקומות.">שורה 1 הופכת לשלושה איברים, והמערך כבר לא מלבני</button></li>
+        <li><button data-feedback="NumPy לא ממלאת חסר בעצמה: זה בדיוק המקרה של השקף, רק הפוך (3 במקום 4 לתוך 3).">שלושת המספרים נכנסים, והמקום הרביעי נשאר 80</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הצורה נקבעת כשהמערך נוצר. שורה של 4 לא יכולה לקבל 3 ערכים, כמו שבשקף שורה של 3 לא קיבלה 4: ValueError.">ValueError, כי הצורה לא יכולה להשתנות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">יש מערך בצורה <span dir="ltr">(2, 3, 4)</span>. כמה ממדים יש ל-<span dir="ltr">c[:, 0]</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="רק המספר 0 מוריד ממד. החיתוך : שומר את הממד הראשון, והממד השלישי, שלא הוזכר בכלל, נשאר כולו.">1</button></li>
+        <li><button data-correct="true" data-feedback="נכון. שלושה ממדים, מספר אחד באינדקס: 3 פחות 1 הוא 2. התוצאה בצורה (2, 4): מכל מטריצה, שורה 0.">2</button></li>
+        <li><button data-feedback="אינדקס עם מספר תמיד מוריד ממד. רק אם כל המיקומים היו חיתוכים, היו נשארים שלושה.">3</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">על <span dir="ltr">iterarray</span> מהבלוק השישי (צורה <span dir="ltr">(2, 2, 3)</span>) מריצים <span dir="ltr">for x in iterarray: print(x.shape)</span>. מה מודפס?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="כך היה עם np.nditer, שעובר על כל המספרים. for רגיל עובר רק על הממד הראשון.">שתים-עשרה פעמים ()</button></li>
+        <li><button data-correct="true" data-feedback="נכון. for רגיל עובר על הממד הראשון בלבד: שני מעברים, ובכל אחד x הוא מטריצה שלמה של 2×3.">פעמיים (2, 3)</button></li>
+        <li><button data-feedback="(3,) היה יוצא בלולאה הפנימית השנייה (for y in x). הלולאה החיצונית מקבלת מטריצות שלמות.">ארבע פעמים (3,)</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צריך לעבור על כל המספרים במערך תלת-ממדי ולדעת גם איפה כל אחד יושב. מה מתאים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="nditer נותן את כל האיברים בלולאה אחת, אבל לא את המיקום שלהם.">for x in np.nditer(arr)</button></li>
+        <li><button data-correct="true" data-feedback="נכון. np.ndenumerate נותן זוגות של (מיקום, ערך), כמו (1, 1, 1) 11 בשקף, בלולאה אחת לכל מספר ממדים.">for i, x in np.ndenumerate(arr)</button></li>
+        <li><button data-feedback="for רגיל עובר רק על הממד הראשון, ומקבל מטריצות שלמות, לא מספרים.">for x in arr</button></li>
+      </ul>
+    </div>
+
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

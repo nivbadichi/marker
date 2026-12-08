@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קבוצות ומילונים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="13-sets-and-dicts">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: לחפש לפי ערך, לא לפי מקום</h2>
+    <p>
+      ברשימה ובטאפל מגיעים לאיבר לפי המקום שלו, האינדקס. שני המכלים בפרק הזה עובדים אחרת:
+    </p>
+    <ul>
+      <li><span class="term" data-term="set">קבוצה</span> (<span dir="ltr">set</span>): אוסף <strong>בלי סדר ובלי כפילויות</strong>. כל ערך נמצא בה לכל היותר פעם אחת, ואין לה אינדקסים.</li>
+      <li><span class="term" data-term="dict">מילון</span> (<span dir="ltr">dict</span>): זוגות של <strong>מפתח וערך</strong>. מחפשים לפי המפתח ומקבלים את הערך.</li>
+    </ul>
+    <p>
+      לשניהם אותה דרישה ממה שנכנס אליהם (איבר בקבוצה, מפתח במילון): הוא חייב להיות <span class="term" data-term="hashable">hashable</span>, כלומר כזה שלא יכול להשתנות אחרי שנוסף.
+      הפרק מסביר למה, ומה זה אומר בפועל.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 69, 85, 105</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. בקבוצה, כפילויות נעלמות</h2>
+<pre><code>set2 = set((1,2,2,3,3,3,"asd"))   # {1, 2, 3, 'asd'}</code></pre>
+    <p>
+      מתחילים מטאפל עם חזרות. ערך יכול להיות בקבוצה רק פעם אחת, ולכן ה-2 הנוסף וה-3 הנוספים נזרקים.
+      קבוצות מודפסות עם סוגריים מסולסלים. קבוצה ריקה מודפסת כ-<span dir="ltr">set()</span>, כי <span dir="ltr">{}</span> פירושו מילון ריק.
+    </p>
+    <h3>אין סדר, אין אינדקס</h3>
+<pre><code>set([100, 300, 300, 700])   # {700, 100, 300}
+set4 = set("hello world")   # 8 different characters, space included
+len(set4)                   # 8
+'l' in set4                 # True
+set4[0]                     # TypeError: 'set' object is not subscriptable</code></pre>
+    <p>
+      קבוצה שומרת את האיברים לפי ה-<span dir="ltr">hash</span> שלהם, לא לפי מקום. הסדר בהדפסה יכול להשתנות בין הרצות,
+      ולכן אי אפשר לבקש "האיבר הראשון". מה שאפשר לשאול הוא אם ערך נמצא בה: <span dir="ltr">in</span>.
+    </p>
+    <aside class="callout callout-warn">
+      <p>לא סומכים על הסדר שבו קבוצה מודפסת. אותה קבוצה יכולה להיראות אחרת בהרצה הבאה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 70–73</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. להוסיף לקבוצה: add, update ו-union</h2>
+<pre><code>set5 = set("There is no cow level")   # 13 elements
+set5.add("diablo")                    # 14 elements
+set5.add("diablo")                    # still 14
+set5.update(range(10))                # 24 elements
+set6 = set5.union(range(100,200,10))  # set6: 34, set5: 24
+set6.add([1,2,3])                     # TypeError: unhashable type: 'list'</code></pre>
+    <ul>
+      <li>13 תווים שונים, כולל הרווח. <span dir="ltr">T</span> ו-<span dir="ltr">t</span> שונים.</li>
+      <li><span dir="ltr">add(item)</span> מכניס איבר <strong>אחד</strong>. המחרוזת נכנסת שלמה, לא אות אחרי אות. הוספה שנייה של אותו ערך לא משנה כלום: אין שגיאה ואין כפילות.</li>
+      <li><span dir="ltr">update(iterable)</span> מוסיף כל איבר של האוסף: 0 עד 9, עשרה איברים חדשים.</li>
+      <li><span dir="ltr">union()</span> כמו <span dir="ltr">update</span>, אבל מחזיר קבוצה <strong>חדשה</strong> ומשאיר את <span dir="ltr">set5</span> כמו שהייתה.</li>
+      <li>רשימה לא יכולה להיכנס לקבוצה: היא יכולה להשתנות אחרי שנוספה, ולכן אין לה <span dir="ltr">hash</span> קבוע.</li>
+    </ul>
+    <aside class="callout callout-key">
+      <p>זה אותו ההבדל כמו ברשימות: <span dir="ltr">add</span> הוא כמו <span dir="ltr">append</span> (איבר אחד), ו-<span dir="ltr">update</span> הוא כמו <span dir="ltr">extend</span> (כל האיברים של מה שקיבל).</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 74–79</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. גם קבוצות משותפות</h2>
+<pre><code>set8 = set([1,3,5,7,9])
+set9 = set8          # no copy: two names, one set
+set8.discard(3)      # set8 is {1, 5, 7, 9}
+set8.pop()           # removes and returns some element (here 1)
+print(set9)          # {5, 7, 9}
+set9.clear()
+print(set8)          # set()
+set8.discard(7)      # nothing happens
+set8.remove(7)       # KeyError: 7</code></pre>
+    <ul>
+      <li><span dir="ltr">set9 = set8</span> לא מעתיקה. שני השמות מצביעים על אותה קבוצה, בדיוק כמו ברשימות.</li>
+      <li><span dir="ltr">pop()</span> מוציא <strong>איבר כלשהו</strong> ומחזיר אותו. בשקף יצא 1, אבל אין סדר, ולכן אין "האחרון".</li>
+      <li><span dir="ltr">clear()</span> דרך <span dir="ltr">set9</span> מרוקן גם את <span dir="ltr">set8</span>.</li>
+      <li><span dir="ltr">discard</span> מתעלם מערך שלא קיים; <span dir="ltr">remove</span> זורק <span dir="ltr">KeyError</span>. כך גם <span dir="ltr">pop()</span> על קבוצה ריקה.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 80–84</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. מילון: זוגות של מפתח וערך</h2>
+<pre><code>ascii_codes = {"a":97, "b":98, "c":99, "d":100, "A":65, "B":66, "C":67, "D":68}
+dict(e=101, f=102, E=69, F=71)   # {'e': 101, 'f': 102, 'E': 69, 'F': 71}</code></pre>
+    <p>כל מפתח ממופה לערך. המפתחות ייחודיים; הערכים יכולים להיות כל דבר.</p>
+    <h3>סוגריים מסולסלים: מילון או קבוצה?</h3>
+    <table>
+      <thead><tr><th>הקוד</th><th>הטיפוס</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">type({})</td><td dir="ltr">&lt;class 'dict'&gt;</td></tr>
+        <tr><td dir="ltr">type(set())</td><td dir="ltr">&lt;class 'set'&gt;</td></tr>
+        <tr><td dir="ltr">type({"a": 97, "b": 98})</td><td dir="ltr">&lt;class 'dict'&gt;</td></tr>
+        <tr><td dir="ltr">type({"a", 97, "b", 98})</td><td dir="ltr">&lt;class 'set'&gt;</td></tr>
+      </tbody>
+    </table>
+    <p>נקודתיים הופכות את זה למילון. בלי נקודתיים, קבוצה. <span dir="ltr">{}</span> ריק הוא תמיד מילון, ולכן קבוצה ריקה מודפסת כ-<span dir="ltr">set()</span>.</p>
+    <h3>מה יכול להיות מפתח?</h3>
+    <table>
+      <thead><tr><th>הקוד</th><th>מה זה</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">{97:"a", 98:"b", 65:"A"}</td><td>מפתחות <span dir="ltr">int</span></td></tr>
+        <tr><td dir="ltr">{91.8:"galgalatz", 96.6:"galatz"}</td><td>מפתחות <span dir="ltr">float</span></td></tr>
+        <tr><td dir="ltr">{'Fruits': ['Apple','Banana','Orange'], ...}</td><td>ערכים שהם רשימות: מותר</td></tr>
+        <tr><td dir="ltr">{['Apple','Banana']: 'Fruits'}</td><td><span dir="ltr">TypeError: unhashable type: 'list'</span></td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>מפתחות חייבים להיות <span dir="ltr">hashable</span>: מספרים, מחרוזות, טאפלים. רשימה יכולה להיות ערך, אף פעם לא מפתח.</p>
+    </aside>
+    <h3>אותו מפתח פעמיים</h3>
+<pre><code>numbers = {10:"ten", 100:"one hundred", 1500:"one thousand five hundred",
+           2000:"two thousand", 1500:"fifteen hundred"}
+# {10: 'ten', 100: 'one hundred', 1500: 'fifteen hundred', 2000: 'two thousand'}</code></pre>
+    <p>פייתון קוראת את הזוגות משמאל לימין. המפתח 1500 מקבל קודם את הערך הראשון, וכשהוא מופיע שוב הערך החדש מחליף את הישן. אין שגיאה, ועדיין ארבעה מפתחות.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 86–90</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. לחפש ערך: [ ] מול get</h2>
+<pre><code>ascii_codes["B"]       # 66
+ascii_codes["G"]       # KeyError: 'G'
+ascii_codes.get("G")   # None
+ascii_codes.get("b")   # 98</code></pre>
+    <p>
+      <span dir="ltr">[key]</span> במקום <span dir="ltr">[index]</span>: המפתח מוביל לערך שלו. מפתח שלא קיים זורק <span dir="ltr">KeyError</span>.
+      <span class="term" data-term="dict-get"><span dir="ltr">get(key)</span></span> מחזיר <span dir="ltr">None</span> למפתח חסר במקום לקרוס, ולמפתח קיים הוא עובד בדיוק כמו <span dir="ltr">[ ]</span>.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 91–94</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. לשנות מילון</h2>
+<pre><code>stations_copy = dict(stations)                # 4 pairs
+stations_copy[104.8] = 'reshet aleph'         # 5 pairs
+stations_copy.pop(91.8)                       # 'galgalatz'
+stations_copy.popitem()                       # (104.8, 'reshet aleph')
+print(stations)                               # 4 pairs, 91.8 still there</code></pre>
+    <ul>
+      <li><span dir="ltr">dict(x)</span> יוצר עותק. שינויים ב-<span dir="ltr">stations_copy</span> לא נוגעים ב-<span dir="ltr">stations</span>.</li>
+      <li>השמה למפתח חדש מוסיפה זוג. השמה למפתח קיים מחליפה את הערך שלו.</li>
+      <li><span dir="ltr">pop(key)</span> מוחק את הזוג ומחזיר את הערך. מפתח חסר זורק <span dir="ltr">KeyError</span>.</li>
+      <li><span dir="ltr">popitem()</span> מוחק את הזוג <strong>שנוסף אחרון</strong> ומחזיר אותו כטאפל.</li>
+    </ul>
+    <p>בסוף, המילון המקורי לא השתנה בכלל: לעותק היו זוגות משלו.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 95–99</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. לולאה על מילון</h2>
+<pre><code>for k in reverse_ascii:
+    print(k)             # 97 98 99 100 65 66 67 68
+
+reverse_ascii.values()   # dict_values(['a', 'b', 'c', 'd', 'A', 'B', 'C', 'D'])
+
+for k,v in reverse_ascii.items():
+    print(k, v)          # 97 a / 98 b / ... / 68 D</code></pre>
+    <ul>
+      <li>לולאה על מילון נותנת את <strong>המפתחות</strong>.</li>
+      <li><span dir="ltr">values()</span> נותן רק את הערכים; <span dir="ltr">keys()</span> ו-<span dir="ltr">items()</span> עובדים באותה דרך.</li>
+      <li><span dir="ltr">items()</span> נותן טאפלים של <span dir="ltr">(key, value)</span>, ופורקים אותם ישר ל-<span dir="ltr">k, v</span>.</li>
+      <li>הזוגות יוצאים בסדר שבו נוספו.</li>
+    </ul>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">נסו: מה ידפיס for k in {"x": 1, "y": 2}: print(k)?</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step">לולאה ישירה על מילון עוברת על המפתחות, לא על הערכים ולא על הזוגות.</div>
+        <div class="reveal-step">לכן מודפס <span dir="ltr">x</span> ואז <span dir="ltr">y</span>, בסדר ההכנסה. כדי לקבל גם את הערכים, עוברים על <span dir="ltr">items()</span>.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 100–104</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">מה מחזיר <span dir="ltr">len(set("banana"))</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="6 הוא אורך המחרוזת. בקבוצה כל תו נשמר רק פעם אחת.">6</button></li>
+        <li><button data-correct="true" data-feedback="נכון. התווים השונים הם b, a ו-n בלבד; החזרות של a ושל n נזרקות, כמו ה-3 הנוספים ב-set2 בשקף.">3</button></li>
+        <li><button data-feedback="set() על מחרוזת מפרק אותה לתווים, כמו set(&quot;hello world&quot;) בשקף. היא לא נכנסת כאיבר אחד.">1</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">אחרי <span dir="ltr">s = {1, 2}</span>, מה יהיה <span dir="ltr">len(s)</span> אחרי <span dir="ltr">s.add((3, 4))</span>, ומה אחרי <span dir="ltr">s.update((3, 4))</span> (כל אחד מההתחלה)?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. add מכניס את הטאפל כאיבר אחד (טאפל הוא hashable), ו-update מכניס את 3 ואת 4 בנפרד.">3 ו-4</button></li>
+        <li><button data-feedback="add תמיד מוסיף איבר אחד, גם כשהוא מקבל אוסף. כמו add(&quot;diablo&quot;) בשקף, שהכניס את המחרוזת שלמה.">4 ו-4</button></li>
+        <li><button data-feedback="טאפל הוא hashable, ולכן מותר להכניס אותו לקבוצה. השגיאה בשקף הייתה עם רשימה, שיכולה להשתנות.">TypeError ו-4</button></li>
+        <li><button data-feedback="ההפך: update הוא זה שמפרק את האוסף לאיברים.">4 ו-3</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">איזה מהמילונים האלה ייכשל ב-<span dir="ltr">TypeError</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="טאפל לא יכול להשתנות, ולכן הוא hashable ויכול להיות מפתח.">{(1, 2): "point"}</button></li>
+        <li><button data-feedback="רשימה כערך מותרת, כמו 'Fruits': ['Apple', ...] בשקף. ההגבלה היא רק על מפתחות.">{"days": ["sun", "mon"]}</button></li>
+        <li><button data-correct="true" data-feedback="נכון. רשימה יכולה להשתנות אחרי שנוספה, ולכן אין לה hash קבוע ואי אפשר להשתמש בה כמפתח: unhashable type: 'list'.">{["sun", "mon"]: "days"}</button></li>
+        <li><button data-feedback="float הוא מפתח תקין, כמו 91.8 ו-96.6 במילון התחנות בשקף.">{91.8: "radio"}</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה יהיה <span dir="ltr">len(d)</span> אחרי הקוד?</p>
+<pre><code>d = {"a": 1, "b": 2}
+e = d
+e["c"] = 3</code></pre>
+      <ul class="quiz-opts">
+        <li><button data-feedback="e = d לא מעתיקה את המילון. ההוספה דרך e היא הוספה לאותו מילון.">2</button></li>
+        <li><button data-correct="true" data-feedback="נכון. e הוא שם שני לאותו מילון, כמו set9 = set8 בשקף, ולכן d רואה את הזוג החדש. עותק אמיתי נבנה עם dict(d).">3</button></li>
+        <li><button data-feedback="השמה למפתח חדש מוסיפה זוג; היא לא מחליפה את המילון כולו.">1</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ב-<span dir="ltr">inventory</span> אין המפתח <span dir="ltr">"ink"</span>. התוכנית צריכה להמשיך לרוץ גם כשהמפתח חסר. מה מתאים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="[ ] על מפתח חסר זורק KeyError ועוצר את התוכנית, כמו ascii_codes[&quot;G&quot;] בשקף.">inventory["ink"]</button></li>
+        <li><button data-correct="true" data-feedback="נכון. get מחזיר None כשהמפתח חסר במקום לקרוס, ואפשר לבדוק את זה אחר כך עם is None.">inventory.get("ink")</button></li>
+        <li><button data-feedback="pop על מפתח חסר זורק KeyError, וגם כשהמפתח קיים הוא מוחק אותו מהמילון.">inventory.pop("ink")</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה ייראה המילון אחרי <span dir="ltr">d = {"x": 1, "y": 2}</span>, ואז <span dir="ltr">d["x"] = 10</span> ו-<span dir="ltr">d["z"] = 3</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. השמה למפתח קיים (x) מחליפה את הערך, והשמה למפתח חדש (z) מוסיפה זוג.">{'x': 10, 'y': 2, 'z': 3}</button></li>
+        <li><button data-feedback="מפתחות ייחודיים: x לא יכול להופיע פעמיים. ההשמה השנייה מחליפה את הערך, כמו 1500 בשקף.">{'x': 1, 'y': 2, 'x': 10, 'z': 3}</button></li>
+        <li><button data-feedback="השמה למפתח חדש לא זורקת שגיאה; היא מוסיפה זוג. KeyError מגיע רק בקריאה של מפתח חסר.">KeyError, כי z לא קיים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">רוצים להדפיס כל מפתח ליד הערך שלו מתוך <span dir="ltr">prices</span>. איזו לולאה עושה את זה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="לולאה ישירה על מילון נותנת רק מפתחות, לא זוגות. הערכים לא מגיעים ללולאה בכלל.">for k, v in prices: print(k, v)</button></li>
+        <li><button data-correct="true" data-feedback="נכון. items() נותן טאפלים של (key, value), ופורקים כל אחד ל-k ו-v, כמו בשקף על reverse_ascii.">for k, v in prices.items(): print(k, v)</button></li>
+        <li><button data-feedback="values() נותן רק את הערכים, בלי המפתחות.">for v in prices.values(): print(v)</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">איזה טיפוס הוא <span dir="ltr">empty</span> אחרי <span dir="ltr">empty = {}</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="סוגריים מסולסלים ריקים הם תמיד מילון. קבוצה ריקה נוצרת רק עם set().">set</button></li>
+        <li><button data-correct="true" data-feedback="נכון. {} ריק הוא מילון, ולכן קבוצה ריקה נכתבת ומודפסת כ-set().">dict</button></li>
+        <li><button data-feedback="אין כאן שום סוגריים מרובעים; רשימה ריקה היא [].">list</button></li>
+      </ul>
+    </div>
+
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

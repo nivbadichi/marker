@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ניתוח, נתונים מטעים וסוף החיים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="03-analysis-and-end-of-life">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: מסתכלים, שואלים, ובסוף מחליטים מה לשמור</h2>
+    <p>
+      אחרי שהנתונים נקיים מגיע שלב הניתוח (<span dir="ltr">Analyze</span>): קודם מסתכלים עליהם בגרפים, ואז שואלים שאלות עסקיות ועונים עליהן בסיווג או בקיבוץ.
+      בדרך ההרצאה מזהירה מנתונים מטעים, ובסוף מגיעים לשני השלבים האחרונים של המחזור: ארכיון (<span dir="ltr">Archive</span>) והשמדה (<span dir="ltr">Destroy</span>).
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01.pdf</span>, עמ׳ 49–66</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. ה-"Hello World" של הנתונים: פרחי האיריס</h2>
+    <p>
+      המאגר שההרצאה מציגה כ-"<span dir="ltr">Hello World</span> של הנתונים" הוא מאגר האיריס (<span dir="ltr">Iris</span>), שאפשר להוריד ממאגר <span dir="ltr">UCI Machine Learning Repository</span>.
+    </p>
+    <ul>
+      <li><strong>3 סוגי פרחים</strong>, והם המחלקות (<span dir="ltr">classes</span>): <span dir="ltr">Setosa</span>, <span dir="ltr">Virginica</span>, <span dir="ltr">Versicolour</span>.</li>
+      <li><strong>4 תכונות</strong> שאינן המחלקה: רוחב ואורך של עלה הגביע (<span dir="ltr">Sepal</span>), ורוחב ואורך של עלה הכותרת (<span dir="ltr">Petal</span>).</li>
+    </ul>
+    <p>זה בדיוק המבנה שפרויקט הגמר דורש, בקטן: תכונות, ותכונת מחלקה אחת.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01.pdf</span>, עמ׳ 49</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. שלושה גרפים להסתכל בהם על הנתונים</h2>
+    <table>
+      <thead><tr><th>גרף</th><th>למה משמש, לפי השקף</th></tr></thead>
+      <tbody>
+        <tr><td><span class="term" data-term="histogram">היסטוגרמה</span> (<span dir="ltr">Histogram</span>)</td><td>מראה את ההתפלגות של הערכים. כל עמודה (<span dir="ltr">bin</span>) מראה כמה ערכים נפלו בה. הצורה מושפעת ממספר העמודות: בשקף אותם נתונים מצוירים עם 10 ועם 20 עמודות, ונראים שונה.</td></tr>
+        <tr><td><span class="term" data-term="box-plot">תרשים קופסה</span> (<span dir="ltr">Box plot</span>)</td><td>מציג אחוזונים (<span dir="ltr">percentiles</span>). האחוזונים הנפוצים: 10, 25, 50, 75 ו-90.</td></tr>
+        <tr><td>תרשים פיזור (<span dir="ltr">Scatter plot</span>)</td><td>כל נקודה היא שורה בנתונים, ושתי תכונות קובעות את מיקומה.</td></tr>
+      </tbody>
+    </table>
+    <p>
+      אחוזון 25 הוא הערך שרבע מהערכים נמצאים מתחתיו; אחוזון 50 הוא האמצע.
+      השקף "<span dir="ltr">Importance of Visualization</span>" חותם את החלק הזה: לפני שמחשבים משהו, מסתכלים.
+    </p>
+    <aside class="callout callout-warn">
+      <p>היסטוגרמה אחת לא מספרת את כל הסיפור. אותם נתונים בדיוק יכולים להיראות שונה עם מספר עמודות אחר, ולכן כדאי לנסות יותר ממספר אחד.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01.pdf</span>, עמ׳ 50–53</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. סיווג וקיבוץ: "תקנה את זה?"</h2>
+    <p>ההרצאה מציגה שלוש משימות ניתוח, כל אחת עם שאלה עסקית:</p>
+    <h3><span class="term" data-term="classification">סיווג</span> בינארי (<span dir="ltr">Binary classification</span>)</h3>
+    <p>השאלה העסקית: <strong>האם שווה להראות לך פרסומת?</strong></p>
+    <ol>
+      <li>אוספים מידע דמוגרפי, על אורח החיים ועל הקשר עם החברה: מקצוע, מיקום, הרגלי גלישה, הרגלי קנייה, ותכונת המחלקה: לחץ על הפרסומת או דילג (<span dir="ltr">{clicked, passed}</span>).</li>
+      <li>מאמנים את המסווג על הנתונים שנאספו.</li>
+      <li>חוזים על לקוח חדש.</li>
+    </ol>
+    <h3>סיווג מרובה מחלקות (<span dir="ltr">Multi classification</span>)</h3>
+    <p>אותו רעיון, אבל לתכונת המחלקה יש יותר משני ערכים, כמו שלושת סוגי האיריס.</p>
+    <h3><span class="term" data-term="clustering">קיבוץ</span> (<span dir="ltr">Clustering</span>)</h3>
+    <p>השאלה העסקית: <strong>אילו מוצרים לפרסם לך?</strong></p>
+    <ol>
+      <li>אוספים את אותו מידע (מקצוע, מיקום, הרגלי גלישה וקנייה), אבל <strong>בלי</strong> תכונת מחלקה.</li>
+      <li>מוצאים קבוצות של לקוחות דומים.</li>
+      <li>מודדים את איכות הקיבוץ: משווים את דפוסי הקנייה של לקוחות באותה קבוצה לדפוסי הקנייה של לקוחות מקבוצות שונות.</li>
+    </ol>
+    <aside class="callout callout-key">
+      <p>ההבדל בין המשימות הוא תכונת המחלקה. בסיווג היא קיימת בנתונים שנאספו, והמסווג לומד לחזות אותה. בקיבוץ אין אותה, והקבוצות נמצאות מתוך הדמיון בין הלקוחות.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01.pdf</span>, עמ׳ 56–60</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. זהירות, נתונים מטעים: הפרדוקס של סימפסון</h2>
+    <p>השקף מציג מועמדים לשני בתי ספר. קודם כל המועמדים יחד:</p>
+    <table>
+      <thead><tr><th>כל המועמדים</th><th>התקבלו</th><th>לא התקבלו</th><th>סה״כ</th><th>שיעור קבלה</th></tr></thead>
+      <tbody>
+        <tr><td>גברים</td><td>198</td><td>162</td><td>360</td><td>55%</td></tr>
+        <tr><td>נשים</td><td>88</td><td>112</td><td>200</td><td>44%</td></tr>
+      </tbody>
+    </table>
+    <p>במבט הזה גברים מתקבלים יותר. עכשיו אותם מועמדים, לפי בית הספר:</p>
+    <table>
+      <thead><tr><th>בית הספר</th><th>גברים</th><th>נשים</th></tr></thead>
+      <tbody>
+        <tr><td>מנהל עסקים</td><td><span dir="ltr">18/120 = 15%</span></td><td><span dir="ltr">24/120 = 20%</span></td></tr>
+        <tr><td>אמנות</td><td><span dir="ltr">180/240 = 75%</span></td><td><span dir="ltr">64/80 = 80%</span></td></tr>
+      </tbody>
+    </table>
+    <p>בכל אחד מבתי הספר נשים מתקבלות <strong>יותר</strong>, ובסך הכול <strong>פחות</strong>. זה <span class="term" data-term="simpsons-paradox">הפרדוקס של סימפסון</span>.</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת ההסבר">איך זה ייתכן?</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>לאן הגישו:</strong> 120 מתוך 200 הנשים (60%) הגישו למנהל עסקים, שם שיעור הקבלה נמוך לכולם (15%–20%). רק 120 מתוך 360 הגברים (שליש) הגישו לשם.</div>
+        <div class="reveal-step"><strong>בית הספר הקל:</strong> 240 מהגברים הגישו לאמנות, שם מתקבלים 75%–80%. רוב ההצלחות של הגברים (180 מתוך 198) באות משם.</div>
+        <div class="reveal-step"><strong>המסקנה:</strong> הפער בסך הכול נובע מ<em>איפה</em> כל קבוצה הגישה, לא מיחס שונה בתוך בית ספר. סיכום של כל הנתונים יחד הסתיר את המשתנה הזה.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01.pdf</span>, עמ׳ 61–63</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. סוף החיים: ארכיון או השמדה</h2>
+    <p>בסוף המחזור יש שתי אפשרויות: <strong>לשמור, אבל באחסון זול ואיטי</strong> (ארכיון), או <strong>למחוק את מה שאף אחד כבר לא צריך</strong> (השמדה).</p>
+    <h3>ארכיון: אחסון חם ואחסון קר</h3>
+    <table>
+      <thead><tr><th></th><th>אחסון חם (<span dir="ltr">Hot storage</span>)</th><th><span class="term" data-term="cold-storage">אחסון קר</span> (<span dir="ltr">Cold storage</span>)</th></tr></thead>
+      <tbody>
+        <tr><td>הדוגמה בשקף</td><td>ההגשות של הסמסטר הזה</td><td>יומני הגשות משנים קודמות</td></tr>
+        <tr><td>תכונות</td><td>מהיר, יקר, בשימוש יומיומי</td><td>איטי, זול, נפתח לעתים רחוקות</td></tr>
+      </tbody>
+    </table>
+    <p>אחרי שנה הנתונים עוברים מהחם לקר. נתונים שמשתמשים בהם מעט עוברים לאחסון זול, וכך השאילתות היומיומיות נשארות מהירות.</p>
+    <h3>השמדה: שלוש סיבות</h3>
+    <ul>
+      <li><strong>עלות:</strong> אחסון לא בחינם. כל עותק עולה כסף, כל חודש.</li>
+      <li><strong>סיכון:</strong> נתונים שכבר לא שומרים לא יכולים לדלוף. השקף מזכיר את נטפליקס (ראו פרק 1).</li>
+      <li><strong>חוק:</strong> כללי פרטיות כמו <span dir="ltr">GDPR</span>: שומרים מידע אישי רק כל עוד הוא נחוץ.</li>
+    </ul>
+    <p>משימת "תורכם" בשקף: גלריית התמונות שלכם. מה להעביר לארכיון, ומה למחוק?</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01.pdf</span>, עמ׳ 64–66</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. למה פייתון?</h2>
+    <p>ההרצאה נותנת ארבע סיבות: קלה ללמידה, קלה לשימוש, יש לה המון חבילות לנתונים, והיא יעילה. והסיבה העיקרית, לפי השקף: <strong>בגלל החבילות</strong>.</p>
+    <table>
+      <thead><tr><th>חבילה</th><th>למה היא משמשת</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">NumPy</span></td><td>חישובים מספריים, כתובה ב-<span dir="ltr">C</span></td></tr>
+        <tr><td><span dir="ltr">Pandas</span></td><td>מבנה, עיבוד וניתוח של נתונים ביעילות. בנויה על <span dir="ltr">NumPy</span></td></tr>
+        <tr><td><span dir="ltr">Scipy</span></td><td>עיבוד אותות ותמונות</td></tr>
+        <tr><td><span dir="ltr">Matplotlib</span></td><td>ציור גרפים של נתונים</td></tr>
+        <tr><td><span dir="ltr">Scikit-learn</span></td><td>אלגוריתמים מוכנים של למידת מכונה</td></tr>
+      </tbody>
+    </table>
+    <p>
+      וכמה נתונים יש? לפי הציטוט בשקף מ-<span dir="ltr">International Data Corp.</span>, בשנת 2020 נוצרו 64.2 זטה-בייט (<span dir="ltr">ZB</span>) של נתונים: כ-64,000,000,000 טרה-בייט.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01.pdf</span>, עמ׳ 67–70</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">שני סטודנטים מציירים היסטוגרמה של אותה עמודת ציונים. אחד רואה "גבעה" חלקה אחת, והשני רואה הרבה קפיצות. איך זה ייתכן?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הנתונים זהים, כך שהם לא יכולים להיות הסיבה. משהו בציור עצמו שונה.">אחד מהם בטוח טעה בנתונים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי השקף, צורת ההיסטוגרמה מושפעת ממספר העמודות (bins). עם הרבה עמודות צרות מופיעות קפיצות, ועם מעט עמודות רחבות הן מתמזגות לגבעה.">הם השתמשו במספר עמודות (bins) שונה</button></li>
+        <li><button data-feedback="היסטוגרמה מראה כמה ערכים יש בכל עמודה; סדר השורות בקובץ לא משפיע על הספירה.">הם מיינו את הנתונים בסדר שונה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בתרשים קופסה של "שעות לפני המועד", אחוזון 25 הוא 4 שעות. מה זה אומר?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. אחוזון 25 הוא הערך שרבע מהערכים מתחתיו: רבע מההגשות הגיעו פחות מ-4 שעות לפני המועד.">רבע מההגשות הוגשו פחות מ-4 שעות לפני המועד</button></li>
+        <li><button data-feedback="זה מתאר אחוזון 75 (שלושה רבעים מתחתיו), לא אחוזון 25.">רבע מההגשות הוגשו יותר מ-4 שעות לפני המועד, וכל השאר פחות</button></li>
+        <li><button data-feedback="האמצע הוא אחוזון 50. אחוזון 25 מסמן את רבע הערכים התחתון.">חצי מההגשות הוגשו פחות מ-4 שעות לפני המועד</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">אפליקציית מוזיקה רוצה לחלק את המשתמשים לקבוצות של טעם דומה, אבל אין לה שום תווית מוכנה של "סוג משתמש". איזו משימה מתאימה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="סיווג בינארי מאמן מסווג על נתונים שיש בהם תכונת מחלקה עם שני ערכים. כאן אין תווית בכלל.">סיווג בינארי</button></li>
+        <li><button data-feedback="גם סיווג מרובה מחלקות צריך תכונת מחלקה בנתונים שנאספו, כדי לאמן עליה.">סיווג מרובה מחלקות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בלי תכונת מחלקה, מוצאים קבוצות של משתמשים דומים, בדיוק כמו בשאלה 'אילו מוצרים לפרסם לך?' בשקף.">קיבוץ (Clustering)</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מאגר של סטודנטים: ציונים, נוכחות, שעות לימוד, ועמודה "בחר מסלול: נתונים / רשתות / אבטחה". רוצים לחזות לסטודנט חדש איזה מסלול יבחר. מה זה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="סיווג בינארי הוא לשתי מחלקות בלבד, כמו לחץ/דילג. כאן יש שלוש.">סיווג בינארי</button></li>
+        <li><button data-correct="true" data-feedback="נכון. יש תכונת מחלקה בנתונים (המסלול), ויש לה שלושה ערכים, כמו שלושת סוגי האיריס. מאמנים עליה וחוזים לסטודנט חדש.">סיווג מרובה מחלקות</button></li>
+        <li><button data-feedback="בקיבוץ אין תכונת מחלקה. כאן היא קיימת, והמטרה היא לחזות אותה.">קיבוץ</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">שתי קבוצות ניגשו לבחינה קלה ולבחינה קשה. קלה: קבוצה א׳ 90/100 עברו, קבוצה ב׳ 19/20. קשה: קבוצה א׳ 10/20, קבוצה ב׳ 55/100. בסך הכול א׳ 100/120 (83%), ב׳ 74/120 (62%). איזו קבוצה הצליחה יותר?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זו בדיוק המלכודת. בכל בחינה בנפרד ב׳ טובה יותר (95% מול 90%, 55% מול 50%). הסך הכול נוטה לטובת א׳ רק כי רובה ניגשה לבחינה הקלה.">קבוצה א׳, כי 83% גדול מ-62%</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בקלה 95% מול 90%, בקשה 55% מול 50%. הפער בסך הכול נובע מכך ש-100 מ-120 בקבוצה ב׳ ניגשו לקשה, בדיוק כמו הנשים שהגישו בעיקר למנהל עסקים.">קבוצה ב׳: היא טובה יותר בכל בחינה, והסך הכול מטעה</button></li>
+        <li><button data-feedback="אפשר להשוות: משווים בתוך כל בחינה, ושם יש תשובה ברורה.">אי אפשר לדעת מהנתונים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">באוניברסיטה שומרים את ציוני המטלות של 2018 שנפתחים פעם בשנה, ואת המטלות של הסמסטר הנוכחי שנבדקות כל יום. מה מתאים לפי השקף?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="אחסון חם מהיר אבל יקר. לשלם עליו בשביל נתונים שנפתחים פעם בשנה זה בזבוז.">שניהם באחסון חם, כדי שהכול יהיה מהיר</button></li>
+        <li><button data-correct="true" data-feedback="נכון. מה שבשימוש יומיומי נשאר מהיר בחם; מה שנפתח לעתים רחוקות עובר לקר, הזול והאיטי, כמו יומני ההגשות משנים קודמות בשקף.">הסמסטר הנוכחי בחם, 2018 בקר</button></li>
+        <li><button data-feedback="ההפך: אחסון קר איטי, ולכן לא מתאים לנתונים שנבדקים כל יום.">הסמסטר הנוכחי בקר, 2018 בחם</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">חברה שומרת את היסטוריית המיקומים של המשתמשים לנצח, ואומרת: "האחסון אצלנו כמעט בחינם, אז אין סיבה למחוק". מה עונה לה השקף?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="אם האחסון באמת בחינם, טיעון העלות נחלש. אבל העלות היא רק אחת משלוש הסיבות.">היא טועה, כי כל עותק עולה כסף כל חודש</button></li>
+        <li><button data-correct="true" data-feedback="נכון. גם בלי עלות נשארות שתי סיבות: מה שלא שומרים לא יכול לדלוף (כמו בנטפליקס), וכללים כמו GDPR מתירים לשמור מידע אישי רק כל עוד הוא נחוץ.">הסיכון לדליפה והחוק עדיין מחייבים למחוק את מה שלא נחוץ</button></li>
+        <li><button data-feedback="השקף מונה שלוש סיבות להשמדה, ושתיים מהן לא קשורות למחיר.">אם האחסון בחינם, אפשר לשמור הכול</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">במאגר האיריס, איזה סוג נתון הוא "אורך עלה הכותרת", ואיזה סוג הוא "סוג הפרח"?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. אורך נמדד ויכול להיות כל ערך באמצע, ולכן רציף. סוג הפרח הוא תווית בלי סדר טבעי, ולכן שמי, והוא גם תכונת המחלקה.">אורך: מספרי רציף. סוג: קטגורי שמי</button></li>
+        <li><button data-feedback="אורך לא נספר ביחידות שלמות: אורך של 1.5 אפשרי, ולכן הוא רציף ולא בדיד.">אורך: מספרי בדיד. סוג: קטגורי שמי</button></li>
+        <li><button data-feedback="אי אפשר למיין את שלושת סוגי האיריס 'מנמוך לגבוה', ולכן הסוג שמי ולא סדור.">אורך: מספרי רציף. סוג: קטגורי סדור</button></li>
+      </ul>
+    </div>
+
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>
