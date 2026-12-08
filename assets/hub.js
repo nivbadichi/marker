@@ -679,7 +679,7 @@
     document.title = 'חומרי הקורס | ' + COURSE.title;
     var groups = COURSE.resources || [];
     var h = '<header class="page-intro"><h1>' + icon('folder') + 'חומרי הקורס</h1><p>כל הקבצים שהאתר מבוסס עליהם: מצגות, תרגולים, פתרונות ומבחנים. פתיחה בלשונית חדשה או הורדה.</p></header>';
-    if (!groups.length) h += '<div class="home-empty"><div class="he-mark">' + icon('folder') + '</div><h2>עוד אין חומרים</h2><p>שימו את הקבצים בתיקיית sources של הקורס ורשמו אותם ב-course.js.</p></div>';
+    if (!groups.length) h += '<div class="home-empty"><div class="he-mark">' + icon('folder') + '</div><h2>עוד אין חומרים</h2><p>חומרי הקורס יופיעו כאן כשיתווספו.</p></div>';
     groups.forEach(function (g) {
       var items = g.items || [];
       h += '<section class="lesson-block"><h2>' + esc(g.group) + '</h2><div class="res-count">' + (items.length === 1 ? 'קובץ אחד' : items.length + ' קבצים') + '</div><div class="res-grid">';
