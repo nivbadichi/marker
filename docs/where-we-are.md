@@ -98,6 +98,9 @@
   deck (the lecturer's files were 1, 3, 4, 5; renumbered 1-4 on 2026-12-03 by the owner's wish for no gaps). 11 chapters in 4 units, 34 slide pictures, a glossary of 129 terms,
   and 11 "coming soon" chapters (from the syllabus, shown without meeting numbers). The lecturer's order does
   not follow the syllabus numbering; the header of `course.js` explains the mapping.
+- 2026-12-08: lecture 5 (file system calls in depth, the my_cp_prog trace) added as chapters 15-17 in the
+  unit "קריאות מערכת לקבצים לעומק" (ids 15-17, since 12-14 are the practice exams), with 23 glossary terms.
+  Chapters 10 and 11 now point to it. The practice exams do not cover lecture 5 yet.
 - Grading on the banner from the syllabus: exam 90%, homework 10%, pass with 60 on the exam and 60 overall.
 - Slide problems kept with a warning box beside them: the mode-bit typo and the opposite convention in the
   modes deck, the Intel/ARM ring names on lecture 1 p10, blocks 9217/9218 disagreeing between two slides,
