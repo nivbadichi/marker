@@ -16,7 +16,7 @@
     <h2>1. לפני שמתחילים</h2>
     <p>
       זה מבחן תרגול שנכתב לאתר. הקורס לא פרסם מבחן לדוגמה ולא תבנית של מבחן, ולכן המבנה כאן הוא של האתר עצמו. בשקפים של המרצה יש שאלה אחת בסגנון מבחן, על <span dir="ltr">PageRank</span> עם שלושה דפים, והיא מוצגת עם הפתרון שלה בפרק <a href="11-complex-data.html">נתונים מורכבים</a>, בלוק 6.
-      השאלות בנויות רק מהפרקים שכבר הוצגו בהרצאות, מהפרק הראשון ועד הפרק האחרון באתר, "ניתוח סיבתי ו-DAG".
+      השאלות בנויות רק מהפרקים שכבר הוצגו בהרצאות, מהפרק הראשון ועד הפרק האחרון באתר, "זיהוי אנומליות במודלים".
       כשיתווספו הרצאות, גם מבחני התרגול יגדלו.
     </p>
     <p>
@@ -26,8 +26,8 @@
     <table>
       <thead><tr><th>חלק</th><th>מה עושים</th></tr></thead>
       <tbody>
-        <tr><td>חלק א׳: שאלות פתוחות</td><td>4 שאלות, בכל אחת 4 סעיפים. כל שאלה עוברת על כמה פרקים קרובים</td></tr>
-        <tr><td>חלק ב׳: בדקו את עצמכם</td><td>8 שאלות אמריקאיות, עם הסבר מיידי לכל תשובה</td></tr>
+        <tr><td>חלק א׳: שאלות פתוחות</td><td>5 שאלות, בכל אחת 4 סעיפים. כל שאלה עוברת על כמה פרקים קרובים</td></tr>
+        <tr><td>חלק ב׳: בדקו את עצמכם</td><td>10 שאלות אמריקאיות, עם הסבר מיידי לכל תשובה</td></tr>
       </tbody>
     </table>
     <p>
@@ -39,7 +39,7 @@
     <aside class="callout callout-note">
       <p>הפתרונות נכתבו לאתר, מתוך העובדות שבשקפים. הם לא פתרונות של המרצה. ביחידה יש גם מבחן ברמה בינונית ומבחן ברמה קשה.</p>
     </aside>
-    <p class="source-tag">מקור: המבנה של האתר; השאלות חדשות, מתוך <span dir="ltr">intro-kdd.pdf</span> ו-<span dir="ltr">lecture-02.pdf</span> עד <span dir="ltr">lecture-06.pdf</span></p>
+    <p class="source-tag">מקור: המבנה של האתר; השאלות חדשות, מתוך <span dir="ltr">intro-kdd.pdf</span> ו-<span dir="ltr">lecture-02.pdf</span> עד <span dir="ltr">lecture-07.pdf</span></p>
   </section>
 
   <section class="lesson-block">
@@ -157,7 +157,28 @@
   </section>
 
   <section class="lesson-block">
-    <h2>6. חלק ב׳: בדקו את עצמכם</h2>
+    <h2>6. חלק א׳, שאלה 5: ערכים חריגים ו-DBSCAN</h2>
+    <ol>
+      <li>לאיזה סוג ערך חריג שייך כל מקרה? (א) דופק של 170 אצל אדם שיושב במשרד; אותו דופק רגיל לגמרי אצלו בזמן ריצה. (ב) העברה אחת של מיליון שקל בחשבון שכל ההעברות בו אי פעם היו מתחת ל-500 שקל. (ג) 30 ניסיונות כניסה לאותו חשבון בתוך דקה, כשכל ניסיון לבדו נראה רגיל.</li>
+      <li>במערך נתונים הממוצע <span dir="ltr">μ = 50</span> וסטיית התקן <span dir="ltr">σ = 4</span>. לפי <span class="term" data-term="z-score">Z-Score</span> והסף <span dir="ltr">|Z| &gt; 3</span>, אילו מהערכים 63, 41 ו-38 הם ערכים חריגים?</li>
+      <li>במערך נתונים אחר <span dir="ltr">Q1 = 12</span> ו-<span dir="ltr">Q3 = 20</span>. לפי כלל ה-<span class="term" data-term="iqr">IQR</span>, אילו מהערכים <span dir="ltr">−3</span>, 5, 30 ו-35 הם ערכים חריגים?</li>
+      <li>שש נקודות: <span dir="ltr">P1(1,1), P2(2,1), P3(2,2), P4(6,6), P5(7,6), P6(10,1)</span>, מרחק אוקלידי. הריצו <span class="term" data-term="dbscan">DBSCAN</span> עם <span dir="ltr">eps = 1.5</span> ו-<span dir="ltr">minPts = 3</span>, כשהנקודה עצמה נספרת. מה האשכולות ומה החריגים? ומה ישתנה עם <span dir="ltr">minPts = 2</span>?</li>
+    </ol>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong></div>
+        <div class="reveal-step"><strong>סעיף 1:</strong> (א) <span class="term" data-term="contextual-outlier">ערך חריג הקשרי</span>: אותו ערך חריג בהקשר אחד ונורמלי באחר, כמו 30 מעלות בדצמבר. (ב) <span class="term" data-term="point-outlier">ערך חריג נקודתי</span>: נקודה בודדת שסוטה מהדפוס הרגיל. (ג) <span class="term" data-term="collective-outlier">ערך חריג קולקטיבי</span>: אף ניסיון לבדו לא חריג, רק האוסף יחד. לומדים בפרק <a href="27-anomalies-statistical.html">אנומליות בנתונים</a>, בלוק 2.</div>
+        <div class="reveal-step"><strong>סעיף 2:</strong> <span dir="ltr">Z(63) = 13/4 = 3.25</span>: חריג. <span dir="ltr">Z(41) = −9/4 = −2.25</span>: לא חריג. <span dir="ltr">Z(38) = −12/4 = −3</span>: הערך המוחלט הוא בדיוק 3, והכלל דורש <strong>יותר</strong> מ-3, ולכן לא חריג. לומדים בפרק <a href="27-anomalies-statistical.html">אנומליות בנתונים</a>, בלוק 5.</div>
+        <div class="reveal-step"><strong>סעיף 3:</strong> <span dir="ltr">IQR = 20 − 12 = 8</span>, <span dir="ltr">1.5×8 = 12</span>. הגבולות: <span dir="ltr">12 − 12 = 0</span> ו-<span dir="ltr">20 + 12 = 32</span>. חריגים: <span dir="ltr">−3</span> (מתחת ל-0) ו-35 (מעל 32). 5 ו-30 בתוך הטווח. לומדים בפרק <a href="27-anomalies-statistical.html">אנומליות בנתונים</a>, בלוק 6.</div>
+        <div class="reveal-step"><strong>סעיף 4:</strong> המרחקים הקטנים: <span dir="ltr">P1–P2 = 1</span>, <span dir="ltr">P2–P3 = 1</span>, <span dir="ltr">P1–P3 = √2 ≈ 1.41</span>, <span dir="ltr">P4–P5 = 1</span>; כל השאר גדולים מ-1.5. ל-P1, P2 ו-P3 יש שתי שכנות כל אחת, ועם הנקודה עצמה 3: שלושתן נקודות ליבה, ויוצרות אשכול <span dir="ltr">{P1, P2, P3}</span>. ל-P4 ול-P5 יש רק 2 נקודות בשכונה, פחות מ-3, ואין נקודת ליבה לידן: רעש. P6 בלי שכנים: רעש. עם <span dir="ltr">minPts = 2</span>, גם P4 ו-P5 הופכות לליבה ונוצר אשכול שני <span dir="ltr">{P4, P5}</span>; רק P6 נשארת חריגה. לומדים בפרק <a href="28-density-anomalies.html">חריגות לפי מרחק וצפיפות</a>, בלוקים 3–5.</div>
+        <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 6–7, 12–13, 17–19</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. חלק ב׳: בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">חנות רוצה לחלק את הלקוחות שלה לקבוצות לפי הרגלי הקנייה. אין בנתונים עמודה שאומרת לאיזו קבוצה שייך כל לקוח. איזו משימה של כריית נתונים זו, ומאיזה סוג?</p>
@@ -236,7 +257,25 @@
         <li><button data-feedback="האלגוריתם לא בוחר באקראי: בכל סבב הוא מחשב תיווך לכל קשת ומסיר את המקסימלית.">קשת אקראית, כי בהתחלה אין דרך לדעת</button></li>
       </ul>
     </div>
-    <p class="source-tag">מקור: <span dir="ltr">intro-kdd.pdf</span>, עמ׳ 27, 33–34; <span dir="ltr">lecture-03.pdf</span>, עמ׳ 39–41, 84–90; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 121–122, 152–162; <span dir="ltr">lecture-05.pdf</span>, עמ׳ 88–96; <span dir="ltr">lecture-06.pdf</span>, עמ׳ 6–9, 47–51, 54–62</p>
+
+    <div class="quiz">
+      <p class="quiz-q">שלוש נקודות: <span dir="ltr">A–B = 2</span>, <span dir="ltr">A–C = 5</span>, <span dir="ltr">B–C = 3</span>. אחרי ש-A ו-B מתאחדים, מה המרחק של האשכול <span dir="ltr">{A, B}</span> מ-C ב<span class="term" data-term="complete-link">קישור מלא</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="3 הוא המרחק הקטן, min(5, 3): זו התשובה של קישור יחיד.">3</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בקישור מלא לוקחים את המרחק הגדול בין נקודה באשכול אחד לנקודה בשני: max(5, 3) = 5 (פרק 29, בלוקים 1 ו-3).">5</button></li>
+        <li><button data-feedback="קישור מלא לא מחשב ממוצע. הממוצע של 5 ו-3 הוא 4, אבל הכלל לוקח את המקסימום.">4</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ל-<span class="term" data-term="autoencoder">Autoencoder</span> שאומן על נתונים רגילים קבעו סף שגיאת שחזור של 0.1. שלוש תצפיות קיבלו שגיאות 0.02, 0.03 ו-0.40. אילו יסומנו כאנומליות?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. רק השגיאה 0.40 עוברת את הסף. לאנומליות יש שגיאת שחזור גבוהה, כי הרשת למדה לשחזר רק את מה שרגיל (פרק 30, בלוק 4).">רק התצפית עם 0.40</button></li>
+        <li><button data-feedback="שגיאה נמוכה פירושה שהרשת שחזרה את התצפית היטב: היא דומה למה שהרשת למדה, כלומר רגילה.">רק התצפית עם 0.02, כי היא הכי שונה מהאחרות</button></li>
+        <li><button data-feedback="0.02 ו-0.03 נמוכות בהרבה מהסף 0.1. סימון כולן כאנומליות היה מייצר חיוביים שקריים.">כל השלוש</button></li>
+      </ul>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">intro-kdd.pdf</span>, עמ׳ 27, 33–34; <span dir="ltr">lecture-03.pdf</span>, עמ׳ 39–41, 84–90; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 121–122, 152–162; <span dir="ltr">lecture-05.pdf</span>, עמ׳ 88–96; <span dir="ltr">lecture-06.pdf</span>, עמ׳ 6–9, 47–51, 54–62; <span dir="ltr">lecture-07.pdf</span>, עמ׳ 24–25, 41–42, 68</p>
   </section>
 
 </main>

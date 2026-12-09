@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אנומליות בנתונים: ערכים חריגים, רעש והפתעות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="27-anomalies-statistical">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: מה לא מתאים לדפוס</h2>
+    <p>
+      בכל מערך נתונים יש דפוס צפוי. אנומליות בנתונים הן תצפיות שסוטות באופן <strong>משמעותי</strong> מהדפוס הצפוי הזה.
+      הן יכולות להצביע על שגיאות, הונאות, כשלים במערכת, או תופעות מעניינות באמת.
+    </p>
+    <p>
+      לכן ההרצאה מציגה אותן כנושא קריטי: הן נוגעות לבקרת איכות, לאבטחה ולגילוי תובנות חדשות.
+      הבנה של אנומליות היא תנאי לניתוח נתונים חזק ולקבלת החלטות נכונה.
+    </p>
+    <p>
+      הנושא לא חדש לגמרי בקורס: ב<a href="02-mining-tasks.html">משימות של כריית נתונים</a> <span class="term" data-term="anomaly-detection">זיהוי חריגות</span> הופיע כאחת המשימות,
+      וב<a href="06-data-cleaning.html">ניקוי נתונים</a> ערכים חריגים הופיעו כבעיה שצריך לטפל בה. ההרצאה הזו מתמקדת בשיטות לזהות אותם.
+    </p>
+    <aside class="callout callout-key">
+      <p>אנומליה = תצפית שסוטה באופן משמעותי מהדפוס הצפוי. היא יכולה להיות תקלה, והיא יכולה להיות התגלית החשובה ביותר בנתונים.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 3–5</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. ערך חריג ושלושת סוגיו</h2>
+    <p>
+      <span class="term" data-term="outlier">ערך חריג</span> (<span dir="ltr">Outlier</span>) הוא נקודת מידע ששונה משמעותית מתצפיות אחרות.
+      ההגדרה בשקף: נקודות מידע שנמצאות רחוק מרוב מערך הנתונים. ערכים חריגים יכולים להיות חד-משתניים (משתנה בודד) או רב-משתניים (מספר משתנים),
+      והם עשויים לייצג שגיאות, אירועים נדירים או אנומליות חשובות. ההרצאה מדגישה: הם לא תמיד בעייתיים. לפעמים הם הממצאים המעניינים ביותר.
+    </p>
+    <table>
+      <thead><tr><th>סוג</th><th>מה הוא</th><th>הדוגמה מהשקף</th></tr></thead>
+      <tbody>
+        <tr><td><span class="term" data-term="point-outlier">ערך חריג נקודתי</span> (<span dir="ltr">Point Outlier</span>)</td><td>נקודת מידע בודדת שסוטה מהדפוס הרגיל</td><td>אדם בגובה 250 ס״מ במערך נתוני אוכלוסייה</td></tr>
+        <tr><td><span class="term" data-term="contextual-outlier">ערך חריג הקשרי</span> (<span dir="ltr">Contextual Outlier</span>)</td><td>חריג בהקשר מסוים, אבל נורמלי בהקשר אחר</td><td>טמפרטורה של 30 מעלות בדצמבר (חריגה בחורף)</td></tr>
+        <tr><td><span class="term" data-term="collective-outlier">ערך חריג קולקטיבי</span> (<span dir="ltr">Collective Outlier</span>)</td><td>אוסף נקודות שרק <strong>יחד</strong> הן חריגות</td><td>עלייה פתאומית בתעבורת רשת שמעידה על מתקפת <span dir="ltr">DDoS</span></td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-note">
+      <p>ההבדל בין הסוגים הוא <strong>מה</strong> חריג: ערך אחד לבדו, ערך ביחס להקשר שלו, או קבוצה שלמה. מה שהופך את 30 המעלות לחריגות הוא ההקשר של דצמבר.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 6–7</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. רעש והפתעות</h2>
+    <p>
+      שני מושגים נוספים עומדים לצד הערך החריג, וחשוב לא לבלבל ביניהם.
+    </p>
+    <p>
+      <span class="term" data-term="noise">רעש</span> (<span dir="ltr">Noise</span>) הוא שינויים אקראיים או שגיאות בנתונים הנמדדים.
+      המקורות לפי השקף: שגיאות מדידה, אי-דיוקים של חיישנים, טעויות אנוש. ההבדל מערך חריג: רעש הוא <strong>אקראי ובלתי צפוי</strong>.
+      הוא יכול להסתיר דפוסים וקשרים אמיתיים בנתונים, והאתגר הוא להבחין בין רעש לאות אמיתי.
+    </p>
+    <p>
+      <span class="term" data-term="surprise">הפתעות</span> בנתונים הן דפוסים בלתי צפויים שסותרים אמונות קודמות.
+      הן יכולות להוביל לגילויים ולתובנות חדשות, ועשויות להצביע על מגמות משתנות או על תופעות מתפתחות.
+      כדי לפרש אותן נכון צריך ידע תחומי. הדוגמאות בשקף: מתאמים בלתי צפויים, היפוכי מגמה, אנומליות עונתיות.
+      השקף מסתיים במשפט של ג׳ורג׳ בוקס: "כל המודלים שגויים, אך חלקם שימושיים".
+    </p>
+    <table>
+      <thead><tr><th></th><th>ערך חריג</th><th>רעש</th><th>הפתעה</th></tr></thead>
+      <tbody>
+        <tr><td>מה זה</td><td>נקודה רחוקה מרוב הנתונים</td><td>שינוי אקראי או שגיאה במדידה</td><td>דפוס שסותר את מה שהיה ידוע קודם</td></tr>
+        <tr><td>מה עושים איתו</td><td>בודקים: שגיאה או ממצא?</td><td>מבחינים בינו לבין האות האמיתי</td><td>מפרשים בעזרת ידע תחומי</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 8–10</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. למה לזהות אנומליות?</h2>
+    <p>השקף מחלק את היתרונות לשניים:</p>
+    <table>
+      <thead><tr><th>יתרונות עסקיים</th><th>יתרונות טכניים</th></tr></thead>
+      <tbody>
+        <tr><td>זיהוי הונאות</td><td>ניטור תקינות מערכת</td></tr>
+        <tr><td>בקרת איכות</td><td>זיהוי חדירות לרשת</td></tr>
+        <tr><td>ניהול סיכונים</td><td>שיפור דיוק המודל</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 11</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. שיטה סטטיסטית: Z-Score</h2>
+    <p>
+      ה-<span class="term" data-term="z-score">Z-Score</span> מודד כמה סטיות תקן נקודה רחוקה מהממוצע:
+    </p>
+<pre><code>Z = (X − μ) / σ</code></pre>
+    <p>
+      <span dir="ltr">X</span> הוא הערך, <span dir="ltr">μ</span> הממוצע ו-<span dir="ltr">σ</span> סטיית התקן.
+      הסף הנפוץ לפי השקף: <span dir="ltr">|Z| &gt; 3</span> מצביע על ערך חריג. הערך המוחלט חשוב: נקודה רחוקה מאוד <strong>מתחת</strong> לממוצע חריגה בדיוק כמו נקודה רחוקה מעליו.
+    </p>
+    <table>
+      <thead><tr><th>יתרונות</th><th>מגבלות</th></tr></thead>
+      <tbody>
+        <tr><td>פשוט, אינטואיטיבי, יעיל מבחינה חישובית</td><td>מניח התפלגות נורמלית, רגיש לערכים חריגים קיצוניים</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-exam">
+      <p>השקף מסכם: <span dir="ltr">Z-Score</span> עובד הכי טוב עם נתונים בעלי התפלגות נורמלית.</p>
+    </aside>
+    <div class="reveal">
+      <p><strong>תרגיל:</strong> בנתוני גובה הממוצע הוא <span dir="ltr">μ = 170</span> ס״מ וסטיית התקן <span dir="ltr">σ = 10</span> ס״מ. האם הגבהים 250, 195 ו-135 הם ערכים חריגים לפי הסף <span dir="ltr">|Z| &gt; 3</span>?</p>
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>250:</strong> <span dir="ltr">Z = (250 − 170) / 10 = 8</span>. <span dir="ltr">|8| &gt; 3</span>, ולכן ערך חריג. זו הדוגמה של השקף לערך חריג נקודתי.</div>
+        <div class="reveal-step"><strong>195:</strong> <span dir="ltr">Z = (195 − 170) / 10 = 2.5</span>. <span dir="ltr">2.5 &lt; 3</span>, ולכן לא חריג.</div>
+        <div class="reveal-step"><strong>135:</strong> <span dir="ltr">Z = (135 − 170) / 10 = −3.5</span>. <span dir="ltr">|−3.5| = 3.5 &gt; 3</span>, ולכן ערך חריג, הפעם מתחת לממוצע.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 12</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. שיטה סטטיסטית: IQR</h2>
+    <p>
+      <span class="term" data-term="iqr">הטווח הבין-רבעוני</span> (<span dir="ltr">IQR</span>) הוא הטווח בין האחוזון ה-25 לאחוזון ה-75:
+    </p>
+<pre><code>IQR = Q3 − Q1
+outlier:  value &lt; Q1 − 1.5×IQR   or   value &gt; Q3 + 1.5×IQR</code></pre>
+    <table>
+      <thead><tr><th>יתרונות</th><th>מגבלות</th></tr></thead>
+      <tbody>
+        <tr><td>עמיד לערכים קיצוניים, אין הנחת התפלגות</td><td>עשוי לא לעבוד טוב עם מערכי נתונים קטנים</td></tr>
+      </tbody>
+    </table>
+    <p>
+      ההשוואה ל-<span dir="ltr">Z-Score</span> היא העיקר: <span dir="ltr">Z-Score</span> משתמש בממוצע ובסטיית התקן, וערך קיצוני משנה את שניהם.
+      <span dir="ltr">IQR</span> נשען על הרבעונים, וערך קיצוני אחד כמעט לא מזיז אותם. מכאן שתי התכונות שבשקף: עמידות לערכים קיצוניים, ובלי הנחה על צורת ההתפלגות.
+    </p>
+    <div class="reveal">
+      <p><strong>תרגיל:</strong> במערך נתונים <span dir="ltr">Q1 = 20</span> ו-<span dir="ltr">Q3 = 40</span>. אילו מהערכים 5, 12, 65, 75 הם ערכים חריגים?</p>
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>שלב 1:</strong> <span dir="ltr">IQR = 40 − 20 = 20</span>, ולכן <span dir="ltr">1.5×IQR = 30</span>.</div>
+        <div class="reveal-step"><strong>שלב 2:</strong> הגבול התחתון <span dir="ltr">20 − 30 = −10</span>, הגבול העליון <span dir="ltr">40 + 30 = 70</span>.</div>
+        <div class="reveal-step"><strong>שלב 3:</strong> 5, 12 ו-65 בתוך הטווח <span dir="ltr">[−10, 70]</span>. רק 75 מעל 70, ולכן רק 75 הוא ערך חריג.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 13</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. טכניקות ויזואליות: תרשימי קופסה ותרשימי פיזור</h2>
+    <p>
+      <span class="term" data-term="box-plot">תרשים קופסה</span> (<span dir="ltr">Box Plot</span>) מציג את התפלגות הנתונים דרך הרבעונים,
+      ומראה בבירור ערכים חריגים כנקודות בודדות מעבר לשפם. הוא מראה חציון, רבעונים ופיזור נתונים במבט אחד,
+      משמש להשוואת קבוצות או משתנים מרובים, וקל לפרש ולתקשר לקהלים לא-טכניים.
+    </p>
+    <figure class="pdf-figure">
+      <img src="../figures/27-anomalies-statistical/box-plots.png" alt="שישה תרשימי קופסה בכחול ובוורוד, שניים לכל אחת משלוש קבוצות הגיל 30-45, 46-59 ו-60+" loading="lazy">
+      <figcaption>תרשימי קופסה שמשווים שתי קבוצות בשלוש קבוצות גיל · <span dir="ltr">lecture-07.pdf</span>, עמ׳ 14</figcaption>
+    </figure>
+    <p>
+      <span class="term" data-term="scatter-plot">תרשים פיזור</span> (<span dir="ltr">Scatter Plot</span>) משרטט נקודות מידע במרחב דו או תלת ממדי.
+      הוא חושף קשרים ודפוסים בין משתנים, וערכים חריגים מופיעים בו כנקודות בודדות רחוק מהאשכול.
+      הוא יכול להראות גם ערכים חריגים הקשריים, על בסיס מיקום, ואפשר להעשיר אותו בקידוד צבע או שינוי גודל לממדים נוספים.
+    </p>
+    <aside class="callout callout-key">
+      <p>תרשים קופסה מראה חריגים במשתנה אחד (מעבר לשפם). תרשים פיזור מראה חריגים ביחס בין משתנים (רחוק מהאשכול).</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 14–15</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">חיישן בבית מדווח צריכת חשמל של 3 קילוואט ביום חול בצהריים, כשאיש לא בבית. אותה צריכה רגילה לגמרי בערב. איזה סוג ערך חריג זה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ערך חריג נקודתי סוטה לבדו מהדפוס הרגיל. כאן אותו ערך רגיל לגמרי בערב, אז הערך לבדו לא חריג.">ערך חריג נקודתי</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הערך חריג רק בהקשר מסוים (צהריים, בית ריק) ונורמלי בהקשר אחר, בדיוק כמו 30 מעלות בדצמבר.">ערך חריג הקשרי</button></li>
+        <li><button data-feedback="ערך חריג קולקטיבי הוא אוסף נקודות שרק יחד הן חריגות. כאן מדובר במדידה אחת שחריגה בגלל ההקשר.">ערך חריג קולקטיבי</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בשרת, כל בקשה בודדת נראית רגילה, אבל באותה דקה הגיעו פי 50 בקשות מהרגיל. מה מתאר את זה הכי טוב?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. אף נקודה לבדה לא חריגה; רק האוסף יחד חריג. זה המקרה של עלייה פתאומית בתעבורה שמעידה על DDoS.">ערך חריג קולקטיבי</button></li>
+        <li><button data-feedback="רעש הוא שינוי אקראי או שגיאת מדידה. פי 50 בקשות בדקה אחת הוא דפוס חריג, לא שגיאה אקראית במדידה.">רעש</button></li>
+        <li><button data-feedback="ערך חריג נקודתי הוא נקודה בודדת שסוטה. כאן כל בקשה בודדת רגילה.">ערך חריג נקודתי</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בכיתה הממוצע במבחן <span dir="ltr">μ = 70</span> וסטיית התקן <span dir="ltr">σ = 5</span>. ציון של 52 הוא:</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הערך המוחלט קובע. ערך רחוק מתחת לממוצע חריג בדיוק כמו ערך רחוק מעליו.">לא חריג, כי Z שלילי</button></li>
+        <li><button data-correct="true" data-feedback="נכון. Z = (52 − 70) / 5 = −3.6, ו-|−3.6| = 3.6 גדול מ-3.">חריג, כי |Z| = 3.6 &gt; 3</button></li>
+        <li><button data-feedback="18 הוא ההפרש מהממוצע בנקודות, לא ה-Z. צריך לחלק בסטיית התקן: 18/5 = 3.6.">חריג, כי Z = 18</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מערך נתונים מוטה מאוד (לא נורמלי), ויש בו כמה ערכים קיצוניים מאוד. איזו שיטה מתאימה יותר לזיהוי החריגים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="Z-Score מניח התפלגות נורמלית ורגיש לערכים קיצוניים: הם משנים את הממוצע ואת סטיית התקן עצמם.">Z-Score</button></li>
+        <li><button data-correct="true" data-feedback="נכון. IQR נשען על הרבעונים, שערכים קיצוניים כמעט לא מזיזים, והוא לא מניח שום התפלגות.">IQR</button></li>
+        <li><button data-feedback="יש הבדל ברור: לפי השקפים ל-Z-Score יש מגבלה של הנחת נורמליות ורגישות לקיצוניים, ול-IQR אין.">אין הבדל, שתיהן נותנות אותה תוצאה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">במערך נתונים <span dir="ltr">Q1 = 10</span> ו-<span dir="ltr">Q3 = 18</span>. מאיזה ערך ומעלה מתחילים ערכים חריגים כלפי מעלה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה Q3 + IQR. הכלל משתמש ב-1.5 כפול IQR: 18 + 1.5×8.">מעל 26</button></li>
+        <li><button data-correct="true" data-feedback="נכון. IQR = 18 − 10 = 8, ו-Q3 + 1.5×8 = 18 + 12 = 30. ערך מעל 30 חריג.">מעל 30</button></li>
+        <li><button data-feedback="הגבול העליון נמדד מ-Q3, לא מ-Q1. 10 + 12 = 22 שגוי; הנכון הוא 18 + 12.">מעל 22</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">חוקרת מוצאת בנתונים מתאם בלתי צפוי שסותר את כל מה שהיה ידוע בתחום. לפי ההרצאה, מה הצעד הנכון?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="רעש הוא שינוי אקראי או שגיאת מדידה. דפוס שסותר אמונות קודמות הוא הפתעה, והיא עשויה להיות תגלית.">למחוק אותו, זה רעש</button></li>
+        <li><button data-correct="true" data-feedback="נכון. זו הפתעה בנתונים: היא יכולה להוביל לתובנות חדשות, ופירוש נכון שלה דורש ידע תחומי.">לבדוק אותו בעזרת ידע תחומי, כי הפתעה יכולה להוביל לגילוי</button></li>
+        <li><button data-feedback="ההרצאה מדגישה שחריגים לא תמיד בעייתיים, ולפעמים הם הממצאים המעניינים ביותר.">להתעלם ממנו, כי הוא סותר את הידוע</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צריך להציג למנהלים לא-טכניים השוואה של זמני משלוח בין חמישה מחסנים, כולל משלוחים חריגים. איזה תרשים מתאים לפי השקפים?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. תרשים קופסה משמש להשוואת קבוצות, מראה חריגים כנקודות מעבר לשפם, וקל לתקשר אותו לקהל לא-טכני.">תרשים קופסה לכל מחסן</button></li>
+        <li><button data-feedback="תרשים פיזור חושף קשר בין משתנים. כאן משווים משתנה אחד (זמן משלוח) בין קבוצות, וזה מה שתרשים קופסה עושה.">תרשים פיזור של זמן מול מחסן</button></li>
+        <li><button data-feedback="ממוצע לבד מסתיר את הפיזור ואת החריגים, ובדיוק אותם צריך להראות.">טבלה של ממוצע לכל מחסן</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

@@ -16,7 +16,7 @@
     <h2>1. לפני שמתחילים</h2>
     <p>
       זה מבחן תרגול שנכתב לאתר. הקורס לא פרסם מבחן לדוגמה ולא תבנית של מבחן, ולכן המבנה כאן הוא של האתר עצמו. בשקפים של המרצה יש שאלה אחת בסגנון מבחן, על <span dir="ltr">PageRank</span> עם שלושה דפים, והיא מוצגת עם הפתרון שלה בפרק <a href="11-complex-data.html">נתונים מורכבים</a>, בלוק 6.
-      השאלות בנויות רק מהפרקים שכבר הוצגו בהרצאות, מהפרק הראשון ועד הפרק האחרון באתר, "ניתוח סיבתי ו-DAG".
+      השאלות בנויות רק מהפרקים שכבר הוצגו בהרצאות, מהפרק הראשון ועד הפרק האחרון באתר, "זיהוי אנומליות במודלים".
       כשיתווספו הרצאות, גם מבחני התרגול יגדלו.
     </p>
     <p>
@@ -26,8 +26,8 @@
     <table>
       <thead><tr><th>חלק</th><th>מה עושים</th></tr></thead>
       <tbody>
-        <tr><td>חלק א׳: שאלות פתוחות</td><td>4 תרחישים, בכל אחד 4 סעיפים. כל תרחיש מחבר בין 4 ל-5 פרקים</td></tr>
-        <tr><td>חלק ב׳: בדקו את עצמכם</td><td>8 שאלות אמריקאיות על נקודות עדינות, עם הסבר מיידי לכל תשובה</td></tr>
+        <tr><td>חלק א׳: שאלות פתוחות</td><td>5 תרחישים, בכל אחד 4 סעיפים. כל תרחיש מחבר בין 3 ל-5 פרקים</td></tr>
+        <tr><td>חלק ב׳: בדקו את עצמכם</td><td>10 שאלות אמריקאיות על נקודות עדינות, עם הסבר מיידי לכל תשובה</td></tr>
       </tbody>
     </table>
     <p>
@@ -39,7 +39,7 @@
     <aside class="callout callout-note">
       <p>הפתרונות נכתבו לאתר, מתוך העובדות שבשקפים. הם לא פתרונות של המרצה. ביחידה יש גם מבחן ברמה קלה ומבחן ברמה בינונית; אם תרחיש כאן נתקע, כדאי לחזור קודם לסעיפים המקבילים שם.</p>
     </aside>
-    <p class="source-tag">מקור: המבנה של האתר; השאלות חדשות, מתוך <span dir="ltr">intro-kdd.pdf</span> ו-<span dir="ltr">lecture-02.pdf</span> עד <span dir="ltr">lecture-06.pdf</span></p>
+    <p class="source-tag">מקור: המבנה של האתר; השאלות חדשות, מתוך <span dir="ltr">intro-kdd.pdf</span> ו-<span dir="ltr">lecture-02.pdf</span> עד <span dir="ltr">lecture-07.pdf</span></p>
   </section>
 
   <section class="lesson-block">
@@ -220,7 +220,31 @@ Accuracy = (45 + 9455) / 10000 = 0.95</code></pre>
   </section>
 
   <section class="lesson-block">
-    <h2>6. חלק ב׳: בדקו את עצמכם</h2>
+    <h2>6. חלק א׳, שאלה 5: הונאות בכרטיסי אשראי</h2>
+    <p>חברת כרטיסי אשראי בונה מערכת שמסמנת עסקאות חשודות. רק 0.2% מהעסקאות הן הונאה.</p>
+    <ol>
+      <li>סכומי שבע עסקאות של לקוח אחד, במאות שקלים: 10, 11, 12, 16, 17, 18, 30. מריצים <span class="term" data-term="dbscan">DBSCAN</span> עם <span dir="ltr">minPts = 3</span>, הנקודה עצמה נספרת, ומרחק ששווה ל-eps נחשב שכנות. מה האשכולות והחריגים עם <span dir="ltr">eps = 1</span>, ומה עם <span dir="ltr">eps = 4</span>? מה ה-eps הקטן ביותר שבו אף עסקה לא מסומנת כחריגה, ומה זה מלמד על בחירת eps?</li>
+      <li>לכל עסקה נשמרים גם הסכום וגם מספר הפריטים, ושני המשתנים מתואמים מאוד. עסקה אחת: סכום רגיל לגמרי, מספר פריטים רגיל לגמרי, אבל צירוף שלא הופיע אף פעם: סכום גבוה מאוד ביחס למספר הפריטים. למה <span class="term" data-term="z-score">Z-Score</span> על כל משתנה לחוד לא יתפוס אותה, ואילו שיטות מהשקפים כן?</li>
+      <li>מודל שאומן על מרץ עד אוקטובר מסמן בדצמבר הרבה מאוד עסקאות של לקוחות רגילים, כי בעונת החגים כולם קונים יותר. איזה סוג ערך חריג אלה, איזה אתגר מהשקפים זה, ומה ההמלצה?</li>
+      <li>מודל שאומר תמיד "לא הונאה" צודק ב-99.8% מהעסקאות. למה זה לא מודל טוב, ואילו פתרונות מהשקפים מתאימים לבעיה שמאחורי המספר הזה?</li>
+    </ol>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong></div>
+        <div class="reveal-step"><strong>סעיף 1:</strong> עם <span dir="ltr">eps = 1</span>: לעסקה 11 יש בשכונה את 10, 11 ו-12, שלוש נקודות: <span class="term" data-term="core-point">נקודת ליבה</span>. ל-10 ול-12 יש רק שתיים כל אחת, אבל הן בשכונה של 11: <span class="term" data-term="border-point">נקודות גבול</span>. כך גם 17 עם 16 ו-18. אשכולות: <span dir="ltr">{10, 11, 12}</span> ו-<span dir="ltr">{16, 17, 18}</span>; 30 היא <span class="term" data-term="noise-point">רעש</span>.
+          עם <span dir="ltr">eps = 4</span>: המרחק בין 12 ל-16 הוא בדיוק 4, ולכן הוא נספר. בשכונה של 12 יש 10, 11, 12 ו-16; בשכונה של 16 יש 12, 16, 17 ו-18. שתיהן נקודות ליבה, ושני האשכולות מתאחדים לאחד, <span dir="ltr">{10, …, 18}</span>. 30 עדיין רעש: השכנה הקרובה שלה, 18, רחוקה 12.
+          רק ב-<span dir="ltr">eps = 12</span> העסקה 30 נכנסת לשכונה של 18, שהיא נקודת ליבה, והופכת לנקודת גבול. אז אין חריגים בכלל, וגם העסקה החריגה באמת לא מסומנת. eps גדול מדי בולע את החריגים, ו-eps קטן מדי מפרק אשכולות. זה אותו דבר שקורה בתרגיל 7 בשקפים, שבו eps של 5 נותן אשכול אחד. לומדים בפרק <a href="28-density-anomalies.html">חריגות לפי מרחק וצפיפות</a>, בלוקים 3–6.</div>
+        <div class="reveal-step"><strong>סעיף 2:</strong> Z-Score בודק כל משתנה לחוד, ובכל משתנה לחוד העסקה רגילה, ולכן ה-Z שלה קטן בשני המשתנים. היא חריגה רק בצירוף. לפי השקף, לאנומליות רב-משתניות יש כלים שמסתכלים על כמה משתנים בבת אחת: <span class="term" data-term="mahalanobis-distance">מרחק מהלנוביס</span>, שמתחשב במתאמים בין המשתנים, ו-<span class="term" data-term="pca">PCA</span>, שמזהה אנומליות במרחב התכונות המופחת. השקף מציין שהשיטות האלה חזקות יותר משיטות חד-משתניות כשהתכונות מתואמות, בדיוק המקרה כאן. לומדים בפרק <a href="27-anomalies-statistical.html">אנומליות בנתונים</a>, בלוק 5, ובפרק <a href="30-model-based-anomalies.html">זיהוי אנומליות במודלים</a>, בלוק 5.</div>
+        <div class="reveal-step"><strong>סעיף 3:</strong> אלה <span class="term" data-term="contextual-outlier">ערכים חריגים הקשריים</span>: אותה קנייה חריגה במרץ ורגילה בדצמבר. האתגר הוא <span class="term" data-term="concept-drift">סחף קונספט</span>: ההתנהגות הנורמלית משתנה לאורך זמן, והמודל עוד מכיר רק את ההתנהגות הישנה. ההתראות המיותרות הן גם האתגר של <span class="term" data-term="false-positive">חיוביים שקריים</span>, שמפחיתים את האמון במערכת. ההמלצה מהשקף: ניטור מתמשך, כלומר עדכון קבוע של המודל כשהנתונים משתנים, ושילוב ידע תחומי (למשל, שעונת החגים צפויה). לומדים בפרק <a href="27-anomalies-statistical.html">אנומליות בנתונים</a>, בלוק 2, ובפרק <a href="30-model-based-anomalies.html">זיהוי אנומליות במודלים</a>, בלוק 8.</div>
+        <div class="reveal-step"><strong>סעיף 4:</strong> המודל לא תופס אף הונאה אחת, והדיוק הגבוה בא רק מכך שההונאות נדירות. זו בעיית <span class="term" data-term="imbalanced-data">נתונים לא מאוזנים</span>: לפי השקף, אנומליות הן לעתים פחות מ-1% מהנתונים, ומודלים מסורתיים מתקשים עם המחלקה הנדירה. הפתרונות שבשקף: <span class="term" data-term="oversampling">Over-sampling</span> של מחלקת המיעוט (SMOTE, ADASYN), <span class="term" data-term="undersampling">Under-sampling</span> של מחלקת הרוב, <span class="term" data-term="cost-sensitive-learning">למידה רגישת עלות</span>, שיטות אנסמבל, ואלגוריתמים לזיהוי אנומליות. לבדוק מודל כזה צריך במדדים שמסתכלים על המחלקה הנדירה עצמה, כמו בתרחיש ההתקפות בשאלה 4 כאן. לומדים בפרק <a href="30-model-based-anomalies.html">זיהוי אנומליות במודלים</a>, בלוק 6.</div>
+        <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 6–7, 12, 17–19, 57–61, 69–73, 78–79</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. חלק ב׳: בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">למשתנה מקרי יש 8 תוצאות אפשריות. מה ה<span class="term" data-term="entropy">אנטרופיה</span> הגבוהה ביותר שיכולה להיות לו, ומתי מגיעים אליה?</p>
@@ -296,7 +320,25 @@ Accuracy = (45 + 9455) / 10000 = 0.95</code></pre>
         <li><button data-feedback="service הוא רק הצעד הראשון. דרכו ההשפעה ממשיכה ל-dst_bytes ול-flag, ומהם לתווית.">רק service, כי רק אליו יש חץ ישיר</button></li>
       </ul>
     </div>
-    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 8, 94; <span dir="ltr">lecture-03.pdf</span>, עמ׳ 11, 105–106; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 99–101; <span dir="ltr">lecture-05.pdf</span>, עמ׳ 101–104; <span dir="ltr">lecture-06.pdf</span>, עמ׳ 13–16, 73–77, 119–122</p>
+
+    <div class="quiz">
+      <p class="quiz-q">ארבע נקודות על ישר: 0, 2, 4, 6. באיזה גובה הכול מתאחד לאשכול אחד ב<span class="term" data-term="single-link">קישור יחיד</span>, ובאיזה ב<span class="term" data-term="complete-link">קישור מלא</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="בקישור יחיד נכון, אבל בקישור מלא המרחק בין אשכולות הוא הזוג הרחוק ביותר. אחרי {0, 2} ו-{4, 6}, הזוג הרחוק ביניהם הוא 0 ו-6.">בשתיהן בגובה 2</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בקישור יחיד כל נקודה במרחק 2 מהשכנה, ולכן השרשרת כולה מתאחדת בגובה 2. בקישור מלא נוצרים {0, 2} ו-{4, 6} בגובה 2, ואז הם מתאחדים לפי הזוג הרחוק, 0 ו-6: גובה 6 (פרק 29, בלוקים 1 ו-3).">ביחיד בגובה 2, במלא בגובה 6</button></li>
+        <li><button data-feedback="4 הוא מרחק בין מרכזי שני האשכולות, 1 ו-5. אף אחד משני סוגי הקישור לא מודד ממרכזים: אחד לוקח את הזוג הקרוב והשני את הרחוק.">ביחיד בגובה 2, במלא בגובה 4</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ב-<span class="term" data-term="isolation-forest">Isolation Forest</span>, תצפית אחת מבודדת בממוצע אחרי 2 פיצולים, ותצפית אחרת אחרי 9 פיצולים. איזו מהן תקבל ציון אנומליה גבוה יותר?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. אנומליות קל יותר לבודד, ולכן מסלול קצר בעץ פירושו ציון אנומליה גבוה (פרק 30, בלוק 2).">זו שבודדה אחרי 2 פיצולים</button></li>
+        <li><button data-feedback="ההפך: תצפית שצריך הרבה פיצולים כדי לבודד יושבת בתוך אזור צפוף של תצפיות דומות. זה סימן לתצפית רגילה.">זו שבודדה אחרי 9 פיצולים</button></li>
+        <li><button data-feedback="מספר הפיצולים הוא בדיוק מה שהאלגוריתם מודד: אורך המסלול בעץ קובע את ציון האנומליה.">לשתיהן אותו ציון, כי שתיהן בודדו בסוף</button></li>
+      </ul>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 8, 94; <span dir="ltr">lecture-03.pdf</span>, עמ׳ 11, 105–106; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 99–101; <span dir="ltr">lecture-05.pdf</span>, עמ׳ 101–104; <span dir="ltr">lecture-06.pdf</span>, עמ׳ 13–16, 73–77, 119–122; <span dir="ltr">lecture-07.pdf</span>, עמ׳ 24–25, 41–42, 62–63</p>
   </section>
 
 </main>

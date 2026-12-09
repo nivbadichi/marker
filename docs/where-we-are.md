@@ -220,3 +220,17 @@
 - The three open points about the cloud course (which limits list some services belong to, alone or in
   pairs for the presentation, the Ubuntu support wording) are dropped by the owner's word: the pages keep
   what the slides say.
+
+## Knowledge discovery, lecture 7 (2026-12-09)
+- Lecture 7 (83 pages: anomalies, noise and surprises; KNN, LOF, DBSCAN; clustering exercises; Isolation
+  Forest, One-Class SVM, Autoencoders) is four chapters, 27 to 30, in a new unit "חריגות בנתונים ותרגול
+  אשכולות". The "meeting 8" soon chapter is gone; five soon chapters are left. 33 new glossary terms.
+- The slides' worked solutions have arithmetic and labelling slips (distance matrices, the single-link
+  merges of question 2, the complete-link tables of exercises 4 and 5, k-means cells, DBSCAN tables). Each
+  chapter shows the correct steps and names the slide's slip in a warning box next to them.
+- Each practice exam has one more open question (easy: outlier types, Z-Score, IQR, DBSCAN; medium:
+  single and complete link and k-means on a number line; hard: a card-fraud scenario) and two more quiz
+  questions, all from lecture 7.
+- Proven over a local server at 375px, light and dark: every solution opens, every quiz answers, every
+  glossary word and link resolves, every picture loads, no sideways scrolling, no console errors. The
+  checker: 0 errors, 0 warnings. Not proven: a second reader's comparison of each fact with the slides.

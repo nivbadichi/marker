@@ -16,18 +16,18 @@
     <h2>1. לפני שמתחילים</h2>
     <p>
       זה מבחן תרגול שנכתב לאתר. הקורס לא פרסם מבחן לדוגמה ולא תבנית של מבחן, ולכן המבנה כאן הוא של האתר עצמו. בשקפים של המרצה יש שאלה אחת בסגנון מבחן, על <span dir="ltr">PageRank</span> עם שלושה דפים, והיא מוצגת עם הפתרון שלה בפרק <a href="11-complex-data.html">נתונים מורכבים</a>, בלוק 6.
-      השאלות בנויות רק מהפרקים שכבר הוצגו בהרצאות, מהפרק הראשון ועד הפרק האחרון באתר, "ניתוח סיבתי ו-DAG".
+      השאלות בנויות רק מהפרקים שכבר הוצגו בהרצאות, מהפרק הראשון ועד הפרק האחרון באתר, "זיהוי אנומליות במודלים".
       כשיתווספו הרצאות, גם מבחני התרגול יגדלו.
     </p>
     <p>
       הרמה בינונית: פחות "מה זה", יותר "למה", "מה ההבדל" ו"חשבו". יש כאן חישובים קטנים בשיטות של השקפים, על מספרים חדשים:
-      רווח מידע בעץ החלטה, מדדי הערכה וספים, <span dir="ltr">PageRank</span> ו-<span dir="ltr">TF-IDF</span>, מדדי רשת ובדיקת איזון.
+      רווח מידע בעץ החלטה, מדדי הערכה וספים, <span dir="ltr">PageRank</span> ו-<span dir="ltr">TF-IDF</span>, מדדי רשת ובדיקת איזון, אשכול היררכי ו-<span dir="ltr">K-means</span>.
     </p>
     <table>
       <thead><tr><th>חלק</th><th>מה עושים</th></tr></thead>
       <tbody>
-        <tr><td>חלק א׳: שאלות פתוחות</td><td>4 שאלות, בכל אחת 4 סעיפים. רוב הסעיפים מבקשים חישוב והסבר של התוצאה</td></tr>
-        <tr><td>חלק ב׳: בדקו את עצמכם</td><td>8 שאלות אמריקאיות, עם הסבר מיידי לכל תשובה</td></tr>
+        <tr><td>חלק א׳: שאלות פתוחות</td><td>5 שאלות, בכל אחת 4 סעיפים. רוב הסעיפים מבקשים חישוב והסבר של התוצאה</td></tr>
+        <tr><td>חלק ב׳: בדקו את עצמכם</td><td>10 שאלות אמריקאיות, עם הסבר מיידי לכל תשובה</td></tr>
       </tbody>
     </table>
     <p>
@@ -39,7 +39,7 @@
     <aside class="callout callout-note">
       <p>הפתרונות נכתבו לאתר, מתוך העובדות שבשקפים. הם לא פתרונות של המרצה. ביחידה יש גם מבחן ברמה קלה (רעיון אחד בכל סעיף) ומבחן ברמה קשה (תרחישים שמחברים כמה פרקים). אם כאן היה קשה מדי, התחילו מהקל; אם היה קל, עברו לקשה.</p>
     </aside>
-    <p class="source-tag">מקור: המבנה של האתר; השאלות חדשות, מתוך <span dir="ltr">intro-kdd.pdf</span> ו-<span dir="ltr">lecture-02.pdf</span> עד <span dir="ltr">lecture-06.pdf</span></p>
+    <p class="source-tag">מקור: המבנה של האתר; השאלות חדשות, מתוך <span dir="ltr">intro-kdd.pdf</span> ו-<span dir="ltr">lecture-02.pdf</span> עד <span dir="ltr">lecture-07.pdf</span></p>
   </section>
 
   <section class="lesson-block">
@@ -204,7 +204,31 @@ r(D, Q) = 0.002161 + 0.001035 = 0.003196</code></pre>
   </section>
 
   <section class="lesson-block">
-    <h2>6. חלק ב׳: בדקו את עצמכם</h2>
+    <h2>6. חלק א׳, שאלה 5: אשכולות על ישר המספרים</h2>
+    <p>חמש נקודות על ישר: <span dir="ltr">A = 1, B = 2, C = 4, D = 8, E = 9</span>. המרחק בין שתי נקודות הוא <span dir="ltr">|x − y|</span>; בממד אחד המרחק האוקלידי ומרחק מנהטן יוצאים אותו דבר.</p>
+    <ol>
+      <li>בנו את ה<span class="term" data-term="dendrogram">דנדרוגרמה</span> של <span class="term" data-term="hierarchical-clustering">אשכול היררכי</span> ב<span class="term" data-term="single-link">קישור יחיד</span>: מה מתאחד, ובאיזה גובה?</li>
+      <li>אותו דבר ב<span class="term" data-term="complete-link">קישור מלא</span>. באיזה שלב שתי השיטות נפרדות, ולמה?</li>
+      <li>בכל אחת מהדנדרוגרמות: איפה חותכים כדי לקבל שלושה אשכולות, ואילו אשכולות יוצאים?</li>
+      <li>הריצו <span class="term" data-term="k-means">K-means</span> עם <span dir="ltr">k = 2</span> ומרכזים התחלתיים A ו-C, עד שהשיוך לא משתנה. איזו נקודה מחליפה אשכול בדרך, ולמה?</li>
+    </ol>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong></div>
+        <div class="reveal-step"><strong>סעיף 1:</strong> המרחקים הקטנים: <span dir="ltr">A–B = 1</span>, <span dir="ltr">D–E = 1</span>, <span dir="ltr">B–C = 2</span>, <span dir="ltr">C–D = 4</span>. בגובה 1 מתאחדים <span dir="ltr">{A, B}</span> ו-<span dir="ltr">{D, E}</span>. בקישור יחיד המרחק בין אשכולות הוא הזוג הקרוב ביותר: <span dir="ltr">{A, B}</span> ל-C הוא <span dir="ltr">min(3, 2) = 2</span>, ולכן בגובה 2 נוצר <span dir="ltr">{A, B, C}</span>. בין <span dir="ltr">{A, B, C}</span> ל-<span dir="ltr">{D, E}</span> הזוג הקרוב הוא C–D, 4: בגובה 4 הכול מתאחד. לומדים בפרק <a href="29-clustering-exercises.html">תרגול אשכולות</a>, בלוקים 1–2.</div>
+        <div class="reveal-step"><strong>סעיף 2:</strong> בגובה 1 אותם איחודים. בקישור מלא המרחק הוא הזוג הרחוק ביותר: <span dir="ltr">{A, B}</span> ל-C הוא <span dir="ltr">max(3, 2) = 3</span>; C ל-<span dir="ltr">{D, E}</span> הוא <span dir="ltr">max(4, 5) = 5</span>; <span dir="ltr">{A, B}</span> ל-<span dir="ltr">{D, E}</span> הוא <span dir="ltr">max(…) = 9 − 1 = 8</span>. הקטן הוא 3, ולכן <span dir="ltr">{A, B, C}</span> נוצר בגובה 3. האיחוד האחרון: <span dir="ltr">max</span> בין <span dir="ltr">{A, B, C}</span> ל-<span dir="ltr">{D, E}</span> הוא <span dir="ltr">9 − 1 = 8</span>. סדר האיחודים זהה, אבל הגבהים שונים מהשלב השני: קישור מלא מודד לפי הנקודות הרחוקות, ולכן הגבהים שלו גבוהים יותר (3 ו-8 מול 2 ו-4). לומדים בפרק <a href="29-clustering-exercises.html">תרגול אשכולות</a>, בלוקים 3–4.</div>
+        <div class="reveal-step"><strong>סעיף 3:</strong> שלושה אשכולות קיימים אחרי האיחודים של גובה 1 ולפני האיחוד הבא: <span dir="ltr">{A, B}</span>, <span dir="ltr">{C}</span>, <span dir="ltr">{D, E}</span>. בקישור יחיד חותכים בין גובה 1 לגובה 2, ובקישור מלא בין גובה 1 לגובה 3. לומדים בפרק <a href="29-clustering-exercises.html">תרגול אשכולות</a>, בלוק 2.</div>
+        <div class="reveal-step"><strong>סעיף 4:</strong> סבב 1: כל נקודה הולכת למרכז הקרוב. A ו-B (מרחק 1 מ-A מול 2 מ-C) הולכות ל-1; C, D ו-E הולכות ל-4. מרכזים חדשים: <span dir="ltr">(1+2)/2 = 1.5</span> ו-<span dir="ltr">(4+8+9)/3 = 7</span>.
+          סבב 2: C נמצאת במרחק 2.5 מ-1.5 ובמרחק 3 מ-7, ולכן <strong>עוברת לאשכול הראשון</strong>. מרכזים חדשים: <span dir="ltr">(1+2+4)/3 ≈ 2.33</span> ו-<span dir="ltr">(8+9)/2 = 8.5</span>.
+          סבב 3: C במרחק 1.67 מ-2.33 ובמרחק 4.5 מ-8.5; אף נקודה לא זזה, והאלגוריתם עוצר עם <span dir="ltr">{A, B, C}</span> ו-<span dir="ltr">{D, E}</span>. C עברה כי D ו-E משכו את המרכז השני ימינה, אל 7, והוא התרחק ממנה. לומדים בפרק <a href="29-clustering-exercises.html">תרגול אשכולות</a>, בלוק 5.</div>
+        <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 24–25, 41–56</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. חלק ב׳: בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">צוות KDD עובד לפי מפל מים: שלב אחרי שלב, ותוצאה רק בסוף. אחרי שנה מתברר שהנתונים שנבחרו בהתחלה לא מתאימים לשאלה. מה <span class="term" data-term="agilekdd">AgileKDD</span> היה משנה?</p>
@@ -283,7 +307,25 @@ r(D, Q) = 0.002161 + 0.001035 = 0.003196</code></pre>
         <li><button data-feedback="HTE מתאר את השונות בהשפעה בין פרטים, לא ממוצע בקבוצה אחת.">‏HTE</button></li>
       </ul>
     </div>
-    <p class="source-tag">מקור: <span dir="ltr">intro-kdd.pdf</span>, עמ׳ 22–25, 67–69; <span dir="ltr">lecture-02.pdf</span>, עמ׳ 49–51; <span dir="ltr">lecture-03.pdf</span>, עמ׳ 22–23; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 23–28, 44–45; <span dir="ltr">lecture-06.pdf</span>, עמ׳ 107, 114</p>
+
+    <div class="quiz">
+      <p class="quiz-q">התפלגות סכומי ההזמנות בחנות מוטה מאוד: רוב ההזמנות קטנות, ויש כמה הזמנות ענק. רוצים לסמן ערכים חריגים. איזו שיטה מהשקפים מתאימה יותר?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="לפי השקף, Z-Score מניח התפלגות נורמלית. בהתפלגות מוטה, וכשהזמנות הענק עצמן מנפחות את הממוצע ואת סטיית התקן, ההנחה הזו לא מתקיימת.">‏Z-Score עם הסף ‎|Z| > 3</button></li>
+        <li><button data-correct="true" data-feedback="נכון. IQR נשען על רבעונים, ולכן הוא עמיד לערכים קיצוניים ולא מניח התפלגות מסוימת (פרק 27, בלוקים 5–6).">‏IQR, עם הגבולות Q1 − 1.5×IQR ו-Q3 + 1.5×IQR</button></li>
+        <li><button data-feedback="שתי השיטות לא שקולות: אחת מניחה התפלגות נורמלית והשנייה לא. בהתפלגות מוטה ההבדל הזה קובע.">אין הבדל, שתיהן נותנות אותה תוצאה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בנתונים יש אשכול צפוף מאוד ואשכול דליל. נקודה X נמצאת קצת מחוץ לאשכול הצפוף, במרחק שהוא רגיל לגמרי בין נקודות של האשכול הדליל. איזה מדד מתאים לסמן את X?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. LOF משווה את הצפיפות סביב נקודה לצפיפות של השכנים שלה, ולכן מתאים לאנומליות מקומיות באזורים בצפיפות משתנה (פרק 28, בלוק 2).">‏LOF, כי הוא מודד סטייה מהצפיפות המקומית</button></li>
+        <li><button data-feedback="סף מרחק אחד לכל הנתונים לא מבחין בין האזורים: המרחק של X נראה רגיל, כי הוא דומה למרחקים באשכול הדליל.">מרחק מ-k השכנים עם סף אחד לכל הנתונים</button></li>
+        <li><button data-feedback="X קרובה לאשכול הצפוף, ולכן ב-DBSCAN עם eps שמתאים לאשכול הדליל היא תיכנס לשכונה של נקודות ליבה ולא תסומן כרעש.">‏DBSCAN עם eps שמתאים לאשכול הדליל</button></li>
+      </ul>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">intro-kdd.pdf</span>, עמ׳ 22–25, 67–69; <span dir="ltr">lecture-02.pdf</span>, עמ׳ 49–51; <span dir="ltr">lecture-03.pdf</span>, עמ׳ 22–23; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 23–28, 44–45; <span dir="ltr">lecture-06.pdf</span>, עמ׳ 107, 114; <span dir="ltr">lecture-07.pdf</span>, עמ׳ 12–13, 16</p>
   </section>
 
 </main>

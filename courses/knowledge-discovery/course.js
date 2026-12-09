@@ -102,24 +102,35 @@ window.COURSE = {
       ]
     },
     {
+      title: 'חריגות בנתונים ותרגול אשכולות',
+      modules: [
+        { id: '27-anomalies-statistical', title: 'אנומליות בנתונים: ערכים חריגים, רעש והפתעות', short: 'ערכים חריגים',
+          desc: 'שלושה סוגי ערכים חריגים, רעש והפתעות, Z-Score, IQR ותרשימי קופסה ופיזור', minutes: 25, sources: ['lecture-07.pdf'] },
+        { id: '28-density-anomalies', title: 'חריגות לפי מרחק וצפיפות: KNN, LOF ו-DBSCAN', short: 'KNN, LOF ו-DBSCAN',
+          desc: 'שכנים קרובים, צפיפות מקומית, נקודות ליבה, גבול ורעש, ותרגילי DBSCAN מהשיעור', minutes: 30, sources: ['lecture-07.pdf'] },
+        { id: '29-clustering-exercises', title: 'תרגול אשכולות: אשכול היררכי ו-K-means', short: 'תרגול אשכולות',
+          desc: 'קישור יחיד וקישור מלא, דנדרוגרמות, שאלת מבחן במרחק מנהטן ו-K-means צעד אחר צעד', minutes: 40, sources: ['lecture-07.pdf'] },
+        { id: '30-model-based-anomalies', title: 'זיהוי אנומליות במודלים: Isolation Forest, One-Class SVM ו-Autoencoders', short: 'אנומליות במודלים',
+          desc: 'מודלים לזיהוי חריגות, סדרות זמן, נתונים רב-משתניים ולא מאוזנים, יישומים ואתגרים', minutes: 30, sources: ['lecture-07.pdf'] }
+      ]
+    },
+    {
       title: 'מבחני תרגול',
       modules: [
         { id: '24-mock-exam-easy', title: 'מבחן תרגול: רמה קלה', short: 'מבחן תרגול: קל',
           desc: 'מבחן תרגול שנכתב לאתר: רעיון אחד מהשיעורים בכל סעיף, על מקרה קטן וחדש, עם פתרונות מאחורי כפתור', minutes: 60,
-          sources: ['intro-kdd.pdf', 'lecture-02.pdf', 'lecture-03.pdf', 'lecture-04.pdf', 'lecture-05.pdf', 'lecture-06.pdf'] },
+          sources: ['intro-kdd.pdf', 'lecture-02.pdf', 'lecture-03.pdf', 'lecture-04.pdf', 'lecture-05.pdf', 'lecture-06.pdf', 'lecture-07.pdf'] },
         { id: '25-mock-exam-medium', title: 'מבחן תרגול: רמה בינונית', short: 'מבחן תרגול: בינוני',
           desc: 'מבחן תרגול שנכתב לאתר: להסביר, להשוות ולחשב בשיטות של השקפים, על מספרים חדשים', minutes: 90,
-          sources: ['intro-kdd.pdf', 'lecture-02.pdf', 'lecture-03.pdf', 'lecture-04.pdf', 'lecture-05.pdf', 'lecture-06.pdf'] },
+          sources: ['intro-kdd.pdf', 'lecture-02.pdf', 'lecture-03.pdf', 'lecture-04.pdf', 'lecture-05.pdf', 'lecture-06.pdf', 'lecture-07.pdf'] },
         { id: '26-mock-exam-hard', title: 'מבחן תרגול: רמה קשה', short: 'מבחן תרגול: קשה',
           desc: 'מבחן תרגול שנכתב לאתר: תרחישים שמחברים כמה פרקים, עם החלטה על השיטה וחישובים במספרים חדשים', minutes: 120,
-          sources: ['intro-kdd.pdf', 'lecture-02.pdf', 'lecture-03.pdf', 'lecture-04.pdf', 'lecture-05.pdf', 'lecture-06.pdf'] }
+          sources: ['intro-kdd.pdf', 'lecture-02.pdf', 'lecture-03.pdf', 'lecture-04.pdf', 'lecture-05.pdf', 'lecture-06.pdf', 'lecture-07.pdf'] }
       ]
     },
     {
       title: 'בהמשך הסמסטר',
       modules: [
-        { soon: true, when: 'מפגש 8', title: 'חריגות בנתונים: ערכים חריגים, הפתעות ורעש',
-          desc: 'זיהוי ערכים חריגים ורעש, טכניקות ויישומים לזיהוי חריגות' },
         { soon: true, when: 'מפגש 9', title: 'ביואינפורמטיקה וביולוגיה חישובית',
           desc: 'מבוא לביואינפורמטיקה ושיטות מרכזיות, רשתות ביולוגיות' },
         { soon: true, when: 'מפגש 10', title: 'סוגיות אתיות ומשפטיות בכריית נתונים',
@@ -144,7 +155,8 @@ window.COURSE = {
       { title: 'הרצאה 3: אימות צולב, אשכולות וייצוג ידע', file: 'lecture-03.pdf', pages: 126 },
       { title: 'הרצאה 4: טקסט, תמונה ורשתות נוירונים', file: 'lecture-04.pdf', pages: 194 },
       { title: 'הרצאה 5: רשתות חברתיות ומדדי מרכזיות', file: 'lecture-05.pdf', pages: 149 },
-      { title: 'הרצאה 6: קהילות, אבטחת סייבר וניתוח סיבתי', file: 'lecture-06.pdf', pages: 122 }
+      { title: 'הרצאה 6: קהילות, אבטחת סייבר וניתוח סיבתי', file: 'lecture-06.pdf', pages: 122 },
+      { title: 'הרצאה 7: חריגות בנתונים ותרגול אשכולות', file: 'lecture-07.pdf', pages: 83 }
     ] },
     { group: 'כלים', items: [
       { title: 'מדריך לשימוש ב-Google Colab', file: 'colab-guide.docx' }

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חריגות לפי מרחק וצפיפות: KNN, LOF ו-DBSCAN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="28-density-anomalies">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: חריג הוא מי שאין לו שכנים</h2>
+    <p>
+      בפרק הקודם ערך חריג זוהה לפי מספרים על משתנה אחד: כמה סטיות תקן מהממוצע, או מעבר לגבולות הרבעונים.
+      כאן מסתכלים על הנקודות עצמן במרחב: נקודה שרחוקה מכל השכנות שלה, או שיושבת באזור דליל, היא החשודה.
+    </p>
+    <p>
+      שלוש שיטות בהרצאה: שתיים מבוססות מרחק (<span dir="ltr">KNN</span> ו-<span dir="ltr">LOF</span>) ואחת מבוססת צפיפות (<span dir="ltr">DBSCAN</span>), שהיא גם שיטת אשכולות.
+      מדדי המרחק עצמם הופיעו כבר ב<a href="09-kmeans.html">פרק על K-means</a>: <span class="term" data-term="euclidean-distance">מרחק אוקלידי</span> ו<span class="term" data-term="manhattan-distance">מרחק מנהטן</span>.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 16–17</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. KNN ו-LOF: מרחק מהשכנים וצפיפות מקומית</h2>
+    <p>
+      <span class="term" data-term="knn-outlier"><span dir="ltr">K-Nearest Neighbors (KNN)</span></span> לזיהוי חריגים מזהה נקודות שרחוקות מ-<span dir="ltr">k</span> השכנים הקרובים ביותר שלהן.
+      המרחק יכול להיות אוקלידי, מנהטן או מדדים אחרים, ולפי השקף אין צורך בהנחות לגבי התפלגות הנתונים. זה ההבדל מ-<span dir="ltr">Z-Score</span>, שמניח התפלגות נורמלית.
+    </p>
+    <figure class="pdf-figure">
+      <img src="../figures/28-density-anomalies/knn-neighbours.png" alt="נקודה ירוקה עם סימן שאלה במרכז שני מעגלים, מוקפת בריבועים כחולים ובמשולשים אדומים" loading="lazy">
+      <figcaption>השכנים הקרובים של נקודה, בשני רדיוסים · <span dir="ltr">lecture-07.pdf</span>, עמ׳ 16</figcaption>
+    </figure>
+    <p>
+      <span class="term" data-term="lof"><span dir="ltr">Local Outlier Factor (LOF)</span></span> מודד סטיית צפיפות <strong>מקומית</strong> של נקודה ביחס לשכנות שלה.
+      הוא טוב לזיהוי אנומליות מקומיות באזורי צפיפות משתנים: כשיש בנתונים אזור צפוף ואזור דליל, נקודה נמדדת ביחס לאזור שלה, לא ביחס לכל הנתונים.
+    </p>
+    <figure class="pdf-figure">
+      <img src="../figures/28-density-anomalies/lof-example.png" alt="שני ענני נקודות על רקע שחור, אחד קטן ואחד גדול, עם מספרים ליד נקודות בשוליים כמו 1.365, 3.425, 3.008 ו-5.908" loading="lazy">
+      <figcaption>ציוני <span dir="ltr">LOF</span>: נקודות בשולי האשכולות מקבלות ציון גבוה יותר · <span dir="ltr">lecture-07.pdf</span>, עמ׳ 16</figcaption>
+    </figure>
+    <aside class="callout callout-key">
+      <p><span dir="ltr">KNN</span> שואל "כמה רחוק אני מהשכנים שלי?". <span dir="ltr">LOF</span> שואל "כמה דליל המקום שלי לעומת המקום של השכנים שלי?". לכן <span dir="ltr">LOF</span> מתאים כשצפיפות הנתונים משתנה מאזור לאזור.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 16</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. DBSCAN: אשכולות לפי צפיפות, עם רעש</h2>
+    <p>
+      <span class="term" data-term="dbscan"><span dir="ltr">DBSCAN</span></span> הוא אשכול מרחבי מבוסס צפיפות עם רעש.
+      הוא מקבץ יחד נקודות שארוזות בצפיפות, ומסמן נקודות באזורי צפיפות נמוכה כערכים חריגים. כך הוא עושה שתי עבודות בבת אחת: מוצא אשכולות ומוצא חריגים.
+    </p>
+    <p>שני פרמטרים:</p>
+    <ul>
+      <li><span class="term" data-term="epsilon-neighborhood"><span dir="ltr">eps</span></span> (רדיוס שכונה): המרחק שמגדיר את השכונה של כל נקודה. שתי נקודות במרחק קטן מ-<span dir="ltr">eps</span> הן שכנות.</li>
+      <li><span class="term" data-term="minpts"><span dir="ltr">minPts</span></span> (מינימום נקודות): מספר הנקודות המינימלי שצריך כדי שאזור ייחשב צפוף.</li>
+    </ul>
+    <p>לפי שני הפרמטרים, כל נקודה מקבלת אחד משלושה תפקידים:</p>
+    <table>
+      <thead><tr><th>סוג</th><th>ההגדרה בשקף</th></tr></thead>
+      <tbody>
+        <tr><td><span class="term" data-term="core-point">נקודת ליבה</span> (<span dir="ltr">Core</span>)</td><td>יש לפחות <span dir="ltr">minPts</span> נקודות בתוך רדיוס <span dir="ltr">eps</span></td></tr>
+        <tr><td><span class="term" data-term="border-point">נקודת גבול</span> (<span dir="ltr">Border</span>)</td><td>נמצאת בשכונה של נקודת ליבה, אבל יש לה פחות מ-<span dir="ltr">minPts</span> נקודות ברדיוס <span dir="ltr">eps</span></td></tr>
+        <tr><td><span class="term" data-term="noise-point">נקודת רעש / חריג</span> (<span dir="ltr">Noise</span>)</td><td>לא נקודת ליבה, וגם לא בשכונה של נקודת ליבה</td></tr>
+      </tbody>
+    </table>
+    <figure class="pdf-figure">
+      <img src="../figures/28-density-anomalies/core-border-noise.png" alt="מעגלים מקווקווים סביב נקודות סגולות: נקודת ליבה, נקודת גבול ורודה ונקודת רעש לבנה בודדת" loading="lazy">
+      <figcaption>נקודת ליבה, נקודת גבול ונקודת רעש · <span dir="ltr">lecture-07.pdf</span>, עמ׳ 17</figcaption>
+    </figure>
+    <p><strong>יתרונות</strong> לפי השקף: אין צורך לציין מספר אשכולות, והוא מוצא אשכולות בצורות שרירותיות. <strong>מקרי שימוש:</strong> ניתוח גיאוגרפי, פילוח לקוחות.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 17–18</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. האלגוריתם צעד אחר צעד</h2>
+    <ol>
+      <li>מגדירים את הפרמטרים <span dir="ltr">minPts</span> ו-<span dir="ltr">eps</span>.</li>
+      <li>בוחרים נקודת התחלה שרירותית. השכונה שלה היא כל מה שבמרחק <span dir="ltr">eps</span> ממנה. אם יש בשכונה לפחות <span dir="ltr">minPts</span> נקודות, היא נקודת ליבה.</li>
+      <li>ממשיכים כך לכל הנקודות ומזהים את נקודות הליבה. לכל נקודת ליבה שעוד לא שויכה לאשכול, נפתח אשכול חדש.</li>
+      <li>מוצאים את כל השכנים של הנקודה. אם יש לפחות <span dir="ltr">minPts</span> נקודות ברדיוס <span dir="ltr">eps</span>, כל הנקודות האלה שייכות לאותו אשכול.</li>
+      <li>עוברים על הנקודות שלא בוקרו. נקודה שלא שייכת לאף אשכול מסומנת כחריג / רעש.</li>
+      <li>האלגוריתם עוצר כשכל הנקודות בוקרו.</li>
+    </ol>
+    <aside class="callout callout-warn">
+      <p>
+        שני פרטים שהפתרונות בשקפים מניחים, כדאי לזכור אותם כשפותרים:
+        (1) השקף על הפרמטרים אומר "מרחק <strong>קטן</strong> מ-<span dir="ltr">eps</span>", אבל בפתרונות נקודה במרחק <strong>שווה</strong> ל-<span dir="ltr">eps</span> נחשבת שכנה (למשל <span dir="ltr">A2</span> ו-<span dir="ltr">A7</span> במרחק <span dir="ltr">√10</span> כש-<span dir="ltr">eps = √10</span>).
+        (2) הנקודה עצמה נספרת ב-<span dir="ltr">minPts</span>: עם <span dir="ltr">minPts = 2</span>, נקודה עם שכן אחד בלבד כבר נקודת ליבה (למשל <span dir="ltr">A4</span> ו-<span dir="ltr">A8</span> בתרגיל 1).
+      </p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 18–19, 22</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. תרגיל 1: DBSCAN על שמונה נקודות</h2>
+    <p>
+      <strong>השאלה:</strong> עם <span dir="ltr">eps = 2</span> ו-<span dir="ltr">minPts = 2</span>, אילו אשכולות ימצא <span dir="ltr">DBSCAN</span> בשמונה הנקודות
+      <span dir="ltr">A1(2,10), A2(2,5), A3(8,4), A4(5,8), A5(7,5), A6(6,4), A7(1,2), A8(4,9)</span>?
+      ומה קורה כשמגדילים את <span dir="ltr">eps</span>? (בשאלה כתוב "10", אבל הפתרון בשקף משתמש ב-<span dir="ltr">√10</span>; כאן פותרים לפי הפתרון.)
+    </p>
+    <p>המרחקים האוקלידיים הרלוונטיים (מתוך מטריצת המרחקים בשקף):</p>
+    <table>
+      <thead><tr><th>זוג</th><th>מרחק</th><th>שכנים כש-<span dir="ltr">eps = 2</span>?</th><th>שכנים כש-<span dir="ltr">eps = √10 ≈ 3.16</span>?</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">A3–A5, A3–A6, A5–A6</span></td><td><span dir="ltr">√2 ≈ 1.41</span></td><td>כן</td><td>כן</td></tr>
+        <tr><td><span dir="ltr">A4–A8</span></td><td><span dir="ltr">√2 ≈ 1.41</span></td><td>כן</td><td>כן</td></tr>
+        <tr><td><span dir="ltr">A1–A8</span></td><td><span dir="ltr">√5 ≈ 2.24</span></td><td>לא</td><td>כן</td></tr>
+        <tr><td><span dir="ltr">A2–A7</span></td><td><span dir="ltr">√10 ≈ 3.16</span></td><td>לא</td><td>כן (מרחק שווה ל-<span dir="ltr">eps</span>)</td></tr>
+        <tr><td>כל שאר הזוגות</td><td><span dir="ltr">√13</span> ומעלה</td><td>לא</td><td>לא</td></tr>
+      </tbody>
+    </table>
+    <div class="reveal">
+      <p><strong>פתרו לפני שאתם פותחים:</strong> מה השכונה של כל נקודה, מי נקודת ליבה, ומה האשכולות בכל אחד משני ערכי <span dir="ltr">eps</span>?</p>
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>שלב 1, השכונות כש-<span dir="ltr">eps = 2</span>:</strong> <span dir="ltr">N(A1) = {}</span>, <span dir="ltr">N(A2) = {}</span>, <span dir="ltr">N(A3) = {A5, A6}</span>, <span dir="ltr">N(A4) = {A8}</span>, <span dir="ltr">N(A5) = {A3, A6}</span>, <span dir="ltr">N(A6) = {A3, A5}</span>, <span dir="ltr">N(A7) = {}</span>, <span dir="ltr">N(A8) = {A4}</span>.</div>
+        <div class="reveal-step"><strong>שלב 2, נקודות ליבה:</strong> כשהנקודה עצמה נספרת, מספיק שכן אחד כדי להגיע ל-<span dir="ltr">minPts = 2</span>. לכן <span dir="ltr">A3, A4, A5, A6, A8</span> הן נקודות ליבה.</div>
+        <div class="reveal-step"><strong>שלב 3, אשכולות:</strong> <span dir="ltr">C1 = {A4, A8}</span> ו-<span dir="ltr">C2 = {A3, A5, A6}</span>. ל-<span dir="ltr">A1</span>, <span dir="ltr">A2</span> ו-<span dir="ltr">A7</span> אין אף שכן, אז הן לא ליבה ולא בשכונה של ליבה: <strong>ערכים חריגים</strong>.</div>
+        <div class="reveal-step"><strong>שלב 4, <span dir="ltr">eps = √10</span>:</strong> השכונות גדלות. <span dir="ltr">A1</span> נכנסת לשכונה של <span dir="ltr">A8</span> (מרחק <span dir="ltr">√5</span>) ומצטרפת ל-<span dir="ltr">C1</span>. <span dir="ltr">A2</span> ו-<span dir="ltr">A7</span> הופכות לשכנות (מרחק <span dir="ltr">√10</span>) ויוצרות אשכול חדש <span dir="ltr">C3 = {A2, A7}</span>. התוצאה: שלושה אשכולות ואף חריג.</div>
+      </div>
+    </div>
+    <figure class="pdf-figure">
+      <img src="../figures/28-density-anomalies/dbscan-exercise-solution.png" alt="שני שרטוטי רשת 10 על 10. משמאל, eps שווה 2: שני אשכולות מוקפים ושלוש נקודות בודדות. מימין, eps שווה שורש 10: שלושה אשכולות מוקפים" loading="lazy">
+      <figcaption>הפתרון בשרטוט: משמאל <span dir="ltr">eps = 2</span>, מימין <span dir="ltr">eps = √10</span> · <span dir="ltr">lecture-07.pdf</span>, עמ׳ 23</figcaption>
+    </figure>
+    <aside class="callout callout-note">
+      <p>במטריצת המרחקים בשקף (עמ׳ 21) המרחק <span dir="ltr">A1–A3</span> רשום <span dir="ltr">√36</span>. החישוב הנכון: <span dir="ltr">(2−8)² + (10−4)² = 36 + 36 = 72</span>, כלומר <span dir="ltr">√72 ≈ 8.5</span>, כמו בטבלה של תרגיל 7. זה לא משנה את התשובה, כי שני הערכים רחוקים מ-<span dir="ltr">eps</span>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 20–23; אותו תרגיל חוזר כתרגיל 3, עמ׳ 37–40</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. תרגיל 7: אותן נקודות, eps גדול יותר</h2>
+    <p>
+      בתרגיל 7 מופיעות <strong>אותן שמונה נקודות</strong> בשמות אחרים:
+      <span dir="ltr">A1(2,10), A2(2,5), A3(8,4), B1(5,8), B2(7,5), B3(6,4), C1(1,2), C2(4,9)</span>.
+      כלומר <span dir="ltr">A4→B1</span>, <span dir="ltr">A5→B2</span>, <span dir="ltr">A6→B3</span>, <span dir="ltr">A7→C1</span>, <span dir="ltr">A8→C2</span>.
+      עם <span dir="ltr">eps = 2</span> ו-<span dir="ltr">minPts = 2</span> התשובה זהה לתרגיל 1: אשכולות <span dir="ltr">{A3, B2, B3}</span> ו-<span dir="ltr">{B1, C2}</span>, וחריגים <span dir="ltr">A1, A2, C1</span>.
+    </p>
+    <div class="reveal">
+      <p><strong>המשך התרגיל:</strong> מה קורה כש-<span dir="ltr">eps = 5</span> ו-<span dir="ltr">minPts = 2</span>?</p>
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>שלב 1:</strong> ל-<span dir="ltr">A2</span> יש עכשיו שש שכנות: <span dir="ltr">A1</span> (5), <span dir="ltr">B1</span> (4.2), <span dir="ltr">B2</span> (5), <span dir="ltr">B3</span> (4.1), <span dir="ltr">C1</span> (3.2) ו-<span dir="ltr">C2</span> (4.5). היא נקודת ליבה שמחברת כמעט את כולן.</div>
+        <div class="reveal-step"><strong>שלב 2:</strong> <span dir="ltr">A3</span> שכנה של <span dir="ltr">B1, B2, B3</span>, ש-<span dir="ltr">A2</span> כבר מחוברת אליהן. כל נקודה היא ליבה או בשכונה של ליבה.</div>
+        <div class="reveal-step"><strong>שלב 3:</strong> אין חריגים, ויש <strong>אשכול אחד</strong>. רדיוס גדול מדי מאחד הכול: גם הנקודות שהיו חריגות "נבלעות".</div>
+      </div>
+    </div>
+    <aside class="callout callout-key">
+      <p>אותן נקודות, שלושה ערכי <span dir="ltr">eps</span>, שלוש תמונות: ב-2 שני אשכולות ושלושה חריגים, ב-<span dir="ltr">√10</span> שלושה אשכולות בלי חריגים, ב-5 אשכול אחד. הבחירה של <span dir="ltr">eps</span> קובעת מה ייחשב חריג.</p>
+    </aside>
+    <aside class="callout callout-note">
+      <p>
+        כמה פרטים בשקפי הפתרון של תרגיל 7 לא מדויקים, והמסקנות לא משתנות:
+        בטבלה רשום <span dir="ltr">√42</span> בתאים <span dir="ltr">A1–B3</span> ו-<span dir="ltr">B1–C1</span>, והחישוב נותן <span dir="ltr">√52 ≈ 7.2</span> בשניהם;
+        בשקף של <span dir="ltr">eps = 5</span> רוב השכונות מסומנות <span dir="ltr">N2</span> במקום <span dir="ltr">N5</span>, והשכונה של <span dir="ltr">B1</span> כוללת את <span dir="ltr">B1</span> עצמה.
+      </p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 57–61</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">בנתונים יש אשכול צפוף מאוד של לקוחות ואשכול דליל. לקוח אחד יושב קצת מחוץ לאשכול הצפוף, במרחק שבאשכול הדליל היה נחשב רגיל לגמרי. איזו שיטה תזהה אותו כחריג בצורה הטבעית ביותר?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="מרחק אחד מהשכנים, בלי להתחשב בצפיפות האזור, עלול להיראות רגיל: במרחק כזה יש הרבה נקודות רגילות באשכול הדליל.">KNN עם סף מרחק אחד לכל הנתונים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. LOF מודד את הצפיפות של הנקודה ביחס לשכנות שלה, ולכן הוא טוב לאנומליות מקומיות באזורי צפיפות משתנים.">LOF</button></li>
+        <li><button data-feedback="Z-Score מסתכל על משתנה אחד ביחס לממוצע של כל הנתונים, ולא על השכונה המקומית של הנקודה.">Z-Score</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בתרגיל 1 (<span dir="ltr">eps = 2</span>) משנים רק את <span dir="ltr">minPts</span> מ-2 ל-3, כשהנקודה עצמה נספרת. מה יקרה לאשכול <span dir="ltr">{A4, A8}</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="A4 ו-A8 הן שכנות רק זו של זו. עם הנקודה עצמה יש לכל אחת 2 נקודות בשכונה, פחות מ-3.">יישאר אשכול, כי המרחק ביניהן לא השתנה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לכל אחת רק 2 נקודות בשכונה (היא ושכנתה), פחות מ-3, ואין נקודת ליבה אחרת בסביבה. שתיהן הופכות לחריגים. {A3, A5, A6} שורד, כי לכל אחת מהן 3 נקודות.">שתי הנקודות יהפכו לחריגים</button></li>
+        <li><button data-feedback="אין להן שכנה משותפת עם A3, A5 או A6; המרחק אליהן גדול מ-2. העלאת minPts לא יוצרת שכנויות חדשות.">הן יצטרפו לאשכול {A3, A5, A6}</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">עם <span dir="ltr">minPts = 4</span>, לנקודה P יש בשכונה רק 2 נקודות, ואחת מהן היא נקודת ליבה. מה P?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="לנקודת ליבה צריך לפחות minPts נקודות ברדיוס eps. ל-P יש רק 2.">נקודת ליבה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. P בשכונה של נקודת ליבה אבל אין לה מספיק נקודות משלה: זו בדיוק ההגדרה של נקודת גבול, והיא שייכת לאשכול של הליבה.">נקודת גבול</button></li>
+        <li><button data-feedback="רעש היא נקודה שאינה ליבה וגם לא בשכונה של ליבה. ל-P יש שכנה שהיא ליבה.">נקודת רעש</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">חמש נקודות: <span dir="ltr">P1(0,0), P2(1,0), P3(5,5), P4(5,6), P5(9,0)</span>. עם <span dir="ltr">eps = 1.5</span> ו-<span dir="ltr">minPts = 2</span> (הנקודה עצמה נספרת), מה ימצא <span dir="ltr">DBSCAN</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. P1–P2 במרחק 1 ו-P3–P4 במרחק 1, ולכן כל אחת מהן ליבה. P5 רחוקה מכולן ואין לה שכן: חריג.">שני אשכולות ונקודה חריגה אחת</button></li>
+        <li><button data-feedback="המרחק בין {P1,P2} ל-{P3,P4} הוא יותר מ-5, הרבה מעבר ל-eps. שום שרשרת לא מחברת ביניהם.">אשכול אחד בלי חריגים</button></li>
+        <li><button data-feedback="DBSCAN לא דורש לבחור מספר אשכולות, ונקודה בלי שכנים לא נכנסת לאף אשכול: היא מסומנת כרעש.">שלושה אשכולות, כולל P5 לבדה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בתרגיל 7 הגדלת <span dir="ltr">eps</span> מ-2 ל-5 העלימה את כל החריגים. מה הלקח?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="אשכול אחד שבולע הכול לא מגלה שום מבנה בנתונים. רדיוס גדול יותר הוא לא בהכרח טוב יותר.">eps גדול תמיד עדיף, כי פחות נקודות הולכות לאיבוד</button></li>
+        <li><button data-correct="true" data-feedback="נכון. eps קובע מה נחשב 'צפוף'. רדיוס גדול מדי מחבר אזורים שונים לאשכול אחד ומעלים חריגים אמיתיים; קטן מדי הופך הרבה נקודות לרעש.">eps קובע מה ייחשב חריג, ורדיוס גדול מדי מאחד הכול לאשכול אחד</button></li>
+        <li><button data-feedback="minPts נשאר 2 בשני המקרים. השינוי כולו נובע מ-eps.">התוצאה השתנתה בגלל minPts</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">חברת משלוחים רוצה לגלות אזורי ביקוש על מפה. האזורים בצורות לא סדירות (לאורך כבישים), ולא ידוע כמה אזורים יש. למה <span dir="ltr">DBSCAN</span> מתאים כאן יותר מ-<span dir="ltr">K-means</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. לפי השקף DBSCAN לא דורש לציין מספר אשכולות ומוצא אשכולות בצורות שרירותיות, ובנוסף מסמן נקודות בודדות כרעש. ב-K-means צריך לבחור K מראש.">הוא לא צריך לדעת מראש כמה אשכולות יש, ומוצא אשכולות בכל צורה</button></li>
+        <li><button data-feedback="שתי השיטות משתמשות במרחק. היתרון של DBSCAN הוא בשאלת מספר האשכולות וצורתם.">הוא לא משתמש במדד מרחק בכלל</button></li>
+        <li><button data-feedback="ב-DBSCAN יש שני פרמטרים, eps ו-minPts. הוא לא חופשי מפרמטרים.">אין לו שום פרמטר לכוונן</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

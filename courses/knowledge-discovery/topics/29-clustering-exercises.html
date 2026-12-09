@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>תרגול אשכולות: אשכול היררכי ו-K-means</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="29-clustering-exercises">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. מה מתרגלים כאן</h2>
+    <p>
+      באמצע ההרצאה יש סדרת תרגילי אשכולות. ה-<span dir="ltr">DBSCAN</span> שבהם נמצא בפרק <a href="28-density-anomalies.html">חריגות לפי מרחק וצפיפות</a>.
+      כאן שני הסוגים האחרים: <span class="term" data-term="hierarchical-clustering">אשכול היררכי מצרף</span>, שהופיע בפרק <a href="21-communities.html">קהילות</a>, ו-<span class="term" data-term="k-means">K-means</span> מ<a href="09-kmeans.html">פרק האשכולות</a>.
+    </p>
+    <p>
+      באשכול היררכי מצרף כל נקודה מתחילה כאשכול משלה, ובכל שלב מאחדים את שני האשכולות הקרובים ביותר, עד שנשאר אשכול אחד. את התהליך מציירים כ<span class="term" data-term="dendrogram">דנדרוגרמה</span>: עץ שבו גובה כל חיבור הוא המרחק שבו שני האשכולות התאחדו.
+      השאלה המרכזית היא איך מודדים מרחק בין <strong>אשכולות</strong>, ולא רק בין נקודות. בתרגילים יש שתי דרכים:
+    </p>
+    <table>
+      <thead><tr><th>קישור</th><th>המרחק בין שני אשכולות</th><th>איפה בשקפים</th></tr></thead>
+      <tbody>
+        <tr><td><span class="term" data-term="single-link">קישור יחיד</span> (<span dir="ltr">Single link</span>)</td><td>המרחק <strong>הקטן</strong> ביותר בין נקודה באשכול אחד לנקודה באשכול השני: <span dir="ltr">dis(Ki, Kj) = min(tip, tjq)</span></td><td>עמ׳ 25</td></tr>
+        <tr><td><span class="term" data-term="complete-link">קישור מלא</span> (<span dir="ltr">Complete link</span>)</td><td>המרחק <strong>הגדול</strong> ביותר בין נקודה באשכול אחד לנקודה באשכול השני (כך מחושבים המספרים האדומים בפתרון תרגיל 4)</td><td>עמ׳ 42</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 24–25, 41–42</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. שאלה 2 (שאלת מבחן): קישור יחיד עם מרחק מנהטן</h2>
+    <aside class="callout callout-exam">
+      <p>השאלה מוצגת בשקף בפורמט של שאלת מבחן, "שאלה 2 (25 נקודות)", עם ההוראה: הדגימו את כל השלבים והגדירו את האשכולות הסופיים.</p>
+    </aside>
+    <p>
+      <strong>השאלה:</strong> בצעו אשכול לעשר הנקודות הבאות באלגוריתם <span dir="ltr">Agglomerative Hierarchical Clustering</span>.
+      פונקציית המרחק בין פריטים היא <span class="term" data-term="manhattan-distance">מרחק מנהטן</span>, ופונקציית המרחק בין אשכולות היא המרחק המינימלי (קישור יחיד).
+    </p>
+    <table>
+      <thead><tr><th>נקודה</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">(x, y)</span></td><td><span dir="ltr">(1,2)</span></td><td><span dir="ltr">(4,8)</span></td><td><span dir="ltr">(3,9)</span></td><td><span dir="ltr">(7,3)</span></td><td><span dir="ltr">(4,3)</span></td><td><span dir="ltr">(2,4)</span></td><td><span dir="ltr">(5,2)</span></td><td><span dir="ltr">(3,5)</span></td><td><span dir="ltr">(2,5)</span></td><td><span dir="ltr">(6,6)</span></td></tr>
+      </tbody>
+    </table>
+<pre><code>d(i, j) = |xi1 − xj1| + |xi2 − xj2|</code></pre>
+    <p>למשל <span dir="ltr">d(1, 6) = |1 − 2| + |2 − 4| = 1 + 2 = 3</span>.</p>
+    <div class="reveal">
+      <p><strong>פתרו לפני שאתם פותחים:</strong> בנו את מטריצת המרחקים, ובכל שלב אחדו את שני האשכולות הקרובים ביותר.</p>
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>מרחק 1:</strong> <span dir="ltr">d(6, 9) = 1</span> ו-<span dir="ltr">d(8, 9) = 1</span>. נוצר האשכול <span dir="ltr">{6, 8, 9}</span>.</div>
+        <div class="reveal-step"><strong>מרחק 2:</strong> <span dir="ltr">d(2, 3) = 2</span> ו-<span dir="ltr">d(5, 7) = 2</span>. נוצרים <span dir="ltr">{2, 3}</span> ו-<span dir="ltr">{5, 7}</span>.</div>
+        <div class="reveal-step"><strong>מרחק 3:</strong> שלושה חיבורים באותו גובה.
+          נקודה 1 מצטרפת ל-<span dir="ltr">{6, 8, 9}</span> (<span dir="ltr">d(1, 6) = 3</span>);
+          נקודה 4 מצטרפת ל-<span dir="ltr">{5, 7}</span> (<span dir="ltr">d(4, 5) = 3</span>, <span dir="ltr">d(4, 7) = 3</span>);
+          והשניים מתאחדים זה עם זה (<span dir="ltr">d(5, 6) = 3</span>, <span dir="ltr">d(5, 8) = 3</span>).
+          אחרי גובה 3: <span dir="ltr">{1, 4, 5, 6, 7, 8, 9}</span>, <span dir="ltr">{2, 3}</span>, <span dir="ltr">{10}</span>.</div>
+        <div class="reveal-step"><strong>מרחק 4:</strong> <span dir="ltr">{2, 3}</span> מצטרף לאשכול הגדול (<span dir="ltr">d(2, 8) = 4</span>, <span dir="ltr">d(3, 8) = 4</span>), ו-10 מצטרפת גם היא (<span dir="ltr">d(10, 2) = d(10, 4) = d(10, 8) = 4</span>). כל עשר הנקודות באשכול אחד.</div>
+        <div class="reveal-step"><strong>האשכולות הסופיים:</strong> חותכים את הדנדרוגרמה בגובה שבין 3 ל-4 ומקבלים שלושה אשכולות: <span dir="ltr">{1, 4, 5, 6, 7, 8, 9}</span>, <span dir="ltr">{2, 3}</span> ו-<span dir="ltr">{10}</span>.</div>
+      </div>
+    </div>
+    <aside class="callout callout-warn">
+      <p>
+        <strong>בשקפי הפתרון (עמ׳ 31–36) יש טעות חישוב, וכדאי להכיר את שתי הגרסאות.</strong>
+        השקף בעמ׳ 31 רושם 3 בין <span dir="ltr">{4, 5, 7}</span> לנקודה 1 ובין <span dir="ltr">{4, 5, 7}</span> ל-<span dir="ltr">{2, 3}</span>, ולכן מחבר את שתיהן כבר בגובה 3.
+        החישוב הנכון: המרחק הקטן מ-1 לקבוצה הוא 4 (<span dir="ltr">d(1, 5) = d(1, 7) = 4</span>), והמרחק הקטן מ-<span dir="ltr">{2, 3}</span> לקבוצה הוא 5 (<span dir="ltr">d(2, 5) = 5</span>).
+        נקודה 1 עדיין מגיעה לאשכול הגדול בגובה 3, אבל דרך 6. לעומת זאת <span dir="ltr">{2, 3}</span> מצטרף רק בגובה 4, דרך נקודה 8, באותו גובה כמו 10.
+        גם במטריצה בעמ׳ 26 רשום <span dir="ltr">d(4, 10) = 6</span>, והנכון: <span dir="ltr">|7 − 6| + |3 − 6| = 4</span>.
+        בדנדרוגרמה של השקף <span dir="ltr">{2, 3}</span> מחובר בגובה 3; לפי החישוב הוא מחובר בגובה 4.
+      </p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 24–36</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. תרגיל 4: קישור יחיד מול קישור מלא</h2>
+    <p><strong>השאלה:</strong> השתמשו בקישור יחיד ובקישור מלא כדי לקבץ את הנתונים לפי מטריצת המרחקים, והראו את הדנדרוגרמות.</p>
+    <table>
+      <thead><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr></thead>
+      <tbody>
+        <tr><td>A</td><td>0</td><td>1</td><td>4</td><td>5</td></tr>
+        <tr><td>B</td><td></td><td>0</td><td>2</td><td>6</td></tr>
+        <tr><td>C</td><td></td><td></td><td>0</td><td>3</td></tr>
+        <tr><td>D</td><td></td><td></td><td></td><td>0</td></tr>
+      </tbody>
+    </table>
+    <div class="reveal">
+      <p><strong>פתרו לפני שאתם פותחים:</strong> מה סדר האיחודים, ובאיזה גובה, בכל אחד משני סוגי הקישור?</p>
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>בשתי השיטות, צעד ראשון:</strong> המרחק הקטן ביותר הוא <span dir="ltr">A–B = 1</span>, ולכן <span dir="ltr">A+B</span> מתאחדים בגובה 1.</div>
+        <div class="reveal-step"><strong>קישור יחיד:</strong> <span dir="ltr">(A+B)–C = min(4, 2) = 2</span>, <span dir="ltr">(A+B)–D = min(5, 6) = 5</span>, <span dir="ltr">C–D = 3</span>. הקטן הוא 2: C מצטרף, <span dir="ltr">A+B+C</span>. אחר כך <span dir="ltr">(A+B+C)–D = min(5, 6, 3) = 3</span>: D מצטרף בגובה 3.</div>
+        <div class="reveal-step"><strong>קישור מלא:</strong> <span dir="ltr">(A+B)–C = max(4, 2) = 4</span>, <span dir="ltr">(A+B)–D = max(5, 6) = 6</span>, <span dir="ltr">C–D = 3</span>. הקטן הוא 3: הפעם <span dir="ltr">C+D</span> מתאחדים. אחר כך <span dir="ltr">(A+B)–(C+D) = max(4, 5, 2, 6) = 6</span>: שני הזוגות מתאחדים בגובה 6.</div>
+        <div class="reveal-step"><strong>ההבדל:</strong> בקישור יחיד מספיק שנקודה אחת של C קרובה ל-B; בקישור מלא כל הנקודות צריכות להיות קרובות, ולכן C "מעדיף" את D. שני עצים שונים מאותה מטריצה.</div>
+      </div>
+    </div>
+    <aside class="callout callout-note">
+      <p>בשקף הפתרון (עמ׳ 42) הטבלה האדומה השנייה, של הקישור המלא, מסומנת <span dir="ltr">A+B+C</span>, <span dir="ltr">A+B+D</span> ו-<span dir="ltr">C</span>. לפי החישוב שבטבלה הראשונה (C–D = 3 מסומן בעיגול), השלב השני מאחד את <span dir="ltr">C+D</span>, והטבלה צריכה להיות בין <span dir="ltr">A+B</span> ל-<span dir="ltr">C+D</span>, במרחק 6.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 41–42</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. תרגיל 5: שמונה נקודות, שני סוגי קישור</h2>
+    <p>
+      <strong>השאלה:</strong> קבצו את שמונה הנקודות של תרגיל 1, <span dir="ltr">A1(2,10), A2(2,5), A3(8,4), A4(5,8), A5(7,5), A6(6,4), A7(1,2), A8(4,9)</span>, באשכול היררכי, עם מרחק אוקלידי.
+      השאלה מבקשת גם קישור ממוצע (ובתרגיל 6, שזהה לו, גם מדואיד וצנטרואיד), אבל השקפים פותרים רק קישור יחיד וקישור מלא, וכך גם כאן.
+    </p>
+    <p>
+      הפתרון בשקף כתוב כטבלה: לכל סף מרחק <span dir="ltr">d</span>, כמה אשכולות (<span dir="ltr">k</span>) יש ומה הם, אם מאחדים כל מה שמרחקו עד <span dir="ltr">d</span>.
+      זו בדיוק "חיתוך" של הדנדרוגרמה בגובה <span dir="ltr">d</span>.
+    </p>
+    <div class="reveal">
+      <p><strong>קישור יחיד:</strong> באיזה גובה מתחבר כל אשכול?</p>
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>גובה <span dir="ltr">√2 ≈ 1.41</span>:</strong> <span dir="ltr">{A3, A5, A6}</span> ו-<span dir="ltr">{A4, A8}</span>.</div>
+        <div class="reveal-step"><strong>גובה <span dir="ltr">√5 ≈ 2.24</span>:</strong> A1 מצטרפת ל-<span dir="ltr">{A4, A8}</span>.</div>
+        <div class="reveal-step"><strong>גובה <span dir="ltr">√10 ≈ 3.16</span>:</strong> <span dir="ltr">{A2, A7}</span>. <strong>גובה <span dir="ltr">√13 ≈ 3.61</span>:</strong> <span dir="ltr">{A1, A4, A8}</span> ו-<span dir="ltr">{A3, A5, A6}</span> מתאחדים (דרך <span dir="ltr">A4–A5</span>).</div>
+        <div class="reveal-step"><strong>גובה <span dir="ltr">√17 ≈ 4.12</span>:</strong> הכול באשכול אחד (דרך <span dir="ltr">A2–A6</span>).</div>
+        <div class="reveal-step"><strong>בטבלה של השקף:</strong> <span dir="ltr">d = 2</span>: 5 אשכולות; <span dir="ltr">d = 3</span>: 4; <span dir="ltr">d = 4</span>: 2, כלומר <span dir="ltr">{A1, A3, A4, A5, A6, A8}</span> ו-<span dir="ltr">{A2, A7}</span>; <span dir="ltr">d = 5</span>: 1. הטבלה בשקף נכונה.</div>
+      </div>
+    </div>
+    <div class="reveal">
+      <p><strong>קישור מלא:</strong> באיזה גובה מתחבר כל אשכול?</p>
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>גובה 1.41:</strong> <span dir="ltr">{A3, A5}</span> ו-<span dir="ltr">{A4, A8}</span>. <strong>גובה 2:</strong> A6 מצטרפת ל-<span dir="ltr">{A3, A5}</span> (המרחק הגדול הוא <span dir="ltr">A3–A6 = 2</span>).</div>
+        <div class="reveal-step"><strong>גובה 3.16:</strong> <span dir="ltr">{A2, A7}</span>. <strong>גובה <span dir="ltr">√13 ≈ 3.61</span>:</strong> A1 מצטרפת ל-<span dir="ltr">{A4, A8}</span> (המרחק הגדול הוא <span dir="ltr">A1–A4</span>).</div>
+        <div class="reveal-step"><strong>גובה <span dir="ltr">√53 ≈ 7.28</span>:</strong> <span dir="ltr">{A2, A7}</span> ו-<span dir="ltr">{A3, A5, A6}</span> מתאחדים. <strong>גובה <span dir="ltr">√72 ≈ 8.49</span>:</strong> הכול באשכול אחד.</div>
+        <div class="reveal-step"><strong>בטבלת סף:</strong> <span dir="ltr">d = 2, 3</span>: 5 אשכולות; <span dir="ltr">d = 4</span> עד <span dir="ltr">7</span>: 3 אשכולות, <span dir="ltr">{A4, A8, A1}</span>, <span dir="ltr">{A3, A5, A6}</span>, <span dir="ltr">{A2, A7}</span>; <span dir="ltr">d = 8</span>: 2 אשכולות, <span dir="ltr">{A1, A4, A8}</span> ו-<span dir="ltr">{A2, A3, A5, A6, A7}</span>; <span dir="ltr">d = 9</span>: 1.</div>
+      </div>
+    </div>
+    <aside class="callout callout-warn">
+      <p>
+        בטבלת הקישור המלא בשקף (עמ׳ 44) השורות עד <span dir="ltr">d = 5</span> נכונות. בשורות <span dir="ltr">d = 6</span> ו-<span dir="ltr">d = 7</span> השקף מאחד את <span dir="ltr">{A4, A8, A1}</span> עם <span dir="ltr">{A3, A5, A6}</span>, אבל בקישור מלא המרחק ביניהם הוא המרחק הגדול, <span dir="ltr">A1–A3 = √72 ≈ 8.49</span>.
+        לפי החישוב, בגובה 6–7 עדיין יש שלושה אשכולות, והאיחוד הבא הוא דווקא של <span dir="ltr">{A2, A7}</span> עם <span dir="ltr">{A3, A5, A6}</span>, בגובה 7.28.
+      </p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 43–45 (תרגיל 6 בעמ׳ 45 זהה לתרגיל 5)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. תרגיל 7: K-means צעד אחר צעד</h2>
+    <p>
+      <strong>השאלה</strong> (שאלה 10.2 מהספר): מקבצים לשלושה אשכולות את הנקודות
+      <span dir="ltr">A1(2,10), A2(2,5), A3(8,4), B1(5,8), B2(7,5), B3(6,4), C1(1,2), C2(4,9)</span>, עם מרחק אוקלידי.
+      המרכזים ההתחלתיים הם <span dir="ltr">A1</span>, <span dir="ltr">B1</span> ו-<span dir="ltr">C1</span>. הראו (א) את שלושת המרכזים אחרי הסיבוב הראשון; (ב) את שלושת האשכולות הסופיים.
+    </p>
+    <p>
+      תזכורת מ<a href="09-kmeans.html">פרק K-means</a>: בכל סיבוב משייכים כל נקודה למרכז הקרוב, ואז מחשבים מחדש כל מרכז כ<span class="term" data-term="centroid">ממוצע</span> הנקודות שלו. עוצרים כשהשיוך לא משתנה.
+      כדי להשוות מרחקים מספיק להשוות את ריבועי המרחקים, בלי להוציא שורש.
+    </p>
+    <div class="reveal">
+      <p><strong>פתרו לפני שאתם פותחים:</strong> סיבוב אחרי סיבוב, עד שאין שינוי.</p>
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>סיבוב 1, שיוך:</strong> <span dir="ltr">A2</span> הכי קרובה ל-C1 (<span dir="ltr">√10 ≈ 3.2</span>); <span dir="ltr">A3</span> ל-B1 (5); <span dir="ltr">B2</span> ל-B1 (<span dir="ltr">√13 ≈ 3.6</span>); <span dir="ltr">B3</span> ל-B1 (<span dir="ltr">√17 ≈ 4.1</span>); <span dir="ltr">C2</span> ל-B1 (<span dir="ltr">√2 ≈ 1.4</span>). האשכולות: <span dir="ltr">{A1}</span>, <span dir="ltr">{A3, B1, B2, B3, C2}</span>, <span dir="ltr">{A2, C1}</span>.</div>
+        <div class="reveal-step"><strong>תשובה (א), המרכזים אחרי סיבוב 1:</strong> <span dir="ltr">(2, 10)</span>; <span dir="ltr">((8+5+7+6+4)/5, (4+8+5+4+9)/5) = (6, 6)</span>; <span dir="ltr">((2+1)/2, (5+2)/2) = (1.5, 3.5)</span>.</div>
+        <div class="reveal-step"><strong>סיבוב 2:</strong> <span dir="ltr">C2(4,9)</span> קרובה עכשיו יותר ל-<span dir="ltr">(2,10)</span> (ריבוע מרחק 5) מאשר ל-<span dir="ltr">(6,6)</span> (13), ועוברת. האשכולות: <span dir="ltr">{A1, C2}</span>, <span dir="ltr">{A3, B1, B2, B3}</span>, <span dir="ltr">{A2, C1}</span>. מרכזים: <span dir="ltr">(3, 9.5)</span>, <span dir="ltr">(6.5, 5.25)</span>, <span dir="ltr">(1.5, 3.5)</span>.</div>
+        <div class="reveal-step"><strong>סיבוב 3:</strong> <span dir="ltr">B1(5,8)</span>: ריבוע המרחק ל-<span dir="ltr">(3, 9.5)</span> הוא 6.25, ול-<span dir="ltr">(6.5, 5.25)</span> הוא 9.8125. B1 עוברת. האשכולות: <span dir="ltr">{A1, B1, C2}</span>, <span dir="ltr">{A3, B2, B3}</span>, <span dir="ltr">{A2, C1}</span>. מרכזים: <span dir="ltr">(3.67, 9)</span>, <span dir="ltr">(7, 4.33)</span>, <span dir="ltr">(1.5, 3.5)</span>.</div>
+        <div class="reveal-step"><strong>סיבוב 4:</strong> אף נקודה לא מחליפה אשכול, והאלגוריתם עוצר. <strong>תשובה (ב):</strong> <span dir="ltr">{A1, B1, C2}</span>, <span dir="ltr">{A3, B2, B3}</span>, <span dir="ltr">{A2, C1}</span>.</div>
+      </div>
+    </div>
+    <figure class="pdf-figure">
+      <img src="../figures/29-clustering-exercises/kmeans-final-clusters.png" alt="תרשים פיזור של שמונה הנקודות בשלושה צבעים: שלוש נקודות למעלה משמאל, שלוש למטה מימין ושתיים למטה משמאל" loading="lazy">
+      <figcaption>שלושת האשכולות הסופיים · <span dir="ltr">lecture-07.pdf</span>, עמ׳ 55</figcaption>
+    </figure>
+    <aside class="callout callout-note">
+      <p>שתי אי-דיוקים קטנים בשקפים, בלי השפעה על התשובה: בטבלה בעמ׳ 48 המרחק <span dir="ltr">A1–B2</span> רשום <span dir="ltr">√51</span>, והנכון <span dir="ltr">√50 ≈ 7.07</span>; ובעמ׳ 52 המרחק של <span dir="ltr">B2</span> למרכז <span dir="ltr">(6.5, 5.25)</span> רשום <span dir="ltr">√0.325</span>, והנכון <span dir="ltr">√0.3125 ≈ 0.56</span>.</p>
+    </aside>
+    <p>
+      השקפים מראים גם את אותו התרגיל ב-<span dir="ltr">WEKA</span> (<span dir="ltr">SimpleKMeans</span>), עם אותם שלושה אשכולות, כמו ב<a href="09-kmeans.html">פרק K-means</a> על נתוני הגולף.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 46–56</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">מטריצת מרחקים: <span dir="ltr">P–Q = 1, P–R = 3, Q–R = 6, R–S = 4, P–S = 7, Q–S = 8</span>. בקישור <strong>מלא</strong>, מה מתאחד בשלב השני?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זו התשובה של קישור יחיד, שלוקח את המרחק הקטן min(3, 6) = 3. בקישור מלא לוקחים את הגדול: max(3, 6) = 6.">P+Q עם R, בגובה 3</button></li>
+        <li><button data-correct="true" data-feedback="נכון. אחרי P+Q: (P+Q)–R = max(3, 6) = 6, (P+Q)–S = max(7, 8) = 8, R–S = 4. הקטן הוא 4, ולכן R ו-S מתאחדים.">R עם S, בגובה 4</button></li>
+        <li><button data-feedback="(P+Q)–S בקישור מלא הוא max(7, 8) = 8, הגדול מכולם. הוא יתאחד אחרון.">P+Q עם S, בגובה 7</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">באותה מטריצה, בקישור מלא, חותכים את הדנדרוגרמה בגובה 5. אילו אשכולות מתקבלים?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. P+Q התאחדו בגובה 1 ו-R+S בגובה 4; האיחוד האחרון הוא בגובה max(3, 6, 7, 8) = 8, מעל החיתוך.">{P, Q} ו-{R, S}</button></li>
+        <li><button data-feedback="בקישור מלא R מתאחד קודם עם S (בגובה 4). החיבור של R ל-P+Q בגובה 3 שייך לקישור יחיד.">{P, Q, R} ו-{S}</button></li>
+        <li><button data-feedback="האיחוד האחרון קורה בגובה 8, מעל החיתוך בגובה 5, ולכן בגובה 5 יש עדיין שני אשכולות.">אשכול אחד של כל הארבע</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה מרחק המנהטן בין <span dir="ltr">(1, 2)</span> ל-<span dir="ltr">(4, 6)</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="5 הוא המרחק האוקלידי: √(3² + 4²). במנהטן מחברים את ההפרשים בלי ריבועים ושורש.">5</button></li>
+        <li><button data-correct="true" data-feedback="נכון. |1 − 4| + |2 − 6| = 3 + 4 = 7, כמו הליכה לאורך הצירים.">7</button></li>
+        <li><button data-feedback="25 הוא סכום הריבועים 9 + 16, לפני השורש של המרחק האוקלידי. במנהטן לא מעלים בריבוע.">25</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ב-K-means עם שני מרכזים, <span dir="ltr">(0, 0)</span> ו-<span dir="ltr">(10, 0)</span>, יש ארבע נקודות: <span dir="ltr">(2, 1), (3, 0), (9, 2), (6, 0)</span>. מה המרכזים אחרי סיבוב אחד?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="(6, 0) רחוקה 6 מ-(0,0) ו-4 בלבד מ-(10,0), ולכן היא משויכת למרכז השני.">(3.67, 0.33) ו-(9, 2)</button></li>
+        <li><button data-correct="true" data-feedback="נכון. (2,1) ו-(3,0) הולכות ל-(0,0) והממוצע שלהן (2.5, 0.5). (9,2) ו-(6,0) הולכות ל-(10,0) והממוצע שלהן (7.5, 1).">(2.5, 0.5) ו-(7.5, 1)</button></li>
+        <li><button data-feedback="המרכז החדש הוא ממוצע הנקודות שבאשכול, בלי המרכז הישן. כאן נראה שהמרכז הישן נכנס לממוצע.">(1.67, 0.33) ו-(8.33, 0.67)</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בתרגיל 7 המרכזים זזו בסיבובים 2 ו-3, ובסיבוב 4 לא. למה אפשר לעצור שם?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="אין מספר סיבובים קבוע. האלגוריתם עוצר כשהשיוך מתייצב, בין אם זה קורה אחרי סיבוב אחד או אחרי עשרה.">כי K-means תמיד רץ ארבעה סיבובים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. אם אף נקודה לא החליפה אשכול, הממוצעים יוצאים אותו דבר, ולכן גם הסיבוב הבא יחזיר בדיוק את אותו שיוך. אין עוד מה לשפר.">כי אף נקודה לא החליפה אשכול, ולכן המרכזים לא ישתנו יותר</button></li>
+        <li><button data-feedback="גודל האשכולות לא צריך להיות שווה. בתשובה הסופית יש אשכולות של 3, 3 ו-2 נקודות.">כי כל האשכולות הגיעו לאותו גודל</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בתרגיל 4, C התאחד עם <span dir="ltr">A+B</span> בקישור יחיד ועם D בקישור מלא. מה ההסבר?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. B קרובה ל-C (2), וזה מספיק לקישור יחיד. בקישור מלא קובע הזוג הרחוק, A–C = 4, ולכן C–D = 3 מנצח.">בקישור יחיד מספיק שנקודה אחת קרובה (B–C = 2); בקישור מלא קובעת הנקודה הרחוקה (A–C = 4), ו-D קרובה יותר (3)</button></li>
+        <li><button data-feedback="המטריצה זהה בשתי השיטות. מה שמשתנה הוא איך מחשבים מרחק בין אשכול לנקודה.">כי בקישור מלא משתמשים במטריצת מרחקים אחרת</button></li>
+        <li><button data-feedback="אין כאן שום אקראיות: אותה מטריצה ואותה שיטה תמיד נותנות את אותו עץ.">כי סדר האיחודים באשכול היררכי אקראי</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

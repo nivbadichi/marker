@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>זיהוי אנומליות במודלים: Isolation Forest, One-Class SVM ו-Autoencoders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="30-model-based-anomalies">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: ללמוד מה נורמלי, ולסמן את מה שלא מתאים</h2>
+    <p>
+      השיטות הסטטיסטיות מסתכלות על משתנה אחד, ושיטות המרחק והצפיפות מסתכלות על השכנים. השיטות כאן בונות <strong>מודל</strong>:
+      עצים אקראיים שמבודדים תצפיות, גבול סביב הנתונים הנורמליים שהמודל לומד, או רשת עצבית שלומדת לשחזר את הקלט.
+      אחר כך ההרצאה עוברת לסדרות זמן, לנתונים רב-משתניים ולנתונים לא מאוזנים, ומסיימת ביישומים, באתגרים ובשיטות עבודה.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 2, 62</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. Isolation Forest: קל יותר לבודד את מה שחריג</h2>
+    <p>
+      <span class="term" data-term="isolation-forest"><span dir="ltr">Isolation Forest</span></span> הוא אלגוריתם מבוסס עצים שתוכנן במיוחד לזיהוי אנומליות.
+      העיקרון: <strong>אנומליות קל יותר לבודד מנקודות רגילות</strong>. האלגוריתם בונה עצי החלטה אקראיים לבידוד תצפיות,
+      וציון האנומליה מבוסס על אורך המסלול בעץ.
+    </p>
+    <figure class="pdf-figure">
+      <img src="../figures/30-model-based-anomalies/isolation-forest.png" alt="קבוצת עצים שיוצאים מ-Input Dataset; עלה ורוד (חריג) מופיע בעומק קטן, ועלה צהוב ועלים ירוקים (נורמליים) בעומק גדול יותר" loading="lazy">
+      <figcaption>עצי בידוד: עלה של חריג מגיעים אליו מהר יותר · <span dir="ltr">lecture-07.pdf</span>, עמ׳ 63</figcaption>
+    </figure>
+    <p>
+      ההסבר שבשקף: ענף ה"חריגים" מגיע לתווית "חריג" מהר יותר, כלומר חריגים מזוהים בקלות יחסית. ענף ה"נורמלי עם חריגות קלה" ממשיך להתפצל עד שהוא מגיע ל"נורמלי":
+      נקודות שמסווגות כנורמליות עשויות עדיין להיות בעלות מאפיינים לא רגילים.
+    </p>
+    <aside class="callout callout-key">
+      <p>מסלול קצר בעץ = מעט פיצולים הספיקו כדי לבודד את הנקודה = ציון אנומליה גבוה. נקודה רגילה מוקפת בדומות לה, וצריך הרבה פיצולים כדי להפריד אותה.</p>
+    </aside>
+    <p>
+      <strong>יתרונות</strong> לפי השקף: מהיר, מדרגי, עובד טוב עם נתונים רב-ממדיים, ויעיל למערכי נתונים גדולים עם דפוסים מורכבים.
+      הוא הופיע כבר בפרק <a href="22-cybersecurity.html">אבטחת סייבר</a> ככלי לזיהוי חריגות בקצב גבוה.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 62–63</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. One-Class SVM: גבול סביב הנורמלי</h2>
+    <p>
+      <span class="term" data-term="one-class-svm"><span dir="ltr">One-Class SVM</span></span> הוא <span class="term" data-term="svm"><span dir="ltr">Support Vector Machine</span></span> שמותאם לזיהוי חידושים.
+      הוא לומד גבול סביב נקודות הנתונים הנורמליות, ונקודות מחוץ לגבול מסווגות כאנומליות. הוא עובד טוב עם נתונים רב-ממדיים.
+      מקרי שימוש לפי השקף: זיהוי הונאות ואבחון רפואי. החיסרון: הוא דורש כיוון זהיר של פרמטרים (<span dir="ltr">nu</span>, <span dir="ltr">gamma</span>, <span dir="ltr">kernel</span>).
+    </p>
+    <figure class="pdf-figure">
+      <img src="../figures/30-model-based-anomalies/ocsvm-gamma.png" alt="שני תרשימים של נקודות ירוקות ואדומות עם קו מפריד. בתרשים Higher Gamma מעט קווים מקווקווים מחברים נקודות לקו; בתרשים Smaller Gamma יש יותר קווים כאלה" loading="lazy">
+      <figcaption>ההיפר-פרמטר <span dir="ltr">Gamma</span>: ערך גבוה מול ערך קטן · <span dir="ltr">lecture-07.pdf</span>, עמ׳ 64</figcaption>
+    </figure>
+    <p>
+      בתרשים של <span class="term" data-term="gamma-hyperparameter"><span dir="ltr">Gamma</span></span>, כשהערך גבוה רק מעט נקודות, הקרובות לקו, מחוברות אליו בקווים מקווקווים;
+      כשהערך קטן, יותר נקודות מחוברות, גם רחוקות. זה מה שהשקף מראה; הוא לא מסביר את <span dir="ltr">nu</span>.
+    </p>
+    <h3>פונקציית ליבה (Kernel)</h3>
+    <p>
+      <span class="term" data-term="svm-kernel">פונקציית הליבה</span> היא פונקציה מתמטית שממירה מרחב קלט בממד נמוך למרחב בממד גבוה יותר: היא ממפה את הנתונים למרחב תכונות חדש.
+      במרחב הזה הנתונים ניתנים להפרדה ליניארית, וכך <span dir="ltr">SVM</span> יכול למצוא היפר-מישור שמפריד ביניהם.
+      הדוגמה בשקף: אם הקלט דו-ממדי, הליבה ממפה אותו למרחב תלת-ממדי, ושם הנתונים ניתנים להפרדה ליניארית.
+    </p>
+    <figure class="pdf-figure">
+      <img src="../figures/30-model-based-anomalies/kernel-feature-space.png" alt="משמאל נקודות כחולות ואדומות במישור שקו עקום מפריד ביניהן; מימין אותן נקודות במרחב תלת-ממדי שמישור שטוח מפריד ביניהן" loading="lazy">
+      <figcaption>ממרחב הקלט (<span dir="ltr">Input space</span>) למרחב התכונות (<span dir="ltr">Feature space</span>) · <span dir="ltr">lecture-07.pdf</span>, עמ׳ 65</figcaption>
+    </figure>
+    <p>
+      <span class="term" data-term="polynomial-kernel">ליבה פולינומית</span> (<span dir="ltr">Polynomial Kernel</span>) היא סוג של ליבה שמשתמשת בפונקציה פולינומית כדי למפות את הנתונים למרחב בממד גבוה יותר.
+      משתמשים בה בבעיות סיווג שבהן הנתונים לא ניתנים להפרדה ליניארית; אחרי המיפוי היא <strong>לפעמים</strong> מוצאת היפר-מישור שמפריד בין המחלקות.
+    </p>
+    <figure class="pdf-figure">
+      <img src="../figures/30-model-based-anomalies/polynomial-kernels.png" alt="שלושה תרשימים של נקודות כחולות ומרובעים אדומים: קו ישר בליבה ליניארית, קו מעוקל בליבה פולינומית בדרגה 2, וקו מעוקל יותר בדרגה 5" loading="lazy">
+      <figcaption>ליבה ליניארית, פולינומית בדרגה 2 ופולינומית בדרגה 5 · <span dir="ltr">lecture-07.pdf</span>, עמ׳ 67</figcaption>
+    </figure>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 64–67</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. Autoencoders: מה שהרשת לא מצליחה לשחזר</h2>
+    <p>
+      <span class="term" data-term="autoencoder"><span dir="ltr">Autoencoders</span></span> הם רשתות עצבים שמאומנות לדחוס ולשחזר את נתוני הקלט.
+      הארכיטקטורה: מקודד (דחיסה) ← מרחב סמוי ← מפענח (שחזור).
+      הרעיון לזיהוי חריגות: לאנומליות יש <span class="term" data-term="reconstruction-error">שגיאת שחזור</span> גבוהה, וקובעים סף על שגיאת השחזור כדי לזהות אותן.
+    </p>
+    <p>
+      לפי השקף הם יכולים ללמוד דפוסים מורכבים ולא-ליניאריים, והם יעילים במיוחד לנתוני תמונה וסדרות זמן.
+      רשתות עצבים עצמן מוסברות בפרק <a href="15-backpropagation.html">רשתות עצבים ו-backpropagation</a>.
+    </p>
+    <aside class="callout callout-key">
+      <p>רשת שלמדה לדחוס ולשחזר את מה שרגיל, תשחזר היטב קלט רגיל ותשחזר גרוע קלט חריג. שגיאת שחזור מעל הסף = אנומליה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 68</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. סדרות זמן ונתונים רב-משתניים</h2>
+    <p>
+      <strong>סדרות זמן</strong> הן ערכים על ציר הזמן: למשל טמפרטורה יומית, מניות בבורסה, מכירות חודשיות.
+      ניתוח שלהן יכול לתת תובנות כמו: האם יש עונתיות, האם יש מגמה, איך השפיע אירוע (מדיניות חדשה, מבצע, משבר) על הערכים, וחיזוי ערכים עתידיים.
+    </p>
+    <table>
+      <thead><tr><th>אתגרים בסדרות זמן</th><th>טכניקות</th></tr></thead>
+      <tbody>
+        <tr><td>תלויות ומתאמים זמניים</td><td>ממוצעים נעים והחלקה מעריכית</td></tr>
+        <tr><td>עונתיות ומגמות</td><td>מודלי <span dir="ltr">ARIMA</span> עם ניתוח שיוריים</td></tr>
+        <tr><td><span class="term" data-term="concept-drift">סחף קונספט</span> לאורך זמן</td><td><span dir="ltr">Prophet</span> (כלי חיזוי של פייסבוק)</td></tr>
+        <tr><td></td><td>רשתות עצבים <span dir="ltr">LSTM</span> למידול רצפים</td></tr>
+      </tbody>
+    </table>
+    <p>
+      <strong>אנומליות רב-משתניות</strong> מזוהות על פני מספר משתנים בו-זמנית. הכלים בשקף:
+      <span class="term" data-term="mahalanobis-distance">מרחק מהלנוביס</span>, שמתחשב במתאמים בין משתנים;
+      <span class="term" data-term="pca">ניתוח רכיבים עיקריים</span> (<span dir="ltr">PCA</span>) להפחתת מימדיות, שמזהה אנומליות במרחב תכונות מופחת;
+      וסטטיסטיקת <span dir="ltr">T²</span> של הוטלינג לבקרת איכות רב-משתנית. לפי השקף השיטות האלה חזקות יותר משיטות חד-משתניות כשהתכונות מתואמות.
+    </p>
+    <figure class="pdf-figure">
+      <img src="../figures/30-model-based-anomalies/pca-anomaly.png" alt="ענן גדול של נקודות כחולות סביב המרכז ונקודה אדומה אחת למעלה מימין, מוקפת באליפסה מקווקוות" loading="lazy">
+      <figcaption>שני רכיבי <span dir="ltr">PCA</span>: נקודות רגילות בכחול ואנומליה באדום, מחוץ לגבול האליפטי של האשכול התקין · <span dir="ltr">lecture-07.pdf</span>, עמ׳ 72</figcaption>
+    </figure>
+    <aside class="callout callout-note">
+      <p>זה הקשר לערך החריג הרב-משתני מ<a href="27-anomalies-statistical.html">הפרק הראשון של ההרצאה</a>: תצפית יכולה להיראות רגילה בכל משתנה לחוד, ולהיות חריגה רק בצירוף שלהם.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 69–72</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. נתונים לא מאוזנים</h2>
+    <p>
+      אנומליות בדרך כלל נדירות, לעתים פחות מ-1% מהנתונים. זה יוצר <span class="term" data-term="imbalanced-data">נתונים לא מאוזנים</span>, ומודלי למידת מכונה מסורתיים מתקשים עם מחלקות לא מאוזנות.
+      הפתרונות שבשקף:
+    </p>
+    <ul>
+      <li><span class="term" data-term="oversampling"><span dir="ltr">Over-sampling</span></span> של מחלקת המיעוט (<span dir="ltr">SMOTE</span>, <span dir="ltr">ADASYN</span>)</li>
+      <li><span class="term" data-term="undersampling"><span dir="ltr">Under-sampling</span></span> של מחלקת הרוב</li>
+      <li><span class="term" data-term="cost-sensitive-learning">למידה רגישת עלות</span></li>
+      <li>שיטות אנסמבל (יערות אקראיים מאוזנים)</li>
+      <li>אלגוריתמי זיהוי אנומליות (שיטות לא-מפוקחות)</li>
+    </ul>
+    <p>
+      <span dir="ltr">SMOTE</span> הופיע גם בקוד של פרק <a href="15-backpropagation.html">רשתות עצבים</a>, שם הוא יובא לצורך איזון הנתונים.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 73</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. יישומים</h2>
+    <table>
+      <thead><tr><th>תחום</th><th>מה מזהים</th><th>מה עוד השקף מדגיש</th></tr></thead>
+      <tbody>
+        <tr><td>זיהוי הונאות</td><td>עסקאות הונאה במערכות פיננסיות. תכונות: סכום עסקה, מיקום, זמן, דפוסי התנהגות משתמש</td><td>טכניקות: <span dir="ltr">Isolation Forest</span>, רשתות עצבים, מערכות מבוססות כללים. אתגרים: דפוסי הונאה מתפתחים, וחיוביים שקריים שפוגעים בחוויית הלקוח. זיהוי בזמן אמת קריטי למניעת הפסדים; משלבים שיטות מפוקחות ולא-מפוקחות</td></tr>
+        <tr><td>אבטחת רשת</td><td>חדירות, מתקפות <span dir="ltr">DDoS</span> ותוכנות זדוניות. דוגמאות: ניסיונות כניסה חריגים, הוצאת מידע, סריקת פורטים</td><td>טכניקות: ניתוח סטטיסטי, למידה עמוקה, זיהוי מבוסס חתימה. מנטרים דפוסי תעבורה, חבילות וקבצי לוג. צריך איזון בין אבטחה להתראות שווא</td></tr>
+        <tr><td>בריאות</td><td>התפרצויות מחלות, סימנים חיוניים או תוצאות מעבדה חריגות, גידולים ונגעים בהדמיה רפואית, אינטראקציות תרופתיות</td><td>יתרונות: התערבות מוקדמת ושיפור תוצאות מטופל. שילוב עם ידע רפואי מומחה חיוני</td></tr>
+        <tr><td>ייצור ו-<span dir="ltr">IoT</span></td><td>כשלי ציוד לפני שהם קורים; אנומליות בטמפרטורה, רטט ולחץ בנתוני חיישנים</td><td>תחזוקה חזויה ובקרת איכות, פחות זמן השבתה ועלויות תחזוקה. ברשתות <span dir="ltr">IoT</span> מנטרים אלפי התקנים בו-זמנית, עם התראות בזמן אמת</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 74–77</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. אתגרים, שיטות עבודה וכלים</h2>
+    <table>
+      <thead><tr><th>אתגר</th><th>מה הבעיה</th></tr></thead>
+      <tbody>
+        <tr><td>מימדיות גבוהה</td><td>קללת המימדיות משפיעה על שיטות מבוססות מרחק</td></tr>
+        <tr><td>סחף קונספט</td><td>התנהגות נורמלית משתנה לאורך זמן</td></tr>
+        <tr><td>חוסר בנתונים מתויגים</td><td>אנומליות נדירות ויקרות לתיוג</td></tr>
+        <tr><td>תלות הקשרית</td><td>מה שנורמלי בהקשר אחד עשוי להיות חריג באחר</td></tr>
+        <tr><td><span class="term" data-term="false-positive">חיוביים שקריים</span> (<span dir="ltr">False Positive</span>)</td><td>יותר מדי התראות שווא מפחיתות אמון במערכת</td></tr>
+        <tr><td>פירושיות</td><td>הבנה למה משהו סומן כחריג</td></tr>
+      </tbody>
+    </table>
+    <p><strong>שיטות עבודה מומלצות:</strong></p>
+    <ul>
+      <li><strong>ידע תחומי:</strong> שילוב הבנה מומחית של הבעיה.</li>
+      <li><strong>שיטות מרובות:</strong> גישות אנסמבל שמשלבות טכניקות שונות.</li>
+      <li><strong>ניטור מתמשך:</strong> עדכון קבוע של מודלים כשהנתונים מתפתחים.</li>
+      <li><strong>הנדסת תכונות:</strong> יצירת תכונות משמעותיות שלוכדות התנהגות חריגה.</li>
+      <li><strong>אימות:</strong> בדיקה על מערכי נתונים מגוונים ומקרי קצה.</li>
+      <li><strong>הסבריות:</strong> מתן סיבות לסימון אנומליה, כדי לבנות אמון.</li>
+    </ul>
+    <table>
+      <thead><tr><th><span dir="ltr">Python</span></th><th><span dir="ltr">R</span></th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">scikit-learn</span>: אלגוריתמי <span dir="ltr">ML</span> קלאסיים</td><td><span dir="ltr">anomalize</span>: סדרות זמן</td></tr>
+        <tr><td><span dir="ltr">PyOD</span>: זיהוי חריגים מקיף</td><td><span dir="ltr">dbscan</span>: מבוסס צפיפות</td></tr>
+        <tr><td><span dir="ltr">TensorFlow/PyTorch</span>: למידה עמוקה</td><td><span dir="ltr">outliers</span>: בדיקות סטטיסטיות</td></tr>
+        <tr><td><span dir="ltr">statsmodels</span>: שיטות סטטיסטיות</td><td><span dir="ltr">isotree</span>: <span dir="ltr">Isolation Forest</span></td></tr>
+      </tbody>
+    </table>
+    <p>
+      <strong>כיוונים עתידיים</strong> לפי השקף: למידת מכונה אוטומטית (<span dir="ltr">AutoML</span>), בינה מלאכותית מוסברת, למידת העברה בין תחומים, למידה מקוונת עם נתוני זרמים,
+      שיטות מבוססות גרף לזיהוי אנומליות במבני רשת, ולמידה מאוגדת ששומרת על פרטיות על פני נתונים מפוזרים.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 78–81</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. סיכום ההרצאה</h2>
+    <ul>
+      <li>אנומליות מגיעות בצורות רבות: ערכים חריגים, רעש והפתעות.</li>
+      <li>יש שיטות זיהוי מרובות, לכל אחת חוזקות וחולשות; גישות סטטיסטיות, למידת מכונה ולמידה עמוקה משלימות זו את זו.</li>
+      <li>היישומים משתרעים על זיהוי הונאות, אבטחת סייבר, בריאות ו-<span dir="ltr">IoT</span>.</li>
+      <li>האתגרים המרכזיים: מימדיות גבוהה, סחף קונספט ופירושיות. המגמות: אוטומציה, הסבריות וזיהוי בזמן אמת.</li>
+    </ul>
+    <aside class="callout callout-exam">
+      <p>
+        המסקנות העיקריות בשקף האחרון: אין שיטה אחת שעובדת לכל התרחישים; צריך איזון בין <strong>רגישות</strong> (תפיסת אנומליות) ל<strong>ספציפיות</strong> (הימנעות מחיוביים שקריים);
+        ידע תחומי חיוני לפרשנות ולאימות; למידה והתאמה מתמשכת לדפוסים משתנים; וזיהוי אנומליות הוא גם אמנות וגם מדע.
+      </p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 82–83</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">ב-<span dir="ltr">Isolation Forest</span>, נקודה אחת בודדה אחרי שני פיצולים, ונקודה אחרת רק אחרי שנים-עשר. מה המסקנה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. העיקרון הוא שאנומליות קל יותר לבודד. מסלול קצר בעץ פירושו ציון אנומליה גבוה.">הנקודה הראשונה חשודה יותר כאנומליה</button></li>
+        <li><button data-feedback="זה הפוך. נקודה רגילה מוקפת בנקודות דומות ולכן צריך הרבה פיצולים כדי לבודד אותה. מסלול ארוך = רגילה.">הנקודה השנייה חשודה יותר, כי היה קשה לבודד אותה</button></li>
+        <li><button data-feedback="ציון האנומליה מבוסס בדיוק על אורך המסלול בעץ, ולכן ההבדל הזה הוא המידע עצמו.">אי אפשר לדעת, כי העצים אקראיים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">אימנו <span dir="ltr">Autoencoder</span> על מיליון עסקאות רגילות. עסקה חדשה עוברת דרכו, והפלט שונה מאוד מהקלט. מה זה אומר?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="אין סיבה להניח תקלה ברשת: היא שחזרה היטב את מה שלמדה. הקושי לשחזר הוא בדיוק הסימן שהקלט לא דומה לנתוני האימון.">שהרשת לא אומנה טוב ויש לאמן אותה מחדש</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הרשת למדה לדחוס ולשחזר עסקאות רגילות. שגיאת שחזור גבוהה (מעל הסף) מסמנת קלט שלא דומה למה שהיא מכירה: אנומליה.">שגיאת השחזור גבוהה, ולכן העסקה מסומנת כאנומליה</button></li>
+        <li><button data-feedback="דחיסה ושחזור הם הדרך של Autoencoder לזהות חריגים; פלט שונה מהקלט הוא לא סימן לעסקה רגילה.">שהעסקה רגילה, כי הרשת דחסה אותה בהצלחה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בית חולים אסף אלפי בדיקות של מטופלים בריאים, וכמעט אין לו דוגמאות של מקרים חריגים. איזו שיטה מהפרק מתאימה, ולמה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. One-Class SVM לומד גבול סביב נקודות הנתונים הנורמליות ומסווג כל נקודה מחוץ לו כאנומליה; אין צורך בדוגמאות של החריגים. אבחון רפואי מופיע בשקף כמקרה שימוש.">One-Class SVM, כי הוא לומד גבול סביב הנתונים הנורמליים בלבד</button></li>
+        <li><button data-feedback="Over-sampling יוצר עוד דוגמאות ממחלקת המיעוט, אבל כאן כמעט אין דוגמאות כאלה לבנות מהן.">Over-sampling של המקרים החריגים</button></li>
+        <li><button data-feedback="IQR עובד על משתנה אחד; בדיקות מטופלים הן נתונים רב-ממדיים, ו-One-Class SVM עובד טוב עם נתונים כאלה.">IQR על כל אחד מהמשתנים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">במערכת אבטחת רשת יש 400 התראות ביום, וכמעט כולן התראות שווא. הצוות התחיל להתעלם מההתראות. מה הבעיה לפי ההרצאה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="מספר ההתראות הוא לא הבעיה; הבעיה היא שהן שגויות. רגישות גבוהה מדי בלי ספציפיות מייצרת חיוביים שקריים.">המערכת לא רגישה מספיק</button></li>
+        <li><button data-correct="true" data-feedback="נכון. אלה חיוביים שקריים: יותר מדי התראות שווא מפחיתות אמון במערכת. צריך איזון בין רגישות (לתפוס אנומליות) לספציפיות (להימנע מחיוביים שקריים).">חיוביים שקריים פוגעים באמון; חסר איזון בין רגישות לספציפיות</button></li>
+        <li><button data-feedback="סחף קונספט הוא שינוי בהתנהגות הנורמלית לאורך זמן. כאן התסמין הוא הרבה התראות שווא, וזה אתגר החיוביים השקריים.">זה סחף קונספט</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מודל לזיהוי הונאות עבד מצוין לפני שנה, אבל מאז הלקוחות עברו לקנות בעיקר באפליקציה, והמודל מסמן הרבה עסקאות רגילות. מה ההסבר והפתרון?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. ההתנהגות הנורמלית השתנתה לאורך זמן, וזה סחף קונספט. שיטת העבודה המומלצת היא ניטור מתמשך: עדכון קבוע של מודלים כשהנתונים מתפתחים.">סחף קונספט; צריך ניטור מתמשך ועדכון של המודל</button></li>
+        <li><button data-feedback="נתונים לא מאוזנים הם בעיה של מחלקה נדירה, לא של שינוי בהתנהגות הנורמלית לאורך זמן.">נתונים לא מאוזנים; צריך Under-sampling</button></li>
+        <li><button data-feedback="מימדיות גבוהה פוגעת בשיטות מבוססות מרחק, אבל כאן מה שהשתנה הוא ההתנהגות עצמה, לא מספר הממדים.">קללת המימדיות; צריך להוריד תכונות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">גובה 190 ס״מ רגיל במערך נתונים, וגם משקל 50 ק״ג רגיל. אדם בגובה 190 שמשקלו 50 חריג מאוד. איזו גישה תזהה אותו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="כל ערך לבדו רגיל, ולכן Z-Score על כל משתנה בנפרד לא יסמן אותו.">Z-Score על הגובה ועל המשקל בנפרד</button></li>
+        <li><button data-correct="true" data-feedback="נכון. החריגה היא בצירוף, לא בכל משתנה לבד. מרחק מהלנוביס מתחשב במתאמים בין משתנים, ושיטות רב-משתניות חזקות יותר מחד-משתניות כשהתכונות מתואמות.">שיטה רב-משתנית, כמו מרחק מהלנוביס</button></li>
+        <li><button data-feedback="IQR, כמו Z-Score, בודק משתנה אחד בכל פעם. ערך שרגיל בכל משתנה לבדו יעבור אותו.">IQR על כל משתנה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">שתי קבוצות נקודות במישור אי אפשר להפריד בקו ישר. מה הרעיון של פונקציית ליבה ב-<span dir="ltr">SVM</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הליבה לא מוחקת נקודות. היא ממפה את כולן למרחב חדש.">למחוק את הנקודות שמפריעות להפרדה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הליבה ממפה את הנתונים למרחב תכונות בממד גבוה יותר, למשל מדו-ממד לתלת-ממד, ושם אפשר למצוא היפר-מישור שמפריד ביניהם.">למפות את הנתונים לממד גבוה יותר, שבו הם ניתנים להפרדה ליניארית</button></li>
+        <li><button data-feedback="זה הכיוון ההפוך. PCA מפחית ממדים; הליבה מעלה את הממד כדי לאפשר הפרדה ליניארית.">להפחית את מספר הממדים עד שנשאר ממד אחד</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>
