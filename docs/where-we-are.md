@@ -231,6 +231,9 @@
 - Each practice exam has one more open question (easy: outlier types, Z-Score, IQR, DBSCAN; medium:
   single and complete link and k-means on a number line; hard: a card-fraud scenario) and two more quiz
   questions, all from lecture 7.
-- Proven over a local server at 375px, light and dark: every solution opens, every quiz answers, every
-  glossary word and link resolves, every picture loads, no sideways scrolling, no console errors. The
-  checker: 0 errors, 0 warnings. Not proven: a second reader's comparison of each fact with the slides.
+- Proven over a local server at 375px: every solution opens, every quiz answers, every glossary word and
+  link resolves, every picture loads, no sideways scrolling, no console errors; in dark mode a warning
+  box, a table and a figure were looked at. The checker: 0 errors, 0 warnings.
+- A second reader compared each "the slide prints X" note with the slide pages: nine held. One was wrong
+  (the exercise 1 question does say √10, not 10) and one went too far (the question 2 dendrogram has no
+  height axis); both notes were corrected. Not compared: the chapters' other facts, line by line.
