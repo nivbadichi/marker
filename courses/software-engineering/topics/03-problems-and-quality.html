@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>סוגי בעיות, מורכבות ותכונות של תוכנה טובה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="03-problems-and-quality">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: "נכון" מול "מספיק טוב"</h2>
+    <p>
+      שתי משימות: לכתוב תוכנה שמוצאת את המסלול הקצר ביותר בין שתי נקודות, ולכתוב תוכנה שעוזרת לאנשים לשלוט בכור גרעיני.
+      את הראשונה אפשר לבדוק: או שהמסלול שנמצא הוא הקצר ביותר, או שלא. בשנייה אין תשובה אחת נכונה. השאלה היא אם האנשים שמשתמשים בה מרוצים ממנה.
+    </p>
+    <p>
+      שתי הדוגמאות האלה הן של ההרצאה, והן פותחות את הפרק: לא כל בעיה בתוכנה היא מאותו סוג, ולכן גם "הצלחה" לא נמדדת תמיד באותה דרך.
+      משם הפרק עובר למקור הקושי העיקרי, המורכבות, ולמה שהופך תוכנה לטובה.
+    </p>
+    <aside class="callout callout-key">
+      <p>בבעיה שהוגדרה מראש שואלים אם התוכנה נכונה. בבעיה מהעולם האמיתי שואלים אם היא מקובלת על המשתמשים.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01-introduction.pdf</span>, עמ׳ 22</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. שני סוגים של בעיות</h2>
+    <table>
+      <thead><tr><th></th><th>בעיה עם אפיון מוגדר מראש</th><th>בעיה מהעולם האמיתי</th></tr></thead>
+      <tbody>
+        <tr><td>במילים של השקף</td><td><span dir="ltr">pre-stated specifications</span></td><td><span dir="ltr">real-world problems</span></td></tr>
+        <tr><td>הדוגמה בשקף</td><td>"<span dir="ltr">shortest path</span>"</td><td>"<span dir="ltr">software to help people control nuclear reactors</span>"</td></tr>
+        <tr><td>מה קובע הצלחה</td><td>נכונות (<span dir="ltr">correctness</span>): יש לה משמעות</td><td>קבילות (<span dir="ltr">acceptability</span>), שנקבעת לפי שביעות הרצון של המשתמשים</td></tr>
+      </tbody>
+    </table>
+    <p>
+      השקף מזכיר כאן את הצמד <span dir="ltr">validation vs. verification</span>, בלי להרחיב, ומסיק שבבעיות מהעולם האמיתי האבולוציה של התוכנה היא חלק מובנה (<span dir="ltr">evolution is inherent</span>):
+      התוכנה ממשיכה להשתנות גם אחרי שהיא נמסרת.
+    </p>
+    <aside class="callout callout-note">
+      <p>אם הקבילות נקבעת לפי שביעות רצון של אנשים, אין רגע שבו אפשר להוכיח שהעבודה "נגמרה נכון". זו הסיבה שהשינוי ממשיך.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01-introduction.pdf</span>, עמ׳ 22</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. בעיות "מרושעות"</h2>
+    <p>
+      ההרצאה מתארת סוג קשה במיוחד של בעיה: <span class="term" data-term="wicked-problem">בעיה מרושעת</span> (<span dir="ltr">wicked problem</span>). לפי השקף, אלה התכונות שלה:
+    </p>
+    <ul>
+      <li>מגדירים את הבעיה ופותרים אותה <b>באותו זמן</b>: אי אפשר לסיים להגדיר ורק אז להתחיל לפתור.</li>
+      <li>אין לה הגדרה אחת ואין לה פתרון אחד.</li>
+      <li>תמיד יש מקום לשיפור.</li>
+      <li>היא בעיה חדשה, שלא נתקלו בה קודם.</li>
+      <li>יש לה הרבה בעלי עניין, ולכל אחד מטרות אחרות.</li>
+    </ul>
+    <aside class="callout callout-warn">
+      <p>הטעות הנפוצה: לחכות שהבעיה "תוגדר עד הסוף" לפני שמתחילים. בבעיה מרושעת זה לא יקרה, כי ההגדרה מתבררת תוך כדי הפתרון.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01-introduction.pdf</span>, עמ׳ 23</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. הבעיה העיקרית: מורכבות</h2>
+    <p>לפי השקף, הבעיה העיקרית היא המורכבות. יש לה מקורות רבים, אבל הגודל הוא המפתח. שתי הדוגמאות בשקף:</p>
+    <table>
+      <thead><tr><th>מערכת</th><th>שורות קוד, לפי השקף</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">UNIX</span></td><td>4 מיליון</td></tr>
+        <tr><td><span dir="ltr">Windows 2000</span></td><td><span dir="ltr">10<sup>8</sup></span>, כלומר 100 מיליון</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>המסקנה בשקף: הנדסת תוכנה עוסקת בניהול של המורכבות הזו (<span dir="ltr">Software engineering is about managing this complexity</span>). זה ממשיך את מה שהפרק הראשון הראה: תוכנה מופשטת, אין לה מגבלות פיזיות, והמורכבות שלה יכולה לגדול בלי גבול.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01-introduction.pdf</span>, עמ׳ 24</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. ארבע הפעילויות של הנדסת תוכנה</h2>
+    <p>השקף מונה ארבע פעילויות, ותחת כל אחת את הנושאים שלה. בשקף הנושאים רק נזכרים בשמם, ופרקים מאוחרים בקורס מרחיבים על חלקם.</p>
+    <table>
+      <thead><tr><th>#</th><th>פעילות</th><th>מה נכלל בה, לפי השקף</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>הגדרת הבעיה (<span dir="ltr">Problem statement</span>)</td><td>ניתוח צרכים (<span dir="ltr">needs analysis</span>); אפיון דרישות (<span dir="ltr">requirements specification</span>), פונקציונליות ולא פונקציונליות</td></tr>
+        <tr><td>2</td><td>תיכון (<span dir="ltr">Design</span>)</td><td>ארכיטקטוני; מפורט; תקשורת, מסד נתונים</td></tr>
+        <tr><td>3</td><td>מימוש (<span dir="ltr">Implementation</span>)</td><td>כתיבת קוד; בדיקות (של מודול ושל אינטגרציה); תיעוד</td></tr>
+        <tr><td>4</td><td>תחזוקה (<span dir="ltr">Maintenance</span>)</td><td><span dir="ltr">corrective</span>; <span dir="ltr">adaptive</span>; <span dir="ltr">enhancement</span></td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-note">
+      <p>התיעוד מופיע בתוך המימוש, לא אחריו. זה מתאים להגדרה של תוכנה מהפרק הראשון: תוכניות והתיעוד שנלווה אליהן. והתחזוקה היא פעילות שלמה בפני עצמה, כמו שמתבקש מתוכנה שממשיכה להשתנות.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01-introduction.pdf</span>, עמ׳ 25</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. מה הופך תוכנה לטובה</h2>
+    <p>
+      לפי השקף, תוכנה צריכה קודם כול לספק את הפונקציונליות ואת הביצועים הנדרשים. מעבר לזה, יש לה ארבע <span class="term" data-term="good-software-attributes">תכונות של תוכנה טובה</span>:
+    </p>
+    <table>
+      <thead><tr><th>תכונה</th><th>מה זה אומר, לפי השקף</th></tr></thead>
+      <tbody>
+        <tr><td>תחזוקתיות (<span dir="ltr">Maintainability</span>)</td><td>התוכנה יכולה להתפתח כדי לענות על צרכים שמשתנים</td></tr>
+        <tr><td>אמינות (<span dir="ltr">Dependability</span>)</td><td>אפשר לסמוך עליה (<span dir="ltr">trustworthy</span>)</td></tr>
+        <tr><td>יעילות (<span dir="ltr">Efficiency</span>)</td><td>לא מבזבזת משאבי מערכת</td></tr>
+        <tr><td>שימושיות (<span dir="ltr">Usability</span>)</td><td>המשתמשים שהיא תוכננה בשבילם יכולים להשתמש בה</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>תוכנה שעושה בדיוק את מה שנדרש עדיין יכולה להיות לא טובה: אם אי אפשר לשנות אותה, אם אי אפשר לסמוך עליה, אם היא מבזבזת משאבים, או אם המשתמשים שלה לא מצליחים לעבוד איתה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01-introduction.pdf</span>, עמ׳ 26</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. שלושה אתגרים של המאה ה-21</h2>
+    <table>
+      <thead><tr><th>אתגר</th><th>מה הוא, לפי השקף</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="term" data-term="heterogeneity">הטרוגניות</span> (<span dir="ltr">Heterogeneity</span>)</td>
+          <td>מערכות מבוזרות, עם ערבוב של חומרה ותוכנה. צריך לתחזק, לעדכן ולשלב <span class="term" data-term="legacy-system">מערכות מורשת</span> (<span dir="ltr">legacy systems</span>): מערכות ישנות שיש להן ערך.</td>
+        </tr>
+        <tr>
+          <td>מסירה (<span dir="ltr">Delivery</span>)</td>
+          <td>לחץ גובר למסור מהר יותר.</td>
+        </tr>
+        <tr>
+          <td>אמון (<span dir="ltr">Trust</span>)</td>
+          <td>משתמשים תמימים (<span dir="ltr">naïve users</span>) צריכים להיות מסוגלים לסמוך על התוכנה.</td>
+        </tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-note">
+      <p>שני אתגרים מתחברים לתכונות מהבלוק הקודם, באותן מילים: מערכות מורשת צריך <em>לתחזק</em> (תחזוקתיות), ואמון הוא בדיוק מה שאמינות מבטיחה (<span dir="ltr">trustworthy</span>).</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01-introduction.pdf</span>, עמ׳ 27</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות א׳ מקבל משימה: "למיין רשימת מספרים בסדר עולה". צוות ב׳ מקבל משימה: "לבנות תוכנה שתעזור לנהגי אוטובוס בעיר לתכנן את יום העבודה". לפי ההרצאה, איך נמדדת ההצלחה של כל צוות?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="אצל צוות ב׳ אין אפיון מוגדר מראש שאפשר להוכיח מולו נכונות. ההצלחה שם נקבעת לפי שביעות רצון המשתמשים.">בשני המקרים לפי נכונות מול האפיון</button></li>
+        <li><button data-correct="true" data-feedback="נכון. מיון הוא בעיה עם אפיון מוגדר מראש, ושם לנכונות יש משמעות. תכנון יום לנהגים הוא בעיה מהעולם האמיתי, והקבילות נקבעת לפי שביעות רצון המשתמשים.">צוות א׳ לפי נכונות; צוות ב׳ לפי קבילות, כלומר שביעות רצון המשתמשים</button></li>
+        <li><button data-feedback="ההפך. דווקא המיון הוא הבעיה המוגדרת מראש, שבה אפשר לבדוק נכונות.">צוות א׳ לפי שביעות רצון; צוות ב׳ לפי נכונות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לקוח משנה את מה שהוא רוצה בכל פעם שהוא רואה גרסה חדשה, ולכל אחד מבעלי העניין שלו יש מטרה אחרת. ראש הצוות אומר: "נעצור את הפיתוח עד שתהיה הגדרה סופית". לפי השקף על בעיות מרושעות, מה הבעיה בגישה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. בבעיה מרושעת מגדירים ופותרים באותו זמן, ואין לה הגדרה אחת. לחכות להגדרה סופית פירושו לחכות למשהו שלא יגיע.">בבעיה מרושעת ההגדרה והפתרון מתקדמים יחד, ואין הגדרה אחת סופית</button></li>
+        <li><button data-feedback="השקף לא מאשים את הלקוח. הוא מתאר את סוג הבעיה: הרבה בעלי עניין עם מטרות שונות, והגדרה שמתבררת תוך כדי.">הבעיה היא בלקוח, וצריך להחליף לקוח</button></li>
+        <li><button data-feedback="השקף אומר שבבעיה מרושעת תמיד יש מקום לשיפור, ולכן גם אין רגע שבו ההגדרה &quot;סגורה&quot;. עצירה לא תביא אותה.">אין בעיה; ברגע שההגדרה תיסגר, יהיה פתרון אחד נכון</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מנהל מתכנן תוכנה לבעיה מהעולם האמיתי, ומודיע: "אחרי המסירה התקציב נסגר, ולא יהיו יותר שינויים". מה ההרצאה הייתה אומרת על התוכנית?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההרצאה לא תולה את זה באיכות הקוד. גם קוד טוב ישתנה, כי לפי השקף אבולוציה היא חלק מובנה בבעיות מהעולם האמיתי.">שזה בסדר, אם הקוד נכתב טוב מספיק</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי השקף, בבעיות מהעולם האמיתי האבולוציה היא חלק מובנה, ותחזוקה היא אחת מארבע הפעילויות של הנדסת תוכנה. גם תחזוקתיות היא תכונה של תוכנה טובה: היכולת להתפתח לצרכים שמשתנים.">שבבעיות מהעולם האמיתי התוכנה ממשיכה להתפתח, ותחזוקה היא פעילות בפני עצמה</button></li>
+        <li><button data-feedback="ההרצאה לא אומרת שצריך לכתוב מחדש. היא אומרת שהתוכנה ממשיכה להתפתח, ולכן התחזוקה היא חלק מהעבודה.">שאחרי המסירה תמיד צריך לכתוב את התוכנה מחדש</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מערכת גדלה מ-4 מיליון שורות קוד ל-100 מיליון. ראש צוות אומר: "זה אותו קוד, רק יותר ממנו; העבודה תישאר אותה עבודה". לפי השקף על מורכבות, מה מחטיא כאן?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="השקף לא מדבר על שפת התכנות. הוא אומר שלמורכבות מקורות רבים, אבל הגודל הוא המפתח.">שהבעיה היא רק בשפת התכנות שנבחרה</button></li>
+        <li><button data-feedback="השקף מציג את הגודל כמקור המרכזי של מורכבות, לא כעניין של כמות עבודה בלבד.">שום דבר; יותר שורות פירושן רק יותר זמן הקלדה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי השקף, הבעיה העיקרית היא מורכבות, והגודל הוא המפתח שלה. הנדסת תוכנה עוסקת בניהול המורכבות הזו, ולכן מערכת גדולה פי 25 דורשת עבודה אחרת, לא רק יותר ממנה.">הגודל הוא המקור המרכזי של המורכבות, והנדסת תוכנה עוסקת בדיוק בניהול שלה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מערכת להזמנת כרטיסים לתיאטרון מבצעת נכון כל הזמנה ומהר מאוד. אבל הקופאים, שבשבילם היא נבנתה, לא מצליחים להבין איך מבטלים הזמנה. איזו תכונה של תוכנה טובה חסרה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="המערכת לא מבזבזת משאבים; היא מהירה. הבעיה היא במשתמשים שלא מצליחים לעבוד איתה.">יעילות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי השקף, שימושיות פירושה שהמשתמשים שהתוכנה תוכננה בשבילם יכולים להשתמש בה. הקופאים הם בדיוק המשתמשים האלה.">שימושיות</button></li>
+        <li><button data-feedback="אין כאן סימן שאי אפשר לשנות את המערכת. הבעיה היא שהמשתמשים שלה לא מצליחים לעבוד איתה.">תחזוקתיות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">חוק חדש מחייב לשנות את אופן החישוב במערכת שכר. הצוות מגלה שכל שינוי קטן שובר שלושה חלקים אחרים, והשינוי ייקח חצי שנה. איזו תכונה של תוכנה טובה חסרה למערכת?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. לפי השקף, תחזוקתיות פירושה שהתוכנה יכולה להתפתח כדי לענות על צרכים שמשתנים. חוק חדש הוא בדיוק צורך שמשתנה.">תחזוקתיות</button></li>
+        <li><button data-feedback="אין כאן עדות לבזבוז משאבי מערכת. הקושי הוא לשנות את התוכנה לפי צורך חדש.">יעילות</button></li>
+        <li><button data-feedback="המשתמשים אולי מצליחים לעבוד עם המערכת כמו שהיא. הבעיה היא שקשה לשנות אותה.">שימושיות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בנק רוצה אפליקציה חדשה לטלפון, שתתחבר למערכת שהבנק מפעיל כבר שלושים שנה ושהכסף של כל הלקוחות עובר דרכה. לאיזה מהאתגרים בשקף זה שייך בעיקר?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="לחץ למסור מהר יכול להיות קיים, אבל עיקר הקושי כאן הוא חיבור של מערכת חדשה למערכת ישנה ובעלת ערך.">מסירה: הלחץ למסור מהר יותר</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי השקף, הטרוגניות כוללת ערבוב של חומרה ותוכנה ואת הצורך לתחזק, לעדכן ולשלב מערכות מורשת, כלומר מערכות ישנות שיש להן ערך.">הטרוגניות: שילוב של מערכת מורשת ישנה ובעלת ערך עם מערכת חדשה</button></li>
+        <li><button data-feedback="אמון חשוב לכל מערכת בנקאית, אבל השאלה מתארת בעיקר חיבור בין מערכת חדשה למערכת ישנה. זה החלק של מערכות מורשת בהטרוגניות.">אמון: משתמשים תמימים צריכים לסמוך על התוכנה</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

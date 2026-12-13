@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>איך בוחרים תהליך לפרויקט</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="12-choosing-a-process">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: אין תהליך נכון, יש תהליך שמתאים</h2>
+    <p>
+      הרצאת התכנון אומרת שאין תהליכי תוכנה נכונים או לא נכונים, ושרוב התהליכים בפועל משלבים רכיבים מונחי תוכנית ורכיבים זריזים (<a href="05-process-models.html">פרק 5</a>).
+      אם כך, השאלה היא לא "איזה מודל הכי טוב", אלא "איזה מודל מתאים <strong>לפרויקט הזה</strong>".
+    </p>
+    <p>
+      לפי מסמך התהליכים של הקורס, הבחירה בצורת מחזור החיים נגזרת מחמישה דברים: אופי המערכת, יציבות הדרישות, רמת הסיכון הטכנולוגי, אילוצי רגולציה ומבנה הארגון.
+      הפרק הזה מציג את הכלי שהמסמך מציע כדי להפוך את ההשוואה התיאורטית להחלטה מעשית.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02-planning.pdf</span>, עמ׳ 4; <span dir="ltr">process-models.pdf</span>, עמ׳ 2, 10</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. חמשת הפרמטרים של <span dir="ltr">Boehm &amp; Turner</span></h2>
+    <p>
+      המסמך מציע <span class="term" data-term="decision-framework">מטריצת החלטה</span> (<span dir="ltr">Decision Framework</span>) שמבוססת על מודל האיזון של <span dir="ltr">Boehm</span> ו-<span dir="ltr">Turner</span> משנת 2003,
+      <span dir="ltr">"Balancing Agility and Discipline"</span>. כפי שהשם אומר, זה איזון בין זריזות למשמעת, לא בחירה בין טוב לרע. המטריצה, וגם המבנה <span dir="ltr">Water-Scrum-Fall</span> שבהמשך הפרק, מופיעים בסעיף של המסמך שמציע הרחבות להשלמת הפרק בחוברת הקורס. המטריצה בוחנת חמישה פרמטרים:
+    </p>
+    <table>
+      <thead><tr><th>הפרמטר</th><th>השאלה שהוא שואל, לפי המסמך</th></tr></thead>
+      <tbody>
+        <tr><td>יציבות ובהירות הדרישות (<span dir="ltr">Requirements Volatility</span>)</td><td>איזה אחוז מהדרישות צפוי להשתנות בכל חודש?</td></tr>
+        <tr><td>קריטיות המערכת (<span dir="ltr">System Criticality</span>)</td><td>מה הנזק של כשל: אי-נוחות קלה, אובדן כספי, או אובדן חיי אדם (<span dir="ltr">Safety-Critical</span>)?</td></tr>
+        <tr><td>גודל הצוות ופיזורו (<span dir="ltr">Team Size &amp; Distribution</span>)</td><td>צוות קטן שיושב יחד, או מאות מפתחים מפוזרים?</td></tr>
+        <tr><td>בגרות וניסיון הצוות (<span dir="ltr">Personnel Competency</span>)</td><td>כמה מהמהנדסים בכירים ומסוגלים לנהל ארכיטקטורה שמתפתחת, לעומת צוותים זוטרים שזקוקים להנחיה מובנית?</td></tr>
+        <tr><td>תרבות ארגונית ורגולציה (<span dir="ltr">Compliance &amp; Culture</span>)</td><td>יש דרישות חיצוניות לתיעוד ולעקיבות, למשל של <span dir="ltr">FDA</span> או של תקני תעופה?</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">process-models.pdf</span>, עמ׳ 10</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. לאן כל פרמטר מושך</h2>
+    <p>המסמך מציג את הפרמטרים כשאלות. את הכיוון של רובם אפשר לקרוא ממה שמסמכי הקורס אומרים על הגישות עצמן:</p>
+    <table>
+      <thead><tr><th>הפרמטר</th><th>מושך למשמעת ולתוכנית כש...</th><th>מושך לזריזות כש...</th><th>על מה זה נשען</th></tr></thead>
+      <tbody>
+        <tr><td>יציבות הדרישות</td><td>הדרישות יציבות, ידועות וחד-משמעיות מראש</td><td>הדרישות מתגבשות ומשתנות תוך כדי</td><td>ההקשר המומלץ למפל המים ולגישה הזריזה, במסמך</td></tr>
+        <tr><td>קריטיות</td><td>כשל עלול לפגוע בחיי אדם</td><td>כשל גורם לאי-נוחות</td><td>השקף ממליץ על מפל המים ומודל ה-V למערכות קריטיות לבטיחות</td></tr>
+        <tr><td>גודל ופיזור</td><td colspan="2">המסמך לא קובע כיוון לפרמטר הזה. הוא אומר רק שתיאום צוותים מרובים קשה בגישה הזריזה</td><td>הקושי בתיאום צוותים מרובים מופיע בחסרונות של הגישה הזריזה. ארגוני ענק עונים עליו במסגרות סנכרון בין צוותים כמו <span dir="ltr">SAFe</span> ו-<span dir="ltr">LeSS</span>: הם נשארים זריזים ומוסיפים תיאום</td></tr>
+        <tr><td>ניסיון</td><td>צוות זוטר שזקוק להנחיה מובנית</td><td>הרבה מהנדסים בכירים שמסוגלים לנהל ארכיטקטורה מתפתחת</td><td>ניסוח הפרמטר עצמו; ובעקרון 11 של המניפסט, הארכיטקטורה צומחת מתוך צוותים שמתארגנים בעצמם</td></tr>
+        <tr><td>רגולציה</td><td>יש דרישות חיצוניות לתיעוד ולעקיבות</td><td>אין דרישות כאלה</td><td>המסמך מונה תקנים כמו <span dir="ltr">DO-178C</span>, <span dir="ltr">ISO 26262</span> ו-<span dir="ltr">IEC 62304</span> בהקשר של מודל ה-V</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>פרויקט אמיתי כמעט אף פעם לא נמצא כולו בקצה אחד. למשל, צוות קטן ובכיר יכול לבנות מערכת קריטית לבטיחות. לכן התוצאה של המטריצה היא בדרך כלל <strong>איזון</strong>, לא תשובה טהורה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">process-models.pdf</span>, עמ׳ 2–3, 6–7, 10; <span dir="ltr">process-architecture.pdf</span>, עמ׳ 7</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. המציאות ההיברידית: <span class="term" data-term="water-scrum-fall" dir="ltr">Water-Scrum-Fall</span></h2>
+    <p>
+      לפי המסמך, ארגונים גדולים כמעט לא מיישמים מודל טהור אחד, אלא משלבים כמה. הצורה הנפוצה נקראת <span dir="ltr">Water-Scrum-Fall</span>, ויש בה שלוש קומות:
+    </p>
+    <table>
+      <thead><tr><th>הקומה</th><th>מה קורה בה</th><th>הגישה</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">Water</span> (למעלה)</td><td>תכנון אסטרטגי, תקציב רבעוני או שנתי, ואפיון ארכיטקטוני ראשוני, ברמת ההנהלה</td><td>מונחה תוכנית</td></tr>
+        <tr><td><span dir="ltr">Scrum</span> (באמצע)</td><td>הפיתוח השוטף, בספרינטים קצרים</td><td>זריז</td></tr>
+        <tr><td><span dir="ltr">Fall</span> (למטה)</td><td>אינטגרציה בין מערכות, בדיקות רגולטוריות ואישורי שחרור פורמליים, דרך שערי איכות מבוקרים</td><td>מונחה תוכנית</td></tr>
+      </tbody>
+    </table>
+    <p>לפי המסמך, הצגת המודל הזה מכינה למציאות הארגונית בתעשייה, עם היתרונות והחסרונות של השילוב. מסמכי הקורס מראים עוד כמה צורות של שילוב:</p>
+    <ul>
+      <li>ארגון יכול לשלב מחזור חיים של מודל ה-V עם צוותי <span dir="ltr">Scrum</span> ועם צינורות <span dir="ltr">DevOps</span>, כי כל אחד מהם בשכבה אחרת (<a href="09-process-layers.html">פרק 9</a>).</li>
+      <li>במודל הספירלי, הרבע השלישי יכול להשתמש במודל ה-V או בפיתוח מצטבר, לפי רמת הסיכון שכבר טופלה (<a href="09-process-layers.html">פרק 9</a>).</li>
+      <li><span dir="ltr">Scrumban</span> משלב זרימה רציפה של <span dir="ltr">Kanban</span> בתוך קצב עבודה זריז, ו-<span dir="ltr">Dual-Track Agile</span> מפריד בין מסלול גילוי המוצר (<span dir="ltr">Product Discovery</span>) למסלול הפיתוח (<span dir="ltr">Delivery</span>) (<a href="10-agile.html">פרק 10</a>).</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">process-models.pdf</span>, עמ׳ 1, 7, 11; <span dir="ltr">process-architecture.pdf</span>, עמ׳ 5, 12</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. תרגיל: שתי מערכות, שתי בחירות</h2>
+    <p>השוו בין שתי מערכות לפי חמשת הפרמטרים, והציעו לכל אחת כיוון:</p>
+    <ol>
+      <li><strong>משאבת האינסולין:</strong> מכשיר רפואי משובץ שמזריק אינסולין למטופל. כשל עלול לפגוע בחיי אדם, והמכשיר כפוף לרגולציה של מכשור רפואי.</li>
+      <li><strong>אפליקציה לתיאום משמרות בבית קפה:</strong> סטארט-אפ קטן של ארבעה מפתחים בכירים שיושבים יחד. בעלי בתי הקפה עוד לא בטוחים מה הם צריכים, והדרישות משתנות כל שבוע.</li>
+    </ol>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>משאבת האינסולין, קריטיות ורגולציה:</strong> כשל עלול לגרום לאובדן חיים, והמכשיר כפוף לתקנים כמו <span dir="ltr">IEC 62304</span> שהמסמך מונה. שני הפרמטרים מושכים חזק למשמעת: מפל המים או מודל ה-V, עם עקיבות דו-כיוונית ובדיקה קפדנית של הדרישות מראש.</div>
+        <div class="reveal-step"><strong>משאבת האינסולין, למה זה משתלם:</strong> לפי עקומת העלות של <span dir="ltr">Boehm</span> (<a href="09-process-layers.html">פרק 9</a>), פגם שמתגלה בייצור עולה פי 100 מפגם שמתגלה בדרישות. במכשיר רפואי, "ייצור" פירושו מטופל.</div>
+        <div class="reveal-step"><strong>אפליקציית המשמרות:</strong> הדרישות משתנות כל שבוע, הנזק מכשל הוא אי-נוחות, הצוות בכיר, ואין רגולציה. ארבעה פרמטרים מושכים לזריזות, והצוות הקטן שיושב יחד לא נתקל בקושי התיאום שהמסמך מונה בין חסרונות הגישה הזריזה. הכיוון: <span dir="ltr">Scrum</span> עם פרקטיקות <span dir="ltr">XP</span>, ומסירה בספרינטים קצרים.</div>
+        <div class="reveal-step"><strong>ובכל זאת, לא קצוות טהורים:</strong> גם באפליקציה כדאי, לפי המסמך, לקבוע מראש ארכיטקטורה "במידה" (<a href="10-agile.html">פרק 10</a>). וגם במשאבה אפשר לבנות אבות טיפוס מוקדמים, כמו ברבע השני של המודל הספירלי (<a href="07-spiral-and-rup.html">פרק 7</a>).</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. בדיקה עצמית</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">סטודנט מציע להחליט לפי מדדי DORA אם פרויקט חדש יעבוד במפל מים או בגישה זריזה. איזה כלי מהמסמך מתאים לשאלה הזאת?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="CALMS הוא מודל של עמודי התווך של DevOps, לא כלי לבחירת מחזור חיים.">מודל CALMS</button></li>
+        <li><button data-correct="true" data-feedback="נכון. מודל האיזון של Boehm ו-Turner משנת 2003, שבוחן חמישה פרמטרים.">מודל האיזון בין זריזות למשמעת של Boehm ו-Turner</button></li>
+        <li><button data-feedback="מדדי DORA מודדים ביצועי אספקה של צוות שכבר עובד. הם לא כלי לבחירת תהליך לפרויקט חדש.">מדדי DORA</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות אוסף מידע כדי לבחור תהליך עבודה. איזה פרט <strong>לא</strong> ישפיע על ההחלטה לפי מטריצת ההחלטה במסמך?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה אחד הפרמטרים: מה הנזק של כשל.">קריטיות המערכת</button></li>
+        <li><button data-feedback="זה אחד הפרמטרים: איזה אחוז מהדרישות צפוי להשתנות בכל חודש.">יציבות הדרישות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. שפת התכנות לא מופיעה בין הפרמטרים. הם עוסקים בדרישות, בקריטיות, בצוות ובגודלו, וברגולציה.">שפת התכנות שהצוות מעדיף</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מערכת תוכנה לבקרת טיסה בכלי טיס נדרשת לעמוד בתקן תעופה. לאן מושכים בעיקר פרמטרי הקריטיות והרגולציה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. לפי השקף, מפל המים ומודל ה-V מתאימים למערכות קריטיות לבטיחות ובפיקוח רגולטורי, בזכות התיעוד המקיף והעקיבות הדו-כיוונית.">למשמעת: מודל ה-V או מפל המים, עם תיעוד ועקיבות</button></li>
+        <li><button data-feedback="שני הפרמטרים האלה מושכים לכיוון ההפוך: כשל מסוכן ודרישות חיצוניות לתיעוד.">לזריזות מלאה, בלי תיעוד</button></li>
+        <li><button data-feedback="Kanban מתאים לפי השקף לתחזוקה ולמשימות שמגיעות בקצב משתנה, לא למערכת חדשה קריטית לבטיחות.">ל-Kanban</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בארגון גדול, ההנהלה קובעת תקציב שנתי ואפיון ארכיטקטוני, הצוותים עובדים בספרינטים, ובסוף יש בדיקות רגולטוריות ואישור שחרור פורמלי. איזה מבנה מהמסמך מתאר את הארגון הזה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="Scrumban משלב Kanban בתוך קצב זריז. כאן יש שילוב של שלבים מונחי תוכנית מלמעלה ומלמטה.">Scrumban</button></li>
+        <li><button data-correct="true" data-feedback="נכון. Water למעלה (תכנון ותקציב), Scrum באמצע (פיתוח בספרינטים), Fall למטה (אינטגרציה, בדיקות רגולטוריות ואישורים).">Water-Scrum-Fall</button></li>
+        <li><button data-feedback="במודל הספירלי מתקדמים בסיבובים מונחי סיכונים. כאן התיאור הוא של שלוש קומות.">המודל הספירלי</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות של ארבעה מפתחים זוטרים בונה מערכת ניהול ספרייה, והדרישות די יציבות. מה פרמטר הניסיון מרמז?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="לפי ניסוח הפרמטר, צוות זוטר זקוק להנחיה מובנית, ולא לארכיטקטורה שמתפתחת לבד.">שאפשר לתת לארכיטקטורה לצמוח לבד, בלי תכנון</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי המסמך, צוותים זוטרים זקוקים להנחיה מובנית, בניגוד למהנדסים בכירים שמסוגלים לנהל ארכיטקטורה מתפתחת. גם יציבות הדרישות מושכת לאותו כיוון.">שצוות זוטר זקוק ליותר מבנה והנחיה</button></li>
+        <li><button data-feedback="ניסיון הצוות הוא אחד מחמשת הפרמטרים במסמך, ולכן הוא כן משפיע.">שניסיון הצוות לא משפיע על הבחירה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה התוצאה הרגילה של הפעלת חמשת הפרמטרים על פרויקט אמיתי?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההרצאה אומרת במפורש שאין תהליכים נכונים או לא נכונים.">תמיד אותו מודל, כי יש מודל אחד נכון</button></li>
+        <li><button data-correct="true" data-feedback="נכון. פרויקט אמיתי נמצא לרוב באמצע בחלק מהפרמטרים, ולכן מגיעים לאיזון. לכן, לפי המסמך, ארגונים גדולים כמעט תמיד משלבים כמה גישות.">בדרך כלל איזון, ולעיתים קרובות שילוב היברידי</button></li>
+        <li><button data-feedback="המטריצה לא מחייבת זריזות. היא מאזנת בין זריזות למשמעת.">תמיד גישה זריזה, כי היא החדשה יותר</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

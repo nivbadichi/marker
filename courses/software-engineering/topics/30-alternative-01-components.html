@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חלופה 01: הרכיבים, הזרימות וההחלטות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="30-alternative-01-components">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: מכל קופסה בתרשים, לנימוק</h2>
+    <p>
+      הפרק הקודם עצר בטופולוגיה של חלופה 01: שישה רכיבים, שרת יישום אחד עם מודולים, ושלוש קופסאות נפרדות לנתונים, לעובדים ולשרת ההסקה. הפרק הזה ממשיך את אותה הצעה בשלושה צעדים:
+    </p>
+    <ol>
+      <li><b>הרכיבים</b>: שקף לכל אחד מששת הרכיבים, עם מה שהוא עושה.</li>
+      <li><b>הזרימות</b>: שתי בקשות אמיתיות שעוברות דרך הרכיבים מקצה לקצה.</li>
+      <li><b>הפשרות</b>: מה החלופה מרוויחה, מה היא מפסידה, ואיך כל תכונת איכות נמדדת.</li>
+    </ol>
+    <aside class="callout callout-key">
+      <p>בשקפי הרכיבים, תרשים קטן בצד מסמן בכל פעם רכיב אחד (<span dir="ltr">"ACTIVE FOCUS"</span>). הקורא תמיד יודע איפה הוא במפה, וזה הרגל ששווה להעתיק לכל תיאור ארכיטקטורה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">example-architecture-alternative-01.pdf</span>, עמ׳ 8–22</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. רכיב 1: הצגה ומתאמי ערוצים</h2>
+    <table>
+      <tbody>
+        <tr><th><span dir="ltr">Web Portal (React / Next.js)</span></th><td>לוח הבקרה הראשי: ניהול מחוונים, בחינת עקבות ריצה (<span dir="ltr">trace inspection</span>), אישור ציונים בידי אדם, וצ׳אט לסטודנטים שמוזרם ב-<span dir="ltr">SSE</span></td></tr>
+        <tr><th><span dir="ltr">Channel Adapters (Ports &amp; Adapters)</span></th><td>שערים קלים ל-<span dir="ltr">Discord</span> ול-<span dir="ltr">Slack</span>, שממפים מזהי משתמשים חיצוניים לזהויות של המוסד. שאילתות על ציונים נחסמות בערוצים ציבוריים</td></tr>
+      </tbody>
+    </table>
+    <p>כאן מופיע בשמו אחד הסגנונות מגלגל ההרצאה: <span class="term" data-term="ports-and-adapters">יציאות ומתאמים</span> (<span dir="ltr">Ports &amp; Adapters</span>). הדוגמה מיישמת אותו על הערוצים החיצוניים: כל ערוץ מקבל מתאם קל משלו, שמתרגם את הזהות שלו לזהות של המוסד.</p>
+    <p class="source-tag">מקור: <span dir="ltr">example-architecture-alternative-01.pdf</span>, עמ׳ 9; <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 15</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. רכיב 2: המודולים העסקיים</h2>
+    <table>
+      <tbody>
+        <tr><th><span dir="ltr">Auth &amp; Multi-Tenancy Module</span></th><td>כניסה דרך מערכת הזהויות של המוסד (<span dir="ltr">OIDC</span>), ואכיפת הרשאות לפי תפקיד בכל קורס: <span dir="ltr">Student, TA, Lecturer</span></td></tr>
+        <tr><th><span dir="ltr">Course &amp; LMS Sync Module</span></th><td>חיבור דו-כיווני ל-<span dir="ltr">API</span> של <span dir="ltr">Moodle</span>: רשימות סטודנטים, מועדים והגשות</td></tr>
+        <tr><th><span dir="ltr">HITL Grading Workflow Module</span></th><td>מכונת מצבים דטרמיניסטית שחוסמת פרסום של ציון עד לחתימה מפורשת של המרצה</td></tr>
+      </tbody>
+    </table>
+    <p>שלושת המודולים חיים באותו שרת (<span dir="ltr">FastAPI</span>). זה ה"מונוליט המודולרי" שבכותרת: יחידת פריסה אחת, שהגבולות בתוכה נשמרים בכלים ולא בשרתים נפרדים.</p>
+    <p class="source-tag">מקור: <span dir="ltr">example-architecture-alternative-01.pdf</span>, עמ׳ 7–8, 10</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. רכיב 3: המתזמר והמגבלות</h2>
+    <table>
+      <tbody>
+        <tr><th><span dir="ltr">LangGraph Stateful Supervisor</span></th><td>מפרק שאילתות שיש בהן כמה כוונות, ושולח משימות לתתי-גרפים של הסוכנים המתמחים</td></tr>
+        <tr><th><span dir="ltr">Pre-Inference Guardrails</span></th><td>לפני שהבקשה מגיעה למודל: מסנן מתקפות הזרקה לבקשה (<span dir="ltr">prompt injection</span>), משחיר מידע אישי (<span dir="ltr">PII</span>), ומזריק את היקף ההרשאות של הקורס</td></tr>
+        <tr><th><span dir="ltr">Constrained Socratic Decoding</span></th><td>אכיפה של סכמת <span dir="ltr">JSON</span> ברמת ה-<span dir="ltr">logits</span> (ההסתברויות לפני בחירת המילה הבאה), שאוסרת ייצור של קוד פתרון מלא</td></tr>
+      </tbody>
+    </table>
+    <p><span class="term" data-term="guardrails">מעטפת השמירה</span> (<span dir="ltr">guardrails</span>) כאן היא המימוש של שתי שורות מהחזון בפרק הקודם: הפרדת התפקידים (היקף ההרשאות) וההכוונה הסוקרטית במקום תשובות ישירות (איסור קוד פתרון מלא).</p>
+    <p class="source-tag">מקור: <span dir="ltr">example-architecture-alternative-01.pdf</span>, עמ׳ 3, 11</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. רכיבים 4–6: הנתונים, העובדים ושרת ההסקה</h2>
+    <h3>רכיב 4: מאגר נתונים מאוחד (<span dir="ltr">PostgreSQL + pgvector</span>)</h3>
+    <ul>
+      <li><b><span dir="ltr">Single Source of Truth (PostgreSQL 16)</span></b>: מאחד את ישויות הקורס הרלציוניות, נקודות השמירה של ריצות <span dir="ltr">LangGraph</span> ויומני הביקורת, תחת טרנזקציות <span dir="ltr">ACID</span>.</li>
+      <li><b><span dir="ltr">Atomic RBAC + Hybrid RAG (pgvector)</span></b>: משלב חיפוש וקטורי (<span dir="ltr">HNSW</span>), חיפוש טקסט מלא (<span dir="ltr">BM25</span>) ומסנני הרשאה לפי קורס (<span dir="ltr">course_id ACL</span>) בשאילתת <span dir="ltr">SQL</span> אחת.</li>
+      <li><b><span dir="ltr">Redis Task Broker &amp; Semantic Cache</span></b>: מנהל תורי עבודה אסינכרוניים, ושומר במטמון שאלות נפוצות דומות מאוד, כדי לחסוך הסקה כפולה על ה-<span dir="ltr">GPU</span>.</li>
+    </ul>
+    <h3>רכיב 5: מאגרי עובדים אסינכרוניים מבודדים</h3>
+    <ul>
+      <li><b><span dir="ltr">Code Execution Sandbox Pool (Docker / gVisor)</span></b>: מריץ את הקוד של הסטודנטים במכולות חד-פעמיות, בלי רשת (<span dir="ltr">--network none</span>), עם תקרות קפדניות לזיכרון ולמעבד, וזמן קצוב של 10 שניות.</li>
+      <li><b><span dir="ltr">Document Ingestion &amp; Batch Grading Pool</span></b>: מפריד עבודה כבדה (פענוח <span dir="ltr">PDF</span>, יצירת <span dir="ltr">embeddings</span> ובדיקה המונית של מטלות) מהתהליכונים של ה-<span dir="ltr">API</span> האינטראקטיבי.</li>
+    </ul>
+    <h3>רכיב 6: שרת הסקה מקומי (<span dir="ltr">vLLM</span>)</h3>
+    <ul>
+      <li><b><span dir="ltr">High-Throughput Serving</span></b>: <span dir="ltr">PagedAttention</span> ו-<span dir="ltr">continuous batching</span>, כדי למקסם את התפוקה לסטודנטים רבים בו-זמנית על ה-<span dir="ltr">GPU</span> של המוסד.</li>
+      <li><b><span dir="ltr">Task-Specialized Open Models</span></b>: <span dir="ltr">Qwen2.5-Coder-32B</span> לקוד ולבדיקה, <span dir="ltr">Llama-3.3-70B</span> לתיאוריה בשתי שפות, ו-<span dir="ltr">BGE-M3</span> ל-<span dir="ltr">embeddings</span>.</li>
+      <li><b><span dir="ltr">Zero External Data Egress</span></b>: שום נתון לא יוצא החוצה; עמידה מלאה ב-<span dir="ltr">GDPR</span> ובפרטיות המוסדית. השרת חושף <span dir="ltr">API</span> פנימי סטנדרטי, תואם <span dir="ltr">OpenAI</span>.</li>
+    </ul>
+    <p>רכיב 5 הוא ה"<span class="term" data-term="worker-pool">מאגרי העובדים</span> המבודדים" שבכותרת. שני המאגרים שלו מבודדים מסיבות שונות: מאגר ההרצה בגלל קוד לא מהימן, ומאגר הקליטה והבדיקה כדי שעבודה כבדה לא תעכב את הבקשות האינטראקטיביות.</p>
+    <p class="source-tag">מקור: <span dir="ltr">example-architecture-alternative-01.pdf</span>, עמ׳ 1, 12–14</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. שתי הזרימות מקצה לקצה</h2>
+    <p>החלק השלישי של ההצעה מראה שתי זרימות. כל שלב בהן נשען על מנגנון שתואר באחד מששת הרכיבים:</p>
+    <table>
+      <thead><tr><th></th><th>זרימה A: <span dir="ltr">Socratic Code Support</span></th><th>זרימה B: <span dir="ltr">Async Assignment Grading &amp; HITL Gate</span></th></tr></thead>
+      <tbody>
+        <tr><td>שלב 1</td><td><span dir="ltr">Student Submits Bug</span>: המגבלות שלפני ההסקה מאמתות הרשאות ומנקות את הבקשה</td><td><span dir="ltr">Ingest: Moodle Pull</span>: האצווה נכנסת לתור ב-<span dir="ltr">Redis</span></td></tr>
+        <tr><td>שלב 2</td><td><span dir="ltr">Sandbox Execution</span>: מכולה מהדרת את הקוד ולוכדת את <span dir="ltr">stderr</span></td><td><span dir="ltr">Test: Unit Tests</span>: מדדי עבר/נכשל מהסביבה המבודדת</td></tr>
+        <tr><td>שלב 3</td><td><span dir="ltr">Socratic SSE Stream</span>: רמז מעוגן נשלח בזרימה, בלי לחשוף קוד פתרון</td><td><span dir="ltr">Evaluate: Rubric AI</span>: הצעת ציון ב-<span dir="ltr">JSON</span></td></tr>
+        <tr><td>שלב 4</td><td></td><td><span dir="ltr">HITL Gate: Lecturer Sign-off</span>: אישור חובה לפני הסנכרון ל-<span dir="ltr">Moodle</span></td></tr>
+      </tbody>
+    </table>
+    <figure class="viz-wrap">
+      <div class="viz" data-viz="30-flow-walk"></div>
+      <figcaption>בחרו זרימה ועברו בין השלבים. בכל שלב מסומן הרכיב שבשקף שלו מתואר המנגנון של השלב.</figcaption>
+    </figure>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת ההסבר">למה זרימה B נקראת "אסינכרונית", ומה תפקיד השלב הרביעי?</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>אסינכרונית:</strong> ההגשות נכנסות לתור ב-<span dir="ltr">Redis</span> ונבדקות במאגר העובדים, ולא בזמן שמישהו מחכה לתשובה. זה בדיוק מה שמאגר הקליטה והבדיקה ברכיב 5 נועד לעשות: להפריד בדיקה המונית מהבקשות האינטראקטיביות.</div>
+        <div class="reveal-step"><strong>השלב הרביעי:</strong> הבינה המלאכותית רק <b>מציעה</b> ציון. המודול של רכיב 2 לא מאפשר לפרסם אותו עד שהמרצה חותמת. זו המגבלה <span dir="ltr">Mandatory HITL Grading</span> מהפרק הקודם, הפעם כשלב בזרימה.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">example-architecture-alternative-01.pdf</span>, עמ׳ 5, 9–18</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. הפשרות: חוזקות מול מגבלות</h2>
+    <p>החלק הרביעי פותח ב<span class="term" data-term="architectural-trade-off">פשרות</span> (<span dir="ltr">Trade-offs: Strengths vs. Limitations</span>). ההצעה לא מציגה רק יתרונות; היא מונה גם את המגבלות והסיכונים הידועים שלה:</p>
+    <table>
+      <thead><tr><th>חוזקות (<span dir="ltr">Architectural Strengths</span>)</th><th>מגבלות וסיכונים ידועים (<span dir="ltr">Known Limitations &amp; Risks</span>)</th></tr></thead>
+      <tbody>
+        <tr><td><b><span dir="ltr">Capstone Velocity</span></b>: גרסה ראשונה (<span dir="ltr">MVP</span>) מהר, בלי "צנרת" של מערכת מבוזרת</td><td><b><span dir="ltr">Coarse Core Scaling</span></b>: המודולים של <span dir="ltr">FastAPI</span> גדלים כיחידה אחת</td></tr>
+        <tr><td><b><span dir="ltr">Strong ACID &amp; RBAC</span></b>: <span dir="ltr">SQL</span> אטומי יחד עם סינון הרשאות על החיפוש הווקטורי</td><td><b><span dir="ltr">Boundary Erosion Risk</span></b>: הגבולות בין המודולים עלולים להישחק, ולכן נדרש פיקוח ב-<span dir="ltr">CI</span> עם <span dir="ltr">import-linter</span></td></tr>
+        <tr><td><b><span dir="ltr">Targeted Isolation</span></b>: סביבות הרצה מבודדות פיזית, והפרדה של ה-<span dir="ltr">GPU</span></td><td><b><span dir="ltr">Single Core Stack</span></b>: כל מודולי הליבה קשורים לסביבת ההרצה של <span dir="ltr">Python</span></td></tr>
+        <tr><td><b><span dir="ltr">Evolutionary Path</span></b>: מודולים נקיים שאפשר לחלץ לשירותים בהמשך</td><td></td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>כל מגבלה כאן היא הצד השני של חוזקה. יחידה אחת מאפשרת לבנות מהר ולשמור על טרנזקציות אטומיות, אבל אותה יחידה גדלה רק כמקשה אחת וקשורה לשפה אחת. גבולות לוגיים חוסכים שרתים, אבל צריך כלי שישמור עליהם.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">example-architecture-alternative-01.pdf</span>, עמ׳ 19–20</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. מטריצת תכונות האיכות והמסקנה</h2>
+    <p>אחרי הפשרות באה <span class="term" data-term="quality-attribute-matrix">מטריצת התאמה של תכונות איכות</span> (<span dir="ltr">Quality Attribute Alignment Matrix</span>). לכל תכונה יש מנגנון ארכיטקטוני, ודרך לאמת או למדוד אותה:</p>
+    <table>
+      <thead><tr><th>תכונת איכות</th><th>המנגנון</th><th>האימות או המדד</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">Security &amp; Privacy</span></td><td>סביבות <span dir="ltr">gVisor/Docker</span> מבודדות מהרשת, ו-<span dir="ltr">vLLM</span> מקומי</td><td><span dir="ltr">Zero external data egress</span></td></tr>
+        <tr><td><span dir="ltr">Academic Integrity</span></td><td>פענוח סוקרטי מוגבל, ושער ציונים עם אישור אנושי חובה</td><td><span dir="ltr">100% lecturer sign-off</span></td></tr>
+        <tr><td><span dir="ltr">Performance &amp; Scale</span></td><td>הזרמת <span dir="ltr">SSE</span>, מטמון סמנטי ב-<span dir="ltr">Redis</span>, ומאגרי עובדים באצוות</td><td><span dir="ltr">Low TTFT; zero GPU OOM</span></td></tr>
+        <tr><td><span dir="ltr">Maintainability</span></td><td>בסיס קוד אחד של <span dir="ltr">FastAPI</span> ו-<span dir="ltr">PostgreSQL</span>, עם <span dir="ltr">CI import linters</span></td><td><span dir="ltr">6–8 week MVP delivery</span></td></tr>
+      </tbody>
+    </table>
+    <p>ההצעה נחתמת במסקנה אחת (<span dir="ltr">Architectural Conclusion</span>):</p>
+    <blockquote><span dir="ltr">"Alternative 1 delivers 95% of distributed isolation at 30% of operational complexity—built to ship in two semesters."</span></blockquote>
+    <aside class="callout callout-note">
+      <p>שני דברים שהדוגמה לא מפרטת. היא לא מראה איך חושבו 95% ו-30% במסקנה. והיא לא פורשת את ראשי התיבות <span dir="ltr">QAS</span> בכותרת החלק הרביעי; הטבלה שבאה אחריה נקראת <span dir="ltr">Quality Attribute Alignment Matrix</span>.</p>
+    </aside>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת ההסבר">איך המטריצה סוגרת את המעגל עם תחילת ההצעה?</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פרטיות:</strong> המגבלה <span dir="ltr">On-Premise AI Inference</span> (תשתית ופרטיות) חוזרת כשורת <span dir="ltr">Security &amp; Privacy</span>, עם מדד: אפס נתונים שיוצאים החוצה.</div>
+        <div class="reveal-step"><strong>שלמות אקדמית:</strong> המגבלה <span dir="ltr">Mandatory HITL Grading</span> והבעיה של "תשובות ישירות" חוזרות כשורת <span dir="ltr">Academic Integrity</span>, עם מדד: 100% חתימות מרצה.</div>
+        <div class="reveal-step"><strong>זמן:</strong> המגבלה <span dir="ltr">Multi-Course &amp; Capstone Scope</span> (שני סמסטרים, סטודנטים) חוזרת כשורת <span dir="ltr">Maintainability</span> עם מדד של 6–8 שבועות לגרסה ראשונה, ובמסקנה: <span dir="ltr">"built to ship in two semesters"</span>.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">example-architecture-alternative-01.pdf</span>, עמ׳ 3, 5, 19, 21–22</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. ומה זה אומר לפרויקט</h2>
+    <p>
+      <b>ומה זה אומר לפרויקט:</b> חלק הארכיטקטורה של ה-<span dir="ltr">SDD</span> (<b>10%</b> מהציון) הוא משימה של הצוות על המערכת שלו, ומסמך ה-<span dir="ltr">SDLC</span> של הקורס מונה לשלב התכנון ברמה הגבוהה (<span dir="ltr">HLD</span>) חלוקה לתתי-מערכות, הגדרת ממשקים ובחירת סגנון ארכיטקטוני.
+      חלופה 01 מראה איך נראית עבודה כזו על המערכת המלווה: כל רכיב עם תפקיד, זרימות שמוכיחות שהרכיבים עובדים יחד, ופשרות ומדדים שמחזירים כל החלטה למגבלה שהולידה אותה.
+    </p>
+    <p>הדוגמה נקראת "חלופה 01", ולכן היא מציגה רק אחת מכמה דרכים אפשריות. היא לא תבנית למסמך ולא תשובה לאף אחד מנושאי הפרויקט; כל צוות בוחר ומנמק את הארכיטקטורה של המערכת שלו.</p>
+    <p class="source-tag">מקור: <span dir="ltr">sdlc.pdf</span>, עמ׳ 5–6; <span dir="ltr">syllabus.pdf</span>, עמ׳ 2; <span dir="ltr">example-architecture-alternative-01.pdf</span>, עמ׳ 1</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">סטודנט שולח לבוט ב-<span dir="ltr">Discord</span>, בערוץ ציבורי, שאלה על הציון שלו. לפי חלופה 01, מה קורה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההרשאות של סטודנט נאכפות ברכיב 2, אבל לפני זה יש כלל מפורש על ערוצים ציבוריים.">הבוט עונה, כי לסטודנט מותר לראות את הציון שלו</button></li>
+        <li><button data-correct="true" data-feedback="נכון. מתאמי הערוצים ברכיב 1 ממפים את המזהה החיצוני לזהות של המוסד, ושאילתות על ציונים נחסמות בערוצים ציבוריים.">השאילתה נחסמת, כי מתאמי הערוצים חוסמים שאילתות על ציונים בערוצים ציבוריים</button></li>
+        <li><button data-feedback="המגבלות שלפני ההסקה מסננות הזרקות ומשחירות מידע אישי, אבל הכלל על ציונים בערוצים ציבוריים מופיע ברכיב 1.">הבקשה מגיעה למודל, והמגבלות שלפני ההסקה משחירות את הציון מהתשובה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">קוד של סטודנט נכנס ללולאה אינסופית ומנסה לפתוח חיבור לאינטרנט. מה מגביל את הנזק בחלופה 01?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. מאגר ההרצה ברכיב 5 מריץ קוד במכולות חד-פעמיות עם --network none, תקרות זיכרון ומעבד, וזמן קצוב של 10 שניות. זה הבידוד הפיזי שהפילוסופיה שומרת לקוד לא מהימן.">המכולה החד-פעמית: בלי רשת, עם תקרות זיכרון ומעבד וזמן קצוב של 10 שניות</button></li>
+        <li><button data-feedback="ה-CI עם import-linter שומר על הגבולות בין מודולי הקוד של המערכת עצמה, לא על קוד של סטודנטים בזמן ריצה.">בדיקות ה-CI עם import-linter</button></li>
+        <li><button data-feedback="המגבלות שלפני ההסקה עוסקות בבקשה שנשלחת למודל השפה, לא בהרצת הקוד.">המגבלות שלפני ההסקה, שמסננות את הקוד</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בזרימה B, הבינה המלאכותית החזירה הצעת ציון, והמרצה עוד לא אישרה. סטודנט נכנס ל-<span dir="ltr">Moodle</span>. מה הוא רואה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההצעה היא רק הצעה. השלב הרביעי מוסיף אישור חובה לפני הסנכרון.">את הציון המוצע, כי הוא כבר עבר את בדיקות היחידה</button></li>
+        <li><button data-feedback="אין בדוגמה ציון זמני. מכונת המצבים פשוט חוסמת את הפרסום.">ציון זמני שמסומן "ממתין לאישור"</button></li>
+        <li><button data-correct="true" data-feedback="נכון. מודול HITL Grading Workflow ברכיב 2 הוא מכונת מצבים שחוסמת פרסום של ציון עד לחתימה מפורשת של המרצה, ושלב 4 בזרימה הוא אישור חובה לפני הסנכרון ל-Moodle.">שום ציון: הפרסום חסום עד שהמרצה חותמת</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בסוף הסמסטר מגיע עומס של אלפי הגשות לבדיקה. למה, לפי החלופה, הסטודנטים שמשוחחים עם הבוט באותו זמן לא אמורים להרגיש את זה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="המטמון חוסך הסקה על שאלות דומות, אבל הוא לא מה שמפריד את הבדיקה ההמונית מהשיחה.">כי המטמון הסמנטי ב-Redis עונה על כל השאלות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. מאגר הקליטה והבדיקה ברכיב 5 מפריד עבודה כבדה, כולל בדיקה המונית של מטלות, מהתהליכונים של ה-API האינטראקטיבי. ההגשות נכנסות לתור ונבדקות בצד.">כי הבדיקה ההמונית רצה במאגר עובדים נפרד, מחוץ לתהליכונים האינטראקטיביים</button></li>
+        <li><button data-feedback="החלופה מונה דווקא את Coarse Core Scaling כמגבלה: המודולים גדלים רק כיחידה אחת. ההגנה מהעומס באה מהפרדת העבודה, לא מגדילה אוטומטית.">כי שרת ה-FastAPI גדל אוטומטית לכל מודול בנפרד</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">אחרי שנה, מתכנת מוסיף למודול הבדיקה ייבוא ישיר של קוד פנימי ממודול הסנכרון. השרת עדיין רץ. איזו מגבלה ידועה של החלופה התממשה, ומה אמור לתפוס את זה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="Single Core Stack עוסקת בקשר של כל המודולים ל-Python, לא בגבולות בין המודולים.">Single Core Stack; צריך לעבור לשפה אחרת</button></li>
+        <li><button data-correct="true" data-feedback="נכון. Boundary Erosion Risk היא בדיוק שחיקה של הגבולות בין המודולים, והחלופה אומרת שזה דורש פיקוח ב-CI עם import-linter. זה גם הבידוד הלוגי מהפילוסופיה: מודולי התחום נאכפים ב-CI fitness functions.">Boundary Erosion Risk; הבדיקות ב-CI עם import-linter</button></li>
+        <li><button data-feedback="Coarse Core Scaling עוסקת בגדילה של המודולים כיחידה אחת, לא בתלויות ביניהם.">Coarse Core Scaling; צריך להוסיף שרתים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות אחר כותב מטריצת איכות עם השורה "ביצועים: המערכת תהיה מהירה", בלי מנגנון ובלי מדד. מה חסר לעומת המטריצה של חלופה 01?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="שם התכונה דווקא קיים בשורה. מה שחסר הוא החיבור שלה לארכיטקטורה ולמדידה.">שם התכונה באנגלית</button></li>
+        <li><button data-feedback="מספר השורות לא מה שהופך מטריצה לשימושית. גם שורה אחת צריכה מנגנון ומדד.">עוד שורות, כי ארבע תכונות הן המינימום</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בחלופה 01 לכל תכונה יש מנגנון (למשל SSE, מטמון ומאגרי עובדים לביצועים) ומדד שאפשר לבדוק (Low TTFT; zero GPU OOM). בלי אלה אי אפשר לדעת אם הארכיטקטורה עומדת בתכונה.">המנגנון הארכיטקטוני שאחראי לתכונה, והמדד שבודק שהיא מתקיימת</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">החלופה מונה את <span dir="ltr">Evolutionary Path</span> כחוזקה: "מודולים נקיים שאפשר לחלץ לשירותים בהמשך". למה החוזקה הזו תלויה במגבלה אחרת ברשימה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. אפשר לחלץ מודול לשירות רק אם הגבולות שלו נשמרו נקיים. Boundary Erosion Risk אומרת שהגבולות האלה עלולים להישחק, ולכן הפיקוח ב-CI הוא מה שמשאיר את הדרך לחילוץ פתוחה.">כי אפשר לחלץ מודול רק אם הגבולות שלו נשמרו, וזה בדיוק הסיכון של Boundary Erosion</button></li>
+        <li><button data-feedback="הקשר ל-Python לא מונע חילוץ של מודול לשירות. הקשר הישיר הוא לנקיון הגבולות.">כי Single Core Stack מונעת חילוץ לשירותים</button></li>
+        <li><button data-feedback="ההפך: אחת הסיבות לחלץ מודול היא בדיוק לאפשר לו לגדול בנפרד. אבל החילוץ עצמו תלוי בגבולות נקיים.">כי Coarse Core Scaling אוסרת שירותים נפרדים</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+<script src="../viz/30-flow-walk.js" defer></script>
+</body>
+</html>

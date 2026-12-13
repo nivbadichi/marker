@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מודלי תהליך: מפל המים, פיתוח מצטבר ושימוש חוזר</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="05-process-models">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: ארבע תמונות של אותה נדנדה</h2>
+    <p>
+      ההרצאה השנייה נפתחת בקריקטורה בשם <span dir="ltr">"How Programs Are Usually Written"</span>: אותה נדנדה על עץ מצוירת שוב ושוב.
+      פעם כפי שהיא כתובה באפיון, פעם כפי שהמפתחים הבינו אותה, פעם כפי שהשיווק תיאר אותה, ובסוף כפי שהלקוח באמת רצה.
+      כל תמונה שונה מהאחרות.
+    </p>
+    <p>
+      הפער הזה הוא הסיבה לעסוק ב<span class="term" data-term="software-process">תהליך תוכנה</span>: סדר עבודה שמוביל מהבקשה של הלקוח למערכת שעובדת, בלי שכל שלב יאבד חלק מהכוונה המקורית.
+      הפרק מציג מה זה תהליך, את שתי הגישות הגדולות לתכנון שלו, ואת שלושת המודלים הכלליים שההרצאה מתארת.
+    </p>
+    <aside class="callout callout-key">
+      <p>כל מודל בפרק הזה עונה על אותה שאלה בדרך אחרת: איך מסדרים את העבודה כך שמה שנמסר בסוף יהיה מה שהלקוח רצה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02-planning.pdf</span>, עמ׳ 2</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. מה זה תהליך תוכנה, ומה זה מודל של תהליך</h2>
+    <p>
+      לפי ההרצאה, תהליך תוכנה הוא אוסף מובנה של פעילויות שנדרשות כדי לפתח מערכת תוכנה. בכל תהליך יש ארבע פעילויות:
+    </p>
+    <table>
+      <thead><tr><th>הפעילות</th><th>בשקף</th><th>במילים פשוטות</th></tr></thead>
+      <tbody>
+        <tr><td>אפיון</td><td><span dir="ltr">Specification</span></td><td>להגדיר מה המערכת צריכה לעשות</td></tr>
+        <tr><td>ניתוח, תיכון ומימוש</td><td><span dir="ltr">Analysis, design and implementation</span></td><td>להגדיר איך היא תהיה בנויה, ולבנות אותה</td></tr>
+        <tr><td>אימות</td><td><span dir="ltr">Validation</span></td><td>לבדוק שהיא עושה את מה שהלקוח רוצה</td></tr>
+        <tr><td>התפתחות</td><td><span dir="ltr">Evolution</span></td><td>לשנות אותה בהמשך, כשהצרכים משתנים</td></tr>
+      </tbody>
+    </table>
+    <p>
+      <span class="term" data-term="process-model">מודל של תהליך</span> (<span dir="ltr">software process model</span>) הוא ייצוג מופשט של תהליך, מנקודת מבט מסוימת.
+      המודל לא מתאר פרויקט אחד, אלא את הצורה הכללית: באיזה סדר הפעילויות קורות ואיך הן קשורות זו לזו.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02-planning.pdf</span>, עמ׳ 3</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. מונחה תוכנית מול זריז</h2>
+    <table>
+      <thead><tr><th></th><th><span class="term" data-term="plan-driven">מונחה תוכנית</span> (<span dir="ltr">plan-driven</span>)</th><th><span class="term" data-term="agile-process">זריז</span> (<span dir="ltr">agile</span>)</th></tr></thead>
+      <tbody>
+        <tr><td>התכנון</td><td>כל הפעילויות מתוכננות מראש</td><td>התכנון נעשה בהדרגה, חלק אחרי חלק</td></tr>
+        <tr><td>מדידת ההתקדמות</td><td>מול התוכנית</td><td>לא נמדדת מול תוכנית מלאה שנקבעה מראש</td></tr>
+        <tr><td>שינוי</td><td>קשה יותר</td><td>קל יותר לשנות את התהליך כדי לענות על דרישות משתנות</td></tr>
+      </tbody>
+    </table>
+    <p>
+      ההרצאה מוסיפה שבפועל רוב התהליכים כוללים רכיבים משתי הגישות, ושאין תהליך נכון או לא נכון:
+      <span dir="ltr">"There are no right or wrong software processes."</span>
+    </p>
+    <aside class="callout callout-note">
+      <p>הפרק על Agile (<a href="10-agile.html">פרק 10</a>) מרחיב על הגישה הזריזה. כאן מספיק לדעת שהיא הצד השני של הסקאלה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02-planning.pdf</span>, עמ׳ 4</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. שלושת המודלים הכלליים</h2>
+    <table>
+      <thead><tr><th>המודל</th><th>העיקרון</th><th>מונחה תוכנית או זריז</th></tr></thead>
+      <tbody>
+        <tr><td><span class="term" data-term="waterfall">מפל המים</span> (<span dir="ltr">waterfall</span>)</td><td>שלבים נפרדים של אפיון ופיתוח, אחד אחרי השני</td><td>מונחה תוכנית</td></tr>
+        <tr><td><span class="term" data-term="incremental-development">פיתוח מצטבר</span> (<span dir="ltr">incremental development</span>)</td><td>אפיון, פיתוח ואימות משולבים זה בזה</td><td>יכול להיות זה או זה</td></tr>
+        <tr><td><span class="term" data-term="reuse-oriented">הנדסת תוכנה מוכוונת שימוש חוזר</span> (<span dir="ltr">reuse-oriented</span>)</td><td>המערכת מורכבת מרכיבים קיימים</td><td>יכול להיות זה או זה</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>לפי השקף, ברוב המערכות הגדולות משתמשים בשילוב של שלושת המודלים ולא באחד בלבד.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02-planning.pdf</span>, עמ׳ 5</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. מפל המים: חמשת השלבים</h2>
+    <p>השקף מציג את מפל המים כמדרגות. כל שלב מסתיים לפני שהבא מתחיל:</p>
+    <ol>
+      <li>הגדרת הדרישות (<span dir="ltr">Requirements definition</span>)</li>
+      <li>תיכון המערכת והתוכנה (<span dir="ltr">System and software design</span>)</li>
+      <li>מימוש ובדיקות יחידה (<span dir="ltr">Implementation and unit testing</span>)</li>
+      <li>אינטגרציה ובדיקות מערכת (<span dir="ltr">Integration and system testing</span>)</li>
+      <li>הפעלה ותחזוקה (<span dir="ltr">Operation and maintenance</span>)</li>
+    </ol>
+    <p>
+      בתרשים יש גם חצים שחוזרים אחורה, משלב לשלב שלפניו. אבל החיסרון העיקרי, לפי ההרצאה, הוא הקושי לקבל שינוי אחרי שהתהליך כבר רץ:
+      עקרונית, שלב חייב להסתיים לפני שעוברים לשלב הבא.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02-planning.pdf</span>, עמ׳ 6–7</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. מה יוצא משלבי הדרישות והתיכון</h2>
+    <p>
+      ההרצאה מפרטת את התוצרים (<span dir="ltr">artefacts</span>) של שני השלבים הראשונים במפל המים.
+      התוצר המרכזי הוא <span class="term" data-term="srs">מסמך אפיון דרישות התוכנה</span> (<span dir="ltr">SRS</span>), והוא יכול לכלול:
+    </p>
+    <ul>
+      <li><span class="term" data-term="use-case">מקרי שימוש</span> (<span dir="ltr">use cases</span>): סיפורי שימוש ותרחישים של המשתמש.</li>
+      <li>ניתוח סטטי: דיאגרמות מחלקות (<span dir="ltr">class diagrams</span>).</li>
+      <li>ניתוח התנהגותי: דיאגרמות רצף (<span dir="ltr">sequence diagrams</span>) ותרשימי מצבים (<span dir="ltr">statecharts</span>).</li>
+    </ul>
+    <p>השקף מציין שאפיון ותיכון גוזלים זמן רב מאוד.</p>
+    <p>
+      על <span class="term" data-term="requirements-document">מסמך הדרישות</span> ההרצאה אומרת שלושה דברים: הוא ההצהרה הרשמית של מה שנדרש ממפתחי המערכת;
+      הוא כולל גם דרישות משתמש וגם דרישות מערכת; והוא <strong>לא</strong> מסמך תיכון. הוא מגדיר <strong>מה</strong> המערכת צריכה לעשות, ולא <strong>איך</strong> היא תעשה את זה.
+    </p>
+    <aside class="callout callout-warn">
+      <p>טעות נפוצה: לכתוב במסמך הדרישות איך המערכת תיבנה (אילו מחלקות, איזה מסד נתונים). זה התפקיד של מסמך התיכון. מסמך הדרישות עונה על "מה", לא על "איך".</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02-planning.pdf</span>, עמ׳ 8–9</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. למה מפל המים מתקשה</h2>
+    <p>ההרצאה מקדישה שני שקפים לבעיות של מפל המים. הראשון מציג בעיות כלליות:</p>
+    <ul>
+      <li>החלוקה לשלבים נפרדים לא גמישה, ולכן קשה להגיב לדרישות לקוח שמשתנות.</li>
+      <li>המודל מתאים רק כשהדרישות מובנות היטב, והשינויים במהלך התיכון יהיו מוגבלים.</li>
+      <li>המודל מבוסס על מודלים של הנדסת חומרה.</li>
+      <li>שינוי במהלך הפיתוח לא סביר במודל הזה.</li>
+      <li>הוא בשימוש נרחב במערכות גדולות בתחום הצבאי ובתחום התעופה והחלל.</li>
+    </ul>
+    <p>השקף השני, <span dir="ltr">"Why Not a Waterfall"</span>, מסביר למה המודל לא מתאים לתוכנה:</p>
+    <table>
+      <thead><tr><th>הטענה</th><th>מה השקף אומר</th></tr></thead>
+      <tbody>
+        <tr><td>אין שלב "הקפאה" (<span dir="ltr">Freeze</span>)</td><td>קוד הוא עוד רמה של תיכון, ואין רגע שבו "מתחייבים" אליו. תוכנה תמיד אפשר לשנות.</td></tr>
+        <tr><td>אין עדיין גוף ניסיון לניתוח תיכון</td><td>הבדיקות נעשות על הקוד, ולכן בעיות מתגלות מאוחר.</td></tr>
+        <tr><td>תמונה סטטית של הדרישות</td><td>המודל מתעלם מצרכים שמשתנים, ואין מעורבות של המשתמש אחרי האפיון.</td></tr>
+        <tr><td>הפרדה לא מציאותית</td><td>האפיון מופרד מהתיכון.</td></tr>
+        <tr><td>אין מקום לאב טיפוס ולשימוש חוזר</td><td>המודל לא מאפשר לשלב אבות טיפוס או רכיבים קיימים.</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02-planning.pdf</span>, עמ׳ 10–11</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. פיתוח מצטבר (אבולוציוני)</h2>
+    <p>
+      התרשים בשקף מתחיל מתיאור כללי (<span dir="ltr">outline description</span>). ממנו יוצאות שלוש פעילויות שקורות בו-זמנית: אפיון, פיתוח ואימות.
+      התוצרים הם גרסה ראשונית, גרסאות ביניים וגרסה סופית.
+    </p>
+    <p>
+      לפי ההרצאה, תהליכים מודרניים רואים בהתפתחות של המערכת דבר בסיסי ומנסים לנהל את הסיכון שבה. הדרישות תמיד מתפתחות, וגם האפיון מתפתח יחד עם התוכנה.
+      המשמעות: אין אפיון מלא בחוזה, וזה קשה ללקוחות גדולים. ההרצאה מזכירה שני מודלים קרובים, האיטרטיבי והספירלי (הספירלי נמצא ב<a href="07-spiral-and-rup.html">פרק 7</a>).
+    </p>
+    <table>
+      <thead><tr><th>יתרונות</th><th>בעיות</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>
+            <ul>
+              <li>כל תוספת מביאה ערך ללקוח.</li>
+              <li>התוספות הראשונות משמשות כאב טיפוס שעוזר לחלץ את הדרישות של התוספות הבאות.</li>
+              <li>הסיכון שכל הפרויקט ייכשל נמוך יותר.</li>
+              <li>השירותים בעדיפות הגבוהה ביותר נבדקים הכי הרבה.</li>
+            </ul>
+          </td>
+          <td>
+            <ul>
+              <li>חוסר נראות של התהליך.</li>
+              <li>המערכות לרוב בנויות בצורה גרועה.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      לפי השקף, הספרות מציינת שלושה מקרים שבהם הגישה מתאימה: מערכות אינטראקטיביות קטנות או בינוניות,
+      חלקים של מערכות גדולות (למשל ממשק המשתמש), ומערכות עם אורך חיים קצר.
+      לצד זה מופיע ממ עם המשפט <span dir="ltr">"Just keep coding. We can always fix it later."</span>, תזכורת לסכנה של מבנה שמתפרק.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02-planning.pdf</span>, עמ׳ 12–15</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. הנדסה מוכוונת שימוש חוזר</h2>
+    <p>
+      הגישה מבוססת על שימוש חוזר שיטתי: המערכת משולבת מרכיבים קיימים, או ממערכות מדף מסחריות
+      (<span class="term" data-term="cots">COTS</span>, <span dir="ltr">Commercial-off-the-shelf</span>). לפי השקף, זו הגישה הרגילה לבניית מערכות עסקיות רבות.
+    </p>
+    <p>שלבי התהליך, לפי התרשים:</p>
+    <ol>
+      <li>אפיון הדרישות (<span dir="ltr">Requirements specifications</span>)</li>
+      <li>ניתוח רכיבים (<span dir="ltr">Component analysis</span>)</li>
+      <li>שינוי הדרישות (<span dir="ltr">Requirements modification</span>)</li>
+      <li>תיכון המערכת עם שימוש חוזר (<span dir="ltr">System design with reuse</span>)</li>
+      <li>פיתוח ואינטגרציה (<span dir="ltr">Development and integration</span>)</li>
+      <li>אימות המערכת (<span dir="ltr">System validation</span>)</li>
+    </ol>
+    <aside class="callout callout-key">
+      <p>שלב 3 הוא מה שמייחד את המודל: אחרי שמוצאים רכיבים קיימים, משנים את הדרישות כך שיתאימו למה שהרכיבים יודעים לעשות.</p>
+    </aside>
+    <p>שלושה סוגי רכיבים מופיעים בשקף:</p>
+    <ul>
+      <li>שירותי רשת (<span dir="ltr">web services</span>) שזמינים להפעלה מרחוק.</li>
+      <li>אוספים של אובייקטים שנבנים כחבילה לשילוב במסגרת רכיבים, כמו <span dir="ltr">.NET</span> או <span dir="ltr">J2EE</span>.</li>
+      <li>מערכות תוכנה עצמאיות (<span dir="ltr">COTS</span>) שמוגדרות לשימוש בסביבה מסוימת.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02-planning.pdf</span>, עמ׳ 16–18</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. תרגיל: איזה מודל מתאים?</h2>
+    <p>
+      לכל אחד משלושת המצבים הבאים, כדאי לבחור את המודל הכללי שמתאים לו לפי השקפים, ורק אז לפתוח את הפתרון.
+    </p>
+    <ol>
+      <li>ספרייה רוצה מערכת קטנה ואינטראקטיבית לבקשות השאלה בין סניפים. הספרנים עוד לא בטוחים מה בדיוק הם צריכים, והמערכת תשמש שנה או שנתיים.</li>
+      <li>מערכת גדולה בתחום התעופה. הדרישות מובנות היטב ולא צפויות להשתנות במהלך הפיתוח.</li>
+      <li>חברה צריכה מערכת עסקית לניהול הזמנות, ויש בשוק מערכות מדף שעושות את רוב העבודה.</li>
+    </ol>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>מצב 1, פיתוח מצטבר:</strong> שלושה סימנים מהשקף מופיעים כאן. זו מערכת אינטראקטיבית קטנה, אורך החיים שלה קצר, והדרישות לא ברורות. התוספות הראשונות ישמשו כאב טיפוס שיעזור לספרנים להבין מה הם רוצים.</div>
+        <div class="reveal-step"><strong>מצב 2, מפל המים:</strong> השקף אומר שהמודל מתאים רק כשהדרישות מובנות היטב והשינויים מוגבלים. הוא גם מציין שהמודל נפוץ במערכות גדולות בתחום הצבאי ובתחום התעופה והחלל.</div>
+        <div class="reveal-step"><strong>מצב 3, שימוש חוזר:</strong> לפי השקף, הרכבה מרכיבים קיימים וממערכות מדף היא הגישה הרגילה במערכות עסקיות רבות. סביר שיהיה צורך לשנות חלק מהדרישות כדי שיתאימו לרכיבים.</div>
+        <div class="reveal-step"><strong>ובכל זאת:</strong> השקף מזכיר שמערכות גדולות משלבות בדרך כלל את שלושת המודלים. הבחירה כאן היא המודל המוביל, לא המודל היחיד.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדיקה עצמית</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">ראש צוות טוען שהתהליך הזריז שבחר "נכון יותר" מכל תהליך מונחה תוכנית. מה ההרצאה הייתה אומרת על הטענה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההרצאה לא מדרגת את הגישות. היא אומרת שהזריזה קלה יותר לשינוי, לא שהיא נכונה יותר.">היא נכונה, כי גישה זריזה תמיד עדיפה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי השקף, אין תהליך נכון או לא נכון, ורוב התהליכים בפועל משלבים רכיבים משתי הגישות.">היא לא מדויקת: אין תהליכים נכונים או לא נכונים, ורוב התהליכים משלבים את שתי הגישות</button></li>
+        <li><button data-feedback="ההרצאה לא קובעת שתהליך מונחה תוכנית עדיף. היא מציגה את שתי הגישות כשתי אפשרויות, שבפועל משתלבות.">היא שגויה, כי רק תהליך מונחה תוכנית נחשב הנדסי</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">במסמך דרישות של מערכת לניהול ספרייה כתוב: "המערכת תשמור את פרטי הקוראים בטבלה עם אינדקס על מספר הקורא". מה הבעיה לפי ההרצאה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. מסמך הדרישות מגדיר מה המערכת צריכה לעשות, לא איך. טבלה ואינדקס הם החלטת תיכון.">המשפט מתאר איך המערכת בנויה, ומסמך דרישות צריך לתאר רק מה היא עושה</button></li>
+        <li><button data-feedback="אין בהרצאה דרישה למספר מינימלי של פרטים. הבעיה היא שהמשפט מתאר מבנה פנימי, כלומר תיכון.">המשפט קצר מדי, ודרישה צריכה לכלול יותר פרטים</button></li>
+        <li><button data-feedback="ההרצאה אומרת שמסמך הדרישות כולל גם דרישות מערכת, לא רק דרישות משתמש. הבעיה היא ה&quot;איך&quot;.">מסמך דרישות כולל רק דרישות משתמש, ולא דרישות מערכת</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מנהל פרויקט אומר: "במפל המים אין בעיה עם שינויים, הרי יש בתרשים חצים שחוזרים אחורה". מה התשובה הטובה ביותר לפי השקפים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="החצים קיימים, אבל ההרצאה עדיין מציינת שקשה לקבל שינוי אחרי שהתהליך רץ.">הוא צודק, החצים פותרים את בעיית השינוי</button></li>
+        <li><button data-feedback="התרשים בשקף כולל חצים אחורה. הבעיה היא לא שהם חסרים.">הוא טועה, בתרשים של מפל המים אין חצים אחורה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. למרות החצים, החיסרון העיקרי שבשקף הוא הקושי לקבל שינוי באמצע. החלוקה לשלבים נפרדים לא גמישה, ושלב צריך להסתיים לפני הבא.">גם עם החצים, החלוקה לשלבים נפרדים לא גמישה, ולכן קשה לקבל שינוי אחרי שהתהליך רץ</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות במפל המים מגלה בבדיקות המערכת שהחלוקה לרכיבים שגויה מהיסוד. לפי השקף <span dir="ltr">"Why Not a Waterfall"</span>, למה הגילוי הגיע רק עכשיו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="השקף לא מייחס את זה לגודל הצוות.">כי הצוותים במפל המים גדולים מדי</button></li>
+        <li><button data-correct="true" data-feedback="נכון. אין עדיין גוף ניסיון לניתוח של תיכון, והבדיקות נעשות על הקוד, שנכתב רק בשלבים המאוחרים.">כי הבדיקות נעשות על הקוד, ואין עדיין דרך מבוססת לנתח את התיכון לפני שהוא נכתב כקוד</button></li>
+        <li><button data-feedback="מעורבות המשתמש היא בעיה אחרת בשקף (תמונה סטטית של הדרישות). הגילוי המאוחר נובע מכך שהבדיקות נעשות על הקוד.">כי המשתמש מעורב רק בבדיקות בסוף</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות שעובד בפיתוח מצטבר מגלה אחרי שנה שקשה מאוד להוסיף תכונות, כי הקוד "מתפורר". איזו בעיה מהשקף זו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="חוסר נראות עוסק בקושי לראות את ההתקדמות של התהליך, לא במבנה הקוד.">חוסר נראות של התהליך</button></li>
+        <li><button data-correct="true" data-feedback="נכון. השקף מציין שמערכות שפותחו כך לרוב בנויות בצורה גרועה. הממ &quot;Just keep coding&quot; מתאר בדיוק את זה.">מערכות שפותחו כך לרוב בנויות בצורה גרועה</button></li>
+        <li><button data-feedback="אפיון מלא בחוזה הוא קושי של הלקוח הגדול, לא של מבנה הקוד.">אין אפיון מלא בחוזה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות בחר במודל השימוש החוזר ומצא רכיב מדף שעושה כמעט את כל מה שנדרש. מה השלב הבא שמייחד את המודל לפי התרשים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="אפשר, אבל זה לא השלב שהתרשים מציין אחרי ניתוח הרכיבים.">לכתוב את מה שחסר לפני כל דבר אחר</button></li>
+        <li><button data-correct="true" data-feedback="נכון. אחרי ניתוח הרכיבים בא שינוי הדרישות: מתאימים את הדרישות למה שהרכיבים הקיימים מספקים, ורק אז מתכננים את המערכת.">לשנות את הדרישות כך שיתאימו למה שהרכיב יודע לעשות</button></li>
+        <li><button data-feedback="אימות המערכת הוא השלב האחרון בתרשים, לא השלב שבא אחרי ניתוח הרכיבים.">לעבור ישר לאימות המערכת</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לקוח גדול דורש אפיון מלא וסופי בחוזה לפני שהפיתוח מתחיל. לאיזה מודל הדרישה הזו מפריעה במיוחד?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="מפל המים בנוי על אפיון מלא מראש, ולכן הדרישה לא מפריעה לו.">מפל המים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בפיתוח המצטבר האפיון מתפתח יחד עם התוכנה, ולכן אין אפיון מלא בחוזה. השקף מציין שזה קשה ללקוחות גדולים.">פיתוח מצטבר, כי בו האפיון מתפתח יחד עם התוכנה</button></li>
+        <li><button data-feedback="גם במודל השימוש החוזר יש אפיון דרישות בתחילת התהליך. הבעיה של אפיון שמתפתח עם התוכנה שייכת לפיתוח המצטבר.">אף מודל, כל המודלים מתחילים באפיון מלא</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שלוש שכבות של ארכיטקטורת תהליך, ומודלים מונחי תוכנית</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="09-process-layers">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: שלוש שאלות שונות, לא שלוש תשובות לאותה שאלה</h2>
+    <p>
+      "הצוות עובד ב-Scrum", "המערכת פותחה במודל ה-V", "בחברה יש DevOps". שלושת המשפטים נשמעים כמו שלוש תשובות לאותה שאלה, אבל הם עונים על שלוש שאלות שונות:
+      באיזה סדר מתקדמים שלבי המערכת, איך הצוות מתנהל ביום-יום, ואיך הארגון מעביר את התוכנה לייצור ומפעיל אותה.
+    </p>
+    <p>
+      מסמך ארכיטקטורת התהליכים של הקורס קורא לזה שלוש רמות הפשטה <span class="term" data-term="orthogonal-layers">אורתוגונליות</span>, כלומר בלתי תלויות זו בזו:
+      אפשר לבחור תשובה בכל רמה בנפרד. ההפרדה ביניהן, לפי המסמך, חיונית כדי למנוע בלבול מושגי וטעויות בבחירת תהליכי עבודה.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">process-models.pdf</span>, עמ׳ 1; <span dir="ltr">process-architecture.pdf</span>, עמ׳ 3–5</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. שלוש השכבות</h2>
+    <table>
+      <thead><tr><th>שכבה</th><th>מה היא קובעת</th><th>דוגמאות בשקף</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>1. מבנה המקרו:</strong> <span class="term" data-term="sdlc-model">מודל מחזור חיים</span> (<span dir="ltr">SDLC Lifecycle Model</span>)</td>
+          <td>הסדר הכרונולוגי של שלבי ההנדסה, מההתחלה ועד הפרישה: אילו שלבים יש, באיזה סדר, אילו <span class="term" data-term="stage-gate">שערי איכות</span> (<span dir="ltr">Stage Gates</span>) מפרידים ביניהם, ואיך מנוהלים המשוב והסיכונים</td>
+          <td>מפל המים, מודל ה-V, המודל הספירלי</td>
+        </tr>
+        <tr>
+          <td><strong>2. רמת הביצוע:</strong> מסגרת עבודה ומתודולוגיה (<span dir="ltr">Framework &amp; Methodology</span>)</td>
+          <td>הקצב של הצוות, התוצרים שלו והפרקטיקות ברמת הקוד: ספרינטים, לוחות משימות, פיתוח מונחה בדיקות</td>
+          <td><span dir="ltr">Scrum, Kanban, XP</span></td>
+        </tr>
+        <tr>
+          <td><strong>3. תרבות ותפעול:</strong> פרדיגמה הנדסית (<span dir="ltr">Engineering Paradigm</span>)</td>
+          <td>אחריות ארגונית משותפת ואספקה אוטומטית לייצור. שוברת את ההפרדה בין הפיתוח לתפעול</td>
+          <td><span dir="ltr">DevOps, SRE, Platform Engineering</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      בשכבה השנייה המסמך מבחין בין שני דברים. <strong>מסגרת עבודה</strong> כמו <span dir="ltr">Scrum</span> מגדירה את השלד הניהולי: תפקידים, אירועים קבועים בזמן ותוצרים, ומשאירה את הפרקטיקות הטכניות לשיקול הצוות.
+      <strong>מתודולוגיה</strong> כמו <span dir="ltr">XP</span> מגדירה מערכת שלמה של פרקטיקות הנדסיות מחייבות ברמת הקוד, כמו פיתוח מונחה בדיקות, תכנות בזוגות ושכתוב קוד.
+    </p>
+    <aside class="callout callout-key">
+      <p>השכבות לא מתחרות זו בזו. לפי השקף, ארגון יכול לשלב מחזור חיים של מודל ה-V עם צוותי <span dir="ltr">Scrum</span> ועם צינורות <span dir="ltr">DevOps</span>. המסמך נותן דוגמה נוספת: מחזור חיים איטרטיבי ואינקרמנטלי, ניהול צוות ב-<span dir="ltr">Scrum</span>, משמעת הנדסית של <span dir="ltr">XP</span>, ותרבות ותשתית <span dir="ltr">DevOps</span> להעברה לייצור.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">process-architecture.pdf</span>, עמ׳ 3–5; <span dir="ltr">process-models.pdf</span>, עמ׳ 1</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. טעות קטגוריה: כשמערבבים בין השכבות</h2>
+    <p>השקף מסכם את השכבות בעיקרון אחד:</p>
+    <blockquote><span dir="ltr">"Conflating these three layers leads to category errors"</span></blockquote>
+    <p>
+      כלומר, ערבוב בין השכבות מוביל ל<span class="term" data-term="category-error">טעויות קטגוריה</span>. השקף נותן שתי דוגמאות:
+    </p>
+    <ul>
+      <li>להתייחס ל-<span dir="ltr">DevOps</span> כאילו הוא מחליף את הנדסת הדרישות. <span dir="ltr">DevOps</span> נמצא בשכבה 3, והדרישות הן שלב במחזור החיים, בשכבה 1.</li>
+      <li>להתייחס ל-<span dir="ltr">Scrum</span> כאילו הוא תחליף לארכיטקטורת המערכת. <span dir="ltr">Scrum</span> מגדיר איך הצוות מתנהל, לא איך המערכת בנויה.</li>
+    </ul>
+    <aside class="callout callout-note">
+      <p>קריאה של הפרק, בקשר לפרק 8: שלבי מחזור החיים (טרום-דרישות, דרישות, תכנון, מימוש, בדיקות, תפעול) נשארים גם כשהצוות עובד בספרינטים. השאלה היא רק באיזה סדר ובאיזה קצב עוברים בהם.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">process-architecture.pdf</span>, עמ׳ 5</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. העוגן בתקנים: <span dir="ltr">ISO/IEC/IEEE 12207</span> ו-<span dir="ltr">SWEBOK</span></h2>
+    <p>
+      השקף מציג שני מקורות שמגדירים את שפת התהליכים בלי לכפות מודל מחזור חיים נוקשה אחד.
+    </p>
+    <p>
+      <strong>התקן הבינלאומי <span dir="ltr">ISO/IEC/IEEE 12207</span></strong> מגדיר <strong>אילו</strong> תהליכים חייבים להתקיים לאורך מחזור החיים, בארבע קבוצות:
+    </p>
+    <table>
+      <thead><tr><th>קבוצת התהליכים</th><th>מה יש בה, לפי השקף</th></tr></thead>
+      <tbody>
+        <tr><td>הסכם (<span dir="ltr">Agreement</span>)</td><td>חוזי רכש ואספקה</td></tr>
+        <tr><td>ארגוניים מאפשרים (<span dir="ltr">Organizational Project-Enabling</span>)</td><td>ניהול מחזור החיים, משאבי אנוש, תשתית</td></tr>
+        <tr><td>ניהול טכני (<span dir="ltr">Technical Management</span>)</td><td>תכנון, סיכונים, ניהול תצורה ובקרת איכות</td></tr>
+        <tr><td>טכניים (<span dir="ltr">Technical</span>)</td><td>דרישות, ארכיטקטורה, מימוש, אימות ותיקוף, תפעול</td></tr>
+      </tbody>
+    </table>
+    <p>
+      <strong>גוף הידע <span dir="ltr">SWEBOK v4.0</span></strong> של <span dir="ltr">IEEE</span> ממפה 18 תחומי ידע (<span dir="ltr">Knowledge Areas</span>) שמגדירים את הדיסציפלינה. לפי השקף, הוא מפריד במפורש בין תהליך הנדסת התוכנה (מחזורי החיים) לבין מודלים ושיטות (פרקטיקות ברמה נמוכה),
+      יוצר שפה משותפת לתעשיות מפוקחות ולתעשיות זריזות, ומחייב להתאים את התהליך לסיכון של הפרויקט ולקריטיות של התחום.
+    </p>
+    <aside class="callout callout-note">
+      <p>השקף מונה את 18 תחומי הידע אבל לא מפרט אותם, ולכן גם הפרק לא מפרט.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">process-architecture.pdf</span>, עמ׳ 6; <span dir="ltr">process-models.pdf</span>, עמ׳ 1</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. המפה: חמש גישות זו לצד זו</h2>
+    <p>
+      היתרונות והחסרונות של המודלים כבר הופיעו בטבלה של <a href="08-sdlc-phases.html">פרק 8</a>. כאן הזווית אחרת: לאיזה הקשר כל גישה מתאימה.
+      לפי המסמך, הבחירה במחזור חיים נגזרת מאופי המערכת, מיציבות הדרישות, מרמת הסיכון הטכנולוגי, מאילוצי רגולציה וממבנה הארגון. השקף מסכם את הגישות המרכזיות כך:
+    </p>
+    <table>
+      <thead><tr><th>גישה</th><th>העיקרון</th><th>החוזק ההנדסי</th><th>ההקשר המתאים</th></tr></thead>
+      <tbody>
+        <tr><td>מפל המים ומודל ה-V</td><td>שלבים סדרתיים מונחי תוכנית, עם שערי איכות פורמליים</td><td>תיעוד מקיף ועקיבות דו-כיוונית</td><td>מערכות קריטיות לבטיחות, תעופה, רפואה, מערכות בפיקוח רגולטורי כבד</td></tr>
+        <tr><td>הספירלי</td><td>מחזורים איטרטיביים מונחי סיכונים, בארבעה רבעים</td><td>הקטנה מוקדמת של אי-ודאות וסיכון טכני בעזרת אבות טיפוס</td><td>מערכות גדולות, חסרות תקדים, מחקר ופיתוח בסיכון גבוה</td></tr>
+        <tr><td>זריז (<span dir="ltr">Scrum / XP</span>)</td><td>מסירה איטרטיבית ואינקרמנטלית בפרקי זמן קצרים וקבועים</td><td>הסתגלות מהירה לשינויי דרישות ומשוב רציף</td><td>מוצרים דיגיטליים בשוק דינמי ולא ודאי</td></tr>
+        <tr><td><span dir="ltr">Kanban / Lean</span></td><td>זרימה רציפה מבוססת משיכה, עם מגבלה מפורשת על עבודה בתהליך (<span dir="ltr">WIP</span>)</td><td>סילוק צווארי בקבוק וגמישות בתור המשימות</td><td>תחזוקה, תפעול, משימות שמגיעות בקצב משתנה</td></tr>
+        <tr><td><span dir="ltr">DevOps &amp; CD</span></td><td>צינורות <span dir="ltr">CI/CD</span> אוטומטיים ואחריות משותפת</td><td>פריסות תכופות והתאוששות מהירה מתקלות</td><td>פלטפורמות ענן ושירותים בזמינות גבוהה</td></tr>
+      </tbody>
+    </table>
+    <p>
+      המסמך מציין את מודל ה-V כמתאים למערכות קריטיות לבטיחות בתעשיות התעופה (<span dir="ltr">DO-178C</span>), הרכב (<span dir="ltr">ISO 26262</span>) והמכשור הרפואי (<span dir="ltr">IEC 62304</span>).
+    </p>
+    <aside class="callout callout-note">
+      <p>הבחירה בין הגישות היא הנושא של <a href="12-choosing-a-process.html">פרק 12</a>. הגישה הזריזה מוסברת ב<a href="10-agile.html">פרק 10</a>, ו-<span dir="ltr">DevOps</span> ב<a href="11-devops-and-ai.html">פרק 11</a>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">process-architecture.pdf</span>, עמ׳ 7; <span dir="ltr">process-models.pdf</span>, עמ׳ 2–4</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. מפל המים: הפרדוקס של <span dir="ltr">Royce</span></h2>
+    <p>
+      מודל המפל עצמו, חמשת השלבים שלו והבעיות שלו מוסברים ב<a href="05-process-models.html">פרק 5</a>. מסמכי ארכיטקטורת התהליכים מוסיפים לו רקע היסטורי.
+    </p>
+    <p>
+      לפי המסמך, במאמר <span dir="ltr">"Managing the Development of Large Software Systems"</span> משנת 1970, <span dir="ltr">Winston Royce</span> הציג את התרשים הסדרתי רק כדי להראות למה הגישה הזו נידונה לכישלון בפרויקטים מורכבים.
+      מיד אחר כך הוא הציע להוסיף לולאות משוב בין שלבים סמוכים ולבנות אב טיפוס מקדים. למרות זאת, תקנים צבאיים כמו <span dir="ltr">DOD-STD-2167A</span> אימצו את התרשים הראשון והנוקשה.
+    </p>
+    <blockquote><span dir="ltr">"yet industry canonized the pure linear version without feedback"</span></blockquote>
+    <p class="source-tag">מקור: <span dir="ltr">process-architecture.pdf</span>, עמ׳ 9; <span dir="ltr">process-models.pdf</span>, עמ׳ 2, 5</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. <span class="term" data-term="v-model">מודל ה-V</span>: כל שלב והבדיקה שלו</h2>
+    <p>
+      לפי השקף, מודל ה-V הופך את מפל המים מהעברה ליניארית של עבודה (<span dir="ltr">linear handoff</span>) להיררכיה של זוגות: כל שלב הגדרה ותכן בזרוע השמאלית מקושר ישירות לרמת הבדיקה שמולו בזרוע הימנית.
+    </p>
+    <table>
+      <thead><tr><th>זרוע שמאל: הגדרה ותכן</th><th>התוצר שעליו נשען השלב</th><th>זרוע ימין: אינטגרציה ובדיקות</th></tr></thead>
+      <tbody>
+        <tr><td>1. ניתוח דרישות</td><td>מפרט הדרישות (<span dir="ltr">SRS</span>)</td><td>בדיקות קבלה (תיקוף)</td></tr>
+        <tr><td>2. ארכיטקטורת מערכת</td><td>הארכיטקטורה ובקרת הממשקים (<span dir="ltr">ICD</span>)</td><td>בדיקות מערכת (דרישות לא פונקציונליות, מקצה לקצה)</td></tr>
+        <tr><td>3. תכן מפורט של המודולים</td><td>מסמך התכן (<span dir="ltr">SDD</span>) והסכמות</td><td>בדיקות אינטגרציה (ממשקים ורכיבים)</td></tr>
+        <tr><td colspan="3">בקודקוד: מימוש (קוד וניתוח סטטי) ← בדיקות יחידה</td></tr>
+      </tbody>
+    </table>
+    <figure class="viz-wrap">
+      <div class="viz" data-viz="09-v-model"></div>
+      <figcaption>מודל ה-V לפי השקף: בחרו שלב כדי לראות את הבדיקה שמולו, והחליפו לצורת מפל המים כדי לראות איך הקשר הולך לאיבוד. מקור: <span dir="ltr">process-architecture.pdf</span>, עמ׳ 9.</figcaption>
+    </figure>
+    <script src="../viz/09-v-model.js"></script>
+    <p>
+      המסמך מונה את היתרונות: תכנון מוקדם של אסטרטגיית הבדיקות, הבחנה ברורה בין <span class="term" data-term="verification">אימות</span> ל<span class="term" data-term="validation">תיקוף</span>, ועקיבות דו-כיוונית מלאה.
+      החיסרון: נוקשות גבוהה, בדומה למפל המים. המודל לא תומך במסירה הדרגתית של ערך ומתקשה להתמודד עם שינויי דרישות תכופים.
+    </p>
+    <aside class="callout callout-note">
+      <p>בשקף, מסמך ה-<span dir="ltr">SDD</span> מופיע רק מול שלב התכן המפורט, והארכיטקטורה מקבלת תוצר משלה (<span dir="ltr">ICD</span>). בקורס, לפי הסילבוס, מסמך ה-<span dir="ltr">SDD</span> מכסה גם את הארכיטקטורה וה-<span dir="ltr">HLD</span> וגם את ה-<span dir="ltr">LLD</span>. זה לא סותר: השקף מתאר את המודל באופן כללי, והסילבוס מגדיר את מסמכי הקורס.</p>
+    </aside>
+    <aside class="callout callout-note">
+      <p>אותה הבחנה מופיעה ב<a href="08-sdlc-phases.html">פרק 8</a>: בדיקות מערכת בודקות מול המפרט (אימות), ובדיקות קבלה בודקות מול הצורך האמיתי של המשתמש (תיקוף).</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">process-architecture.pdf</span>, עמ׳ 9; <span dir="ltr">process-models.pdf</span>, עמ׳ 2</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. <span class="term" data-term="cost-of-change">עקומת עלות השינוי</span> של <span dir="ltr">Boehm</span></h2>
+    <p>
+      למה זה כל כך יקר לגלות פגם מאוחר? השקף מציג את עקומת הסלמת העלות של <span dir="ltr">Boehm</span>: דחיית התיקוף לסוף מחזור סדרתי מייצרת עלות עבודה חוזרת שגדלה באופן מעריכי.
+    </p>
+    <table>
+      <thead><tr><th>השלב שבו מתגלה הפגם</th><th>העלות היחסית של התיקון</th></tr></thead>
+      <tbody>
+        <tr><td>דרישות</td><td><span dir="ltr">1×</span></td></tr>
+        <tr><td>תכן מפורט</td><td><span dir="ltr">5×</span></td></tr>
+        <tr><td>קוד ואינטגרציה</td><td><span dir="ltr">15×</span></td></tr>
+        <tr><td>סביבת הייצור</td><td><span dir="ltr">100×</span></td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>לפי השקף, העקומה מסבירה שני דברים שנראים הפוכים: למה תחומים מפוקחים דורשים בדיקה קפדנית של הדרישות מראש, <strong>וגם</strong> למה צוותי ענן מודרניים משתמשים ב-<span dir="ltr">CI/CD</span> כדי לקצר את לולאות המשוב מחודשים לדקות. בשני המקרים המטרה היא לגלות את הפגם מוקדם.</p>
+    </aside>
+    <aside class="callout callout-note">
+      <p>המסמך הכתוב מנסח את העקומה מעט אחרת מהשקף: עלות תיקון פגם שמתגלה בבדיקות המערכת או בייצור גבוהה פי 50 עד 100 מעלות התיקון בשלב הדרישות. השקף נותן נקודות ביניים ופי 100 בייצור. שני המקורות מסכימים על הכיוון ועל סדר הגודל.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">process-architecture.pdf</span>, עמ׳ 10; <span dir="ltr">process-models.pdf</span>, עמ׳ 5</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. המודל הספירלי: מה מסמכי התהליך מוסיפים</h2>
+    <p>
+      ארבעת הרבעים והסיבובים של המודל הספירלי מוסברים ב<a href="07-spiral-and-rup.html">פרק 7</a>, כולל המחשה. מסמכי ארכיטקטורת התהליכים (<span dir="ltr">Boehm, 1988</span>) מוסיפים כמה נקודות:
+    </p>
+    <ul>
+      <li><strong>למה הוא נוצר:</strong> כדי להתמודד עם הסיכון המרכזי של המודל הסדרתי, השקעה מלאה של משאבים לפני שההיתכנות אומתה.</li>
+      <li><strong>איך קוראים את הציור:</strong> כל סיבוב הוא שלב בהתפתחות המערכת, מקונספט תפעולי דרך דרישות ותכן ועד מימוש. המרחק ממרכז הספירלה מייצג את העלות המצטברת, והזווית מייצגת את ההתקדמות בתוך ארבעת הרבעים.</li>
+      <li><strong>הרבע השלישי:</strong> לפי השקף, בו מבצעים פיתוח במודל ה-V או בפיתוח אינקרמנטלי עבור רמת הסיכון שכבר טופלה, ומאמתים מול המפרט.</li>
+      <li><strong>הסכמה בין בעלי העניין:</strong> לפי השקף, הרבע הראשון מזהה את "תנאי הניצחון" של בעלי העניין, והמחזור מסונכרן במשא ומתן ביניהם (<span dir="ltr">Win-Win</span>).</li>
+      <li><strong>שלוש <span class="term" data-term="anchor-points">אבני דרך מחייבות</span>:</strong> לפי המסמך, <span dir="ltr">Boehm</span> הוסיף אותן בגרסת ההמשך (<span dir="ltr">WinWin Spiral Model</span>): <span dir="ltr">LCO (Life Cycle Objectives)</span>, <span dir="ltr">LCA (Life Cycle Architecture)</span> ו-<span dir="ltr">IOC (Initial Operational Capability)</span>. לפי המסמך, הן מבטיחות שלמרות האיטרציות, הארכיטקטורה מתייצבת בזמן.</li>
+    </ul>
+    <p>
+      החסרונות לפי המסמך: יקר, מורכב לניהול, דורש מומחיות גבוהה בהערכת סיכונים, תקורה ניהולית גבוהה, וקושי לקבוע נקודת סיום ברורה ואבני דרך מחייבות.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">process-architecture.pdf</span>, עמ׳ 11–12; <span dir="ltr">process-models.pdf</span>, עמ׳ 3, 5</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. תרגיל: לאיזו שכבה זה שייך, ואיפה הטעות?</h2>
+    <p>חברת תוכנה מתארת את דרך העבודה שלה בחמישה משפטים. לאיזו שכבה שייך כל משפט? אחד המשפטים הוא טעות קטגוריה.</p>
+    <ol>
+      <li>"כל גרסה עוברת סקירת דרישות, סקירת תכן ובדיקות קבלה רשמיות לפני שהיא משתחררת."</li>
+      <li>"כל צוות עובד בספרינטים של שבועיים, עם פגישה יומית קצרה."</li>
+      <li>"המפתחים כותבים את הבדיקות לפני הקוד, ועובדים בזוגות."</li>
+      <li>"מי שבנה את השירות גם אחראי להפעלתו בייצור, והפריסה אוטומטית."</li>
+      <li>"אין צורך במסמך דרישות, כי יש צינור פריסה אוטומטי."</li>
+    </ol>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>משפט 1, שכבה 1 (מחזור חיים):</strong> שלבים בסדר קבוע ושערי איכות פורמליים ביניהם. זה מבנה המקרו.</div>
+        <div class="reveal-step"><strong>משפט 2, שכבה 2 (מסגרת עבודה):</strong> ספרינטים ופגישה יומית הם השלד הניהולי של מסגרת כמו <span dir="ltr">Scrum</span>.</div>
+        <div class="reveal-step"><strong>משפט 3, שכבה 2 (מתודולוגיה):</strong> כתיבת בדיקות לפני הקוד ותכנות בזוגות הן פרקטיקות הנדסיות מחייבות ברמת הקוד, כמו ב-<span dir="ltr">XP</span>.</div>
+        <div class="reveal-step"><strong>משפט 4, שכבה 3 (פרדיגמה):</strong> אחריות משותפת מקצה לקצה ואספקה אוטומטית לייצור.</div>
+        <div class="reveal-step"><strong>משפט 5, טעות קטגוריה:</strong> צינור פריסה שייך לשכבה 3, והדרישות הן שלב בשכבה 1. זו בדיוק הדוגמה מהשקף: להתייחס ל-<span dir="ltr">DevOps</span> כאילו הוא מחליף את הנדסת הדרישות.</div>
+        <div class="reveal-step">משפטים 1 עד 4 יכולים להתקיים יחד באותה חברה, בדיוק כמו בשקף: מחזור חיים מסודר, צוותים בספרינטים, פרקטיקות קוד ותשתית אספקה.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדיקה עצמית</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">מנהל טוען שמאז שהצוות עבר ל-Scrum, כבר לא צריך לתכנן ארכיטקטורה. לפי השקף, מה הבעיה בטענה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="השקף לא אומר ש-Scrum לא מתאים. הוא אומר שאי אפשר להשתמש בו כתחליף לארכיטקטורה.">Scrum לא מתאים לפרויקטים שיש בהם ארכיטקטורה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. Scrum שייך לשכבת מסגרת העבודה, והארכיטקטורה היא שלב במחזור החיים. להחליף אחד בשני זו טעות קטגוריה, וזו אחת הדוגמאות שבשקף.">זו טעות קטגוריה: Scrum מגדיר איך הצוות מתנהל, לא איך המערכת בנויה</button></li>
+        <li><button data-feedback="לפי השקף השכבות משתלבות. גם מודל ה-V וגם הספירלי שייכים לשכבה הראשונה, ואין צורך להחליף אליהם כדי לתכנן ארכיטקטורה.">צריך לעבור למודל ה-V כדי לתכנן ארכיטקטורה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה ההבדל בין מסגרת עבודה כמו Scrum למתודולוגיה כמו XP, לפי מסמך ארכיטקטורת התהליכים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="שתיהן נמצאות באותה שכבה, שכבת הביצוע. ההבדל ביניהן הוא במה שהן מגדירות.">Scrum שייך לשכבת מחזור החיים, ו-XP לשכבת התרבות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. Scrum מגדיר תפקידים, אירועים ותוצרים ומשאיר את הפרקטיקות הטכניות לצוות. XP מגדיר פרקטיקות הנדסיות מחייבות, כמו פיתוח מונחה בדיקות ותכנות בזוגות.">Scrum מגדיר שלד ניהולי, ו-XP מגדיר פרקטיקות הנדסיות מחייבות ברמת הקוד</button></li>
+        <li><button data-feedback="לפי המסמך, השכבות והמסגרות פועלות יחד. מערכת יכולה לעבוד ב-Scrum וגם ב-XP.">אי אפשר להשתמש בשתיהן באותו צוות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ארגון אחד עובד במפל מים וארגון שני ב-Scrum, ושניהם עומדים בתקן ISO/IEC/IEEE 12207. איך זה אפשרי לפי השקף?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="השקף אומר במפורש שהתקן לא כופה מודל מחזור חיים נוקשה אחד.">זה לא אפשרי, כי התקן מחייב את מודל המפל</button></li>
+        <li><button data-correct="true" data-feedback="נכון. התקן מגדיר אילו תהליכים חייבים להתקיים, בארבע קבוצות: הסכם, ארגוניים מאפשרים, ניהול טכני וטכניים.">התקן מגדיר אילו תהליכים חייבים להתקיים לאורך מחזור החיים, בלי לכפות מודל אחד</button></li>
+        <li><button data-feedback="18 תחומי הידע שייכים ל-SWEBOK v4.0, לא לתקן 12207.">התקן רק ממפה את 18 תחומי הידע של הדיסציפלינה, ולא מחייב דבר</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">משתמש מתלונן שהמערכת עובדת בדיוק לפי האפיון המאושר, אבל לא עונה על הצורך שלו. לפי מודל ה-V, איזו רמת בדיקה הייתה אמורה לתפוס את זה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="בדיקות יחידה עומדות מול המימוש, בקודקוד ה-V.">בדיקות יחידה</button></li>
+        <li><button data-feedback="בדיקות מערכת עומדות מול ארכיטקטורת המערכת.">בדיקות מערכת</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הדרישות, בראש הזרוע השמאלית, עומדות מול בדיקות הקבלה בראש הזרוע הימנית. בשקף הן מסומנות כתיקוף.">בדיקות קבלה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות שמפתח את מערכת משאבת האינסולין מגלה בבדיקות האינטגרציה שדרישה מרכזית נוסחה לא נכון. לפי עקומת Boehm בשקף, מה סדר הגודל של העלות לעומת תיקון בשלב הדרישות?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="בערך פי 1 זו העלות בשלב הדרישות עצמו. ככל שהפגם מתגלה מאוחר יותר, העלות גדלה.">בערך אותה עלות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בשקף, פגם שמתגלה בשלב הקוד והאינטגרציה עולה בערך פי 15. בייצור זה כבר פי 100.">בערך פי 15</button></li>
+        <li><button data-feedback="פי 100 זו העלות לפי השקף כשהפגם מתגלה בסביבת הייצור, אחרי שהמערכת כבר פועלת.">בערך פי 100</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לפי השקף, איך אותה עקומת עלות מסבירה גם בדיקה קפדנית של דרישות בתחומים מפוקחים וגם שימוש ב-CI/CD בצוותי ענן?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. שתי הגישות מנסות לגלות פגמים מוקדם: האחת בבדיקת הדרישות לפני הפיתוח, והשנייה בקיצור לולאות המשוב מחודשים לדקות.">שתי הגישות מקצרות את הזמן עד שפגם מתגלה, ולכן מקטינות את עלות התיקון</button></li>
+        <li><button data-feedback="השקף מציג את שתי הגישות כתשובות לאותה בעיה, לא כסותרות.">היא מראה שאחת הגישות טועה</button></li>
+        <li><button data-feedback="העקומה עוסקת בעלות תיקון של פגם לפי מתי הוא התגלה, לא במהירות כתיבת הקוד.">שתי הגישות כותבות קוד מהר יותר</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בגרסת ההמשך של המודל הספירלי נוספו שלוש אבני דרך: LCO, LCA ו-IOC. לפי המסמך, מה התפקיד שלהן?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="אבני הדרך לא מבטלות את האיטרציות. הן נועדו לעבוד יחד איתן.">לבטל את הסיבובים ולחזור לתהליך סדרתי</button></li>
+        <li><button data-feedback="ניתוח הסיכונים נעשה ברבע השני של כל סיבוב. אבני הדרך עוסקות בהתייצבות של המערכת.">להחליף את ניתוח הסיכונים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי המסמך, אבני הדרך המחייבות מבטיחות שלמרות האיטרטיביות, הארכיטקטורה מתייצבת בזמן.">להבטיח שלמרות האיטרציות, הארכיטקטורה מתייצבת בזמן</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

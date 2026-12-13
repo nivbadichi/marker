@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מהמשתמשים לדרישות SHALL: גזירת הדרישות הפונקציונליות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="24-deriving-requirements">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: מצורך של מחלקה לדרישה שאפשר לבדוק</h2>
+    <p>
+      בפרק הקודם, כל מחלקת משתמשים בדוגמה של המרצה קיבלה רשימה של "דרישות מרכזיות": תשובה תוך 2.5 שניות לסטודנט,
+      בידוד בין קורסים למרצה, שער חתימה למתרגל. השלב השלישי בדוגמה הופך את הצרכים האלה ל<span class="term" data-term="shall-requirement">דרישות <span dir="ltr">SHALL</span></span>:
+      משפטים שקובעים מה המערכת חייבת לעשות, או חייבת לא לעשות, באופן שאפשר לבדוק.
+    </p>
+    <p>
+      לפי שקף הפתיחה של הדוגמה, השלב הזה ממפה את תהליכי העבודה לשערים קבועים, להתנהגות של הסוכנים ולבקרות אנושיות.
+    </p>
+    <aside class="callout callout-key">
+      <p>כל קבוצת דרישות בדוגמה מתחילה במחלקה שממנה היא נגזרת. הקשר הזה, מהדרישה חזרה למי שצריך אותה, הוא מה שהדוגמה קוראת לו עקיבות.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">example-user-classes.pdf</span>, עמ׳ 2, 8–11</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. טבלת הגזירה</h2>
+    <p>השקף "מהמחלקות לדרישות" מציג ארבע קבוצות של דרישות. לכל קבוצה יש מקור, ומה שהדרישות בה קובעות:</p>
+    <table>
+      <thead><tr><th>המקור</th><th>קבוצת הדרישות</th><th>מה הדרישות קובעות</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">UC-02</span> (מרצה)</td><td><span dir="ltr">REQ-TEN-001..003</span></td><td>המערכת <span dir="ltr">SHALL</span> לאפשר למרצים מזוהים לפתוח דיירים מבודדים, ו-<span dir="ltr">SHALL</span> לאכוף בידוד ברמת המטא-דאטה: ידע ה-<span dir="ltr">RAG</span> של קורס א׳ לעולם לא ניגש לקורס ב׳.</td></tr>
+        <tr><td><span dir="ltr">UC-01</span> (סטודנט)</td><td><span dir="ltr">REQ-COD-001..003</span></td><td>הבוט שעוזר בקוד <span dir="ltr">SHALL</span> לתת רמזים ברמת השורה והסברים רעיוניים, <span dir="ltr">SHALL NOT</span> להוציא קוד פתרון ישיר, ו-<span dir="ltr">SHALL</span> להעביר כל תשובה דרך הסוכן המבקר הפדגוגי לפני שהיא מוצגת.</td></tr>
+        <tr><td><span dir="ltr">UC-01</span> ו-<span dir="ltr">UC-03</span> (סטודנט ומתרגל)</td><td><span dir="ltr">REQ-GRD-001..004</span></td><td>המערכת <span dir="ltr">SHALL</span> לתת משוב מעצב לפני המועד, להפיק טיוטת ציון מסכם אחרי המועד בעזרת בדיקות יחידה בסביבת ההרצה, ו-<span dir="ltr">SHALL NEVER</span> לייצא ציונים למערכת הלמידה בלי חתימה מפורשת של מתרגל או מרצה.</td></tr>
+        <tr><td><span dir="ltr">UC-04</span> ו-<span dir="ltr">AA-01..02</span> (מנהל המערכת ושני תוקפים)</td><td><span dir="ltr">REQ-SEC / REQ-PRF</span></td><td>המערכת <span dir="ltr">SHALL</span> להריץ את כל המודלים על מעבדים גרפיים מקומיים בלי יציאה של מידע, לעטוף קלט של סטודנטים בתגיות <span dir="ltr">XML</span>, ולאכוף מכסות לכל סטודנט.</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-note">
+      <p>השקפים בעמ׳ 18 ו-19 הם שני שלבים של אותו שקף: עמ׳ 19 הוא הגרסה המלאה. בשקף מופיע רק תמצית של כל קבוצה, לא הנוסח המלא של כל דרישה ממוספרת.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">example-user-classes.pdf</span>, עמ׳ 18–19</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. מה ההרצאה מוסיפה לטבלה</h2>
+    <p>כמה מהרעיונות של הרצאת הדרישות נראים בטבלה הזאת במפורש:</p>
+    <table>
+      <thead><tr><th>בטבלת הגזירה</th><th>הרעיון מההרצאה</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">SHALL NOT</span> להוציא קוד פתרון; <span dir="ltr">SHALL NEVER</span> לייצא ציונים בלי חתימה</td><td>דרישה פונקציונלית יכולה לקבוע גם מה המערכת לא צריכה לעשות (עמ׳ 6).</td></tr>
+        <tr><td>דרישות <span dir="ltr">REQ-SEC</span> שנגזרות מהתוקפים: עטיפה בתגיות, מכסות</td><td>דרישה לא פונקציונלית אחת, למשל אבטחה, יכולה ליצור כמה דרישות פונקציונליות קשורות (עמ׳ 13).</td></tr>
+        <tr><td>"אף ציון לא עובר בלי חתימה" מול העניין של הסגל ב"בדיקה הוגנת"</td><td>מטרה היא כוונה כללית; דרישה שאפשר לבדוק משתמשת במדד או בתנאי שאפשר לבדוק באופן אובייקטיבי (עמ׳ 16).</td></tr>
+        <tr><td>תשובה תוך 2.5 שניות</td><td>טבלת המדדים: זמן תגובה הוא מדד של מהירות (עמ׳ 18).</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-note">
+      <p>הטבלה הזאת היא הקבלה בין שני קבצים של הקורס. הדוגמה עצמה לא מפנה להרצאה, וההרצאה לא מכירה את הדוגמה.</p>
+    </aside>
+    <p><strong>נסו בעצמכם:</strong> העניין של <span dir="ltr">SH-01</span> כולל "בדיקה הוגנת". האם אפשר לבדוק אותו כמו שהוא? ואיזו דרישה בטבלת הגזירה הופכת את הכוונה הזאת למשהו שאפשר לבדוק?</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step">פתרון מוצע, לא מהשקפים: הדוגמה וההרצאה לא מקשרות זו לזו, והחיבור כאן הוא קריאה של שתיהן יחד.</div>
+        <div class="reveal-step"><strong>שלב 1:</strong> "בדיקה הוגנת" היא מטרה במובן של ההרצאה: כוונה כללית, בלי תנאי שאפשר לבדוק.</div>
+        <div class="reveal-step"><strong>שלב 2:</strong> הדוגמה מתרגמת את הכוונה לשער: אף ציון לא מיוצא למערכת הלמידה בלי חתימה מפורשת של מתרגל או מרצה (<span dir="ltr">REQ-GRD</span>).</div>
+        <div class="reveal-step"><strong>שלב 3:</strong> את זה אפשר לבדוק: ציון שעבר בלי חתימה הוא הפרה של הדרישה. המתרגל, לפי הדוגמה, הוא אמצעי ההגנה האנושי על ההוגנות.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">example-user-classes.pdf</span>, עמ׳ 4, 8–10, 15–16, 19; <span dir="ltr">lecture-03-requirements.pdf</span>, עמ׳ 6, 13, 16, 18</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. התוכנית מקצה לקצה, ועקיבות</h2>
+    <p>השקף האחרון של הדוגמה מציג את המערכת כארבע שכבות, כפי שהן מסודרות בשקף:</p>
+    <table>
+      <thead><tr><th>שכבה</th><th>מה יש בה</th></tr></thead>
+      <tbody>
+        <tr><td>1. ממשק האינטרנט הייעודי</td><td>משמש את <span dir="ltr">UC-01/02/03</span>; כתיבה מימין לשמאל ומשמאל לימין, קוד, <span dir="ltr">LaTeX</span>; הזדהות לכמה דיירים</td></tr>
+        <tr><td>2. המתזמר (<span dir="ltr">LangGraph Orchestrator</span>)</td><td>זיהוי כוונת הבקשה; הרשאות לפי דייר ותפקיד; מכסה לכל משתמש</td></tr>
+        <tr><td>3. סוכנים מתמחים וסביבת ההרצה</td><td>שאלות ותשובות, קוד סוקרטי, לוח זמנים ובדיקה; בדיקות בסביבה מבודדת מהרשת</td></tr>
+        <tr><td>4. המבקר והשערים האנושיים</td><td>הסוכן המבקר הפדגוגי; מודלים מקומיים בלבד; חתימה מפורשת של מתרגל על ציון</td></tr>
+      </tbody>
+    </table>
+    <p>
+      מתחת לשכבות מופיעה "הבטחת <span class="term" data-term="traceability">עקיבות</span>" (<span dir="ltr">Traceability Guarantee</span>):
+      כל קבוצת דרישות פונקציונליות (<span dir="ltr">REQ-TEN, REQ-QNA, REQ-COD, REQ-GRD, REQ-SCH</span>)
+      וכל דרישה לא פונקציונלית (זמני תגובה של המעבדים המקומיים, בידוד סביבת ההרצה, הגנה מהזרקת הוראות)
+      ממופות חזרה להגדרות של בעלי העניין ומחלקות המשתמשים.
+    </p>
+    <figure class="viz-wrap">
+      <div class="viz" data-viz="24-trace-requirements"></div>
+      <figcaption>העקיבות של טבלת הגזירה בשני הכיוונים: בחרו קבוצת דרישות כדי לראות מאילו מחלקות היא נגזרת, או מחלקה כדי לראות אילו קבוצות נגזרות ממנה. רק הקשרים שבשקף בעמ׳ 19.</figcaption>
+    </figure>
+    <aside class="callout callout-note">
+      <p>הקבוצות <span dir="ltr">REQ-QNA</span> ו-<span dir="ltr">REQ-SCH</span> מופיעות רק בשם בשקף הזה. אף שקף בדוגמה לא מציג את הדרישות שבהן, ולכן גם העמוד הזה לא מתאר אותן.</p>
+    </aside>
+    <p>
+      ההרצאה נותנת את הסיבה המעשית לעקיבות: בניהול דרישות צריך לשמור קישורים בין דרישות שתלויות זו בזו, כדי להעריך את ההשפעה של שינוי.
+      בדוגמה אפשר להחיל את אותו רעיון גם על הקישור בין דרישה למחלקה: כשכל דרישה קשורה למחלקה, שינוי במחלקה מראה מיד אילו דרישות צריך לבדוק מחדש.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">example-user-classes.pdf</span>, עמ׳ 20; <span dir="ltr">lecture-03-requirements.pdf</span>, עמ׳ 30</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. <b>ומה זה אומר לפרויקט</b></h2>
+    <p>
+      בתבנית מסמך ה-<span dir="ltr">SRS</span> של הקורס יש סעיפים בשם <span dir="ltr">Functional Requirements</span>,
+      <span dir="ltr">Non- Functional Requirements</span> ו-<span dir="ltr">System Flows</span>.
+      לפי הסילבוס, המסמך הוא נושא מפגש 3 ושווה 10% מהציון. הדוגמה מראה דרך אחת לעבוד, בלי לקבוע מה ייכתב בפרויקט אחר:
+    </p>
+    <ul>
+      <li>כל קבוצת דרישות בדוגמה נגזרת ממחלקה מזוהה, עם מזהה, וכך אפשר לעקוב חזרה למקור שלה.</li>
+      <li>דרישה יכולה לקבוע גם מה המערכת לא תעשה, כמו <span dir="ltr">SHALL NOT</span> ו-<span dir="ltr">SHALL NEVER</span> בדוגמה.</li>
+      <li>תוקפים הם מקור של דרישות בדיוק כמו משתמשים: ההגנות מפניהם הופכות לדרישות.</li>
+      <li>מסמך שלבי הפיתוח של הקורס מבקש מכל דרישה פונקציונלית ניסוח חד-משמעי, ותיאור של קלט, תנאים מקדימים, עיבוד הנתונים, פלט ותנאים שאחרי.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">example-user-classes.pdf</span>, עמ׳ 18–20; <span dir="ltr">srs-template-2027.docx</span>; <span dir="ltr">syllabus.pdf</span>, עמ׳ 2–3; <span dir="ltr">sdlc.pdf</span>, עמ׳ 4</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">בדרישות <span dir="ltr">REQ-COD</span> כתוב שהבוט <span dir="ltr">SHALL NOT</span> להוציא קוד פתרון. סטודנט טוען שזו לא דרישה פונקציונלית, כי היא לא מתארת שירות. מה עונה לו ההרצאה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. לפי ההרצאה, דרישה פונקציונלית מתארת שירותים, תגובות והתנהגות, ויכולה גם לקבוע מה המערכת לא צריכה לעשות. הדוגמה משתמשת בדיוק בזה.">דרישה פונקציונלית יכולה לקבוע גם מה המערכת לא צריכה לעשות</button></li>
+        <li><button data-feedback="דרישות תחום באות מתחום הפעולה של המערכת. כאן הדרישה נגזרת מהצורך של הסטודנט ומהמדיניות הסוקרטית.">הוא צודק, וזו דרישת תחום</button></li>
+        <li><button data-feedback="הדוגמה שמה אותה בקבוצת דרישות פונקציונליות שנגזרת מ-UC-01, וההרצאה מסבירה למה זה בסדר.">הוא צודק, ולכן הדוגמה טועה כשהיא שמה אותה כאן</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">שני ניסוחים לאותה כוונה: "הבדיקה תהיה הוגנת" ו"אף ציון לא ייוצא למערכת הלמידה בלי חתימה מפורשת של מתרגל או מרצה". מה ההבדל ביניהם במונחים של ההרצאה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="שניהם עוסקים בבדיקה. ההבדל הוא באפשרות לבדוק אם הם מתקיימים.">הראשון פונקציונלי והשני לא פונקציונלי</button></li>
+        <li><button data-correct="true" data-feedback="נכון. 'הוגנת' היא כוונה כללית, כלומר מטרה. השני קובע תנאי שאפשר לבדוק באופן אובייקטיבי: ציון שעבר בלי חתימה הוא הפרה.">הראשון הוא מטרה, והשני דרישה שאפשר לבדוק</button></li>
+        <li><button data-feedback="ההרצאה לא פוסלת מטרות: הן מעבירות את הכוונה למפתחים. אבל אי אפשר לבדוק אותן כמו שהן.">הראשון מיותר ואפשר למחוק אותו</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">המחלקה מחליטה לבטל את תפקיד המתרגל כבודק אנושי (<span dir="ltr">UC-03</span>). איך העקיבות שבדוגמה עוזרת לצוות?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="עקיבות לא מבטלת דרישות לבד. היא מראה אילו דרישות קשורות לשינוי.">היא מוחקת אוטומטית את כל הדרישות של המתרגל</button></li>
+        <li><button data-correct="true" data-feedback="נכון. כל קבוצת דרישות ממופה חזרה למחלקה. כך רואים מיד ש-REQ-GRD, שנגזרת מ-UC-01 ו-UC-03, צריכה בדיקה מחדש. זה בדיוק מה שההרצאה מבקשת מקישורים בין דרישות: להעריך את ההשפעה של שינוי.">היא מראה אילו דרישות נגזרו מ-UC-03, למשל <span dir="ltr">REQ-GRD</span>, ולכן צריך לבדוק אותן מחדש</button></li>
+        <li><button data-feedback="עקיבות לא עוסקת בסדר השכבות. היא מקשרת בין דרישות לבין בעלי העניין ומחלקות המשתמשים.">היא קובעת באיזו שכבה של התוכנית לשים את המתרגל</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">למה תוקפים (<span dir="ltr">AA-01..02</span>) מופיעים כמקור של דרישות בטבלת הגזירה, ליד מנהל המערכת?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="התוקפים לא מבקשים דבר מהמערכת. הדרישות באות מהצורך להתגונן מפניהם.">כי גם תוקפים הם לקוחות של המערכת, והיא צריכה לשרת אותם</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ההגנות מפני התוקפים, כמו עטיפה בתגיות ומכסות לכל סטודנט, הופכות לדרישות SHALL. זה גם מתאים להרצאה: דרישת אבטחה אחת יכולה ליצור כמה דרישות פונקציונליות.">כי ההגנות מפניהם הופכות לדרישות שהמערכת חייבת לקיים</button></li>
+        <li><button data-feedback="תוקפים הם קטגוריה של מחלקות משתמשים, לא של בעלי עניין. וההסבר לתפקיד שלהם בטבלה הוא ההגנות.">כי תוקפים הם בעלי עניין חובה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">במערכת להזמנת כרטיסים לקולנוע, מישהו מריץ תוכנה שתופסת את כל המושבים בהקרנת בכורה ולא משלמת. ברשימת הדרישות של הצוות אין שום דבר על זה, כי "זה לא משתמש, זה תוקף". מה הדוגמה של המרצה הייתה עושה אחרת?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הדוגמה לא משאירה את ההגנות להחלטה של המימוש. היא כותבת אותן כדרישות שנגזרות מהתוקפים, כמו REQ-SEC.">משאירה את ההגנה למתכנתים, כי זה עניין של מימוש ולא של דרישות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בדוגמה, תוקפים נרשמים כמחלקה עוינת עם דרך תקיפה והגנות, וההגנות הופכות לדרישות שנגזרות מהם, כמו REQ-SEC מ-AA-01 ו-AA-02. כך גם העקיבות נשמרת: רואים מאיזה תוקף כל הגנה באה.">רושמת אותו כשחקן עוין, וגוזרת ממנו דרישות הגנה, כמו ש-<span dir="ltr">REQ-SEC</span> נגזרת מ-<span dir="ltr">AA-01</span> ו-<span dir="ltr">AA-02</span></button></li>
+        <li><button data-feedback="בעלי עניין הם מי שמושפע מהמערכת או מפקח עליה. מי שעובד איתה ישירות כדי לנצל אותה לא נכנס לרשימה הזאת.">מוסיפה אותו לרשימת בעלי העניין</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">במערכת השאלת ספרים, לספרנים יש צורך: "רכישת ספרים חדשים תהיה בפיקוח". איזה ניסוח הולך בדרך של הדוגמה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זו עדיין כוונה כללית. אין בה תנאי שאפשר לבדוק אם הוא מתקיים.">המערכת תתמוך היטב בפיקוח על רכישות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. כמו REQ-GRD בדוגמה, הניסוח קובע שער ברור עם מה שהמערכת לא תעשה, ומי שצריך לאשר. אפשר לבדוק אותו: הזמנה שנשלחה בלי אישור היא הפרה.">המערכת לא תשלח הזמנת רכישה בלי אישור מפורש של ספרן</button></li>
+        <li><button data-feedback="ניסוח כזה מתאר את רגשות הספרנים, לא מה שהמערכת עושה או לא עושה.">הספרנים ירגישו שיש להם שליטה ברכישות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לסטודנט (<span dir="ltr">UC-01</span>) יש דרישה מרכזית: תחילת תשובה תוך 2.5 שניות לכל היותר. באיזו שורה של טבלת המדדים בהרצאה היא נמצאת?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. זמן תגובה למשתמש הוא אחד המדדים של מהירות בטבלה. בזכות המדד, הדרישה ניתנת לבדיקה.">מהירות: זמן תגובה למשתמש או לאירוע</button></li>
+        <li><button data-feedback="קלות שימוש נמדדת בזמן הדרכה ובמספר מסכי עזרה. כאן נמדד זמן.">קלות שימוש</button></li>
+        <li><button data-feedback="אמינות נמדדת בזמן עד כשל ובזמינות. כאן מדובר במהירות התשובה כשהמערכת עובדת.">אמינות</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+<script src="../viz/24-trace-requirements.js" defer></script>
+</body>
+</html>

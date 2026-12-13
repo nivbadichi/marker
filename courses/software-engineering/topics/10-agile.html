@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agile, Scrum ו-XP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="10-agile">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: לקוחות לא יכולים לקבע דרישות מראש</h2>
+    <p>
+      לקוח שמבקש מערכת עסקית חדשה לא תמיד יודע מראש מה בדיוק הוא רוצה. לפי מסמך התהליכים של הקורס, בעידן האינטרנט והמערכות העסקיות הדינמיות לקוחות לא מסוגלים לקבע את כל הדרישות מראש.
+      המסמך מביא את המשפט שמסכם את זה: <span dir="ltr">"I'll Know It When I See It"</span>.
+    </p>
+    <p>
+      אם הדרישות ישתנו בכל מקרה, אין טעם לבנות תהליך שמניח שהן קבועות. מכאן הרעיון של <span class="term" data-term="agile-process">הפיתוח הזריז</span> (<span dir="ltr">Agile</span>):
+      לא לחזות הכול מראש, אלא לבנות מעט, להראות, לבדוק את התגובה ולתקן את הכיוון.
+    </p>
+    <aside class="callout callout-note">
+      <p>ההשוואה הבסיסית בין תהליך מונחה תוכנית לתהליך זריז הופיעה כבר ב<a href="05-process-models.html">פרק 5</a>. הפרק הזה מעמיק בצד הזריז: מאיפה הוא בא, על מה הוא נשען ואיך הוא עובד בפועל.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">process-models.pdf</span>, עמ׳ 5</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. איך זה התחיל: <span dir="ltr">Snowbird</span>, 2001</h2>
+    <p>
+      לפי המסמך, הפיתוח הזריז נולד רשמית כגישה אחת בפברואר 2001. שבעה-עשר חוקרים, מפתחים ומובילי דעה נפגשו ב-<span dir="ltr">Snowbird</span> שביוטה ופרסמו את
+      <span class="term" data-term="agile-manifesto">המניפסט לפיתוח תוכנה זריז</span> (<span dir="ltr">Manifesto for Agile Software Development</span>).
+      ביניהם היו יוצרי <span dir="ltr">Extreme Programming</span> (<span dir="ltr">Kent Beck, Ward Cunningham</span>) ומפתחי <span dir="ltr">Scrum</span> (<span dir="ltr">Ken Schwaber, Jeff Sutherland</span>).
+    </p>
+    <p>המניפסט היה תגובה למשבר של שנות ה-90, שבו המסמך מזהה ארבעה כשלים של השיטות "הכבדות" (<span dir="ltr">Heavyweight Methodologies</span>):</p>
+    <table>
+      <thead><tr><th>הכשל</th><th>מה קרה</th></tr></thead>
+      <tbody>
+        <tr><td>אי-ודאות בדרישות (<span dir="ltr">Requirements Volatility</span>)</td><td>לקוחות לא יכלו לקבע את כל הדרישות מראש</td></tr>
+        <tr><td>פער הזמן העסקי (<span dir="ltr">Time-to-Market Gap</span>)</td><td>מחזורי פיתוח של 18 עד 36 חודשים מסרו מערכות שכבר לא התאימו לצורכי השוק</td></tr>
+        <tr><td>תיעוד יתר (<span dir="ltr">Documentation Overhead</span>)</td><td>מאות עמודי אפיון ותכן נחשבו מדד להתקדמות, על חשבון תוכנה שעובדת ונבדקה</td></tr>
+        <tr><td>שיעורי כישלון גבוהים</td><td>מחקרי תעשייה (כמו דוחות <span dir="ltr">CHAOS</span>) הראו שיעורים גבוהים של ביטול פרויקטים וחריגה מתקציב ומלוח זמנים בפרויקטים ארוכים מונחי תוכנית</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">process-models.pdf</span>, עמ׳ 5</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. הבסיס: <span class="term" data-term="empirical-process-control">בקרת תהליך אמפירית</span></h2>
+    <p>
+      לפי המסמך, הפיתוח הזריז הוא לא מתודולוגיה אחת אלא פילוסופיה הנדסית-ניהולית. לפי השקף, הוא מחליף בקרת תהליך "מוגדרת", שמנסה לחזות הכול מראש, בבקרה אמפירית שנשענת על שלושה עמודי תווך:
+    </p>
+    <table>
+      <thead><tr><th>עמוד התווך</th><th>מה זה אומר, לפי השקף</th></tr></thead>
+      <tbody>
+        <tr><td>שקיפות (<span dir="ltr">Transparency</span>)</td><td>הגדרה משותפת של מה נחשב "גמור" (<span dir="ltr">Definition of Done</span>)</td></tr>
+        <tr><td>בחינה (<span dir="ltr">Inspection</span>)</td><td>בדיקה תכופה של התוצרים ושל ההתקדמות</td></tr>
+        <tr><td>הסתגלות (<span dir="ltr">Adaptation</span>)</td><td>תיקון כיוון מיידי</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">process-architecture.pdf</span>, עמ׳ 14; <span dir="ltr">process-models.pdf</span>, עמ׳ 5</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. ארבעת הערכים</h2>
+    <p>
+      המניפסט מנסח ארבע העדפות <strong>יחסיות</strong>. לפי המסמך, יש הכרה בערך של מה שבעמודה "על פני", אבל העדפה ברורה למה שבעמודה "מעדיפים":
+    </p>
+    <table>
+      <thead><tr><th>מעדיפים</th><th>על פני (עדיין חשוב)</th></tr></thead>
+      <tbody>
+        <tr><td>אנשים ואינטראקציות</td><td>תהליכים וכלים</td></tr>
+        <tr><td>תוכנה עובדת</td><td>תיעוד מקיף</td></tr>
+        <tr><td>שיתוף פעולה עם הלקוח</td><td>משא ומתן על חוזה</td></tr>
+        <tr><td>תגובה לשינוי</td><td>מעקב אחר תוכנית</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-warn">
+      <p>טעות נפוצה היא לקרוא את הערכים כ"בלי תיעוד" או "בלי תוכנית". השקף מסמן את מה שבא אחרי "על פני" כ<span dir="ltr">"Secondary Value (Still Important)"</span>: הוא חשוב פחות, לא מבוטל.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">process-architecture.pdf</span>, עמ׳ 14; <span dir="ltr">process-models.pdf</span>, עמ׳ 6</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. שנים-עשר העקרונות, בארבעה צירים</h2>
+    <p>המסמך לא מונה את העקרונות אחד אחרי השני, אלא ממפה אותם לארבעה צירים הנדסיים:</p>
+    <table>
+      <thead><tr><th>הציר</th><th>העקרונות לפי המסמך</th></tr></thead>
+      <tbody>
+        <tr><td>מסירת ערך</td><td>מסירה מוקדמת ורציפה של תוכנה בעלת ערך כדי לספק את הלקוח (1), בתדירות גבוהה (3), ותוכנה עובדת היא המדד העיקרי להתקדמות (7)</td></tr>
+        <tr><td>גמישות</td><td>לקבל בברכה שינויים בדרישות, גם בשלבים מתקדמים, לטובת היתרון התחרותי של הלקוח (2)</td></tr>
+        <tr><td>ארגון וצוות</td><td>אנשי עסק ומפתחים עובדים יחד כל יום (4); צוותים עם מוטיבציה, אמון מלא ואוטונומיה (5); תקשורת ישירה פנים אל פנים (6); ארכיטקטורה ותכן צומחים מתוך צוותים שמתארגנים בעצמם (11); בחינה עצמית תקופתית לשיפור, <span dir="ltr">Retrospective</span> (12)</td></tr>
+        <tr><td>מצוינות טכנית וקיימות</td><td>קצב פיתוח בר-קיימא בלי שחיקה (8); תשומת לב מתמדת למצוינות טכנית ולתכן טוב (9); פשטות: למקסם את כמות העבודה ש<strong>לא</strong> נעשית, או <span dir="ltr">YAGNI</span> (10)</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">process-models.pdf</span>, עמ׳ 6</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. שני אופני התקדמות: <span class="term" data-term="iterative">איטרטיבי</span> ו<span class="term" data-term="incremental">אינקרמנטלי</span></h2>
+    <p>לפי המסמך, התהליך הזריז משלב שני אופני התקדמות שונים:</p>
+    <table>
+      <thead><tr><th></th><th>אינקרמנטלי (<span dir="ltr">Incremental</span>)</th><th>איטרטיבי (<span dir="ltr">Iterative</span>)</th></tr></thead>
+      <tbody>
+        <tr><td>מה קורה</td><td>בונים את המערכת נדבך על גבי נדבך</td><td>משפרים ומלטשים את מה שכבר קיים</td></tr>
+        <tr><td>מה יוצא בסוף כל מחזור</td><td>תוצר שלם, בדוק ומוכן להפצה (<span dir="ltr">Potentially Shippable Increment</span>) שמוסיף ערך עסקי מדיד</td><td>פתרון טוב יותר, והבנה טובה יותר של המוצר ושל הארכיטקטורה</td></tr>
+        <tr><td>על מה זה נשען</td><td>מחזור קבוע, למשל ספרינט ב-<span dir="ltr">Scrum</span>, לרוב שבוע עד ארבעה שבועות</td><td>משוב מהלקוח ומהמערכת</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-note">
+      <p>הרעיון של פיתוח מצטבר ומסירה מצטברת הופיע ב<a href="05-process-models.html">פרק 5</a> וב<a href="06-coping-with-change.html">פרק 6</a>, בשפה של הרצאת התכנון. כאן הוא מתחבר לאופן האיטרטיבי: כל מחזור גם <strong>מוסיף</strong> חלק וגם <strong>משפר</strong> את מה שכבר נבנה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">process-models.pdf</span>, עמ׳ 6</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. <span class="term" data-term="scrum" dir="ltr">Scrum</span>: ארבעה צעדים ושתי לולאות בחינה</h2>
+    <p>השקף מתאר את זרימת העבודה ב-<span dir="ltr">Scrum</span> בארבעה צעדים:</p>
+    <table>
+      <thead><tr><th>צעד</th><th>מה קורה בו</th></tr></thead>
+      <tbody>
+        <tr><td>1. <span class="term" data-term="product-backlog">צבר המוצר</span> (<span dir="ltr">Product Backlog</span>)</td><td>בעל המוצר (<span dir="ltr">Product Owner</span>) מתעדף סיפורי משתמש, השערות וחוב טכני לפי הערך העסקי. זו רשימה מסודרת של דרישות עסקיות ושל עבודה שמאפשרת את הארכיטקטורה</td></tr>
+        <tr><td>2. תכנון הספרינט (<span dir="ltr">Sprint Planning</span>)</td><td>הצוות מגבש במשא ומתן את מטרת הספרינט (<span dir="ltr">Sprint Goal</span>) ומושך את הפריטים העליונים מהצבר לצבר הספרינט</td></tr>
+        <tr><td>3. הספרינט והפגישה היומית (<span dir="ltr">Sprint &amp; Daily</span>)</td><td>מחזור בנייה של שבוע עד ארבעה שבועות, עם תכנון מחדש יומי של 15 דקות לקראת מטרת הספרינט</td></tr>
+        <tr><td>4. סקירה ורטרוספקטיבה (<span dir="ltr">Review &amp; Retro</span>)</td><td>הדגמה של התוצר העובד לבעלי העניין, ושיפור של תהליך העבודה של הצוות</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>לפי השקף יש שתי לולאות בחינה נפרדות: <strong>סקירת הספרינט</strong> (<span dir="ltr">Sprint Review</span>) בוחנת את <strong>המוצר</strong>, ו<strong>הרטרוספקטיבה</strong> בוחנת את <strong>התהליך</strong>.</p>
+    </aside>
+    <p>השקף מסיים בנקודה שקל לפספס, שהוא קורא לה "חוסר השלמות המכוון" של <span dir="ltr">Scrum</span>:</p>
+    <blockquote><span dir="ltr">"Scrum defines a management wrapper (roles, events, artifacts) but leaves software engineering practices deliberately unspecified"</span></blockquote>
+    <p>
+      כלומר, <span dir="ltr">Scrum</span> מגדיר רק את המעטפת הניהולית. לפי השקף, בתוך הספרינט צריך פרקטיקות של <span dir="ltr">XP</span> או של <span dir="ltr">Kanban</span>. זה מתאים להבחנה מ<a href="09-process-layers.html">פרק 9</a> בין מסגרת עבודה למתודולוגיה.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">process-architecture.pdf</span>, עמ׳ 15–16</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. <span class="term" data-term="xp" dir="ltr">XP</span> ומה קורה בלעדיו: <span class="term" data-term="cargo-cult-agile" dir="ltr">Cargo Cult Agile</span></h2>
+    <p>
+      לפי השקף, ביצוע הטקסים של <span dir="ltr">Scrum</span> בלי משמעת הנדסית יוצר חוב טכני מהר. המסמך קורא לתופעה <span dir="ltr">"Dark Agile"</span>: ארגונים מאמצים את הטקסים הניהוליים, כמו הפגישה היומית והרטרוספקטיבה,
+      אבל מזניחים לגמרי את עקרון 9 (מצוינות טכנית) ואת עקרון 5 (אוטונומיה של הצוות). התוצאה, לפי המסמך, היא שחיקה מהירה של הארכיטקטורה (<span dir="ltr">Architectural Drift</span>) וחוב טכני משתק.
+    </p>
+    <p>השקף מציע שני סוגים של הגנות:</p>
+    <table>
+      <thead><tr><th>הגנות ברמת הקוד (<span dir="ltr">XP</span>)</th><th>הגנות על זרימת הערך</th></tr></thead>
+      <tbody>
+        <tr><td><strong>פיתוח מונחה בדיקות</strong> (<span dir="ltr">TDD</span>): מפרטים שאפשר להריץ, שנכתבים לפני קוד הייצור. המסמך מתאר את המחזור <span dir="ltr">Red-Green-Refactor</span></td><td><strong>חיתוך אנכי</strong> (<span dir="ltr">Vertical Slicing</span>): פיצ'ר נחתך מקצה לקצה, ממשק משתמש ← לוגיקה ← נתונים, ולא לפי שכבות טכניות</td></tr>
+        <tr><td><strong>שכתוב קוד מתמיד</strong> (<span dir="ltr">Continuous Refactoring</span>): שומרים על תכן פנימי נקי כשהדרישות משתנות, בלי לשנות את ההתנהגות החיצונית</td><td><strong>הגדרת "גמור" מחמירה</strong> (<span dir="ltr">Definition of Done</span>): משימה נגמרת רק אחרי בדיקות אוטומטיות, סקירת קוד, בדיקות אבטחה, ומוכנות לפריסה</td></tr>
+        <tr><td><strong>תכנות בזוגות ובעלות משותפת</strong> (<span dir="ltr">Pair Programming &amp; Collective Ownership</span>): אין "איי ידע" ואין אדם אחד שהכול תלוי בו</td><td><strong>הגבלת עבודה בתהליך</strong> (<span dir="ltr">WIP Limits</span>): <span dir="ltr">"Stop starting, start finishing"</span>, פחות מעברים בין משימות וזמן מחזור קצר יותר</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">process-architecture.pdf</span>, עמ׳ 17; <span dir="ltr">process-models.pdf</span>, עמ׳ 7, 11</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. Agile היום: בוגר והיברידי</h2>
+    <p>
+      לפי המסמך, בין 2005 ל-2015 הפיתוח הזריז הפך לסטנדרט השולט בתעשייה, בזכות ההתאמה שלו לכלכלת הענן, היכולת להקטין סיכון בעזרת מוצר מינימלי (<span dir="ltr">MVP</span>), והשקיפות הניהולית שהוא יצר.
+      המסמך מוסיף שלפי סקרי תעשייה, יותר מ-80% מחברות ההייטק עובדות היום בגישה זריזה, אבל בצורות בוגרות והיברידיות:
+    </p>
+    <ul>
+      <li><strong>שילוב עם <span dir="ltr">DevOps</span>:</strong> הספרינטים מחוברים לצינורות <span dir="ltr">CI/CD</span> שמאפשרים פריסה כמה פעמים ביום (<a href="11-devops-and-ai.html">פרק 11</a>).</li>
+      <li><strong>זריזות בקנה מידה גדול:</strong> בארגוני ענק משתמשים במסגרות סנכרון בין צוותים, כמו <span dir="ltr">SAFe</span>, <span dir="ltr">LeSS</span> ומודל <span dir="ltr">Squads/Tribes</span>.</li>
+      <li><strong>מודלים היברידיים:</strong> <span dir="ltr">Scrumban</span> משלב זרימה רציפה של <span dir="ltr">Kanban</span> בקצב עבודה זריז, ו-<span dir="ltr">Dual-Track Agile</span> מפריד בין מסלול גילוי המוצר (מחקר ואפיון מתמשך) לבין מסלול המסירה (פיתוח והנדסה).</li>
+    </ul>
+    <p>המסמך מסכם חמישה עקרונות ליישום בשטח:</p>
+    <ol>
+      <li>לא להפריד בין <span dir="ltr">Scrum</span> לפרקטיקות ההנדסיות של <span dir="ltr">XP</span>: פיתוח מונחה בדיקות, אינטגרציה רציפה, סקירות קוד ושכתוב קוד מתמיד.</li>
+      <li>הגדרת "גמור" מחמירה.</li>
+      <li>חיתוך אנכי של משימות לסיפורי משתמש שעוברים דרך כל שכבות המערכת.</li>
+      <li><span class="term" data-term="just-enough-architecture">ארכיטקטורה מראש במידה</span> (<span dir="ltr">Just-Enough Upfront Architecture</span>): לקבוע בהתחלה גבולות יציבים, כמו מודל הנתונים המרכזי, החלוקה לשירותים והאבטחה, ולהשאיר גמישות במימוש הפנימי.</li>
+      <li>הגבלת עבודה בתהליך: לסיים משימות קיימות לפני שפותחים חדשות.</li>
+    </ol>
+    <p class="source-tag">מקור: <span dir="ltr">process-models.pdf</span>, עמ׳ 6–7</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. תרגיל: הצוות עושה Scrum, אז למה המערכת מתפרקת?</h2>
+    <p>
+      צוות בונה גרסה חדשה של מערכת ספרייה, כמו <span dir="ltr">LIBSYS</span>. כבר חצי שנה הוא עובד בספרינטים של שבועיים, עם פגישה יומית ורטרוספקטיבה בסוף כל ספרינט.
+      אבל אין בדיקות אוטומטיות, אף אחד לא משכתב קוד ישן, כל מתכנת "אחראי" על מודול משלו, ומשימה נחשבת גמורה כשהקוד עובד על המחשב של מי שכתב אותו.
+      כל ספרינט נהיה איטי יותר, והתיקונים שוברים דברים אחרים.
+    </p>
+    <p>מה מתאר את המצב, ומה המסמכים מציעים?</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>האבחנה:</strong> זה <span dir="ltr">Cargo Cult Agile</span>, ובלשון המסמך <span dir="ltr">"Dark Agile"</span>. הצוות מקיים את הטקסים הניהוליים של <span dir="ltr">Scrum</span> אבל מזניח את עקרון 9, מצוינות טכנית. לפי המסמך, התוצאה היא שחיקה של הארכיטקטורה וחוב טכני משתק, וזה בדיוק מה שהצוות חווה.</div>
+        <div class="reveal-step"><strong>למה <span dir="ltr">Scrum</span> לבד לא מספיק:</strong> לפי השקף, <span dir="ltr">Scrum</span> משאיר את הפרקטיקות ההנדסיות לא מוגדרות בכוונה. אם הצוות לא מוסיף אותן בעצמו, אין אותן.</div>
+        <div class="reveal-step"><strong>מה להוסיף, לפי המסמכים:</strong> פיתוח מונחה בדיקות, כדי שיהיו בדיקות אוטומטיות. שכתוב קוד מתמיד, כדי שהתכן הפנימי יישאר נקי. בעלות משותפת על הקוד, במקום "מודול לכל מתכנת". והגדרת "גמור" מחמירה, שדורשת בדיקות אוטומטיות וסקירת קוד לפני שמשימה נסגרת.</div>
+        <div class="reveal-step"><strong>איפה זה יופיע:</strong> ברטרוספקטיבה. היא הלולאה שבוחנת את התהליך עצמו, ולכן היא המקום שבו הצוות אמור לזהות את הבעיה ולשנות את דרך העבודה.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדיקה עצמית</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">לפי המסמך, איזה מהבאים <strong>לא</strong> היה אחד מארבעת הכשלים של השיטות הכבדות בשנות ה-90?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה אחד הכשלים: מחזורים של 18 עד 36 חודשים מסרו מערכות שכבר לא התאימו לשוק.">מחזורי פיתוח ארוכים שמסרו מערכות לא רלוונטיות</button></li>
+        <li><button data-feedback="זה אחד הכשלים: מאות עמודי תיעוד נחשבו מדד להתקדמות על חשבון תוכנה עובדת.">תיעוד יתר שנחשב מדד להתקדמות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. זה לא אחד הכשלים. הבעיה הייתה הפוכה: לקוחות לא יכלו לקבע את הדרישות מראש, והשיטות הכבדות הניחו שהם כן יכולים.">דרישות שהיו קבועות מדי ולא השתנו</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מישהו מסכם את המניפסט כך: "בפיתוח זריז לא כותבים תיעוד ולא עובדים לפי תוכנית." מה לא נכון בסיכום?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. הערכים הם העדפות יחסיות. לפי המסמך, יש הכרה בערך של התיעוד ושל התוכנית, אבל העדפה לתוכנה עובדת ולתגובה לשינוי.">הערכים הם העדפות יחסיות: הצד השני עדיין חשוב, רק פחות</button></li>
+        <li><button data-feedback="המניפסט לא אוסר תיעוד ולא מחייב אותו. הוא מעדיף תוכנה עובדת על פני תיעוד מקיף.">המניפסט דווקא מחייב תיעוד מלא לפני הקוד</button></li>
+        <li><button data-feedback="אין כאן עניין של סוג המערכת. הבעיה בסיכום היא שהוא הופך העדפה לאיסור.">הסיכום נכון רק למערכות קטנות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות מסיים ספרינטים בלי הגדרה משותפת של "גמור", ואף אחד לא יודע אם פריט באמת הושלם. לאיזו שלישייה של עמודי תווך שייך העיקרון שנפגע כאן?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="אלה שלושה מארבעת הערכים של המניפסט, לא עמודי התווך של הבקרה האמפירית.">אנשים, תוכנה עובדת, שיתוף פעולה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. שקיפות (הגדרה משותפת של גמור), בחינה (בדיקה תכופה של התוצרים וההתקדמות) והסתגלות (תיקון כיוון מיידי).">שקיפות, בחינה, הסתגלות</button></li>
+        <li><button data-feedback="אלה שלושה מהצעדים של Scrum, לא עמודי התווך של הבקרה האמפירית.">צבר, ספרינט, סקירה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות שבונה את מערכת MHC-PMS משפר בכל ספרינט את מסך רשומת המטופל לפי מה שהמטפלים אמרו בהדגמה הקודמת. איזה אופן התקדמות זה בעיקר?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. ליטוש ושיפור של מה שכבר קיים, על בסיס משוב, הוא האופן האיטרטיבי.">איטרטיבי</button></li>
+        <li><button data-feedback="אינקרמנטלי פירושו להוסיף נדבך חדש. כאן משפרים מסך שכבר קיים.">אינקרמנטלי</button></li>
+        <li><button data-feedback="לפי המסמך, התהליך הזריז משלב את שני האופנים. השאלה היא איזה מהם מתאר את המקרה הזה.">אף אחד מהם, זה מפל מים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בסוף ספרינט, הצוות מדגים את המסך החדש למטפלים, ואחר כך נפגש לבד כדי לדבר על כך שהפגישות היומיות מתארכות. מה כל אחת משתי הפגישות בוחנת?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההפך. הסקירה מציגה את התוצר לבעלי העניין, והרטרוספקטיבה עוסקת בדרך העבודה.">הסקירה בוחנת את התהליך, והרטרוספקטיבה את המוצר</button></li>
+        <li><button data-correct="true" data-feedback="נכון. אלה שתי לולאות הבחינה של Scrum: אחת על מה שנבנה, ואחת על איך עובדים.">הסקירה בוחנת את המוצר, והרטרוספקטיבה את התהליך</button></li>
+        <li><button data-feedback="לפי השקף יש שתי לולאות נפרדות, עם מטרות שונות.">אין הבדל, אלה שני שמות לאותה פגישה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">למה השקף אומר ש-Scrum "לא שלם בכוונה"?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="השקף לא מדבר על גרסה עתידית. החוסר הוא מכוון ונשאר.">כי עוד לא סיימו לכתוב אותו</button></li>
+        <li><button data-correct="true" data-feedback="נכון. Scrum מגדיר מעטפת ניהולית בלבד (תפקידים, אירועים, תוצרים), ולפי השקף צריך בתוך הספרינט פרקטיקות של XP או של Kanban.">כי הוא מגדיר רק מעטפת ניהולית ומשאיר את הפרקטיקות ההנדסיות לא מוגדרות</button></li>
+        <li><button data-feedback="Scrum מגדיר אירועים קבועים בזמן ותוצרים. מה שחסר בו הן הפרקטיקות ההנדסיות.">כי אין בו תפקידים מוגדרים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות מחלק עבודה כך: מתכנת אחד בונה את כל מסכי המערכת, שני את כל הלוגיקה ושלישי את כל מסד הנתונים. מה המסמכים היו מציעים במקום?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הגבלת עבודה בתהליך עוסקת בכמה משימות פתוחות במקביל, לא באופן שבו מחלקים פיצ'ר.">הגבלת עבודה בתהליך</button></li>
+        <li><button data-correct="true" data-feedback="נכון. חיתוך אנכי בונה כל פיצ'ר מקצה לקצה, דרך הממשק, הלוגיקה והנתונים, ולא חלוקה אופקית לפי שכבות טכניות.">חיתוך אנכי: כל סיפור משתמש עובר דרך כל השכבות</button></li>
+        <li><button data-feedback="ארכיטקטורה מראש במידה עוסקת בגבולות יציבים בתחילת הדרך. היא לא עונה על השאלה איך לחלק משימות.">ארכיטקטורה מראש במידה</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

@@ -11,6 +11,8 @@
               mustard = amber, rose = pink, plum = violet, teal = sky, slate = steel
      desc     one or two sentences   chips    short labels, e.g. lecturer and size
      soon     true = shown greyed out, not clickable yet
+   Semester fields: degree (optional; e.g. first or second degree: each degree gets its own area on the
+   home page, headed by a band), title, courses.
      chapters how many chapters the course has now (not the "soon" ones), so the card can show
               its own progress before the course was first opened; the checker keeps it honest
    ===================================================================== */
@@ -18,12 +20,9 @@ window.STUDY_HUB = {
   school: 'שנקר · הנדסת תוכנה',
   semesters: [
     {
+      degree: 'תואר ראשון בהנדסת תוכנה',
       title: 'שנה ג׳ · סמסטר א׳ · תשפ״ז',
       courses: [
-        { slug: 'knowledge-discovery', title: 'שיטות בגילוי ידע', titleEn: 'Methods of Knowledge Discovery',
-          mark: 'ג', color: 'dusty-blue', chapters: 30,
-          desc: 'תהליך ה-KDD, עצי החלטה, הערכת מודלים, אשכולות, ייצוג ידע, טקסט ותמונה, רשתות נוירונים, רשתות חברתיות, אבטחת סייבר וזיהוי חריגות.',
-          chips: ['ד״ר שולה שצמן', 'בהמשך הסמסטר: עוד 5 נושאים'] },
         { slug: 'system-programming', title: 'תכנות מערכות', titleEn: 'System Programming',
           mark: 'ת', color: 'clay', chapters: 17,
           desc: 'מערכת ההפעלה וה-kernel, מצבי המעבד, מהמחשב הריק עד מערכת מותקנת, מערכת הקבצים EXT4 וקריאות מערכת לעבודה עם קבצים.',
@@ -44,10 +43,24 @@ window.STUDY_HUB = {
           mark: 'ע', color: 'plum', chapters: 21,
           desc: 'מה זה ענן, מודלי שירות ומימוש, התשתית הגלובלית של AWS, רשתות בענן, אחסון ומחשוב, Linux, ומצגות הסטודנטים, עם מבחני תרגול בשלוש רמות קושי.',
           chips: ['עמית דונסקי', 'בהמשך הסמסטר: עוד 9 נושאים'] },
+        { slug: 'software-engineering', title: 'שיטות בהנדסת תוכנה', titleEn: 'Software Engineering Methods',
+          mark: 'ש', color: 'rose', chapters: 31,
+          desc: 'מחזור החיים של מערכת תוכנה דרך פרויקט צוות שמתקדם לאורך הסמסטר: תהליכי פיתוח, הטרום-דרישות, הנדסת דרישות ומסמך ה-SRS, וארכיטקטורה, עם המסמכים לדוגמה של המרצה.',
+          chips: ['ד״ר מיכל חלמיש, יצחק נודלר', 'בהמשך הסמסטר: עוד 6 נושאים'] },
         { slug: 'automata', title: 'מבוא לאוטומטים ושפות פורמליות', titleEn: 'Introduction to Automata and Formal Languages',
           mark: 'ט', color: 'slate', chapters: 5,
           desc: 'מילים ושפות, אוטומטים סופיים דטרמיניסטיים ולא דטרמיניסטיים, מזעור ולמת הניפוח. החומר נמצא באתר הקורס של המרצה, ומכאן יש קישור לכל יחידה.',
           chips: ['ד״ר דביר רוס', 'באתר המרצה'] }
+      ]
+    },
+    {
+      degree: 'תואר שני בהנדסת תוכנה',
+      title: 'סמסטר א׳ · תשפ״ז',
+      courses: [
+        { slug: 'knowledge-discovery', title: 'שיטות בגילוי ידע', titleEn: 'Methods of Knowledge Discovery',
+          mark: 'ג', color: 'dusty-blue', chapters: 30,
+          desc: 'תהליך ה-KDD, עצי החלטה, הערכת מודלים, אשכולות, ייצוג ידע, טקסט ותמונה, רשתות נוירונים, רשתות חברתיות, אבטחת סייבר וזיהוי חריגות.',
+          chips: ['ד״ר שולה שצמן', 'בהמשך הסמסטר: עוד 5 נושאים'] }
       ]
     }
     // {

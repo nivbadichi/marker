@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שלושת נושאי הפרויקט</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="15-project-options">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: שלושה נושאים, בחירה אחת</h2>
+    <p>
+      לפי הנספח לסילבוס, בשבוע השני של הסמסטר כל צוות בוחר נושא אחד מתוך שלושה נושאים שהמרצה מציע, ואין אפשרות לבחור נושא אחר.
+      כל אחד מהנושאים הוא דוגמה ל"מיני פרויקט גמר", ולכן הוא עובר את אותם שלבים שמתוארים בפרק <a href="14-final-project-sdlc.html">מחזור החיים של פרויקט גמר</a>.
+    </p>
+    <p>
+      לכל נושא יש מסמך קצר של המרצה, באנגלית, באותו מבנה של ארבעה חלקים. הפרק מציג את שלושת המסמכים זה לצד זה, באותו סדר ובאותה מידה של פירוט, כדי שהבחירה תיעשה מתוך מה שהמסמכים עצמם אומרים.
+    </p>
+    <aside class="callout callout-note">
+      <p>הפרק מציג את הנושאים כמשימה בלבד, כפי שהם כתובים במסמכים. אין בו רעיונות, דרישות, ארכיטקטורה, בחירת טכנולוגיות או המלצה על נושא מעבר למה שהמרצה כתב. כל הכלים והשיטות שמוזכרים כאן מופיעים במסמכים עצמם.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">syllabus-appendix.pdf</span>, עמ׳ 1</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. המבנה המשותף של שלושת המסמכים</h2>
+    <p>כל אחד משלושת המסמכים בנוי מאותם ארבעה חלקים:</p>
+    <table>
+      <thead><tr><th>חלק</th><th>שם החלק במסמך</th><th>מה הוא עונה</th></tr></thead>
+      <tbody>
+        <tr><td>א</td><td><span dir="ltr">A. Background and Academic/Industry Challenge</span></td><td>מה הבעיה או ההקשר, ולמה הנושא מעניין.</td></tr>
+        <tr><td>ב</td><td><span dir="ltr">B. Project Goals and Objectives</span></td><td>מה המערכת אמורה לכלול, ברשימה ממוספרת של רכיבים.</td></tr>
+        <tr><td>ג</td><td><span dir="ltr">C. Key Engineering and Technological Aspects</span></td><td>אילו נושאים הנדסיים הפרויקט מתרגל.</td></tr>
+        <tr><td>ד</td><td><span dir="ltr">D. Scope and Complexity</span></td><td>מה היקף העבודה ומה האתגרים העיקריים.</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>המבנה הזה הוא נקודת הפתיחה של שלב הטרום-דרישות: הוא מתאר בעיה ומטרות, ולא מכיל עדיין דרישות מפורטות. לכל היותר הוא מזכיר כיוון טכנולוגי, כמו מסמך הענן שמציין ארכיטקטורת מיקרו-שירותים או serverless. את אלה הצוות כותב בשלבים הבאים.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">project-option-game.pdf</span>, <span dir="ltr">project-option-healthcare.pdf</span>, <span dir="ltr">project-option-cloud.pdf</span>, עמ׳ 1–2 בכל אחד</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. נושא א׳: משחק אסטרטגיה עם בינה מלאכותית</h2>
+    <p>שם הנושא במסמך: <span dir="ltr">AI-Based Strategy Game with Reinforcement Learning and Pathfinding</span>.</p>
+    <table>
+      <thead><tr><th>חלק</th><th>מה המסמך אומר</th></tr></thead>
+      <tbody>
+        <tr><td>רקע</td><td>הנושא עוסק ביריב ממוחשב שלומד ומסתגל, ולא נשען רק על תסריטים מוגדרים מראש. המסמך מציע משחק אסטרטגיה קטן, בתורות או בזמן אמת, שמשלב למידת חיזוקים (<span dir="ltr">Reinforcement Learning</span>) עם מציאת מסלולים (<span dir="ltr">pathfinding</span>).</td></tr>
+        <tr><td>מטרות</td><td>
+          <ol>
+            <li>ליבת משחק: עולם, תנועה, משאבים וקרב פשוט.</li>
+            <li>מציאת מסלולים במפה דינמית: <span dir="ltr">A*</span> משופר (ואפשר גם <span dir="ltr">Jump Point Search</span>), או שיטה אחרת.</li>
+            <li>סוכן למידת חיזוקים, "באמצעות ספריות כמו" <span dir="ltr">Stable Baselines3</span>, ששולט ביחידת החלטה אסטרטגית מרכזית. המצב כולל משאבים ומיקומי יחידות, והפעולות הן למשל תקיפה, בנייה ונסיגה.</li>
+            <li>פונקציית תגמול שמעודדת אסטרטגיה ארוכת טווח, ואימון מול יריבים עם תסריט או מול הסוכן עצמו (<span dir="ltr">self-play</span>).</li>
+            <li>שילוב המודל במשחק, וממשק שמציג מדדי החלטה בזמן אמת (למשל <span dir="ltr">Q-values</span>).</li>
+          </ol>
+        </td></tr>
+        <tr><td>היבטים הנדסיים</td><td>בינה מלאכותית למשחקים (למידת חיזוקים ומציאת מסלולים); הפרדה בין לוגיקת המשחק לבין מודולי הבינה המלאכותית; אופטימיזציה של ביצועים באלגוריתמים קריטיים בזמן; עיצוב משחק שמתאים ללמידת מכונה.</td></tr>
+        <tr><td>היקף</td><td>שילוב של עומק תאורטי ועבודה מעשית. לפי המסמך, האתגרים העיקריים הם הגדרת סביבת הלמידה ואימון סוכן יציב, והנושא מתאים מאוד להדגמת כישורים בבינה מלאכותית ובפיתוח משחקים.</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">project-option-game.pdf</span>, עמ׳ 1–2</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. נושא ב׳: ניטור רפואי חכם בקצה הרשת</h2>
+    <p>שם הנושא במסמך: <span dir="ltr">Smart Healthcare Monitoring Platform Based on Edge Computing and Anomaly Detection</span>.</p>
+    <table>
+      <thead><tr><th>חלק</th><th>מה המסמך אומר</th></tr></thead>
+      <tbody>
+        <tr><td>רקע</td><td>הנושא עוסק בניטור מרחוק בעזרת התקנים רפואיים מחוברים (<span dir="ltr">IoMT</span>). האתגרים שהמסמך מונה הם כמות הנתונים, הרגישות שלהם וזיהוי בזמן אמת של אירועים מסכני חיים. לפי המסמך, שליחה של כל הנתונים הגולמיים לענן מעמיסה על הרשת ומעכבת את התגובה, ולכן הפרויקט מציע עיבוד בקצה הרשת (<span dir="ltr">Edge Computing</span>) יחד עם בינה מלאכותית קלה.</td></tr>
+        <tr><td>מטרות</td><td>
+          <ol>
+            <li>מודול להתקן קצה (למשל <span dir="ltr">Raspberry Pi</span>) עם חיישנים וירטואליים (דופק, לחץ דם, טמפרטורה) ועיבוד מקדים מקומי.</li>
+            <li>מודל קל לזיהוי חריגות בהתקן הקצה (למשל <span dir="ltr">One-Class SVM</span> או רשת נוירונים קטנה), לזיהוי ירידות בחמצן וקפיצות בדופק.</li>
+            <li>צד שרת בענן (למשל <span dir="ltr">AWS IoT Core</span>) לאירועים קריטיים, למגמות בסיס ולניתוח ארוך טווח.</li>
+            <li>אבטחה ופרטיות: <span dir="ltr">TLS/DTLS</span>, <span dir="ltr">HIPAA/GDPR</span>, הצפנה מקצה לקצה ושמירה מינימלית של נתונים.</li>
+          </ol>
+        </td></tr>
+        <tr><td>היבטים הנדסיים</td><td>תכנות משובץ תחת מגבלות; אופטימיזציה של למידת מכונה בהתקני קצה (<span dir="ltr">TinyML/Edge ML</span>); פרוטוקולי <span dir="ltr">IoT</span> כמו <span dir="ltr">MQTT</span>; ארכיטקטורה בזמן אמת ברמת אלפיות שנייה.</td></tr>
+        <tr><td>היקף</td><td>פרויקט רב-תחומי: חומרה ותוכנה, מדעי הנתונים ואבטחה ברמה רפואית. לפי המסמך הוא דורש עיבוד נתונים מבוזר, ארכיטקטורת <span dir="ltr">IoT</span> ופריסה של למידת מכונה בתנאים מוגבלים.</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">project-option-healthcare.pdf</span>, עמ׳ 1–2</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. נושא ג׳: זיהוי חולשות ואיומים באחסון ענן ציבורי</h2>
+    <p>שם הנושא במסמך: <span dir="ltr">Automated System for Detecting Configuration Weaknesses and Security Threats in Public Cloud Storage Services</span>.</p>
+    <table>
+      <thead><tr><th>חלק</th><th>מה המסמך אומר</th></tr></thead>
+      <tbody>
+        <tr><td>רקע</td><td>הנושא עוסק במעבר לאחסון בענן ציבורי (<span dir="ltr">AWS S3</span>, <span dir="ltr">Azure Blob</span>, <span dir="ltr">GCS</span>). המסמך מבחין בין שתי אחריויות: הספק מאבטח את התשתית הפיזית ("<span dir="ltr">Security of the Cloud</span>"), והלקוח מאבטח את הנתונים ואת התצורה ("<span dir="ltr">Security in the Cloud</span>"). לפי המסמך, תצורות שגויות הן מהגורמים הנפוצים ביותר לדליפות, למשל דליים (<span dir="ltr">buckets</span>) שהוגדרו בטעות כציבוריים. האתגר הוא כלי לניתוח סטטי ודינמי של תצורות, מדיניות הרשאות (<span dir="ltr">IAM</span>) ותעבורה, כדי לזהות באופן יזום ומתמשך חולשות, גישה חריגה וסימנים לתקיפה או לדליפה.</td></tr>
+        <tr><td>מטרות</td><td>
+          <ol>
+            <li>מנתח תצורה (<span dir="ltr">Configuration Analyzer</span>) דרך ממשק מאובטח (למשל של <span dir="ltr">AWS</span>), שבודק הרשאות, הצפנה, רישום, <span dir="ltr">ACLs</span> ומדיניות דליים מול <span dir="ltr">CIS Benchmarks</span> ונהלים מומלצים.</li>
+            <li>זיהוי חריגות והתנהגות (<span dir="ltr">Anomaly &amp; Behavior Detection</span>), בלמידת מכונה או בשיטות סטטיסטיות, על יומני גישה ו-<span dir="ltr">Flow Logs</span>, עם פרופיל בסיס של מי, מאיפה, מתי ובאיזו תדירות.</li>
+            <li>לוח בקרה והתראות: מצב האבטחה, דירוג חומרה, ציון אבטחה (<span dir="ltr">Security Score</span>) והתראות בזמן אמת.</li>
+            <li>מנוע תיקונים והמלצות: צעדים מדויקים, ואפשרות לתיקון חצי-אוטומטי.</li>
+          </ol>
+        </td></tr>
+        <tr><td>היבטים הנדסיים</td><td><span dir="ltr">Python</span> או <span dir="ltr">Go</span>; מיקרו-שירותים או <span dir="ltr">serverless</span>; למידת מכונה בלתי מפוקחת (למשל <span dir="ltr">Isolation Forest</span>, <span dir="ltr">One-Class SVM</span>); בדיקות אוטומטיות וסביבת ענן מבודדת לניסויים (<span dir="ltr">sandbox</span>).</td></tr>
+        <tr><td>היקף</td><td>לפי המסמך, הפרויקט כולל דרישות מפורטות, למידת מכונה, ארכיטקטורה מורכבת וממשק משתמש, ודורש כמה מאות שעות עבודה ושליטה טובה בתחום.</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">project-option-cloud.pdf</span>, עמ׳ 1–2</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. שלושת הנושאים זה לצד זה</h2>
+    <p>הטבלה מסכמת רק את מה שכל מסמך אומר על עצמו. היא לא מדרגת את הנושאים.</p>
+    <table>
+      <thead><tr><th></th><th>משחק אסטרטגיה</th><th>ניטור רפואי</th><th>אחסון ענן</th></tr></thead>
+      <tbody>
+        <tr><td>הבעיה ברקע</td><td>יריב ממוחשב שנשען רק על תסריטים קבועים</td><td>נתונים רבים ורגישים, ותגובה איטית כשהכול נשלח לענן</td><td>תצורות שגויות שגורמות לדליפות</td></tr>
+        <tr><td>מספר הרכיבים במטרות</td><td>5</td><td>4</td><td>4</td></tr>
+        <tr><td>האתגר שהמסמך מדגיש</td><td>הגדרת סביבת הלמידה ואימון סוכן יציב</td><td>שילוב חומרה ותוכנה, נתונים ואבטחה ברמה רפואית</td><td>דרישות מפורטות, ארכיטקטורה מורכבת, כמה מאות שעות</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-note">
+      <p>במסמכים, כלים מוצגים לרוב כדוגמה ("למשל", "כמו"), ולא כחובה. ההחלטה על טכנולוגיות שייכת לשלב הטרום-דרישות, שבו הצוות בוחן את הטכנולוגיות האפשריות (הפרק <a href="16-pre-requirements.html">שלב הטרום-דרישות</a>).</p>
+    </aside>
+    <p class="source-tag">מקור: שלושת מסמכי הנושאים, עמ׳ 1–2 בכל אחד</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. ומה זה אומר לפרויקט</h2>
+    <p>
+      <b>ומה זה אומר לפרויקט:</b> הבחירה בנושא היא נקודת ה"לידה" של המערכת בקורס, במקום הצעת המנחה בפרויקט גמר.
+      מכאן הצוות נכנס לשלב הטרום-דרישות, והמסמך המדורג הראשון הוא <span class="term" data-term="domain-survey-document">מסמך סקירת התחום, בחינת הטכנולוגיות וחלופות הפתרון</span> (10%), לפי הסילבוס.
+    </p>
+    <p>
+      מסמך הנושא נותן רקע ומטרות, אבל לא את הסקירה עצמה: הסקירה של התחום, הבחינה של הטכנולוגיות וההערכה של החלופות הן עבודה של הצוות, על הנושא שבחר.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">syllabus.pdf</span>, עמ׳ 2; <span dir="ltr">syllabus-appendix.pdf</span>, עמ׳ 1</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדיקה עצמית</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות מציע למרצה נושא רביעי משלו, שנראה לו מעניין יותר משלושת הנושאים. מה הנספח לסילבוס אומר על כך?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הנספח לא מתנה את הבחירה באישור. הוא קובע שהבחירה היא מתוך שלושת הנושאים בלבד.">אפשר, אם המרצה מאשר את ההצעה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי הנספח, כל צוות בוחר נושא אחד מתוך שלושה, ואין אפשרות לבחור נושא אחר. כל נושא הוא דוגמה למיני פרויקט גמר.">לא אפשרי: הבחירה היא מתוך שלושת הנושאים בלבד</button></li>
+        <li><button data-feedback="בפרויקט גמר יש הצעות מנחים, אבל בקורס הזה הנספח מגביל את הבחירה לשלושה נושאים.">אפשר, כי גם בפרויקט גמר הצוות מביא רעיון משלו</button></li>
+        <li><button data-feedback="אין בנספח אפשרות לשלב בין נושאים או לשנות אותם. הבחירה היא בנושא אחד מתוך השלושה.">אפשר, אם הנושא החדש משלב שניים מהנושאים הקיימים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">במסמך של נושא הענן, דלי אחסון הוגדר בטעות כציבורי ונתונים דלפו. לפי ההבחנה שבמסמך, על מי האחריות?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הספק אחראי לפי המסמך על התשתית הפיזית (Security of the Cloud). הגדרה של דלי היא תצורה, לא תשתית פיזית.">על ספק הענן, כי הדלי נמצא אצלו</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי המסמך, הלקוח אחראי על הנתונים ועל התצורה (Security in the Cloud), ותצורה שגויה, כמו דלי שהוגדר כציבורי, היא מהגורמים הנפוצים ביותר לדליפות.">על הלקוח, כי התצורה היא חלק מ-<span dir="ltr">Security in the Cloud</span></button></li>
+        <li><button data-feedback="המסמך מחלק את האחריות לשני תחומים נפרדים, תשתית ותצורה. הוא לא מתאר אחריות משותפת לכל אירוע.">על שניהם באופן שווה</button></li>
+        <li><button data-feedback="המסמך מציג תצורה שגויה כבעיה שיש לזהות ולתקן, לא כמצב שאין עליו אחריות.">על אף אחד, כי זו טעות טכנית</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">במסמך של נושא המשחק כתוב שסוכן למידת החיזוקים יפותח "באמצעות ספריות כמו <span dir="ltr">Stable Baselines3</span>". איך נכון לקרוא את הניסוח?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="המילה &quot;כמו&quot; מציגה את הספרייה כדוגמה. היא לא הופכת אותה לחובה.">חובה להשתמש בספרייה הזו, ורק בה</button></li>
+        <li><button data-feedback="המסמך לא אוסר על ספריות. להפך, הוא מציג פיתוח באמצעות ספרייה, ונותן דוגמה לאחת.">אסור להשתמש בספרייה מוכנה, והסוכן נכתב מאפס</button></li>
+        <li><button data-correct="true" data-feedback="נכון. &quot;ספריות כמו&quot; פירושו דוגמה. בחירת הכלי בפועל שייכת לשלב הטרום-דרישות, שבו בוחנים את הטכנולוגיות האפשריות.">הספרייה היא דוגמה, והבחירה בכלי נעשית בבחינת הטכנולוגיות</button></li>
+        <li><button data-feedback="המסמך מציג את הספרייה כחלק ממטרות הפרויקט, ולא כהערת שוליים. היא דוגמה לכלי, לא פרט חסר משמעות.">הספרייה לא קשורה למטרות הפרויקט</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לפי הרקע במסמך של נושא הניטור הרפואי, מה הבעיה בשליחה של כל הנתונים הגולמיים לענן?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="המסמך לא טוען שהענן לא יכול לאחסן את הנתונים. הוא מצביע על עומס ברשת ועל עיכוב בתגובה.">הענן לא יכול לאחסן כמות כזו של נתונים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי המסמך, שליחה של כל הנתונים הגולמיים לענן מעמיסה על הרשת ומעכבת את התגובה, ולכן הוא מציע עיבוד בקצה הרשת יחד עם בינה מלאכותית קלה.">היא מעמיסה על הרשת ומעכבת את התגובה לאירועים</button></li>
+        <li><button data-feedback="המסמך מזכיר את רגישות הנתונים כאתגר, אבל את הבעיה בשליחה של הכול לענן הוא מנמק בעומס ובעיכוב.">היא אסורה לפי חוק</button></li>
+        <li><button data-feedback="הרקע לא עוסק בעלות. הבעיה שהוא מתאר היא עומס על הרשת ותגובה מאוחרת.">היא יקרה מדי</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה מבדיל את היריב הממוחשב שמסמך המשחק מבקש מיריב ממוחשב רגיל?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="המסמך לא עוסק במהירות התגובה של היריב. הוא עוסק בשאלה אם היריב לומד או מבצע תסריט.">הוא מגיב מהר יותר</button></li>
+        <li><button data-feedback="ריבוי תסריטים הוא עדיין התנהגות שמוגדרת מראש. המסמך מבקש יריב שלא נשען רק עליה (התסריטים נשארים, למשל כיריבים באימון).">יש לו יותר תסריטים מוגדרים מראש</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי הרקע, המטרה היא יריב שלומד ומסתגל, ולא נשען רק על תסריטים מוגדרים מראש.">הוא לומד ומסתגל, ולא נשען רק על תסריטים מוגדרים מראש</button></li>
+        <li><button data-feedback="המסמך לא דורש שהיריב ינצח תמיד. הוא מתאר יריב שלומד, ופונקציית תגמול שמעודדת אסטרטגיה ארוכת טווח.">הוא מנצח תמיד</button></li>
+      </ul>
+    </div>
+
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מחזור החיים של מערכת: מהטרום-דרישות ועד הפרישה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="08-sdlc-phases">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: מלידת המערכת ועד המוות שלה</h2>
+    <p>
+      מערכת תוכנה גדולה מורכבת מכדי לבנות אותה במכה אחת. <span class="term" data-term="sdlc">מחזור החיים של מערכת תוכנה</span> (<span dir="ltr">SDLC, Software Development Life Cycle</span>) מפרק את המורכבות הכוללת לסדרה של שלבים מוגדרים (<span dir="ltr">Phases</span>).
+    </p>
+    <p>
+      מדריך הפרויקט של הקורס מסביר את השם: ה-SDLC הוא כלל הפעילויות של תכנון ופיתוח המערכת. הוא מתחיל בנקודה שאפשר לראות בה את "לידת המערכת", ומסתיים בנקודה שאפשר לראות בה את "המוות של המערכת".
+      בין שתי הנקודות האלה מתקיים מחזור החיים. מספר הפעילויות ואופיין תלויים במערכת, אבל יש מכנה משותף: החלוקה של הפעילויות לשלבים, ולכל שלב מאפיינים כלליים של מה שצריך לעשות בו.
+    </p>
+    <aside class="callout callout-key">
+      <p>הפרק הזה הוא המפה של הקורס: כל שלב שמופיע כאן מקבל בהמשך פרקים משלו, וכל מסמך שמוגש בקורס שייך לשלב מסוים. הטבלה בסוף הפרק מרכזת את זה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">sdlc.pdf</span>, עמ׳ 1; <span dir="ltr">project-guide.pdf</span>, עמ׳ 4–5</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. השלבים שהקורס מאמץ</h2>
+    <p>
+      לפי מדריך הפרויקט, הקורס מאמץ את החלוקה שהוצגה בהרצאה הראשונה: שלב הטרום-דרישות, שלב הדרישות, שלב ה-<span dir="ltr">HLD</span> ושלב ה-<span dir="ltr">LLD</span>, ואחריהם השלבים הבאים.
+      המדריך מעיר שזו לא בהכרח החלוקה היחידה בספרות, וגם לא בהכרח החלוקה שחברה מסוימת אימצה, אבל היא טובה מאוד להציג את נושאי הקורס.
+    </p>
+    <p>המסמך על מחזור החיים מפרט את השלבים כך:</p>
+    <table>
+      <thead><tr><th>שלב</th><th>השם במסמך</th><th>במשפט אחד</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>טרום-אפיון הדרישות (<span dir="ltr">Pre-Requirements</span>)</td><td>חוקרים את הבעיה, לא את המערכת</td></tr>
+        <tr><td>1</td><td>אפיון הדרישות (<span dir="ltr">Requirements Engineering</span>)</td><td>מגדירים מה המערכת צריכה לעשות</td></tr>
+        <tr><td>2א</td><td>תכנון ברמה הגבוהה (<span dir="ltr">HLD</span>)</td><td>מחלקים את המערכת לרכיבים ומגדירים איך הם מתקשרים</td></tr>
+        <tr><td>2ב</td><td>תכנון ברמה המפורטת (<span dir="ltr">LLD</span>)</td><td>מתכננים את הפנים של כל רכיב, עד רמת הקוד</td></tr>
+        <tr><td>3</td><td>המימוש והבנייה (<span dir="ltr">Construction &amp; Implementation</span>)</td><td>כותבים את הקוד</td></tr>
+        <tr><td>4</td><td>האימות, האבחון והבדיקות (<span dir="ltr">QA, Verification &amp; Validation</span>)</td><td>מוכיחים שהמערכת נכונה, ושהיא המערכת הנכונה</td></tr>
+        <tr><td>5</td><td>הפריסה, התזמור והתפעול (<span dir="ltr">Operations &amp; Deployment</span>)</td><td>מעבירים את המערכת לסביבת הייצור ומפעילים אותה</td></tr>
+        <tr><td>6</td><td>התחזוקה, האבולוציה וההוצאה משימוש (<span dir="ltr">Maintenance, Evolution &amp; Decommissioning</span>)</td><td>משנים את המערכת לאורך זמן, ובסוף מוציאים אותה משימוש</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-note">
+      <p>תרשים הזרימה בעמוד הראשון של המסמך מציג רק את שלבים 0 עד 4. שלבים 5 ו-6 מופיעים בהמשך המסמך, בטקסט.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">project-guide.pdf</span>, עמ׳ 6; <span dir="ltr">sdlc.pdf</span>, עמ׳ 1–9</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. שלב 0: טרום-אפיון הדרישות</h2>
+    <p>
+      שלב האפס לא עוסק בהגדרת המערכת, אלא בחקירה של <span class="term" data-term="problem-space">מרחב הבעיה</span> (<span dir="ltr">Problem Space</span>).
+      לפי המסמך, כשל קלאסי בהנדסת תוכנה נובע מקפיצה מוקדמת ל<span class="term" data-term="solution-space">מרחב הפתרון</span> (<span dir="ltr">Solution Space</span>) לפני שהבעיה המקורית הובנה עד הסוף.
+      השלב הזה הוא הבסיס שמבטיח היתכנות, רלוונטיות ומזעור של סיכונים רעיוניים.
+    </p>
+    <p>יש בו ארבעה חלקים: ניתוח מרחב הבעיה, ניתוח חלופות רעיוניות, חקירת פתרונות קיימים ומערכות מקבילות, וסקירת טכנולוגיות מאפשרות.</p>
+    <aside class="callout callout-note">
+      <p>כל ארבעת החלקים מוסברים בפירוט ב<a href="16-pre-requirements.html">פרק 16</a>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">sdlc.pdf</span>, עמ׳ 2–3</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. שלב 1: אפיון הדרישות</h2>
+    <p>
+      אחרי שמרחב הבעיה הובן, שלב 1 מגדיר באופן פורמלי ומחייב את מרחב הפתרון: <strong>מה</strong> המערכת צריכה לעשות ומהם הגבולות שלה,
+      בלי להתחייב לארכיטקטורה הפנימית או למבני הנתונים של המימוש.
+    </p>
+    <p>התרשים במסמך מציג את השלב כצינור של שלושה צעדים:</p>
+    <ol>
+      <li>זיהוי <span class="term" data-term="stakeholder">בעלי העניין</span> (<span dir="ltr">Stakeholder Identification</span>): משתמשי קצה, מנהלי מערכת, אנשי אבטחה.</li>
+      <li>דרישות פונקציונליות לפי נקודות המבט שלהם (<span dir="ltr">Viewpoints</span>): קלטים, לוגיקה ותגובות המערכת.</li>
+      <li>מאפייני איכות, כלומר <span class="term" data-term="nfr">דרישות לא פונקציונליות</span> (<span dir="ltr">NFRs</span>): זמן תגובה, קצב עיבוד, יכולת גדילה, אבטחה.</li>
+    </ol>
+    <p>
+      לפי המסמך, הדרישות הלא פונקציונליות לא מגדירות מה המערכת עושה, אלא איך היא פועלת תחת אילוצי המציאות. הן המניע המרכזי להחלטות הארכיטקטורה בשלב התכנון.
+    </p>
+    <aside class="callout callout-note">
+      <p>הדרישות ומסמך ה-SRS מקבלים יחידה שלמה, מ<a href="19-requirements-basics.html">פרק 19</a> עד <a href="24-deriving-requirements.html">פרק 24</a>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">sdlc.pdf</span>, עמ׳ 3–4</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. שלב 2: תכנון ברמה הגבוהה וברמה המפורטת</h2>
+    <p>
+      שלב התכנון מתרגם את מפרט הדרישות (<span dir="ltr">SRS</span>) לשרטוט הנדסי מפורט. כדי לשלוט בסיבוכיות, הוא מחולק לשתי רמות הפשטה:
+    </p>
+    <table>
+      <thead><tr><th></th><th><span class="term" data-term="hld">HLD</span> (<span dir="ltr">High-Level Design</span>)</th><th><span class="term" data-term="lld">LLD</span> (<span dir="ltr">Low-Level Design</span>)</th></tr></thead>
+      <tbody>
+        <tr><td>במה הוא עוסק</td><td>מבנה-העל של המערכת: החלוקה לרכיבים ואיך הם מתקשרים</td><td>הבנייה הפנימית של כל מודול שהוגדר ב-HLD, עד רמת כתיבת הקוד</td></tr>
+        <tr><td>דוגמאות מהמסמך</td><td>חלוקה לתתי-מערכות, גבולות אחריות, ממשקים (<span dir="ltr">APIs</span>), בחירת סגנון ארכיטקטוני</td><td>מבני נתונים, אלגוריתמים וסיבוכיות, מקביליות ודיאגרמות מצבים, ניתוח חלופות</td></tr>
+        <tr><td>המטרה בשקף</td><td>לכידות גבוהה וצימוד נמוך בין המודולים</td><td>לבחור את החלופה הטובה לכל מודול לפי ביצועים, קריאות ותחזוקתיות</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-warn">
+      <p>טעות במסמך: בעמוד של שלב התכנון מופיע שוב התרשים של צינור הדרישות (<span dir="ltr">REQUIREMENTS ENGINEERING PIPELINE</span>) מעמוד שלב 1. זה העתק של אותו תרשים, ולא תרשים של שלב התכנון. את התוכן של שלב 2 יש לקחת מהטקסט שבעמוד.</p>
+    </aside>
+    <aside class="callout callout-note">
+      <p>ה-HLD והארכיטקטורה מוסברים ביחידה שמתחילה ב<a href="25-architecture-basics.html">פרק 25</a>. ה-LLD יגיע בהמשך הקורס, לפי הסילבוס.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">sdlc.pdf</span>, עמ׳ 5–6</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. שלבים 3 ו-4: מימוש, ואז אימות ותיקוף</h2>
+    <p>
+      <strong>שלב 3</strong> מתרגם את ה-LLD לקוד מקור. לפי המסמך, השלב כולל הקפדה על תקני קידוד ותבניות עיצוב, ניתוח סטטי של הקוד,
+      בדיקות יחידה אוטומטיות שהמפתחים כותבים, וניהול תצורות (ניהול גרסאות ואסטרטגיות פיצול).
+    </p>
+    <p><strong>שלב 4</strong> מוכיח שהמערכת נכונה, בשני ממדים נפרדים:</p>
+    <table>
+      <thead><tr><th></th><th>השאלה</th><th>מול מה בודקים</th><th>לפי התרשים</th></tr></thead>
+      <tbody>
+        <tr><td><span class="term" data-term="verification">אימות</span> (<span dir="ltr">Verification</span>)</td><td><span dir="ltr">"Did we build the system right?"</span></td><td>מפרט התכנון והדרישות</td><td>בדיקות מערכת (<span dir="ltr">System Testing</span>)</td></tr>
+        <tr><td><span class="term" data-term="validation">תיקוף</span> (<span dir="ltr">Validation</span>)</td><td><span dir="ltr">"Did we build the right system?"</span></td><td>הבעיה האמיתית של המשתמש</td><td>בדיקות קבלה (<span dir="ltr">Acceptance Test</span>)</td></tr>
+      </tbody>
+    </table>
+    <p>סוגי הבדיקות שהמסמך מונה: אינטגרציה, קצה-לקצה, עומסים וביצועים, חדירות ואבטחה, וניתוח כיסוי קוד.</p>
+    <aside class="callout callout-key">
+      <p>מערכת יכולה לעבור את כל בדיקות האימות ועדיין להיכשל בתיקוף: היא בדיוק מה שהמפרט אמר, אבל המפרט לא תפס את הצורך האמיתי.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">sdlc.pdf</span>, עמ׳ 7–8</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. שלבים 5 ו-6: תפעול, תחזוקה ופרישה</h2>
+    <p>
+      <strong>שלב 5</strong> מעביר את תוצרי התוכנה (<span dir="ltr">Artifacts</span>) לסביבת הייצור (<span dir="ltr">Production</span>):
+      פריסה אוטומטית בצינורות <span dir="ltr">CI/CD</span>, אריזה בקונטיינרים ותזמור שלהם, וניטור בזמן אמת כדי לזהות תקלות לפני שהן פוגעות בזמינות.
+    </p>
+    <p>
+      <strong>שלב 6</strong> יוצא מההנחה שתוכנה היא לא מוצר סטטי אלא "אורגניזם חי" שמשתנה לאורך זמן. המסמך מונה ארבעה סוגי פעילות:
+    </p>
+    <table>
+      <thead><tr><th>הסוג</th><th>מה עושים</th></tr></thead>
+      <tbody>
+        <tr><td><span class="term" data-term="corrective-maintenance">תחזוקה מתקנת</span> (<span dir="ltr">Corrective</span>)</td><td>מתקנים באגים ופגמים שהתגלו בסביבת הייצור</td></tr>
+        <tr><td><span class="term" data-term="adaptive-maintenance">תחזוקה מסתגלת</span> (<span dir="ltr">Adaptive</span>)</td><td>מתאימים את התוכנה לשינויים בסביבת ההרצה, כמו שדרוג מערכת הפעלה, דרייברים או חומרה</td></tr>
+        <tr><td><span class="term" data-term="perfective-maintenance">תחזוקה משכללת</span> (<span dir="ltr">Perfective / Preventive</span>)</td><td>משכתבים קוד (<span dir="ltr">Refactoring</span>) כדי לטפל בחוב טכנולוגי (<span dir="ltr">Technical Debt</span>)</td></tr>
+        <tr><td><span class="term" data-term="decommissioning">הוצאה משימוש</span> (<span dir="ltr">Retirement / Decommissioning</span>)</td><td>מעבירים נתונים בצורה מבוקרת, מפסיקים שירותים ומשחררים משאבים בלי לפגוע במערכות שתלויות במערכת</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">sdlc.pdf</span>, עמ׳ 9</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. השלבים ומודלי מחזור החיים</h2>
+    <p>
+      המסמך מסביר שהחלוקה לשלבים לא מיושמת באותה צורה בכל ארגון. היא מתממשת דרך מודלים שונים של מחזור חיים:
+    </p>
+    <table>
+      <thead><tr><th>המודל</th><th>המאפיינים</th><th>יתרונות</th><th>חסרונות</th></tr></thead>
+      <tbody>
+        <tr><td>מפל המים</td><td>שלבים סדרתיים בכיוון אחד. כל שלב מתחיל רק אחרי סיום מוחלט ואישור פורמלי של הקודם</td><td>מבנה ברור, תיעוד מקיף, שליטה ניהולית חזקה</td><td>חוסר גמישות לשינויים, באגים וסיכונים מתגלים מאוחר מאוד, מניח ידע מושלם בהתחלה</td></tr>
+        <tr><td>הספירלי</td><td>מונחה סיכונים, משלב איטרציות של ניתוח, תכנון, אב טיפוס והערכה</td><td>ניהול סיכונים קפדני, מתאים למערכות קריטיות ומורכבות מאוד</td><td>יקר, מורכב לניהול, דורש מומחיות גבוהה בהערכת סיכונים</td></tr>
+        <tr><td>זריז (<span dir="ltr">Agile / Scrum / XP</span>)</td><td>מחזורי פיתוח קצרים ואיטרטיביים, ערך שמתווסף בהדרגה, משוב מתמיד מבעלי העניין</td><td>הסתגלות מהירה לשינויים, זמן הגעה לשוק קצר, סיכון מוצר נמוך יותר</td><td>סכנה לשחיקת הארכיטקטורה, דורש מעורבות רציפה של המשתמש</td></tr>
+        <tr><td><span dir="ltr">DevOps &amp; Continuous Delivery</span></td><td>הפיתוח והתפעול מאוחדים לצינור רציף אחד, עם אוטומציה מלאה של בדיקות ופריסה</td><td>פריסות מהירות (כמה פעמים ביום), יציבות גבוהה, משוב מיידי מסביבת הייצור</td><td>דורש השקעה גדולה בתשתית אוטומציה, ותרבות ארגונית מורכבת</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-note">
+      <p>המודלים האלה מורחבים בהמשך היחידה: מפל המים ומודל ה-V ב<a href="09-process-layers.html">פרק 9</a>, הגישה הזריזה ב<a href="10-agile.html">פרק 10</a>, DevOps ב<a href="11-devops-and-ai.html">פרק 11</a>, והבחירה ביניהם ב<a href="12-choosing-a-process.html">פרק 12</a>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">sdlc.pdf</span>, עמ׳ 11</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. ומה זה אומר לפרויקט</h2>
+    <p>
+      לפי נספח הסילבוס, הקורס מתמקד במחזור החיים, שהופך את הפיתוח מעבודה אקראית לעבודה הנדסית ושיטתית. לכל שלב יש תוצר עיקרי, ובחלק מהשלבים התוצר הוא מסמך.
+      הצוותים מבצעים חלק מהשלבים ומגישים מסמכים, וכל מסמך מקבל ציון. המימוש הוא רק אחד השלבים, ובמסגרת 14 השבועות מממשים רק חלק מהמערכת.
+    </p>
+    <p>
+      מדריך הפרויקט מתאר את אותו מבנה מצד הלמידה: בכל חלק של הקורס מתמקדים בשלב אחד, מציגים את הפעילויות החשובות בו ואת התוצרים שצריך להפיק בסופו, למשל מסמך <span dir="ltr">SRS</span>.
+    </p>
+    <aside class="callout callout-note">
+      <p>גם פרויקט הגמר במחלקה עובר מחזור חיים דומה מאוד, אבל לא זהה, עם תוצרים משלו כמו ה-<span dir="ltr">one pager</span> והצעת הפרויקט. הוא מתואר ב<a href="14-final-project-sdlc.html">פרק 14</a>. דרישות הקורס, המסמכים והציון מפורטים ב<a href="13-course-project-rules.html">פרק 13</a>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">syllabus-appendix.pdf</span>, עמ׳ 1; <span dir="ltr">project-guide.pdf</span>, עמ׳ 7, 9</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. הטבלה: כל שלב, מה קורה בו, מה יוצא ממנו, ואיזה מסמך מוגש</h2>
+    <p>
+      הטבלה מרכזת את מה שקבצי הקורס אומרים. עמודת המסמך המוגש מבוססת על רשימת המסמכים בסילבוס ובנספח שלו ועל לוח הזמנים בסילבוס.
+      איפה שהקבצים לא קושרים מסמך לשלב, הטבלה אומרת זאת במפורש.
+    </p>
+    <table>
+      <thead><tr><th>שלב</th><th>מה קורה בו</th><th>התוצר העיקרי</th><th>המסמך המוגש בקורס</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>0. טרום-דרישות</td>
+          <td>חקירת מרחב הבעיה: ניתוח התחום, חלופות רעיוניות, פתרונות קיימים, טכנולוגיות מאפשרות</td>
+          <td>הבנה מבוססת של הבעיה, של החלופות ושל הטכנולוגיות</td>
+          <td>סקירת התחום, בחינת הטכנולוגיות והערכת חלופות הפתרון. השם בסילבוס חופף לחלקים של שלב 0 במסמך מחזור החיים</td>
+        </tr>
+        <tr>
+          <td>1. דרישות</td>
+          <td>זיהוי בעלי העניין, דרישות פונקציונליות, דרישות לא פונקציונליות</td>
+          <td>מפרט הדרישות: מה המערכת עושה ומה הגבולות שלה</td>
+          <td><span dir="ltr">SRS</span> (מפגש 3 בסילבוס)</td>
+        </tr>
+        <tr>
+          <td>2א. <span dir="ltr">HLD</span></td>
+          <td>חלוקה לתתי-מערכות, גבולות, ממשקים, סגנון ארכיטקטוני</td>
+          <td>הארכיטקטורה של המערכת</td>
+          <td rowspan="2"><span dir="ltr">SDD</span>: בסילבוס מפגש 5 הוא <span dir="ltr">"SDD – Architecture + High-Level Design"</span>, ומפגשים 6–7 הם <span dir="ltr">"SDD – Low-Level Design"</span></td>
+        </tr>
+        <tr>
+          <td>2ב. <span dir="ltr">LLD</span></td>
+          <td>מבני נתונים, אלגוריתמים, מקביליות, ניתוח חלופות לכל מודול</td>
+          <td>תכנון מפורט של כל רכיב, מוכן לכתיבת קוד</td>
+        </tr>
+        <tr>
+          <td>3. מימוש</td>
+          <td>כתיבת קוד, ניתוח סטטי, בדיקות יחידה, ניהול תצורות</td>
+          <td>קוד מקור</td>
+          <td>אין מסמך נפרד. בסילבוס מפגשים 8–9 עוסקים בסוגיות מימוש, ולפי הנספח מממשים רק חלק מהמערכת</td>
+        </tr>
+        <tr>
+          <td>4. אימות ותיקוף</td>
+          <td>בדיקות אינטגרציה, קצה-לקצה, עומסים, אבטחה, כיסוי קוד</td>
+          <td>הוכחה שהמערכת נבנתה נכון, ושהיא המערכת הנכונה</td>
+          <td><span dir="ltr">Validation</span> (מפגש 10: תכנון; מפגשים 11–12: תוצאות ודיון)</td>
+        </tr>
+        <tr>
+          <td>5. פריסה ותפעול</td>
+          <td>פריסה לסביבת הייצור, קונטיינרים, ניטור</td>
+          <td>מערכת שרצה בסביבת הייצור</td>
+          <td>אין מסמך בקורס</td>
+        </tr>
+        <tr>
+          <td>6. תחזוקה ופרישה</td>
+          <td>תחזוקה מתקנת, מסתגלת ומשכללת, והוצאה משימוש</td>
+          <td>מערכת שממשיכה להתאים לאורך זמן, ובסוף יוצאת משימוש מסודר</td>
+          <td>אין מסמך בקורס</td>
+        </tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-warn">
+      <p>שני רכיבי ציון לא שייכים לשלב אחד בקבצים: ספר המערכת (<span dir="ltr">System Report</span>) והצגת הפרויקט. קבצי הקורס לא קושרים אותם לשלב מסוים, ולכן הטבלה לא משייכת אותם. לפי הנספח, בהצגה נשאלים על המערכת, על השלבים, על המסמכים ועל נושאי הקורס.</p>
+    </aside>
+    <aside class="callout callout-key">
+      <p>כל מסמך עונה על השאלה של השלב שלו: הסקירה על "מה הבעיה ומה האפשרויות", ה-SRS על "מה המערכת עושה", ה-SDD על "איך היא בנויה", וה-Validation על "האם היא באמת עובדת ופותרת את הבעיה".</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">sdlc.pdf</span>, עמ׳ 1–9; <span dir="ltr">syllabus.pdf</span>, עמ׳ 2–3; <span dir="ltr">syllabus-appendix.pdf</span>, עמ׳ 1–2</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. תרגיל: לאיזה שלב זה שייך?</h2>
+    <p>צוות שבונה מערכת לניהול ספרייה כתב את המשפטים הבאים. לאיזה שלב שייך כל משפט?</p>
+    <ol>
+      <li>"הספרנים מבזבזים שעה ביום על חיפוש ידני של ספרים שהוחזרו לסניף הלא נכון."</li>
+      <li>"המערכת תאפשר לקורא לבקש ספר מסניף אחר."</li>
+      <li>"החיפוש יחזיר תוצאות בתוך שנייה אחת גם כשמחוברים אלף משתמשים."</li>
+      <li>"המערכת תחולק לתת-מערכת קטלוג ולתת-מערכת השאלות, שמדברות דרך ממשק מוגדר."</li>
+      <li>"אינדקס הספרים יישמר בטבלת גיבוב."</li>
+      <li>"הספרנים בדקו את הגרסה ומצאו שהיא עושה בדיוק מה שהוגדר, אבל לא חוסכת להם את החיפוש הידני."</li>
+    </ol>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>משפט 1, שלב 0:</strong> זיהוי הכשלים במצב הקיים, כלומר נקודות הכאב. עוד אין כאן שום מערכת.</div>
+        <div class="reveal-step"><strong>משפט 2, שלב 1:</strong> דרישה פונקציונלית: מה המערכת עושה עבור בעל עניין (הקורא).</div>
+        <div class="reveal-step"><strong>משפט 3, שלב 1:</strong> דרישה לא פונקציונלית, ביצועים וגדילה. היא לא אומרת מה המערכת עושה, אלא איך היא פועלת תחת עומס. לפי המסמך, דרישות כאלה יניעו את החלטות הארכיטקטורה.</div>
+        <div class="reveal-step"><strong>משפט 4, שלב 2א (HLD):</strong> חלוקה לתתי-מערכות והגדרת ממשק ביניהן.</div>
+        <div class="reveal-step"><strong>משפט 5, שלב 2ב (LLD):</strong> בחירת מבנה נתונים בתוך מודול.</div>
+        <div class="reveal-step"><strong>משפט 6, שלב 4:</strong> האימות הצליח (המערכת תואמת את ההגדרה), אבל התיקוף נכשל (היא לא פותרת את הבעיה האמיתית מהמשפט הראשון).</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lesson-block">
+    <h2>12. בדיקה עצמית</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">בפגישה הראשונה על מערכת חדשה לניהול הזמנות במסעדה, מישהו מציע לבחור קודם מסד נתונים ושפת תכנות, ורק אחר כך להבין מה צריך. לפי מסמך מחזור החיים, מה הבעיה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="סקירת טכנולוגיות שייכת לשלב 0, אבל גם שם המטרה לא לבחור ספק, ובוודאי לא לפני שמבינים את הבעיה.">אין בעיה: בחירת טכנולוגיה היא חלק משלב 0</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי המסמך, כשל קלאסי הוא קפיצה מוקדמת למרחב הפתרון לפני שהבעיה הובנה. שלב 0 חוקר את מרחב הבעיה קודם.">זו קפיצה מוקדמת למרחב הפתרון, לפני שמרחב הבעיה הובן</button></li>
+        <li><button data-feedback="בחירת מסד נתונים היא לא החלטה של שלב הדרישות. שלב 1 מגדיר מה המערכת עושה, בלי להתחייב למבני הנתונים של המימוש.">הבחירה צריכה לקרות בשלב הדרישות, לא לפניו</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בסקירת הטכנולוגיות של שלב 0 למערכת הספרייה <span dir="ltr">LIBSYS</span>, הצוות משווה שלושה מוצרי מסד נתונים ובוחר אחד. לפי המסמך, מה מפספסים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="המסמך לא מבקש להשוות יותר מוצרים. הוא אומר שהמטרה בכלל לא לבחור ספק או מוצר.">שצריך להשוות לפחות חמישה מוצרים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי המסמך, מטרת הסקירה אינה לבחור ספק ספציפי, אלא לוודא שמרחב הפתרון נשען על טכנולוגיות יציבות שמאפשרות מימוש מעשי.">שמטרת הסקירה היא לוודא שהפתרון נשען על טכנולוגיות יציבות, לא לבחור ספק</button></li>
+        <li><button data-feedback="סקירת הטכנולוגיות היא חלק משלב 0 לפי המסמך, לא חלק משלב התכנון.">שסקירת טכנולוגיות שייכת לשלב התכנון ולא לשלב 0</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בתחנת מזג האוויר נדרש "זמינות של 99.999%". צוות התכנון שואל למה זה מעניין אותו, הרי זו "רק דרישה". מה התשובה לפי המסמך?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זו לא דרישה פונקציונלית: היא לא אומרת מה המערכת עושה, אלא איך היא פועלת תחת אילוצים.">זו דרישה פונקציונלית, ולכן היא מגדירה את המסכים</button></li>
+        <li><button data-feedback="לפי המסמך, דרישות כאלה רלוונטיות כבר בשלב התכנון, לא רק בתפעול.">היא לא מעניינת את התכנון, רק את צוות התפעול בשלב 5</button></li>
+        <li><button data-correct="true" data-feedback="נכון. זמינות היא מאפיין איכות, דרישה לא פונקציונלית. לפי המסמך, דרישות כאלה הן המניע המרכזי להחלטות הארכיטקטורה בשלב התכנון.">זו דרישה לא פונקציונלית, ודרישות כאלה הן המניע המרכזי להחלטות הארכיטקטורה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות מתלבט אם לשמור את רשימת המשימות הממתינות בתור רגיל או בעץ מאוזן, לפי זמני ריצה. באיזה שלב ההחלטה הזו נמצאת?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ה-HLD עוסק בחלוקה לתתי-מערכות ובממשקים ביניהן, לא במבנה הנתונים בתוך מודול.">שלב 2א, HLD</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בחירת מבני נתונים ואלגוריתמים לפי סיבוכיות, וניתוח חלופות בתוך מודול, הם בדיוק מה שהמסמך מייחס ל-LLD.">שלב 2ב, LLD</button></li>
+        <li><button data-feedback="במימוש כותבים את הקוד לפי ה-LLD. ההחלטה איזה מבנה נתונים לבחור קודמת לכתיבה.">שלב 3, מימוש</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מערכת ספרייה עברה את כל בדיקות המערכת, ובכל זאת הספרנים לא משתמשים בה, כי היא לא פותרת את מה שהטריד אותם. מה נכשל?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="האימות הצליח: המערכת עברה את בדיקות המערכת, כלומר היא תואמת את המפרט.">האימות (<span dir="ltr">Verification</span>)</button></li>
+        <li><button data-correct="true" data-feedback="נכון. התיקוף שואל &quot;Did we build the right system?&quot;, כלומר האם המערכת פותרת את הבעיה האמיתית של המשתמש. לפי התרשים, הוא נבדק בבדיקות קבלה.">התיקוף (<span dir="ltr">Validation</span>)</button></li>
+        <li><button data-feedback="ניתוח סטטי שייך לשלב המימוש ומחפש חולשות בקוד. הבעיה כאן היא שהמערכת לא פותרת את הצורך.">הניתוח הסטטי בשלב המימוש</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">יצרן מערכת ההפעלה הודיע שגרסה ישנה לא תיתמך יותר, ולכן הצוות מעדכן את המערכת כך שתרוץ על הגרסה החדשה. איזה סוג תחזוקה זה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="תחזוקה מתקנת מתקנת באג שהתגלה. כאן אין באג: הסביבה משתנה.">מתקנת</button></li>
+        <li><button data-correct="true" data-feedback="נכון. התאמת התוכנה לשינוי בסביבת ההרצה, כמו שדרוג מערכת הפעלה, היא תחזוקה מסתגלת.">מסתגלת</button></li>
+        <li><button data-feedback="תחזוקה משכללת משפרת את המבנה הפנימי, למשל בשכתוב קוד שמטפל בחוב טכנולוגי. כאן הסיבה היא שינוי בסביבה.">משכללת</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות בקורס סיים להגדיר את חלוקת המערכת לתתי-מערכות ואת הממשקים ביניהן. לאיזה מסמך מוגש העבודה הזו שייכת?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ה-SRS מגדיר מה המערכת עושה, בלי להתחייב לארכיטקטורה הפנימית. חלוקה לתתי-מערכות היא תכנון.">ל-<span dir="ltr">SRS</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. חלוקה לתתי-מערכות וממשקים היא HLD, ולפי הסילבוס ה-SDD מכסה את הארכיטקטורה ואת ה-HLD, ואחר כך גם את ה-LLD.">ל-<span dir="ltr">SDD</span></button></li>
+        <li><button data-feedback="מסמך ה-Validation עוסק בתכנון הבדיקות ובתוצאות שלהן, לא בחלוקת המערכת.">למסמך ה-<span dir="ltr">Validation</span></button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

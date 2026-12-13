@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>תבניות ארכיטקטורה: מאגר, שרת-לקוח, צינור ומסננים ואפיק אירועים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="27-patterns-distributed">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: איך החלקים חולקים נתונים ועבודה</h2>
+    <p>
+      ארבע התבניות בפרק הזה עונות על אותה שאלה בדרכים שונות: איך רכיבים של מערכת מעבירים נתונים ועבודה זה לזה.
+    </p>
+    <table>
+      <thead><tr><th>תבנית</th><th>הנתונים עוברים...</th></tr></thead>
+      <tbody>
+        <tr><td>מאגר (<span dir="ltr">Repository</span>)</td><td>דרך מקום מרכזי אחד שכל הרכיבים ניגשים אליו</td></tr>
+        <tr><td>שרת-לקוח (<span dir="ltr">Client-server</span>)</td><td>מלקוחות שמבקשים שירות אל שרתים שמספקים אותו, דרך רשת</td></tr>
+        <tr><td>צינור ומסננים (<span dir="ltr">Pipe and filter</span>)</td><td>בזרימה מרכיב לרכיב, וכל רכיב מבצע טרנספורמציה אחת</td></tr>
+        <tr><td>אפיק אירועים (<span dir="ltr">Event bus</span>)</td><td>כהודעות שמתפרסמות בערוצים, ומי שנרשם לערוץ מקבל אותן</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>אותו רכיב יכול לשבת בארכיטקטורות שונות. ההרצאה מראה את זה על מהדר (<span dir="ltr">compiler</span>): אותם רכיבים, פעם כצינור ומסננים ופעם סביב מאגר.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 28–41</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. מאגר: כולם עובדים מול מקום אחד</h2>
+    <p>תתי-מערכות צריכות להחליף נתונים. לפי ההרצאה יש לכך שתי דרכים:</p>
+    <ul>
+      <li>הנתונים המשותפים נשמרים בבסיס נתונים מרכזי או ב<b>מאגר</b> (<span dir="ltr">repository</span>), וכל תתי-המערכות יכולות לגשת אליו.</li>
+      <li>לכל תת-מערכת בסיס נתונים משלה, והיא מעבירה נתונים במפורש לתתי-מערכות אחרות.</li>
+    </ul>
+    <p>כשצריך לשתף כמויות גדולות של נתונים, מודל המאגר הוא הנפוץ ביותר, כי זה מנגנון יעיל לשיתוף נתונים.</p>
+    <table>
+      <tbody>
+        <tr><th>תיאור</th><td>כל הנתונים במערכת מנוהלים ב<span class="term" data-term="repository-pattern">מאגר</span> מרכזי שכל רכיבי המערכת יכולים לגשת אליו. הרכיבים לא פועלים זה מול זה ישירות, אלא רק דרך המאגר</td></tr>
+        <tr><th>דוגמה</th><td>סביבת פיתוח (<span dir="ltr">IDE</span>) שבה הרכיבים משתמשים במאגר של מידע על תכנון המערכת. כל כלי מייצר מידע, והמידע זמין לשימוש של הכלים האחרים</td></tr>
+        <tr><th>מתי משתמשים</th><td>כשהמערכת מייצרת כמויות גדולות של מידע שצריך לשמור לאורך זמן. אפשר גם במערכות מונחות נתונים, שבהן הכנסת נתון למאגר מפעילה פעולה או כלי</td></tr>
+        <tr><th>יתרונות</th><td>הרכיבים יכולים להיות עצמאיים, ולא צריכים לדעת על קיומם של רכיבים אחרים. שינוי שרכיב אחד עושה יכול לעבור לכל הרכיבים. אפשר לנהל את כל הנתונים באופן עקבי (למשל לגבות הכול באותו זמן), כי הכול במקום אחד</td></tr>
+        <tr><th>חסרונות</th><td>המאגר הוא <span class="term" data-term="single-point-of-failure">נקודת כשל יחידה</span> (<span dir="ltr">single point of failure</span>), ולכן בעיה בו משפיעה על כל המערכת. ייתכן חוסר יעילות כשכל התקשורת עוברת דרך המאגר. קשה לפזר את המאגר על כמה מחשבים</td></tr>
+      </tbody>
+    </table>
+    <p>בתרשים ה-<span dir="ltr">IDE</span> שבהרצאה, במרכז נמצא <span dir="ltr">Project repository</span>, וסביבו שבעה כלים שכל אחד מחובר רק אליו: <span dir="ltr">UML editors</span>, <span dir="ltr">Code generators</span>, <span dir="ltr">Java editor</span>, <span dir="ltr">Python editor</span>, <span dir="ltr">Design translator</span>, <span dir="ltr">Design analyzer</span> ו-<span dir="ltr">Report generator</span>. אין קו אחד בין שני כלים.</p>
+    <aside class="callout callout-warn">
+      <p>בשורת הדוגמה בטבלה כתוב "<span dir="ltr">Figure 6.9</span>". אין בהרצאה איור במספר הזה; הכוונה היא לתרשים ה-<span dir="ltr">IDE</span> בשקף שאחרי הטבלה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 28–30</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. שרת-לקוח: שירותים על פני רשת</h2>
+    <p>לפי ההרצאה, ארכיטקטורת <span class="term" data-term="client-server-pattern">שרת-לקוח</span> (<span dir="ltr">Client-server</span>) היא מודל של מערכת מבוזרת, שמראה איך הנתונים והעיבוד מפוזרים על פני מגוון רכיבים. אפשר לממש אותה גם על מחשב יחיד. היא מורכבת משלושה חלקים:</p>
+    <ul>
+      <li>קבוצה של שרתים עצמאיים שמספקים שירותים מסוימים, כמו הדפסה וניהול נתונים.</li>
+      <li>קבוצה של לקוחות שקוראים לשירותים האלה.</li>
+      <li>רשת שמאפשרת ללקוחות לגשת לשרתים.</li>
+    </ul>
+    <table>
+      <tbody>
+        <tr><th>תיאור</th><td>הפונקציונליות של המערכת מאורגנת כשירותים, וכל שירות ניתן משרת נפרד. הלקוחות הם המשתמשים בשירותים, וניגשים לשרתים כדי להשתמש בהם</td></tr>
+        <tr><th>דוגמה</th><td>ספריית סרטים ווידאו מאורגנת כמערכת שרת-לקוח</td></tr>
+        <tr><th>מתי משתמשים</th><td>כשצריך לגשת לנתונים בבסיס נתונים משותף ממגוון מקומות. מאחר שאפשר לשכפל שרתים, גם כשהעומס על המערכת משתנה</td></tr>
+        <tr><th>יתרונות</th><td>היתרון העיקרי: אפשר לפזר את השרתים על פני רשת. פונקציונליות כללית (למשל שירות הדפסה) יכולה להיות זמינה לכל הלקוחות, ולא צריך לממש אותה בכל שירות</td></tr>
+        <tr><th>חסרונות</th><td>כל שירות הוא נקודת כשל יחידה, ולכן חשוף למתקפות מניעת שירות (<span dir="ltr">denial of service</span>) או לנפילת שרת. הביצועים לא צפויים, כי הם תלויים גם ברשת. ייתכנו בעיות ניהול אם השרתים שייכים לארגונים שונים</td></tr>
+      </tbody>
+    </table>
+    <p>בתרשים ספריית הסרטים ארבעה לקוחות (<span dir="ltr">Client 1–4</span>) מחוברים לאינטרנט, ומהצד השני ארבעה שרתים, לכל אחד המידע שלו: <span dir="ltr">Catalog server</span> עם קטלוג הספרייה, <span dir="ltr">Video server</span> עם מאגר הסרטים, <span dir="ltr">Picture server</span> עם מאגר התמונות, ו-<span dir="ltr">Web server</span> עם מידע על הסרטים והתמונות.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 31–33</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. צינור ומסננים: הנתונים זורמים בשלבים</h2>
+    <p>
+      ב<span class="term" data-term="pipe-and-filter">צינור ומסננים</span> (<span dir="ltr">Pipe and filter</span>), טרנספורמציות פונקציונליות מעבדות את הקלט שלהן ומפיקות פלט. ההרצאה משווה את זה ל-<span dir="ltr">UNIX shell</span>.
+      יש לגישה הזו גרסאות נפוצות רבות. כשהטרנספורמציות רצות אחת אחרי השנייה, זה מודל <b>אצווה סדרתי</b> (<span dir="ltr">batch sequential</span>), שבו משתמשים הרבה במערכות לעיבוד נתונים. לפי ההרצאה, הגישה <b>לא ממש מתאימה למערכות אינטראקטיביות</b>.
+    </p>
+    <table>
+      <tbody>
+        <tr><th>תיאור</th><td>עיבוד הנתונים מאורגן כך שכל רכיב עיבוד (מסנן, <span dir="ltr">filter</span>) הוא נפרד ומבצע סוג אחד של טרנספורמציה. הנתונים זורמים, כמו בצינור, מרכיב לרכיב</td></tr>
+        <tr><th>דוגמה</th><td>מערכת לעיבוד חשבוניות</td></tr>
+        <tr><th>מתי משתמשים</th><td>נפוץ ביישומי עיבוד נתונים (באצוות ובטרנזקציות), שבהם הקלט מעובד בשלבים נפרדים כדי להפיק פלטים קשורים</td></tr>
+        <tr><th>יתרונות</th><td>קל להבין, ותומך בשימוש חוזר בטרנספורמציות. סגנון זרימת העבודה מתאים למבנה של תהליכים עסקיים רבים. קל להרחיב על ידי הוספת טרנספורמציות. אפשר לממש כמערכת סדרתית או מקבילית</td></tr>
+        <tr><th>חסרונות</th><td>צריך להסכים על פורמט להעברת הנתונים בין הטרנספורמציות. כל טרנספורמציה צריכה לפענח את הקלט שלה ולהמיר את הפלט שלה לפורמט המוסכם, וזה מוסיף תקורה. ייתכן שאי אפשר להשתמש שוב בטרנספורמציות שעובדות עם מבני נתונים לא תואמים</td></tr>
+      </tbody>
+    </table>
+    <h3>דוגמת החשבוניות</h3>
+    <ol>
+      <li><span dir="ltr">Read issued invoices</span>: קריאת החשבוניות שהוצאו (מקבל קלט מ-<span dir="ltr">Invoices</span>).</li>
+      <li><span dir="ltr">Identify payments</span>: זיהוי התשלומים (מקבל קלט מ-<span dir="ltr">Payments</span>).</li>
+      <li>כאן הזרימה מתפצלת לשני ענפים:
+        <ul>
+          <li><span dir="ltr">Issue receipts</span>, שמפיק <span dir="ltr">Receipts</span>.</li>
+          <li><span dir="ltr">Find payments due</span>, ואחריו <span dir="ltr">Issue payment reminder</span>, שמפיק <span dir="ltr">Reminders</span>.</li>
+        </ul>
+      </li>
+    </ol>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 34–36</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. אותו מהדר, שתי ארכיטקטורות</h2>
+    <p>ההרצאה מונה את רכיבי המהדר:</p>
+    <table>
+      <thead><tr><th>רכיב</th><th>תפקיד</th></tr></thead>
+      <tbody>
+        <tr><td>מנתח לקסיקלי (<span dir="ltr">lexical analyzer</span>)</td><td>לוקח את אסימוני השפה (<span dir="ltr">tokens</span>) וממיר אותם לייצוג פנימי</td></tr>
+        <tr><td>טבלת סמלים (<span dir="ltr">symbol table</span>)</td><td>מחזיקה מידע על שמות הישויות (משתנים, שמות מחלקות, שמות אובייקטים וכו׳) שבטקסט המתורגם</td></tr>
+        <tr><td>מנתח תחביר (<span dir="ltr">syntax analyzer</span>)</td><td>בודק את התחביר של השפה המתורגמת</td></tr>
+        <tr><td>עץ תחביר (<span dir="ltr">syntax tree</span>)</td><td>מבנה פנימי שמייצג את התוכנית שמהודרת</td></tr>
+        <tr><td>מנתח סמנטי (<span dir="ltr">semantic analyzer</span>)</td><td>משתמש במידע מעץ התחביר ומטבלת הסמלים כדי לבדוק את הנכונות הסמנטית של הטקסט</td></tr>
+        <tr><td>מחולל קוד (<span dir="ltr">code generator</span>)</td><td>"הולך" על עץ התחביר ומייצר קוד של מכונה מופשטת</td></tr>
+      </tbody>
+    </table>
+    <table>
+      <thead><tr><th></th><th>מהדר כצינור ומסננים</th><th>מאגר למערכת עיבוד שפה</th></tr></thead>
+      <tbody>
+        <tr><td>המבנה</td><td>שרשרת: <span dir="ltr">Lexical analysis → Syntactic analysis → Semantic analysis → Code generation</span>. כל שלב מחובר גם ל-<span dir="ltr">Symbol table / Syntax tree</span></td><td>במרכז מאגר עם <span dir="ltr">Abstract syntax tree</span>, <span dir="ltr">Grammar definition</span>, <span dir="ltr">Symbol table</span> ו-<span dir="ltr">Output definition</span>. סביבו: שלושת המנתחים, <span dir="ltr">Pretty-printer</span>, <span dir="ltr">Editor</span>, <span dir="ltr">Optimizer</span> ו-<span dir="ltr">Code generator</span></td></tr>
+        <tr><td>מי מפעיל מה</td><td>הסדר קבוע: כל שלב מעביר את התוצאה לשלב הבא</td><td>אין סדר בתרשים: כל כלי עובד מול המאגר</td></tr>
+      </tbody>
+    </table>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">למה בגרסת המאגר יש כלים שאין בצינור?</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>מה ההבדל בתרשימים:</strong> בגרסת המאגר מופיעים גם עורך (<span dir="ltr">Editor</span>), מעצב קוד (<span dir="ltr">Pretty-printer</span>) ומייעל (<span dir="ltr">Optimizer</span>).</div>
+        <div class="reveal-step"><strong>מה הטבלאות אומרות:</strong> במאגר הרכיבים לא צריכים לדעת זה על זה, ומה שרכיב אחד משנה זמין לכל השאר. לכן אפשר לחבר עוד כלי שקורא את עץ התחביר וכותב אליו, בלי לשנות את הכלים האחרים.</div>
+        <div class="reveal-step"><strong>ובצינור:</strong> כל מסנן מקבל קלט מהקודם ומעביר לבא, בפורמט מוסכם. זה מתאים לעיבוד בשלבים קבועים, כמו הידור של קובץ. עורך שהמשתמש עובד בו הוא כלי אינטראקטיבי, וההרצאה אומרת שצינור ומסננים לא ממש מתאים למערכות כאלה.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 29, 34–35, 37–40</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. אפיק אירועים: מפרסמים ומאזינים</h2>
+    <p>תבנית <span class="term" data-term="event-bus">אפיק האירועים</span> (<span dir="ltr">Event-bus pattern</span>) עוסקת בעיקר באירועים, ויש לה ארבעה רכיבים עיקריים: מקור אירועים (<span dir="ltr">event source</span>), מאזין (<span dir="ltr">event listener</span>), ערוץ (<span dir="ltr">channel</span>) והאפיק עצמו (<span dir="ltr">event bus</span>).</p>
+    <ul>
+      <li>המקורות מפרסמים הודעות לערוצים מסוימים על האפיק.</li>
+      <li>המאזינים נרשמים לערוצים מסוימים.</li>
+      <li>המאזינים מקבלים הודעה על כל הודעה שמתפרסמת בערוץ שנרשמו אליו קודם.</li>
+    </ul>
+    <p>בתרשים, מפרסם (<span dir="ltr">Publisher</span>) שולח אירוע לאפיק בקריאה <span dir="ltr">post()</span>, והאפיק מעביר אותו לשני מנויים (<span dir="ltr">Subscriber</span>), שכל אחד מקבל אותו ב-<span dir="ltr">onEvent()</span>. תחומי השימוש שההרצאה מונה: פיתוח לאנדרואיד ושירותי התראות.</p>
+    <aside class="callout callout-note">
+      <p>להבדיל משאר התבניות, ההרצאה לא נותנת לאפיק האירועים טבלת יתרונות וחסרונות. מה שמתואר כאן הוא כל מה שהשקף אומר.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 41</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. איזו תבנית מתאימה?</h2>
+    <p>השורה "מתי משתמשים" בכל טבלה היא הכלי לבחירה. התרגול הבא מציג מקרים מההרצאה ומקרים חדשים, ובוחן את כל שבע התבניות של שני הפרקים.</p>
+    <figure class="viz-wrap">
+      <div class="viz" data-viz="27-pattern-match"></div>
+      <figcaption>קראו כל מקרה ובחרו תבנית. תשובה שגויה מראה מתי התבנית שנבחרה כן מתאימה.</figcaption>
+    </figure>
+    <table>
+      <thead><tr><th>תבנית</th><th>מתי משתמשים</th><th>החיסרון המרכזי</th></tr></thead>
+      <tbody>
+        <tr><td>מאגר</td><td>הרבה מידע שנשמר לאורך זמן; מערכת מונחית נתונים</td><td>נקודת כשל יחידה; קשה לפזר</td></tr>
+        <tr><td>שרת-לקוח</td><td>נתונים משותפים ממקומות רבים; עומס משתנה</td><td>כל שירות הוא נקודת כשל; ביצועים תלויים ברשת</td></tr>
+        <tr><td>צינור ומסננים</td><td>עיבוד נתונים בשלבים נפרדים</td><td>פורמט מוסכם ותקורה של המרות; לא מתאים לאינטראקטיביות</td></tr>
+        <tr><td>אפיק אירועים</td><td>פיתוח לאנדרואיד, שירותי התראות</td><td>(ההרצאה לא מונה)</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 16, 19–20, 24, 29, 32, 34–35, 41</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. ומה זה אומר לפרויקט</h2>
+    <p>
+      <b>ומה זה אומר לפרויקט:</b> לפי מסמך ה-<span dir="ltr">SDLC</span> של הקורס, חלק הארכיטקטורה ב-<span dir="ltr">SDD</span> (<b>10%</b> מהציון) מגדיר את <b>ממשקי הגומלין</b> (<span dir="ltr">Coupling &amp; Interfaces</span>) בין תתי-המערכות ובוחר <b>סגנון ארכיטקטוני</b> שקובע איך הנתונים זורמים ואיך השליטה מתנהלת.
+      התבניות בפרק הזה הן בדיוק תשובות שונות לשאלה הזו: דרך מאגר, דרך שירותים ברשת, בזרימה של שלבים, או בהודעות על אפיק.
+    </p>
+    <p>במסמך צריך לבחור ולנמק לפי המערכת שהצוות מתכנן. הפרק לא מציע איזו תבנית מתאימה לאף אחד מנושאי הפרויקט.</p>
+    <p class="source-tag">מקור: <span dir="ltr">sdlc.pdf</span>, עמ׳ 5–6; <span dir="ltr">syllabus.pdf</span>, עמ׳ 2</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">ב-<span dir="ltr">IDE</span> שבנוי סביב מאגר, הדיסק של המאגר נפגע והמאגר לא זמין. מה קורה לשבעת הכלים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הכלים לא מדברים זה עם זה ישירות. הם עובדים רק דרך המאגר, ולכן אין להם דרך להחליף מידע בלעדיו.">הם ממשיכים לעבוד ומעבירים מידע ישירות זה לזה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. המאגר הוא נקודת כשל יחידה: הרכיבים פועלים רק דרכו, ולכן בעיה במאגר משפיעה על כל המערכת. זה החיסרון הראשון בטבלת התבנית.">כל המערכת נפגעת, כי המאגר הוא נקודת כשל יחידה וכל הכלים עובדים רק דרכו</button></li>
+        <li><button data-feedback="אין כאן שרת שאפשר לשכפל. שכפול שרתים הוא חלק מהשורה &quot;מתי משתמשים&quot; של שרת-לקוח, ובמאגר ההרצאה דווקא מציינת שקשה לפזר אותו על כמה מחשבים.">רק כלי אחד נפגע, כי המאגר משוכפל אוטומטית</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות בונה צינור לעיבוד קבצי מדידות: שלב ניקוי, שלב חישוב ממוצעים ושלב הפקת דוח. כל שלב נכתב בידי מתכנת אחר. מה הצוות חייב לסכם לפני שמתחילים?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. לפי החסרונות של צינור ומסננים, צריך להסכים על פורמט להעברת הנתונים בין הטרנספורמציות, וכל שלב מפענח את הקלט וממיר את הפלט לפורמט הזה.">את פורמט הנתונים שעובר בין השלבים</button></li>
+        <li><button data-feedback="בצינור ומסננים אין מאגר מרכזי: הנתונים זורמים משלב לשלב.">את המבנה של המאגר המרכזי שכל השלבים כותבים אליו</button></li>
+        <li><button data-feedback="ערוצים ומנויים שייכים לאפיק אירועים. בצינור כל שלב מעביר את הפלט לשלב הבא.">לאילו ערוצים כל שלב יירשם</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מישהו מציע לבנות מערכת צ׳אט בזמן אמת, שבה המשתמשים מקלידים ורואים תשובות מיד, כצינור ומסננים. מה הבעיה לפי ההרצאה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההרצאה לא אומרת שצינור ומסננים איטי באופן כללי. היא מציינת תקורה של המרות, אבל הבעיה המרכזית כאן אחרת.">צינור ומסננים תמיד איטי מדי</button></li>
+        <li><button data-feedback="אפשר לממש צינור כמערכת מקבילית; זה דווקא אחד היתרונות בטבלה.">צינור ומסננים לא יכול לרוץ במקביל</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ההרצאה אומרת במפורש שהגישה לא ממש מתאימה למערכות אינטראקטיביות. היא מתאימה לעיבוד נתונים בשלבים נפרדים, באצוות או בטרנזקציות.">התבנית לא ממש מתאימה למערכות אינטראקטיביות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בספריית הסרטים, שרת התמונות שייך לחברת צילום חיצונית, ושרת הווידאו לספרייה עצמה. איזה חיסרון של שרת-לקוח צפוי להופיע כאן?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. לפי הטבלה, ייתכנו בעיות ניהול כשהשרתים שייכים לארגונים שונים. גם הנקודה שכל שירות הוא נקודת כשל עדיין נכונה, אבל המצב שמתואר כאן מכוון לבעיית הניהול.">בעיות ניהול, כי השרתים שייכים לארגונים שונים</button></li>
+        <li><button data-feedback="פורמט מוסכם בין שלבים הוא חיסרון של צינור ומסננים, לא של שרת-לקוח.">הצורך בפורמט מוסכם בין השלבים</button></li>
+        <li><button data-feedback="בשרת-לקוח אין מאגר שכל הרכיבים עוברים דרכו. כל שרת מחזיק את המידע שלו.">חוסר יעילות כי כל התקשורת עוברת דרך מאגר אחד</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">באפליקציה בנויה על אפיק אירועים, רכיב חדש שמציג סטטיסטיקות נרשם לערוץ "רכישות". רכישה מתבצעת. מי צריך להשתנות כדי שהרכיב החדש יקבל את ההודעה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="המקור מפרסם לערוץ ולא שולח לכל מאזין בנפרד, ולכן הוא לא צריך להכיר את המאזין החדש.">המקור שמפרסם את הרכישה, שצריך להוסיף את הרכיב החדש לרשימת הנמענים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. המקורות מפרסמים הודעות לערוצים, והמאזינים מקבלים הודעה על כל מה שמתפרסם בערוץ שנרשמו אליו. הרישום של הרכיב החדש מספיק.">אף אחד: הרכיב נרשם לערוץ, וכל הודעה שמתפרסמת בו מגיעה אליו</button></li>
+        <li><button data-feedback="רכיבים באפיק אירועים לא מתקשרים ישירות. הם מתקשרים דרך ערוצים על האפיק.">כל שאר המאזינים, שצריכים להעביר לו את ההודעה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות מהדר רוצה להוסיף כלי שמסמן שגיאות בזמן שהמתכנת מקליד, ומשתמש בעץ התחביר ובטבלת הסמלים. באיזו משתי הגרסאות של המהדר מההרצאה קל יותר להוסיף אותו, ולמה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="בצינור כל שלב מקבל קלט מהקודם בסדר קבוע. כלי שעובד בזמן הקלדה לא נכנס לשרשרת הזו, והגישה לא מתאימה למערכות אינטראקטיביות.">בצינור ומסננים, כי מוסיפים עוד מסנן בסוף השרשרת</button></li>
+        <li><button data-correct="true" data-feedback="נכון. במאגר הרכיבים עצמאיים ולא צריכים לדעת זה על זה, וכל המידע (עץ התחביר, טבלת הסמלים) נמצא במקום אחד. בגרסת המאגר כבר יש כלים אינטראקטיביים כמו עורך.">בגרסת המאגר, כי הכלי ניגש לעץ ולטבלה במאגר בלי שהכלים האחרים יכירו אותו</button></li>
+        <li><button data-feedback="ההבדל בין הגרסאות הוא בדיוק באופן שבו רכיבים חולקים מידע, וזה קובע כמה קל להוסיף כלי חדש.">אין הבדל, כי אותם רכיבים קיימים בשתי הגרסאות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">במערכת רישום לקורסים, סטודנטים מכמה קמפוסים ניגשים לאותו בסיס נתונים, ובתחילת סמסטר העומס קופץ פי עשרה. מה מבין אלה מתאים לשורה "מתי משתמשים" של שרת-לקוח?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="מה שמתואר כאן הוא לא כמות מידע שנשמרת לאורך זמן, אלא גישה ממקומות רבים ועומס משתנה.">שום דבר, זה מקרה קלאסי של מאגר כי יש בסיס נתונים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הטבלה אומרת: משתמשים בשרת-לקוח כשצריך לגשת לנתונים בבסיס נתונים משותף ממגוון מקומות, ומאחר שאפשר לשכפל שרתים, גם כשהעומס משתנה. שני התנאים מתקיימים.">גם הגישה ממקומות שונים לנתונים משותפים וגם העומס המשתנה, כי אפשר לשכפל שרתים</button></li>
+        <li><button data-feedback="רק חצי מהתמונה. העומס המשתנה הוא גם שורה בטבלה, כי אפשר לשכפל שרתים.">רק הגישה ממקומות שונים; העומס לא רלוונטי לבחירה</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+<script src="../viz/27-pattern-match.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מה זו הנדסת תוכנה ולמה צריך אותה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="01-what-is-se">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: מבנה שגדל בלי תכנון מול מבנה שתוכנן</h2>
+    <p>
+      ההרצאה הראשונה פותחת בתמונה של שני מקומות מגורים. בצד אחד, בתים שנבנו אחד על השני בלי תוכנית כוללת, צפופים ומטלאים.
+      בצד השני, בניין גדול שתוכנן מראש: קומות אחידות, חזית מסודרת, גינה. הכיתוב בשקף אומר שהתמונה הראשונה היא הדרך שבה רוב הסטודנטים מתכנתים לפני הקורס,
+      והשנייה היא הדרך שבה מתכנתים בסוף הקורס.
+    </p>
+    <p>
+      שני המבנים עומדים, ובשניהם גרים אנשים. ההבדל הוא מה קורה כשהמבנה גדל, כשצריך לתקן אותו, וכשהרבה אנשים בונים אותו יחד.
+      זה בדיוק התחום של <span class="term" data-term="software-engineering">הנדסת תוכנה</span>, והפרק מסביר מה היא, מאיפה היא באה ולמה צריך אותה.
+    </p>
+    <aside class="callout callout-key">
+      <p>הנדסת תוכנה לא עוסקת בשאלה אם הקוד רץ, אלא בשאלה איך בונים מערכת גדולה, שעובדים עליה כמה אנשים ומשתמשים בה הרבה אנשים, כך שתהיה איכותית ואפשר יהיה לשלוט בה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01-introduction.pdf</span>, עמ׳ 10</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. מה זו תוכנה: גנרית או בהזמנה</h2>
+    <p>
+      לפי ההרצאה, <span class="term" data-term="software">תוכנה</span> היא תוכניות מחשב <em>והתיעוד שנלווה אליהן</em>
+      (<span dir="ltr">Computer programs and associated documentation</span>). התיעוד הוא חלק מההגדרה, לא תוספת.
+    </p>
+    <p>מוצרי תוכנה מפותחים או עבור לקוח מסוים, או עבור שוק כללי. מכאן שני סוגים:</p>
+    <table>
+      <thead><tr><th>סוג</th><th>למי מפתחים, לפי השקף</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="term" data-term="generic-software">תוכנה גנרית</span> (<span dir="ltr">Generic</span>)</td>
+          <td>נמכרת למגוון של לקוחות שונים</td>
+        </tr>
+        <tr>
+          <td><span class="term" data-term="bespoke-software">תוכנה בהזמנה</span> (<span dir="ltr">Bespoke / custom</span>)</td>
+          <td>לקוח יחיד, לפי האפיון (<span dir="ltr">specification</span>) שלו</td>
+        </tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-note">
+      <p>רק בתוכנה בהזמנה השקף מזכיר אפיון של הלקוח. מי שכותב את הדרישות שם הוא הלקוח, לא בהכרח מי שכותב את הקוד.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01-introduction.pdf</span>, עמ׳ 3</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. מה זו הנדסה, ומה זו הנדסת תוכנה</h2>
+    <p>
+      ההרצאה מגדירה קודם <b>הנדסה</b> (<span dir="ltr">Engineering</span>): יישום של גישה שיטתית, ממושמעת וכמותית
+      (<span dir="ltr">systematic, disciplined, quantifiable approach</span>) על מבנים, מכונות, מוצרים, מערכות ותהליכים.
+    </p>
+    <p>
+      <span class="term" data-term="software-engineering">הנדסת תוכנה</span> היא צורת ההנדסה שמיישמת שלושה דברים:
+    </p>
+    <ol>
+      <li>את אותה גישה שיטתית, ממושמעת וכמותית;</li>
+      <li>את העקרונות של מדעי המחשב, עיצוב, הנדסה, ניהול, מתמטיקה, פסיכולוגיה, סוציולוגיה ותחומים נוספים לפי הצורך;</li>
+      <li>ולפעמים פשוט המצאה (<span dir="ltr">and sometimes just plain invention</span>).</li>
+    </ol>
+    <p>לפי השקף, הנדסת תוכנה דורשת שלושה רכיבים:</p>
+    <table>
+      <thead><tr><th>רכיב</th><th>מה הוא</th></tr></thead>
+      <tbody>
+        <tr><td>זיהוי של בעיה (<span dir="ltr">identification of a problem</span>)</td><td>יש משהו שצריך לפתור</td></tr>
+        <tr><td>מחשב (<span dir="ltr">a computer</span>)</td><td>שנושא ומריץ את מוצר התוכנה</td></tr>
+        <tr><td>סביבת משתמש (<span dir="ltr">user environment</span>)</td><td>אנשים, כלים, מתודולוגיות ועוד</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>פסיכולוגיה וסוציולוגיה מופיעות בהגדרה כי התוכנה פועלת בתוך סביבת משתמש שמורכבת מאנשים. הנדסת תוכנה היא לא רק מדעי המחשב.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01-introduction.pdf</span>, עמ׳ 4–5</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. מה המשימה של מהנדס תוכנה</h2>
+    <p>לפי השקף, מהנדסי תוכנה צריכים:</p>
+    <ul>
+      <li>לאמץ גישה שיטתית ומאורגנת לעבודה שלהם;</li>
+      <li>להשתמש בכלים ובטכניקות המתאימים, בהתאם לשלושה דברים:
+        <ul>
+          <li>הבעיה שצריך לפתור (<span dir="ltr">the problem to be solved</span>);</li>
+          <li>האילוצים של הפיתוח (<span dir="ltr">the development constraints</span>);</li>
+          <li>המשאבים הזמינים (<span dir="ltr">the resources available</span>).</li>
+        </ul>
+      </li>
+    </ul>
+    <aside class="callout callout-note">
+      <p>המילה החשובה היא "בהתאם". השקף לא מציע כלי אחד נכון לכל מצב: אותה טכניקה יכולה להתאים לבעיה אחת ולא לאחרת, או להתאים לבעיה אבל לא למשאבים שיש.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01-introduction.pdf</span>, עמ׳ 6</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. מאיפה זה בא: משבר התוכנה</h2>
+    <p>שלוש נקודות פותחות את השקף על מקור התחום:</p>
+    <ul>
+      <li>הנדסת תוכנה עוסקת בפיתוח של מערכות תוכנה איכותיות (<span dir="ltr">high-quality software systems</span>).</li>
+      <li>הנדסת תוכנה היא מופשטת, בלי מגבלות פיזיות, ולכן מובילה ל<b>מורכבות בלתי מוגבלת</b> (<span dir="ltr">unlimited complexity</span>).</li>
+      <li>המונח נטבע ב-1968, בתוך הדיון על <span class="term" data-term="software-crisis">משבר התוכנה</span> (<span dir="ltr">software crisis</span>).</li>
+    </ul>
+    <p>הסימנים של משבר התוכנה, לפי השקף:</p>
+    <table>
+      <thead><tr><th>הסימן</th><th>במילים של השקף</th></tr></thead>
+      <tbody>
+        <tr><td>פרויקטים גדולים מאחרים באופן משמעותי</td><td><span dir="ltr">Major projects are meaningfully late</span></td></tr>
+        <tr><td>התוכנה עולה יותר ממה שחזו</td><td><span dir="ltr">Software costs more than predicted</span></td></tr>
+        <tr><td>התוכנה לא אמינה</td><td><span dir="ltr">Software is unreliable</span></td></tr>
+        <tr><td>קשה לתחזק את התוכנה</td><td><span dir="ltr">Software is difficult to maintain</span></td></tr>
+        <tr><td>ביצועים חלשים</td><td><span dir="ltr">Poor performance</span></td></tr>
+        <tr><td>החומרה הלכה ונעשתה זולה, והתוכנה הלכה ונעשתה יקרה</td><td><span dir="ltr">While hardware costs were decreasing, software costs were rising</span></td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>המסקנה שבשקף: צריך טכניקות ששולטות במורכבות של מערכות תוכנה גדולות (<span dir="ltr">techniques to control the complexity of large software systems</span>). הבעיה לא נפתרת בחומרה טובה יותר, כי החומרה דווקא נעשתה זולה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01-introduction.pdf</span>, עמ׳ 7–8</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. למה צריך הנדסת תוכנה: מערכות "קלות" ו"קשות"</h2>
+    <p>השקף פותח במשפט "<span dir="ltr">Software development is hard!</span>", ומבחין בין שני סוגי מערכות:</p>
+    <table>
+      <thead><tr><th></th><th>מערכת "קלה" (<span dir="ltr">easy</span>)</th><th>מערכת "קשה" (<span dir="ltr">hard</span>)</th></tr></thead>
+      <tbody>
+        <tr><td>מפתחים</td><td>מפתח יחיד</td><td>כמה מפתחים</td></tr>
+        <tr><td>משתמשים</td><td>משתמש יחיד</td><td>כמה משתמשים</td></tr>
+        <tr><td>שימוש</td><td>ניסיוני בלבד</td><td>מוצרים</td></tr>
+      </tbody>
+    </table>
+    <p>
+      לפי השקף, <b>הניסיון עם מערכות "קלות" מטעה</b>: <span class="term" data-term="one-person-techniques">טכניקות של אדם אחד</span> לא גדלות
+      (<span dir="ltr">One person techniques do not scale up</span>).
+    </p>
+    <p>האנלוגיה בשקף היא בניית גשר:</p>
+    <ul>
+      <li>גשר מעל נחל: קל, עבודה של אדם אחד.</li>
+      <li>גשר מעל נהר גדול: השקף משאיר סימן שאלה, ומוסיף שהטכניקות לא גדלות.</li>
+    </ul>
+    <aside class="callout callout-warn">
+      <p>הטעות שהשקף מזהיר ממנה: להסיק מהצלחה בפרויקט קטן ואישי שאותה דרך עבודה תצליח גם בפרויקט גדול. מי שבנה גשר מעל נחל לא בנה חצי גשר מעל נהר.</p>
+    </aside>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הניתוח">ניתוח מקרה: סקריפט שהפך למערכת</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>המקרה:</strong> סטודנט כתב לבד סקריפט שמסדר לו את מערכת השעות. הוא עבד מצוין. עכשיו המכללה רוצה להפוך אותו למערכת הרשמה לקורסים לכל הסטודנטים, וארבעה מפתחים יעבדו עליה. הסטודנט מציע להמשיך "כמו שעבד עד עכשיו".</div>
+        <div class="reveal-step"><strong>שלב 1, איזו מערכת זו הייתה:</strong> מפתח יחיד, משתמש יחיד, שימוש אישי. לפי הטבלה בשקף, מערכת "קלה".</div>
+        <div class="reveal-step"><strong>שלב 2, איזו מערכת זו תהיה:</strong> כמה מפתחים, הרבה משתמשים, מוצר שמשתמשים בו באמת. מערכת "קשה".</div>
+        <div class="reveal-step"><strong>שלב 3, המסקנה:</strong> ההצלחה הקודמת לא מוכיחה כלום על המערכת החדשה. לפי השקף, הניסיון עם מערכות קלות מטעה וטכניקות של אדם אחד לא גדלות. זה מעבר מנחל לנהר, וצריך גישה שיטתית ומאורגנת.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01-introduction.pdf</span>, עמ׳ 9–10</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">חברה מוכרת תוכנת הנהלת חשבונות לאלפי עסקים קטנים. בנוסף, היא בונה לבנק אחד מערכת לפי מסמך אפיון שהבנק כתב. איך מסווגים את שני המוצרים?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. תוכנה גנרית מפותחת כדי להימכר למגוון לקוחות, ותוכנה בהזמנה מפותחת ללקוח יחיד לפי האפיון שלו. מסמך האפיון של הבנק הוא הסימן המובהק.">הראשון גנרי, השני בהזמנה</button></li>
+        <li><button data-feedback="ההפך. מה שקובע הוא למי מפתחים ולפי איזה אפיון. תוכנה שנמכרת לאלפי עסקים מפותחת לשוק כללי, ולכן היא גנרית.">הראשון בהזמנה, השני גנרי</button></li>
+        <li><button data-feedback="גודל הלקוח לא קובע את הסוג. גם בנק גדול שמזמין מערכת לפי האפיון שלו הוא לקוח יחיד, ולכן זו תוכנה בהזמנה.">שניהם גנריים, כי שניהם מיועדים לגופים כלכליים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות מסיים פרויקט ואומר: "התוכנה גמורה, הקוד רץ. את התיעוד אפשר לכתוב אם יישאר זמן". לפי ההגדרה בהרצאה, מה הבעיה באמירה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההגדרה לא אומרת כלום על כמות הבדיקות כאן. הנקודה היא מה נכלל במילה תוכנה.">הקוד לא נבדק מספיק</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי ההגדרה, תוכנה היא תוכניות מחשב והתיעוד שנלווה אליהן. בלי התיעוד, חלק מהתוכנה עדיין חסר.">לפי ההגדרה, תוכנה כוללת גם את התיעוד הנלווה, כך שהיא עוד לא גמורה</button></li>
+        <li><button data-feedback="ההגדרה של תוכנה לא תלויה בסוג המוצר. גם תוכנה גנרית וגם תוכנה בהזמנה הן תוכניות והתיעוד שלהן.">תיעוד נדרש רק בתוכנה בהזמנה, אז תלוי מה הם בנו</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מתכנת כתב לבד כלי שעובד מצוין בשבילו. עכשיו עשרים מפתחים יבנו על בסיסו מוצר לאלפי משתמשים, והוא אומר: "אין צורך לשנות את דרך העבודה, היא כבר הוכיחה את עצמה". מה ההרצאה הייתה עונה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההרצאה טוענת את ההפך: ההצלחה עם מערכת קלה לא מעידה על מערכת קשה.">שהוא צודק, כי הכלי כבר עובד</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הוא עובר ממערכת קלה (מפתח יחיד, משתמש יחיד) למערכת קשה (כמה מפתחים, הרבה משתמשים, מוצר). לפי השקף, הניסיון עם מערכות קלות מטעה, וטכניקות של אדם אחד לא גדלות.">שהניסיון עם מערכת &quot;קלה&quot; מטעה, וטכניקות של אדם אחד לא גדלות</button></li>
+        <li><button data-feedback="ההרצאה לא אומרת שצריך לכתוב מחדש. היא אומרת שדרך העבודה של אדם אחד לא תגדל למערכת עם הרבה מפתחים ומשתמשים.">שצריך לזרוק את הכלי ולכתוב אותו מאפס</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לגשר יש גבול פיזי לגודל שאפשר לבנות. לפי השקף על מקור הנדסת התוכנה, למה בתוכנה הגבול הזה לא קיים, ומה המחיר?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. השקף אומר שהנדסת תוכנה מופשטת ואין לה מגבלות פיזיות, ושזה מוביל למורכבות בלתי מוגבלת. היעדר הגבול הוא בדיוק מה שמסבך.">כי התוכנה מופשטת ואין לה מגבלות פיזיות, ולכן המורכבות יכולה לגדול בלי גבול</button></li>
+        <li><button data-feedback="השקף לא טוען שתוכנה פשוטה יותר. הוא טוען שבלי מגבלות פיזיות, המורכבות לא מוגבלת.">כי תוכנה פשוטה יותר מגשר, ולכן אין לה מחיר</button></li>
+        <li><button data-feedback="מחיר החומרה מופיע בשקף על משבר התוכנה, אבל הוא לא מה שמסיר את הגבול. הגבול חסר כי התוכנה מופשטת.">כי החומרה נעשתה זולה, ולכן אפשר לבנות כמה שרוצים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בתקופת משבר התוכנה, מנהל מציע: "המחשבים נעשים זולים כל שנה; קונים מחשבים חזקים יותר והבעיות ייפתרו". לפי השקף, למה ההצעה מחטיאה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="השקף לא טוען שחומרה מיותרת. הוא מראה שהעלות של התוכנה עלתה בזמן שהחומרה הוזלה, כלומר הבעיה בתוכנה.">כי מחשבים חזקים לא מריצים תוכנה ישנה</button></li>
+        <li><button data-feedback="ביצועים חלשים הם רק אחד הסימנים. איחורים, חריגה בעלות, חוסר אמינות וקושי בתחזוקה לא נפתרים במחשב מהיר.">היא לא מחטיאה: ביצועים חלשים הם הסימן העיקרי של המשבר</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי השקף, החומרה הוזלה והתוכנה התייקרה, ורוב הסימנים (איחורים, חריגה בעלות, חוסר אמינות, קושי בתחזוקה) קשורים לבנייה של התוכנה. המסקנה בשקף היא שצריך טכניקות לשלוט במורכבות של מערכות גדולות.">רוב הסימנים נובעים מהמורכבות של התוכנה, והמסקנה בשקף היא שצריך טכניקות לשלוט בה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות מודיע: "בכל פרויקט, קטן או גדול, יהיו אותם כלים בדיוק, כי זה מה שהצוות מכיר". מה חסר כאן לפי המשימה של מהנדסי תוכנה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="עקביות כשלעצמה לא פסולה. החסר הוא ההתאמה: השקף דורש לבחור כלים לפי הבעיה, האילוצים והמשאבים.">שום דבר, עקביות היא בדיוק גישה שיטתית</button></li>
+        <li><button data-correct="true" data-feedback="נכון. השקף אומר להשתמש בכלים ובטכניקות המתאימים בהתאם לבעיה שצריך לפתור, לאילוצי הפיתוח ולמשאבים הזמינים. בחירה אחת קבועה לכל פרויקט מתעלמת משלושתם.">התאמת הכלים לבעיה, לאילוצי הפיתוח ולמשאבים הזמינים</button></li>
+        <li><button data-feedback="השקף לא דורש להחליף כלים כל הזמן. הוא דורש שהבחירה תתאים לבעיה, לאילוצים ולמשאבים.">החלפת כלים בכל פרויקט, כדי ללמוד דברים חדשים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">סטודנט מתפלא: "למה הגדרת הנדסת התוכנה מזכירה פסיכולוגיה וסוציולוגיה? זה מקצוע טכני". איזו תשובה מבוססת על השקף?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="השקף לא מזכיר ניהול עובדים כסיבה. הוא מתאר את הסביבה שבה התוכנה פועלת.">כי מהנדסי תוכנה צריכים לנהל צוותים, וזה כל מה שהתחומים האלה תורמים</button></li>
+        <li><button data-feedback="ההגדרה מונה את התחומים במפורש. הם לא קישוט: הנדסת תוכנה דורשת סביבת משתמש, והיא מורכבת מאנשים.">זו טעות בשקף; ההגדרה האמיתית טכנית בלבד</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי השקף, הנדסת תוכנה דורשת זיהוי של בעיה, מחשב, וסביבת משתמש שמורכבת מאנשים, כלים ומתודולוגיות. כשהסביבה כוללת אנשים, צריך גם ידע על אנשים.">כי התוכנה פועלת בסביבת משתמש שמורכבת מאנשים, כלים ומתודולוגיות</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

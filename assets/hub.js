@@ -691,6 +691,7 @@
       });
       h += '</div></section>';
     });
+    if (degree !== null) h += '</div>';
     main.innerHTML = h;
   }
 
@@ -1106,9 +1107,16 @@
       return;
     }
     var colors = ['dusty-blue', 'sage', 'clay', 'mustard', 'plum', 'teal', 'rose', 'slate'];
-    var k = 0, h = '';
+    var k = 0, h = '', degree = null;
     sems.forEach(function (s) {
-      h += '<section><div class="sem-title"><h2>' + esc(s.title) + '</h2></div><div class="course-grid">';
+      // a degree heading (e.g. first and second degree) opens its own area on the page
+      if (s.degree && s.degree !== degree) {
+        if (degree !== null) h += '</div>';
+        degree = s.degree;
+        h += '<div class="degree-area"><div class="degree-head"><h2>' + esc(s.degree) + '</h2></div>';
+      }
+      var ht = s.degree ? 'h3' : 'h2';
+      h += '<section><div class="sem-title"><' + ht + '>' + esc(s.title) + '</' + ht + '></div><div class="course-grid">';
       s.courses.forEach(function (c) {
         var color = c.color || colors[k++ % colors.length];
         c.color = color;
@@ -1134,6 +1142,7 @@
       });
       h += '</div></section>';
     });
+    if (degree !== null) h += '</div>';
     main.innerHTML = h;
   }
 

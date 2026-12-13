@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>תבניות ארכיטקטורה: MVC, לוח שחור ושכבות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="26-patterns-mvc-layered">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: פתרון שכבר נוסה</h2>
+    <p>
+      רוב המערכות לא ממציאות את המבנה שלהן מאפס. בעיות דומות חוזרות שוב ושוב, ולכן יש פתרונות מבניים שכבר נוסו בהרבה מערכות.
+      ההרצאה קוראת להם <span class="term" data-term="architectural-pattern">תבניות ארכיטקטורה</span> (<span dir="ltr">Architectural patterns</span>), ומציגה כל תבנית באותה צורה: מה היא, דוגמה, מתי משתמשים בה, ומה היתרונות והחסרונות שלה.
+    </p>
+    <p>הפרק הזה עובר על שלוש התבניות הראשונות בהרצאה: <span dir="ltr">MVC</span>, הלוח השחור (<span dir="ltr">Blackboard</span>) וארכיטקטורת השכבות (<span dir="ltr">Layered</span>). הפרק הבא ממשיך לשאר התבניות.</p>
+    <aside class="callout callout-key">
+      <p>תבנית היא לא תשובה נכונה תמיד. כל תבנית באה עם השורה "מתי משתמשים" ועם רשימת חסרונות, וההתאמה שלה תלויה במערכת.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 14</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. מה זו תבנית ארכיטקטורה</h2>
+    <p>השקף "<span dir="ltr">Architectural patterns</span>" אומר ארבעה דברים:</p>
+    <ul>
+      <li>תבניות הן דרך לייצג ידע, לשתף אותו ולהשתמש בו שוב.</li>
+      <li>תבנית ארכיטקטורה היא תיאור מסוגנן של פרקטיקת תכנון טובה, שנוסתה ונבדקה בסביבות שונות.</li>
+      <li>תבנית צריכה לכלול מידע על <b>מתי</b> היא שימושית ומתי לא.</li>
+      <li>אפשר לתאר תבנית בטבלה ובתרשים.</li>
+    </ul>
+    <p>כל התבניות בהרצאה מוצגות בטבלה עם אותן שורות: <span dir="ltr">Description</span>, <span dir="ltr">Example</span>, <span dir="ltr">When used</span>, <span dir="ltr">Advantages</span>, <span dir="ltr">Disadvantages</span>. הטבלאות בפרק הזה ובפרק הבא עוקבות אחרי המבנה הזה.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 14, 16, 24</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. מפת הסגנונות</h2>
+    <p>
+      שקף אחד בהרצאה הוא תרשים עגול בשם "<span dir="ltr">Software Architecture Styles</span>", שמראה כמה סגנונות ארכיטקטורה קיימים.
+      הטבעת הפנימית מקבצת אותם לקבוצות, כמו <span dir="ltr">Layered</span>, <span dir="ltr">Event-Driven</span>, <span dir="ltr">Distributed System</span>, <span dir="ltr">Service-Oriented</span>, <span dir="ltr">Domain-Driven</span> ו-<span dir="ltr">Data-Centric</span>.
+      הטבעת החיצונית מונה את הסגנונות עצמם, ובהם:
+    </p>
+    <p>
+      <span dir="ltr">Layered (n-tier)</span>, <span dir="ltr">Clean / Onion</span>, <span dir="ltr">Microkernel</span>, <span dir="ltr">Plug-in</span>, <span dir="ltr">Service-Oriented (SOA)</span>, <span dir="ltr">Broker</span>, <span dir="ltr">Microservices</span>, <span dir="ltr">Serverless (FaaS)</span>, <span dir="ltr">Space-Based</span>, <span dir="ltr">Peer-to-Peer</span>, <span dir="ltr">Hexagonal (Ports &amp; Adapters)</span>, <span dir="ltr">Domain-Driven Design (DDD)</span>, <span dir="ltr">Event-Driven</span>, <span dir="ltr">Publish-Subscribe</span>, <span dir="ltr">Model-View-Controller</span>, <span dir="ltr">Model-View-Presenter</span>, <span dir="ltr">Interpreter</span>, <span dir="ltr">Pipeline / Pipe-Filter</span>, <span dir="ltr">Primary-Secondary</span>, <span dir="ltr">Choreography</span>, <span dir="ltr">Orchestration</span>, <span dir="ltr">Event-Sourcing</span>, <span dir="ltr">CQRS</span> ועוד.
+    </p>
+    <p>לחלק מהסגנונות התרשים מצרף משפט אחד. למשל, לפי התרשים <span dir="ltr">Layered</span> מפריד את התוכנה לשכבות לוגיות, <span dir="ltr">Microkernel</span> מפריד ליבה פונקציונלית מינימלית מפונקציונליות מורחבת ומחלקים שמותאמים ללקוח, ו-<span dir="ltr">Event-Driven</span> מקדם יצירה, זיהוי וצריכה של אירועים ותגובה אליהם.</p>
+    <aside class="callout callout-note">
+      <p>התרשים רק נותן שמות. ההרצאה מפרטת לעומק רק חלק מהסגנונות, ורק הם מוסברים בפרקים האלה. שני שמות מהתרשים חוזרים בהמשך הקורס: <span dir="ltr">Event-Driven</span> ו-<span dir="ltr">Hexagonal (Ports &amp; Adapters)</span> מופיעים בחלופה 01 של המערכת המלווה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 15</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. <span dir="ltr">MVC</span>: להפריד את הנתונים מהתצוגה</h2>
+    <p>
+      תבנית <span class="term" data-term="mvc">מודל-תצוגה-בקר</span> (<span dir="ltr">Model-View-Controller, MVC</span>) מפרידה את ההצגה והאינטראקציה מנתוני המערכת.
+      המערכת בנויה משלושה רכיבים לוגיים שפועלים זה עם זה:
+    </p>
+    <table>
+      <thead><tr><th>רכיב</th><th>מה הוא עושה לפי ההרצאה</th></tr></thead>
+      <tbody>
+        <tr><td>מודל (<span dir="ltr">Model</span>)</td><td>מנהל את נתוני המערכת ואת הפעולות על הנתונים. מכיל את מצב היישום, ומודיע לתצוגה כשהמצב משתנה</td></tr>
+        <tr><td>תצוגה (<span dir="ltr">View</span>)</td><td>מגדירה ומנהלת את האופן שבו הנתונים מוצגים למשתמש. מציגה את המודל, מבקשת עדכונים ממנו, ושולחת את אירועי המשתמש לבקר</td></tr>
+        <tr><td>בקר (<span dir="ltr">Controller</span>)</td><td>מנהל את האינטראקציה עם המשתמש (הקשות, לחיצות עכבר וכו׳) ומעביר אותה לתצוגה ולמודל. ממפה פעולות משתמש לעדכונים של המודל, ובוחר איזו תצוגה להציג</td></tr>
+      </tbody>
+    </table>
+    <p>טבלת התבנית בהרצאה:</p>
+    <table>
+      <tbody>
+        <tr><th>מתי משתמשים</th><td>כשיש כמה דרכים להציג את הנתונים ולעבוד איתם, וכשהדרישות העתידיות לאינטראקציה ולהצגה עוד לא ידועות</td></tr>
+        <tr><th>יתרונות</th><td>הנתונים יכולים להשתנות בלי תלות בייצוג שלהם, ולהפך. אפשר להציג את אותם נתונים בכמה דרכים, ושינוי שנעשה בייצוג אחד מופיע בכולם</td></tr>
+        <tr><th>חסרונות</th><td>כשמודל הנתונים והאינטראקציות פשוטים, התבנית מוסיפה קוד ומורכבות</td></tr>
+      </tbody>
+    </table>
+    <h3>מי מדבר עם מי</h3>
+    <p>תרשים הארגון של <span dir="ltr">MVC</span> מראה חמישה חיצים:</p>
+    <ul>
+      <li>מהתצוגה לבקר: <b>אירועי משתמש</b> (<span dir="ltr">User events</span>).</li>
+      <li>מהבקר לתצוגה: <b>בחירת תצוגה</b> (<span dir="ltr">View selection</span>).</li>
+      <li>מהבקר למודל: <b>שינוי מצב</b> (<span dir="ltr">State change</span>).</li>
+      <li>מהמודל לתצוגה: <b>הודעה על שינוי</b> (<span dir="ltr">Change notification</span>).</li>
+      <li>מהתצוגה למודל: <b>שאילתה על המצב</b> (<span dir="ltr">State query</span>).</li>
+    </ul>
+    <p>הבקר לא מציג דבר בעצמו, והמודל לא יודע איך הוא מוצג. המודל רק מודיע שמשהו השתנה, והתצוגה שואלת אותו מה המצב החדש.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 16–17</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. <span dir="ltr">MVC</span> ביישום ווב</h2>
+    <p>הדוגמה בהרצאה היא ארכיטקטורה של יישום ווב שבנוי לפי <span dir="ltr">MVC</span>. כאן הדפדפן (<span dir="ltr">Browser</span>) שולח בקשות לבקר ומקבל דפים מהתצוגה:</p>
+    <table>
+      <thead><tr><th>רכיב</th><th>התפקידים בתרשים</th></tr></thead>
+      <tbody>
+        <tr><td>בקר</td><td>עיבוד בקשות <span dir="ltr">HTTP</span>, לוגיקה ייחודית ליישום, אימות נתונים (<span dir="ltr">Data validation</span>)</td></tr>
+        <tr><td>תצוגה</td><td>יצירת דפים דינמיים, ניהול טפסים</td></tr>
+        <tr><td>מודל</td><td>הלוגיקה העסקית (<span dir="ltr">Business logic</span>) ובסיס הנתונים</td></tr>
+      </tbody>
+    </table>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">מסלול של בקשה אחת: משתמש שולח טופס</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>1.</strong> הדפדפן שולח את הטופס לבקר. הבקר מעבד את בקשת ה-<span dir="ltr">HTTP</span> ובודק את הנתונים (<span dir="ltr">Data validation</span>).</div>
+        <div class="reveal-step"><strong>2.</strong> הבקר שולח למודל <b>בקשת עדכון</b> (<span dir="ltr">Update request</span>). המודל מריץ את הלוגיקה העסקית ומעדכן את בסיס הנתונים.</div>
+        <div class="reveal-step"><strong>3.</strong> המודל שולח לתצוגה <b>הודעה על שינוי</b> (<span dir="ltr">Change notification</span>), והתצוגה שולחת למודל <b>בקשת רענון</b> (<span dir="ltr">Refresh request</span>) כדי לקבל את המצב החדש.</div>
+        <div class="reveal-step"><strong>4.</strong> התצוגה מייצרת דף דינמי ומחזירה אותו לדפדפן. אם צריך טופס אחר, הבקר שולח לתצוגה <b>טפסים להצגה</b> (<span dir="ltr">Forms to display</span>).</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 18</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. הלוח השחור: כשאין דרך ידועה מראש</h2>
+    <p>
+      לפי ההרצאה, <span class="term" data-term="blackboard-pattern">תבנית הלוח השחור</span> (<span dir="ltr">Blackboard pattern</span>) שימושית לבעיות שאין להן אסטרטגיית פתרון דטרמיניסטית ידועה. היא בנויה משלושה רכיבים עיקריים:
+    </p>
+    <table>
+      <thead><tr><th>רכיב</th><th>מה הוא</th></tr></thead>
+      <tbody>
+        <tr><td>הלוח השחור (<span dir="ltr">blackboard</span>)</td><td>זיכרון גלובלי מובנה, שמכיל אובייקטים ממרחב הפתרונות</td></tr>
+        <tr><td>מקור ידע (<span dir="ltr">knowledge source</span>)</td><td>מודולים מתמחים, לכל אחד ייצוג משלו</td></tr>
+        <tr><td>רכיב שליטה (<span dir="ltr">control component</span>)</td><td>בוחר את המודולים, מגדיר אותם ומריץ אותם</td></tr>
+      </tbody>
+    </table>
+    <p>כל הרכיבים ניגשים ללוח. הם יכולים להוסיף לו אובייקטי נתונים חדשים, ומחפשים בו סוגים מסוימים של נתונים, למשל בהתאמת תבניות (<span dir="ltr">pattern matching</span>) מול מקור הידע.</p>
+    <h3>איך זה עובד ואיפה משתמשים בזה</h3>
+    <ul>
+      <li>הפותרים עובדים באופן עצמאי, כל אחד על חלק מהבעיה, ומשתפים מבנה נתונים אחד.</li>
+      <li>בקר מרכזי מנהל את הגישה ללוח.</li>
+      <li>הלוח יכול להיות מחולק לרמות הפשטה, כדי לעבוד ברמות שונות.</li>
+      <li>הלוח מכיל את הקלט המקורי ואת הפתרונות החלקיים.</li>
+    </ul>
+    <p>תחומי השימוש שההרצאה מונה: זיהוי דיבור, זיהוי ומעקב אחרי כלי רכב, זיהוי מבנה של חלבונים ופענוח אותות סונאר.</p>
+    <p>
+      תרשים המחלקות בהרצאה מראה מחלקת <span dir="ltr">Blackboard</span> (עם <span dir="ltr">solutions</span> ועם הפעולות <span dir="ltr">inspect()</span> ו-<span dir="ltr">update()</span>),
+      מחלקת <span dir="ltr">KnowledgeSource</span> (אחת או יותר, עם <span dir="ltr">updateBlackboard()</span>) ומחלקת <span dir="ltr">Control</span> (עם <span dir="ltr">loop()</span> ו-<span dir="ltr">nextSource()</span>).
+      לידו מופיעה דוגמת זיהוי הדיבור: שלושה מקורות ידע (יצירת ביטויים, יצירת מילים, פילוח), בקר, ולוח שמחולק לשלוש רמות: ביטויים, מילים ומקטעים של האות.
+    </p>
+    <table>
+      <tbody>
+        <tr><th>חסרונות</th><td>קשה לבדוק אותה. קשה להבטיח פתרון אופטימלי. אסטרטגיית השליטה היא לרוב היוריסטית. היא עלולה להיות יקרה מבחינה חישובית</td></tr>
+        <tr><th>ובכל זאת</th><td>אפשר להריץ בה עבודה במקביל (<span dir="ltr">Parallelism possible</span>)</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-warn">
+      <p>בפינת שקף החסרונות של הלוח השחור מופיע תרשים קטן של "<span dir="ltr">MVC System</span>" (משתמש, <span dir="ltr">View(s)</span>, <span dir="ltr">Controller(s)</span>, <span dir="ltr">Model</span>). התרשים הזה שייך ל-<span dir="ltr">MVC</span> ולא ללוח השחור, ואין לקרוא אותו כתיאור של תבנית הלוח.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 19–22</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. ארכיטקטורת שכבות</h2>
+    <p>
+      <span class="term" data-term="layered-architecture">ארכיטקטורת שכבות</span> (<span dir="ltr">Layered architecture</span>) משמשת למדל את הממשקים בין תתי-מערכות.
+      היא מארגנת את המערכת כקבוצה של שכבות (או "מכונות מופשטות", <span dir="ltr">abstract machines</span>), שכל אחת מהן מספקת סט של שירותים.
+    </p>
+    <ul>
+      <li>היא תומכת בפיתוח הדרגתי של תתי-המערכות בשכבות השונות.</li>
+      <li><b>כשהממשק של שכבה משתנה, רק השכבה הסמוכה מושפעת.</b></li>
+      <li>עם זאת, לעיתים קרובות זו דרך מלאכותית לבנות מערכת.</li>
+    </ul>
+    <table>
+      <tbody>
+        <tr><th>תיאור</th><td>המערכת מאורגנת בשכבות, ולכל שכבה פונקציונליות קשורה. שכבה מספקת שירותים לשכבה שמעליה, ולכן השכבות הנמוכות ביותר הן שירותי הליבה שכל המערכת צפויה להשתמש בהם</td></tr>
+        <tr><th>דוגמה</th><td>מודל שכבות של מערכת לשיתוף מסמכים מוגני זכויות יוצרים שנמצאים בספריות שונות (<span dir="ltr">LIBSYS</span>, בסעיף הבא)</td></tr>
+        <tr><th>מתי משתמשים</th><td>כשבונים יכולות חדשות מעל מערכות קיימות; כשהפיתוח מפוזר בין כמה צוותים, וכל צוות אחראי על שכבה; כשיש דרישה לאבטחה רב-שכבתית</td></tr>
+        <tr><th>יתרונות</th><td>אפשר להחליף שכבה שלמה, כל עוד הממשק נשמר. אפשר לספק יכולות כפולות (למשל אימות משתמשים) בכל שכבה, וכך להגדיל את האמינות (<span dir="ltr">dependability</span>) של המערכת</td></tr>
+        <tr><th>חסרונות</th><td>בפועל, קשה לשמור על הפרדה נקייה בין השכבות, ושכבה עליונה עלולה להצטרך לפנות ישירות לשכבות נמוכות במקום דרך השכבה שמתחתיה. הביצועים עלולים להיפגע, כי כל בקשת שירות עוברת פרשנות בכל שכבה</td></tr>
+      </tbody>
+    </table>
+    <p>המבנה הגנרי שבהרצאה, מלמעלה למטה:</p>
+    <ol>
+      <li>ממשק משתמש (<span dir="ltr">User Interface</span>).</li>
+      <li>ניהול ממשק המשתמש, ואימות והרשאות (<span dir="ltr">User Interface management, Authentication and authorization</span>).</li>
+      <li>הלוגיקה העסקית המרכזית ופונקציונליות היישום, וכלי מערכת (<span dir="ltr">Core business logic/application functionality, System utilities</span>).</li>
+      <li>תמיכת מערכת: מערכת הפעלה, בסיס נתונים וכו׳ (<span dir="ltr">System support (OS, database etc.)</span>).</li>
+    </ol>
+    <figure class="viz-wrap">
+      <div class="viz" data-viz="26-layer-walk"></div>
+      <figcaption>בחרו מערכת ושכבה שהממשק שלה משתנה. אחר כך הפעילו את המצב שבו השכבה העליונה פונה ישירות לשכבות נמוכות, וראו כמה שכבות מושפעות עכשיו.</figcaption>
+    </figure>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 23–25</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. שתי מערכות בשכבות מההרצאה</h2>
+    <p>ההרצאה מראה איך המבנה הגנרי מתמלא בשתי מערכות.</p>
+    <table>
+      <thead><tr><th>שכבה</th><th><span dir="ltr">LIBSYS</span> (מערכת הספריות)</th><th><span dir="ltr">MHC-PMS</span> (ניהול מטופלים בבריאות הנפש)</th></tr></thead>
+      <tbody>
+        <tr><td>עליונה</td><td><span dir="ltr">Web Browser Interface</span></td><td><span dir="ltr">Web Browser</span></td></tr>
+        <tr><td>שנייה</td><td><span dir="ltr">LIBSYS login, Forms and query manager, Print manager</span></td><td><span dir="ltr">Login, Role Checking, Form and Menu Manager, Data Validation</span></td></tr>
+        <tr><td>שלישית</td><td><span dir="ltr">Distributed search, Document retrieval, Rights manager, Accounting</span></td><td><span dir="ltr">Security Management, Patient info Manager, Data import and export, Report Generation</span></td></tr>
+        <tr><td>רביעית</td><td><span dir="ltr">Library index</span></td><td><span dir="ltr">Transaction Management, Patient Database</span></td></tr>
+        <tr><td>חמישית</td><td><span dir="ltr">DB1</span> עד <span dir="ltr">DB5</span></td><td>(אין שכבה חמישית)</td></tr>
+      </tbody>
+    </table>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">התאמה למבנה הגנרי: איפה כל שכבה של MHC-PMS יושבת?</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>ממשק משתמש:</strong> <span dir="ltr">Web Browser</span>.</div>
+        <div class="reveal-step"><strong>ניהול ממשק, אימות והרשאות:</strong> <span dir="ltr">Login</span> ו-<span dir="ltr">Role Checking</span> הם האימות וההרשאות; <span dir="ltr">Form and Menu Manager</span> ו-<span dir="ltr">Data Validation</span> הם ניהול הממשק.</div>
+        <div class="reveal-step"><strong>הלוגיקה העסקית:</strong> ניהול המידע על המטופלים, ייבוא וייצוא נתונים, הפקת דוחות וניהול האבטחה.</div>
+        <div class="reveal-step"><strong>תמיכת מערכת:</strong> ניהול הטרנזקציות ובסיס הנתונים של המטופלים. זו גם הנחיית האבטחה מהפרק הקודם: הנכס הקריטי בשכבה הפנימית ביותר.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 12, 25–27</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. שלוש התבניות זו מול זו</h2>
+    <table>
+      <thead><tr><th>תבנית</th><th>הבעיה שהיא פותרת</th><th>מתי משתמשים</th><th>המחיר</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">MVC</span></td><td>הפרדת הנתונים מההצגה ומהאינטראקציה</td><td>כמה דרכים להציג את אותם נתונים; דרישות תצוגה עתידיות לא ידועות</td><td>קוד ומורכבות נוספים כשהכול פשוט</td></tr>
+        <tr><td>לוח שחור</td><td>שילוב של מודולים מתמחים סביב זיכרון משותף</td><td>אין אסטרטגיית פתרון דטרמיניסטית ידועה</td><td>קשה לבדוק, אין הבטחה לפתרון אופטימלי, עלול להיות יקר חישובית</td></tr>
+        <tr><td>שכבות</td><td>ממשקים בין תתי-מערכות, כל שכבה נשענת על שירותי השכבה שמתחתיה</td><td>בנייה מעל מערכות קיימות; צוות לכל שכבה; אבטחה רב-שכבתית</td><td>הפרדה נקייה קשה; פגיעה בביצועים</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 16, 19–21, 24</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. ומה זה אומר לפרויקט</h2>
+    <p>
+      <b>ומה זה אומר לפרויקט:</b> מסמך ה-<span dir="ltr">SDD</span> (<b>10%</b> מהציון) כולל, לפי מסמך ה-<span dir="ltr">SDLC</span> של הקורס, את <b>בחירת הסגנון הארכיטקטוני</b> (<span dir="ltr">Architectural Style</span>), כלומר האופן שבו הנתונים זורמים והשליטה מתנהלת, עם הדוגמאות <span dir="ltr">Layered</span>, <span dir="ltr">Event-Driven</span>, <span dir="ltr">Filters &amp; Pipes</span> ו-<span dir="ltr">Microservices</span>.
+    </p>
+    <p>טבלאות התבניות בפרק הזה הן כלי לבחירה: השורה "מתי משתמשים" צריכה להתאים למערכת, והחסרונות הם מה שהבחירה תצטרך להצדיק. איזו תבנית מתאימה לנושא של כל צוות היא החלטה של הצוות, והפרק לא עונה עליה.</p>
+    <p class="source-tag">מקור: <span dir="ltr">sdlc.pdf</span>, עמ׳ 6; <span dir="ltr">syllabus.pdf</span>, עמ׳ 2</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">מערכת לניהול מחסן מציגה את המלאי גם כטבלה, גם כגרף וגם כמפה של המדפים. עובד מעדכן כמות בטבלה. לפי <span dir="ltr">MVC</span>, מה קורה לגרף ולמפה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הבקר לא מעדכן כל תצוגה בנפרד. הוא מעדכן את המודל, והמודל מודיע לתצוגות על השינוי.">הבקר צריך לעדכן כל אחת מהתצוגות בנפרד</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הבקר מעביר את השינוי למודל, המודל מודיע לתצוגות שהמצב השתנה, וכל תצוגה מציגה את המצב החדש. זה היתרון שבטבלה: שינוי בייצוג אחד מופיע בכולם.">הם מתעדכנים: השינוי עובר למודל, והמודל מודיע לכל התצוגות</button></li>
+        <li><button data-feedback="אם כל תצוגה מחזיקה עותק משלה, זה ההפך מ-MVC. הנתונים נמצאים במודל אחד.">הם לא משתנים, כי לכל תצוגה עותק נתונים משלה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות בונה כלי קטן עם מסך אחד שמציג מונה ומאפשר להגדיל אותו בלחיצה. ראש הצוות מתעקש על <span dir="ltr">MVC</span> מלא. מה הטבלה בהרצאה אומרת על ההחלטה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="MVC מתאים כשיש כמה דרכים להציג את הנתונים או כשדרישות התצוגה העתידיות לא ידועות. כאן אין אף אחד מהם.">ההחלטה נכונה, כי MVC מתאים לכל מערכת עם ממשק משתמש</button></li>
+        <li><button data-correct="true" data-feedback="נכון. החיסרון שההרצאה מציינת הוא קוד ומורכבות נוספים כשמודל הנתונים והאינטראקציות פשוטים, וזה בדיוק המצב כאן.">התבנית עלולה להוסיף קוד ומורכבות מיותרים, כי הנתונים והאינטראקציה פשוטים</button></li>
+        <li><button data-feedback="אין בהרצאה טענה ש-MVC פוגע בביצועים. פגיעה בביצועים היא חיסרון של ארכיטקטורת שכבות.">ההחלטה שגויה כי MVC פוגע בביצועים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מערכת מפענחת כתבי יד ישנים. יש מודול שמזהה אותיות, מודול שמנחש מילים ומודול שבודק משמעות של משפטים, ואין סדר קבוע שבו כדאי להפעיל אותם. איזו תבנית מתאימה, ומה יהיה הקושי?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. זו בעיה בלי אסטרטגיית פתרון דטרמיניסטית ידועה, עם מודולים מתמחים שעובדים על חלקים ומשתפים מבנה נתונים, ולוח שאפשר לחלק לרמות (אותיות, מילים, משפטים), כמו בדוגמת זיהוי הדיבור. החסרונות לפי ההרצאה: קשה לבדוק וקשה להבטיח פתרון אופטימלי.">לוח שחור; יהיה קשה לבדוק את המערכת ולהבטיח פתרון אופטימלי</button></li>
+        <li><button data-feedback="בשכבות כל שכבה נשענת על השירותים של השכבה שמתחתיה בסדר קבוע. כאן אין סדר קבוע להפעלת המודולים.">ארכיטקטורת שכבות; הקושי יהיה החלפת שכבה</button></li>
+        <li><button data-feedback="MVC מפריד נתונים מהצגה. הוא לא עונה על השאלה איך לשלב מודולים מתמחים בלי סדר ידוע.">MVC; הקושי יהיה קוד נוסף</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">במערכת בשכבות משנים את הממשק של שכבת הלוגיקה העסקית. מתכנת טוען: "צריך לבדוק מחדש את כל המערכת." לפי ההרצאה, מה אמור להיות מושפע, ומתי המתכנת צודק?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="השכבה התחתונה מספקת שירותים ללוגיקה העסקית ולא משתמשת בה. שינוי בממשק של שכבה משפיע על מי שמשתמש בשירותים שלה.">רק השכבה שמתחתיה; המתכנת אף פעם לא צודק</button></li>
+        <li><button data-correct="true" data-feedback="נכון. שכבה מספקת שירותים לשכבה שמעליה, ולכן שינוי בממשק שלה משפיע רק על השכבה הסמוכה. אבל ההרצאה מציינת שבפועל קשה לשמור על הפרדה נקייה, ושכבה עליונה עלולה לפנות ישירות לשכבות נמוכות. אם זה קרה, ההשפעה רחבה יותר.">רק השכבה שמעליה; המתכנת צודק אם שכבות עליונות פונות ישירות לשכבה הזו</button></li>
+        <li><button data-feedback="ההבטחה של שכבות היא ההפך: שינוי ממשק משפיע רק על השכבה הסמוכה.">כל השכבות, כי בשכבות הכול תלוי בהכול</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ב-<span dir="ltr">LIBSYS</span> מחליטים להחליף את כל שכבת <span dir="ltr">Library index</span> במימוש חדש ומהיר יותר. מה התנאי לכך שהשכבות האחרות לא ישתנו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="מספר הרכיבים בשכבה לא משנה. מה שקובע הוא הממשק שהשכבה מציעה לשכבה שמעליה.">שבשכבה החדשה יהיה אותו מספר רכיבים</button></li>
+        <li><button data-feedback="אין צורך להחליף את בסיסי הנתונים. הם מתחת לשכבה ומספקים לה שירותים.">שגם DB1 עד DB5 יוחלפו באותו זמן</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי טבלת התבנית, אפשר להחליף שכבה שלמה כל עוד הממשק נשמר. השכבה שמעליה (החיפוש, אחזור המסמכים וכו׳) רואה רק את הממשק.">שהממשק של השכבה יישאר כמו שהיה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ארגון מוסיף פורטל חדש מעל מערכת שכר ישנה שעובדת שנים, וכל אחד משלושה צוותים יקבל חלק אחר של המערכת. איזו שורה בטבלאות התבניות מתאימה למצב הזה יותר מכל השאר?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="דרישות תצוגה עתידיות לא ידועות הן סיבה ל-MVC. כאן הסיבות הן מערכת קיימת וחלוקה בין צוותים.">ה"מתי משתמשים" של MVC: דרישות תצוגה עתידיות לא ידועות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ארכיטקטורת שכבות מתאימה כשבונים יכולות חדשות מעל מערכות קיימות, וכשהפיתוח מפוזר בין צוותים שכל אחד אחראי על שכבה. שתי הסיבות קיימות כאן.">ה"מתי משתמשים" של שכבות: בנייה מעל מערכת קיימת וצוות לכל שכבה</button></li>
+        <li><button data-feedback="לוח שחור מתאים כשאין אסטרטגיית פתרון ידועה. חישוב שכר הוא תהליך מוגדר.">ה"מתי משתמשים" של לוח שחור: אין דרך פתרון ידועה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה ההבדל המהותי בין הדרך שבה רכיבי הלוח השחור עובדים יחד לבין הדרך שבה שכבות עובדות יחד?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. בלוח השחור כל הרכיבים ניגשים לאותו זיכרון גלובלי ורכיב שליטה בוחר מי פועל, בלי סדר קבוע. בשכבות כל שכבה מספקת שירותים לשכבה שמעליה, והקשרים קבועים בין שכבות סמוכות.">בלוח כולם עובדים על זיכרון משותף ורכיב שליטה בוחר מי פועל; בשכבות כל שכבה משרתת את השכבה שמעליה</button></li>
+        <li><button data-feedback="ההפך: בלוח השחור כל הרכיבים ניגשים ללוח, ובשכבות כל שכבה פונה לשכבה הסמוכה.">בלוח כל רכיב מדבר רק עם השכן שלו; בשכבות כולם ניגשים לזיכרון אחד</button></li>
+        <li><button data-feedback="גם בלוח השחור יש פיצול לחלקים: הפותרים עובדים באופן עצמאי, כל אחד על חלק מהבעיה. ההבדל הוא באופן שבו החלקים מתקשרים.">אין הבדל, שתיהן מחלקות את הבעיה לחלקים</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+<script src="../viz/26-layer-walk.js" defer></script>
+</body>
+</html>

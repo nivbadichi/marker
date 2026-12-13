@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>התמודדות עם שינוי: אבות טיפוס ומסירה מצטברת</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="06-coping-with-change">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: השינוי יגיע, השאלה כמה הוא יעלה</h2>
+    <p>
+      לפי ההרצאה, שינוי הוא בלתי נמנע בכל פרויקט תוכנה גדול. העסק משתנה, ולכן משתנות גם דרישות המערכת. טכנולוגיות חדשות פותחות אפשרויות חדשות לשפר את המימוש.
+      והפלטפורמות שהמערכת רצה עליהן משתנות, וזה מחייב שינוי באפליקציה.
+    </p>
+    <p>
+      לשינוי יש מחיר. הוא כולל עבודה חוזרת (<span dir="ltr">rework</span>), למשל ניתוח מחדש של הדרישות, וגם את העלות של מימוש הפונקציונליות החדשה.
+      הפרק מציג שתי דרכים להקטין את המחיר הזה, ושני כלים שמשרתים אותן: אב טיפוס ומסירה מצטברת.
+    </p>
+    <aside class="callout callout-key">
+      <p>אי אפשר לבטל את השינוי. אפשר רק לבחור: לגלות אותו מוקדם, לפני שהוא יקר, או לבנות את התהליך כך שיהיה זול לקבל אותו.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02-planning.pdf</span>, עמ׳ 19</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. הימנעות משינוי מול סבילות לשינוי</h2>
+    <table>
+      <thead><tr><th></th><th><span class="term" data-term="change-avoidance">הימנעות משינוי</span> (<span dir="ltr">change avoidance</span>)</th><th><span class="term" data-term="change-tolerance">סבילות לשינוי</span> (<span dir="ltr">change tolerance</span>)</th></tr></thead>
+      <tbody>
+        <tr><td>הרעיון</td><td>לצפות את השינויים האפשריים לפני שנדרשת עבודה חוזרת משמעותית</td><td>לתכנן את התהליך כך ששינויים יתקבלו בעלות נמוכה יחסית</td></tr>
+        <tr><td>הכלי בשקף</td><td>אב טיפוס שמראה ללקוחות תכונות מרכזיות של המערכת</td><td>בדרך כלל פיתוח מצטבר</td></tr>
+        <tr><td>איך זה עובד</td><td>הלקוח רואה משהו מוחשי ומגיב לפני שהמערכת נבנית</td><td>השינוי נכנס לתוספות שעוד לא פותחו. אם זה לא אפשרי, משנים רק תוספת אחת, חלק קטן מהמערכת</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02-planning.pdf</span>, עמ׳ 20–21</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. אב טיפוס: מה הוא ולמה הוא משמש</h2>
+    <p>
+      לפי ההרצאה, <span class="term" data-term="prototype">אב טיפוס</span> (<span dir="ltr">prototype</span>) הוא גרסה ראשונית של מערכת, שמשמשת להדגים רעיונות ולנסות אפשרויות תיכון.
+      השקף מונה שלושה מקומות בתהליך שבהם הוא שימושי:
+    </p>
+    <table>
+      <thead><tr><th>איפה בתהליך</th><th>למה</th></tr></thead>
+      <tbody>
+        <tr><td>הנדסת דרישות</td><td>לעזור לחלץ דרישות (<span dir="ltr">elicitation</span>) ולתקף אותן (<span dir="ltr">validation</span>)</td></tr>
+        <tr><td>תיכון</td><td>לחקור אפשרויות ולפתח תיכון של ממשק המשתמש</td></tr>
+        <tr><td>בדיקות</td><td>להריץ <span class="term" data-term="back-to-back-testing">בדיקות גב אל גב</span> (<span dir="ltr">back-to-back tests</span>): שני רכיבים מקבלים אותם קלטים, ומשווים את הפלטים שלהם</td></tr>
+      </tbody>
+    </table>
+    <p>היתרונות שהשקף מונה:</p>
+    <ul>
+      <li>שימושיות טובה יותר של המערכת.</li>
+      <li>התאמה קרובה יותר לצרכים האמיתיים של המשתמשים.</li>
+      <li>איכות תיכון טובה יותר.</li>
+      <li>תחזוקה קלה יותר.</li>
+      <li>פחות מאמץ פיתוח.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02-planning.pdf</span>, עמ׳ 22–23</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. תהליך פיתוח אב טיפוס</h2>
+    <p>התרשים בשקף מציג ארבע פעילויות, וכל אחת מסתיימת בתוצר משלה:</p>
+    <table>
+      <thead><tr><th>#</th><th>הפעילות</th><th>התוצר</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>קביעת המטרות של אב הטיפוס (<span dir="ltr">Establish prototype objectives</span>)</td><td>תוכנית לאב הטיפוס (<span dir="ltr">Prototyping plan</span>)</td></tr>
+        <tr><td>2</td><td>הגדרת הפונקציונליות שלו (<span dir="ltr">Define prototype functionality</span>)</td><td>הגדרה כללית (<span dir="ltr">Outline definition</span>)</td></tr>
+        <tr><td>3</td><td>פיתוח אב הטיפוס (<span dir="ltr">Develop prototype</span>)</td><td>אב טיפוס שאפשר להריץ (<span dir="ltr">Executable prototype</span>)</td></tr>
+        <tr><td>4</td><td>הערכת אב הטיפוס (<span dir="ltr">Evaluate prototype</span>)</td><td>דוח הערכה (<span dir="ltr">Evaluation report</span>)</td></tr>
+      </tbody>
+    </table>
+    <p>על שלב הפיתוח עצמו, השקף אומר:</p>
+    <ul>
+      <li>אפשר להשתמש בשפות או בכלים לבניית אב טיפוס מהירה.</li>
+      <li>מותר להשמיט פונקציונליות. אב הטיפוס מתמקד בחלקים של המוצר שלא מובנים היטב.</li>
+      <li>בדיקת שגיאות והתאוששות משגיאות יכולות לא להיכלל.</li>
+      <li>המיקוד הוא בדרישות הפונקציונליות ולא בדרישות הלא פונקציונליות, כמו אמינות ואבטחה.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02-planning.pdf</span>, עמ׳ 24–25</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. למה זורקים את אב הטיפוס</h2>
+    <p>
+      לפי ההרצאה, <span class="term" data-term="throwaway-prototype">אב טיפוס לזריקה</span> (<span dir="ltr">throw-away prototype</span>) צריך להיזרק אחרי הפיתוח, כי הוא לא בסיס טוב למערכת אמיתית. ארבע סיבות מופיעות בשקף:
+    </p>
+    <ol>
+      <li>ייתכן שאי אפשר לכוונן את המערכת כך שתעמוד בדרישות לא פונקציונליות.</li>
+      <li>לאבות טיפוס בדרך כלל אין תיעוד.</li>
+      <li>המבנה של אב הטיפוס בדרך כלל מתקלקל בגלל שינויים מהירים.</li>
+      <li>סביר שהוא לא יעמוד בתקני האיכות של הארגון.</li>
+    </ol>
+    <aside class="callout callout-warn">
+      <p>הטעות המסוכנת: אב טיפוס "כמעט עובד", ולכן מחליטים להמשיך ממנו. אבל ארבע הסיבות נובעות בדיוק ממה שהפך אותו למהיר לבנייה: הוא השמיט בדיקות שגיאות, דרישות לא פונקציונליות ותיעוד.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02-planning.pdf</span>, עמ׳ 26</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. מסירה מצטברת</h2>
+    <p>
+      ב<span class="term" data-term="incremental-delivery">מסירה מצטברת</span> (<span dir="ltr">incremental delivery</span>), במקום למסור את המערכת כיחידה אחת, הפיתוח והמסירה מתחלקים לתוספות (<span dir="ltr">increments</span>).
+      כל תוספת מוסרת חלק מהפונקציונליות הנדרשת.
+    </p>
+    <ul>
+      <li>דרישות המשתמשים מקבלות סדר עדיפויות, והדרישות בעדיפות הגבוהה ביותר נכנסות לתוספות הראשונות.</li>
+      <li>ברגע שהפיתוח של תוספת מתחיל, הדרישות שלה מוקפאות. הדרישות של התוספות הבאות יכולות להמשיך להתפתח.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02-planning.pdf</span>, עמ׳ 27</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. פיתוח מצטבר מול מסירה מצטברת</h2>
+    <p>השמות דומים, אבל ההרצאה מבחינה ביניהם:</p>
+    <table>
+      <thead><tr><th></th><th>פיתוח מצטבר (<span dir="ltr">incremental development</span>)</th><th>מסירה מצטברת (<span dir="ltr">incremental delivery</span>)</th></tr></thead>
+      <tbody>
+        <tr><td>מה קורה לתוספת</td><td>מפתחים אותה ומעריכים אותה לפני שממשיכים לבאה</td><td>פורסים אותה לשימוש אמיתי של משתמשי הקצה</td></tr>
+        <tr><td>מי מעריך</td><td>המשתמש או הלקוח, או מי שמייצג אותם</td><td>משתמשי הקצה, בעבודה אמיתית</td></tr>
+        <tr><td>הערות בשקף</td><td>הגישה הרגילה בשיטות זריזות</td><td>הערכה מציאותית יותר של שימוש מעשי, אבל קשה לממש אותה במערכות שמחליפות מערכת קיימת, כי לתוספות יש פחות פונקציונליות מהמערכת שמוחלפת</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-note">
+      <p>הפרק על Agile (<a href="10-agile.html">פרק 10</a>) מציג הבחנה אחרת, בין מצטבר לאיטרטיבי. אלה שתי הבחנות שונות, ולא כדאי לערבב ביניהן.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02-planning.pdf</span>, עמ׳ 28</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. התרשים: מהגדרת דרישות ועד מערכת סופית</h2>
+    <p>השקף הבא נקרא <span dir="ltr">"Iterative Development"</span>, והשלבים בתרשים שלו הם השלבים של המסירה המצטברת מהבלוק הקודם:</p>
+    <ol>
+      <li>הגדרת דרישות כלליות (<span dir="ltr">Define outline requirements</span>)</li>
+      <li>שיוך הדרישות לתוספות (<span dir="ltr">Assign requirements to increments</span>)</li>
+      <li>תיכון ארכיטקטורת המערכת (<span dir="ltr">Design system architecture</span>)</li>
+      <li>פיתוח תוספת (<span dir="ltr">Develop system increment</span>)</li>
+      <li>אימות התוספת (<span dir="ltr">Validate increment</span>)</li>
+      <li>שילוב התוספת (<span dir="ltr">Integrate increment</span>)</li>
+      <li>אימות המערכת (<span dir="ltr">Validate system</span>)</li>
+    </ol>
+    <p>
+      אחרי שלב 7 יש פיצול. אם המערכת עוד לא שלמה (<span dir="ltr">System incomplete</span>), חוזרים לשלב 4 ומפתחים את התוספת הבאה.
+      אם היא שלמה (<span dir="ltr">System complete</span>), מגיעים למערכת הסופית (<span dir="ltr">Final system</span>).
+    </p>
+    <aside class="callout callout-key">
+      <p>מה שלא חוזר על עצמו: הגדרת הדרישות הכלליות, השיוך לתוספות ותיכון הארכיטקטורה קורים פעם אחת, לפני הלולאה. רק הפיתוח, האימות והשילוב חוזרים בכל תוספת.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02-planning.pdf</span>, עמ׳ 29</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. הבעיות של מסירה מצטברת</h2>
+    <ul>
+      <li>
+        <strong>קשה לזהות מתקנים בסיסיים.</strong> רוב המערכות צריכות מתקנים בסיסיים שמשמשים חלקים שונים של המערכת.
+        אבל הדרישות לא מוגדרות בפירוט עד שמגיעים למימוש של כל תוספת, ולכן קשה לזהות מראש מתקנים משותפים שכל התוספות צריכות.
+      </li>
+      <li>
+        <strong>התנגשות עם מודל הרכש.</strong> המהות של תהליכים איטרטיביים היא שהאפיון מפותח יחד עם התוכנה.
+        זה מתנגש עם מודל הרכש של ארגונים רבים, שבו האפיון המלא של המערכת הוא חלק מהחוזה.
+      </li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02-planning.pdf</span>, עמ׳ 30</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. תרגיל: אב הטיפוס של מערכת המטופלים</h2>
+    <p>
+      צוות שמפתח את מערכת ניהול המטופלים בבריאות הנפש (<span dir="ltr">MHC-PMS</span>, אחת המערכות לדוגמה של הקורס) בנה בשבועיים אב טיפוס של מסכי הקבלה.
+      הרופאים התלהבו. אב הטיפוס נבנה בכלי מהיר, בלי בדיקת שגיאות ובלי טיפול באבטחה. מנהל הפרויקט מציע להמשיך לבנות מתוכו, כי "חבל לזרוק עבודה".
+    </p>
+    <p>מה עונים לו, לפי ההרצאה, ומה כן נשמר מהעבודה?</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>שלב 1, לזהות איזה אב טיפוס זה:</strong> הוא נבנה כדי להראות ללקוחות תכונות מרכזיות ולחלץ דרישות. זה אב טיפוס לזריקה, בשירות הימנעות משינוי.</div>
+        <div class="reveal-step"><strong>שלב 2, להתאים את ארבע הסיבות מהשקף:</strong> אבטחה היא דרישה לא פונקציונלית, וייתכן שאי אפשר לכוונן אליה את אב הטיפוס. אין תיעוד. המבנה התקלקל משינויים מהירים בשבועיים האלה. וכנראה הוא לא עומד בתקני האיכות של הארגון.</div>
+        <div class="reveal-step"><strong>שלב 3, מה נשמר:</strong> לא הקוד אלא מה שלמדו ממנו. התוצר של שלב ההערכה בתהליך אב הטיפוס הוא דוח הערכה: מה הרופאים צריכים באמת. הידע הזה עובר לדרישות של המערכת האמיתית.</div>
+        <div class="reveal-step"><strong>התשובה:</strong> לא ממשיכים מאב הטיפוס. זורקים את הקוד, שומרים את דוח ההערכה, ובונים את המערכת עם בדיקות שגיאות, אבטחה ותיעוד מההתחלה.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדיקה עצמית</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות שמפתח את תחנת מזג האוויר מראה לחוקרים מסך מדומה של הדוחות, עוד לפני שנכתבה שורת קוד אמיתית, כדי לגלות מה חסר. איזו אסטרטגיה זו?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. מראים ללקוח תכונות מרכזיות לפני שנבנית המערכת, כדי לגלות שינויים לפני שהם דורשים עבודה חוזרת. זו הימנעות משינוי, והכלי הוא אב טיפוס.">הימנעות משינוי</button></li>
+        <li><button data-feedback="סבילות לשינוי עוסקת בקבלת שינוי בעלות נמוכה אחרי שהוא הגיע, בדרך כלל בתוספות שעוד לא פותחו. כאן מנסים לגלות את השינוי לפני שהוא בכלל צריך לקרות.">סבילות לשינוי</button></li>
+        <li><button data-feedback="מסירה מצטברת פורסת חלקים אמיתיים של המערכת למשתמשים. מסך מדומה הוא אב טיפוס, לא תוספת שנמסרת.">מסירה מצטברת</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">באמצע הפרויקט הלקוח מבקש שינוי. הצוות עובד בתוספות, והשינוי נוגע רק לתכונה שמתוכננת לתוספת הרביעית מתוך שש. למה, לפי ההרצאה, השינוי יהיה זול יחסית?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="אב טיפוס לא קשור כאן. הזול נובע מכך שהתוספת עוד לא פותחה.">כי יש לצוות אב טיפוס שאפשר לשנות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. זו סבילות לשינוי: השינוי נכנס לתוספת שעוד לא פותחה, ולכן אין עבודה חוזרת על קוד קיים.">כי השינוי נכנס לתוספת שעוד לא פותחה, ולכן אין עבודה חוזרת</button></li>
+        <li><button data-feedback="לפי השקף, דרישות של תוספת מוקפאות רק כשהפיתוח שלה מתחיל. התוספת הרביעית עוד לא התחילה, ולכן אפשר לשנות אותה.">כי כל הדרישות כבר מוקפאות, ולכן לא צריך לשנות כלום</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">שני צוותים כתבו כל אחד גרסה של אותו רכיב חישוב. מזינים לשתי הגרסאות אותם קלטים ומשווים את התוצאות. מה זה, ובאיזה שלב זה שימושי לפי השקף?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="אב טיפוס בהנדסת דרישות עוזר לחלץ ולתקף דרישות. השוואת פלטים של שני רכיבים שייכת לבדיקות.">אב טיפוס להנדסת דרישות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בבדיקות גב אל גב שני רכיבים מקבלים אותם קלטים, ומשווים את הפלטים. השקף מציין זאת כשימוש של אב טיפוס בשלב הבדיקות.">בדיקות גב אל גב, בשלב הבדיקות</button></li>
+        <li><button data-feedback="אימות התוספת בודק תוספת אחת לפני שמשלבים אותה. כאן משווים שני מימושים זה מול זה, וזו בדיקת גב אל גב.">אימות תוספת, במסירה מצטברת</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">אב טיפוס נבנה מהר ועבד יפה בהדגמה, אבל קורס תחת עומס של מאה משתמשים. לפי השקף על בניית אב טיפוס, למה זה צפוי?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="השקף לא מייחס את זה לכלי מסוים. הסיבה היא מה שאב טיפוס מראש לא מנסה לכסות.">כי כלים לבניית אב טיפוס מהירה תמיד איטיים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. אב טיפוס מתמקד בדרישות פונקציונליות ולא בדרישות לא פונקציונליות. עמידה בעומס היא דרישה לא פונקציונלית, ולכן לא נבנתה בו. זו גם אחת הסיבות לזרוק אותו.">כי אב טיפוס מתמקד בדרישות הפונקציונליות, ולא בדרישות לא פונקציונליות כמו עמידה בעומס</button></li>
+        <li><button data-feedback="ההדגמה הצליחה, כלומר הפונקציונליות עובדת. הבעיה היא בדרישה לא פונקציונלית.">כי אב הטיפוס לא הגדיר את הפונקציונליות שלו מראש</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ארגון מחליף מערכת ותיקה שעובדת היטב ועושה הרבה. הצוות מציע למסור את המערכת החדשה למשתמשים בתוספות. מה הבעיה שההרצאה מזהירה מפניה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="המשתמשים כן יכולים להעריך, וזה אפילו היתרון של מסירה מצטברת. הבעיה היא במה שהתוספות מכילות.">המשתמשים לא יוכלו להעריך את התוספות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לתוספות הראשונות יש פחות פונקציונליות מהמערכת שהן מחליפות, ולכן קשה לשכנע משתמשים לעבור אליהן. השקף מציין שמסירה מצטברת קשה לממש במערכות מחליפות.">לתוספות הראשונות יש פחות פונקציונליות מהמערכת הוותיקה, ולכן קשה לעבור אליהן</button></li>
+        <li><button data-feedback="אין בשקף טענה כזו. הקושי במערכת מחליפה הוא הפער בפונקציונליות מול המערכת הקיימת.">אסור להפעיל שתי מערכות במקביל</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בתוספת השלישית הצוות מגלה שכל התוספות צריכות מנגנון משותף לניהול משתמשים, שאף תוספת קודמת לא בנתה כראוי. איזו בעיה של מסירה מצטברת זו?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. כי הדרישות לא מוגדרות בפירוט עד שמגיעים לכל תוספת, קשה לזהות מראש מתקנים בסיסיים שכל המערכת צריכה.">קשה לזהות מתקנים בסיסיים משותפים, כי הדרישות לא מפורטות עד שמגיעים לכל תוספת</button></li>
+        <li><button data-feedback="ההתנגשות עם מודל הרכש עוסקת בחוזה ובאפיון המלא, לא במנגנון טכני שחסר.">התנגשות עם מודל הרכש של הארגון</button></li>
+        <li><button data-feedback="הדרישות של התוספות שכבר פותחו אכן הוקפאו, אבל זו לא הבעיה. הבעיה היא שהצורך המשותף לא זוהה מראש.">הדרישות של תוספת מוקפאות מוקדם מדי</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לפי תרשים השקף "<span dir="ltr">Iterative Development</span>", צוות סיים לאמת את המערכת אחרי התוספת השנייה, והיא עוד לא שלמה. מה השלב הבא?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="תיכון הארכיטקטורה קורה פעם אחת, לפני הלולאה. התרשים לא חוזר אליו בכל תוספת.">לחזור לתיכון ארכיטקטורת המערכת</button></li>
+        <li><button data-correct="true" data-feedback="נכון. כשהמערכת לא שלמה, הלולאה חוזרת לפיתוח התוספת הבאה. הגדרת הדרישות, השיוך והארכיטקטורה לא חוזרים.">לפתח את התוספת הבאה</button></li>
+        <li><button data-feedback="הגדרת הדרישות הכלליות היא השלב הראשון, והוא לא חלק מהלולאה.">להגדיר מחדש את הדרישות הכלליות</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>המודל הספירלי ו-RUP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="07-spiral-and-rup">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: ספירלה במקום מדרגות</h2>
+    <p>
+      במפל המים (<a href="05-process-models.html">פרק 5</a>) התהליך הוא רצף של שלבים, ואם משהו משתבש חוזרים אחורה.
+      המודל הספירלי של בוהם (<span dir="ltr">Boehm</span>) מצייר את אותו תהליך אחרת: ספירלה שמתרחבת מהמרכז החוצה.
+      כל סיבוב של הספירלה הוא שלב בתהליך, ובכל סיבוב, לפני שמפתחים משהו, עוצרים לבדוק מה הסיכונים.
+    </p>
+    <p>החלק השני של הפרק מציג את <span dir="ltr">RUP</span>, מודל היברידי שמשלב רכיבים מכל המודלים הכלליים.</p>
+    <aside class="callout callout-key">
+      <p>המילה החשובה בספירלה היא "סיכון": הסיכונים מוערכים ומטופלים במפורש לאורך כל התהליך, בכל סיבוב מחדש.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02-planning.pdf</span>, עמ׳ 31</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. המודל הספירלי של בוהם</h2>
+    <p>לפי ההרצאה, ארבעה דברים מאפיינים את <span class="term" data-term="spiral-model">המודל הספירלי</span>:</p>
+    <ul>
+      <li>התהליך מיוצג כספירלה, ולא כרצף של פעילויות עם חזרות אחורה.</li>
+      <li>כל לולאה בספירלה מייצגת שלב בתהליך.</li>
+      <li>אין שלבים קבועים, כמו אפיון או תיכון. הלולאות נבחרות לפי מה שנדרש.</li>
+      <li>הסיכונים מוערכים ומטופלים במפורש לאורך כל התהליך.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02-planning.pdf</span>, עמ׳ 31</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. ארבעת הרבעים</h2>
+    <p>כל סיבוב עובר בארבעה רבעים (<span dir="ltr">sectors</span>), בסדר קבוע:</p>
+    <table>
+      <thead><tr><th>#</th><th>הרבע בתרשים</th><th>מה קורה בו, לפי ההרצאה</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>קביעת מטרות, חלופות ואילוצים (<span dir="ltr">Objective setting</span>)</td><td>מזהים את המטרות הספציפיות של השלב הזה</td></tr>
+        <tr><td>2</td><td>הערכת סיכונים והקטנתם (<span dir="ltr">Risk assessment and reduction</span>)</td><td>מעריכים את הסיכונים ומפעילים פעולות שמקטינות את הסיכונים המרכזיים</td></tr>
+        <tr><td>3</td><td>פיתוח ואימות (<span dir="ltr">Development and validation</span>)</td><td>בוחרים מודל פיתוח לשלב, וזה יכול להיות כל אחד מהמודלים הכלליים</td></tr>
+        <tr><td>4</td><td>תכנון (<span dir="ltr">Planning</span>)</td><td>סוקרים את הפרויקט ומתכננים את השלב הבא של הספירלה</td></tr>
+      </tbody>
+    </table>
+    <p>
+      בתרשים שבשקף, ברבע השני של כל סיבוב יש ניתוח סיכונים (<span dir="ltr">Risk analysis</span>) ואב טיפוס: אב טיפוס 1, 2 ו-3, ובסיבוב החיצוני אב טיפוס מבצעי (<span dir="ltr">Operational prototype</span>).
+      ברבע השלישי התוצרים מתקדמים מסיבוב לסיבוב: מתפיסת ההפעלה (<span dir="ltr">Concept of Operation</span>), דרך דרישות התוכנה ותיכון המוצר, ועד תיכון מפורט, קוד, בדיקות ושירות.
+      ברבע הרביעי מופיעות התוכניות: תוכנית דרישות ותוכנית מחזור חיים, תוכנית פיתוח, ותוכנית אינטגרציה ובדיקות. לאורך הדרך מופיעים גם סימולציות, מודלים ומדדי ביצועים (<span dir="ltr">benchmarks</span>), ונקודת סקירה (<span dir="ltr">REVIEW</span>).
+    </p>
+    <figure class="viz-wrap">
+      <div class="viz" data-viz="07-spiral-loops"></div>
+      <figcaption>מעבר על הספירלה רבע אחרי רבע: מה השקף שם בכל רבע בכל סיבוב · <span dir="ltr">lecture-02-planning.pdf</span>, עמ׳ 32–33</figcaption>
+    </figure>
+    <script src="../viz/07-spiral-loops.js"></script>
+    <aside class="callout callout-note">
+      <p>בתרשים שבשקף המילה <span dir="ltr">prototype</span> כתובה פעם אחת עם שגיאת כתיב (<span dir="ltr">protoype</span>). המשמעות לא משתנה: זה אב טיפוס כמו בשאר הסיבובים.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02-planning.pdf</span>, עמ׳ 32–33</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. השפעה גדולה, שימוש מועט</h2>
+    <p>
+      לפי ההרצאה, המודל הספירלי השפיע מאוד על הדרך שבה אנשים חושבים על איטרציה בתהליכי תוכנה ועל גישה מונחית סיכונים (<span class="term" data-term="risk-driven">מונחה סיכונים</span>, <span dir="ltr">risk-driven</span>) לפיתוח.
+      אבל בפועל משתמשים בו לעתים רחוקות לפיתוח מעשי של תוכנה, לפחות בצורה שבה פורסם.
+    </p>
+    <aside class="callout callout-note">
+      <p>הפרק על המודלים מונחי התוכנית (<a href="09-process-layers.html">פרק 9</a>) חוזר לספירלה מזווית נוספת, עם מה שמוסיפים המסמכים בעברית ובאנגלית של הקורס.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02-planning.pdf</span>, עמ׳ 34</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. RUP: מודל היברידי עם שלוש נקודות מבט</h2>
+    <p>
+      לפי ההרצאה, <span class="term" data-term="rup">RUP</span> (בשקף <span dir="ltr">(R)UP</span>) הוא מודל תהליך מודרני שנגזר מהעבודה על <span dir="ltr">UML</span>.
+      הוא מודל היברידי: הוא מאחד רכיבים מכל מודלי התהליך הכלליים. הוא מתואר משלוש נקודות מבט:
+    </p>
+    <table>
+      <thead><tr><th>נקודת המבט</th><th>מה היא מראה</th></tr></thead>
+      <tbody>
+        <tr><td>דינמית (<span dir="ltr">dynamic</span>)</td><td>את השלבים לאורך זמן</td></tr>
+        <tr><td>סטטית (<span dir="ltr">static</span>)</td><td>את הפעילויות שמתבצעות בתהליך</td></tr>
+        <tr><td>מעשית (<span dir="ltr">practice</span>)</td><td>פרקטיקות טובות שמומלצות</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02-planning.pdf</span>, עמ׳ 35</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. ארבעת השלבים של RUP</h2>
+    <table>
+      <thead><tr><th>השלב</th><th>מה קורה בו</th></tr></thead>
+      <tbody>
+        <tr><td><span class="term" data-term="inception">התחלה</span> (<span dir="ltr">Inception</span>)</td><td>בונים את התיק העסקי (<span dir="ltr">business case</span>) של המערכת</td></tr>
+        <tr><td><span class="term" data-term="elaboration">הרחבה</span> (<span dir="ltr">Elaboration</span>)</td><td>מבינים את תחום הבעיה ואת ארכיטקטורת המערכת</td></tr>
+        <tr><td><span class="term" data-term="construction-phase">בנייה</span> (<span dir="ltr">Construction</span>)</td><td>תיכון המערכת, תכנות ובדיקות</td></tr>
+        <tr><td><span class="term" data-term="transition-phase">מעבר</span> (<span dir="ltr">Transition</span>)</td><td>פורסים את המערכת בסביבת ההפעלה שלה</td></tr>
+      </tbody>
+    </table>
+    <p>השקף מוסיף שהשלבים עצמם חוזרים באיטרציות (<span dir="ltr">phase iteration</span>).</p>
+    <p>
+      תרשים ה"דבשות" שבשקף הבא מציג את התמונה המלאה. בשורות יש תחומי עבודה (<span dir="ltr">disciplines</span>): תכנון, ניתוח, ארכיטקטורה, תיכון, מימוש, אינטגרציה ובדיקות.
+      בעמודות יש ארבעת השלבים, מחולקים לאיטרציות (<span dir="ltr">Preliminary, #1, #2 ...</span>). הגובה של כל "דבשת" מראה כמה עבודה יש באותו תחום באותו זמן.
+      הניתוח והארכיטקטורה מגיעים לשיא מוקדם, המימוש מגיע לשיא בשלב הבנייה, והבדיקות עולות לקראת הסוף.
+    </p>
+    <aside class="callout callout-key">
+      <p>ההבדל ממפל המים: ב-RUP תחומי העבודה לא מחכים זה לזה. בכל איטרציה יש קצת מכל תחום, רק במינון אחר.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02-planning.pdf</span>, עמ׳ 36–37</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. שש הפרקטיקות הטובות, ומה החוזקות והחולשות</h2>
+    <p>נקודת המבט המעשית של RUP ממליצה על שש פרקטיקות:</p>
+    <ol>
+      <li>לפתח את התוכנה באיטרציות.</li>
+      <li>לנהל את הדרישות.</li>
+      <li>להשתמש בארכיטקטורות מבוססות רכיבים.</li>
+      <li>למדל את התוכנה בצורה חזותית.</li>
+      <li>לאמת את איכות התוכנה.</li>
+      <li>לשלוט בשינויים בתוכנה.</li>
+    </ol>
+    <table>
+      <thead><tr><th>חוזקות</th><th>חולשות</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>
+            <ul>
+              <li>מבוסס על עקרונות נכונים של הנדסת תוכנה.</li>
+              <li>נותן להנהלה נראות של התהליך.</li>
+              <li>מתואר ב-<span dir="ltr">HTML</span>.</li>
+            </ul>
+          </td>
+          <td>
+            <ul>
+              <li>מכסה רק את תהליך הפיתוח, לא את כל תהליך התוכנה.</li>
+              <li>אין תמיכה בתשתית שמשותפת לכמה מערכות.</li>
+              <li>האופי האיטרטיבי זר למפתחים מנוסים רבים.</li>
+              <li>מונחה כלים, ולכן לא מספיק למערכות מורכבות.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02-planning.pdf</span>, עמ׳ 38–40</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. תרגיל: לאיזה שלב של RUP זה שייך?</h2>
+    <p>צוות שמפתח את תחנת מזג האוויר בשטח פתוח (אחת המערכות לדוגמה של הקורס) עובד לפי RUP. לאיזה שלב שייכת כל אחת מהמשימות הבאות?</p>
+    <ol>
+      <li>להסביר לגוף המממן למה כדאי לבנות את התחנה ומה התועלת ממנה.</li>
+      <li>להבין איך נאספים נתוני מזג אוויר בשטח, ולהחליט על מבנה המערכת ועל החלקים שלה.</li>
+      <li>לתכנת את איסוף הנתונים ולבדוק אותו.</li>
+      <li>להתקין את התחנות בשטח ולהפעיל אותן.</li>
+    </ol>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>משימה 1, התחלה:</strong> זה התיק העסקי של המערכת, והוא נבנה בשלב ה-<span dir="ltr">Inception</span>.</div>
+        <div class="reveal-step"><strong>משימה 2, הרחבה:</strong> הבנת תחום הבעיה והארכיטקטורה הם בדיוק מה שהשקף מייחס ל-<span dir="ltr">Elaboration</span>.</div>
+        <div class="reveal-step"><strong>משימה 3, בנייה:</strong> תיכון, תכנות ובדיקות שייכים ל-<span dir="ltr">Construction</span>.</div>
+        <div class="reveal-step"><strong>משימה 4, מעבר:</strong> פריסה בסביבת ההפעלה היא <span dir="ltr">Transition</span>.</div>
+        <div class="reveal-step"><strong>הערה:</strong> לפי תרשים הדבשות, גם בשלב הבנייה יש עוד קצת עבודת ניתוח, ובשלב ההרחבה כבר יש קצת מימוש. השיוך הוא לפי איפה עיקר העבודה, לא איפה היא היחידה.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדיקה עצמית</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות שעובד לפי הספירלה מתלבט בתחילת סיבוב: לא ברור אם רכיב התקשורת יעמוד בעומס. מה הצעד שהמודל מכתיב לפני שכותבים את הרכיב?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="במודל הספירלי לא מתחילים לפתח לפני שמטפלים בסיכון. הפיתוח הוא הרבע השלישי.">לכתוב את הרכיב מהר, ולבדוק אותו בסוף הסיבוב</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הרבע השני של כל סיבוב הוא הערכת סיכונים והקטנתם, ובתרשים הוא כולל ניתוח סיכונים ואב טיפוס. רק אחרי זה עוברים לפיתוח.">להעריך את הסיכון ולהקטין אותו, למשל באב טיפוס, לפני שמפתחים</button></li>
+        <li><button data-feedback="אין בספירלה שלבים קבועים שמחייבים לחכות. הסיכון מטופל באותו סיבוב, ברבע השני.">לדחות את השאלה לסיבוב האחרון, שבו מופיעות הבדיקות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מנהל אומר: "בספירלה תמיד יש בדיוק ארבעה סיבובים: מושג, דרישות, תיכון ומימוש". מה לא נכון בטענה, לפי ההרצאה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. לפי השקף, אין בספירלה שלבים קבועים. הלולאות נבחרות לפי מה שנדרש. התרשים מראה ארבעה סיבובים כדוגמה.">אין בספירלה שלבים קבועים: הלולאות נבחרות לפי מה שנדרש</button></li>
+        <li><button data-feedback="מספר הרבעים בכל סיבוב באמת ארבעה, אבל זה לא מה שהמנהל טען. הוא דיבר על מספר הסיבובים.">בכל סיבוב יש שלושה רבעים, לא ארבעה</button></li>
+        <li><button data-feedback="הטענה לא עוסקת בסיכונים. הטעות היא בקביעה שמספר הסיבובים ותוכנם קבועים.">בספירלה אין ניתוח סיכונים, ולכן אין צורך בסיבובים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ברבע השלישי של סיבוב מסוים, הצוות מחליט לפתח את החלק הזה בפיתוח מצטבר. האם זה מתאים למודל הספירלי?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הספירלה לא מחייבת מפל מים. השקף אומר שבכל סיבוב בוחרים מודל פיתוח.">לא, בספירלה הפיתוח תמיד נעשה במפל מים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי השקף, ברבע הפיתוח והאימות בוחרים מודל פיתוח לשלב, והוא יכול להיות כל אחד מהמודלים הכלליים.">כן, ברבע הפיתוח בוחרים מודל פיתוח, וזה יכול להיות כל אחד מהמודלים הכלליים</button></li>
+        <li><button data-feedback="אין בספירלה רבע שאוסר פיתוח. הפיתוח קורה ברבע השלישי, במודל שנבחר.">לא, בספירלה פיתוח מותר רק בסיבוב החיצוני</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ההרצאה אומרת שהספירלה השפיעה מאוד, אבל משתמשים בה לעתים רחוקות. איך שתי הטענות מתיישבות?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. ההשפעה היא על הרעיונות: איטרציה וגישה מונחית סיכונים. מה שכמעט לא משתמשים בו הוא המודל בצורה שבה פורסם.">הרעיונות שלה, איטרציה וגישה מונחית סיכונים, השפיעו, אבל את המודל כפי שפורסם כמעט לא מיישמים</button></li>
+        <li><button data-feedback="ההרצאה לא אומרת שהמודל הוחלף במודל אחר. היא מבחינה בין השפעת הרעיונות לבין שימוש במודל עצמו.">היא השפיעה רק בעבר, והיום הוחלפה לגמרי</button></li>
+        <li><button data-feedback="ההרצאה לא מצמצמת את ההשפעה לתחום מסוים. ההבחנה היא בין הרעיונות לבין המודל כפי שפורסם.">היא השפיעה רק על פרויקטים צבאיים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות לפי RUP נמצא בשלב הבנייה, ומישהו טוען: "עכשיו אסור לגעת בניתוח, הוא נגמר בשלב הקודם". מה מלמד תרשים הדבשות?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ב-RUP תחומי העבודה לא נגמרים בסוף שלב. זה ההבדל המרכזי ממפל המים.">הוא צודק, כל תחום עבודה שייך לשלב אחד בלבד</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בתרשים, כל תחום עבודה נמשך לאורך כמה שלבים, רק בעוצמה משתנה. הניתוח מגיע לשיא מוקדם, אבל לא נעלם בשלב הבנייה.">הוא טועה: הניתוח מגיע לשיא מוקדם, אבל נמשך בהיקף קטן יותר גם בשלבים הבאים</button></li>
+        <li><button data-feedback="התרשים מראה שהניתוח מגיע לשיא דווקא מוקדם, לא בשלב הבנייה.">הוא טועה: הניתוח מגיע לשיא דווקא בשלב הבנייה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ארגון מנהל עשרות מערכות שחולקות תשתית משותפת, ושוקל לאמץ RUP לכל העבודה, כולל התחזוקה של התשתית. איזו חולשה מהשקף רלוונטית במיוחד?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="האופי האיטרטיבי הוא חולשה אחרת, שעוסקת במפתחים. כאן הבעיה היא התשתית המשותפת וההיקף של התהליך.">שהאופי האיטרטיבי זר למפתחים מנוסים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי השקף, RUP מכסה רק את תהליך הפיתוח ולא את כל תהליך התוכנה, ואין בו תמיכה בתשתית של כמה מערכות. שתי החולשות פוגעות בדיוק בתרחיש הזה.">שהוא מכסה רק את תהליך הפיתוח, ואין בו תמיכה בתשתית שמשותפת לכמה מערכות</button></li>
+        <li><button data-feedback="נראות להנהלה היא דווקא חוזקה של RUP לפי השקף.">שהוא לא נותן להנהלה נראות של התהליך</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

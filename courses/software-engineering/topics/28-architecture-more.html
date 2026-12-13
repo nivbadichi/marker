@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הנדסת תוכנה מבוזרת: מאפיינים, סוגיות ותבניות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="28-architecture-more">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: מערכת אחת על הרבה מחשבים</h2>
+    <p>
+      החלק האחרון של ההרצאה עובר מתבניות כלליות למערכות שרצות על כמה מחשבים. ההרצאה קובעת שכמעט כל מערכת ממוחשבת גדולה היום היא מערכת מבוזרת, ולכן הנדסת תוכנה מבוזרת חשובה מאוד למערכות ארגוניות.
+    </p>
+    <p>הפרק בנוי בשלושה צעדים:</p>
+    <ol>
+      <li><b>מה מרוויחים</b> מפיזור: חמישה מאפיינים.</li>
+      <li><b>מה זה עולה</b>: הסוגיות שמערכת מבוזרת חייבת להתמודד איתן.</li>
+      <li><b>איך מארגנים</b>: חמש תבניות ארכיטקטורה למערכות מבוזרות.</li>
+    </ol>
+    <aside class="callout callout-key">
+      <p>אותה תכונה מופיעה בשני הצדדים. מערכת מבוזרת יכולה לגדול ולהמשיך לעבוד אחרי תקלה, אבל היא גם מורכבת יותר, אין לה סמכות מרכזית אחת, ויש בה יותר דרכים לתקוף אותה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 42–45</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. מערכת מבוזרת ומה היא נותנת</h2>
+    <p>ההרצאה מביאה הגדרה ל<span class="term" data-term="distributed-system">מערכת מבוזרת</span> (<span dir="ltr">distributed system</span>):</p>
+    <blockquote><span dir="ltr">"… a collection of independent computers that appears to the user as a single coherent system."</span></blockquote>
+    <p>כלומר אוסף של מחשבים עצמאיים שנראה למשתמש כמערכת אחת. עיבוד המידע מתפזר על כמה מחשבים, במקום להיות מוגבל למכונה אחת.</p>
+    <table>
+      <thead><tr><th>מאפיין</th><th>מה הוא אומר לפי ההרצאה</th></tr></thead>
+      <tbody>
+        <tr><td>שיתוף משאבים (<span dir="ltr">Resource sharing</span>)</td><td>שיתוף של משאבי חומרה ותוכנה</td></tr>
+        <tr><td>פתיחות (<span dir="ltr">Openness</span>)</td><td>שימוש בציוד ובתוכנה של ספקים שונים</td></tr>
+        <tr><td>מקביליות (<span dir="ltr">Concurrency</span>)</td><td>עיבוד במקביל כדי לשפר ביצועים</td></tr>
+        <tr><td>סקיילביליות (<span dir="ltr">Scalability</span>)</td><td>הגדלת התפוקה על ידי הוספת משאבים</td></tr>
+        <tr><td>עמידות בתקלות (<span dir="ltr">Fault tolerance</span>)</td><td>היכולת להמשיך לפעול אחרי שקרתה תקלה</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 43–44</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. הסוגיות: שקיפות, פתיחות וגדילה</h2>
+    <p>מערכות מבוזרות מורכבות יותר ממערכות שרצות על מעבד יחיד. לפי ההרצאה, המורכבות נובעת מכך שחלקים שונים של המערכת מנוהלים בנפרד, וגם הרשת מנוהלת בנפרד. אין סמכות אחת שאחראית על כל המערכת, ולכן שליטה מלמעלה למטה (<span dir="ltr">top-down</span>) בלתי אפשרית.</p>
+
+    <h3>שקיפות (<span dir="ltr">Transparency</span>)</h3>
+    <ul>
+      <li>באופן אידיאלי, המשתמשים לא אמורים לדעת שהמערכת מבוזרת, והשירותים לא אמורים להיות תלויים במאפייני הפיזור.</li>
+      <li>בפועל זה בלתי אפשרי, כי חלקי המערכת מנוהלים בנפרד ויש עיכובים ברשת. לעיתים קרובות עדיף שהמשתמשים <b>יידעו</b> על הפיזור, כדי שיוכלו להתמודד עם בעיות.</li>
+      <li>כדי להשיג שקיפות, מפנים למשאבים בכתובת לוגית ולא פיזית. ה<span class="term" data-term="middleware">תווכה</span> (<span dir="ltr">middleware</span>) ממפה משאבים לוגיים למשאבים פיזיים.</li>
+    </ul>
+
+    <h3>פתיחות (<span dir="ltr">Openness</span>)</h3>
+    <ul>
+      <li>מערכות מבוזרות פתוחות בנויות לפי תקנים מקובלים.</li>
+      <li>אפשר לשלב בהן רכיבים מכל ספק, והם יכולים לעבוד יחד עם שאר רכיבי המערכת.</li>
+      <li>רכיבים יכולים להיות מפותחים בנפרד, בכל שפת תכנות. אם הם עומדים בתקנים, הם יעבדו עם רכיבים אחרים.</li>
+      <li>תקני שירותי הרשת (<span dir="ltr">Web service standards</span>) לארכיטקטורות מוכוונות שירותים פותחו כתקנים פתוחים.</li>
+    </ul>
+
+    <h3>סקיילביליות (<span dir="ltr">Scalability</span>)</h3>
+    <p>ה<span class="term" data-term="scalability">סקיילביליות</span> של מערכת היא היכולת שלה לספק שירות באיכות גבוהה כשהדרישות ממנה גדלות. ההרצאה מפרקת אותה לשלושה ממדים:</p>
+    <table>
+      <thead><tr><th>ממד</th><th>צריך להיות אפשר...</th></tr></thead>
+      <tbody>
+        <tr><td>גודל (<span dir="ltr">Size</span>)</td><td>להוסיף משאבים למערכת כדי לעמוד במספר גדל של משתמשים</td></tr>
+        <tr><td>פיזור (<span dir="ltr">Distribution</span>)</td><td>לפזר את רכיבי המערכת גאוגרפית בלי לפגוע בביצועים</td></tr>
+        <tr><td>יכולת ניהול (<span dir="ltr">Manageability</span>)</td><td>לנהל את המערכת כשהיא גדלה, גם אם חלקים ממנה נמצאים בארגונים עצמאיים</td></tr>
+      </tbody>
+    </table>
+    <p>ההרצאה מבחינה בין <b>גדילה כלפי מעלה</b> (<span dir="ltr">scaling up</span>), כלומר מערכת חזקה יותר, לבין <b>גדילה לרוחב</b> (<span dir="ltr">scaling out</span>), כלומר יותר עותקים של המערכת.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 45–48</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. הסוגיות: אבטחה, איכות שירות ותקלות</h2>
+    <h3>אבטחה</h3>
+    <ul>
+      <li>כשמערכת מבוזרת, מספר הדרכים לתקוף אותה גדל מאוד לעומת מערכת מרכזית.</li>
+      <li>אם תוקף הצליח לפגוע בחלק אחד, הוא עלול להשתמש בו כ"דלת אחורית" לחלקים אחרים.</li>
+      <li>ייתכן שארגונים שונים מחזיקים חלקים שונים של המערכת, ולהם מדיניות ומנגנוני אבטחה שלא מתיישבים זה עם זה.</li>
+    </ul>
+    <table>
+      <thead><tr><th>סוג מתקפה</th><th>מה קורה</th></tr></thead>
+      <tbody>
+        <tr><td>יירוט (<span dir="ltr">Interception</span>)</td><td>תוקף מיירט את התקשורת בין חלקי המערכת, ונפגעת הסודיות</td></tr>
+        <tr><td>שיבוש (<span dir="ltr">Interruption</span>)</td><td>שירותי המערכת מותקפים ולא ניתנים כמצופה. מתקפות מניעת שירות (<span dir="ltr">denial of service</span>) מציפות צומת בבקשות לא לגיטימיות, כך שהוא לא מצליח לטפל בבקשות תקינות</td></tr>
+        <tr><td>שינוי (<span dir="ltr">Modification</span>)</td><td>תוקף משנה נתונים או שירותים במערכת</td></tr>
+        <tr><td>זיוף (<span dir="ltr">Fabrication</span>)</td><td>תוקף מייצר מידע שלא אמור להתקיים, ומשתמש בו כדי לקבל הרשאות</td></tr>
+      </tbody>
+    </table>
+
+    <h3>איכות שירות (<span dir="ltr">QoS</span>)</h3>
+    <p><span class="term" data-term="quality-of-service">איכות השירות</span> של מערכת מבוזרת משקפת את היכולת שלה לספק את השירותים באופן אמין, עם זמן תגובה ותפוקה שמקובלים על המשתמשים. היא קריטית במיוחד כשהמערכת מטפלת בנתונים תלויי זמן, כמו זרמי קול או וידאו: אם איכות השירות יורדת מתחת לסף מסוים, הקול או הווידאו עלולים להיפגע עד שאי אפשר להבין אותם.</p>
+
+    <h3>ניהול תקלות</h3>
+    <p>במערכת מבוזרת אי אפשר להימנע מתקלות, ולכן צריך לתכנן אותה כך שתהיה עמידה בפניהן. ההרצאה מביאה ציטוט:</p>
+    <blockquote><span dir="ltr">"You know that you have a distributed system when the crash of a system that you've never heard of stops you getting any work done."</span></blockquote>
+    <p>לפי ההרצאה, מערכת מבוזרת צריכה לכלול מנגנונים ש:</p>
+    <ol>
+      <li>מגלים אם רכיב במערכת נכשל;</li>
+      <li>ממשיכים לספק כמה שיותר שירותים למרות הכשל;</li>
+      <li>מתאוששים מהכשל אוטומטית, כמה שיותר מהר.</li>
+    </ol>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 49–52</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. שרת-לקוח: תהליכים מול מחשבים</h2>
+    <p>מערכות מבוזרות שניגשים אליהן דרך האינטרנט מאורגנות בדרך כלל כמערכות שרת-לקוח. המשתמש עובד מול תוכנית שרצה על המחשב המקומי שלו (למשל דפדפן או אפליקציה בטלפון), והיא מדברת עם תוכנית שרצה על מחשב מרוחק (למשל שרת <span dir="ltr">Web</span>). המחשב המרוחק מספק שירותים, כמו גישה לדפי אינטרנט, שזמינים ללקוחות חיצוניים.</p>
+    <p>ההרצאה מראה את אותה מערכת בשני תרשימים:</p>
+    <table>
+      <thead><tr><th></th><th>אינטראקציה בין תהליכים</th><th>מיפוי למחשבים ברשת</th></tr></thead>
+      <tbody>
+        <tr><td>מה רואים</td><td>ארבעה תהליכי שרת (<span dir="ltr">s1–s4</span>) ושנים-עשר תהליכי לקוח (<span dir="ltr">c1–c12</span>), וכל לקוח מחובר לשרת</td><td>שני מחשבי שרת (<span dir="ltr">SC1, SC2</span>) ושישה מחשבי לקוח (<span dir="ltr">CC1–CC6</span>), כולם על רשת אחת</td></tr>
+        <tr><td>דוגמה מהתרשים</td><td>ארבעה תהליכי שרת נפרדים</td><td><span dir="ltr">SC2</span> מריץ את <span dir="ltr">s1, s2</span>, ו-<span dir="ltr">SC1</span> מריץ את <span dir="ltr">s3, s4</span>. מחשב הלקוח <span dir="ltr">CC4</span> מריץ שלושה תהליכי לקוח: <span dir="ltr">c5, c6, c7</span></td></tr>
+      </tbody>
+    </table>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת ההסבר">מה ההבדל בין שני התרשימים?</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>התרשים הראשון</strong> מדבר על <b>תהליכים</b>: מי מבקש שירות ממי. הוא לא אומר כלום על מספר המחשבים.</div>
+        <div class="reveal-step"><strong>התרשים השני</strong> מדבר על <b>מחשבים</b>: איפה כל תהליך רץ בפועל. כמה תהליכי שרת יכולים לשבת על מחשב אחד, וכמה תהליכי לקוח יכולים לשבת על מחשב לקוח אחד.</div>
+        <div class="reveal-step"><strong>ולכן:</strong> "שרת" ו"לקוח" הם תפקידים של תהליכים, לא של מכונות. זה מתאים למה שההרצאה אמרה על תבנית שרת-לקוח: אפשר לממש אותה גם על מחשב יחיד.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 31, 53–55</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. חמש תבניות למערכות מבוזרות</h2>
+    <p>ההרצאה מונה דרכים נפוצות לארגן ארכיטקטורה של מערכת מבוזרת, ולכל אחת מתי משתמשים בה:</p>
+    <table>
+      <thead><tr><th>תבנית</th><th>מתי משתמשים</th></tr></thead>
+      <tbody>
+        <tr><td>אדון-עבד (<span dir="ltr">Master-slave</span>)</td><td>מערכות זמן אמת שבהן נדרשים זמני תגובה מובטחים</td></tr>
+        <tr><td>שרת-לקוח דו-שכבתי (<span dir="ltr">Two-tier client-server</span>)</td><td>מערכות שרת-לקוח פשוטות, ומערכות שמרוכזות מסיבות אבטחה</td></tr>
+        <tr><td>שרת-לקוח רב-שכבתי (<span dir="ltr">Multi-tier client-server</span>)</td><td>כשהשרת צריך לעבד נפח גבוה של טרנזקציות</td></tr>
+        <tr><td>רכיבים מבוזרים (<span dir="ltr">Distributed component</span>)</td><td>כשצריך לשלב משאבים ממערכות ומבסיסי נתונים שונים, או כמודל מימוש למערכות שרת-לקוח רב-שכבתיות</td></tr>
+        <tr><td>עמית לעמית (<span dir="ltr">Peer-to-peer</span>)</td><td>כשלקוחות מחליפים מידע ששמור אצלם מקומית, ותפקיד השרת הוא להכיר ביניהם</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 56–57</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. אדון-עבד: מערכת לניהול תנועה</h2>
+    <p>ארכיטקטורות <span class="term" data-term="master-slave">אדון-עבד</span> נפוצות במערכות זמן אמת, שבהן ייתכנו מעבדים נפרדים לאיסוף נתונים מהסביבה, לעיבוד נתונים וחישוב, ולניהול מפעילים (<span dir="ltr">actuators</span>).</p>
+    <ul>
+      <li>תהליך ה"אדון" אחראי בדרך כלל על החישוב, התיאום והתקשורת, והוא שולט בתהליכי ה"עבדים".</li>
+      <li>תהליכי ה"עבדים" מוקדשים לפעולות מסוימות, למשל איסוף נתונים ממערך חיישנים.</li>
+    </ul>
+    <table>
+      <thead><tr><th>מעבד</th><th>תהליך</th><th>תפקיד</th><th>מחובר אל</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">Control Room Processor</span></td><td><span dir="ltr">Coordination and display process</span></td><td>אדון</td><td>שתי עמדות מפעיל (<span dir="ltr">Operator Consoles</span>), ושני המעבדים האחרים</td></tr>
+        <tr><td><span dir="ltr">Sensor Processor</span></td><td><span dir="ltr">Sensor Control Process</span></td><td>עבד</td><td>חיישני זרימת תנועה ומצלמות</td></tr>
+        <tr><td><span dir="ltr">Traffic Light Control Processor</span></td><td><span dir="ltr">Light Control Process</span></td><td>עבד</td><td>הרמזורים</td></tr>
+      </tbody>
+    </table>
+    <p>בתרשים, שני העבדים מחוברים רק לאדון, ולא זה לזה.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 58–59</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. דו-שכבתי: לקוח רזה ולקוח שמן</h2>
+    <p>בארכיטקטורת שרת-לקוח דו-שכבתית, המערכת ממומשת כשרת לוגי אחד ועוד מספר לא מוגבל של לקוחות שמשתמשים בו. ההבדל בין שני המודלים הוא איפה רצות ארבע השכבות של המערכת: הצגה, עיבוד היישום, ניהול נתונים ובסיס נתונים.</p>
+    <table>
+      <thead><tr><th></th><th><span class="term" data-term="thin-client">לקוח רזה</span> (<span dir="ltr">Thin client</span>)</th><th><span class="term" data-term="fat-client">לקוח שמן</span> (<span dir="ltr">Fat client</span>)</th></tr></thead>
+      <tbody>
+        <tr><td>אצל הלקוח</td><td>שכבת ההצגה בלבד</td><td>ההצגה, וחלק מעיבוד היישום או כולו</td></tr>
+        <tr><td>על השרת</td><td>ניהול הנתונים, עיבוד היישום ובסיס הנתונים</td><td>ניהול הנתונים ובסיס הנתונים</td></tr>
+        <tr><td>מתי</td><td>כשמעבירים מערכות ותיקות (<span dir="ltr">legacy</span>) לארכיטקטורת שרת-לקוח: המערכת הוותיקה משמשת כשרת, וממשק גרפי ממומש אצל הלקוח</td><td>הכי מתאים למערכות שרת-לקוח חדשות, שבהן היכולות של מערכת הלקוח ידועות מראש</td></tr>
+        <tr><td>החיסרון</td><td>עומס עיבוד כבד גם על השרת וגם על הרשת</td><td>מורכב יותר, בעיקר בניהול: כל גרסה חדשה של היישום צריכה להיות מותקנת אצל כל הלקוחות</td></tr>
+      </tbody>
+    </table>
+    <figure class="viz-wrap">
+      <div class="viz" data-viz="28-client-split"></div>
+      <figcaption>בחרו מודל וראו איפה רצה כל שכבה. הכפתורים בשורה השנייה מראים מה ההרצאה אומרת על כל מודל, ושכבה שעברה מקום מסומנת.</figcaption>
+    </figure>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 60–63</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. רב-שכבתי: הבנק באינטרנט</h2>
+    <p>בארכיטקטורת <span class="term" data-term="multi-tier-architecture">שרת-לקוח רב-שכבתית</span>, השכבות של המערכת (הצגה, ניהול נתונים, עיבוד היישום ובסיס נתונים) הן תהליכים נפרדים שיכולים לרוץ על מעבדים שונים. לפי ההרצאה, כך נמנעים מבעיות הסקיילביליות והביצועים של לקוח רזה דו-שכבתי, ומבעיות ניהול המערכת של לקוח שמן.</p>
+    <p>הדוגמה היא ארכיטקטורה תלת-שכבתית למערכת בנקאות באינטרנט:</p>
+    <ol>
+      <li><b>שכבה 1, הצגה</b>: הלקוחות (<span dir="ltr">Client</span>), שמדברים עם שרת ה-<span dir="ltr">Web</span> ב-<span dir="ltr">HTTPS</span>.</li>
+      <li><b>שכבה 2, עיבוד היישום וניהול הנתונים</b>: שרת ה-<span dir="ltr">Web</span>, שמספק את שירות החשבון (<span dir="ltr">Account service provision</span>). הוא שולח שאילתות <span dir="ltr">SQL</span> לשכבה 3.</li>
+      <li><b>שכבה 3, עיבוד בסיס הנתונים</b>: שרת בסיס הנתונים, עם בסיס נתוני חשבונות הלקוחות (<span dir="ltr">Customer account database</span>).</li>
+    </ol>
+    <h3>מתי משתמשים בכל אחת</h3>
+    <table>
+      <thead><tr><th>ארכיטקטורה</th><th>יישומים לפי ההרצאה</th></tr></thead>
+      <tbody>
+        <tr><td>דו-שכבתית עם לקוחות רזים</td><td>יישומים של מערכות ותיקות, כשלא מעשי להפריד בין עיבוד היישום לניהול הנתונים (הלקוחות יכולים לגשת אליהם כשירותים). יישומים עתירי חישוב עם מעט ניהול נתונים או בלי, כמו מהדרים. יישומים עתירי נתונים (עיון ושאילתות) עם עיבוד קל; גלישה ברשת היא הדוגמה הנפוצה ביותר</td></tr>
+        <tr><td>דו-שכבתית עם לקוחות שמנים</td><td>יישומים שבהם עיבוד היישום נעשה בתוכנת מדף אצל הלקוח (למשל <span dir="ltr">Microsoft Excel</span>). יישומים שדורשים עיבוד חישובי כבד של נתונים (למשל הדמיית נתונים). אפליקציות לנייד שבהן אין ודאות שיהיה חיבור לאינטרנט, ולכן אפשר עיבוד מקומי על מידע שמור מבסיס הנתונים</td></tr>
+        <tr><td>רב-שכבתית</td><td>יישומים בקנה מידה גדול, עם מאות או אלפי לקוחות. יישומים שבהם גם הנתונים וגם היישום משתנים לעיתים קרובות. יישומים שמשלבים נתונים מכמה מקורות</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 64–67</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. רכיבים מבוזרים</h2>
+    <p>ב<span class="term" data-term="distributed-component-architecture">ארכיטקטורת רכיבים מבוזרים</span> (<span dir="ltr">Distributed component architecture</span>) אין הבחנה בין לקוחות לשרתים:</p>
+    <ul>
+      <li>כל ישות שאפשר לפזר היא אובייקט, שמספק שירותים לרכיבים אחרים ומקבל מהם שירותים.</li>
+      <li>הרכיבים מתקשרים דרך מערכת תווכה או מתווך (<span dir="ltr">middleware/broker</span>).</li>
+    </ul>
+    <p>בתרשים הכללי, ארבעה רכיבים (<span dir="ltr">Comp1–Comp4</span>), שלכל אחד מהם <span dir="ltr">Common services</span>, מחוברים לפס של <span dir="ltr">Communication Middleware</span>, וחמישה לקוחות מחוברים לאותו פס מהצד השני.</p>
+    <p>הדוגמה היא מערכת לכריית נתונים: שלושה בסיסי נתונים (<span dir="ltr">Database1–3</span>) מחוברים לשני רכיבי שילוב (<span dir="ltr">Integrator1, Integrator2</span>), ואלה מחוברים לשלושה רכיבים שפונים למשתמש: <span dir="ltr">Report gen.</span>, <span dir="ltr">Visualizer</span> ו-<span dir="ltr">Display</span>, שאליו מחוברים הלקוחות.</p>
+    <aside class="callout callout-warn">
+      <p>לפי ההרצאה, לארכיטקטורה הזו שני חסרונות גדולים. היא מורכבת יותר לתכנון ממערכות שרת-לקוח, וקשה לאנשים לדמיין ולהבין אותה. בנוסף, תווכה סטנדרטית לרכיבים מבוזרים מעולם לא התקבלה בקהילה: ספקים שונים, כמו <span dir="ltr">Microsoft</span> ו-<span dir="ltr">Sun</span>, פיתחו תווכות שונות שלא תואמות זו לזו. בגלל הבעיות האלה, ארכיטקטורות מוכוונות שירותים מחליפות במצבים רבים את ארכיטקטורת הרכיבים המבוזרים.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 57, 68–71</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. עמית לעמית</h2>
+    <p>מערכות <span class="term" data-term="peer-to-peer">עמית לעמית</span> (<span dir="ltr">p2p</span>) הן מערכות מבוזרות בלי מרכז, שבהן כל צומת ברשת יכול לבצע חישובים. המערכת כולה מתוכננת לנצל את כוח החישוב ואת האחסון של מספר גדול של מחשבים ברשת. לפי ההרצאה, רוב מערכות ה-<span dir="ltr">p2p</span> היו מערכות אישיות, אבל השימוש העסקי בטכנולוגיה הולך וגדל.</p>
+    <p>ההרצאה מבחינה בין ארכיטקטורת הרשת הלוגית לבין ארכיטקטורת היישום (הארגון הכללי של הרכיבים שמרכיבים יישום <span dir="ltr">p2p</span>), ומתמקדת ברשת:</p>
+    <table>
+      <thead><tr><th></th><th>מבוזרת לגמרי (<span dir="ltr">Decentralized</span>)</th><th>חצי-מרכזית (<span dir="ltr">Semi-centralized</span>)</th></tr></thead>
+      <tbody>
+        <tr><td>מה בתרשים</td><td>ארבעה-עשר צמתים (<span dir="ltr">n1–n14</span>), כל אחד מחובר לכמה שכנים, בלי שום צומת מיוחד</td><td>שרת גילוי (<span dir="ltr">Discovery server</span>, "עמית-על", <span dir="ltr">Super peer</span>) מחובר בקווים מקווקווים לכל הצמתים, והצמתים <span dir="ltr">n2, n3, n5, n6</span> מחוברים ישירות זה לזה בקווים רציפים</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-note">
+      <p>ההרצאה לא מסבירה במילים את ההבדל בין שני התרשימים. את מה שנאמר בשקף הרשימה אפשר לחבר לתרשים השני: ב-<span dir="ltr">p2p</span> תפקיד השרת הוא להכיר בין הלקוחות, ואחר כך הם מחליפים מידע ישירות.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 57, 72–75</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>12. ומה זה אומר לפרויקט</h2>
+    <p>
+      <b>ומה זה אומר לפרויקט:</b> חלק הארכיטקטורה של ה-<span dir="ltr">SDD</span> (<b>10%</b> מהציון) צריך, לפי מסמך ה-<span dir="ltr">SDLC</span> של הקורס, לחלק את המערכת לתתי-מערכות, להגדיר את הממשקים ביניהן ולבחור סגנון ארכיטקטוני.
+      כשהמערכת שהצוות מתכנן רצה על יותר ממחשב אחד, השאלות של הפרק הזה נכנסות להחלטה: איפה רצה כל שכבה, מי מתאם את מי, ומה קורה כשרכיב אחד נופל.
+    </p>
+    <p>הבחירה והנימוק הם עבודת הצוות. הפרק לא קובע איזו תבנית מתאימה לאף אחד מנושאי הפרויקט.</p>
+    <p class="source-tag">מקור: <span dir="ltr">sdlc.pdf</span>, עמ׳ 5–6; <span dir="ltr">syllabus.pdf</span>, עמ׳ 2</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>13. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">מנהל מערכת אומר: "המטרה היא שהמשתמשים לעולם לא ירגישו שהמערכת מבוזרת, גם כשאחד השרתים מתעכב." מה ההרצאה אומרת על המטרה הזו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="התווכה ממפה משאבים לוגיים לפיזיים, וזה עוזר לשקיפות. אבל ההרצאה אומרת שבפועל שקיפות מלאה בלתי אפשרית, בגלל ניהול נפרד ועיכובי רשת.">היא תמיד אפשרית, אם משתמשים בתווכה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ההרצאה קוראת לזה האידיאל, אבל אומרת שבפועל זה בלתי אפשרי, כי חלקי המערכת מנוהלים בנפרד ויש עיכובי רשת. לכן לעיתים עדיף שהמשתמשים יידעו על הפיזור, כדי שיוכלו להתמודד עם בעיות.">זה האידיאל, אבל בפועל בלתי אפשרי, ולעיתים עדיף שהמשתמשים יידעו על הפיזור</button></li>
+        <li><button data-feedback="ההרצאה לא פוסלת את השקיפות כמטרה; היא קוראת לה האידיאל. היא רק אומרת שבפועל אי אפשר להשיג אותה במלואה.">זו מטרה שגויה, כי שקיפות פוגעת באבטחה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מערכת מגיבה לאט כשמספר המשתמשים גדל. צוות אחד מציע לקנות שרת חזק יותר, וצוות אחר מציע להריץ עוד שלושה עותקים של השרת. איך ההרצאה קוראת לשתי ההצעות?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההפך. מערכת חזקה יותר היא scaling up, ויותר עותקים הם scaling out.">שרת חזק יותר הוא scaling out, ועוד עותקים הם scaling up</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ההרצאה מגדירה scaling up כמערכת חזקה יותר, ו-scaling out כיותר עותקים של המערכת.">שרת חזק יותר הוא גדילה כלפי מעלה (scaling up), ועוד עותקים הם גדילה לרוחב (scaling out)</button></li>
+        <li><button data-feedback="פיזור הוא ממד אחר של סקיילביליות: היכולת לפזר רכיבים גאוגרפית בלי לפגוע בביצועים. כאן השאלה היא איך מוסיפים כוח.">שתיהן דוגמאות לממד הפיזור (Distribution)</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">תוקף מציף את שרת ההזמנות של מערכת בבקשות מזויפות, והשרת לא מספיק לענות ללקוחות אמיתיים. לאיזה סוג מתקפה זה שייך?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ביירוט התוקף מאזין לתקשורת ופוגע בסודיות. כאן השירות עצמו מפסיק לעבוד.">יירוט (Interception)</button></li>
+        <li><button data-feedback="זיוף הוא יצירת מידע שלא אמור להתקיים כדי לקבל הרשאות. הבקשות כאן לא נועדו לקבל הרשאות, אלא להעמיס.">זיוף (Fabrication)</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בשיבוש, שירותי המערכת מותקפים ולא ניתנים כמצופה. מתקפת מניעת שירות, שמציפה צומת בבקשות לא לגיטימיות, היא הדוגמה שההרצאה נותנת.">שיבוש (Interruption), בצורה של מניעת שירות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">חברה מוציאה עדכון לאפליקציה שמותקנת אצל 2,000 עובדים, וחצי מהם עדיין עובדים בגרסה הישנה אחרי חודש. לאיזה מודל הבעיה הזו שייכת לפי ההרצאה, ומה ההרצאה מציעה במקומו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="בלקוח רזה רק ההצגה אצל הלקוח. החיסרון שההרצאה מציינת לו הוא עומס על השרת והרשת, לא התקנת גרסאות.">לקוח רזה; ההרצאה מציעה לעבור ללקוח שמן</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בלקוח שמן כל גרסה חדשה צריכה להיות מותקנת אצל כל הלקוחות. ההרצאה אומרת שארכיטקטורה רב-שכבתית נמנעת מבעיות הניהול של לקוח שמן, וגם מבעיות הביצועים של לקוח רזה.">לקוח שמן; ארכיטקטורה רב-שכבתית נמנעת מבעיות הניהול שלו</button></li>
+        <li><button data-feedback="אדון-עבד מיועד למערכות זמן אמת עם זמני תגובה מובטחים, ולא קשור להפצת גרסאות.">אדון-עבד; ההרצאה מציעה עמית לעמית</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">במערכת ניהול התנועה, מישהו מציע לחבר את מעבד החיישנים ישירות למעבד הרמזורים, כדי שרמזור יגיב מיד לפקק. מה ההצעה הזו משנה בתבנית?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. בתבנית אדון-עבד, ה&quot;אדון&quot; אחראי על החישוב, התיאום והתקשורת ושולט בעבדים, ובתרשים שני העבדים מחוברים רק אליו. קשר ישיר בין העבדים מוציא חלק מהתיאום מידי האדון.">היא מעבירה תיאום מהאדון לעבדים, ובתבנית התיאום והתקשורת הם תפקיד האדון</button></li>
+        <li><button data-feedback="ההצעה לא משנה את מספר העבדים. היא משנה את מי שמתאם ביניהם.">היא מוסיפה עבד שלישי למערכת</button></li>
+        <li><button data-feedback="בהרצאה עמדות המפעיל מחוברות לאדון, וההצעה לא נוגעת בהן.">היא מנתקת את עמדות המפעיל מהמערכת</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות מתכנן אפליקציה לסוקרים בשטח, שעובדים באזורים בלי קליטה ומעדכנים את בסיס הנתונים כשהם חוזרים. איזה מודל מתאים לפי טבלאות השימוש של ההרצאה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="בלקוח רזה כל העיבוד על השרת, כך שבלי חיבור הלקוח לא יכול לעשות כמעט כלום.">לקוח רזה, כי פשוט יותר לנהל אותו</button></li>
+        <li><button data-correct="true" data-feedback="נכון. טבלת השימושים מונה בדיוק את זה ללקוח שמן: אפליקציות לנייד שבהן אין ודאות שיהיה חיבור, ולכן אפשר עיבוד מקומי על מידע שמור מבסיס הנתונים.">לקוח שמן, כי הוא מאפשר עיבוד מקומי על מידע שמור כשאין חיבור</button></li>
+        <li><button data-feedback="רב-שכבתי מתאים לפי ההרצאה למאות או אלפי לקוחות, לנתונים ויישום שמשתנים ולשילוב מקורות. הבעיה כאן היא עבודה בלי חיבור, וזה מופיע בשורה אחרת.">רב-שכבתי, כי יש הרבה סוקרים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">למה, לפי ההרצאה, ארכיטקטורות מוכוונות שירותים מחליפות במצבים רבים את ארכיטקטורת הרכיבים המבוזרים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההרצאה לא אומרת שרכיבים מבוזרים איטיים. היא מונה שני חסרונות אחרים.">כי רכיבים מבוזרים איטיים מדי</button></li>
+        <li><button data-feedback="ההפך: ההרצאה אומרת שרכיבים מבוזרים מורכבים יותר לתכנון ממערכות שרת-לקוח.">כי רכיבים מבוזרים פשוטים מדי למערכות גדולות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. שני החסרונות: מורכבות בתכנון וקושי לדמיין ולהבין, ותווכה סטנדרטית שמעולם לא התקבלה, כשספקים שונים פיתחו תווכות לא תואמות. &quot;בגלל הבעיות האלה&quot; עוברים לארכיטקטורות מוכוונות שירותים.">כי קשה לתכנן ולהבין אותן, ואין תווכה סטנדרטית שהתקבלה, אלא תווכות לא תואמות של ספקים שונים</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+<script src="../viz/28-client-split.js" defer></script>
+</body>
+</html>

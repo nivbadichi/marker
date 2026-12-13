@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DevOps, אספקה רציפה ופיתוח בעידן ה-AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="11-devops-and-ai">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: חומה בין מי שכותב את הקוד למי שמפעיל אותו</h2>
+    <p>
+      הפיתוח הזריז הצליח, ולפי מסמך התהליכים של הקורס, ההצלחה הזו יצרה משבר חדש. צוותי הפיתוח (<span dir="ltr">Dev</span>) הוציאו גרסאות בקצב מהיר, אבל צוותי התפעול והתשתיות (<span dir="ltr">Ops</span>) נשארו עם תהליכים ידניים ושמרניים.
+    </p>
+    <p>
+      בין שתי המחלקות עמדה מה שהמסמך מכנה "חומת הבלבול" (<span dir="ltr">The Wall of Confusion</span>): המפתחים נמדדו על קצב שינוי וחדשנות, ואנשי התפעול נמדדו על יציבות וזמינות.
+      התוצאה, לפי המסמך, הייתה פריסות ענק ידניות פעם בכמה חודשים (<span dir="ltr">Big-Bang Deployments</span>), עם תקלות הגדרה, אובדן זמינות והאשמות הדדיות.
+    </p>
+    <aside class="callout callout-key">
+      <p><span class="term" data-term="devops" dir="ltr">DevOps</span> נולד כדי להפיל את החומה: פיתוח ותפעול שמשתפים אחריות, וצינור אוטומטי שמעביר שינויים קטנים לייצור. ב<a href="09-process-layers.html">פרק 9</a> הוא מופיע בשכבה השלישית, שכבת התרבות והתפעול.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">process-models.pdf</span>, עמ׳ 8; <span dir="ltr">process-architecture.pdf</span>, עמ׳ 19</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. איך זה התגבש: 2008 עד 2010</h2>
+    <p>המסמך מונה את אבני הדרך:</p>
+    <table>
+      <thead><tr><th>שנה</th><th>מה קרה</th></tr></thead>
+      <tbody>
+        <tr><td>2008</td><td>יוזמת <span dir="ltr">"Agile Infrastructure"</span> של <span dir="ltr">Patrick Debois</span> ו-<span dir="ltr">Andrew Shafer</span></td></tr>
+        <tr><td>2009</td><td>ההרצאה <span dir="ltr">"10+ Deploys Per Day"</span> של <span dir="ltr">John Allspaw</span> ו-<span dir="ltr">Paul Hammond</span> מ-<span dir="ltr">Flickr</span></td></tr>
+        <tr><td>2009 (אוקטובר)</td><td>כנס <span dir="ltr">DevOpsDays</span> הראשון בגנט, שבו נטבע המונח</td></tr>
+        <tr><td>2010</td><td>הספר <span dir="ltr">"Continuous Delivery"</span> של <span dir="ltr">Jez Humble</span> ו-<span dir="ltr">Dave Farley</span></td></tr>
+        <tr><td>אחר כך</td><td>הביסוס המחקרי של <span dir="ltr">Gene Kim</span> ו-<span dir="ltr">Nicole Forsgren</span> בפרויקט <span dir="ltr">DORA</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">process-models.pdf</span>, עמ׳ 8</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. <span class="term" data-term="calms" dir="ltr">CALMS</span>: חמשת עמודי התווך</h2>
+    <p>לפי השקף, מודל <span dir="ltr">CALMS</span> (<span dir="ltr">Humble &amp; Willis</span>) פותר את הקונפליקט הכרוני: הפיתוח מתוגמל על מהירות פיצ'רים, והתפעול על יציבות.</p>
+    <table>
+      <thead><tr><th>האות</th><th>מה זה אומר, לפי השקף והמסמך</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">C</span>, תרבות (<span dir="ltr">Culture</span>)</td><td>אחריות משותפת מקצה לקצה, <span dir="ltr">"You build it, you run it"</span>, ותחקירים בלי האשמות (<span dir="ltr">Blameless Post-Mortems</span>) שמתמקדים בתיקון הכשל המערכתי ולא באשמת אדם</td></tr>
+        <tr><td><span dir="ltr">A</span>, אוטומציה (<span dir="ltr">Automation</span>)</td><td>בנייה שאפשר לשחזר, בדיקות אוטומטיות, תשתית כקוד ופריסה בלי מגע יד. ביטול עבודה ידנית חוזרת (<span dir="ltr">Toil</span>) לאורך כל השרשרת</td></tr>
+        <tr><td><span dir="ltr">L</span>, חשיבה רזה (<span dir="ltr">Lean</span>)</td><td>מנות קטנות, הגבלת עבודה בתהליך, וזרימה בלי זמני המתנה בין ידיים</td></tr>
+        <tr><td><span dir="ltr">M</span>, מדידה (<span dir="ltr">Measurement</span>)</td><td>החלטות על בסיס נתונים וניטור בזמן אמת: מדדים, לוגים ועקבות (<span dir="ltr">Observability</span>)</td></tr>
+        <tr><td><span dir="ltr">S</span>, שיתוף (<span dir="ltr">Sharing</span>)</td><td>שקיפות של ידע, כלים, מדדים ולקחים בין פיתוח, תפעול ואבטחת מידע</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">process-architecture.pdf</span>, עמ׳ 19; <span dir="ltr">process-models.pdf</span>, עמ׳ 8</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. שלוש הדרכים</h2>
+    <p>המסמך מציג גם את שלוש הדרכים של <span dir="ltr">DevOps</span> (<span dir="ltr">The Three Ways, Gene Kim</span>):</p>
+    <ol>
+      <li><strong>זרימה (<span dir="ltr">Flow</span>):</strong> להאיץ את הזרימה "משמאל לימין", מהרעיון העסקי לייצור, בעזרת המחשה, מנות קטנות ומניעה של מעבר פגמים הלאה בזרם.</li>
+      <li><strong>משוב (<span dir="ltr">Feedback</span>):</strong> לולאות משוב מהירות ואוטומטיות "מימין לשמאל", מהייצור חזרה לפיתוח, כדי לאתר ולתקן תקלות תוך דקות מרגע כתיבת הקוד.</li>
+      <li><strong>למידה מתמדת וניסוי (<span dir="ltr">Continual Learning</span>):</strong> תרבות של ניסויים מבוקרים, הקצאת משאבים לשיפור התשתית, והפיכת למידה מקומית לידע של כל הארגון.</li>
+    </ol>
+    <p class="source-tag">מקור: <span dir="ltr">process-models.pdf</span>, עמ׳ 8</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. ההבחנה החשובה: <span dir="ltr">CI</span>, <span dir="ltr">Continuous Delivery</span>, <span dir="ltr">Continuous Deployment</span></h2>
+    <p>השקף קורא לזה <span dir="ltr">"Critical Engineering Distinction"</span>. שלושת המונחים נשמעים דומים, אבל כל אחד מהם הולך צעד אחד רחוק יותר:</p>
+    <table>
+      <thead><tr><th>השלב</th><th>מה קורה</th><th>איפה האדם</th></tr></thead>
+      <tbody>
+        <tr><td><span class="term" data-term="ci">אינטגרציה רציפה</span> (<span dir="ltr">CI</span>)</td><td>מפתחים ממזגים קוד לענף הראשי לפחות פעם ביום. כל <span dir="ltr">commit</span> מפעיל אוטומטית בנייה, בדיקות סגנון ובדיקות יחידה ואינטגרציה</td><td>הצינור עוסק רק במיזוג ובבדיקה</td></tr>
+        <tr><td><span class="term" data-term="continuous-delivery">אספקה רציפה</span> (<span dir="ltr">Continuous Delivery</span>)</td><td>התוכנה נשמרת כל הזמן במצב שאפשר לפרוס (<span dir="ltr">Deployable State</span>), בסביבת הכנה, אחרי שעברה את כל הבדיקות בצינור</td><td>ההחלטה מתי לפרוס לייצור נשארת אנושית: לחיצת כפתור או אישור עסקי</td></tr>
+        <tr><td><span class="term" data-term="continuous-deployment">פריסה רציפה</span> (<span dir="ltr">Continuous Deployment</span>)</td><td>כל שינוי שעובר את כל השערים האוטומטיים נפרס לייצור לבד</td><td>אין התערבות אנושית. לפי המסמך, זו הרמה המתקדמת ביותר</td></tr>
+      </tbody>
+    </table>
+    <figure class="viz-wrap">
+      <div class="viz" data-viz="11-delivery-pipeline"></div>
+      <figcaption>צינור האספקה בשלוש רמות: בחרו רמה, שלחו שינוי וראו איפה הוא נעצר. אפשר גם להכשיל בדיקה. מקור: <span dir="ltr">process-architecture.pdf</span>, עמ׳ 20.</figcaption>
+    </figure>
+    <script src="../viz/11-delivery-pipeline.js"></script>
+    <p>השקף והמסמך מונים שלוש תשתיות שמאפשרות את הצינור:</p>
+    <ul>
+      <li><strong><span class="term" data-term="iac">תשתית כקוד</span> (<span dir="ltr">IaC, Infrastructure as Code</span>):</strong> תשתיות הענן, הרשתות והשרתים מנוהלים בקבצי קוד, נשמרים בניהול גרסאות ועוברים בדיקות וסקירות כמו קוד רגיל.</li>
+      <li><strong><span dir="ltr">DevSecOps</span> (<span dir="ltr">Shift-Left Security</span>):</strong> בדיקות אבטחה אוטומטיות כחלק מהצינור עצמו.</li>
+      <li><strong>מתגי פיצ'רים (<span dir="ltr">Feature Flags</span>):</strong> מפרידים בין פריסת הקוד לבין חשיפת הפיצ'ר למשתמשים.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">process-architecture.pdf</span>, עמ׳ 20; <span dir="ltr">process-models.pdf</span>, עמ׳ 8–9</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. ארבעת <span class="term" data-term="dora-metrics">מדדי DORA</span></h2>
+    <p>
+      לפי השקף, מחקרי <span dir="ltr">DORA</span> הראו שמהירות ויציבות מחזקות זו את זו ולא באות זו על חשבון זו. ארגונים עתירי ביצועים (<span dir="ltr">Elite Performers</span>) משיגים את שתיהן, לפי המסמך, בעזרת פריסה של שינויים קטנים ומבודדים.
+    </p>
+    <table>
+      <thead><tr><th>המדד</th><th>מה הוא מודד</th><th>הרמה הגבוהה (<span dir="ltr">Elite</span>)</th></tr></thead>
+      <tbody>
+        <tr><td colspan="3"><strong>מהירות</strong></td></tr>
+        <tr><td>תדירות פריסה (<span dir="ltr">Deployment Frequency</span>)</td><td>באיזו תדירות קוד משתחרר לייצור</td><td>לפי דרישה, כמה פעמים ביום</td></tr>
+        <tr><td>זמן מחזור לשינוי (<span dir="ltr">Lead Time for Changes</span>)</td><td>הזמן מ-<span dir="ltr">commit</span> ועד ריצה בייצור</td><td>פחות משעה</td></tr>
+        <tr><td colspan="3"><strong>יציבות</strong></td></tr>
+        <tr><td>שיעור כישלון שינויים (<span dir="ltr">Change Failure Rate</span>)</td><td>אחוז הפריסות שגורמות לתקלה בשירות</td><td>0% עד 15%</td></tr>
+        <tr><td>זמן התאוששות (<span dir="ltr">Time to Restore / MTTR</span>)</td><td>הזמן עד שהשירות חוזר אחרי כשל בייצור</td><td>פחות משעה</td></tr>
+      </tbody>
+    </table>
+    <p>
+      המסמך מזכיר עוד שתי התפתחויות: <strong>הנדסת פלטפורמות</strong> (<span dir="ltr">Platform Engineering</span>), צוותים שבונים למפתחים פלטפורמה פנימית עם "שבילי זהב" בשירות עצמי,
+      ו<strong>הנדסת אמינות</strong> (<span dir="ltr">SRE</span>), שמשתמשת ב"תקציב שגיאות" (<span dir="ltr">Error Budget</span>) כדי לאזן בין חדשנות לאמינות.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">process-architecture.pdf</span>, עמ׳ 21; <span dir="ltr">process-models.pdf</span>, עמ׳ 9</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. ארבעה עקרונות ליישום בשטח</h2>
+    <table>
+      <thead><tr><th>העיקרון</th><th>מה זה אומר, לפי המסמך</th></tr></thead>
+      <tbody>
+        <tr><td>הפרדה בין פריסה לשחרור (<span dir="ltr">Deployment</span> מול <span dir="ltr">Release</span>)</td><td>פורסים קוד לייצור כשהפיצ'ר כבוי, חושפים אותו בהדרגה (<span dir="ltr">Canary Release</span>), ואפשר לכבות פיצ'ר תקול תוך שנייה בלי לחזור לגרסה קודמת</td></tr>
+        <tr><td>פירמידת בדיקות מאוזנת</td><td>הרבה בדיקות יחידה מהירות, שכבה ממוקדת של בדיקות חוזים ואינטגרציה, ומעט בדיקות קצה-לקצה איטיות</td></tr>
+        <tr><td>פיתוח על הענף הראשי (<span dir="ltr">Trunk-Based Development</span>)</td><td>בלי ענפי פיתוח ארוכים שיוצרים "גיהנום מיזוגים", ועם מיזוגים תכופים לענף הראשי</td></tr>
+        <tr><td>ניטור מלא (<span dir="ltr">Observability</span>)</td><td>לוגים, מדדים ועקבות, שמאפשרים למצוא את שורש הבעיה בזמן אמת גם בתרחישים לא צפויים</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">process-models.pdf</span>, עמ׳ 9–10</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. מה AI משנה בתהליך</h2>
+    <p>
+      לפי השקף, כשעלות יצירת הקוד מתקרבת לאפס, צוואר הבקבוק עובר לשני מקומות: <strong>אפיון מדויק</strong> ו<strong>אימות</strong>.
+      המסמך מוסיף שמחקרי <span dir="ltr">DORA</span> העדכניים מתארים את ה-AI כ"מגבר" (<span dir="ltr">Amplifier</span>): בארגון עם תשתית <span dir="ltr">DevOps</span> חזקה הוא מאיץ מסירת ערך, ובארגון חלש הוא מאיץ קריסת יציבות.
+    </p>
+    <p>המסמך מפרט ארבע התאמות לפיתוח הזריז וארבע התאמות לצינור האספקה:</p>
+    <table>
+      <thead><tr><th>בפיתוח הזריז</th><th>בצינור האספקה</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>מקוד במרכז לאפיון במרכז</strong> (<span dir="ltr">Spec-Driven Agile</span>): יותר מאמץ בניסוח קריטריוני קבלה פורמליים ומקרי קצה בסיפורי המשתמש, ובבניית בדיקות אוטומטיות, לפני שמפעילים את סוכני הקוד</td>
+          <td><strong>אימות בקנה מידה של AI</strong>: סוכני סקירה ובדיקה מבוססי AI בתוך צינור ה-<span dir="ltr">CI</span>, שמסננים באגים, פערי כיסוי ופגיעויות לפני הסקירה האנושית</td>
+        </tr>
+        <tr>
+          <td><strong>בלימת <span class="term" data-term="code-churn">Code Churn</span></strong>: לפי המסמך, מחקרים מראים עלייה בשיעור הקוד שנכתב ונמחק או נכתב מחדש בעקבות שימוש לא מבוקר ב-AI. התשובה: לחזק את עקרון 9, מצוינות טכנית, באכיפה אוטומטית של חוקי ארכיטקטורה ובסקירה של מהנדסים בכירים</td>
+          <td><strong>מסירה הדרגתית וחזרה אוטומטית</strong> (<span dir="ltr">Progressive Delivery</span>): פריסות <span dir="ltr">Canary</span> שמנוטרות בזמן אמת וחוזרות לגרסה הקודמת לבד ברגע שמזוהה חריגה</td>
+        </tr>
+        <tr>
+          <td><strong>מדדי זרימה במקום <span dir="ltr">Story Points</span></strong>: כש-AI מקצר משימות קידוד אבל לא משימות אינטגרציה מורכבות, האומדנים המסורתיים מאבדים משמעות. עוברים למדידת זמן מחזור ותפוקה (<span dir="ltr">Cycle Time, Throughput</span>)</td>
+          <td><strong><span dir="ltr">AIOps</span> וריפוי עצמי</strong>: מודלים של למידת מכונה מנתחים לוגים ועקבות בייצור כדי לזהות חריגות ולמצוא את שורש הבעיה</td>
+        </tr>
+        <tr>
+          <td><strong>האצת הגילוי</strong>: בניית אבות טיפוס פונקציונליים בעזרת AI בתוך שעות, כדי לבדוק אותם מול משתמשים לפני שכותבים קוד ייצור</td>
+          <td><strong><span class="term" data-term="llmops" dir="ltr">LLMOps</span></strong>: במערכות שמשלבות מודלי שפה, שהפלט שלהם הסתברותי ולא דטרמיניסטי, משלבים בצינור מערכי הערכה אוטומטיים (<span dir="ltr">Evals</span>) שבודקים דיוק, הזיות, בטיחות ועלויות לפני שהפריסה מאושרת</td>
+        </tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-warn">
+      <p>הקיצור <span dir="ltr">SDD</span> מופיע בשני מובנים. בשקף על עידן ה-AI הוא מסמן <span dir="ltr">Spec-Driven Development</span>, פיתוח מונחה אפיון. בשקף על מודל ה-V, ובמסמכי הקורס, הוא מסמן <span dir="ltr">Software Design Description</span>, מסמך התכן שמוגש בקורס. אלה שני דברים שונים לגמרי.</p>
+    </aside>
+    <aside class="callout callout-note">
+      <p>הקשר לפרק 8: האפיון המדויק שהשקף מדבר עליו הוא בדיוק העבודה של שלב הדרישות, והאימות הוא העבודה של שלב 4. ה-AI לא מבטל את השלבים, הוא מעביר אליהם את מרכז הכובד.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">process-architecture.pdf</span>, עמ׳ 22–23; <span dir="ltr">process-models.pdf</span>, עמ׳ 7–8, 10</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. תרגיל: איזה צוות עושה מה?</h2>
+    <p>שלושה צוותים שמפתחים את מערכת תחנת מזג האוויר מתארים את הצינור שלהם:</p>
+    <ol>
+      <li>צוות א: "כל מיזוג מריץ בנייה ובדיקות אוטומטיות. פעם ברבעון מישהו אורז גרסה ידנית ומתקין אותה בתחנות."</li>
+      <li>צוות ב: "כל גרסה שעוברת את הבדיקות יושבת בסביבת ההכנה ומוכנה. מנהלת המוצר מחליטה מתי לפרוס לייצור, ולוחצת על כפתור."</li>
+      <li>צוות ג: "כל שינוי שעובר את כל השערים בצינור מגיע לייצור לבד, בלי שאף אחד אישר."</li>
+    </ol>
+    <p>לאיזו רמה שייך כל צוות? ובונוס: אם אצל צוות ג׳ 30% מהפריסות גורמות לתקלה, איזה מדד <span dir="ltr">DORA</span> מראה את זה, ומה הרמה הגבוהה שלו?</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>צוות א, <span dir="ltr">CI</span> בלבד:</strong> המיזוג והבדיקות אוטומטיים, אבל הגרסה לא נשמרת כל הזמן במצב שאפשר לפרוס, והפריסה ידנית ונדירה.</div>
+        <div class="reveal-step"><strong>צוות ב, <span dir="ltr">Continuous Delivery</span>:</strong> הגרסה תמיד מוכנה לפריסה בסביבת ההכנה, וההחלטה מתי לפרוס היא אנושית ועסקית.</div>
+        <div class="reveal-step"><strong>צוות ג, <span dir="ltr">Continuous Deployment</span>:</strong> אין התערבות אנושית בין השערים האוטומטיים לייצור.</div>
+        <div class="reveal-step"><strong>הבונוס:</strong> זה שיעור כישלון השינויים (<span dir="ltr">Change Failure Rate</span>). לפי השקף, הרמה הגבוהה היא 0% עד 15%, כך ש-30% רחוק ממנה. מהירות בלי שערים טובים לא מספיקה: לפי <span dir="ltr">DORA</span>, ארגונים טובים משיגים מהירות <strong>וגם</strong> יציבות.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדיקה עצמית</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">בחברה, המפתחים מקבלים בונוס על כל פיצ'ר שיוצא, והתפעול מקבל בונוס על כל חודש בלי תקלה. איזה מצב מהמסמך זה משחזר?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הבעיה לא הייתה בתוך צוות הפיתוח, אלא בין הפיתוח לתפעול.">מחלוקת בין מפתחים על שפת התכנות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. המפתחים נמדדו על קצב שינוי והתפעול על יציבות, והתוצאה הייתה פריסות ענק ידניות עם תקלות והאשמות הדדיות.">פיתוח שנמדד על קצב שינוי מול תפעול שנמדד על יציבות</button></li>
+        <li><button data-feedback="DevOps לא נולד מבעיה עם הלקוח, אלא מהפער בין שתי מחלקות בארגון.">פער בין הלקוח לצוות הפיתוח בהבנת הדרישות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בארגון, הצוות שכתב שירות הוא גם זה שמקבל עליו התראות בלילה, ומתחקר תקלות בלי לחפש אשמים. לאיזו אות של CALMS זה שייך?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. לפי השקף, אחריות משותפת מקצה לקצה ותחקירים בלי האשמות הם חלק מהתרבות (Culture).">C, תרבות</button></li>
+        <li><button data-feedback="אוטומציה עוסקת בבנייה, בבדיקות ובפריסה בלי מגע יד. העיקרון הזה עוסק באחריות.">A, אוטומציה</button></li>
+        <li><button data-feedback="מדידה עוסקת בנתונים ובניטור. העיקרון הזה עוסק במי שאחראי על השירות.">M, מדידה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה ההבדל היחיד בין Continuous Delivery ל-Continuous Deployment, לפי השקף?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="בשתי הרמות כל הבדיקות האוטומטיות רצות בצינור.">ב-Continuous Deployment אין בדיקות אוטומטיות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ב-Continuous Delivery התוכנה מוכנה לפריסה אבל אדם מחליט מתי. ב-Continuous Deployment כל שינוי שעובר את השערים נפרס לבד.">האם הפריסה לייצור מחכה להחלטה אנושית</button></li>
+        <li><button data-feedback="שתי הרמות מניחות מיזוג תכוף. ההבדל הוא במה שקורה אחרי שהבדיקות עברו.">באיזו תדירות ממזגים לענף הראשי</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות רוצה לפרוס לייצור קוד של פיצ'ר שעוד לא מוכן לחשיפה למשתמשים. לפי המסמך, מה מאפשר את זה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. מתגי פיצ'רים מפרידים בין פריסה לשחרור: הקוד בייצור, הפיצ'ר כבוי, ואפשר לחשוף אותו בהדרגה או לכבות אותו תוך שנייה.">מתגי פיצ'רים (Feature Flags)</button></li>
+        <li><button data-feedback="תשתית כקוד מנהלת את השרתים והרשתות. היא לא שולטת במה שהמשתמשים רואים.">תשתית כקוד (IaC)</button></li>
+        <li><button data-feedback="פיתוח על הענף הראשי עוסק באופן המיזוג, לא בהסתרת פיצ'ר מהמשתמשים.">פיתוח על הענף הראשי</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מנהל טוען שפריסה מהירה יותר תביא בהכרח יותר תקלות. מה מחקרי DORA אומרים לפי השקף?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה בדיוק המיתוס שהמחקרים הפריכו, לפי המסמך.">שהוא צודק: צריך לבחור בין מהירות ליציבות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי השקף, מהירות ויציבות מחזקות זו את זו. לפי המסמך, הארגונים הטובים משיגים את שתיהן בעזרת שינויים קטנים ומבודדים.">שמהירות ויציבות מחזקות זו את זו, ולא באות זו על חשבון זו</button></li>
+        <li><button data-feedback="המדדים כוללים גם מדדי יציבות: שיעור כישלון שינויים וזמן התאוששות.">שמדדי DORA בודקים רק מהירות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות משתמש בכלי AI שכותב קוד מהר מאוד, ובכל זאת הפרויקט מתעכב. לפי השקף, לאן עבר צוואר הבקבוק?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההפך: הקוד עצמו נהיה זול. השאלה היא מה נהיה יקר במקומו.">לכתיבת הקוד עצמה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. האתגר הוא להגדיר במדויק מה צריך לבנות, ולוודא שמה שנבנה נכון.">לאפיון המדויק ולאימות</button></li>
+        <li><button data-feedback="השקף לא מזכיר חומרה. הוא מזכיר אפיון ואימות.">לרכישת חומרה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מערכת שמשלבת מודל שפה מחזירה תשובות שונות לאותה שאלה. לפי המסמך, מה מוסיפים לצינור כדי לבדוק אותה לפני פריסה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="בדיקות יחידה רגילות מניחות פלט קבוע. כאן הפלט הסתברותי, ולכן צריך כלי אחר.">רק בדיקות יחידה רגילות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי המסמך, LLMOps מוסיף לצינור מערכי הערכה אוטומטיים שבודקים דיוק, הזיות, בטיחות ועלויות לפני אישור הפריסה.">מערכי הערכה אוטומטיים (Evals) שבודקים דיוק, הזיות, בטיחות ועלויות</button></li>
+        <li><button data-feedback="המסמך לא מציע לוותר על בדיקות. הוא מציע בדיקות שמתאימות לפלט הסתברותי.">שום דבר: אי אפשר לבדוק פלט הסתברותי</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

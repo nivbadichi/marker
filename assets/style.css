@@ -576,6 +576,9 @@ html[data-theme="dark"] .viz-btn.primary { background: var(--hl); color: var(--h
   border-radius: var(--radius-sm); padding: .55rem .75rem; margin-top: .75rem; direction: ltr; text-align: left;
   overflow-x: auto; white-space: pre;
 }
+/* a readout of Hebrew sentences (not code or numbers): wraps, right to left, in the text font */
+.viz-readout.viz-readout-prose { font-family: var(--font-ui); font-size: .92rem; direction: rtl; text-align: right; white-space: normal; overflow-x: visible; line-height: 1.65; }
+.viz-readout.viz-readout-prose ul { margin: .3rem 0 0; padding-inline-start: 1.1rem; }
 .viz-note { margin-top: .7rem; font-size: .92rem; color: var(--ink); }
 .viz-table { border-collapse: collapse; font-family: var(--font-mono); font-size: .84rem; direction: ltr; margin: .5rem auto; }
 .viz-table th, .viz-table td { border: 1px solid var(--line); padding: .3rem .5rem; text-align: center; transition: background-color .2s var(--ease-out); }
@@ -1015,6 +1018,29 @@ body.home { min-height: 100vh; display: flex; flex-direction: column; align-item
 .sem-title { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
 .sem-title::after { content: ""; height: 2px; border-radius: 2px; background: var(--line); flex: 1; }
 .sem-title h2 { font-size: 1.35rem; margin: 0; white-space: nowrap; }
+.sem-title h3 { font-family: var(--font-display); font-size: 1.2rem; margin: 0; white-space: nowrap; color: var(--ink-soft); }
+/* first and second degree: each its own area, headed by a navy band */
+.degree-area { display: flex; flex-direction: column; gap: clamp(28px, 5vw, 44px); }
+.degree-head { background: var(--shell); color: var(--shell-ink); border-radius: var(--radius); padding: .9rem 1.3rem; display: flex; align-items: center; gap: .8rem; }
+.degree-head::before { content: ""; width: 12px; height: 12px; border-radius: 4px; background: var(--hl); box-shadow: 0 2px 0 var(--hl-deep); flex: none; }
+.degree-head h2 { margin: 0; font-size: clamp(1.25rem, 3.4vw, 1.6rem); color: inherit; }
+/* the credit to the original study-hub: a card, not a footnote */
+.credit-card { width: 100%; max-width: 1100px; margin: clamp(36px, 6vw, 56px) auto 0; background: var(--surface); border-radius: 22px; box-shadow: var(--shadow); padding: clamp(1.2rem, 3vw, 1.8rem); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.1rem 1.4rem; align-items: start; }
+.credit-card .cr-mark { width: 56px; height: 56px; border-radius: 18px; background: var(--hl); color: var(--hl-ink); box-shadow: 0 4px 0 var(--hl-deep); display: flex; align-items: center; justify-content: center; flex: none; }
+.credit-card .cr-mark svg { width: 28px; height: 28px; }
+.credit-card h2 { margin: 0 0 .35rem; font-size: 1.3rem; }
+.credit-card p { margin: 0 0 .6rem; color: var(--ink-soft); line-height: 1.7; }
+.credit-card .cr-name { color: var(--ink); font-weight: 700; background: linear-gradient(transparent 58%, var(--hl-soft) 58%); padding: 0 .15em; }
+.credit-card .cr-en { white-space: nowrap; }
+.credit-card .cr-links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .4rem; }
+.credit-card .cr-links a { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem 1rem; border-radius: 999px; border: 2px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 600; min-height: 40px; transition: border-color .15s var(--ease-out), background-color .15s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .credit-card .cr-links a:hover { border-color: var(--hl-deep); background: var(--hl-soft); } }
+.credit-card .cr-links a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+/* the credit, already in the hero */
+.home-tools .hh-credit { display: inline-flex; align-items: center; gap: .4rem; color: var(--shell-ink); font-size: .85rem; text-decoration: none; border-bottom: 2px solid var(--hl); padding-bottom: 1px; }
+@media (hover: hover) and (pointer: fine) { .home-tools .hh-credit:hover { color: var(--hl); } }
+.home-tools .hh-credit:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
+@media (max-width: 560px) { .credit-card { grid-template-columns: minmax(0, 1fr); } }
 .course-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 22px; }
 .course-card {
   display: flex; flex-direction: column; color: inherit; background: var(--surface);

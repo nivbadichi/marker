@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חלופה 01 למערכת המלווה: מונוליט מודולרי מונחה אירועים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="29-alternative-01-overview">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: הצעת ארכיטקטורה אחת, מההתחלה עד הסוף</h2>
+    <p>
+      לצד ההרצאה, צורפה דוגמה מלאה של הצעת ארכיטקטורה. הכותרת הקטנה בשער היא <span dir="ltr">"Capstone Architecture Proposal • Alternative 01"</span>, והכותרת הראשית:
+    </p>
+    <blockquote><span dir="ltr">Event-Driven Modular Monolith with Isolated Worker Pools</span><br><span dir="ltr">A Right-Sized Architecture for an Academic Multi-Agent AI Ecosystem</span></blockquote>
+    <p>כלומר: מערכת אקדמית של סוכני בינה מלאכותית, והארכיטקטורה שמוצעת לה היא <span class="term" data-term="modular-monolith">מונוליט מודולרי</span>, עם מאגרי עובדים מבודדים. המילה "חלופה" אומרת שזו אחת מכמה דרכים אפשריות; הדוגמה מציגה רק אותה.</p>
+    <p>ההצעה בנויה בארבעה חלקים, והם מתחלקים בין שני פרקים:</p>
+    <table>
+      <thead><tr><th>חלק</th><th>שם בדוגמה</th><th>עמודים</th><th>איפה</th></tr></thead>
+      <tbody>
+        <tr><td>01</td><td><span dir="ltr">System Overview &amp; Domain Requirements</span></td><td>2–5</td><td>הפרק הזה</td></tr>
+        <tr><td>02</td><td><span dir="ltr">Alternative 1: Architectural Blueprint</span></td><td>6–14</td><td>הפילוסופיה והטופולוגיה כאן; הרכיבים בפרק הבא</td></tr>
+        <tr><td>03</td><td><span dir="ltr">End-to-End Execution Flows</span></td><td>15–18</td><td>הפרק הבא</td></tr>
+        <tr><td>04</td><td><span dir="ltr">Trade-off Analysis &amp; QAS Evaluation</span></td><td>19–22</td><td>הפרק הבא</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>הסדר הוא השיעור: ההצעה לא פותחת בקופסאות. היא פותחת בבעיה, בחזון ובמגבלות, ורק אחר כך מגיעה לפילוסופיה ולמבנה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">example-architecture-alternative-01.pdf</span>, עמ׳ 1–2, 6, 15, 19</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. הבעיה והחזון</h2>
+    <p>השקף מעמיד שני צדדים זה מול זה:</p>
+    <table>
+      <thead><tr><th>המגבלות של בינה מלאכותית כללית: צ׳אטבוט מונוליטי יחיד</th><th>המערכת המוצעת: מערכת מתואמת של כמה סוכנים</th></tr></thead>
+      <tbody>
+        <tr><td>אין לו את ההקשר של הסילבוס ושל הנהלים של הקורס הספציפי</td><td>סוכנים מתמחים, שמתואמים בידי מפקח מרכזי (<span dir="ltr">central supervisor</span>)</td></tr>
+        <tr><td>נותן תשובות ישירות, במקום הכוונה סוקרטית (<span dir="ltr">Socratic guidance</span>)</td><td>מעטפת שמירה פדגוגית קפדנית (<span dir="ltr">pedagogical guardrails</span>) והתאמה למחוון הבדיקה (<span dir="ltr">rubric</span>)</td></tr>
+        <tr><td>אין הפרדת תפקידים בין סטודנטים למרצים</td><td>תשתית מחלקתית לכמה קורסים, עם <span dir="ltr">RBAC</span></td></tr>
+      </tbody>
+    </table>
+    <p>בקריאה של הפרק, כל שורה בעמודה הימנית היא בעיה, והשורה שלצדה בעמודה השמאלית עונה עליה (השקף עצמו לא מצמיד אותן במפורש): הקשר הקורס עובר לסוכנים מתמחים, התשובות הישירות נחסמות במעטפת השמירה הפדגוגית, והפרדת התפקידים הופכת להרשאות לפי תפקיד.</p>
+    <p class="source-tag">מקור: <span dir="ltr">example-architecture-alternative-01.pdf</span>, עמ׳ 3</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. ארבעת הסוכנים המתמחים</h2>
+    <table>
+      <thead><tr><th>סוכן</th><th>מה הוא עושה לפי הדוגמה</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">Theory Q&amp;A</span></td><td>שאלות ותשובות בתיאוריה, ב-<span dir="ltr">RAG</span> היברידי שמעוגן בהרצאות ובספרי לימוד</td></tr>
+        <tr><td><span dir="ltr">Code Support</span></td><td>תמיכה בקוד: הרצה בסביבה מבודדת (<span dir="ltr">sandboxed execution</span>) עם רמזי ניפוי באגים סוקרטיים</td></tr>
+        <tr><td><span dir="ltr">Assignment Grading</span></td><td>בדיקת מטלות לפי מחוון, עם חתימה מחייבת של אדם (<span dir="ltr">mandatory HITL sign-off</span>)</td></tr>
+        <tr><td><span dir="ltr">Scheduling</span></td><td>מועדי הגשה ולוגיסטיקה של הקורס, מסונכרנים עם <span dir="ltr">Moodle</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">example-architecture-alternative-01.pdf</span>, עמ׳ 4</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. המגבלות ומניעי האיכות</h2>
+    <p>לפני שהיא מציירת מבנה, ההצעה קובעת ארבע <span class="term" data-term="architectural-constraint">מגבלות ארכיטקטוניות</span> ו<span class="term" data-term="quality-driver">מניעי איכות</span> (<span dir="ltr">Architectural Constraints &amp; Quality Drivers</span>). לכל אחד יש תווית תחום:</p>
+    <table>
+      <thead><tr><th>תחום</th><th>מגבלה</th><th>מה היא אומרת</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">Infrastructure &amp; Privacy</span></td><td><span dir="ltr">On-Premise AI Inference</span></td><td>מודלי שפה בקוד פתוח, שמותקנים על שרתי <span dir="ltr">GPU</span> של המוסד</td></tr>
+        <tr><td><span dir="ltr">Academic Governance</span></td><td><span dir="ltr">Mandatory HITL Grading</span></td><td>הבינה המלאכותית מציעה ציונים, והמרצים מאשרים אותם לפני שהם מתפרסמים</td></tr>
+        <tr><td><span dir="ltr">Security &amp; Execution</span></td><td><span dir="ltr">Sandboxed Code Evaluation</span></td><td>הידור אמיתי ובדיקות יחידה, במכולות (<span dir="ltr">containers</span>) מבודדות מהרשת</td></tr>
+        <tr><td><span dir="ltr">Scale &amp; Delivery</span></td><td><span dir="ltr">Multi-Course &amp; Capstone Scope</span></td><td>הרשאות לפי תפקיד ברמת המחלקה, שנבנות בשני סמסטרים בידי סטודנטים</td></tr>
+      </tbody>
+    </table>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת ההסבר">במה המגבלה הרביעית שונה מהשלוש האחרות?</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>שלוש הראשונות</strong> עוסקות במה שהמערכת חייבת לעשות או למנוע: לא להוציא נתונים למודל חיצוני, לא לפרסם ציון בלי מרצה, לא להריץ קוד זר בלי בידוד.</div>
+        <div class="reveal-step"><strong>הרביעית</strong> קובעת גם היקף למערכת (הרשאות ברמת המחלקה, לכמה קורסים), אבל היא היחידה שמגבילה גם את מי שבונה ובכמה זמן: סטודנטים, בשני סמסטרים.</div>
+        <div class="reveal-step"><strong>ולכן היא חשובה לארכיטקטורה:</strong> היא מסבירה את המילה <span dir="ltr">"Right-Sized"</span> בכותרת. הפילוסופיה בסעיף הבא מתאימה את המורכבות למה שצוות כזה יכול לבנות, ומסקנת ההצעה (בפרק הבא) חוזרת לשני הסמסטרים.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">example-architecture-alternative-01.pdf</span>, עמ׳ 1, 5, 7, 22</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. הפילוסופיה: מורכבות במידה הנכונה</h2>
+    <p>החלק השני של ההצעה פותח במשפט אחד, שכל השאר נגזר ממנו (<span dir="ltr">Core Philosophy: Right-Sized Complexity</span>):</p>
+    <blockquote><span dir="ltr">"Keep business logic, state, and RBAC inside a strictly modularized single deployment unit—and physically isolate only where security or hardware demands it."</span></blockquote>
+    <p>כלומר: הלוגיקה העסקית, המצב וההרשאות נשארים ביחידת פריסה (<span dir="ltr">deployment unit</span>) אחת, שמחולקת בקפדנות למודולים. בידוד פיזי יש רק במקום שאבטחה או חומרה מחייבות אותו. השקף מפרט את שני סוגי הבידוד:</p>
+    <table>
+      <thead><tr><th>סוג</th><th>על מה</th><th>איך</th></tr></thead>
+      <tbody>
+        <tr><td><span class="term" data-term="logical-isolation">בידוד לוגי</span> (<span dir="ltr">Logical Isolation</span>)</td><td>מודולי התחום (<span dir="ltr">Domain modules</span>)</td><td>נאכף בעזרת <span dir="ltr">CI fitness functions</span></td></tr>
+        <tr><td><span class="term" data-term="physical-isolation">בידוד פיזי</span> (<span dir="ltr">Physical Isolation</span>)</td><td>סביבות הרצה לקוד לא מהימן (<span dir="ltr">Untrusted code sandboxes</span>), ושרתי הסקה על <span dir="ltr">GPU</span></td><td>תהליכים או שרתים נפרדים</td></tr>
+      </tbody>
+    </table>
+    <figure class="viz-wrap">
+      <div class="viz" data-viz="29-isolation-sort"></div>
+      <figcaption>מיינו שישה חלקים של החלופה לפי הכלל שלה. אחרי כל בחירה מופיע הנימוק מהשקפים.</figcaption>
+    </figure>
+    <p class="source-tag">מקור: <span dir="ltr">example-architecture-alternative-01.pdf</span>, עמ׳ 6–8, 10–11, 13–14</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. הטופולוגיה: שישה רכיבים</h2>
+    <p>שקף הטופולוגיה (<span dir="ltr">System Topology: Holistic Overview</span>) מראה את כל המערכת בתמונה אחת, בשלוש שורות:</p>
+    <table>
+      <thead><tr><th>מס׳</th><th>רכיב</th><th>מה כתוב עליו</th></tr></thead>
+      <tbody>
+        <tr><td>01</td><td><span dir="ltr">Presentation &amp; Adapters</span></td><td><span dir="ltr">Web Portal (React / Next.js)</span> ו-<span dir="ltr">Discord &amp; Slack Bot Gateway</span></td></tr>
+        <tr><td>02</td><td><span dir="ltr">Core Application Server (Modular Monolith • FastAPI)</span></td><td>שלושה מודולים: <span dir="ltr">Auth &amp; Multi-Tenancy</span>, <span dir="ltr">Course &amp; LMS Sync</span>, <span dir="ltr">HITL Grading Workflow</span>. תקשורת: <span dir="ltr">REST / SSE / WebSockets</span></td></tr>
+        <tr><td>03</td><td><span dir="ltr">Agentic Orchestrator (LangGraph) &amp; Deterministic Guardrail Envelope</span></td><td>מצויר <b>בתוך</b> המסגרת של רכיב 02</td></tr>
+        <tr><td>04</td><td><span dir="ltr">Unified Data Store</span></td><td><span dir="ltr">PostgreSQL 16 + pgvector</span>; <span dir="ltr">ACID DB, HNSW Index, Checkpoints + Redis</span></td></tr>
+        <tr><td>05</td><td><span dir="ltr">Async Worker Pools</span></td><td><span dir="ltr">Celery / ARQ Workers</span>; <span dir="ltr">Docker/gVisor Sandbox &amp; Ingestion Pool</span></td></tr>
+        <tr><td>06</td><td><span dir="ltr">On-Prem AI Server</span></td><td><span dir="ltr">vLLM Inference Engine</span>; <span dir="ltr">Qwen2.5-Coder, Llama-3.3, BGE-M3</span></td></tr>
+      </tbody>
+    </table>
+    <p>אפשר לקרוא את הכותרת של ההצעה מתוך התמונה: רכיב 02 הוא ה"מונוליט המודולרי" (שרת אחד עם מודולים), ורכיב 05 הוא "מאגרי העובדים המבודדים".</p>
+    <aside class="callout callout-note">
+      <p>שני שמות של תבניות מההרצאה מופיעים בדוגמה. <span dir="ltr">Event-Driven</span> מופיע בכותרת, ו-<span dir="ltr">Ports &amp; Adapters</span> מופיע בתיאור רכיב 1 (בפרק הבא). שניהם בגלגל הסגנונות של ההרצאה (בפרק <a href="26-patterns-mvc-layered.html">תבניות ארכיטקטורה: MVC, לוח שחור ושכבות</a>). הדוגמה לא מסבירה במילים איך היא מממשת את הסגנון מונחה האירועים; היא רק מציינת אותו בכותרת.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">example-architecture-alternative-01.pdf</span>, עמ׳ 1, 8–9; <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 15</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. ומה זה אומר לפרויקט</h2>
+    <p>
+      <b>ומה זה אומר לפרויקט:</b> חלק הארכיטקטורה של ה-<span dir="ltr">SDD</span> (<b>10%</b> מהציון) הוא משימה של הצוות על המערכת שלו. הדוגמה מראה סדר עבודה שאפשר ללמוד ממנו: קודם הבעיה והחזון, אחר כך המגבלות ומניעי האיכות, אחר כך עיקרון מנחה אחד, ורק בסוף התמונה של הרכיבים.
+    </p>
+    <p>שני דברים מהפרק הזה עוברים לכל מערכת: גם מי שבונה ובכמה זמן יכולים להופיע בין המגבלות הארכיטקטוניות, ועיקרון כמו "לבודד רק איפה שצריך" נותן סיבה לכל קו בתרשים. הפרק לא מציע עיקרון או מבנה לאף אחד מנושאי הפרויקט.</p>
+    <p class="source-tag">מקור: <span dir="ltr">sdlc.pdf</span>, עמ׳ 5–6; <span dir="ltr">syllabus.pdf</span>, עמ׳ 2; <span dir="ltr">example-architecture-alternative-01.pdf</span>, עמ׳ 3–8</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">מישהו מציע לחלופה 01 להעביר גם את מודול הסנכרון עם ה-<span dir="ltr">LMS</span> לשרת נפרד, "ליתר ביטחון". מה הפילוסופיה של ההצעה אומרת על זה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הפילוסופיה לא אומרת לבודד כל מה שאפשר. היא אומרת לבודד פיזית רק כשאבטחה או חומרה מחייבות.">שזה רעיון טוב, כי בידוד פיזי תמיד עדיף</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לוגיקה עסקית, מצב והרשאות נשארים ביחידת פריסה אחת, ובידוד פיזי יש רק כשאבטחה או חומרה מחייבות. מודול סנכרון הוא לוגיקה עסקית, ובידוד לוגי (שנאכף ב-CI) מספיק לו.">שאין לזה סיבה: מודול עסקי נשאר ביחידה האחת, ובידוד פיזי שמור למקומות שאבטחה או חומרה מחייבות</button></li>
+        <li><button data-feedback="ההצעה לא אוסרת שרתים נפרדים; היא עצמה מבודדת את סביבות ההרצה ואת שרת ההסקה. השאלה היא אם יש לכך סיבה של אבטחה או חומרה.">שאסור, כי מונוליט מודולרי לא יכול להשתמש ביותר משרת אחד</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">איזו מהמגבלות של חלופה 01 מגבילה גם את מי שבונה את המערכת ובכמה זמן?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההסקה המקומית קובעת איפה המודלים רצים, כלומר משהו במערכת עצמה (ובשביל הפרטיות).">On-Premise AI Inference</button></li>
+        <li><button data-feedback="חתימת המרצה היא כלל שהמערכת אוכפת: ציון לא מתפרסם בלי אישור.">Mandatory HITL Grading</button></li>
+        <li><button data-correct="true" data-feedback="נכון. Multi-Course &amp; Capstone Scope קובעת היקף (הרשאות ברמת המחלקה), ובאותה שורה גם אומרת שהן נבנות בשני סמסטרים בידי סטודנטים. זה גבול על מי שבונה ועל הזמן, וזה מה שמצדיק את &quot;Right-Sized&quot; בכותרת.">Multi-Course &amp; Capstone Scope</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בטופולוגיה, המתזמר (רכיב 03) מצויר בתוך המסגרת של שרת היישום (רכיב 02), ולא כקופסה נפרדת כמו רכיבים 04–06. מה זה מלמד?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. הוא חלק מיחידת הפריסה האחת של המונוליט המודולרי, כמו שלושת המודולים העסקיים. הקופסאות הנפרדות (נתונים, עובדים, שרת ההסקה) הן המקומות שההצעה מפרידה.">שהמתזמר רץ כחלק מאותה יחידת פריסה, ולא כשרת נפרד</button></li>
+        <li><button data-feedback="אין בשקף שום רמז שהמתזמר פחות חשוב. המיקום מראה איפה הוא רץ, לא כמה הוא חשוב.">שהמתזמר פחות חשוב משאר הרכיבים</button></li>
+        <li><button data-feedback="התרשים לא אומר כלום על סדר בנייה. הוא מראה מה רץ בתוך מה.">שהמתזמר ייבנה רק אחרי שאר הרכיבים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">איזו בעיה של "צ׳אטבוט מונוליטי יחיד" עונה עליה המגבלה הפדגוגית (<span dir="ltr">pedagogical guardrails</span>) בחזון?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="חוסר ההקשר של הקורס נפתר בסוכנים מתמחים שמעוגנים בחומרי הקורס, לא במעטפת השמירה.">שאין לו את ההקשר של הסילבוס</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הצ׳אטבוט הכללי נותן תשובות ישירות במקום הכוונה סוקרטית, ומעטפת השמירה הפדגוגית (יחד עם ההתאמה למחוון) היא התשובה לזה.">שהוא נותן תשובות ישירות במקום הכוונה סוקרטית</button></li>
+        <li><button data-feedback="בשורה של הפרדת התפקידים, הפתרון שהשקף נותן הוא תשתית עם RBAC. מעטפת השמירה הפדגוגית עונה על בעיה אחרת: התשובות הישירות.">שאין בו הפרדה בין סטודנטים למרצים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות אחר כותב הצעת ארכיטקטורה ופותח ישר בתרשים של שישה רכיבים, בלי בעיה, בלי מגבלות ובלי עיקרון. מה יחסר לקורא, לעומת הסדר של חלופה 01?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="רשימת הטכנולוגיות כבר מופיעה בתרשים. מה שחסר הוא הסיבה לבחירות.">רשימת הטכנולוגיות של כל רכיב</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בחלופה 01, כל הפרדה בתרשים נשענת על משהו שנאמר קודם: ההסקה המקומית על מגבלת הפרטיות, הסביבה המבודדת על מגבלת האבטחה, והמבנה האחד על העיקרון וגבול שני הסמסטרים. בלי החלק הראשון, אי אפשר לבדוק אם התרשים נכון.">הסיבות: לא יהיה ממה לגזור למה רכיב מסוים מופרד ואחר לא</button></li>
+        <li><button data-feedback="הסדר משפיע דווקא על ההבנה: בלי המגבלות והעיקרון, הקורא לא יודע למה התרשים נראה כך.">שום דבר, הסדר הוא רק עניין של סגנון</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לפי ההצעה, למה מודלי השפה רצים על שרתי <span dir="ltr">GPU</span> של המוסד ולא בשירות חיצוני?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="השקף לא מנמק את זה במחיר. התווית של המגבלה מציינת תחום אחר.">כי זה זול יותר</button></li>
+        <li><button data-correct="true" data-feedback="נכון. המגבלה On-Premise AI Inference מתויגת Infrastructure &amp; Privacy: התשתית והפרטיות הן הסיבה. בפרק הבא הרכיב הזה מתואר עם Zero External Data Egress.">בגלל תשתית ופרטיות, לפי התווית של המגבלה</button></li>
+        <li><button data-feedback="ההצעה לא אומרת שמודלים חיצוניים איטיים. הסיבה שמופיעה בשקף היא תשתית ופרטיות.">כי מודלים חיצוניים איטיים מדי לסטודנטים</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+<script src="../viz/29-isolation-sort.js" defer></script>
+</body>
+</html>

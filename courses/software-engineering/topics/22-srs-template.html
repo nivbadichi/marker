@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מסמך ה-SRS של הקורס: התבנית, סעיף אחר סעיף</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="22-srs-template">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: שלד של תשע כותרות</h2>
+    <p>
+      התבנית של <span class="term" data-term="srs">מסמך ה-<span dir="ltr">SRS</span></span> בקורס
+      (<span dir="ltr">Software Requirement Specification</span>) היא עמוד אחד: שם הפרויקט, שמות המפתחים, ותוכן עניינים של תשע כותרות.
+      אין בה הסברים ואין בה דוגמה. הפרק הזה עובר על הכותרות אחת אחת, ומראה מה כתוב עליהן בקבצים אחרים של הקורס:
+      בהרצאת הדרישות, במסמך שלבי הפיתוח ובדוגמאות של המרצה.
+    </p>
+    <aside class="callout callout-key">
+      <p>התבנית קובעת את המבנה, לא את התוכן. כל הסבר בעמוד הזה מגיע מקובץ אחר של הקורס, ומסומן מאיזה קובץ. כשאף קובץ לא מסביר כותרת, העמוד אומר את זה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">srs-template-2027.docx</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. איפה המסמך נמצא בפרויקט</h2>
+    <ul>
+      <li><strong>מתי:</strong> לפי מדריך הפרויקט, תהליך הפרויקט עובר דרך מסמך עמוד אחד (<span dir="ltr">one pager</span>), הצעת הפרויקט והשלמת הדרישות המקדימות, ורק אחריהם נכתב מסמך ה-<span dir="ltr">SRS</span>. המדריך מונה את מסמך ה-<span dir="ltr">SRS</span> בין התוצרים שמסיימים שלב בקורס.</li>
+      <li><strong>כמה הוא שווה:</strong> לפי הסילבוס, מטלת ה-<span dir="ltr">SRS</span> שווה 10% מהציון, וצריך ציון 60 לפחות בכל מטלה. המסמך הוא הנושא של מפגש 3.</li>
+      <li><strong>מה בא אחריו:</strong> לפי מסמך שלבי הפיתוח, שלב התכן מתרגם את מסמך ה-<span dir="ltr">SRS</span> לתוכנית הנדסית.</li>
+    </ul>
+    <aside class="callout callout-note">
+      <p>לפי נספח הסילבוס, אסור לשתף פעולה בין צוותים. כל צוות כותב את המסמך שלו לבד.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">project-guide.pdf</span>, עמ׳ 7, 9; <span dir="ltr">syllabus.pdf</span>, עמ׳ 2–3; <span dir="ltr">sdlc.pdf</span>, עמ׳ 5; <span dir="ltr">syllabus-appendix.pdf</span>, עמ׳ 2</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. ארבע הכותרות הראשונות: הפרויקט עצמו</h2>
+    <p>ארבע הכותרות הראשונות לא עוסקות עדיין בדרישות. הקבצים שמתקרבים אליהן הם הדוגמאות של המרצה למסמך העמוד האחד ולהצעת הפרויקט:</p>
+    <table>
+      <thead><tr><th>כותרת בתבנית</th><th>מה יש עליה בקבצי הקורס</th></tr></thead>
+      <tbody>
+        <tr><td>1. <span dir="ltr">Overview</span></td><td>הדוגמה למסמך העמוד האחד כוללת סעיפים בשם <span dir="ltr">Project Overview</span> ו-<span dir="ltr">System Overview</span>: מה הפרויקט בונה, ומאילו רכיבים המערכת בנויה.</td></tr>
+        <tr><td>2. <span dir="ltr">Problem Description and Motivation</span></td><td>אף קובץ לא מסביר את הכותרת הזאת. בשתי הדוגמאות, הפרק הפותח (<span dir="ltr">Introduction</span>, <span dir="ltr">Background</span>) מתאר את הרקע: מה קשה היום ולמה צריך מערכת חדשה.</td></tr>
+        <tr><td>3. <span dir="ltr">Project Goals</span></td><td>בדוגמה למסמך העמוד האחד יש סעיף בשם דומה, <span dir="ltr">Project Objectives</span>: מטרה ראשית ורשימה של מה שהפרויקט מכוון אליו.</td></tr>
+        <tr><td>4. <span dir="ltr">The Approach</span></td><td>בדוגמה להצעת הפרויקט יש סעיף באותו שם: הפלטפורמה שנבחרת, קבוצות הבוטים, והטכניקות שישמשו.</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-note">
+      <p>
+        <span dir="ltr">Project Goals</span> בתבנית ו"מטרה" (<span dir="ltr">Goal</span>) בהרצאה הם שני דברים שונים.
+        בהרצאה, מטרה היא כוונה כללית של המשתמש בדרישה לא פונקציונלית, כמו קלות שימוש, בניגוד לדרישה שאפשר לבדוק.
+        הכותרת בתבנית היא שם של פרק, והתבנית לא מגדירה אותה.
+      </p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">srs-template-2027.docx</span>; <span dir="ltr">example-one-pager.pdf</span>, עמ׳ 1–2; <span dir="ltr">example-project-proposal.pdf</span>, עמ׳ 1, 3; <span dir="ltr">lecture-03-requirements.pdf</span>, עמ׳ 16</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. חמש הכותרות האחרונות: הדרישות</h2>
+    <p>חמש הכותרות האחרונות הן הלב של המסמך. לכל אחת יש בסיס ברור בחומר:</p>
+    <table>
+      <thead><tr><th>כותרת בתבנית</th><th>מה יש עליה בקבצי הקורס</th><th>הפרק באתר</th></tr></thead>
+      <tbody>
+        <tr><td>5. <span dir="ltr">Stakeholders and Scenarios</span></td><td>מסמך שלבי הפיתוח פותח את אפיון הדרישות בזיהוי בעלי העניין ובנקודות המבט שלהם, שעלולות להתנגש. הדוגמה של המרצה מפרידה בין בעלי עניין למחלקות משתמשים, ומציגה את זה כתנאי מוקדם לדרישות הפונקציונליות.</td><td>בעלי עניין ומחלקות משתמשים</td></tr>
+        <tr><td>6. <span dir="ltr">Functional Requirements</span></td><td>ההרצאה: שירותים, תגובות לקלטים והתנהגות, כולל מה שהמערכת לא עושה; ניסוח מדויק; שלמות ועקביות. מסמך שלבי הפיתוח: ניסוח חד-משמעי לכל בעל עניין, עם קלט, תנאים מקדימים, עיבוד, פלט ותנאים שאחרי. הדוגמה: דרישות <span dir="ltr">SHALL</span> שנגזרות ממחלקות.</td><td>מה זו דרישה; גזירת דרישות</td></tr>
+        <tr><td>7. <span dir="ltr">Non- Functional Requirements</span></td><td>ההרצאה: מוצר, ארגון וחיצוני; מטרה מול דרישה שאפשר לבדוק; טבלת המדדים. מסמך שלבי הפיתוח: מאפייני איכות, איך המערכת פועלת ולא מה היא עושה, והגורם המרכזי בהחלטות התכן. הוא מונה ביצועים והתרחבות, אמינות וזמינות, ואבטחה ועמידות בתקלות.</td><td>דרישות לא פונקציונליות</td></tr>
+        <tr><td>8. <span dir="ltr">Use Cases</span></td><td>ההרצאה: טכניקה מבוססת תרחישים שמזהה שחקנים ואינטראקציות, עם מודל גרפי ותיאור בטבלה. מסמך שלבי הפיתוח מזכיר מקרי שימוש כחלק ממיפוי נקודות המבט.</td><td>ניסוח, אימות וניהול</td></tr>
+        <tr><td>9. <span dir="ltr">System Flows</span></td><td>אף קובץ לא מסביר את הכותרת הזאת. הקרוב ביותר בחומר הוא השקף האחרון של הדוגמה, שמראה את המסלול של בקשה דרך ארבע שכבות המערכת. בהרצאה, דיאגרמות רצף מוסיפות פירוט למקרי שימוש.</td><td>גזירת דרישות</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-note">
+      <p>הדוגמה של המרצה מפנה לסעיפים ממוספרים של התקן <span dir="ltr">ISO/IEC/IEEE 29148</span>, כמו 2.3 ו-3.1. בתבנית של הקורס אין מספור כזה. הקשר בין הדוגמה לתבנית הוא לפי השם: בעלי העניין והתרחישים, ואחר כך הדרישות הפונקציונליות.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">srs-template-2027.docx</span>; <span dir="ltr">lecture-03-requirements.pdf</span>, עמ׳ 6–18, 26–27; <span dir="ltr">sdlc.pdf</span>, עמ׳ 3–4; <span dir="ltr">example-user-classes.pdf</span>, עמ׳ 2, 18–20</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. מה כן ומה לא נכנס: דרישות מול תכן</h2>
+    <p>שני קבצים של הקורס אומרים דברים שכדאי לקרוא יחד:</p>
+    <ul>
+      <li>מסמך שלבי הפיתוח: שלב הדרישות מגדיר מה המערכת חייבת לעשות ומה הגבולות שלה, בלי להתחייב לארכיטקטורה הפנימית.</li>
+      <li>ההרצאה: בעיקרון הדרישות הן "מה" והתכן הוא "איך", אבל בפועל קשה להפריד ביניהם. ארכיטקטורה יכולה לבנות את הדרישות, ועבודה עם מערכות קיימות יוצרת דרישות תכן.</li>
+    </ul>
+    <p>
+      כך גם בדוגמה של המרצה: החלטות כמו הרצה על מעבדים מקומיים בלבד נסגרו לפני המיון, והן משפיעות על הדרישות.
+      מה שעוזר להחליט מה נכנס למסמך הוא השאלה אם זה מתאר מה המערכת חייבת לעשות או לקיים, או איך היא בנויה מבפנים.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">sdlc.pdf</span>, עמ׳ 3; <span dir="ltr">lecture-03-requirements.pdf</span>, עמ׳ 25; <span dir="ltr">example-user-classes.pdf</span>, עמ׳ 3</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. לפני ההגשה: הבדיקות של ההרצאה</h2>
+    <p>חמש בדיקות האימות מההרצאה מתאימות למסמך כולו, ולא רק לדרישה אחת:</p>
+    <table>
+      <thead><tr><th>בדיקה</th><th>השאלה על המסמך</th></tr></thead>
+      <tbody>
+        <tr><td>תקפות</td><td>האם הפונקציות במסמך תומכות בצורה הטובה ביותר בצרכים של בעלי העניין?</td></tr>
+        <tr><td>עקביות</td><td>האם יש שתי דרישות שסותרות זו את זו?</td></tr>
+        <tr><td>שלמות</td><td>האם כל הפונקציות הנדרשות כלולות?</td></tr>
+        <tr><td>ריאליות</td><td>האם אפשר לממש את הדרישות בתקציב ובטכנולוגיה הקיימים?</td></tr>
+        <tr><td>אפשרות לבדוק</td><td>האם אפשר לבדוק כל דרישה?</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03-requirements.pdf</span>, עמ׳ 29</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. <b>ומה זה אומר לפרויקט</b></h2>
+    <p>
+      המסמך שמוגש הוא מסמך ה-<span dir="ltr">SRS</span> לפי התבנית: תשע הכותרות בסדר שלהן, עם שם הפרויקט ושמות המפתחים.
+      הוא שווה 10% מהציון, ונדרש בו ציון 60 לפחות. לפי הקבצים של הקורס:
+    </p>
+    <ul>
+      <li>הוא נכתב אחרי מסמך העמוד האחד, הצעת הפרויקט והשלמת הדרישות המקדימות, ולכן ארבע הכותרות הראשונות נשענות על מה שכבר נכתב שם.</li>
+      <li>בעלי העניין והתרחישים באים לפני הדרישות הפונקציונליות, כמו בדוגמה של המרצה.</li>
+      <li>הדרישות הלא פונקציונליות צריכות מדד כדי שאפשר יהיה לבדוק אותן.</li>
+      <li>שתי כותרות, <span dir="ltr">Problem Description and Motivation</span> ו-<span dir="ltr">System Flows</span>, לא מוסברות באף קובץ של הקורס. את מה שמצופה בהן כדאי לברר מול המרצה.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">srs-template-2027.docx</span>; <span dir="ltr">syllabus.pdf</span>, עמ׳ 2–3; <span dir="ltr">project-guide.pdf</span>, עמ׳ 7; <span dir="ltr">example-user-classes.pdf</span>, עמ׳ 2; <span dir="ltr">lecture-03-requirements.pdf</span>, עמ׳ 16–18</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות של מערכת לניהול חניות רוצה לכתוב: "המערכת תציג את מצב החניה תוך 2 שניות מרגע הבקשה". באיזו כותרת של התבנית המשפט הזה מתאים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההצגה עצמה היא שירות, אבל המשפט מוסיף אילוץ זמן על השירות. אילוצים כאלה הם, לפי ההרצאה, דרישות לא פונקציונליות.">Functional Requirements, כי הוא מתאר הצגה של מצב</button></li>
+        <li><button data-correct="true" data-feedback="נכון. המשפט קובע אילוץ זמן ומשתמש במדד של מהירות מטבלת המדדים: זמן תגובה. זו דרישה לא פונקציונלית שאפשר לבדוק.">Non- Functional Requirements, כי הוא קובע אילוץ זמן עם מדד</button></li>
+        <li><button data-feedback="מטרות הפרויקט הן פרק על הפרויקט עצמו. כאן יש דרישה עם מספר שאפשר לבדוק.">Project Goals</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות כותב את סעיף ה-<span dir="ltr">Use Cases</span> לפני שהגדיר את בעלי העניין והתרחישים. איזו בעיה צפויה, לפי מה שהקורס מלמד?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. מקרה שימוש מזהה שחקנים ואינטראקציות. בלי ניתוח של מי עובד עם המערכת, השחקנים עלולים להיות חסרים, וכך גם מקרי השימוש שלהם. בדוגמה של המרצה, המיון בא לפני הדרישות.">השחקנים במקרי השימוש עלולים להיות חסרים, כי עוד לא ברור מי עובד עם המערכת</button></li>
+        <li><button data-feedback="התבנית לא מגבילה את מספר מקרי השימוש. הבעיה היא בסדר העבודה.">יהיו יותר מדי מקרי שימוש</button></li>
+        <li><button data-feedback="מקרי שימוש הם טכניקה של דרישות, לא של תכן פנימי. הבעיה היא שהשחקנים שלהם עוד לא ידועים.">מקרי שימוש שייכים לשלב התכן ולא למסמך הזה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">סטודנט טוען: "כל מה שכתוב תחת <span dir="ltr">Project Goals</span> חייב להיות ניתן לבדיקה, כי ההרצאה אומרת שמטרה צריכה להפוך לדרישה שאפשר לבדוק". מה הבעיה בטיעון?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההרצאה דווקא מבחינה בין מטרה לדרישה שאפשר לבדוק. הבעיה בטיעון היא שהוא מערבב שני מושגים שונים.">אין בעיה, הוא צודק</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בהרצאה, 'מטרה' היא כוונה כללית של משתמש בדרישה לא פונקציונלית. Project Goals בתבנית הוא שם של פרק על הפרויקט, והתבנית לא מגדירה אותו. אותה מילה, שני מושגים.">הוא מערבב שני מושגים: המטרה בהרצאה שייכת לדרישות לא פונקציונליות, ו-<span dir="ltr">Project Goals</span> הוא שם של פרק בתבנית</button></li>
+        <li><button data-feedback="ההרצאה לא אוסרת מטרות. היא אומרת שהן מועילות כי הן מעבירות כוונה.">הבעיה היא שאסור לכתוב מטרות במסמך דרישות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">במערכת השאלת ספרים נכתבה דרישה פונקציונלית: "המערכת תחדש השאלה". לפי מסמך שלבי הפיתוח, מה חסר בה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="מדד שייך לדרישות לא פונקציונליות. מסמך שלבי הפיתוח מבקש מדרישה פונקציונלית חלקים אחרים.">מדד של זמן תגובה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. מסמך שלבי הפיתוח מבקש מכל דרישה פונקציונלית ניסוח חד-משמעי, ותיאור של קלט, תנאים מקדימים, עיבוד הנתונים, פלט ותנאים שאחרי. כאן אין אף אחד מהם: מי מבקש, מתי מותר, ומה משתנה אחר כך.">קלט, תנאים מקדימים, עיבוד, פלט ותנאים שאחרי</button></li>
+        <li><button data-feedback="ארכיטקטורה פנימית היא דווקא מה שמסמך שלבי הפיתוח אומר לא להתחייב אליו בשלב הדרישות.">תיאור של הארכיטקטורה שמממשת את החידוש</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות מכניס למסמך ה-<span dir="ltr">SRS</span> תרשים מלא של טבלאות בסיס הנתונים, "כדי שיהיה שלם". איך שני קבצי הקורס רואים את זה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההרצאה לא דורשת לפרט את המבנה הפנימי. השלמות בהרצאה היא תיאור של כל היכולות הנדרשות, לא של המימוש.">שניהם דורשים את זה, כי מסמך דרישות צריך להיות שלם</button></li>
+        <li><button data-correct="true" data-feedback="נכון. מסמך שלבי הפיתוח אומר ששלב הדרישות מגדיר מה המערכת עושה וגבולותיה, בלי להתחייב לארכיטקטורה פנימית. ההרצאה מכירה בכך שבפועל קשה להפריד, אבל זה לא הופך מבנה פנימי לדרישה. תרשים כזה שייך לתכן, שמתרגם את ה-SRS לתוכנית הנדסית.">זה מבנה פנימי: שלב הדרישות מגדיר מה המערכת עושה בלי להתחייב לארכיטקטורה, והתכן בא אחריו</button></li>
+        <li><button data-feedback="ההרצאה דווקא אומרת שבפועל קשה להפריד בין דרישות לתכן. אבל זה לא אומר שכל פרט תכן שייך למסמך הדרישות.">ההרצאה אוסרת כל אזכור של תכן במסמך דרישות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לפני ההגשה, הצוות עובר על המסמך ושואל: "האם כל הפונקציות שהלקוח צריך מופיעות?". איזו בדיקה של ההרצאה זו, ומה היא לא תתפוס?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. זו בדיקת השלמות. היא לא בודקת אם יש סתירה בין דרישות; את זה בודקת העקביות. לכן צריך את חמש הבדיקות, לא אחת.">שלמות. היא לא תתפוס שתי דרישות שסותרות זו את זו</button></li>
+        <li><button data-feedback="תקפות שואלת אם הפונקציות תומכות בצורה הטובה ביותר בצרכים. השאלה כאן היא אם משהו חסר.">תקפות. היא לא תתפוס דרישה שאי אפשר לממש</button></li>
+        <li><button data-feedback="ריאליות שואלת על תקציב וטכנולוגיה. השאלה כאן היא אם כל הפונקציות כלולות.">ריאליות. היא לא תתפוס פונקציה חסרה</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

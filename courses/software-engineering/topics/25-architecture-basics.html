@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מה זו ארכיטקטורה ולמה היא חשובה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="25-architecture-basics">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: השלד לפני הבשר</h2>
+    <p>
+      אחרי שלב הדרישות יודעים <em>מה</em> המערכת צריכה לעשות. השאלה הבאה היא ממה היא תהיה בנויה: אילו חלקים יש בה, איך הם מדברים זה עם זה, ואיך המבנה הזה יעמוד בדרישות.
+      ההרצאה "<span dir="ltr">Architecture Design</span>" קוראת לתשובה הזו <span class="term" data-term="software-architecture">ארכיטקטורת תוכנה</span> (<span dir="ltr">Software Architecture</span>),
+      ומשווה אותה ל"שלד" של המערכת ולשרטוט (<span dir="ltr">blueprint</span>) שלה.
+    </p>
+    <aside class="callout callout-key">
+      <p>ארכיטקטורה היא ההחלטות הגדולות על המבנה. לפי ההרצאה, ההחלטות האלה משפיעות על המאפיינים הלא פונקציונליים של המערכת: ביצועים, אבטחה, זמינות, תחזוקתיות. לכן מחליטים עליהן מוקדם, לפני שכותבים קוד.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 1–3, 9</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. ההגדרה: רכיבים, קשרים ותכונות</h2>
+    <p>ההרצאה מגדירה ארכיטקטורת תוכנה כמבנה ברמה הגבוהה של מערכת תוכנה, כולל הרכיבים, האינטראקציות והקשרים ביניהם. היא משמשת שרטוט שעוזר להבין איך החלקים השונים משתלבים ואיך יעבדו יחד כדי לעמוד בדרישות.</p>
+    <p>השקף שאחריו מפרק את ה"שלד" לשלושה מרכיבים:</p>
+    <table>
+      <thead><tr><th>מרכיב</th><th>מה הוא לפי השקף</th></tr></thead>
+      <tbody>
+        <tr><td>רכיבים (<span dir="ltr">Components</span>)</td><td>חלקי התוכנה עצמם (תוכניות, ספריות, בסיסי נתונים וכו׳) שמבצעים את פונקציות המערכת</td></tr>
+        <tr><td>קשרים (<span dir="ltr">Relationships</span>)</td><td>האינטראקציות והתלויות בין הרכיבים</td></tr>
+        <tr><td>תכונות (<span dir="ltr">Properties</span>)</td><td>המאפיינים של כל רכיב ושל הקשרים, לבד ויחד, כמו ביצועים, אבטחה ושימושיות</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-note">
+      <p>רשימת רכיבים בלבד היא עדיין לא ארכיטקטורה. לפי ההגדרה, גם הקשרים בין הרכיבים וגם התכונות שלהם הם חלק מהשלד.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 2–3</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. למה הארכיטקטורה חשובה</h2>
+    <p>השקף "<span dir="ltr">Why is Software Architecture Important?</span>" מציג את הארכיטקטורה כבסיס של מערכת התוכנה, ומונה ארבע סיבות:</p>
+    <ul>
+      <li><b>תכונות איכות</b> (<span dir="ltr">Quality Attributes</span>): הארכיטקטורה מגדירה את תכונות המערכת, כמו יכולת גדילה, אמינות וביצועים.</li>
+      <li><b>ניהול סיכונים</b> (<span dir="ltr">Risk Management</span>): היא עוזרת לזהות ולצמצם סיכונים כבר בשלבים המוקדמים של הפיתוח.</li>
+      <li><b>תקשורת</b> (<span dir="ltr">Communication</span>): היא נותנת לבעלי העניין אוצר מילים משותף.</li>
+      <li><b>הכנה לעתיד</b> (<span dir="ltr">Future-Proofing</span>): מבנה ברור ומפת דרכים הופכים שינויים ושיפורים עתידיים לקלים יותר לניהול.</li>
+    </ul>
+    <p>שקף נוסף מונה שלושה יתרונות של ארכיטקטורה <em>מפורשת</em> (<span dir="ltr">explicit</span>), כלומר כתובה ומוצגת:</p>
+    <table>
+      <thead><tr><th>יתרון</th><th>מה הוא אומר</th></tr></thead>
+      <tbody>
+        <tr><td>תקשורת עם בעלי העניין (<span dir="ltr">Stakeholder communication</span>)</td><td>הארכיטקטורה יכולה לשמש מוקד לדיון בין בעלי העניין במערכת</td></tr>
+        <tr><td>ניתוח המערכת (<span dir="ltr">System analysis</span>)</td><td>אפשר לנתח מראש אם המערכת יכולה לעמוד בדרישות הלא פונקציונליות שלה</td></tr>
+        <tr><td>שימוש חוזר בקנה מידה גדול (<span dir="ltr">Large-scale reuse</span>)</td><td>הארכיטקטורה יכולה לשמש מגוון מערכות, ואפשר לפתח ארכיטקטורות של <span class="term" data-term="product-line-architecture">קו מוצרים</span> (<span dir="ltr">Product-line architectures</span>)</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 4, 6</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. ארכיטקטורה בקטן וארכיטקטורה בגדול</h2>
+    <p>ההרצאה מבחינה בין שתי רמות הפשטה:</p>
+    <table>
+      <thead><tr><th>רמה</th><th>במה היא עוסקת</th></tr></thead>
+      <tbody>
+        <tr><td><span class="term" data-term="architecture-in-the-small">ארכיטקטורה בקטן</span> (<span dir="ltr">Architecture in the small</span>)</td><td>הארכיטקטורה של תוכנית בודדת: איך תוכנית אחת מפורקת לרכיבים</td></tr>
+        <tr><td><span class="term" data-term="architecture-in-the-large">ארכיטקטורה בגדול</span> (<span dir="ltr">Architecture in the large</span>)</td><td>הארכיטקטורה של מערכות ארגוניות מורכבות שכוללות מערכות, תוכניות ורכיבי תוכנה אחרים. מערכות כאלה מבוזרות על פני מחשבים שונים, שיכולים להיות בבעלות של חברות שונות ובניהול שלהן</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-note">
+      <p>הפרק על הנדסת תוכנה מבוזרת חוזר לקושי שמוזכר כאן: כשחלקים של המערכת שייכים לארגונים שונים, אין גורם אחד שמנהל את הכול.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 5</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. איך מציגים ארכיטקטורה, ולשם מה</h2>
+    <p>
+      לפי ההרצאה, הדרך הנפוצה ביותר לתעד ארכיטקטורה היא <span class="term" data-term="block-diagram">דיאגרמת בלוקים</span> פשוטה ולא פורמלית, שמראה ישויות וקשרים.
+      הדיאגרמות האלה ספגו ביקורת: אין להן סמנטיקה, הן לא מראות את <em>סוג</em> הקשר בין הישויות, והן לא מראות את התכונות הגלויות של הישויות.
+      ובכל זאת הן מועילות לתקשורת עם בעלי העניין ולתכנון הפרויקט.
+    </p>
+    <p>השאלה כמה סמנטיקה צריך תלויה בשימוש במודל. ההרצאה מונה שני שימושים:</p>
+    <table>
+      <thead><tr><th>השימוש</th><th>מה הוא דורש</th></tr></thead>
+      <tbody>
+        <tr><td>כלי לדיון על תכנון המערכת</td><td>מבט על ברמה גבוהה, בלי עומס של פרטים. בעלי העניין מבינים תמונה מופשטת ויכולים לדון במערכת כשלם בלי להתבלבל בפרטים.</td></tr>
+        <tr><td>תיעוד של ארכיטקטורה שכבר תוכננה</td><td>מודל מלא של המערכת: הרכיבים השונים, הממשקים שלהם והחיבורים ביניהם.</td></tr>
+      </tbody>
+    </table>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">איזה שימוש מתאים לכל מצב?</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פגישת פתיחה עם נציגי לקוח:</strong> דיון. מספיקה דיאגרמת בלוקים פשוטה, כי המטרה היא שכולם יבינו את המערכת כשלם.</div>
+        <div class="reveal-step"><strong>מסמך שמעבירים לצוות שיבנה את הרכיבים:</strong> תיעוד. כאן צריך את כל הרכיבים, הממשקים והחיבורים, כי בלעדיהם הצוות לא יודע מה כל רכיב מקבל ומחזיר.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 7–8</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. ההחלטות שכל תכנון ארכיטקטורה עובר</h2>
+    <p>
+      תכנון ארכיטקטורה הוא תהליך יצירתי, ולכן הוא שונה לפי סוג המערכת. ועדיין, יש כמה החלטות משותפות לכל תהליכי התכנון,
+      ולפי ההרצאה <b>ההחלטות האלה משפיעות על המאפיינים הלא פונקציונליים של המערכת</b>. השקף מנסח אותן כשאלות:
+    </p>
+    <ol>
+      <li>האם יש ארכיטקטורה גנרית של יישום שאפשר להשתמש בה?</li>
+      <li>איך המערכת תבוזר?</li>
+      <li>אילו סגנונות ארכיטקטורה (<span dir="ltr">architectural styles</span>) מתאימים?</li>
+      <li>באיזו גישה יבנו את מבנה המערכת?</li>
+      <li>איך המערכת תפורק למודולים?</li>
+      <li>באיזו אסטרטגיית שליטה (<span dir="ltr">control strategy</span>) להשתמש?</li>
+      <li>איך יוערך תכנון הארכיטקטורה?</li>
+      <li>איך יתועד התכנון?</li>
+    </ol>
+    <aside class="callout callout-key">
+      <p>השאלה הראשונה היא שאלה של שימוש חוזר. לפי ההרצאה, מערכות באותו תחום נוטות לארכיטקטורות דומות שמשקפות את מושגי התחום, וקווי מוצרים בנויים סביב ארכיטקטורת ליבה עם גרסאות שעונות על דרישות של לקוחות מסוימים. מבנה של מערכת יכול להיבנות סביב <span class="term" data-term="architectural-pattern">תבנית ארכיטקטורה</span> אחת או יותר ("סגנונות"), שתופסות את מהות הארכיטקטורה ואפשר לממש אותן בדרכים שונות. התבניות הן הנושא של שני הפרקים הבאים.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 9–11</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. ארכיטקטורה ותכונות המערכת</h2>
+    <p>השקף "<span dir="ltr">Architecture and system characteristics</span>" נותן לכל תכונה הנחיה ארכיטקטונית:</p>
+    <table>
+      <thead><tr><th>תכונה</th><th>ההנחיה בשקף</th></tr></thead>
+      <tbody>
+        <tr><td>ביצועים (<span dir="ltr">Performance</span>)</td><td>לרכז את הפעולות הקריטיות במקום אחד ולצמצם תקשורת. להשתמש ברכיבים גדולים ולא ברכיבים קטנים (<span dir="ltr">fine-grain</span>)</td></tr>
+        <tr><td>אבטחה (<span dir="ltr">Security</span>)</td><td>ארכיטקטורת שכבות, עם הנכסים הקריטיים בשכבות הפנימיות</td></tr>
+        <tr><td>בטיחות (<span dir="ltr">Safety</span>)</td><td>לרכז את הרכיבים הקריטיים לבטיחות במספר קטן של תתי-מערכות</td></tr>
+        <tr><td>זמינות (<span dir="ltr">Availability</span>)</td><td>לכלול רכיבים כפולים ומנגנונים לסבילות לתקלות (<span dir="ltr">fault tolerance</span>)</td></tr>
+        <tr><td>תחזוקתיות (<span dir="ltr">Maintainability</span>)</td><td>להשתמש ברכיבים קטנים שאפשר להחליף</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-warn">
+      <p>שתי שורות בטבלה מושכות לכיוונים הפוכים: ביצועים מבקשים רכיבים גדולים, תחזוקתיות מבקשת רכיבים קטנים. מערכת שצריכה את שתיהן מחייבת החלטה מה חשוב יותר, ואין כאן תשובה אחת נכונה לכל מערכת.</p>
+    </aside>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">דוגמה מההרצאה: איפה יושב בסיס הנתונים של המטופלים?</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>השאלה:</strong> במערכת ניהול המטופלים בבריאות הנפש (<span dir="ltr">MHC-PMS</span>) המידע הרגיש ביותר הוא בסיס הנתונים של המטופלים. לפי הנחיית האבטחה, איפה הוא צריך לשבת?</div>
+        <div class="reveal-step"><strong>ההנחיה:</strong> אבטחה דורשת ארכיטקטורת שכבות עם הנכסים הקריטיים בשכבות הפנימיות.</div>
+        <div class="reveal-step"><strong>מה ההרצאה מראה:</strong> בתרשים הארכיטקטורה של <span dir="ltr">MHC-PMS</span> השכבה התחתונה היא <span dir="ltr">Transaction Management / Patient Database</span>, ומעליה שכבה עם <span dir="ltr">Security Management</span> ו-<span dir="ltr">Patient info Manager</span>. כדי להגיע לנתונים עוברים דרך השכבות שמעליהם, כולל <span dir="ltr">Login</span> ו-<span dir="ltr">Role Checking</span>.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 12, 27</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. ארכיטקטורה מול תיכון</h2>
+    <p>
+      לפי ההרצאה, ההבדל העיקרי בין <span class="term" data-term="software-design">תיכון תוכנה</span> (<span dir="ltr">software design</span>) לבין ארכיטקטורת תוכנה הוא שהתיכון מתמקד בפרטי המערכת, והארכיטקטורה מתמקדת במבנה הכולל ובתכנון ברמה הגבוהה.
+      התיכון כולל בדרך כלל החלטות על אלגוריתמים, מבני נתונים ופרטים אחרים ברמה נמוכה. הארכיטקטורה עוסקת בצורה הכוללת של המערכת ובאופן שבו היא תעמוד בדרישות.
+    </p>
+    <table>
+      <thead><tr><th></th><th>תיכון (<span dir="ltr">Design</span>)</th><th>ארכיטקטורה (<span dir="ltr">Architecture</span>)</th></tr></thead>
+      <tbody>
+        <tr><td>במה מתמקדים</td><td>פרטי המערכת</td><td>המבנה הכולל, התכנון ברמה הגבוהה</td></tr>
+        <tr><td>על מה מחליטים</td><td>אלגוריתמים, מבני נתונים, פרטים ברמה נמוכה</td><td>הצורה הכוללת של המערכת, ואיך היא תעמוד בדרישות</td></tr>
+        <tr><td>בתרשים שבשקף</td><td>מודגשים "<span dir="ltr">How</span>" ו-"<span dir="ltr">Where</span>"</td><td>מודגשים "<span dir="ltr">What</span>" ו-"<span dir="ltr">Where</span>"</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 13</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. ומה זה אומר לפרויקט</h2>
+    <p>
+      <b>ומה זה אומר לפרויקט:</b> הארכיטקטורה שייכת לשלב התכנון, והמסמך המוגש בשלב הזה הוא מסמך ה-<span dir="ltr">SDD</span> (<b>10%</b> מהציון).
+      לפי הסילבוס, מפגש 5 עוסק ב-"<span dir="ltr">SDD – Architecture + High-Level Design</span>", ומפגשים 6–7 ב-"<span dir="ltr">SDD – Low-Level Design</span>".
+    </p>
+    <p>מסמך ה-<span dir="ltr">SDLC</span> של הקורס מסביר ששלב התכנון מתרגם את מפרט הדרישות (<span dir="ltr">SRS</span>) לשרטוט הנדסי, ומחולק לשתי רמות. ברמה הגבוהה (<span dir="ltr">HLD</span>) הוא מונה:</p>
+    <ul>
+      <li>חלוקה למודולים ולתתי-מערכות (<span dir="ltr">Modularization &amp; Decomposition</span>), לפי עקרון הלכידות הגבוהה (<span dir="ltr">High Cohesion</span>) ועקרון תיחום האחריות (<span dir="ltr">Single Responsibility Principle</span>).</li>
+      <li>הגדרת גבולות אחריות (<span dir="ltr">Bounded Contexts</span>), כך ששינוי פנימי במודול אחד לא ידלוף לרכיבים אחרים.</li>
+      <li>אפיון ממשקים ויחסי גומלין (<span dir="ltr">Coupling &amp; Interfaces</span>): הגדרת חוזי השירות בין תתי-המערכות, במטרה להשיג צימוד נמוך (<span dir="ltr">Low Coupling</span>).</li>
+      <li>בחירת סגנון ארכיטקטוני (<span dir="ltr">Architectural Style</span>), כגון <span dir="ltr">Layered</span>, <span dir="ltr">Event-Driven</span>, <span dir="ltr">Filters &amp; Pipes</span> או <span dir="ltr">Microservices</span>.</li>
+    </ul>
+    <p>שמונה השאלות של סעיף 6 הן ההחלטות שהחלק הזה של המסמך צריך לענות עליהן עבור המערכת שהצוות בחר. הפרק לא מציע תשובות לנושאי הפרויקט; הדוגמה המלאה של המרצה מופיעה בפרקים על חלופה 01 של המערכת המלווה.</p>
+    <p class="source-tag">מקור: <span dir="ltr">syllabus.pdf</span>, עמ׳ 2–3; <span dir="ltr">sdlc.pdf</span>, עמ׳ 5–6; <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 10</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות מציג "ארכיטקטורה" שהיא רשימה של שישה רכיבים: אתר, שרת, בסיס נתונים, שירות דוא״ל, מודול דוחות ומודול הרשאות. לפי ההגדרה בהרצאה, מה חסר?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="אלגוריתמים ומבני נתונים הם לפי ההרצאה עניין של תיכון, לא של ארכיטקטורה.">האלגוריתמים שכל רכיב מריץ</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ה&quot;שלד&quot; בשקף כולל שלושה מרכיבים: רכיבים, קשרים (אינטראקציות ותלויות) ותכונות (כמו ביצועים ואבטחה). רשימה של רכיבים בלבד מכסה רק את הראשון.">הקשרים בין הרכיבים והתכונות שלהם, כמו ביצועים ואבטחה</button></li>
+        <li><button data-feedback="מספר הרכיבים לא קובע אם יש ארכיטקטורה. מה שחסר הוא האופן שבו הם קשורים זה לזה ומה התכונות שלהם.">עוד רכיבים, כי שישה רכיבים הם מעט מדי למערכת</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ארכיטקט מתכנן מערכת שבה גם זמן תגובה קצר וגם החלפה תכופה של חלקים בודדים חשובים מאוד. מה ההנחיות בשקף "<span dir="ltr">Architecture and system characteristics</span>" אומרות לו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההנחיות דווקא שונות: ביצועים מבקשים רכיבים גדולים, ותחזוקתיות מבקשת רכיבים קטנים שאפשר להחליף.">שתי הדרישות מובילות לאותו מבנה, אז אין מה להכריע</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לביצועים השקף ממליץ על רכיבים גדולים ומעט תקשורת, ולתחזוקתיות על רכיבים קטנים שאפשר להחליף. שתי ההנחיות מושכות לכיוונים הפוכים, ולכן צריך להכריע מה חשוב יותר במערכת הזו.">ההנחיות מתנגשות: רכיבים גדולים לביצועים מול רכיבים קטנים לתחזוקתיות, ולכן צריך להכריע</button></li>
+        <li><button data-feedback="רכיבים כפולים הם ההנחיה לזמינות. הם לא עונים על זמן תגובה ועל החלפה קלה של חלקים.">רכיבים כפולים פותרים את שתי הדרישות</button></li>
+        <li><button data-feedback="אלו לא החלטות שאפשר לדחות. לפי ההרצאה, ההחלטות המשותפות לכל תכנון ארכיטקטורה הן בדיוק אלה שמשפיעות על המאפיינים הלא פונקציונליים.">זה עניין לשלב הקוד, הארכיטקטורה לא משפיעה על זה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מנהלת פרויקט מבקשת מהצוות "דיאגרמה של המערכת" לפגישה עם הנהלת הלקוח, ובמקביל מתכנתת חדשה מבקשת "דיאגרמה" כדי להתחיל לבנות רכיב. האם אותה דיאגרמה מתאימה לשתיהן?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="דיאגרמה מלאה בפרטים מתאימה דווקא לתיעוד. בדיון עם הנהלה, לפי ההרצאה, עומס פרטים מבלבל.">כן, דיאגרמה מפורטת ככל האפשר משרתת את שני הצרכים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ההרצאה מבחינה בין שני שימושים: מבט על בלי פרטים לדיון עם בעלי עניין, ומודל מלא עם רכיבים, ממשקים וחיבורים לתיעוד. כמה סמנטיקה צריך תלוי בשימוש.">לא. להנהלה מתאים מבט על בלי פרטים; למתכנתת צריך מודל מלא עם ממשקים וחיבורים</button></li>
+        <li><button data-feedback="דיאגרמת בלוקים לא פורמלית היא לפי ההרצאה דווקא שימושית לתקשורת עם בעלי עניין. החיסרון שלה הוא בתיעוד, כי היא לא מראה סוגי קשרים ותכונות.">לא. דיאגרמות בלוקים פסולות לגמרי ולא מתאימות לאף אחת</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מערכת הזמנות של רשת מלונות מחוברת למערכות של חברות תעופה ולמערכת תשלומים של בנק, וכל אחת מהן רצה על מחשבים של חברה אחרת. באיזו רמת הפשטה עוסקת הארכיטקטורה של המערכת הכוללת?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ארכיטקטורה בקטן עוסקת בתוכנית בודדת ובפירוק שלה לרכיבים. כאן יש כמה מערכות של חברות שונות.">ארכיטקטורה בקטן, כי כל מערכת היא בסך הכול תוכנית</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ארכיטקטורה בגדול עוסקת במערכות ארגוניות מורכבות שכוללות מערכות ותוכניות אחרות, מבוזרות על מחשבים שונים, שיכולים להיות בבעלות של חברות שונות.">ארכיטקטורה בגדול: מערכות שכוללות מערכות אחרות, מבוזרות ובבעלות חברות שונות</button></li>
+        <li><button data-feedback="ההבחנה בין תיכון לארכיטקטורה אינה ההבחנה בין רמות ההפשטה. השאלה היא אם מדובר בתוכנית אחת או במערכות רבות של ארגונים שונים.">זה כבר תיכון ולא ארכיטקטורה, כי מדובר במערכות קיימות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">חברה בונה תוכנה לניהול מרפאות שיניים, ומתכננת גרסאות שונות לכל רשת מרפאות לפי צרכיה. איזה יתרון של ארכיטקטורה מפורשת היא מנצלת?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. לפי ההרצאה, ארכיטקטורה מפורשת מאפשרת שימוש חוזר בקנה מידה גדול: ארכיטקטורה אחת למגוון מערכות, וקווי מוצרים שבנויים סביב ליבה עם גרסאות לדרישות של לקוחות מסוימים.">שימוש חוזר בקנה מידה גדול: ארכיטקטורת ליבה וגרסאות, כמו קו מוצרים</button></li>
+        <li><button data-feedback="ניתוח המערכת עוסק בבדיקה מראש אם המערכת עומדת בדרישות הלא פונקציונליות. כאן העניין הוא שימוש באותה ארכיטקטורה לכמה לקוחות.">ניתוח המערכת: לבדוק אם היא עומדת בדרישות הלא פונקציונליות</button></li>
+        <li><button data-feedback="תקשורת עם בעלי עניין היא יתרון אמיתי, אבל הוא לא מסביר למה אותה ארכיטקטורה משרתת כמה רשתות שונות.">תקשורת עם בעלי העניין</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בישיבת צוות עולה ויכוח: האם לבחור עץ מאוזן או טבלת גיבוב לאחסון זמני של הזמנות בתוך רכיב אחד. לפי ההבחנה בהרצאה, באיזה דיון מדובר?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ארכיטקטורה עוסקת בצורה הכוללת של המערכת. בחירת מבנה נתונים בתוך רכיב היא פרט ברמה נמוכה.">ארכיטקטורה, כי זו החלטה שמשפיעה על הביצועים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי ההרצאה, תיכון כולל החלטות על אלגוריתמים, מבני נתונים ופרטים אחרים ברמה נמוכה, והארכיטקטורה עוסקת בצורה הכוללת של המערכת.">תיכון: החלטה על מבנה נתונים בתוך רכיב היא פרט ברמה נמוכה</button></li>
+        <li><button data-feedback="ההחלטה הזו כן שייכת לתכנון המערכת, רק לא לרמה הגבוהה שלו.">לא שייך לתכנון בכלל, זו החלטה של המתכנת בזמן הכתיבה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מנהל טוען: "ארכיטקטורה זה בזבוז זמן. מתחילים לכתוב קוד, ואם תהיה בעיית ביצועים מטפלים בה בסוף." איזו טענה מההרצאה סותרת אותו ישירות?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההרצאה אכן אומרת שתכנון ארכיטקטורה הוא יצירתי ושונה ממערכת למערכת, אבל זה לא מסביר למה לא לדחות אותו.">תכנון ארכיטקטורה הוא תהליך יצירתי</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי ההרצאה, הארכיטקטורה מגדירה תכונות כמו ביצועים, ועוזרת לזהות ולצמצם סיכונים כבר בשלבים המוקדמים. ההחלטות המשותפות לכל תכנון משפיעות על המאפיינים הלא פונקציונליים, ולכן תיקון בסוף פירושו לשנות את השלד עצמו.">הארכיטקטורה מגדירה תכונות כמו ביצועים, ומאפשרת לזהות סיכונים בשלבים המוקדמים</button></li>
+        <li><button data-feedback="דיאגרמות בלוקים הן כלי הצגה. הן לא הטענה שסותרת את דחיית הארכיטקטורה.">דיאגרמות בלוקים הן הדרך הנפוצה לתעד ארכיטקטורה</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

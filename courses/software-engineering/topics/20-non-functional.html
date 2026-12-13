@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דרישות לא פונקציונליות ודרישות תחום</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="20-non-functional">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: מערכת שעושה הכול נכון, ועדיין לא שמישה</h2>
+    <p>
+      דרישה פונקציונלית אומרת מה המערכת עושה. אבל מערכת שעושה בדיוק את מה שביקשו ממנה עדיין יכולה להיכשל:
+      אם היא לא זמינה בשעות העבודה, אם היא לא עומדת בתקן שהחוק מחייב, או אם אי אפשר ללמוד להשתמש בה.
+      את הצד הזה מתארות <span class="term" data-term="non-functional-requirement">הדרישות הלא פונקציונליות</span>.
+    </p>
+    <aside class="callout callout-key">
+      <p>לפי ההרצאה, דרישות לא פונקציונליות יכולות להיות קריטיות יותר מהפונקציונליות. אם הן לא מתקיימות, המערכת עלולה להיות חסרת תועלת.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03-requirements.pdf</span>, עמ׳ 11</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. מה דרישה לא פונקציונלית מגדירה</h2>
+    <p>ההרצאה מונה שלושה דברים שדרישות כאלה קובעות:</p>
+    <ul>
+      <li><strong>תכונות של המערכת:</strong> למשל אמינות, זמן תגובה ודרישות אחסון.</li>
+      <li><strong>אילוצים על המערכת:</strong> למשל היכולות של התקני הקלט והפלט, ואופן הייצוג של המערכת.</li>
+      <li><strong>דרישות על התהליך:</strong> אפשר לקבוע גם דרישות על תהליך הפיתוח, למשל שימוש בסביבת פיתוח (<span dir="ltr">IDE</span>) מסוימת, בשפת תכנות מסוימת או בשיטת פיתוח מסוימת.</li>
+    </ul>
+    <p>ההשפעה שלהן רחבה יותר מזו של דרישה פונקציונלית אחת. ההרצאה מתארת שלוש השפעות:</p>
+    <ol>
+      <li>הן עשויות להשפיע על הארכיטקטורה כולה. הדוגמה בשקף: כדי לעמוד בדרישות ביצועים, מארגנים את המערכת כך שהתקשורת בין הרכיבים תהיה מינימלית.</li>
+      <li>דרישה לא פונקציונלית אחת, למשל דרישת אבטחה, יכולה ליצור כמה דרישות פונקציונליות קשורות, שמגדירות שירותים חדשים שהמערכת צריכה לתת.</li>
+      <li>היא יכולה גם להגביל דרישות שכבר קיימות.</li>
+    </ol>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03-requirements.pdf</span>, עמ׳ 11, 13</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. שלוש משפחות: מוצר, ארגון וחיצוני</h2>
+    <p>ההרצאה ממיינת את הדרישות הלא פונקציונליות לפי המקור שלהן:</p>
+    <table>
+      <thead><tr><th>משפחה</th><th>מאיפה הדרישה באה</th><th>דוגמאות מהשקף</th></tr></thead>
+      <tbody>
+        <tr><td><span class="term" data-term="product-requirement">דרישות מוצר</span> (<span dir="ltr">Product</span>)</td><td>קובעות שהמוצר שנמסר יתנהג בדרך מסוימת</td><td>מהירות ביצוע, אמינות</td></tr>
+        <tr><td><span class="term" data-term="organisational-requirement">דרישות ארגוניות</span> (<span dir="ltr">Organizational</span>)</td><td>נובעות מהמדיניות ומהנהלים של הארגון</td><td>תקני תהליך, דרישות מימוש</td></tr>
+        <tr><td><span class="term" data-term="external-requirement">דרישות חיצוניות</span> (<span dir="ltr">External</span>)</td><td>נובעות מגורמים מחוץ למערכת ולתהליך הפיתוח שלה</td><td>עבודה משותפת עם מערכות אחרות, דרישות חקיקה</td></tr>
+      </tbody>
+    </table>
+    <p>השקף של הסוגים מפרק כל משפחה לענפים:</p>
+    <ul>
+      <li><strong>דרישות מוצר:</strong> שימושיות (<span dir="ltr">Usability</span>); יעילות (<span dir="ltr">Efficiency</span>), שמתחלקת לביצועים (<span dir="ltr">Performance</span>) ולמקום (<span dir="ltr">Space</span>); תלותיות (<span dir="ltr">Dependability</span>); אבטחה (<span dir="ltr">Security</span>).</li>
+      <li><strong>דרישות ארגוניות:</strong> סביבתיות (<span dir="ltr">Environmental</span>); תפעוליות (<span dir="ltr">Operational</span>); פיתוח (<span dir="ltr">Development</span>).</li>
+      <li><strong>דרישות חיצוניות:</strong> רגולציה (<span dir="ltr">Regulatory</span>); אתיקה (<span dir="ltr">Ethical</span>); חקיקה (<span dir="ltr">Legislative</span>), שמתחלקת לחשבונאות (<span dir="ltr">Accounting</span>) ולבטיחות ואבטחה (<span dir="ltr">Safety/security</span>).</li>
+    </ul>
+    <aside class="callout callout-note">
+      <p>השקף רק מונה את הענפים ולא מגדיר כל אחד מהם. מה שכדאי להבין הוא השאלה שמאחורי המיון: מאיפה הדרישה באה, מהמוצר, מהארגון או מבחוץ.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03-requirements.pdf</span>, עמ׳ 12, 14</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. הדוגמאות של <span dir="ltr">MHC-PMS</span>, ומיון בעצמכם</h2>
+    <p>ההרצאה מביאה דוגמה אחת לכל משפחה:</p>
+    <table>
+      <thead><tr><th>משפחה</th><th>הדרישה</th></tr></thead>
+      <tbody>
+        <tr><td>מוצר</td><td>המערכת תהיה זמינה לכל המרפאות בשעות העבודה הרגילות (שני עד שישי, 08:30–17:30). ההשבתה בשעות האלה לא תעלה על 5 שניות ביום.</td></tr>
+        <tr><td>ארגונית</td><td>משתמשי המערכת יזדהו בעזרת כרטיס הזיהוי של רשות הבריאות.</td></tr>
+        <tr><td>חיצונית</td><td>המערכת תיישם את הוראות הפרטיות שבתקן <span dir="ltr">HStan-03-2006-priv</span>.</td></tr>
+      </tbody>
+    </table>
+    <p>
+      בכלי שלמטה יש שמונה דרישות מתוך השקפים: שלוש הדרישות הפונקציונליות מהפרק הקודם, שלוש הדרישות של הטבלה,
+      דרישת השימושיות מבלוק 5 ודרישת התחום של הרכבות מבלוק 7. בחרו דרישה, ואז את הסוג שלה.
+    </p>
+    <figure class="viz-wrap">
+      <div class="viz" data-viz="20-sort-requirements"></div>
+      <figcaption>בחרו דרישה ואז סוג. דרישה שהגיעה למקומה מסומנת בירוק עם העמוד שבו ההרצאה ממיינת אותה · <span dir="ltr">lecture-03-requirements.pdf</span>, עמ׳ 8, 12, 15, 17, 20</figcaption>
+    </figure>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03-requirements.pdf</span>, עמ׳ 8, 12, 15, 17, 20</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. מטרה מול דרישה שאפשר לבדוק</h2>
+    <p>
+      לפי ההרצאה, קשה לנסח דרישות לא פונקציונליות בדיוק, וקשה לבדוק דרישות שלא נוסחו בדיוק.
+      לכן היא מבחינה בין שני דברים:
+    </p>
+    <table>
+      <thead><tr><th></th><th>מה זה</th></tr></thead>
+      <tbody>
+        <tr><td><span class="term" data-term="nfr-goal">מטרה</span> (<span dir="ltr">Goal</span>)</td><td>כוונה כללית של המשתמש, למשל קלות שימוש.</td></tr>
+        <tr><td><span class="term" data-term="verifiable-nfr">דרישה לא פונקציונלית שאפשר לבדוק</span> (<span dir="ltr">Verifiable</span>)</td><td>משפט שמשתמש במדד כלשהו, שאפשר לבדוק אותו באופן אובייקטיבי.</td></tr>
+      </tbody>
+    </table>
+    <p>מטרות לא חסרות ערך: לפי ההרצאה הן עוזרות למפתחים, כי הן מעבירות את הכוונות של המשתמשים.</p>
+    <p><strong>נסו בעצמכם:</strong> במערכת <span dir="ltr">MHC-PMS</span> נכתבה המטרה: "המערכת תהיה קלה לשימוש לצוות הרפואי, ותאורגן כך ששגיאות המשתמשים יהיו מעטות ככל האפשר". למה אי אפשר לבדוק אותה, ואיך השקף הופך אותה לדרישה שאפשר לבדוק?</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>למה אי אפשר לבדוק:</strong> "קלה לשימוש" ו"מעטות ככל האפשר" הן מילים בלי מדד. אין מספר שאפשר למדוד ולומר אם המערכת עמדה בו.</div>
+        <div class="reveal-step"><strong>הגרסה שבשקף:</strong> צוות רפואי יוכל להשתמש בכל הפונקציות של המערכת אחרי 4 שעות הדרכה. אחרי ההדרכה, מספר השגיאות הממוצע של משתמשים מנוסים לא יעלה על 2 בשעה של שימוש.</div>
+        <div class="reveal-step"><strong>מה השתנה:</strong> המטרה נשארה אותה מטרה, אבל עכשיו יש שני מדדים: זמן הדרכה ושגיאות לשעה. את שניהם אפשר למדוד ולבדוק.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03-requirements.pdf</span>, עמ׳ 16–17</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. מדדים לדרישות לא פונקציונליות</h2>
+    <p>כדי לנסח דרישה שאפשר לבדוק צריך מדד. ההרצאה נותנת טבלה של תכונות ושל המדדים שאפשר להשתמש בהם לכל אחת:</p>
+    <table>
+      <thead><tr><th>תכונה</th><th>מדדים</th></tr></thead>
+      <tbody>
+        <tr><td>מהירות (<span dir="ltr">Speed</span>)</td><td>טרנזקציות מעובדות לשנייה; זמן תגובה למשתמש או לאירוע; זמן רענון מסך</td></tr>
+        <tr><td>גודל (<span dir="ltr">Size</span>)</td><td>מגה-בייטים; מספר שבבי <span dir="ltr">ROM</span></td></tr>
+        <tr><td>קלות שימוש (<span dir="ltr">Ease of use</span>)</td><td>זמן הדרכה; מספר מסכי העזרה</td></tr>
+        <tr><td>אמינות (<span dir="ltr">Reliability</span>)</td><td>זמן ממוצע עד כשל; הסתברות לאי זמינות; קצב הופעת כשלים; זמינות</td></tr>
+        <tr><td>חוסן (<span dir="ltr">Robustness</span>)</td><td>זמן אתחול מחדש אחרי כשל; אחוז האירועים שגורמים לכשל; הסתברות שנתונים ישתבשו בכשל</td></tr>
+        <tr><td>ניידות (<span dir="ltr">Portability</span>)</td><td>אחוז ההוראות שתלויות במערכת היעד; מספר מערכות היעד</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-note">
+      <p>הדרישה של 4 שעות ההדרכה מהבלוק הקודם משתמשת בדיוק בשורת קלות השימוש: זמן הדרכה. הטבלה היא מקום טוב לחפש בו מדד כשמטרה צריכה להפוך לדרישה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03-requirements.pdf</span>, עמ׳ 18</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. דרישות תחום</h2>
+    <p>
+      <span class="term" data-term="domain-requirement">דרישות תחום</span> באות מתחום הפעולה של המערכת.
+      הדוגמה בהרצאה: מערכת לבקרת רכבות צריכה להביא בחשבון את מאפייני הבלימה בתנאי מזג אוויר שונים.
+      לפי ההרצאה, דרישת תחום יכולה להיות דרישה פונקציונלית חדשה, אילוץ על דרישות קיימות, או חישוב מסוים שהמערכת צריכה לבצע.
+      אם דרישות התחום לא מתקיימות, המערכת עלולה להיות לא ישימה.
+    </p>
+    <p>הדוגמה של מערכת הגנת הרכבות בשקף:</p>
+    <ul>
+      <li>התאוטה של הרכבת תחושב כך: <span dir="ltr">D<sub>train</sub> = D<sub>control</sub> + D<sub>gradient</sub></span>.</li>
+      <li>כאשר <span dir="ltr">D<sub>gradient</sub> = 9.81ms2 × compensated gradient / alpha</span>, וערכי <span dir="ltr">9.81ms2 / alpha</span> ידועים לכל סוג של רכבת.</li>
+    </ul>
+    <p>ההערה שבשקף: קשה למי שאינו מומחה להבין את הדרישה הזאת.</p>
+    <p>מכאן שתי הבעיות שההרצאה מונה בדרישות תחום:</p>
+    <table>
+      <thead><tr><th>בעיה</th><th>מה קורה</th></tr></thead>
+      <tbody>
+        <tr><td>הבנה (<span dir="ltr">Understandability</span>)</td><td>הדרישות כתובות בשפה של התחום, ומהנדסי התוכנה לא תמיד מבינים אותה.</td></tr>
+        <tr><td>דברים מובנים מאליהם (<span dir="ltr">Implicitness</span>)</td><td>מומחי התחום מכירים את התחום כל כך טוב שהם לא חושבים לכתוב את דרישות התחום במפורש.</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03-requirements.pdf</span>, עמ׳ 19–21</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. <b>ומה זה אומר לפרויקט</b></h2>
+    <p>
+      בתבנית של מסמך ה-<span dir="ltr">SRS</span> בקורס יש סעיף בשם <span dir="ltr">Non- Functional Requirements</span>.
+      לפי הסילבוס, המסמך הוא נושא מפגש 3 ושווה 10% מהציון. הפרק הזה נותן כלים לסעיף הזה, בלי לקבוע מה ייכתב בו:
+    </p>
+    <ul>
+      <li>כל דרישה לא פונקציונלית אפשר למיין לפי המקור שלה: המוצר, הארגון, או גורם חיצוני.</li>
+      <li>מטרה כמו "קלה לשימוש" או "מהירה" היא עדיין לא דרישה שאפשר לבדוק. טבלת המדדים מראה אילו מספרים הופכים אותה לכזאת.</li>
+      <li>דרישה לא פונקציונלית יכולה ליצור דרישות פונקציונליות חדשות, ולכן כדאי לבדוק את הקשר בין שני הסעיפים.</li>
+      <li>אם המערכת פועלת בתחום שיש לו כללים משלו, דרישות התחום עלולות להיות "מובנות מאליהן" למומחים ולכן חסרות במסמך.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03-requirements.pdf</span>, עמ׳ 11–21; <span dir="ltr">srs-template-2027.docx</span>; <span dir="ltr">syllabus.pdf</span>, עמ׳ 2–3</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">ב-<span dir="ltr">MHC-PMS</span> יש שתי דרישות שעוסקות בזיהוי: "כל איש צוות יזוהה לפי מספר עובד בן 8 ספרות" ו"המשתמשים יזדהו בעזרת כרטיס הזיהוי של רשות הבריאות". למה ההרצאה ממיינת אותן אחרת?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="שתיהן עוסקות בזיהוי, ובכל זאת ההרצאה ממיינת אותן אחרת. הנושא של הדרישה לא קובע את הסוג שלה.">היא לא ממיינת אותן אחרת: שתיהן דרישות אבטחה, ולכן שתיהן דרישות מוצר</button></li>
+        <li><button data-correct="true" data-feedback="נכון. מספר העובד מופיע בין הדרישות הפונקציונליות: משהו שהמערכת עושה. כרטיס הזיהוי הוא דרישה ארגונית: הוא נובע מהמדיניות והנהלים של הארגון שבו המערכת פועלת.">מספר העובד מתאר משהו שהמערכת עושה, וכרטיס הזיהוי נובע מהנהלים של הארגון</button></li>
+        <li><button data-feedback="דרישה חיצונית באה מגורם מחוץ למערכת ולתהליך, כמו תקן או חוק. כרטיס הזיהוי שייך לנהלים של הארגון עצמו.">כרטיס הזיהוי הוא דרישה חיצונית, כי הכרטיס מונפק מחוץ למערכת</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">במסמך של מערכת הזמנת כרטיסים לקולנוע כתוב: "המערכת תהיה מהירה ונוחה". מה הבעיה לפי ההרצאה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. זו מטרה: כוונה כללית שמועילה כי היא מעבירה את רצון המשתמשים, אבל אין בה מדד. דרישה שאפשר לבדוק צריכה מדד, למשל זמן תגובה או זמן הדרכה מטבלת המדדים.">זו מטרה ולא דרישה שאפשר לבדוק: אין בה מדד שאפשר למדוד באופן אובייקטיבי</button></li>
+        <li><button data-feedback="ההרצאה דווקא אומרת שמטרות מועילות למפתחים, כי הן מעבירות כוונות. הבעיה היא שאי אפשר לבדוק אותן כמו שהן.">אסור לכתוב מטרות במסמך דרישות בכלל</button></li>
+        <li><button data-feedback="מהירות ונוחות הן תכונות של המוצר, ולא שירותים. המשפט לא מתאר שום שירות שהמערכת נותנת.">זו דרישה פונקציונלית שנכתבה כלא פונקציונלית</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות של מערכת ספרייה רוצה להבטיח שאחרי נפילה המערכת תחזור לעבוד מהר. באיזו שורה של טבלת המדדים כדאי לחפש מדד?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="מהירות מודדת ביצועים בזמן עבודה רגילה, כמו זמן תגובה. החזרה לעבודה אחרי כשל נמצאת בשורה אחרת.">מהירות: זמן תגובה למשתמש</button></li>
+        <li><button data-feedback="זמן ממוצע עד כשל מודד כמה זמן עובר עד שהמערכת נופלת, לא כמה מהר היא חוזרת.">אמינות: זמן ממוצע עד כשל</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בטבלה, זמן האתחול מחדש אחרי כשל הוא מדד של חוסן, יחד עם אחוז האירועים שגורמים לכשל וההסתברות שנתונים ישתבשו.">חוסן: זמן אתחול מחדש אחרי כשל</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מערכת ספרייה קיבלה דרישת אבטחה. אחרי כמה ימים הצוות מגלה שצריך להוסיף מסך כניסה, ניהול סיסמאות והרשאות לפי תפקיד. מה ההרצאה אומרת על המצב הזה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההרצאה מתארת את המצב הזה כצפוי, ולא כטעות בניתוח.">זו טעות: דרישה לא פונקציונלית לא אמורה לשנות את הדרישות הפונקציונליות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי ההרצאה, דרישה לא פונקציונלית אחת, למשל אבטחה, יכולה ליצור כמה דרישות פונקציונליות קשורות שמגדירות שירותים חדשים.">זה צפוי: דרישה לא פונקציונלית אחת יכולה ליצור כמה דרישות פונקציונליות קשורות</button></li>
+        <li><button data-feedback="דרישת תחום באה מתחום הפעולה. כאן המקור הוא דרישת אבטחה, ומה שנוצר ממנה הן דרישות פונקציונליות.">אלה דרישות תחום שנשכחו</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מחלקת המחשוב של העירייה קובעת שכל מערכת חדשה תפותח בשפת תכנות אחת שהיא בחרה. איזו משפחה זו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="דרישת מוצר קובעת איך המוצר שנמסר מתנהג. שפת התכנות היא החלטה על תהליך הפיתוח.">דרישת מוצר, כי השפה משפיעה על המוצר</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הדרישה נובעת מהנהלים של הארגון. ההרצאה מונה דרישות מימוש בין הדוגמאות לדרישות ארגוניות, ומזכירה דרישות תהליך שקובעות שפת תכנות.">דרישה ארגונית: היא נובעת מהמדיניות והנהלים של הארגון</button></li>
+        <li><button data-feedback="דרישה חיצונית באה מגורם מחוץ למערכת ולתהליך, כמו חוק. מחלקת המחשוב היא חלק מהארגון.">דרישה חיצונית, כי היא לא באה מהמשתמשים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות בונה מערכת למנופים בנמל. מפעילי המנופים לא הזכירו שבמהירות רוח מסוימת אסור להרים מטען, כי בשבילם זה ברור. איזו בעיה של דרישות תחום זו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="בעיית ההבנה היא שהדרישות כתובות בשפת התחום ולא מובנות. כאן הדרישה בכלל לא נכתבה.">הבנה: הדרישה כתובה בשפה שהמפתחים לא מבינים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. מומחי התחום מכירים אותו כל כך טוב שהם לא חושבים לכתוב את הדרישה במפורש. זו בדיוק הבעיה שההרצאה מונה.">דבר מובן מאליו: המומחים לא חושבים לכתוב את הדרישה במפורש</button></li>
+        <li><button data-feedback="עקביות היא סתירה בין דרישות. כאן אין סתירה, יש דרישה שחסרה.">חוסר עקביות בין דרישות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מערכת הזמנת כרטיסים מבצעת את כל הפונקציות שלה בלי טעויות, אבל בערב של הצגת בכורה היא לא זמינה במשך שעה. איך ההרצאה מסבירה למה זה חמור?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההרצאה טוענת את ההפך: דרישות לא פונקציונליות יכולות להיות קריטיות יותר.">זה לא חמור: הדרישות הפונקציונליות קודמות לכל דבר אחר</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי ההרצאה, דרישות לא פונקציונליות יכולות להיות קריטיות יותר מהפונקציונליות, ואם הן לא מתקיימות, המערכת עלולה להיות חסרת תועלת.">דרישה לא פונקציונלית שלא מתקיימת עלולה להפוך את המערכת לחסרת תועלת, גם כשהפונקציות עובדות</button></li>
+        <li><button data-feedback="זמינות היא תכונה של המוצר. בדוגמה של ההרצאה היא מופיעה כדרישת מוצר.">זו בעיה של דרישת תחום</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+<script src="../viz/20-sort-requirements.js" defer></script>
+</body>
+</html>
