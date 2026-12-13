@@ -1,8 +1,9 @@
 # Marker (מרקר) — how to build a course
 
 Live at https://nivbadichi.github.io/marker/ (GitHub Pages from `main`; a push publishes).
-Idea and inspiration: the study-hub site by niv1999 (https://niv1999.github.io/study-hub/); keep the
-credit in the home page footer and the README.
+Idea and inspiration: the study-hub site by niv1999 (https://niv1999.github.io/study-hub/); on the site
+the credit lives only in the credit box at the bottom of the home page ("תודה לניב שטיינגרט", with the
+github.com/niv1999 button): no footer line, no link near the top. The README keeps its own thanks section.
 
 The site is shared with other students (the owner's word, 2026-12-02: "when I send it to people it
 becomes less good, make it more global"). Nothing a visitor sees is written for one person: no

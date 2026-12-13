@@ -1036,10 +1036,6 @@ body.home { min-height: 100vh; display: flex; flex-direction: column; align-item
 .credit-card .cr-links a { display: inline-flex; align-items: center; gap: .4rem; padding: .5rem 1rem; border-radius: 999px; border: 2px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 600; min-height: 40px; transition: border-color .15s var(--ease-out), background-color .15s var(--ease-out); }
 @media (hover: hover) and (pointer: fine) { .credit-card .cr-links a:hover { border-color: var(--hl-deep); background: var(--hl-soft); } }
 .credit-card .cr-links a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-/* the credit, already in the hero */
-.home-tools .hh-credit { display: inline-flex; align-items: center; gap: .4rem; color: var(--shell-ink); font-size: .85rem; text-decoration: none; border-bottom: 2px solid var(--hl); padding-bottom: 1px; }
-@media (hover: hover) and (pointer: fine) { .home-tools .hh-credit:hover { color: var(--hl); } }
-.home-tools .hh-credit:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 4px; }
 @media (max-width: 560px) { .credit-card { grid-template-columns: minmax(0, 1fr); } }
 .course-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 22px; }
 .course-card {

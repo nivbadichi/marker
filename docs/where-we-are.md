@@ -237,3 +237,10 @@
 - A second reader compared each "the slide prints X" note with the slide pages: nine held. One was wrong
   (the exercise 1 question does say √10, not 10) and one went too far (the question 2 dendrogram has no
   height axis); both notes were corrected. Not compared: the chapters' other facts, line by line.
+
+## One credit on the home page (2026-12-13)
+- On the site, the credit to niv1999 lives only in the credit box at the bottom of the home page ("תודה לניב
+  שטיינגרט", with the github.com/niv1999 button). The footer line that repeated it was removed (commit
+  c513929), and so was the small link near the top ("מבוסס על study-hub של ניב שטיינגרט") that jumped down
+  to the box. The README keeps its own thanks section. The older "credit in the home footer" lines above
+  are history.
