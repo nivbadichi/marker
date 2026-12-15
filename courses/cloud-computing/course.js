@@ -9,6 +9,14 @@
      cloud-computing-2027-L3.pdf    meeting 3  (43 pages; pages 6-24 are a student deck)
      cloud-computing-2027-L4-L5-L6.pdf  meetings 4-6 (62 pages; pages 5-11, 13-26 and 28-38 are
                                     student decks; the information-security part is only an agenda line)
+     cloud-computing-2027-L7        meeting 7  (49 slides, "Linux deeper dive, Information Security, and HA
+                                    acquaintance"; known from the owner's screenshots of slides 1-20 and 47-49.
+                                    Slides 21-46, information security and high availability, are not in the
+                                    files yet, so those topics stay soon chapters.)
+   Student "What's new" segments open each meeting and are not about that meeting's topic, so they are
+   one course-wide unit, ordered by the course thread they belong to (storage, compute, serverless, data),
+   and each lecture chapter they touch links to them. The meeting-7 segment (RDS vs Vultr) is from the
+   students' own final deck, read in full; its slide numbers are that deck's.
    Student presentations are their own unit and are marked as such: their numbers are the
    students' own figures, not the lecturer's.
    The course is still running: meetings not taught yet are chapters with soon: true
@@ -69,11 +77,13 @@ window.COURSE = {
         { id: '12-compute-ec2', title: 'מחשוב בענן: EC2, LightSail ו-AMI', short: 'EC2 ו-AMI',
           desc: 'Instance מול Server, חמשת סוגי ה-AMI, משפחות המכונות, ו-EC2 מול LightSail', minutes: 20, sources: ['cloud-computing-2027-L3.pdf', 'cloud-computing-2027-L4-L5-L6.pdf'] },
         { id: '13-linux-and-bash', title: 'היכרות עם Linux ו-Bash', short: 'Linux ו-Bash',
-          desc: 'הפצות, המעטפת Bash, הכנת השרת וחיבור SSH, מבנה התיקיות וניהול קבצים', minutes: 25, sources: ['cloud-computing-2027-L4-L5-L6.pdf'] }
+          desc: 'הפצות, המעטפת Bash, הכנת השרת וחיבור SSH, מבנה התיקיות וניהול קבצים', minutes: 25, sources: ['cloud-computing-2027-L4-L5-L6.pdf'] },
+        { id: '22-linux-permissions-and-scripting', title: 'Linux לעומק: הרשאות וסקריפטים ב-Bash', short: 'הרשאות וסקריפטים',
+          desc: 'מי רשאי לעשות מה (u, g, o ו-r, w, x), chmod במספרים, הרחבת סוגריים, ולולאה שמשנה שמות בפקודה אחת', minutes: 25, sources: ['cloud-computing-2027-L7'] }
       ]
     },
     {
-      title: 'מצגות הסטודנטים',
+      title: 'מה חדש: מצגות הסטודנטים',
       modules: [
         { id: '14-students-object-storage', title: 'מצגת סטודנטים: Spaces, S3 ו-R2', short: 'מצגת: Spaces, S3, R2',
           desc: 'שלושה שירותי אחסון אובייקטים, שלושה מודלי תמחור, ומתי לבחור בכל אחד', minutes: 20, sources: ['cloud-computing-2027-L3.pdf'] },
@@ -82,14 +92,16 @@ window.COURSE = {
         { id: '16-students-workers-vs-lambda', title: 'מצגת סטודנטים: Cloudflare Workers מול AWS Lambda', short: 'מצגת: Workers מול Lambda',
           desc: 'שני מנועים ל-Serverless: microVM מול V8 isolate, cold start, מגבלות ותמחור', minutes: 20, sources: ['cloud-computing-2027-L4-L5-L6.pdf'] },
         { id: '17-students-dynamodb-vs-kv', title: 'מצגת סטודנטים: DynamoDB מול Workers KV', short: 'מצגת: DynamoDB מול KV',
-          desc: 'איפה שומרים מידע כשהקוד רץ בלי שרת קבוע: אזור אחד מול עותק ליד המשתמש', minutes: 15, sources: ['cloud-computing-2027-L4-L5-L6.pdf'] }
+          desc: 'איפה שומרים מידע כשהקוד רץ בלי שרת קבוע: אזור אחד מול עותק ליד המשתמש', minutes: 15, sources: ['cloud-computing-2027-L4-L5-L6.pdf'] },
+        { id: '23-students-rds-vs-vultr', title: 'מצגת סטודנטים: AWS RDS מול Vultr Managed Databases', short: 'מצגת: RDS מול Vultr',
+          desc: 'בסיסי נתונים מנוהלים: מי אחראי על מה, Multi-AZ מול עותקי קריאה, מחיר, אחסון, אבטחה ואיך בוחרים', minutes: 20, sources: ['cloud-computing-2027-L7'] }
       ]
     },
     {
       title: 'מטלות הקורס',
       modules: [
         { id: '18-course-assignments', title: 'המטלות: שיעורי הבית ומטלה 3', short: 'המטלות',
-          desc: 'מה התבקש בשיעורי הבית עד עכשיו, ואפיון מטלה 3 כפי שפורסם, בלי פתרון', minutes: 10, sources: ['cloud-computing-2027-L1', 'cloud-computing-2027-L2.pdf', 'cloud-computing-2027-L4-L5-L6.pdf'] }
+          desc: 'מה התבקש בשיעורי הבית עד עכשיו, ואפיון מטלה 3 כפי שפורסם, בלי פתרון', minutes: 10, sources: ['cloud-computing-2027-L1', 'cloud-computing-2027-L2.pdf', 'cloud-computing-2027-L4-L5-L6.pdf', 'cloud-computing-2027-L7'] }
       ]
     },
     {
@@ -110,13 +122,13 @@ window.COURSE = {
       title: 'בהמשך הסמסטר',
       modules: [
         { soon: true, when: 'מפגש 4', title: 'אבטחת מידע',
-          desc: 'מודלים ותקנים של אבטחת מידע: GDPR ו-HIPAA, מודל ה-PKI ויישום Keypair, ה-Bastion Host, ניהול זהויות, הקשחת שרתים, מתקפות DDoS, והצפנה At Rest ו-On Transit. הנושא הוצג בכיתה, אבל השקפים שלו עוד לא נמצאים בקובצי ההרצאות.' },
+          desc: 'מודלים ותקנים של אבטחת מידע: GDPR ו-HIPAA, מודל ה-PKI ויישום Keypair, ה-Bastion Host, ניהול זהויות, הקשחת שרתים, מתקפות DDoS, והצפנה At Rest ו-On Transit. הנושא הוצג בכיתה, ובמפגש 7 גם יסודות אבטחת המידע, קריפטוגרפיה, הצפנה ופענוח (שקפים 21–46). השקפים האלה עוד לא נמצאים בחומרים של האתר, והפרק בהכנה.' },
         { soon: true, when: 'מפגש 7', title: 'זמינות ושרידות',
-          desc: 'High Availability, ממדי Scaling ושיטות Scaling, Load Balancing בשכבה 4 ובשכבה 7, וגישת ה-Multi AZ' },
+          desc: 'High Availability, ממדי Scaling ושיטות Scaling, Load Balancing בשכבה 4 ובשכבה 7, וגישת ה-Multi AZ. מפגש 7 פתח את הנושא (תכנון, תיעוד ובנייה של ארכיטקטורת זמינות גבוהה), אבל השקפים שלו עוד לא נמצאים בחומרים של האתר, והפרק בהכנה. בינתיים, Multi-AZ מול עותקי קריאה מופיע במצגת הסטודנטים על RDS מול Vultr.' },
         { soon: true, when: 'מפגש 8', title: 'להריץ קוד בלי שרתים',
           desc: 'היכרות עם עולם ה-Serverless, מודל ה-Stateless Architecture, אבטחת מידע בסביבת Serverless, פרקטיקות Multitenancy, וארכיטקטורה מונוליטית מול Micro Services' },
         { soon: true, when: 'מפגש 9', title: 'שירותים מנוהלים',
-          desc: 'עקרונות והבדלים בין Serverless ל-Managed Services, בסיסי נתונים (RDS), הפצת תוכן (CDN) וניהול תשתיות (System Manager)' },
+          desc: 'עקרונות והבדלים בין Serverless ל-Managed Services, בסיסי נתונים (RDS), הפצת תוכן (CDN) וניהול תשתיות (System Manager). מצגת הסטודנטים על RDS מול Vultr כבר משווה שני בסיסי נתונים מנוהלים.' },
         { soon: true, when: 'מפגש 10', title: 'אוגמנטציה של הענן',
           desc: 'ענן Messaging, מודל ה-Multi Cloud ומוטיב ה-Vendor Lock-In, איגום משאבים מקומיים ומשאבי ענן, מודל ה-ESB, ו-IoT בענן' },
         { soon: true, when: 'מפגש 11', title: 'אוטומציה',

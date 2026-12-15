@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מצגת סטודנטים: AWS RDS מול Vultr Managed Databases</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="23-students-rds-vs-vultr">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. מה המצגת הזו, ואיפה היא בקורס</h2>
+    <p>
+      כל מפגש בקורס נפתח בפינת "<span dir="ltr">What's new</span>": סטודנטים מציגים השוואה בין שירותי ענן. הפינה לא קשורה בהכרח לנושא של אותו מפגש, ולכן באתר היא לא יושבת בתוך פרק ההרצאה אלא כאן, ביחידת מצגות הסטודנטים, לצד הפרקים שהיא נוגעת בהם.
+    </p>
+    <p>
+      במפגש 7 ההשוואה הייתה בין שני <span class="term" data-term="managed-database">בסיסי נתונים מנוהלים</span> בענן: <span class="term" data-term="rds"><span dir="ltr">AWS RDS</span></span> מול <span dir="ltr">Vultr Managed Databases</span>. השאלה של המצגת: איזה מהם לבחור, ולמה.
+    </p>
+    <table>
+      <thead><tr><th>הנושא במצגת</th><th>איפה הוא בקורס</th></tr></thead>
+      <tbody>
+        <tr><td>מי אחראי על מה</td><td><a href="05-shared-responsibility-and-limits.html">מודל האחריות המשותפת</a></td></tr>
+        <tr><td>עותק המתנה באזור זמינות אחר</td><td><a href="04-global-infrastructure.html">התשתית הגלובלית: Regions ו-AZ</a>, ובהמשך הסמסטר "זמינות ושרידות"</td></tr>
+        <tr><td>דיסק נפרד ברשת (<span dir="ltr">EBS</span>)</td><td><a href="11-cloud-storage.html">אחסון בענן</a></td></tr>
+        <tr><td>רשת מבודדת וכללי גישה</td><td><a href="10-planning-a-vpc.html">תכנון VPC</a></td></tr>
+        <tr><td>תשלום לפי משאב מול מחיר קבוע</td><td><a href="01-what-is-cloud.html">CapEx מול OpEx</a></td></tr>
+        <tr><td>עוד השוואה בין מאגרי נתונים</td><td><a href="17-students-dynamodb-vs-kv.html">מצגת: DynamoDB מול Workers KV</a></td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-warn">
+      <p>זו מצגת של סטודנטים, לא של המרצה. לפי הסילבוס, בסיסי נתונים (<span dir="ltr">RDS</span>) הם חלק מהמפגש על שירותים מנוהלים בהמשך הסמסטר, שעוד לא הגיע.</p>
+    </aside>
+    <p class="source-tag">מקור: מצגת הסטודנטים <span dir="ltr">RDS vs Vultr</span>, מפגש 7, שקף 1; סילבוס, מפגש 9</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. למה בכלל צריך בסיס נתונים מנוהל</h2>
+    <p>
+      המצגת מתחילה מהבעיה: בסיס נתונים לא נשאר בריא מעצמו. האפליקציה שולחת שאילתות ברשת לשרת, שבו רץ מנוע (למשל <span dir="ltr">PostgreSQL</span>) ושמתחתיו דיסק, המקום שבו המידע חי. לכל תקלה יש תיקון משלה:
+    </p>
+    <table>
+      <thead><tr><th>התקלה</th><th>התיקון</th><th>מה הוא אומר</th></tr></thead>
+      <tbody>
+        <tr><td>הדיסק נהרס</td><td>גיבוי (<span dir="ltr">Backup</span>)</td><td>עותק ששמור במקום אחר</td></tr>
+        <tr><td>השרת נופל</td><td><span class="term" data-term="failover"><span dir="ltr">Failover</span></span></td><td>שרת המתנה נכנס במקומו</td></tr>
+        <tr><td>פרצות אבטחה</td><td>עדכונים (<span dir="ltr">Patching</span>)</td><td>מתקינים גרסאות מתוקנות</td></tr>
+      </tbody>
+    </table>
+    <p>כל תקלה כזו דורשת תהליך משלה ומישהו בכוננות, ולצוותים קטנים בדרך כלל אין את זה.</p>
+    <p>מכאן החלוקה: <strong>הספק מפעיל, הלקוח הוא הבעלים של המידע</strong>.</p>
+    <table>
+      <thead><tr><th>המשימה</th><th>שרת ריק</th><th>בסיס נתונים מנוהל</th></tr></thead>
+      <tbody>
+        <tr><td>שאילתות ותכנון טבלאות</td><td>הלקוח</td><td>הלקוח</td></tr>
+        <tr><td>גיבוי ושחזור</td><td>הלקוח</td><td>הספק</td></tr>
+        <tr><td>שרת המתנה ו-<span dir="ltr">Failover</span></td><td>הלקוח</td><td>הספק</td></tr>
+        <tr><td>עדכוני תוכנה</td><td>הלקוח</td><td>הספק</td></tr>
+        <tr><td>התקנת המנוע</td><td>הלקוח</td><td>הספק</td></tr>
+        <tr><td>חומרה ורשת</td><td>הספק</td><td>הספק</td></tr>
+      </tbody>
+    </table>
+    <p>המחיר של הנוחות, לפי המצגת: עלות גבוהה יותר משרת שמנהלים לבד, אין גישה למערכת ההפעלה, ותכנון הטבלאות וביצועי השאילתות נשארים אצל הלקוח.</p>
+    <aside class="callout callout-key">
+      <p>זו אותה שאלה של <a href="05-shared-responsibility-and-limits.html">מודל האחריות המשותפת</a>, על שירות אחד: ככל שהשירות מנוהל יותר, יותר שורות בטבלה עוברות לספק. אבל המידע עצמו, והדרך שבה שואלים אותו, תמיד נשארים אצל הלקוח.</p>
+    </aside>
+    <p class="source-tag">מקור: מצגת הסטודנטים <span dir="ltr">RDS vs Vultr</span>, מפגש 7, שקפים 2–3</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. שני השירותים</h2>
+    <table>
+      <thead><tr><th></th><th><span dir="ltr">AWS RDS</span>: כוח ומגוון</th><th><span dir="ltr">Vultr</span>: פשטות ונוחות</th></tr></thead>
+      <tbody>
+        <tr><td>מנועים</td><td><span dir="ltr">PostgreSQL, MySQL, MariaDB, Oracle, SQL Server, Db2</span>, ועוד <span dir="ltr">Aurora</span> לעומסים גדולים מאוד</td><td><span dir="ltr">PostgreSQL, MySQL</span>, ועוד <span dir="ltr">Valkey</span> (מטמון, <span dir="ltr">cache</span>) ו-<span dir="ltr">Apache Kafka</span> (זרמי הודעות)</td></tr>
+        <tr><td>אחסון</td><td><span dir="ltr">EBS</span>: דיסק נפרד שמחובר ברשת. ב-<span dir="ltr">gp3</span> קובעים בנפרד גודל ו-<span class="term" data-term="iops"><span dir="ltr">IOPS</span></span>; ‏<span dir="ltr">io2</span> נותן <span dir="ltr">IOPS</span> גבוה ומוזמן מראש</td><td>כלול בתוכנית</td></tr>
+        <tr><td>גישה</td><td><span dir="ltr">VPC</span> (רשת פרטית מבודדת), <span class="term" data-term="iam"><span dir="ltr">IAM</span></span> (מי רשאי לעשות מה), <span dir="ltr">Security Groups</span> (מי רשאי להתחבר)</td><td>רשת פרטית והגבלת כתובות</td></tr>
+        <tr><td>מה כלול</td><td>גבייה לפי משאב</td><td>מחיר חודשי קבוע לכל תוכנית, גיבויים ושחזור לנקודת זמן (<span dir="ltr">point-in-time recovery</span>), ועד 3 עותקים שיכולים גם להיכנס במקום הראשי</td></tr>
+        <tr><td>מה חסר</td><td>(לא נמנה במצגת)</td><td>מנועים מסחריים כמו <span dir="ltr">Oracle</span>, מקבילה ל-<span dir="ltr">Aurora</span>, והמגוון של אזורים ושירותים של <span dir="ltr">AWS</span></td></tr>
+      </tbody>
+    </table>
+    <p>
+      השורה התחתונה של שני השקפים: <span dir="ltr">RDS</span> נותן מגוון מנועים, אחסון גמיש ושילוב עם שאר <span dir="ltr">AWS</span>. ‏<span dir="ltr">Vultr</span> נותן פחות אפשרויות והקמה מהירה יותר, וזה מתאים לעומסים שלא צריכים את הסביבה של <span dir="ltr">AWS</span>.
+    </p>
+    <p class="source-tag">מקור: מצגת הסטודנטים <span dir="ltr">RDS vs Vultr</span>, מפגש 7, שקפים 4, 6</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. שני סוגי עותקים, שני תפקידים</h2>
+    <p>ב-<span dir="ltr">RDS</span> יש שני סוגי עותקים, והמצגת מדגישה שהם לא אותו דבר:</p>
+    <table>
+      <thead><tr><th></th><th><span class="term" data-term="multi-az"><span dir="ltr">Multi-AZ</span></span>: כדי שלא ייפול</th><th><span class="term" data-term="read-replica"><span dir="ltr">Read Replicas</span></span>: כדי שיוכל לגדול</th></tr></thead>
+      <tbody>
+        <tr><td>איך</td><td>השרת הראשי באזור זמינות A, ושרת המתנה (<span dir="ltr">Standby</span>) באזור זמינות B, בהעתקה סינכרונית</td><td>האפליקציה כותבת לשרת הראשי וקוראת מהעותקים, בהעתקה אסינכרונית</td></tr>
+        <tr><td>הכלל</td><td>כתיבה מאושרת רק אחרי ששרת ההמתנה קיבל אותה</td><td>העותקים מפגרים מעט אחרי הראשי</td></tr>
+        <tr><td>מה זה נותן</td><td>זמינות, לא קיבולת</td><td>קיבולת קריאה, עם עיכוב קטן</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p><span dir="ltr">Multi-AZ</span> שומר על המערכת בחיים, עותקי הקריאה נותנים לה לטפל ביותר קריאות, ומערכות בייצור משתמשות בשניהם. ההבדל נובע מהמילה סינכרוני: רק כשהכתיבה מחכה לעותק, העותק בטוח מלא.</p>
+    </aside>
+    <p class="source-tag">מקור: מצגת הסטודנטים <span dir="ltr">RDS vs Vultr</span>, מפגש 7, שקף 5</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. מחיר ואחסון</h2>
+    <table>
+      <thead><tr><th></th><th><span dir="ltr">AWS RDS</span>: גבייה לפי משאב</th><th><span dir="ltr">Vultr</span>: מחיר אחד, ידוע מראש</th></tr></thead>
+      <tbody>
+        <tr><td>מה בחשבון</td><td>שעות שרת, גודל דיסק, <span dir="ltr">IOPS</span> שהוזמנו, גיבויים מעבר למכסה החינמית, תעבורה יוצאת (<span class="term" data-term="egress"><span dir="ltr">egress</span></span>). שרת המתנה של <span dir="ltr">Multi-AZ</span>: בערך כפול</td><td>שורה אחת: תוכנית חודשית שכוללת מעבד, זיכרון ודיסק</td></tr>
+        <tr><td>התוצאה</td><td>מדויק יותר, וקשה יותר לחזות</td><td>החשבון שווה למחיר התוכנית שנבחרה בהקמה</td></tr>
+        <tr><td>אחסון</td><td>שרת ועוד <span dir="ltr">EBS</span> ברשת, כשירות נפרד: המידע שורד נפילה של השרת, הדיסק גדל בלי להחליף שרת, וקונים <span dir="ltr">IOPS</span> לפי הצורך. גמיש ועמיד, במחיר של קצת זמן תגובה</td><td>אחסון חלק מהתוכנית: פשוט וקבוע. יותר אחסון או מהירות פירושם תוכנית גדולה יותר</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-exam">
+      <p>הכלל של המצגת להשוואת מחירים: משווים את כל החשבון לעומס מסוים, ולא את מחיר הרשימה של שרת. זה ההבדל בין <a href="01-what-is-cloud.html">תשלום לפי שימוש</a> לבין מחיר קבוע.</p>
+    </aside>
+    <p>
+      שימו לב: ההפרדה בין שרת לדיסק ב-<span dir="ltr">RDS</span> היא בדיוק ה-<span class="term" data-term="ebs"><span dir="ltr">EBS</span></span> מפרק <a href="11-cloud-storage.html">אחסון בענן</a>, דיסק שמחובר לשרת ברשת ולא נמצא בתוכו.
+    </p>
+    <p class="source-tag">מקור: מצגת הסטודנטים <span dir="ltr">RDS vs Vultr</span>, מפגש 7, שקפים 7–8</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. גדילה, עמידות לתקלות ואבטחה</h2>
+    <table>
+      <thead><tr><th></th><th><span dir="ltr">AWS RDS</span></th><th><span dir="ltr">Vultr</span></th></tr></thead>
+      <tbody>
+        <tr><td>עותקים</td><td>עד 15 עותקי קריאה, גם באזור אחר, ו-<span dir="ltr">Aurora</span> כצעד הבא</td><td>עד 3 עותקים. גדילה: עוברים לתוכנית גדולה יותר</td></tr>
+        <tr><td><span dir="ltr">Failover</span></td><td>בלי לאבד כתיבות שאושרו, כי שרת ההמתנה באזור זמינות אחר</td><td>עם אובדן מידע אפשרי, כי העותקים אסינכרוניים, גם באזור אחר</td></tr>
+        <tr><td>אבטחה, בשניהם</td><td colspan="2">הצפנה על הדיסק ובזמן מעבר, והגבלה של מי רשאי להתחבר</td></tr>
+        <tr><td>אבטחה, מעבר לזה</td><td>מפתחות הצפנה שהלקוח מנהל (<span class="term" data-term="kms"><span dir="ltr">KMS</span></span>), הרשאות מפורטות ב-<span dir="ltr">IAM</span>, רישום של כל פעולה בחשבון, ותקנים ממשלתיים ופיננסיים: "מה שבנק צריך"</td><td>רשת פרטית והגבלת כתובות, <span dir="ltr">SOC 2</span> ו-<span dir="ltr">ISO 27001</span>, והכיסוי משתנה בין מרכזי נתונים: "מספיק לסטארט-אפ"</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>שניהם יכולים לשרוד אובדן של מרכז נתונים, אבל רק <span dir="ltr">RDS Multi-AZ</span> מבטיח שאף כתיבה שאושרה לא תאבד. ושניהם מאובטחים לרוב המערכות; ארגונים מפוקחים צריכים בדרך כלל את העומק של רישום הפעולות ושליטת המפתחות.</p>
+    </aside>
+    <p class="source-tag">מקור: מצגת הסטודנטים <span dir="ltr">RDS vs Vultr</span>, מפגש 7, שקפים 9–10</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. ההחלטה: המערכת קובעת, לא המחירון</h2>
+    <table>
+      <thead><tr><th>בוחרים <span dir="ltr">RDS</span> כש...</th><th>בוחרים <span dir="ltr">Vultr</span> כש...</th></tr></thead>
+      <tbody>
+        <tr><td>העומס גדול או יגדל הרבה</td><td>המערכת קטנה או בינונית</td></tr>
+        <tr><td>המערכת אסור שתיפול</td><td>התקציב חייב להיות צפוי</td></tr>
+        <tr><td>יש רגולציה, או צורך במנוע מסחרי</td><td>צוות קטן רוצה פשטות</td></tr>
+        <tr><td>כל השאר כבר רץ ב-<span dir="ltr">AWS</span></td><td>המנוע בקוד פתוח</td></tr>
+        <tr><td>לדוגמה: תשלומים מפוקחים</td><td>לדוגמה: סטארט-אפ קטן עם תקציב צפוי</td></tr>
+      </tbody>
+    </table>
+    <p>הבחירה הנכונה תלויה בגודל המערכת, בכמה השבתה היא יכולה לסבול, וברגולציה שלה, ולא במחיר הרשימה.</p>
+    <p class="source-tag">מקור: מצגת הסטודנטים <span dir="ltr">RDS vs Vultr</span>, מפגש 7, שקף 11</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות עבר משרת ריק עם <span dir="ltr">PostgreSQL</span> לבסיס נתונים מנוהל. שאילתה אחת עדיין איטית מאוד, והצוות מחכה שהספק יתקן. מה המצגת אומרת על זה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="עדכוני תוכנה עוברים לספק, אבל השאילתה עצמה והטבלאות לא. עדכון של המנוע לא יתקן שאילתה שנכתבה לא טוב.">הספק יתקן בעדכון התוכנה הבא</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בטבלת החלוקה, 'שאילתות ותכנון טבלאות' הן של הלקוח גם בבסיס נתונים מנוהל, ובין המחירים של הנוחות: ביצועי השאילתות נשארים אצל הלקוח.">זה על הצוות: שאילתות ותכנון טבלאות נשארים אצל הלקוח גם בשירות מנוהל</button></li>
+        <li><button data-feedback="בבסיס נתונים מנוהל אין גישה למערכת ההפעלה בכלל, וגם הבעיה היא בשאילתה ולא בשרת.">צריך להיכנס למערכת ההפעלה ולכוונן אותה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">אתר חדשות קורא מבסיס הנתונים פי 50 יותר משהוא כותב, והשרת הראשי ב-<span dir="ltr">RDS</span> עמוס בקריאות. מה מתאים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="Multi-AZ נותן זמינות, לא קיבולת: שרת ההמתנה לא משרת קריאות, הוא מחכה להיכנס אם הראשי נופל.">להפעיל <span dir="ltr">Multi-AZ</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. עותקי קריאה נועדו לקיבולת קריאה: האפליקציה ממשיכה לכתוב לראשי וקוראת מהעותקים. המחיר הוא עיכוב קטן, שאתר חדשות יכול לסבול.">להוסיף <span dir="ltr">Read Replicas</span> ולשלוח אליהם את הקריאות</button></li>
+        <li><button data-feedback="io2 קונה IOPS לדיסק, אבל הבעיה כאן היא שכל הקריאות מגיעות לשרת אחד. עותקי קריאה מפזרים אותן.">לעבור לדיסק <span dir="ltr">io2</span> ולא לשנות שום דבר אחר</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מערכת הזמנות רצה על <span dir="ltr">Vultr</span> עם עותק באזור אחר. השרת הראשי נופל מיד אחרי שלקוח קיבל אישור על הזמנה. מה עלול לקרות, ולמה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. ב-Vultr העותקים אסינכרוניים, כך שהאישור ניתן לפני שהעותק קיבל את הכתיבה. לכן המצגת כותבת 'Failover עם אובדן מידע אפשרי'. רק Multi-AZ, שמאשר אחרי שהעותק קיבל, מבטיח שלא תאבד כתיבה שאושרה.">ההזמנה עלולה ללכת לאיבוד, כי העותק אסינכרוני ואולי עוד לא קיבל אותה</button></li>
+        <li><button data-feedback="עותק באזור אחר שומר על המידע מאובדן של מרכז נתונים, אבל לא מבטיח שהכתיבה האחרונה הגיעה אליו. זה תלוי בסינכרוני מול אסינכרוני.">כלום, כי העותק נמצא באזור אחר</button></li>
+        <li><button data-feedback="ב-Vultr עד 3 עותקים 'יכולים גם להיכנס במקום הראשי'. השאלה היא אם המידע האחרון נמצא בהם.">המערכת תיפול לגמרי, כי ב-<span dir="ltr">Vultr</span> אין <span dir="ltr">Failover</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בהשוואת מחירים, שרת <span dir="ltr">RDS</span> במחירון זול מתוכנית <span dir="ltr">Vultr</span> דומה. האם זה אומר ש-<span dir="ltr">RDS</span> יעלה פחות?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="המצגת מזהירה בדיוק מזה: מחיר הרשימה של שרת הוא רק שורה אחת בחשבון של RDS.">כן, השרת הוא העיקר בחשבון</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ב-RDS משלמים לפי משאב: דיסק, IOPS, גיבויים מעבר למכסה, egress, ו-Multi-AZ בערך כפול. ב-Vultr הכול בשורה אחת. הכלל: להשוות את כל החשבון לאותו עומס.">לא בהכרח: צריך להשוות את כל החשבון לעומס הזה, כולל דיסק, <span dir="ltr">IOPS</span>, גיבויים, <span dir="ltr">egress</span> ו-<span dir="ltr">Multi-AZ</span></button></li>
+        <li><button data-feedback="אין כלל כזה במצגת. ההבדל הוא באופן הגבייה: לפי משאב מול מחיר אחד.">לא, <span dir="ltr">Vultr</span> תמיד זול יותר</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בסיס הנתונים של אפליקציה ב-<span dir="ltr">Vultr</span> צריך פתאום פי 3 מקום בדיסק, אבל המעבד והזיכרון מספיקים. מה המצגת אומרת שיקרה, ואיך זה היה ב-<span dir="ltr">RDS</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. ב-Vultr האחסון חלק מהתוכנית, ו'יותר אחסון או מהירות פירושם תוכנית גדולה יותר'. ב-RDS הדיסק הוא EBS נפרד, ו'הדיסק גדל בלי להחליף שרת'.">ב-<span dir="ltr">Vultr</span> עוברים לתוכנית גדולה יותר; ב-<span dir="ltr">RDS</span> מגדילים רק את דיסק ה-<span dir="ltr">EBS</span></button></li>
+        <li><button data-feedback="ב-Vultr אין דיסק נפרד לקנות: האחסון חלק מהתוכנית.">בשניהם מוסיפים דיסק נפרד</button></li>
+        <li><button data-feedback="ב-RDS אפשר להגדיל את הדיסק בלי להחליף את השרת, כי הוא שירות נפרד.">בשניהם צריך להחליף את השרת</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בית חולים בונה מערכת תיקים רפואיים, והרגולטור דורש להוכיח מי ניגש לאיזה מידע ולשלוט במפתחות ההצפנה. לפי המצגת, מה מתאים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="שניהם מצפינים, אבל הדרישה כאן היא רישום של כל פעולה ומפתחות שהלקוח מנהל. זה העומק שהמצגת מייחסת ל-RDS.">‏<span dir="ltr">Vultr</span>, כי הוא מצפין על הדיסק ובזמן מעבר</button></li>
+        <li><button data-correct="true" data-feedback="נכון. רגולציה היא אחת הסיבות לבחור RDS: מפתחות ב-KMS שהלקוח מנהל, ורישום של כל פעולה בחשבון 'להוכיח מי ניגש לאיזה מידע'.">‏<span dir="ltr">RDS</span>, בגלל מפתחות ב-<span dir="ltr">KMS</span> ורישום של כל פעולה</button></li>
+        <li><button data-feedback="המצגת אומרת שהמערכת קובעת, לא המחירון. כאן הרגולציה מכריעה.">מה שזול יותר, כי שניהם מאובטחים</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

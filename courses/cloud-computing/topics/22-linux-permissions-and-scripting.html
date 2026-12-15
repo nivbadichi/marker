@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Linux לעומק: הרשאות וסקריפטים ב-Bash</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="22-linux-permissions-and-scripting">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: מי רשאי לעשות מה, ופקודה אחת במקום עשר</h2>
+    <p>
+      מפגש 7 נקרא "<span dir="ltr">Linux deeper dive, Information Security, and HA acquaintance</span>". החלק על <span dir="ltr">Linux</span> ממשיך מאיפה ש<a href="13-linux-and-bash.html">היכרות עם Linux ו-Bash</a> נעצר, ומוסיף שני דברים:
+    </p>
+    <ul>
+      <li><strong>מערכת ההרשאות</strong>: לכל קובץ ותיקייה כתוב מי רשאי לקרוא, לכתוב ולהריץ. על שרת בענן זו השכבה הראשונה שקובעת מי נוגע במה.</li>
+      <li><strong><span dir="ltr">Bash</span> מתקדם</strong>: לבנות פקודה אחת שעושה עבודה של הרבה פקודות, עם סוגריים מסולסלים, לולאה וצינור.</li>
+    </ul>
+    <p>
+      המפגש נפתח בחזרה על עקרונות <span dir="ltr">Bash</span>, מבנה התיקיות וניהול קבצים. החזרה הזו כבר נמצאת בפרק 13, ולכן היא לא חוזרת כאן.
+    </p>
+    <aside class="callout callout-note">
+      <p>שני החלקים האחרים של המפגש, אבטחת מידע (הצפנה ופענוח, קריפטוגרפיה) וארכיטקטורת זמינות גבוהה (<span dir="ltr">High Availability</span>), עדיין בהכנה: השקפים שלהם (21–46) לא נמצאים בחומרים של האתר. הם מופיעים במפת הקורס כפרקים "בקרוב", ויתווספו כשהשקפים יגיעו.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L7</span>, שקף הכותרת וסדר היום, שקפים 6–20</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. מערכת ההרשאות: מי ומה</h2>
+    <p>השקף בונה את ההרשאות משתי שאלות: <strong>מי</strong> (<span dir="ltr">WHO</span>) ו<strong>מה</strong> (<span dir="ltr">WHAT</span>).</p>
+    <table>
+      <thead><tr><th>מי</th><th>האות</th><th>מי זה</th></tr></thead>
+      <tbody>
+        <tr><td>משתמש (<span dir="ltr">user</span>)</td><td><span dir="ltr"><code>u</code></span></td><td>הבעלים של הקובץ (<span dir="ltr">owner</span>)</td></tr>
+        <tr><td>קבוצה (<span dir="ltr">group</span>)</td><td><span dir="ltr"><code>g</code></span></td><td>הקבוצה שהקובץ שייך לה</td></tr>
+        <tr><td>אחרים (<span dir="ltr">others</span>)</td><td><span dir="ltr"><code>o</code></span></td><td>כל השאר</td></tr>
+      </tbody>
+    </table>
+    <table>
+      <thead><tr><th>מה</th><th>על קובץ</th><th>על תיקייה</th></tr></thead>
+      <tbody>
+        <tr><td>קריאה <span dir="ltr"><code>r</code></span> (<span dir="ltr">read</span>)</td><td>לראות את התוכן</td><td>להציג את רשימת הפריטים בה</td></tr>
+        <tr><td>כתיבה <span dir="ltr"><code>w</code></span> (<span dir="ltr">write</span>)</td><td>לערוך</td><td>להוסיף ולהסיר פריטים</td></tr>
+        <tr><td>הרצה <span dir="ltr"><code>x</code></span> (<span dir="ltr">execute</span>)</td><td>להריץ</td><td>להיכנס לתיקייה</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>אותה אות אומרת דבר אחר על קובץ ועל תיקייה. <span dir="ltr"><code>x</code></span> על תיקייה הוא לא "להריץ" אותה, אלא הרשות להיכנס אליה. ו-<span dir="ltr"><code>w</code></span> על תיקייה הוא הרשות להוסיף ולמחוק את הפריטים שבה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L7</span>, שקפים 6–20 (מערכת ההרשאות)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. לקרוא את השורה של ls -l</h2>
+    <p>
+      <span dir="ltr"><code>ls -l</code></span> מציג לכל פריט מחרוזת של עשרה תווים, כמו <span dir="ltr"><code>-rwxrwxrwx</code></span>. השקף מחלק אותה כך:
+    </p>
+    <table>
+      <thead><tr><th>מקום</th><th>תווים</th><th>מה הם</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><span dir="ltr"><code>-</code></span></td><td>סוג הפריט (<span dir="ltr">type bit</span>)</td></tr>
+        <tr><td>2–4</td><td><span dir="ltr"><code>rwx</code></span></td><td>ההרשאות של המשתמש (<span dir="ltr">u</span>)</td></tr>
+        <tr><td>5–7</td><td><span dir="ltr"><code>rwx</code></span></td><td>ההרשאות של הקבוצה (<span dir="ltr">g</span>)</td></tr>
+        <tr><td>8–10</td><td><span dir="ltr"><code>rwx</code></span></td><td>ההרשאות של האחרים (<span dir="ltr">o</span>)</td></tr>
+      </tbody>
+    </table>
+    <p>מקף במקום של אות אומר שההרשאה הזו חסרה. שתי פקודות משנות את מה שבשורה:</p>
+    <ul>
+      <li><span class="term" data-term="chmod"><span dir="ltr"><code>chmod</code></span></span> משנה את ההרשאות.</li>
+      <li><span class="term" data-term="chown"><span dir="ltr"><code>chown</code></span></span> משנה את הבעלים.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L7</span>, שקפים 6–20 (מערכת ההרשאות)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. הרשאות במספרים: chmod 775</h2>
+    <p>
+      במקום לכתוב אותיות, אפשר לתת לכל אחד משלושת ה"מי" ספרה אחת. לפי השקף, כל הרשאה שווה מספר, וחיבור שלהם נותן את הספרה:
+    </p>
+    <table>
+      <thead><tr><th>הערך</th><th>המשמעות</th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>אין הרשאה</td></tr>
+        <tr><td>1</td><td>הרצה (<span dir="ltr">x</span>)</td></tr>
+        <tr><td>2</td><td>כתיבה (<span dir="ltr">w</span>)</td></tr>
+        <tr><td>4</td><td>קריאה (<span dir="ltr">r</span>)</td></tr>
+      </tbody>
+    </table>
+    <p>הדוגמה בשקף: הקובץ <span dir="ltr"><code>test.amit</code></span> מתחיל עם <span dir="ltr"><code>-rw-rw-r--</code></span>, ואחרי <span dir="ltr"><code>chmod 775 test.amit</code></span> הוא <span dir="ltr"><code>-rwxrwxr-x</code></span>.</p>
+    <div class="reveal">
+      <button class="reveal-btn">איך מגיעים מ-775 לשורה החדשה</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><p><strong>הספרה הראשונה, 7, למשתמש:</strong> 7 = 4 + 2 + 1, כלומר קריאה, כתיבה והרצה: <span dir="ltr"><code>rwx</code></span>. לפני כן היה <span dir="ltr"><code>rw-</code></span>, אז נוספה הרצה.</p></div>
+        <div class="reveal-step"><p><strong>הספרה השנייה, 7, לקבוצה:</strong> אותו חשבון, <span dir="ltr"><code>rwx</code></span>. גם כאן נוספה הרצה.</p></div>
+        <div class="reveal-step"><p><strong>הספרה השלישית, 5, לאחרים:</strong> 5 = 4 + 1, כלומר קריאה והרצה בלי כתיבה: <span dir="ltr"><code>r-x</code></span>. לפני כן היה <span dir="ltr"><code>r--</code></span>.</p></div>
+        <div class="reveal-step"><p><strong>התוצאה:</strong> תו הסוג לא משתנה, ולכן השורה היא <span dir="ltr"><code>-rwxrwxr-x</code></span>, בדיוק כמו בשקף.</p></div>
+      </div>
+    </div>
+    <aside class="callout callout-exam">
+      <p>הדרך ההפוכה עובדת באותו אופן: לוקחים כל שלישייה בשורה, מחברים 4 על <span dir="ltr">r</span>, ‏2 על <span dir="ltr">w</span> ו-1 על <span dir="ltr">x</span>, ומקבלים את שלוש הספרות. למשל <span dir="ltr"><code>-rw-rw-r--</code></span> שווה 664.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L7</span>, שקפים 6–20 (<span dir="ltr">chmod</span> במספרים)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. Bash מתקדם: שמונה קבצים בפקודה אחת</h2>
+    <p>
+      פרק 13 הזכיר את "הקסם של <span dir="ltr"><code>{ }</code></span>". כאן הוא בפעולה. <span class="term" data-term="brace-expansion">הרחבת סוגריים</span> (<span dir="ltr">brace expansion</span>) הופכת ביטוי אחד לרשימה, לפני שהפקודה רצה:
+    </p>
+    <pre><code>touch amit.{1..4} dunsky.{1..4}</code></pre>
+    <p>
+      <span dir="ltr"><code>amit.{1..4}</code></span> נפתח ל-<span dir="ltr"><code>amit.1 amit.2 amit.3 amit.4</code></span>, ו-<span dir="ltr"><code>dunsky.{1..4}</code></span> לארבעה שמות נוספים. <span dir="ltr"><code>touch</code></span> מקבל את כל השמונה ויוצר שמונה קבצים, בפקודה אחת.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L7</span>, שקפים 6–20 (<span dir="ltr">Advanced bash</span>)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. לולאה שמשנה שמות</h2>
+    <p>הדוגמה המתקדמת בשקף משנה את השם של <span dir="ltr"><code>amit.1</code></span> עד <span dir="ltr"><code>amit.3</code></span> ל-<span dir="ltr"><code>test.1</code></span> עד <span dir="ltr"><code>test.3</code></span>:</p>
+    <pre><code>for fn in amit.{1..3}; do mv $fn test.`echo $fn | cut -d"." -f2`; done</code></pre>
+    <p>השקף מפרק אותה לחלקים:</p>
+    <table>
+      <thead><tr><th>החלק</th><th>מה הוא עושה</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr"><code>for fn in amit.{1..3}</code></span></td><td>לולאה: המשתנה <span dir="ltr"><code>fn</code></span> מקבל בכל סיבוב שם אחד מהרשימה <span dir="ltr"><code>amit.1 amit.2 amit.3</code></span></td></tr>
+        <tr><td><span dir="ltr"><code>;</code></span></td><td>מפריד בין פקודות באותה שורה</td></tr>
+        <tr><td><span dir="ltr"><code>`...`</code></span></td><td><span class="term" data-term="command-substitution">החלפת פקודה</span>: מריצים את מה שבין הגרשיים ההפוכים, ושמים את הפלט שלו במקומם</td></tr>
+        <tr><td><span dir="ltr"><code>echo $fn | cut ...</code></span></td><td>צינור (<span dir="ltr">pipe</span>): הפלט של <span dir="ltr"><code>echo</code></span> נכנס כקלט ל-<span dir="ltr"><code>cut</code></span></td></tr>
+        <tr><td><span dir="ltr"><code>cut -d"." -f2</code></span></td><td>חותך את הטקסט לפי הנקודה (<span dir="ltr"><code>-d"."</code></span>) ומחזיר את השדה השני (<span dir="ltr"><code>-f2</code></span>)</td></tr>
+        <tr><td><span dir="ltr"><code>mv $fn test.…</code></span></td><td>משנה את שם הקובץ לשם החדש</td></tr>
+      </tbody>
+    </table>
+    <div class="reveal">
+      <button class="reveal-btn">סיבוב אחד של הלולאה, צעד אחר צעד</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><p><strong>הסיבוב הראשון:</strong> <span dir="ltr"><code>fn</code></span> הוא <span dir="ltr"><code>amit.1</code></span>.</p></div>
+        <div class="reveal-step"><p><strong>בתוך הגרשיים:</strong> <span dir="ltr"><code>echo amit.1</code></span> מדפיס <span dir="ltr"><code>amit.1</code></span>, הצינור מעביר את זה ל-<span dir="ltr"><code>cut</code></span>, שחותך לפי הנקודה לשני שדות, <span dir="ltr"><code>amit</code></span> ו-<span dir="ltr"><code>1</code></span>, ומחזיר את השני: <span dir="ltr"><code>1</code></span>.</p></div>
+        <div class="reveal-step"><p><strong>ההחלפה:</strong> הפלט <span dir="ltr"><code>1</code></span> נכנס במקום הגרשיים, והפקודה היא <span dir="ltr"><code>mv amit.1 test.1</code></span>.</p></div>
+        <div class="reveal-step"><p><strong>הסוף:</strong> אחרי שלושה סיבובים יש <span dir="ltr"><code>test.1 test.2 test.3</code></span>. ‏<span dir="ltr"><code>amit.4</code></span> לא היה ברשימה של הלולאה, ולכן הוא נשאר עם השם שלו, לצד ארבעת קובצי <span dir="ltr"><code>dunsky</code></span>.</p></div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L7</span>, שקפים 6–20 (<span dir="ltr">Advanced bash</span>)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. למחוק הכול בפקודה אחת</h2>
+    <p>הסיום של הדוגמה בשקף:</p>
+    <pre><code>rm *.{1..4}</code></pre>
+    <p>
+      הסוגריים נפתחים ל-<span dir="ltr"><code>*.1 *.2 *.3 *.4</code></span>, וכל אחד מהם תופס כל שם שמסתיים בנקודה ובספרה הזו. אחרי הלולאה, זה תופס את <span dir="ltr"><code>test.1</code></span> עד <span dir="ltr"><code>test.3</code></span>, את <span dir="ltr"><code>amit.4</code></span> ואת <span dir="ltr"><code>dunsky.1</code></span> עד <span dir="ltr"><code>dunsky.4</code></span>, כלומר את כל שמונת הקבצים מסעיף 5.
+    </p>
+    <aside class="callout callout-warn">
+      <p>זכרו את העיקרון מפרק 13, "<span dir="ltr">No complaints - No problem</span>": <span dir="ltr"><code>rm</code></span> מוחק בשקט. פקודה אחת עם תבנית רחבה מוחקת כל מה שהיא תופסת, גם קבצים שלא התכוונתם אליהם.</p>
+    </aside>
+    <aside class="callout callout-note">
+      <p>בשקפי הסיום (47–49): "<span dir="ltr">everything blends into cloud-based compute</span>", והנושא של המפגש הבא הוא <span dir="ltr">going serverless</span>, ההמשך של <a href="06-dns-and-serverless.html">המבוא ל-Serverless</a>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L7</span>, שקפים 6–20 ו-47–49</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">מריצים <span dir="ltr"><code>chmod 640 notes.txt</code></span>. איך תיראה השורה של <span dir="ltr"><code>ls -l</code></span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. 6 = 4 + 2, קריאה וכתיבה למשתמש: rw-. 4 לבד הוא קריאה לקבוצה: r--. 0 לאחרים: ---.">‏<span dir="ltr"><code>-rw-r-----</code></span></button></li>
+        <li><button data-feedback="כאן הספרות נקראו בסדר הפוך. הספרה הראשונה שייכת למשתמש, והאחרונה לאחרים.">‏<span dir="ltr"><code>----r--rw-</code></span></button></li>
+        <li><button data-feedback="6 הוא 4 + 2, כלומר קריאה וכתיבה, בלי הרצה. rwx הוא 7.">‏<span dir="ltr"><code>-rwxr-----</code></span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לקובץ יש <span dir="ltr"><code>-rwxr-x---</code></span>. איזה מספר נותנים ל-<span dir="ltr"><code>chmod</code></span> כדי לקבל בדיוק את השורה הזו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="755 היה נותן גם לאחרים r-x. כאן לאחרים יש ---, כלומר 0.">‏<span dir="ltr">755</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. rwx = 4 + 2 + 1 = 7, r-x = 4 + 1 = 5, --- = 0.">‏<span dir="ltr">750</span></button></li>
+        <li><button data-feedback="ב-r-x יש קריאה והרצה, 4 + 1 = 5. ‏6 היה קריאה וכתיבה.">‏<span dir="ltr">760</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לתיקייה <span dir="ltr"><code>reports/</code></span> יש לאחרים <span dir="ltr"><code>r--</code></span> בלבד. משתמש מ"האחרים" מנסה <span dir="ltr"><code>cd reports</code></span>. מה צפוי?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="r על תיקייה נותן להציג את רשימת הפריטים, לא להיכנס אליה.">הוא ייכנס, כי יש לו קריאה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי השקף, x על תיקייה הוא הרשות להיכנס אליה (enter folder). בלי x הכניסה נחסמת, גם כשיש r.">הוא לא ייכנס, כי כניסה לתיקייה דורשת <span dir="ltr"><code>x</code></span></button></li>
+        <li><button data-feedback="w על תיקייה הוא הרשות להוסיף ולהסיר פריטים, לא להיכנס.">הוא לא ייכנס, כי חסרה לו כתיבה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בתיקייה ריקה מריצים <span dir="ltr"><code>touch log.{1..5} err.{1..2}</code></span>. כמה קבצים נוצרו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הסוגריים נפתחים לרשימות לפני ש-touch רץ, ולא נוצר קובץ אחד לכל ביטוי.">2</button></li>
+        <li><button data-correct="true" data-feedback="נכון. log.{1..5} נפתח לחמישה שמות ו-err.{1..2} לשניים, ו-touch יוצר את כל השבעה.">7</button></li>
+        <li><button data-feedback="אין כאן כפל: כל ביטוי נפתח לרשימה משלו, והרשימות מתחברות זו לזו.">10</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בלולאה של השקף מחליפים את <span dir="ltr"><code>-f2</code></span> ב-<span dir="ltr"><code>-f1</code></span>. מה יקרה בסיבוב של <span dir="ltr"><code>amit.2</code></span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="-f1 מחזיר את השדה הראשון לפני הנקודה, amit, ולא את הספרה.">הקובץ ייקרא <span dir="ltr"><code>test.2</code></span>, כמו קודם</button></li>
+        <li><button data-correct="true" data-feedback="נכון. cut -d&quot;.&quot; -f1 מחזיר amit, ולכן כל סיבוב מריץ mv ... test.amit. שלושת הקבצים מקבלים אותו שם, וכל אחד דורס את הקודם.">הוא ייקרא <span dir="ltr"><code>test.amit</code></span>, וכל שלושת הסיבובים ייתנו את אותו שם</button></li>
+        <li><button data-feedback="cut לא נכשל: יש לו שדה ראשון, amit. הבעיה היא שכל הקבצים מקבלים אותו שם.">הפקודה תיכשל ולא ישתנה כלום</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בתיקייה יש <span dir="ltr"><code>a.1 a.2 b.5 notes.txt</code></span>. מה ימחק <span dir="ltr"><code>rm *.{1..4}</code></span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. הסוגריים נפתחים ל-*.1 *.2 *.3 *.4. רק a.1 ו-a.2 מסתיימים כך. b.5 ו-notes.txt לא נתפסים.">רק את <span dir="ltr"><code>a.1</code></span> ו-<span dir="ltr"><code>a.2</code></span></button></li>
+        <li><button data-feedback="הטווח הוא 1 עד 4, ולכן *.5 לא ברשימה.">את <span dir="ltr"><code>a.1</code></span>, ‏<span dir="ltr"><code>a.2</code></span> ו-<span dir="ltr"><code>b.5</code></span></button></li>
+        <li><button data-feedback="הכוכבית נמצאת לפני נקודה וספרה; notes.txt לא מסתיים בנקודה וספרה מ-1 עד 4.">את כל הקבצים</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

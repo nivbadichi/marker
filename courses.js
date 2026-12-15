@@ -40,7 +40,7 @@ window.STUDY_HUB = {
           desc: 'מחזור החיים של הנתונים, יסודות פייתון, פונקציות, מחלקות וקבצים, מבני נתונים, חקר נתונים עם pandas, ביטויים רגולריים ו-NumPy.',
           chips: ['מירי נודלמן', 'מטלות ופרויקט, בלי מבחן'] },
         { slug: 'cloud-computing', title: 'מחשוב ענן', titleEn: 'Cloud Computing',
-          mark: 'ע', color: 'plum', chapters: 21,
+          mark: 'ע', color: 'plum', chapters: 23,
           desc: 'מה זה ענן, מודלי שירות ומימוש, התשתית הגלובלית של AWS, רשתות בענן, אחסון ומחשוב, Linux, ומצגות הסטודנטים, עם מבחני תרגול בשלוש רמות קושי.',
           chips: ['עמית דונסקי', 'בהמשך הסמסטר: עוד 9 נושאים'] },
         { slug: 'software-engineering', title: 'שיטות בהנדסת תוכנה', titleEn: 'Software Engineering Methods',
