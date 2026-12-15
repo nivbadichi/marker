@@ -9,8 +9,9 @@
    "already done with function returns").
    There is no syllabus in the materials, so there are no "soon" chapters: when the syllabus
    arrives, add the meetings not taught yet as soon: true (see CLAUDE.md).
-   The course has no exam (assignments 70%, final project 30%), so there is no exam-prep unit and
-   no "important for the exam" callouts.
+   The course has no exam, so there is no exam-prep unit and no "important for the exam" callouts.
+   The site is study material only: no assignments, final-project rules, submissions or grading
+   (the owner's rule, 2026-12-15).
    The notebook's own "[Skip]" sections (array filtering, random walks) are left out.
    ===================================================================== */
 window.COURSE = {
@@ -21,13 +22,7 @@ window.COURSE = {
   lecturer: 'מירי נודלמן',
   intro: '<p>מהשאלה ועד הנתונים, ומהנתונים ועד התשובה: מחזור החיים של הנתונים, יסודות <span dir="ltr">Python</span>, פונקציות, מחלקות וקבצים, מבני נתונים, חקר נתונים אמיתיים עם <span dir="ltr">pandas</span> ו-<span dir="ltr">seaborn</span>, ביטויים רגולריים ו-<span dir="ltr">NumPy</span>. הכול לפי המצגות והמחברות של הקורס.</p>',
 
-  banner: {
-    title: 'הרכב הציון ופרויקט הגמר',
-    html: '<p>מטלות <b>70%</b> · פרויקט גמר <b>30%</b>.</p>' +
-          '<p>המטלות לפי השקף: <span dir="ltr">Point 2D</span>, <span dir="ltr">Dataset Selection</span>, <span dir="ltr">DataSummary API</span>, <span dir="ltr">Mobile Prices 1</span> ו-<span dir="ltr">2</span>, <span dir="ltr">Dataset Preparation</span>, <span dir="ltr">Penguins</span>.</p>' +
-          '<p>בפרויקט בוחרים מאגר נתונים עם <b>לפחות 10 תכונות</b>: לפחות 5 מספריות, לפחות 2 קטגוריות, ותכונת מחלקה (<span dir="ltr">class</span>) אחת. הצגת המאגר בכיתה: 26/11 ו-1/12. מועד הגשת הניתוח עוד לא נקבע בשקף.</p>' +
-          '<p class="source-tag">מתוך מצגת הפתיחה, <span dir="ltr">lecture-01.pdf</span>, עמ׳ 4, 54–55</p>'
-  },
+  banner: null,
 
   units: [
     {

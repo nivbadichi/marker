@@ -55,14 +55,7 @@
       בענן שבשקף: "<span dir="ltr">How to find VC? VC is NP-Complete</span>". כלומר, אין אלגוריתם פולינומי ידוע שמוצא את הכיסוי המינימלי
       (על המונח <span class="term" data-term="np-complete">NP-שלמה</span> ועל כך שהכוונה לגרסת ההכרעה, ראו את ההערה ב<a href="01-intro-approximation.html">פרק המבוא</a>).
     </p>
-    <aside class="callout callout-note">
-      <p>
-        <strong>מתרגיל הבית</strong> (שאלה 3): תנו אלגוריתם חמדן יעיל שמוצא כיסוי צמתים אופטימלי לעץ בזמן ליניארי.
-        <span dir="ltr">(Give an efficient greedy algorithm that finds an optimal vertex cover for a tree in linear time.)</span>
-        מה שעוזר: ההגדרה בבלוק הזה, והאלגוריתם בבלוק הבא כדוגמה לאלגוריתם שבונה כיסוי צעד אחר צעד.
-      </p>
-    </aside>
-    <p class="source-tag">מקור: <span dir="ltr">approximation-algorithms.pdf</span>, עמ׳ 8; <span dir="ltr">ex1-approximation.docx</span>, שאלה 3</p>
+    <p class="source-tag">מקור: <span dir="ltr">approximation-algorithms.pdf</span>, עמ׳ 8</p>
   </section>
 
   <section class="lesson-block">
@@ -121,14 +114,7 @@
       <div class="viz" data-viz="02-approx-vertex-cover"></div>
       <figcaption>לחצו "צעד" כדי להריץ את האלגוריתם כמו בשקף, או בחרו בעצמכם צלע אחרת בכל סיבוב. שימו לב שבכל סיבוב נכנסים שני צמתים, ולכן תמיד <span dir="ltr">|C| = 2|A|</span> · <span dir="ltr">approximation-algorithms.pdf</span>, עמ׳ 10–13</figcaption>
     </figure>
-    <aside class="callout callout-note">
-      <p>
-        <strong>מתרגיל הבית</strong> (שאלה 1): תנו דוגמה לגרף שעליו APPROX-VERTEX-COVER מחזיר תמיד פתרון לא אופטימלי.
-        <span dir="ltr">(Give an example of a graph for which APPROX-VERTEX-COVER always yields a suboptimal solution.)</span>
-        מה שעוזר: האלגוריתם בבלוק 3 (במיוחד הבחירה השרירותית בשורה 4) וההרצה בבלוק הזה.
-      </p>
-    </aside>
-    <p class="source-tag">מקור: <span dir="ltr">approximation-algorithms.pdf</span>, עמ׳ 10–13; <span dir="ltr">ex1-approximation.docx</span>, שאלה 1</p>
+    <p class="source-tag">מקור: <span dir="ltr">approximation-algorithms.pdf</span>, עמ׳ 10–13</p>
   </section>
 
   <section class="lesson-block">
@@ -159,17 +145,10 @@
       שימו לב גם לכיוון של אי-השוויון: הוא אומר שהאופטימום <strong>גדול או שווה</strong> למספר הצלעות שנבחרו, ולכן <span dir="ltr">|A|</span> הוא חסם <strong>תחתון</strong> לאופטימום.
     </p>
     </aside>
-    <aside class="callout callout-note">
-      <p>
-        <strong>מתרגיל הבית</strong> (שאלה 2): תהי <span dir="ltr">A</span> קבוצת הצלעות שנבחרו בשורה 4 של APPROX-VERTEX-COVER. הוכיחו ש-<span dir="ltr">A</span> היא שידוך מקסימלי (<span dir="ltr">maximal matching</span>) בגרף <span dir="ltr">G</span>.
-        <span dir="ltr">(Let A denote the set of edges that were picked in line 4 of APPROX-VERTEX-COVER. Prove that the set A is a maximal matching in the graph G.)</span>
-        המונח "שידוך" לא מוגדר בשקפים של הפרק הזה. מה שעוזר: האלגוריתם בבלוק 3 (שורות 4–6) וההוכחה בבלוק הזה.
-      </p>
-    </aside>
     <aside class="callout callout-key">
       <p>מבנה ההוכחה: חסם תחתון לאופטימום (<span dir="ltr">|C<sup>*</sup>| ≥ |A|</span>), ועוד קשר מדויק בין הפתרון של האלגוריתם לאותו חסם (<span dir="ltr">|C| = 2|A|</span>). יחד: <span dir="ltr">|C| ≤ 2|C<sup>*</sup>|</span>. אותו מבנה חוזר בהוכחה של הסוכן הנוסע בפרק הבא.</p>
     </aside>
-    <p class="source-tag">מקור: <span dir="ltr">approximation-algorithms.pdf</span>, עמ׳ 13–14; <span dir="ltr">ex1-approximation.docx</span>, שאלה 2</p>
+    <p class="source-tag">מקור: <span dir="ltr">approximation-algorithms.pdf</span>, עמ׳ 13–14</p>
   </section>
 
   <section class="lesson-block">

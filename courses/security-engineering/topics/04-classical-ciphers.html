@@ -106,7 +106,7 @@ a → d,  b → e,  c → f,  …,  y → b,  z → c</code></pre>
       והמסקנה בשקף: <span dir="ltr">⇐ CT only attack!!</span>. זו <span class="term" data-term="ciphertext-only-attack">התקפה על טקסט מוצפן בלבד</span>: התוקף לא צריך שום דבר מלבד הטקסט המוצפן. לא את המפתח, ולא אף זוג של טקסט גלוי וטקסט מוצפן.
     </p>
     <aside class="callout callout-exam">
-      <p>"<span dir="ltr">Statistical attack</span>" (התקפה סטטיסטית) מופיע ברשימת המושגים לתרגול של הקורס, ו"הסבירו מהי התקפה סטטיסטית" הוא גם הסעיף הראשון בתרגיל הבית שבסוף המצגת (עמ׳ 45). ההתקפה שבבלוק הזה, ספירת אותיות וזוגות אותיות והשוואה לשפה, היא הבסיס להסבר.</p>
+      <p>"<span dir="ltr">Statistical attack</span>" (התקפה סטטיסטית) מופיע ברשימת המושגים לתרגול של הקורס. ההתקפה שבבלוק הזה, ספירת אותיות וזוגות אותיות והשוואה לשפה, היא הבסיס להסבר.</p>
     </aside>
     <aside class="callout callout-key">
       <p>צופן החלפה שומר על התדירויות של השפה. סופרים אותיות (<span dir="ltr">e</span> הכי נפוצה) וזוגות אותיות, ומשחזרים את הטבלה מתוך הטקסט המוצפן בלבד.</p>
@@ -115,12 +115,12 @@ a → d,  b → e,  c → f,  …,  y → b,  z → c</code></pre>
   </section>
 
   <section class="lesson-block">
-    <h2>6. הדוגמה מהשקף ותרגיל הבית</h2>
+    <h2>6. הדוגמה מהשקף</h2>
     <p>
       בשקף "<span dir="ltr">An Example</span>" יש טקסט מוצפן ארוך בצופן החלפה, ולידו שלוש טבלאות ספירה. כך נראית תחילת ניתוח תדירויות אמיתי:
     </p>
     <figure class="pdf-figure">
-      <img src="../figures/04-classical-ciphers/frequency-example.png" alt="שקף An Example: חמש שורות של טקסט מוצפן באותיות גדולות, ומתחתיו שלוש טבלאות: אותיות (B 36 → E, N 34, U 33 → T, P 32 → A, C 26), דיגרמות (NC 11 → IN, PU 10 → AT, UB 10, UN 9) וטריגרמות (UKB 6 → THE, RVN 6, FZI 4), והכיתוב HW assignment - Decypher this message" loading="lazy">
+      <img src="../figures/04-classical-ciphers/frequency-example.png" alt="שקף An Example: חמש שורות של טקסט מוצפן באותיות גדולות, ומתחתיו שלוש טבלאות: אותיות (B 36 → E, N 34, U 33 → T, P 32 → A, C 26), דיגרמות (NC 11 → IN, PU 10 → AT, UB 10, UN 9) וטריגרמות (UKB 6 → THE, RVN 6, FZI 4)" loading="lazy">
       <figcaption>טקסט מוצפן וטבלאות הספירה שלו · <span dir="ltr">c1-crypto-1.pdf</span>, עמ׳ 11</figcaption>
     </figure>
     <table>
@@ -135,13 +135,7 @@ a → d,  b → e,  c → f,  …,  y → b,  z → c</code></pre>
       שימו לב איך הטבלאות מאמתות זו את זו: האות הנפוצה <span dir="ltr">B</span> מנוחשת כ-<span dir="ltr">E</span>, והטריגרמה הנפוצה <span dir="ltr">UKB</span>, שמסתיימת ב-<span dir="ltr">B</span>, מנוחשת כ-<span dir="ltr">THE</span>. שני הניחושים מסכימים זה עם זה, וגם עם <span dir="ltr">U → T</span>.
       כך עובד ניתוח תדירויות: לא ניחוש אחד, אלא הרבה רמזים קטנים שמחזקים זה את זה.
     </p>
-    <aside class="callout callout-note">
-      <p><strong>מתרגיל הבית</strong></p>
-      <p>פענחו את ההודעה המוצפנת שבשקף הזה. <span dir="ltr">(HW assignment - Decypher this message)</span></p>
-      <p>בתרגיל הבית שבסוף המצגת (עמ׳ 45) הסעיף הראשון מבקש להסביר מהי התקפה סטטיסטית ולפענח בפירוט את ההודעה "שבשקף 9". הכוונה להודעה הזאת, מעמ׳ 11 ב-PDF: בעמ׳ 9 יש רק את השאלה על האות הנפוצה.</p>
-      <p>מה עוזר: בלוק 5 (תדירויות של אותיות ושל זוגות אותיות) וטבלאות הספירה שבשקף. את הפענוח עצמו לא נעשה כאן.</p>
-    </aside>
-    <p class="source-tag">מקור: <span dir="ltr">c1-crypto-1.pdf</span>, עמ׳ 11, 45</p>
+    <p class="source-tag">מקור: <span dir="ltr">c1-crypto-1.pdf</span>, עמ׳ 11</p>
   </section>
 
   <section class="lesson-block">

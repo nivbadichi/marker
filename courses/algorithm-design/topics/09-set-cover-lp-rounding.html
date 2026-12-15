@@ -84,15 +84,7 @@
     <p>
       למה "פחות קבוצות"? כל קבוצה שעוברת את הסף <span dir="ltr">1/f</span> היא בפרט לא אפס, ולכן נבחרת גם בעיגול הפשוט. ההפך לא נכון: קבוצה עם ערך קטן מאוד מעל אפס נבחרת בעיגול הפשוט בלבד (הסבר משלים, לא מהשקפים).
     </p>
-    <aside class="callout callout-note">
-      <p>שני המשפטים בענן השני ("<span dir="ltr">Ω(n)</span>" מול "<span dir="ltr">f</span>") נראים במבט ראשון כסותרים. השקפים לא מסבירים איך הם מתיישבים. זה בדיוק מה ששאלה 1 בתרגיל הבית מבקשת להראות, ולכן הפתרון לא מופיע כאן.</p>
-    </aside>
-    <aside class="callout callout-note">
-      <p><strong>מתרגיל הבית</strong> (תרגיל 2, שאלה 1): שנו את האלגוריתם <span dir="ltr">Set-Cover via LP rounding</span> כך שיבחר את כל הקבוצות שאינן אפס בפתרון השברי, והראו שגם הוא משיג יחס <span dir="ltr">f</span>. רמז מהדף: השתמשו בתנאי המשלימות של הפרימל.</p>
-      <p><span dir="ltr">"Modify Algorithm Set-Cover via LP rounding so that it picks all sets that are non-zero in the fractional solution. Show that the algorithm also achieves a factor of f. Hint: Use the primal complementary conditions to prove this."</span></p>
-      <p>מה עוזר: תנאי המשלימות בבלוק 8 של <a href="07-lp-duality.html">הפרק על דואליות</a>, תוכניות הכיסוי והאריזה ב<a href="08-set-cover-dual-fitting.html">פרק הקודם</a>, וההגדרה של <span dir="ltr">f</span> בבלוק 2 כאן.</p>
-    </aside>
-    <p class="source-tag">מקור: <span dir="ltr">lp-approximation.pdf</span>, עמ׳ 25; <span dir="ltr">ex2-lp.docx</span>, שאלה 1</p>
+    <p class="source-tag">מקור: <span dir="ltr">lp-approximation.pdf</span>, עמ׳ 25</p>
   </section>
 
   <section class="lesson-block">
@@ -142,17 +134,7 @@
   </section>
 
   <section class="lesson-block">
-    <h2>7. מתרגיל הבית: שאלה 3</h2>
-    <aside class="callout callout-note">
-      <p><strong>מתרגיל הבית</strong> (תרגיל 2, שאלה 3): תנו דוגמה נגדית לטענה הבאה. במופע של כיסוי קבוצות שבו כל איבר נמצא ב<strong>בדיוק</strong> <span dir="ltr">f</span> קבוצות, יש פתרון שברי אופטימלי שהוא <span dir="ltr">(1/f)</span>-שלם, כלומר שבו כל קבוצה נבחרת בכפולה שלמה של <span dir="ltr">1/f</span>.</p>
-      <p><span dir="ltr">"Give a counter-example to the following claim. A set cover instance in which each element is in exactly f sets has a (1/f)-integral optimal fractional solution (i.e., where each set is picked an integral multiple of 1/f)."</span></p>
-      <p>מה עוזר: תוכנית הכיסוי (הרלקסציה) ב<a href="08-set-cover-dual-fitting.html">פרק הקודם</a>, <a href="07-lp-duality.html">הפרק על דואליות</a>, וההגדרה של <span dir="ltr">f</span> בבלוק 2 כאן.</p>
-    </aside>
-    <p class="source-tag">מקור: <span dir="ltr">ex2-lp.docx</span>, שאלה 3</p>
-  </section>
-
-  <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>7. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q"><span dir="ltr">X = {1, …, 6}</span>, והקבוצות <span dir="ltr">A = {1,2,3,4}</span>, <span dir="ltr">B = {1,5}</span>, <span dir="ltr">C = {2,5}</span>, <span dir="ltr">D = {3,6}</span>, <span dir="ltr">E = {4,6}</span>. מה <span dir="ltr">f</span>, ומה הסף של האלגוריתם?</p>

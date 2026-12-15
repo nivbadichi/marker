@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OWASP ותרגיל הבית בווב</title>
+<title>OWASP ואבטחת אפליקציות ווב</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="../../../assets/style.css">
@@ -17,12 +17,12 @@
     <p>
       היחידה הזו עסקה ב<span class="term" data-term="sql-injection">הזרקת SQL</span>, ב-<span class="term" data-term="xss">XSS</span> וב-<span class="term" data-term="csrf">CSRF</span>.
       סוף ההרצאה עונה על שתי שאלות: עד כמה החולשות האלה נפוצות באמת, ואיפה מתרגלים אותן בפועל.
-      התשובה לשאלה הראשונה היא טבלת שכיחות; לשנייה, אתר אימון של <span class="term" data-term="owasp">OWASP</span>, ושני תרגילי בית: אחד על XSS ואחד על CSRF.
+      התשובה לשאלה הראשונה היא טבלת שכיחות; לשנייה, אתר אימון של <span class="term" data-term="owasp">OWASP</span>.
     </p>
     <aside class="callout callout-key">
-      <p>הפרק הזה לא מוסיף מתקפה חדשה. הוא מראה כמה נפוצות המתקפות של היחידה, ומציג את שני תרגילי הבית שבהם בונים אותן ומתגוננים מפניהן.</p>
+      <p>הפרק הזה לא מוסיף מתקפה חדשה. הוא מראה כמה נפוצות המתקפות של היחידה, ואיפה אפשר להתאמן בהן.</p>
     </aside>
-    <p class="source-tag">מקור: <span dir="ltr">n4-network-4.pdf</span>, עמ׳ 80–88</p>
+    <p class="source-tag">מקור: <span dir="ltr">n4-network-4.pdf</span>, עמ׳ 80–81</p>
   </section>
 
   <section class="lesson-block">
@@ -73,85 +73,7 @@
   </section>
 
   <section class="lesson-block">
-    <h2>4. תרגיל בית 1: מתקפת XSS</h2>
-    <aside class="callout callout-note">
-      <p><strong>מתרגיל הבית</strong> (<span dir="ltr">HW assignment 1 – XSS attack</span>)</p>
-      <p>המשימה, כמו שהיא מופיעה בשקפים:</p>
-      <ol>
-        <li>צריך ליצור מתקפת XSS (<span dir="ltr">You need to create a XSS attack</span>).</li>
-        <li>לכתוב שרת <span dir="ltr">HTTP</span> שמגיש בלוג של לקוח, כמו בתמונה: תמונה, תגובות של גולשים, ושדה "התגובה שלך" עם כפתור שליחה (<span dir="ltr">Write an HTTP server that serves client blog like this</span>).</li>
-        <li>לוודא שאפשר להזריק סקריפט שמציג חלון <span dir="ltr">alert</span> (<span dir="ltr">See that you can inject an alert script</span>).</li>
-        <li>לכתוב שרת נוסף, של התוקף, שמוסיף לבלוג שבשרת הראשון תגובה עם תמונה (<span dir="ltr">Write another eval HTTP server which added on blog a comment with an image on the first server</span>).</li>
-        <li>כשהתמונה נטענת, לחטוף את עוגיית המושב ולהציג תמונה של עוגיפלצת (<span dir="ltr">On the image load hijack the session cookie and displays the cookie monster photo</span>).</li>
-        <li>השרת של התוקף יציג בדף ה-<span dir="ltr">index.html</span> שלו את עוגיות המושב שגנב מכל האתרים (<span dir="ltr">The eval server would show the session cookie it stole from all cites in it's index.html page</span>).</li>
-      </ol>
-      <p>
-        מה עוזר: בפרק <a href="50-xss-types.html">הזרקת סקריפטים בין אתרים</a>, בלוק 2 (גניבת עוגייה כהשלכה של XSS), בלוק 3 (מהלך התקיפה בארבעה צעדים) ובלוק 5 (XSS מאוחסן, עם לוח ההודעות שמציג תגובות לכל המבקרים).
-      </p>
-    </aside>
-    <figure class="pdf-figure">
-      <img src="../figures/53-owasp-and-web-homework/hw1-blog.png" alt="שקף HW assignment 1 – XSS attack: You need to create a XSS attack; Write an HTTP server that serves client blog like this; See that you can inject an alert script; לידו דוגמה של בלוג: תמונה של חתול, שתי תגובות oh so cute!! ו-I love this, ושדה Yout Comment עם כפתור Submit" loading="lazy">
-      <figcaption>הבלוג שצריך לבנות בתרגיל 1 · <span dir="ltr">n4-network-4.pdf</span>, עמ׳ 82</figcaption>
-    </figure>
-    <aside class="callout callout-warn">
-      <p>בשקף כתוב "<span dir="ltr">eval HTTP server</span>"; נראה שהכוונה <span dir="ltr">evil</span>, כלומר השרת של התוקף. "<span dir="ltr">cites</span>" הוא <span dir="ltr">sites</span> (אתרים), ובצילום המסך כתוב "<span dir="ltr">Yout Comment</span>" במקום <span dir="ltr">Your Comment</span>.</p>
-    </aside>
-    <aside class="callout callout-key">
-      <p>בתרגיל 1 בונים את שני הצדדים: בלוג פגיע, ושרת של "תוקף" שאוסף עוגיות. הכול רץ על שרתים שלכם בלבד.</p>
-    </aside>
-    <p class="source-tag">מקור: <span dir="ltr">n4-network-4.pdf</span>, עמ׳ 82–83</p>
-  </section>
-
-  <section class="lesson-block">
-    <h2>5. תרגיל בית 2: מתקפת CSRF וההגנה מפניה</h2>
-    <aside class="callout callout-note">
-      <p><strong>מתרגיל הבית</strong> (<span dir="ltr">HW assignment 2 – anti CSFR attack</span>)</p>
-      <p>המשימה, כמו שהיא מופיעה בשקפים, בשלושה חלקים:</p>
-      <p><strong>הבנק:</strong></p>
-      <ul>
-        <li>ליצור דף אינטרנט של בנק (<span dir="ltr">Create a bank web page</span>).</li>
-        <li>הדף מציג את הכסף הנוכחי שלכם ואת היסטוריית ההעברות (<span dir="ltr">The page shows your current money and trasfer history</span>).</li>
-        <li>בקשת <span dir="ltr">GET</span> עם ערך העברה <span dir="ltr">x</span> ומשתמש <span dir="ltr">y</span> צריכה להוריד את הסכום מהחשבון שלכם ולהעביר אותו לחשבון בנק אחר (<span dir="ltr">The GET request Transfer value =x user = y. should subtract the amount from your account and move to another bank account</span>).</li>
-        <li>אפשר שזה יהיה אותו דף כמו קודם (עם החתול), ולהשתמש בקוד השרת מהתרגיל הקודם.</li>
-      </ul>
-      <p><strong>המתקפה:</strong></p>
-      <ul>
-        <li>לפתוח את הדפדפן בלשונית אחת (<span dir="ltr">open the browser on one tab</span>).</li>
-        <li>ליצור קיצור דרך לחיץ, על ידי גרירת הכתובת (<span dir="ltr">Create a clickable short cut (by draging the URL)</span>).</li>
-        <li>להכין כתובת עם בקשת <span dir="ltr">GET</span> קיימת שגורמת לכם להעביר כסף (<span dir="ltr">Prepare a url with already existing get reqeust that causes you transfer money</span>).</li>
-        <li>להראות איך לחיצה על הקיצור מעבירה את הסכום ל-<span dir="ltr">dr. evil</span>.</li>
-      </ul>
-      <p><strong>ההגנה, להוסיף אסימון CSRF</strong> (<span dir="ltr">Defence – Add CSRF TOKEN</span>):</p>
-      <ul>
-        <li>כשהמשתמש לוחץ על הכפתור, הוא מקבל טופס "האם אתה בטוח?" עם אסימון אקראי נגד CSRF. בשקף מופיע שלד של טופס <span dir="ltr">POST</span> עם שדה טקסט, שדה נסתר בשם <span dir="ltr">csrf</span> שהערך שלו מסומן <span dir="ltr">??</span>, וכפתור <span dir="ltr">OK</span>.</li>
-        <li>לבדוק את האסימון בכל בקשה (<span dir="ltr">Check every request for the token</span>).</li>
-        <li>להראות שהמתקפה כבר לא עובדת (<span dir="ltr">Show the attack doesnot work now!</span>).</li>
-      </ul>
-      <p><strong>מה מגישים:</strong> אין צורך במסד נתונים, אפשר לשמור בקובץ. צריך להגיש גם את קוד המקור וגם סרטון הדגמה קצר שמראה איך זה עובד.</p>
-      <p>
-        מה עוזר: בפרק <a href="52-csrf.html">זיוף בקשות בין אתרים</a>, בלוקים 1–3 (מה CSRF ולמה הבקשה עוברת עם העוגייה), בלוק 5 (למה דף אישור לבד לא מספיק) ובלוק 6 (אסימונים מסונכרנים).
-      </p>
-    </aside>
-    <figure class="pdf-figure">
-      <img src="../figures/53-owasp-and-web-homework/hw2-bank.png" alt="שקף HW assignment 2 – anti CSFR attack: ליצור דף בנק שמציג את הכסף הנוכחי ואת היסטוריית ההעברות; בקשת GET עם ערך העברה x ומשתמש y מורידה את הסכום ומעבירה לחשבון אחר; אפשר להשתמש בקוד השרת מהתרגיל הקודם; לידו צילום מסך של בנק לדוגמה בשם NovaBank עם יתרה, היסטוריית העברות וטופס Transfer Money" loading="lazy">
-      <figcaption>תרגיל 2: דף הבנק · <span dir="ltr">n4-network-4.pdf</span>, עמ׳ 84</figcaption>
-    </figure>
-    <p>שקף נוסף בתרגיל מצייר את הזרימה שהמרצה מצפה לה בין הלקוח לשרת:</p>
-    <figure class="pdf-figure">
-      <img src="../figures/53-owasp-and-web-homework/hw2-token-flow.png" alt="תרשים רצף בין client ל-server: Get ואז Html page; Buy Now button post, השרת מגריל אסימון (randomise token) ומחזיר Confirmation page with token=***; אחר כך Post ? Auth=yes token =***, השרת בודק את האסימון (Check token) ומחזיר Congradulation page" loading="lazy">
-      <figcaption>תרגיל 2: הזרימה שהמרצה מציג לחלק ההגנה · <span dir="ltr">n4-network-4.pdf</span>, עמ׳ 87</figcaption>
-    </figure>
-    <aside class="callout callout-warn">
-      <p>בשקפי התרגיל כתוב "<span dir="ltr">CSFR</span>"; הכוונה <span dir="ltr">CSRF</span>. בשקף ההגנה ובתרשים מדובר על כפתור "<span dir="ltr">buy now</span>", אף שהתרגיל עוסק בהעברה בנקאית; נראה שהכוונה לכפתור שמבצע את הפעולה הרגישה. ב-"<span dir="ltr">Congradulation page</span>" הכוונה <span dir="ltr">Congratulation</span>.</p>
-    </aside>
-    <aside class="callout callout-key">
-      <p>בתרגיל 2 בונים בנק פגיע, מראים מתקפת CSRF עליו, ואז מוסיפים אסימון CSRF ומראים שהמתקפה נכשלת. מגישים קוד וסרטון הדגמה קצר.</p>
-    </aside>
-    <p class="source-tag">מקור: <span dir="ltr">n4-network-4.pdf</span>, עמ׳ 84–88</p>
-  </section>
-
-  <section class="lesson-block">
-    <h2>6. בדקו את עצמכם</h2>
+    <h2>4. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מנהל פרויקט של אתר בנק קורא את טבלת השכיחות ואומר: "CSRF היא רק 4%, אז אפשר לוותר על ההגנה מפניה". מה הפגם בטיעון?</p>
@@ -197,7 +119,7 @@
       <p class="quiz-q">סטודנט רוצה לבדוק איך עובדת גניבת עוגייה, ומציע לנסות את זה על פורום פופולרי שיש לו בו חשבון. מה הדרך שהפרק מציע, ולמה?</p>
       <ul class="quiz-opts">
         <li><button data-feedback="גם אם הוא מתכוון לגעת רק בחשבון שלו, הוא עדיין תוקף אתר של מישהו אחר, וקוד מוזרק בפורום מגיע לכל המבקרים. מתרגלים רק על סביבה שנבנתה לזה או על שרתים שלכם.">לנסות על הפורום, כל עוד הוא קורא רק את העוגייה של עצמו</button></li>
-        <li><button data-correct="true" data-feedback="נכון. WebGoat נבנתה פגיעה בכוונה, ו-WebWolf מדמה את צד התוקף, כדי שאפשר יהיה לתרגל בלי לפגוע באף אחד. גם בתרגילי הבית הכול רץ על שרתים שלכם בלבד.">להתאמן על אפליקציה שנבנתה פגיעה בכוונה לשם אימון, או על שרתים שבנה בעצמו, כי שם אין קורבן אמיתי</button></li>
+        <li><button data-correct="true" data-feedback="נכון. WebGoat נבנתה פגיעה בכוונה, ו-WebWolf מדמה את צד התוקף, כדי שאפשר יהיה לתרגל בלי לפגוע באף אחד.">להתאמן על אפליקציה שנבנתה פגיעה בכוונה לשם אימון, או על שרתים שבנה בעצמו, כי שם אין קורבן אמיתי</button></li>
         <li><button data-feedback="ההבדל בין סביבת אימון לאתר אמיתי הוא לא בגודל האתר אלא בכך שבאתר אמיתי יש משתמשים אמיתיים שעלולים להיפגע.">לבחור פורום קטן ולא מוכר, כי שם הנזק קטן</button></li>
       </ul>
     </div>

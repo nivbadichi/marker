@@ -17,6 +17,8 @@
    one course-wide unit, ordered by the course thread they belong to (storage, compute, serverless, data),
    and each lecture chapter they touch links to them. The meeting-7 segment (RDS vs Vultr) is from the
    students' own final deck, read in full; its slide numbers are that deck's.
+   The site is study material only: no homework, assignment briefs, submissions or grading
+   (the owner's rule, 2026-12-15).
    Student presentations are their own unit and are marked as such: their numbers are the
    students' own figures, not the lecturer's.
    The course is still running: meetings not taught yet are chapters with soon: true
@@ -31,12 +33,7 @@ window.COURSE = {
   lecturer: 'עמית דונסקי',
   intro: '<p>מה זה ענן ולמה ארגונים עוברים אליו, מודלי השירות (<span dir="ltr">IaaS</span>, <span dir="ltr">PaaS</span>, <span dir="ltr">SaaS</span>), התשתית הגלובלית של <span dir="ltr">AWS</span>, רשתות בענן, אחסון ומחשוב, ו-<span dir="ltr">Linux</span>. הכול לפי השקפים והסילבוס של הקורס.</p>',
 
-  banner: {
-    title: 'הרכב הציון',
-    html: '<p>מבחן מסכם <b>50%</b> · מטלה (פרויקט אמצע) <b>25%</b> · מצגת מקצועית בהצגה פרונטלית בכיתה <b>15%</b> · עבודות בית <b>10%</b>.</p>' +
-          '<p>ציון המטלה מחולק חצי-חצי: ביצוע <b>50%</b> והגנה <b>50%</b>. לפי אפיון מטלה 3, מי שמגיש את תיק האפיון וגם את המערכת עד מועד ה-<span dir="ltr">Early Bird</span> מקבל בונוס של 10 נקודות, בתנאי שהציון בכל אחת מההגשות הוא לפחות 80.</p>' +
-          '<p class="source-tag">מתוך סילבוס הקורס, תשפ״ז, ואפיון מטלה מס׳ 3</p>'
-  },
+  banner: null,
 
   units: [
     {
@@ -95,13 +92,6 @@ window.COURSE = {
           desc: 'איפה שומרים מידע כשהקוד רץ בלי שרת קבוע: אזור אחד מול עותק ליד המשתמש', minutes: 15, sources: ['cloud-computing-2027-L4-L5-L6.pdf'] },
         { id: '23-students-rds-vs-vultr', title: 'מצגת סטודנטים: AWS RDS מול Vultr Managed Databases', short: 'מצגת: RDS מול Vultr',
           desc: 'בסיסי נתונים מנוהלים: מי אחראי על מה, Multi-AZ מול עותקי קריאה, מחיר, אחסון, אבטחה ואיך בוחרים', minutes: 20, sources: ['cloud-computing-2027-L7'] }
-      ]
-    },
-    {
-      title: 'מטלות הקורס',
-      modules: [
-        { id: '18-course-assignments', title: 'המטלות: שיעורי הבית ומטלה 3', short: 'המטלות',
-          desc: 'מה התבקש בשיעורי הבית עד עכשיו, ואפיון מטלה 3 כפי שפורסם, בלי פתרון', minutes: 10, sources: ['cloud-computing-2027-L1', 'cloud-computing-2027-L2.pdf', 'cloud-computing-2027-L4-L5-L6.pdf', 'cloud-computing-2027-L7'] }
       ]
     },
     {

@@ -114,30 +114,7 @@
   </section>
 
   <section class="lesson-block">
-    <h2>5. תרגיל הבית של המצגת</h2>
-    <p>
-      המצגת נגמרת בתרגיל הבית הראשון. הוא נוגע בכל היחידה "קוד מאובטח", ולכן מופיע כאן, בפרק האחרון שלה.
-      זה תיאור של המשימה בלבד, בלי פתרון.
-    </p>
-    <aside class="callout callout-note">
-      <p><strong>מתרגיל הבית</strong> (<span dir="ltr">HW assignment1 – buffer overflow</span>):</p>
-      <ol>
-        <li>לכתוב שרת <span dir="ltr">HTTP</span> קטן שבו משתמש נרשם עם שם משתמש וסיסמה, ואחר כך נכנס לדף האישי שלו עם הסיסמה שבחר. סיסמה שגויה מעבירה ל"דף סיסמה שגויה". (<span dir="ltr">Write a small HTTP server where the user can register with a user name and password and then enter his own page using the password he gave. When the password is incorrect you are passed to a "wrong password page".</span>)</li>
-        <li>להוסיף לשרת פונקציית דיבאג שמציגה את כל שמות המשתמשים והסיסמאות. את בקשות ה-<span dir="ltr">GET</span>/<span dir="ltr">POST</span> שולחים לשרת עם הפקודה <span dir="ltr">curl</span>, בלי הלקוח. (<span dir="ltr">Add a debug function to show all user names and passwords. We will use the curl command to send GET/POST commands to the server without using the client.</span>)</li>
-        <li>לצלם סרטון שבו מבצעים התקפת גלישת משתנה (<span dir="ltr">variable overflow</span>) שעוקפת את בדיקת הסיסמה ונכנסת לדף של המשתמש בלי לדעת את הסיסמה, ולהסביר את ההתקפה בעזרת הדיבאגר. (<span dir="ltr">Film yourselves performing a variable overflow attack to circumvent the password check... Use the debugger to explain this attack.</span>)</li>
-        <li>לצלם סרטון שבו יוצרים התקפת גלישת חוצץ שקוראת לפונקציה שמציגה את כל הסיסמאות ומדפיסה את שמות המשתמשים והסיסמאות. כל קומפילציה בכל מחשב שונה, ולכן צריך להכיר את <span dir="ltr">gdb</span> ואת כלי הדיבאג (פירוק לאסמבלי ומבנה הזיכרון), ולהסביר איך הגעתם למסקנה איך לתקוף. (<span dir="ltr">Film yourselves creating a buffer overflow attack to call the show all passwords function... you must familiarize yourselves with gdb and the debugger tools to perform disassembly and memory layout and explain how you have arrived at the conclusion.</span>)</li>
-        <li>לצלם סרטון שבו מבצעים התקפת תזמון: לכתוב תוכנית (סקריפט <span dir="ltr">bash</span> או אחר) שמנסה צירופים שונים לכל אחת מאותיות הסיסמה, ומוצאת את הסיסמה הנכונה לפי זמן התגובה. התרגיל מציע להוסיף בצד השרת פקודה כמו <span dir="ltr">sleep(1)</span> לכל השוואה מוצלחת של ספרה. את הקבצים ואת הקישור לסרטון מגישים בתיבת ההגשה. (<span dir="ltr">Film yourselves performing a timing attack. Write a program (bash script or other) that tries different combinations on each of the password letters and finds the correct password by the response time.</span>)</li>
-      </ol>
-      <p>מה עוזר לכל חלק באתר: סעיפים 1–2 הם השרת עצמו. סעיף 3: הפרק "גלישת חוצץ וגלישת משתנה". סעיף 4: הפרקים "המחסנית וקריאה לפונקציה ב-x86" ו"דריסת כתובת החזרה". סעיף 5: סעיפים 2–3 בפרק הזה.</p>
-    </aside>
-    <aside class="callout callout-warn">
-      <p>התרגיל מבקש לבצע את ההתקפות על שרת שכתבתם בעצמכם, במחשב שלכם. אל תנסו אותן על מערכת של מישהו אחר.</p>
-    </aside>
-    <p class="source-tag">מקור: <span dir="ltr">s1-secure-coding.pdf</span>, עמ׳ 72–75</p>
-  </section>
-
-  <section class="lesson-block">
-    <h2>6. בדקו את עצמכם</h2>
+    <h2>5. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מתכנת "תיקן" את ההשוואה: הוא הוסיף משתנה <span dir="ltr">auth</span>, וכשתו שונה הוא כותב <span dir="ltr">auth = false; break;</span> (<span dir="ltr">break</span> יוצא מהלולאה). האם הדליפה נסגרה?</p>

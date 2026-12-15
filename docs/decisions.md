@@ -23,3 +23,18 @@ double-click (`file://`).
 
 **Consequences.** Adding a module is one line in `course.js` plus its page. A design change is one
 edit. `tools/check.mjs` guards the links between the data files and the pages.
+
+## 2. Study material only, no assignments (2026-12-15)
+
+**Status:** accepted
+
+**Context.** Several courses showed homework tasks, an assignment chapter (cloud computing),
+assignment deadlines and the grading weights of assignments. The owner: "האתר לא צריך לדבר על מטלות.
+הוא נטו אתר של חומר. תעיף את הדברים האלה."
+
+**Decision.** Remove all assignment talk from every course except שיטות בהנדסת תוכנה (his choice,
+the same day: that course is built around its team project and stays as it is). Chapter ids of
+removed chapters are not reused. Banners keep only what the exam is and what passing takes.
+
+**Consequences.** A removed chapter's saved progress stays in a visitor's browser but no longer
+counts. New lectures are taught without their homework slides. The rule is in CLAUDE.md.

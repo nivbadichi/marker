@@ -149,50 +149,7 @@ send:  IV , ciphertext</code></pre>
   </section>
 
   <section class="lesson-block">
-    <h2>6. מתרגיל הבית של המצגת</h2>
-    <p>השקף האחרון במצגת הוא תרגיל הבית של היחידה "שלמות ואימות". הנה המשימות, ואיפה באתר נמצא החומר שעוזר. הפתרון שלכם.</p>
-    <aside class="callout callout-note">
-      <p><strong>מתרגיל הבית</strong></p>
-      <ul>
-        <li>
-          הסבירו מהי פונקציית גיבוב בטוחה. באילו מדדים והתקפות היא אמורה לעמוד, ובאיזה זמן ריצה? (שקף 5)
-          <span dir="ltr">(Explain what are secure hash function? Which kind of measures and attack are they suppose to be resistant to and in what running time? (slide 5))</span>
-          מה שעוזר: הפרקים "פונקציות גיבוב: שימושים ותכונות" ו"עמידות להתנגשויות ופרדוקס יום ההולדת".
-        </li>
-        <li>
-          הסבירו את סוגי השימושים השונים בפונקציות גיבוב. (שקף 2)
-          <span dir="ltr">(Explain the different kind of application used for hash function? (slide 2))</span>
-          מה שעוזר: הפרק "פונקציות גיבוב: שימושים ותכונות".
-        </li>
-        <li>
-          הסבירו את 3 הדרכים העיקריות לאימות, ועל מה כל אחת מהן מבוססת.
-          <span dir="ltr">(Explain the 3 principal ways for authentication and what are they based on?)</span>
-          מה שעוזר: הפרק "קוד אימות הודעה (MAC): הגדרה".
-        </li>
-        <li>
-          מהן הדרכים השונות לחשב MAC? מה היתרונות של כל אחת?
-          <span dir="ltr">(What are the different ways of MACing? What are the advantages of each step?)</span>
-          מה שעוזר: הפרקים "בניות MAC מצופן בלוקים (ECBC, NMAC, PMAC)" ו"HMAC: קוד אימות מפונקציית גיבוב".
-        </li>
-        <li>
-          הסבירו את המושגים הבאים:
-          <span dir="ltr">(Explain the following concepts: CMAC, PMAC, NMAC, Generic attack, Digital signuture, SHA1, Merkle-Damgard construction, HMAC, Padding oracle)</span>
-          מה שעוזר: PMAC ו-NMAC בפרק "בניות MAC מצופן בלוקים"; התקפה גנרית (<span dir="ltr">Generic attack</span>) בפרק "עמידות להתנגשויות ופרדוקס יום ההולדת"; חתימה דיגיטלית בפרק "שיטות חתימה: RSA, DSA, ECDSA";
-          SHA1 ובניית Merkle-Damgård בפרק "בניית Merkle-Damgård ו-SHA"; HMAC בפרק שלו; Padding oracle ב<a href="31-padding-oracle.html">פרק "התקפת Padding Oracle"</a>.
-          המושג CMAC רק מוזכר בשקפים (עמ׳ 32) ולא מוסבר בהם.
-        </li>
-        <li>
-          הסבירו את הטעויות בנושא שלמות שנעשו בפרוטוקול TLS.
-          <span dir="ltr">(Explain the mistakes regarding integrity made in TLS protocol)</span>
-          מה שעוזר: <a href="30-tls-record-protocol.html">הפרק "הצפנה מאומתת ברשומת TLS"</a>, <a href="31-padding-oracle.html">הפרק "התקפת Padding Oracle"</a>, ובלוקים 2 ו-3 בפרק הזה.
-        </li>
-      </ul>
-    </aside>
-    <p class="source-tag">מקור: <span dir="ltr">c4-crypto-4.pdf</span>, עמ׳ 67</p>
-  </section>
-
-  <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>6. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מתכנן מציע פרוטוקול חדש: מצפינים ב-CBC ומחשבים MAC על הטקסט המוצפן. אבל בצד המקבל הקוד קודם מפענח ובודק ריפוד, ורק אחר כך בודק את ה-MAC. האם יכול להיות כאן padding oracle?</p>

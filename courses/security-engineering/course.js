@@ -6,7 +6,7 @@
    units follow the syllabus order. The malware deck is not in the syllabus list; by subject it sits after the
    secure-code and OS units it builds on (74 cites buffer overflow, 60; 78 cites least privilege, 67),
    the owner's ruling of 2026-12-03. Meeting 11 (S3, server-side architecture) has no deck yet: a soon chapter.
-   Weekly assignments are graded: chapters show their tasks, never solutions.
+   The site holds study material only: no homework tasks, submissions or assignment grading.
    ===================================================================== */
 window.COURSE = {
   id: 'security-engineering',
@@ -17,11 +17,9 @@ window.COURSE = {
   intro: '<p>מתקפות סייבר והגנות ברמת המערכת: קריפטוגרפיה (הצפנה סימטרית ואסימטרית, גיבוב, <span dir="ltr">MAC</span> וחתימות), אבטחת רשת ו-<span dir="ltr">TLS</span>, אבטחת אפליקציות ווב, מנגנוני הגנה, קוד מאובטח, אבטחת מערכת ההפעלה, בידוד ונוזקות. הכול לפי השקפים של הקורס, ובסוף מבחני תרגול: מבחני התרגול של הקורס, ושלושה מבחנים שנכתבו לאתר ברמות קושי שונות.</p>',
 
   banner: {
-    title: 'הרכב הציון ומבנה המבחן',
-    html: '<p>מבחן <b>80%</b> · מטלה <b>20%</b>.</p>' +
-          '<p>לפי סילבוס תשפ״ז: יהיו שתי מעבדות, חובה להגיש את המטלות השבועיות האישיות, ובכל שבוע יש הצגה בעל-פה של המטלות שחובה להשתתף בה.</p>' +
-          '<p>במבחני התרגול של 2024: שלוש שעות, חומר סגור, מחשבון מותר. חלק א׳: עונים על 3 מתוך 4 שאלות פתוחות (20 נקודות לשאלה). חלק ב׳: מסבירים 4 מתוך 6 מושגים (10 נקודות למושג). באותה תבנית יש גם שלושה מבחני תרגול נוספים, ברמה קלה, בינונית וקשה.</p>' +
-          '<p class="source-tag">מתוך סילבוס הקורס, תשפ״ז, ומתוך מבחני התרגול</p>'
+    title: 'מבנה מבחני התרגול',
+    html: '<p>במבחני התרגול של 2024: שלוש שעות, חומר סגור, מחשבון מותר. חלק א׳: עונים על 3 מתוך 4 שאלות פתוחות (20 נקודות לשאלה). חלק ב׳: מסבירים 4 מתוך 6 מושגים (10 נקודות למושג). באותה תבנית יש גם שלושה מבחני תרגול נוספים, ברמה קלה, בינונית וקשה.</p>' +
+          '<p class="source-tag">מתוך מבחני התרגול</p>'
   },
 
   units: [
@@ -167,8 +165,8 @@ window.COURSE = {
           desc: 'סינון, קידוד בפלט, אימות בקלט, ומדיניות שקובעת מאיפה מותר לטעון סקריפט', minutes: 25, sources: ['n4-network-4.pdf'] },
         { id: '52-csrf', title: 'זיוף בקשות בין אתרים (CSRF)', short: 'CSRF',
           desc: 'אתר זר גורם לדפדפן המחובר שלך לבצע פעולה, ואסימון אקראי עוצר זאת', minutes: 20, sources: ['n4-network-4.pdf'] },
-        { id: '53-owasp-and-web-homework', title: 'OWASP ותרגיל הבית בווב', short: 'OWASP',
-          desc: 'סטטיסטיקת חולשות ווב, והמשימות של תרגיל הבית', minutes: 15, sources: ['n4-network-4.pdf'] }
+        { id: '53-owasp-and-web-homework', title: 'OWASP ואבטחת אפליקציות ווב', short: 'OWASP',
+          desc: 'סטטיסטיקת חולשות ווב, ואתר האימון של OWASP', minutes: 15, sources: ['n4-network-4.pdf'] }
       ]
     },
     {

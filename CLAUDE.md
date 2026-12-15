@@ -33,6 +33,16 @@ boxes were removed). An `ext-box` is only for extra material that is itself in t
 and must carry `data-source` naming where (e.g. `data-source="lecture"`); `tools/check.mjs` refuses
 one without it, and refuses the outside-knowledge phrases listed there.
 
+## Study material only (the owner's order, 2026-12-15)
+
+The site is study material and nothing else (his words: "האתר לא צריך לדבר על מטלות. הוא נטו אתר של
+חומר"). No homework or assignment tasks, no assignment briefs or specs, no submission rules or dates,
+no grading weights of assignments, no "graded, so no solution here" notes, and no homework files in
+`resources`. A lecture slide that ends in a homework task is taught without that task. The banner may
+say what the exam is and what it takes to pass it. Lessons, worked examples, in-class exercises,
+quizzes, practice exams and the glossary are the site. One course is left as it is on his word:
+שיטות בהנדסת תוכנה, whose lessons are built around its team project.
+
 ## Layout
 
 ```

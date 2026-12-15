@@ -211,6 +211,8 @@
     return null;
   }
   if (COURSE) store(KEY + 'total', MODULES.length);
+  // forget marks for chapters the course no longer has, so the home card counts right
+  if (COURSE && Array.isArray(store(PROGRESS_KEY)) && store(PROGRESS_KEY).length !== readDone().length) store(PROGRESS_KEY, readDone());
 
   /* =====================================================================
      SIDEBAR (every course page)
