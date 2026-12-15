@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pandas ו-Series: תוויות, loc ו-iloc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="20-pandas-series">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: מערך שיודע איך קוראים לכל ערך</h2>
+<pre><code>import pandas as pd
+import numpy as np</code></pre>
+    <p>
+      <span dir="ltr">pandas</span> בנויה על <span dir="ltr">NumPy</span>: אותם טיפוסים (<span dir="ltr">dtype</span>) ואותם מערכים מהירים מ<a href="17-numpy-arrays.html">פרקי NumPy</a>, ועוד שני דברים: <strong>תוויות</strong> ו<strong>טבלאות</strong>.
+      ב-Colab היא כבר מותקנת, ואין צורך ב-<span dir="ltr">pip install</span>.
+    </p>
+    <table>
+      <thead><tr><th>המבנה</th><th>מה הוא</th></tr></thead>
+      <tbody>
+        <tr><td><span class="term" data-term="series"><span dir="ltr">Series</span></span></td><td>עמודה אחת של ערכים, ולצדה אינדקס (<span dir="ltr">index</span>): תווית לכל ערך.</td></tr>
+        <tr><td><span class="term" data-term="dataframe"><span dir="ltr">DataFrame</span></span></td><td>טבלה שהעמודות שלה הן <span dir="ltr">Series</span> שחולקות אינדקס אחד. היא הנושא של <a href="21-pandas-dataframe.html">הפרק הבא</a>.</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 2–3</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. מרשימה ל-Series</h2>
+<pre><code>simple_series = pd.Series(list("abcdefg"))
+print(simple_series)
+# 0    a
+# 1    b
+# 2    c
+# ...
+# 6    g</code></pre>
+    <p>
+      כשמדפיסים <span dir="ltr">Series</span> רואים שתי עמודות: האינדקס משמאל, הערכים מימין.
+      אף אחד לא נתן כאן אינדקס, ולכן <span dir="ltr">pandas</span> מספרה את השורות 0, 1, 2 וכן הלאה, כמו מיקומים ברשימה.
+    </p>
+<pre><code>print(simple_series.index)    # RangeIndex(start=0, stop=7, step=1)
+print(simple_series.values)   # ['a' 'b' 'c' 'd' 'e' 'f' 'g']</code></pre>
+    <p><span dir="ltr">.index</span> מחזיק את התוויות, ו-<span dir="ltr">.values</span> מחזיק את הנתונים עצמם כמערך.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 4–6</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. סוגריים עם מפתח אחד, או עם חיתוך</h2>
+<pre><code>simple_series[0]      # 'a'
+simple_series[2:5]
+# 2    c
+# 3    d
+# 4    e</code></pre>
+    <ul>
+      <li><span dir="ltr">[ ]</span> עם מפתח אחד מחזיר <strong>ערך אחד</strong>.</li>
+      <li><span dir="ltr">[ : ]</span> מחזיר <span dir="ltr">Series</span> קטנה יותר: הערכים <strong>וגם התוויות שלהם</strong>.</li>
+      <li>כמו בחיתוך של רשימה, הסוף לא נכלל: <span dir="ltr">[2:5]</span> הם המיקומים 2, 3 ו-4.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 7–9</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. אינדקס לבחירתכם</h2>
+<pre><code>indexed_series = pd.Series(np.linspace(0., 2., 9),
+                           index=list('abcdefghi'))
+# a 0.00   b 0.25   c 0.50   d 0.75   e 1.00
+# f 1.25   g 1.50   h 1.75   i 2.00</code></pre>
+    <p>
+      <span dir="ltr">np.linspace(start, stop, num)</span> נותן <span dir="ltr">num</span> מספרים במרווחים שווים, ושני הקצוות כלולים: כאן 9 מספרים מ-0 עד 2, בקפיצות של 0.25.
+      <span dir="ltr">index=</span> נותן לכל ערך תווית, ועכשיו יש שתי דרכים להצביע על ערך: לפי התווית שלו, או לפי המיקום שלו.
+    </p>
+    <table>
+      <thead><tr><th>הקוד</th><th>התוצאה</th><th>הכלל</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">indexed_series['b']</td><td dir="ltr">0.25</td><td>תווית בסוגריים: הערך שהתווית שלו <span dir="ltr">'b'</span></td></tr>
+        <tr><td dir="ltr">indexed_series['c':'h']</td><td>c עד h, שישה ערכים</td><td>חיתוך לפי תוויות <strong>כולל</strong> את תווית הסוף: <span dir="ltr">'h'</span> בפנים</td></tr>
+        <tr><td dir="ltr">indexed_series[2:7]</td><td>c עד g, חמישה ערכים</td><td>חיתוך לפי מספרים סופר מיקומים, ו<strong>לא כולל</strong> את הסוף, כמו ברשימה</td></tr>
+      </tbody>
+    </table>
+
+    <h3>תרגול</h3>
+    <p>כמה ערכים מחזירה כל שורה, ואילו?</p>
+<pre><code>indexed_series['b':'e']
+indexed_series[1:4]</code></pre>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong><span dir="ltr">['b':'e']</span>:</strong> b, c, d, e. ארבעה ערכים, כי תווית הסוף נכללת.</div>
+        <div class="reveal-step"><strong><span dir="ltr">[1:4]</span>:</strong> b, c, d. שלושה ערכים, כי מיקום הסוף (4, כלומר e) לא נכלל.</div>
+        <div class="reveal-step">אותה התחלה, וההבדל הוא ערך אחד בסוף.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 10–15</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. מספר אחד בסוגריים הוא תווית</h2>
+<pre><code>indexed_series[1]
+# KeyError: 1</code></pre>
+    <p>
+      גרסאות ישנות של <span dir="ltr">pandas</span> ניחשו כאן "מיקום 1", הדפיסו <span dir="ltr">0.25</span> והוסיפו <span dir="ltr">FutureWarning</span>.
+      מאז <span dir="ltr">pandas 3.0</span>, מפתח <strong>אחד</strong> בסוגריים הוא תמיד תווית, ואין תווית 1.
+      מי שרוצה מיקום כותב <span dir="ltr">.iloc[1]</span>, שמוסבר מיד.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 16</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. כשהתוויות הן מספרים</h2>
+<pre><code>indexed_series.index = [i for i in range(0, 18, 2)]</code></pre>
+    <p>עכשיו התוויות הן 0, 2, 4 עד 16, והן כבר לא שוות למיקומים:</p>
+    <table>
+      <thead><tr><th>מיקום</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr></thead>
+      <tbody>
+        <tr><td>תווית</td><td>0</td><td>2</td><td>4</td><td>6</td><td>8</td><td>10</td><td>12</td><td>14</td><td>16</td></tr>
+        <tr><td>ערך</td><td>0.00</td><td>0.25</td><td>0.50</td><td>0.75</td><td>1.00</td><td>1.25</td><td>1.50</td><td>1.75</td><td>2.00</td></tr>
+      </tbody>
+    </table>
+    <table>
+      <thead><tr><th>הקוד</th><th>התוצאה</th><th>למה</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">indexed_series[2]</td><td dir="ltr">0.25</td><td>מוצא את <strong>התווית</strong> 2, ולא את המיקום 2 (שערכו 0.5)</td></tr>
+        <tr><td dir="ltr">indexed_series[2:7]</td><td>התוויות 4 עד 12</td><td>אבל חיתוך הולך לפי <strong>מיקום</strong>: המיקומים 2 עד 6</td></tr>
+        <tr><td dir="ltr">indexed_series[1]</td><td dir="ltr">KeyError: 1</td><td>אין תווית 1</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-warn">
+      <p>אותם סוגריים, שני כללים: מפתח אחד הוא תווית, וחיתוך במספרים הוא מיקום. הבלבול הזה הוא הסיבה ש-<span dir="ltr">loc</span> ו-<span dir="ltr">iloc</span> קיימים.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 17–20</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. loc מול iloc</h2>
+    <table>
+      <thead><tr><th></th><th><span class="term" data-term="loc"><span dir="ltr">.loc[ ]</span></span></th><th><span class="term" data-term="iloc"><span dir="ltr">.iloc[ ]</span></span></th></tr></thead>
+      <tbody>
+        <tr><td>בוחר לפי</td><td><strong>תווית</strong>: השמות שבאינדקס</td><td><strong>מיקום</strong>: 0, 1, 2 וכן הלאה</td></tr>
+        <tr><td>סוף החיתוך</td><td>נכלל</td><td>לא נכלל</td></tr>
+      </tbody>
+    </table>
+    <p>כשאומרים במפורש למה מתכוונים, <span dir="ltr">pandas</span> לא צריכה לנחש. על הסדרה עם התוויות 0, 2 עד 16:</p>
+    <table>
+      <thead><tr><th>הקוד</th><th>התוצאה</th><th>מה קרה</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">indexed_series.loc[2]</td><td dir="ltr">0.25</td><td>הערך שהתווית שלו 2</td></tr>
+        <tr><td dir="ltr">indexed_series.iloc[2]</td><td dir="ltr">0.5</td><td>הערך שבמיקום 2</td></tr>
+        <tr><td dir="ltr">indexed_series.loc[1]</td><td dir="ltr">KeyError: 1</td><td>אין תווית 1, ולכן <span dir="ltr">loc</span> מסרב במקום לנחש</td></tr>
+        <tr><td dir="ltr">indexed_series.loc[2:8]</td><td>התוויות 2, 4, 6, 8</td><td>התוויות 2 עד 8, ו-8 נכללת</td></tr>
+        <tr><td dir="ltr">indexed_series.iloc[2:8]</td><td>התוויות 4 עד 14</td><td>המיקומים 2 עד 7: הסוף, 8, לא נכלל</td></tr>
+      </tbody>
+    </table>
+
+    <h3>תרגול</h3>
+    <p>אילו ערכים מחזירה כל שורה? (זהירות: יש רק 9 איברים.)</p>
+<pre><code>indexed_series.loc[4:10]
+indexed_series.iloc[4:10]</code></pre>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong><span dir="ltr">loc[4:10]</span>:</strong> התוויות 4 עד 10, כולל הסוף: <span dir="ltr">4 → 0.50, 6 → 0.75, 8 → 1.00, 10 → 1.25</span>.</div>
+        <div class="reveal-step"><strong><span dir="ltr">iloc[4:10]</span>:</strong> המיקומים 4 עד 9, אבל המיקום האחרון הוא 8. יוצאים המיקומים 4 עד 8, כלומר התוויות <span dir="ltr">8, 10, 12, 14, 16</span> עם הערכים <span dir="ltr">1.00</span> עד <span dir="ltr">2.00</span>.</div>
+        <div class="reveal-step">חיתוך שעובר את הסוף לא נותן שגיאה, רק פחות ערכים.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 21–29</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. לשנות ערכים עם loc</h2>
+    <p><span dir="ltr">loc</span> בצד שמאל של <span dir="ltr">=</span> כותב לתוך ה-<span dir="ltr">Series</span>. שלוש צורות, כל אחת על התוצאה של הקודמת:</p>
+<pre><code>indexed_series.loc[0] = -1                    # one label, one new value
+indexed_series.loc[2:4] = -2                  # labels 2 and 4 (both included)
+indexed_series.loc[6:12] = [0, 0.25, .75, 1]  # four labels, four values</code></pre>
+    <table>
+      <thead><tr><th>תווית</th><th>0</th><th>2</th><th>4</th><th>6</th><th>8</th><th>10</th><th>12</th><th>14</th><th>16</th></tr></thead>
+      <tbody>
+        <tr><td>לפני</td><td>0.00</td><td>0.25</td><td>0.50</td><td>0.75</td><td>1.00</td><td>1.25</td><td>1.50</td><td>1.75</td><td>2.00</td></tr>
+        <tr><td>אחרי</td><td>-1.00</td><td>-2.00</td><td>-2.00</td><td>0.00</td><td>0.25</td><td>0.75</td><td>1.00</td><td>1.75</td><td>2.00</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>ערך אחד לחיתוך שלם (<span dir="ltr">-2</span>) נכנס לכל התוויות שבחיתוך.</li>
+      <li>רשימה של ערכים נכנסת לפי הסדר: ארבע תוויות (6, 8, 10, 12), ארבעה ערכים.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 30–33</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. Series ממילון, הוספה, הדבקה ומיון</h2>
+<pre><code>ascii_series = pd.Series({'a': 97, 'b': 98, 'c': 99, 'd': 100,
+                          'A': 65, 'B': 66, 'C': 67, 'D': 68})</code></pre>
+    <p>המפתחות של המילון הופכים לאינדקס, <strong>בסדר שבו נכתבו</strong>: a, b, c, d ואחריהם A, B, C, D.</p>
+<pre><code>ascii_series.loc['E'] = 69
+ascii_series.loc['e'] = 101          # a NEW label adds a row at the end
+
+expanded_series = pd.Series({'f': 102, 'g': 103, 'h': 104, 'i': 105,
+                             'F': 70, 'G': 71, 'H': 72, 'I': 73})
+ascii_series = pd.concat([ascii_series, expanded_series])</code></pre>
+    <ul>
+      <li><span dir="ltr">loc</span> עם תווית <strong>חדשה</strong> מוסיף שורה בסוף.</li>
+      <li><span dir="ltr">pd.concat</span> מדביק את ה-<span dir="ltr">Series</span> השנייה מתחת לראשונה. הסדר עכשיו: a b c d A B C D E e f g h i F G H I.</li>
+    </ul>
+
+    <h3>תרגול</h3>
+    <p>מבקשים את <span dir="ltr">'a'</span> עד <span dir="ltr">'f'</span>. כמה שורות חוזרות?</p>
+<pre><code>ascii_series.loc['a':'f']</code></pre>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>11 שורות.</strong> חיתוך לפי תוויות לוקח את כל מה שיושב בין <span dir="ltr">'a'</span> ל-<span dir="ltr">'f'</span> <strong>בסדר הנוכחי</strong> של האינדקס, לא לפי סדר האלפבית.</div>
+        <div class="reveal-step">בסדר הנוכחי יושבים ביניהם a, b, c, d ואחריהם A, B, C, D, E, e, ובסוף f.</div>
+      </div>
+    </div>
+
+<pre><code>ascii_series.sort_index(inplace=True)
+ascii_series.loc['a':'f']      # now 6 rows: a b c d e f</code></pre>
+    <p>
+      אחרי המיון האותיות הגדולות באות קודם (<span dir="ltr">A=65 &lt; a=97</span>): A עד I, ואחריהן a עד i. עכשיו <span dir="ltr">a</span> עד <span dir="ltr">f</span> הן 6 שורות.
+    </p>
+    <aside class="callout callout-note">
+      <p><span dir="ltr">inplace=True</span> משנה את <span dir="ltr">ascii_series</span> עצמה. בלעדיו מקבלים עותק ממוין, והמקור נשאר כמו שהיה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 34–39</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">ל-<span dir="ltr">s = pd.Series([10, 20, 30, 40], index=['w', 'x', 'y', 'z'])</span>. מה מחזיר <span dir="ltr">s['x':'z']</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה היה נכון בחיתוך לפי מיקום, שלא כולל את הסוף. בחיתוך לפי תוויות התווית 'z' נכללת.">x ו-y: הערכים 20 ו-30</button></li>
+        <li><button data-correct="true" data-feedback="נכון. חיתוך לפי תוויות כולל את תווית הסוף, כמו ['c':'h'] שכלל את 'h'.">x, y ו-z: הערכים 20, 30 ו-40</button></li>
+        <li><button data-feedback="חיתוך עם תוויות מותר בסוגריים רגילים, כמו indexed_series['c':'h'] בפרק.">KeyError, כי בחיתוך צריך מספרים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לאותה <span dir="ltr">s</span>, מה מחזיר <span dir="ltr">s.iloc[1:3]</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. iloc סופר מיקומים, והסוף לא נכלל: מיקומים 1 ו-2, שהם x ו-y.">x ו-y: הערכים 20 ו-30</button></li>
+        <li><button data-feedback="ב-iloc הסוף לא נכלל, כמו ברשימה. מיקום 3 (z) נשאר בחוץ.">x, y ו-z: הערכים 20, 30 ו-40</button></li>
+        <li><button data-feedback="iloc לא מסתכל על הערכים 10, 20, 30: הוא סופר מיקומים מ-0.">הערכים שבין 1 ל-3, כלומר אף אחד</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ל-<span dir="ltr">t = pd.Series([5, 6, 7], index=[10, 20, 30])</span>, ב-<span dir="ltr">pandas 3.0</span>. מה נותן <span dir="ltr">t[0]</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה היה המיקום 0. אבל מספר אחד בסוגריים הוא תמיד תווית, וגרסאות חדשות לא מנחשות מיקום.">5</button></li>
+        <li><button data-correct="true" data-feedback="נכון. מפתח אחד בסוגריים הוא תווית, ואין תווית 0. למיקום כותבים t.iloc[0].">KeyError: 0</button></li>
+        <li><button data-feedback="אין כאן שום תווית 0, ולכן אין ערך להחזיר. כך גם indexed_series[1] נכשל בפרק.">NaN</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לאותה <span dir="ltr">t</span>, מה נותן <span dir="ltr">t[0:2]</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. חיתוך במספרים בסוגריים רגילים הולך לפי מיקום, כמו indexed_series[2:7] שנתן את התוויות 4 עד 12. מיקומים 0 ו-1 הם התוויות 10 ו-20.">התוויות 10 ו-20: הערכים 5 ו-6</button></li>
+        <li><button data-feedback="חיתוך במספרים לא מחפש תוויות 0 עד 2: בסוגריים רגילים הוא סופר מיקומים. זה בדיוק הבלבול שבגללו יש loc ו-iloc.">שום שורה, כי אין תוויות בין 0 ל-2</button></li>
+        <li><button data-feedback="מפתח אחד הוא תווית, אבל חיתוך הוא מיקום. לכן אין כאן שגיאה.">KeyError: 0</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ל-<span dir="ltr">u = pd.Series([1, 2, 3], index=[0, 2, 4])</span> מריצים <span dir="ltr">u.loc[0:2] = 9</span>. מה יש ב-<span dir="ltr">u</span> אחרי זה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="loc עובד לפי תוויות, והסוף נכלל: התוויות 0 ו-2 משתנות, ותווית 4 לא.">9, 9, 9</button></li>
+        <li><button data-correct="true" data-feedback="נכון. התוויות 0 עד 2, כולל 2, הן שתי השורות הראשונות, ושתיהן מקבלות 9. כמו loc[2:4] = -2 בפרק.">9, 9, 3</button></li>
+        <li><button data-feedback="זה מה שהיה קורה אם הסוף לא נכלל, כמו ב-iloc. ב-loc תווית הסוף בפנים.">9, 2, 3</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ל-<span dir="ltr">v = pd.Series({'b': 2, 'a': 1, 'c': 3})</span>, בלי מיון. מה מחזיר <span dir="ltr">v.loc['a':'c']</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="loc לא ממיין לפני החיתוך. הוא הולך לפי הסדר שבו המפתחות נכתבו במילון.">a, b ו-c</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הסדר הנוכחי הוא b, a, c. מ-'a' עד 'c' בסדר הזה יש רק a ו-c, כמו ש-['a':'f'] בפרק אסף את כל מה שישב ביניהם.">a ו-c</button></li>
+        <li><button data-feedback="'b' יושבת לפני 'a' בסדר הנוכחי, ולכן היא מחוץ לחיתוך.">b ו-a</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מישהו כותב <span dir="ltr">ascii_series.sort_index()</span> בשורה לבד, ובשורה הבאה <span dir="ltr">ascii_series.loc['a':'f']</span>. כמה שורות יחזרו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="בלי inplace=True המיון מחזיר עותק ממוין, והעותק לא נשמר בשום משתנה. ascii_series לא השתנתה.">6, כי הסדרה ממוינת</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בלי inplace=True מתקבל עותק ממוין שאף אחד לא שמר, והסדרה עצמה נשארה בסדר הישן. לכן החיתוך חוזר כמו לפני המיון.">11, כמו לפני המיון</button></li>
+        <li><button data-feedback="sort_index בלי inplace=True לא נכשל: הוא מחזיר עותק. הבעיה היא שהעותק לא נשמר.">שגיאה, כי חייבים inplace</button></li>
+      </ul>
+    </div>
+
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

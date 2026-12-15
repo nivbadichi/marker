@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מתאם, one-hot ותכונה חדשה: הסיפון</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="24-pandas-corr-one-hot">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: מה הולך יחד עם ההישרדות?</h2>
+    <p>
+      טבלאות הציר של <a href="23-pandas-pivot-titanic.html">הפרק הקודם</a> השוו קבוצות. <span class="term" data-term="correlation">מתאם</span> נותן מספר אחד, מ-1- עד 1, לכל זוג עמודות: כמה הן זזות יחד.
+      הבעיה: מתאם צריך מספרים, וחלק מהעמודות של הטיטניק הן טקסט. הפרק הופך טקסט למספרים, ובסוף בונה ממספר התא תכונה חדשה.
+    </p>
+<pre><code>titanic.corr()
+# ValueError: could not convert string to float: 'male'</code></pre>
+    <p><span dir="ltr">corr()</span> צריך מספרים, ובעמודה <span dir="ltr">Sex</span> יש טקסט.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 115</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. רק העמודות המספריות</h2>
+<pre><code>numeric_data = titanic.select_dtypes(include=['number'])
+corr = numeric_data.corr()</code></pre>
+    <table>
+      <thead><tr><th></th><th dir="ltr">Survived</th><th dir="ltr">Pclass</th><th dir="ltr">Age</th><th dir="ltr">SibSp</th><th dir="ltr">Parch</th><th dir="ltr">Fare</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">Survived</td><td>1.00</td><td>-0.34</td><td>-0.08</td><td>-0.04</td><td>0.08</td><td>0.26</td></tr>
+        <tr><td dir="ltr">Pclass</td><td>-0.34</td><td>1.00</td><td>-0.37</td><td>0.08</td><td>0.02</td><td>-0.55</td></tr>
+        <tr><td dir="ltr">Age</td><td>-0.08</td><td>-0.37</td><td>1.00</td><td>-0.31</td><td>-0.19</td><td>0.10</td></tr>
+        <tr><td dir="ltr">SibSp</td><td>-0.04</td><td>0.08</td><td>-0.31</td><td>1.00</td><td>0.41</td><td>0.16</td></tr>
+        <tr><td dir="ltr">Parch</td><td>0.08</td><td>0.02</td><td>-0.19</td><td>0.41</td><td>1.00</td><td>0.22</td></tr>
+        <tr><td dir="ltr">Fare</td><td>0.26</td><td>-0.55</td><td>0.10</td><td>0.16</td><td>0.22</td><td>1.00</td></tr>
+      </tbody>
+    </table>
+    <p>
+      <span dir="ltr">select_dtypes</span> משאיר רק את העמודות המספריות, ואז <span dir="ltr">corr</span> עובד. בשורה של <span dir="ltr">Survived</span>, הקשר החזק ביותר הוא <span dir="ltr">Pclass</span>, <span dir="ltr">-0.34</span>.
+      את <span dir="ltr">Sex</span> הטבלה לא רואה בכלל, אף שטבלאות הציר הראו שהיא חשובה מאוד.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 116</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. one-hot: עמודה לכל קטגוריה</h2>
+<pre><code>pd.get_dummies(titanic['Sex'])
+#              female   male
+# PassengerId
+# 1             False   True
+# 2              True  False
+# 3              True  False</code></pre>
+    <ul>
+      <li><span class="term" data-term="one-hot"><span dir="ltr">One-hot</span></span>: עמודה אחת לכל קטגוריה. כל שורה מקבלת <span dir="ltr">True</span> בקטגוריה שלה, ו-<span dir="ltr">False</span> בכל השאר.</li>
+      <li>למה? מודלים צריכים מספרים. <span dir="ltr">corr()</span> סופר עכשיו <span dir="ltr">True</span> כ-1 ו-<span dir="ltr">False</span> כ-0.</li>
+      <li>גרסאות חדשות של <span dir="ltr">pandas</span> מראות <span dir="ltr">True/False</span>; ישנות מראות <span dir="ltr">1/0</span>.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 117–118</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. מה הולך יחד עם ההישרדות?</h2>
+<pre><code>titanic_oh = pd.concat([titanic, pd.get_dummies(titanic['Sex']),
+                        pd.get_dummies(titanic['Embarked'])], axis=1)
+titanic_oh.select_dtypes(include=['number', 'bool']).corr()['Survived']</code></pre>
+    <table>
+      <thead><tr><th>עמודה</th><th>מתאם עם Survived</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">Pclass</td><td dir="ltr">-0.34</td></tr>
+        <tr><td dir="ltr">Age</td><td dir="ltr">-0.08</td></tr>
+        <tr><td dir="ltr">SibSp</td><td dir="ltr">-0.04</td></tr>
+        <tr><td dir="ltr">Parch</td><td dir="ltr">0.08</td></tr>
+        <tr><td dir="ltr">Fare</td><td dir="ltr">0.26</td></tr>
+        <tr><td dir="ltr">female</td><td dir="ltr">0.54</td></tr>
+        <tr><td dir="ltr">male</td><td dir="ltr">-0.54</td></tr>
+        <tr><td dir="ltr">C</td><td dir="ltr">0.17</td></tr>
+        <tr><td dir="ltr">Q</td><td dir="ltr">0.00</td></tr>
+        <tr><td dir="ltr">S</td><td dir="ltr">-0.16</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><span dir="ltr">concat</span> עם <span dir="ltr">axis=1</span> מוסיף <strong>עמודות</strong> (בלי <span dir="ltr">axis=1</span> הוא מדביק שורות מתחת, כמו ב-<a href="20-pandas-series.html">פרק 20</a>).</li>
+      <li><span dir="ltr">include=['number', 'bool']</span> משאיר גם את עמודות ה-<span dir="ltr">True/False</span> החדשות.</li>
+      <li>להיות אישה הוא האות החזק ביותר עד עכשיו: <span dir="ltr">0.54</span>.</li>
+    </ul>
+
+    <h3>תרגול</h3>
+    <p><span dir="ltr">female</span> הוא <span dir="ltr">+0.54</span>, ו-<span dir="ltr">male</span> הוא בדיוק <span dir="ltr">-0.54</span>. למה תמונת מראה מושלמת?</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>כל נוסע הוא אחד מהשניים</strong>, ולכן <span dir="ltr">male</span> הוא בדיוק "לא <span dir="ltr">female</span>".</div>
+        <div class="reveal-step">שתי העמודות מחזיקות את אותו מידע: מספיק לשמור אחת מהן.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 119–121</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. תכונה חדשה: הסיפון</h2>
+    <p>ב-<span dir="ltr">Cabin</span> יש טקסט כמו <span dir="ltr">C85</span>, ולרוב הנוסעים הוא חסר. ארבעה צעדים הופכים אותו לתכונה שאפשר לחשב איתה:</p>
+<pre><code>titanic_oh['Cabin']                              # 1 NaN, 2 C85, 3 NaN, 4 C123 ...
+titanic_oh['Cabin'].dropna()                     # 2 C85, 4 C123, 7 E46, 11 G6 ...
+titanic_oh['Cabin'].dropna().str[0]              # 2 C, 4 C, 7 E, 11 G ...
+np.unique(titanic_oh['Cabin'].dropna().str[0])   # ['A' 'B' 'C' 'D' 'E' 'F' 'G' 'T']</code></pre>
+    <ul>
+      <li><span dir="ltr">dropna()</span> מוריד את השורות החסרות.</li>
+      <li><span dir="ltr">.str[0]</span> לוקח את התו הראשון של כל ערך: אות הסיפון.</li>
+      <li><span dir="ltr">np.unique</span> מראה שיש שמונה סיפונים. עכשיו אפשר לקודד את הסיפון ב-one-hot, כמו את <span dir="ltr">Sex</span>.</li>
+    </ul>
+<pre><code>titanic_oh['Deck'] = titanic_oh['Cabin'].dropna().str[0]
+titanic_oh = pd.concat([titanic_oh,
+                        pd.get_dummies(titanic_oh['Deck'], prefix='D')], axis=1)</code></pre>
+    <table>
+      <thead><tr><th>עמודה</th><th dir="ltr">D_A</th><th dir="ltr">D_B</th><th dir="ltr">D_C</th><th dir="ltr">D_D</th><th dir="ltr">D_E</th><th dir="ltr">D_F</th><th dir="ltr">D_G</th><th dir="ltr">D_T</th></tr></thead>
+      <tbody>
+        <tr><td>מתאם עם <span dir="ltr">Survived</span></td><td>0.02</td><td>0.18</td><td>0.11</td><td>0.15</td><td>0.15</td><td>0.06</td><td>0.02</td><td>-0.03</td></tr>
+      </tbody>
+    </table>
+    <p><span dir="ltr">prefix='D'</span> נותן לעמודות את השמות <span dir="ltr">D_A</span>, <span dir="ltr">D_B</span> וכן הלאה. סיפון B הוא הגבוה ביותר: <span dir="ltr">0.18</span>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 122–126</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. המילים של ההרצאה</h2>
+    <table>
+      <thead><tr><th>המילה</th><th>במשפט</th></tr></thead>
+      <tbody>
+        <tr><td><span class="term" data-term="series"><span dir="ltr">Series</span></span></td><td>ערכים ואינדקס</td></tr>
+        <tr><td><span class="term" data-term="dataframe"><span dir="ltr">DataFrame</span></span></td><td>עמודות שחולקות אינדקס</td></tr>
+        <tr><td><span class="term" data-term="loc"><span dir="ltr">loc</span></span></td><td>בחירה לפי תווית</td></tr>
+        <tr><td><span class="term" data-term="iloc"><span dir="ltr">iloc</span></span></td><td>בחירה לפי מיקום</td></tr>
+        <tr><td><span class="term" data-term="groupby"><span dir="ltr">groupby</span></span></td><td>פיצול, הפעלה, חיבור</td></tr>
+        <tr><td><span class="term" data-term="resample"><span dir="ltr">resample</span></span></td><td>קיבוץ לפי תקופת זמן</td></tr>
+        <tr><td><span class="term" data-term="pivot-table"><span dir="ltr">pivot_table</span></span></td><td>סיכום של שורות מול עמודות</td></tr>
+        <tr><td><span class="term" data-term="one-hot"><span dir="ltr">one-hot</span></span></td><td>עמודה לכל קטגוריה</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 127</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">נוסע עלה בנמל <span dir="ltr">Q</span>. איך תיראה השורה שלו ב-<span dir="ltr">pd.get_dummies(titanic['Embarked'])</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. עמודה לכל נמל, ו-True רק בעמודה של הנמל שלו.">C False, Q True, S False</button></li>
+        <li><button data-feedback="one-hot לא נותן מספר סידורי לקטגוריה: הוא פותח עמודה נפרדת לכל אחת.">עמודה אחת עם הערך 2</button></li>
+        <li><button data-feedback="רק בעמודה של הקטגוריה של השורה יש True. בכל השאר False.">C True, Q True, S True</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">המתאם של <span dir="ltr">Pclass</span> עם <span dir="ltr">Survived</span> הוא <span dir="ltr">-0.34</span>. מה הוא אומר?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="מספר מחלקה גבוה יותר הוא מחלקה 3, לא 1. הסימן השלילי אומר שכשהמספר עולה, ההישרדות יורדת.">כמה שמספר המחלקה גבוה יותר, שורדים יותר</button></li>
+        <li><button data-correct="true" data-feedback="נכון. סימן שלילי: כש-Pclass עולה (לכיוון מחלקה 3), Survived נוטה לרדת. כך גם בטבלת הציר: 0.630, 0.473, 0.242.">כמה שמספר המחלקה גבוה יותר (מחלקה זולה יותר), שורדים פחות</button></li>
+        <li><button data-feedback="-0.34 רחוק מ-0. בשורה של Survived הוא הקשר החזק ביותר בין העמודות המספריות.">אין שום קשר בין מחלקה להישרדות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">המתאם בין <span dir="ltr">Pclass</span> ל-<span dir="ltr">Fare</span> הוא <span dir="ltr">-0.55</span>. מה ההסבר המתאים לנתונים?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. כשמספר המחלקה עולה, המחיר יורד. גם טבלת aggfunc הראתה את זה: 106.13 לנשים במחלקה 1 מול 16.12 במחלקה 3.">ככל שמספר המחלקה עולה, המחיר נוטה לרדת</button></li>
+        <li><button data-feedback="מתאם שלילי אומר שהם זזים בכיוונים הפוכים, לא באותו כיוון.">מחלקה 3 שילמה הכי הרבה</button></li>
+        <li><button data-feedback="-0.55 הוא קשר חזק יחסית, החזק ביותר בטבלה מחוץ לאלכסון.">שני הנתונים כמעט לא קשורים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">למה <span dir="ltr">titanic.corr()</span> נכשל, אבל <span dir="ltr">titanic.select_dtypes(include=['number']).corr()</span> עובד?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. corr צריך מספרים, ועמודה כמו Sex מחזיקה 'male'. select_dtypes משאיר רק את העמודות המספריות.">כי השני מסיר את עמודות הטקסט, כמו Sex</button></li>
+        <li><button data-feedback="select_dtypes לא ממיר טקסט למספרים: הוא פשוט משאיר בחוץ את מה שלא מספרי. בשביל להמיר צריך get_dummies.">כי השני ממיר את הטקסט למספרים</button></li>
+        <li><button data-feedback="גם השני משתמש בכל השורות. ההבדל הוא בעמודות.">כי השני משתמש בפחות שורות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה נותן <span dir="ltr">.str[0]</span> על הערך <span dir="ltr">'E46'</span>, ואיך תיקרא העמודה שלו אחרי <span dir="ltr">get_dummies(..., prefix='D')</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="str[0] לוקח תו אחד, הראשון, לא את המספר.">46, בעמודה D_46</button></li>
+        <li><button data-correct="true" data-feedback="נכון. התו הראשון הוא אות הסיפון, E, ו-prefix='D' מצמיד אליו D_.">E, בעמודה D_E</button></li>
+        <li><button data-feedback="prefix מצמיד את התחילית לשם של כל קטגוריה, כך שלכל סיפון יש עמודה משלו.">E, בעמודה D</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ב-<span dir="ltr">titanic_oh</span> נשארו גם <span dir="ltr">female</span> וגם <span dir="ltr">male</span>. מה מאבדים אם מורידים את <span dir="ltr">male</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההישרדות של הגברים לא נעלמת: כל שורה עם female = False היא גבר.">את כל המידע על הגברים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. male הוא בדיוק 'לא female', ולכן שתי העמודות נושאות אותו מידע. בגלל זה המתאמים שלהן היו 0.54 ומינוס 0.54.">כלום: male הוא בדיוק ההפך של female</button></li>
+        <li><button data-feedback="0.54 נשאר אותו מספר בעמודה female. ההורדה של male לא משנה את החישוב שלה.">את המתאם החזק של 0.54</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">למה צריך <span dir="ltr">include=['number', 'bool']</span> אחרי ה-<span dir="ltr">concat</span>, ולא רק <span dir="ltr">'number'</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. בגרסאות החדשות get_dummies מחזיר True/False, ולכן העמודות female, male, C, Q ו-S הן bool. בלי 'bool' הן היו נשארות בחוץ.">כי עמודות ה-one-hot החדשות הן True/False</button></li>
+        <li><button data-feedback="Survived היא עמודה של 0 ו-1, כלומר מספרית. 'number' כבר תופס אותה.">כי Survived היא bool</button></li>
+        <li><button data-feedback="'bool' לא מכניס טקסט. Sex ו-Embarked המקוריות נשארות בחוץ, וזה בסדר: המידע שלהן כבר בעמודות ה-one-hot.">כדי להכניס גם את Sex המקורית</button></li>
+      </ul>
+    </div>
+
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

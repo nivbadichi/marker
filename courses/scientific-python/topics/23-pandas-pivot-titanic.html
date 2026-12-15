@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>טבלאות ציר: מי שרד בטיטניק</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="23-pandas-pivot-titanic">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: טבלה שעונה על שאלה</h2>
+    <p>
+      השאלה של הפרק: <strong>מי שרד בטיטניק?</strong> כלי אחד, <span dir="ltr">groupby</span>, כבר נותן ממוצע לכל קבוצה.
+      <span class="term" data-term="pivot-table"><span dir="ltr">pivot_table</span></span> נותנת את אותה תשובה כטבלה דו-ממדית בצעד אחד: קבוצה אחת בשורות, קבוצה אחרת בעמודות, וסיכום בכל תא.
+    </p>
+<pre><code>titanic = pd.read_csv(gdrive_path + 'titanic.csv', index_col='PassengerId')
+titanic.drop(['Name', 'Ticket'], axis=1, inplace=True)
+titanic.head()</code></pre>
+    <p>891 נוסעים, ואחרי ההורדה של השם ומספר הכרטיס נשארות העמודות האלה:</p>
+    <table>
+      <thead><tr><th>עמודה</th><th>מה יש בה</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">Survived</td><td>1 אם הנוסע שרד, 0 אם לא</td></tr>
+        <tr><td dir="ltr">Pclass</td><td>מחלקת הכרטיס, 1 עד 3</td></tr>
+        <tr><td dir="ltr">Sex</td><td><span dir="ltr">male</span> או <span dir="ltr">female</span>, כטקסט</td></tr>
+        <tr><td dir="ltr">Age</td><td>גיל</td></tr>
+        <tr><td dir="ltr">SibSp</td><td>אחים ובני זוג על הספינה</td></tr>
+        <tr><td dir="ltr">Parch</td><td>הורים וילדים על הספינה</td></tr>
+        <tr><td dir="ltr">Fare</td><td>המחיר ששולם</td></tr>
+        <tr><td dir="ltr">Cabin</td><td>מספר התא, כמו <span dir="ltr">C85</span></td></tr>
+        <tr><td dir="ltr">Embarked</td><td>נמל העלייה: <span dir="ltr">C</span>, <span dir="ltr">Q</span> או <span dir="ltr">S</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 101–102</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. הישרדות לפי מין</h2>
+<pre><code>titanic.groupby('Sex')[['Survived']].mean()
+#         Survived
+# Sex
+# female  0.742038
+# male    0.188908</code></pre>
+    <aside class="callout callout-key">
+      <p>הממוצע של עמודה של 0 ו-1 הוא <strong>החלק של ה-1</strong>: <span dir="ltr">0.742</span> אומר ש-74% מהנשים שרדו. <span dir="ltr">groupby</span> אחד כבר מספר סיפור.</p>
+    </aside>
+<pre><code>titanic.groupby(['Sex', 'Pclass'])['Survived'].aggregate('mean')
+# Sex     Pclass
+# female  1         0.968085
+#         2         0.921053
+#         3         0.500000
+# male    1         0.368852
+#         2         0.157407
+#         3         0.135447</code></pre>
+    <p>מוסיפים את המחלקה כמפתח שני: 6 קבוצות, ערך אחד לכל אחת, ברשימה ארוכה.</p>
+<pre><code>titanic.groupby(['Sex', 'Pclass'])['Survived'].aggregate('mean').unstack()
+# Pclass         1         2         3
+# Sex
+# female  0.968085  0.921053  0.500000
+# male    0.368852  0.157407  0.135447</code></pre>
+    <p><span dir="ltr">unstack</span> הופך את הרמה הפנימית, <span dir="ltr">Pclass</span>, לעמודות. קל יותר לקרוא, אבל השורה ארוכה.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 103–105</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. pivot_table עושה את זה בצעד אחד</h2>
+<pre><code>titanic.pivot_table('Survived', index='Sex', columns='Pclass')</code></pre>
+    <table>
+      <thead><tr><th>הארגומנט</th><th>מה הוא קובע</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">'Survived'</td><td>הערכים שמסכמים</td></tr>
+        <tr><td dir="ltr">index='Sex'</td><td>השורות</td></tr>
+        <tr><td dir="ltr">columns='Pclass'</td><td>העמודות</td></tr>
+      </tbody>
+    </table>
+    <p>ברירת המחדל של הסיכום היא <strong>ממוצע</strong>, והתוצאה היא אותה טבלה כמו <span dir="ltr">groupby</span> ואחריו <span dir="ltr">unstack</span>.</p>
+<pre><code>titanic.pivot_table('Survived', index='Sex', columns='Pclass', margins=True)</code></pre>
+    <table>
+      <thead><tr><th dir="ltr">Pclass</th><th>1</th><th>2</th><th>3</th><th dir="ltr">All</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">female</td><td>0.968</td><td>0.921</td><td>0.500</td><td>0.742</td></tr>
+        <tr><td dir="ltr">male</td><td>0.369</td><td>0.157</td><td>0.135</td><td>0.189</td></tr>
+        <tr><td dir="ltr">All</td><td>0.630</td><td>0.473</td><td>0.242</td><td>0.384</td></tr>
+      </tbody>
+    </table>
+    <p><span dir="ltr">margins=True</span> מוסיף שורה ועמודה בשם <span dir="ltr">All</span>: הסיכום לאורך כל כיוון.</p>
+
+    <h3>תרגול</h3>
+    <p>לאיזו קבוצה היה שיעור ההישרדות הנמוך ביותר, ולאיזו הגבוה ביותר?</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>הנמוך ביותר:</strong> גברים במחלקה 3, 13.5%.</div>
+        <div class="reveal-step"><strong>הגבוה ביותר:</strong> נשים במחלקה 1, 96.8%.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 106–109</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. pd.cut: מספרים לתוך תאים</h2>
+<pre><code>age = pd.cut(titanic['Age'], [0, 18, 80])</code></pre>
+    <ul>
+      <li><span dir="ltr">cut</span> שם כל מספר בתוך <span class="term" data-term="bins">תא</span>. <span dir="ltr">(0, 18]</span> פירושו יותר מ-0, עד 18 <strong>כולל</strong>. התא השני הוא <span dir="ltr">(18, 80]</span>.</li>
+      <li>ל-177 נוסעים חסר גיל (<span dir="ltr">NaN</span>): הם לא נכנסים לשום תא, ולכן לא מופיעים בטבלה.</li>
+    </ul>
+<pre><code>titanic.pivot_table('Survived', ['Sex', age], 'Pclass')</code></pre>
+    <table>
+      <thead><tr><th dir="ltr">Sex</th><th dir="ltr">Age</th><th>1</th><th>2</th><th>3</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">female</td><td dir="ltr">(0, 18]</td><td>0.909</td><td>1.000</td><td>0.512</td></tr>
+        <tr><td dir="ltr"></td><td dir="ltr">(18, 80]</td><td>0.973</td><td>0.900</td><td>0.424</td></tr>
+        <tr><td dir="ltr">male</td><td dir="ltr">(0, 18]</td><td>0.800</td><td>0.600</td><td>0.216</td></tr>
+        <tr><td dir="ltr"></td><td dir="ltr">(18, 80]</td><td>0.375</td><td>0.071</td><td>0.134</td></tr>
+      </tbody>
+    </table>
+    <p>
+      רשימה של מפתחות לשורות יוצרת <span class="term" data-term="multiindex"><span dir="ltr">MultiIndex</span></span>: מין, ואחריו תא הגיל.
+      בנים במחלקות 1 ו-2 הצליחו הרבה יותר מגברים.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 110–111</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. pd.qcut: תאים בגודל שווה</h2>
+<pre><code>fare = pd.qcut(titanic['Fare'], 2)
+# (-0.001, 14.454]     447
+# (14.454, 512.329]    444</code></pre>
+    <p>
+      <span dir="ltr">qcut</span> בוחר את הגבולות כך שבכל תא יהיה <strong>אותו מספר שורות</strong>. עם 2 תאים, הגבול הוא חציון המחיר.
+      ב-<span dir="ltr">cut</span> הגבולות נבחרים ביד, ומספר השורות בכל תא יוצא מה שיוצא.
+    </p>
+<pre><code>titanic.pivot_table('Survived', ['Sex', age], [fare, 'Pclass'])</code></pre>
+    <table>
+      <thead>
+        <tr><th></th><th></th><th colspan="3" dir="ltr">(-0.001, 14.454]</th><th colspan="3" dir="ltr">(14.454, 512.329]</th></tr>
+        <tr><th dir="ltr">Sex</th><th dir="ltr">Age</th><th>1</th><th>2</th><th>3</th><th>1</th><th>2</th><th>3</th></tr>
+      </thead>
+      <tbody>
+        <tr><td dir="ltr">female</td><td dir="ltr">(0, 18]</td><td dir="ltr">NaN</td><td>1.000</td><td>0.714</td><td>0.909</td><td>1.000</td><td>0.318</td></tr>
+        <tr><td></td><td dir="ltr">(18, 80]</td><td dir="ltr">NaN</td><td>0.880</td><td>0.444</td><td>0.973</td><td>0.914</td><td>0.391</td></tr>
+        <tr><td dir="ltr">male</td><td dir="ltr">(0, 18]</td><td dir="ltr">NaN</td><td>0.000</td><td>0.261</td><td>0.800</td><td>0.818</td><td>0.179</td></tr>
+        <tr><td></td><td dir="ltr">(18, 80]</td><td>0.0</td><td>0.098</td><td>0.125</td><td>0.391</td><td>0.030</td><td>0.192</td></tr>
+      </tbody>
+    </table>
+    <p>
+      גם רשימה של מפתחות לעמודות עובדת, ויוצאות שתי רמות של כותרות: המחיר, ובתוכו המחלקה.
+      <span dir="ltr">NaN</span> אומר שבקבוצה הזו אף אחד במחלקה 1 לא שילם פחות מ-14.45: אין אף נוסע, ולכן אין ממוצע.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 112–113</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. סיכום אחר לכל עמודה</h2>
+<pre><code>titanic.pivot_table(index='Sex', columns='Pclass',
+                    aggfunc={'Survived': 'sum', 'Fare': 'mean'})</code></pre>
+    <table>
+      <thead>
+        <tr><th></th><th colspan="3" dir="ltr">Fare</th><th colspan="3" dir="ltr">Survived</th></tr>
+        <tr><th dir="ltr">Pclass</th><th>1</th><th>2</th><th>3</th><th>1</th><th>2</th><th>3</th></tr>
+      </thead>
+      <tbody>
+        <tr><td dir="ltr">female</td><td>106.13</td><td>21.97</td><td>16.12</td><td>91</td><td>70</td><td>72</td></tr>
+        <tr><td dir="ltr">male</td><td>67.23</td><td>19.74</td><td>12.66</td><td>45</td><td>17</td><td>47</td></tr>
+      </tbody>
+    </table>
+    <p>
+      <span dir="ltr">aggfunc</span> מקבל מילון: שם עמודה, ואיזה סיכום להריץ עליה. <span dir="ltr">Survived</span> מסוכמת (כמה שרדו), ו-<span dir="ltr">Fare</span> ממוצעת.
+      את <span dir="ltr">'sum'</span> כותבים כמחרוזת.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 114</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">בקבוצה של חמישה נוסעים, <span dir="ltr">Survived</span> הוא <span dir="ltr">1, 0, 0, 1, 1</span>. מה הממוצע, ומה הוא אומר?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. 3 / 5 = 0.6. הממוצע של עמודת 0 ו-1 הוא החלק של ה-1, כלומר 60% שרדו.">0.6: שלושה מתוך חמישה שרדו</button></li>
+        <li><button data-feedback="זה הסכום, מספר השורדים. הממוצע מחלק אותו במספר הנוסעים.">3: שלושה שרדו</button></li>
+        <li><button data-feedback="עמודה של 0 ו-1 היא מספרית רגילה, ויש לה ממוצע עם משמעות: החלק של ה-1.">אין לזה משמעות, כי 0 ו-1 הם קטגוריות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בשורת <span dir="ltr">female</span>, הממוצע של שלוש המחלקות (0.968, 0.921, 0.500) הוא בערך 0.796, אבל בעמודת <span dir="ltr">All</span> כתוב 0.742. למה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="אין כאן שגיאה. All לא מחשב ממוצע של שלושת התאים.">margins מחשב לא נכון</button></li>
+        <li><button data-correct="true" data-feedback="נכון. All הוא הממוצע על כל הנשים יחד, כמו groupby('Sex') שנתן 0.742. במחלקה 3, שבה רק חצי שרדו, יש הרבה נשים, והן מושכות את הממוצע למטה.">All הוא ממוצע על כל הנשים, ובכל מחלקה מספר נשים אחר</button></li>
+        <li><button data-feedback="0.742 הוא בדיוק מה ש-groupby('Sex') נתן לנשים, כולל כולן. הוא לא מתעלם מאף מחלקה.">All מתעלם מהמחלקה הראשונה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">נוסע בן 18 בדיוק. לאיזה תא של <span dir="ltr">pd.cut(titanic['Age'], [0, 18, 80])</span> הוא נכנס?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. ] בצד ימין אומר שהגבול כלול: (0, 18] הוא יותר מ-0, עד 18 כולל.">(0, 18]</button></li>
+        <li><button data-feedback="( בצד שמאל אומר שהגבול לא כלול: (18, 80] מתחיל ביותר מ-18.">(18, 80]</button></li>
+        <li><button data-feedback="רק גיל חסר (NaN) נשאר בחוץ. 18 נמצא בגבול, והוא שייך לתא שבו הגבול כלול.">לשום תא, כי הוא בדיוק על הגבול</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">רוצים לחלק את הנוסעים לארבע קבוצות מחיר, עם אותו מספר נוסעים בכל אחת. מה מתאים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="cut עם גבולות שווים במרחק נותן טווחי מחיר שווים, לא מספר נוסעים שווה. רוב הכרטיסים זולים, ולכן התא הראשון יהיה ענק.">pd.cut(titanic['Fare'], [0, 128, 256, 384, 512])</button></li>
+        <li><button data-correct="true" data-feedback="נכון. qcut בוחר את הגבולות כך שבכל תא יש אותו מספר שורות, כמו 447 ו-444 עם 2 תאים.">pd.qcut(titanic['Fare'], 4)</button></li>
+        <li><button data-feedback="ב-cut המספר 4 לא אומר 'ארבעה תאים שווים בגודל': cut לא מסתכל על כמה שורות בכל תא.">pd.cut(titanic['Fare'], 4)</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בטבלת <span dir="ltr">qcut</span>, לגברים מעל 18 במחלקה 1 עם כרטיס זול כתוב <span dir="ltr">0.0</span>, ולבנים באותה משבצת <span dir="ltr">NaN</span>. מה ההבדל?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="אין עיגול כאן: NaN הוא לא מספר בכלל.">אין הבדל, שניהם אפס</button></li>
+        <li><button data-correct="true" data-feedback="נכון. 0.0 הוא ממוצע אמיתי של קבוצה שיש בה נוסעים, ואף אחד מהם לא שרד. NaN אומר שאין בקבוצה אף נוסע, ולכן אין מה למצע.">0.0: היו נוסעים ואף אחד לא שרד. NaN: לא היו נוסעים בכלל</button></li>
+        <li><button data-feedback="גיל חסר משאיר נוסע מחוץ לטבלה כולה, לא יוצר תא של NaN.">NaN: לנוסעים האלה חסר גיל</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">רוצים טבלה לפי מחלקה: כמה שרדו, ומה הגיל הממוצע. מה כותבים ב-<span dir="ltr">aggfunc</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ממוצע של Survived נותן את החלק ששרד, לא את מספר השורדים.">{'Survived': 'mean', 'Age': 'mean'}</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הסכום של 0 ו-1 הוא מספר השורדים, כמו 91 נשים במחלקה 1, והגיל ממוצע.">{'Survived': 'sum', 'Age': 'mean'}</button></li>
+        <li><button data-feedback="aggfunc מקבל מחרוזת לכל עמודה, כמו 'sum' בפרק.">{'Survived': sum, 'Age': mean} בלי מרכאות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה תיתן <span dir="ltr">titanic.pivot_table('Fare', index='Pclass')</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. בלי aggfunc ברירת המחדל היא ממוצע, ובלי columns יש רק שורות: שורה לכל מחלקה.">את המחיר הממוצע בכל מחלקה</button></li>
+        <li><button data-feedback="ברירת המחדל של pivot_table היא ממוצע, לא סכום.">את סכום המחירים בכל מחלקה</button></li>
+        <li><button data-feedback="columns לא חובה. בלעדיה יוצאת טבלה עם עמודה אחת, Fare.">שגיאה, כי חסר columns</button></li>
+      </ul>
+    </div>
+
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

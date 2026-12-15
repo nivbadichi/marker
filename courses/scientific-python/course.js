@@ -1,10 +1,14 @@
 /* =====================================================================
    תכנות מדעי בשפת פייתון · מירי נודלמן · שנקר, תשפ"ז
-   Built from the six lecture decks and the Colab notebooks the lecturer shared (sent 2026-12-08).
+   Built from the lecture decks and the Colab notebooks the lecturer shared (sent 2026-12-08;
+   the pandas deck on 2026-12-15).
    The lecturer's files are numbered inconsistently (the functions deck is "1-", data structures
-   "3-", and so on), so the site numbers the decks in teaching order, with no gaps:
+   "3-", the pandas deck "6-Pandas", and so on), so the site numbers the decks in teaching order,
+   with no gaps:
      lecture-01 intro (data life cycle)   lecture-02 Python basics   lecture-03 functions & files
      lecture-04 data structures           lecture-05 exploring data  lecture-06 NumPy
+     lecture-07 pandas (the deck named 6-Pandas)
+   Each deck's "Your turn" questions are kept as practice questions with the answer behind a reveal.
    The order comes from the decks themselves (e.g. the data-structures deck says unpacking was
    "already done with function returns").
    There is no syllabus in the materials, so there are no "soon" chapters: when the syllabus
@@ -20,7 +24,7 @@ window.COURSE = {
   titleEn: 'Scientific Programming with Python',
   subtitle: 'שנקר · הנדסת תוכנה · תשפ״ז',
   lecturer: 'מירי נודלמן',
-  intro: '<p>מהשאלה ועד הנתונים, ומהנתונים ועד התשובה: מחזור החיים של הנתונים, יסודות <span dir="ltr">Python</span>, פונקציות, מחלקות וקבצים, מבני נתונים, חקר נתונים אמיתיים עם <span dir="ltr">pandas</span> ו-<span dir="ltr">seaborn</span>, ביטויים רגולריים ו-<span dir="ltr">NumPy</span>. הכול לפי המצגות והמחברות של הקורס.</p>',
+  intro: '<p>מהשאלה ועד הנתונים, ומהנתונים ועד התשובה: מחזור החיים של הנתונים, יסודות <span dir="ltr">Python</span>, פונקציות, מחלקות וקבצים, מבני נתונים, חקר נתונים אמיתיים עם <span dir="ltr">pandas</span> ו-<span dir="ltr">seaborn</span>, ביטויים רגולריים, <span dir="ltr">NumPy</span>, ו-<span dir="ltr">pandas</span> לעומק: <span dir="ltr">Series</span>, <span dir="ltr">DataFrame</span>, <span dir="ltr">groupby</span> וטבלאות ציר. הכול לפי המצגות והמחברות של הקורס.</p>',
 
   banner: null,
 
@@ -92,6 +96,21 @@ window.COURSE = {
         { id: '19-numpy-operations-sea-ice', title: 'פעולות על מערכים ונתוני קרח הים', short: 'פעולות וקרח הים',
           desc: 'אינדקס עם רשימה, חשבון על מערך שלם, תאריכים כמספרים, np.where, ערבוב ו-argsort', minutes: 35, sources: ['lecture-06.pdf', 'notebook-numpy.ipynb'] }
       ]
+    },
+    {
+      title: 'pandas',
+      modules: [
+        { id: '20-pandas-series', title: 'pandas ו-Series: תוויות, loc ו-iloc', short: 'Series ו-loc/iloc',
+          desc: 'Series עם אינדקס, תווית מול מיקום, loc ו-iloc, שינוי ערכים, Series ממילון, concat ו-sort_index', minutes: 30, sources: ['lecture-07.pdf'] },
+        { id: '21-pandas-dataframe', title: 'DataFrame: עמודות, מסכות ו-[שורה, עמודה]', short: 'DataFrame',
+          desc: 'טבלה מ-Series, עמודה מול שורות, מסכה בוליאנית, head ו-T, Copy-on-Write, הוספה והורדה של עמודות, ו-loc/iloc עם שני מפתחות', minutes: 30, sources: ['lecture-07.pdf'] },
+        { id: '22-pandas-groupby-sea-ice', title: 'groupby ו-resample על נתוני קרח הים', short: 'groupby וקרח הים',
+          desc: 'read_csv ו-to_datetime, פיצול-הפעלה-חיבור, גרף לכל קבוצה, resample, MultiIndex ו-unstack', minutes: 30, sources: ['lecture-07.pdf', 'sea-ice-fixed.csv'] },
+        { id: '23-pandas-pivot-titanic', title: 'טבלאות ציר: מי שרד בטיטניק', short: 'טבלאות ציר',
+          desc: 'ממוצע של 0 ו-1, pivot_table ו-margins, תאים עם cut ו-qcut, וסיכום אחר לכל עמודה', minutes: 30, sources: ['lecture-07.pdf'] },
+        { id: '24-pandas-corr-one-hot', title: 'מתאם, one-hot ותכונה חדשה: הסיפון', short: 'מתאם ו-one-hot',
+          desc: 'corr על עמודות מספריות, get_dummies, מה הולך יחד עם ההישרדות, ואות הסיפון מתוך Cabin', minutes: 25, sources: ['lecture-07.pdf'] }
+      ]
     }
   ],
 
@@ -102,7 +121,8 @@ window.COURSE = {
       { title: 'הרצאה 3: פונקציות וקבצים', file: 'lecture-03.pdf', pages: 74 },
       { title: 'הרצאה 4: מבני נתונים', file: 'lecture-04.pdf', pages: 106 },
       { title: 'הרצאה 5: חקר נתונים', file: 'lecture-05.pdf', pages: 71 },
-      { title: 'הרצאה 6: NumPy', file: 'lecture-06.pdf', pages: 90 }
+      { title: 'הרצאה 6: NumPy', file: 'lecture-06.pdf', pages: 90 },
+      { title: 'הרצאה 7: pandas, groupby וטבלאות ציר', file: 'lecture-07.pdf', pages: 128 }
     ] },
     { group: 'מחברות Colab', items: [
       { title: 'פונקציות, חריגות ומחלקות', file: 'notebook-functions.ipynb' },

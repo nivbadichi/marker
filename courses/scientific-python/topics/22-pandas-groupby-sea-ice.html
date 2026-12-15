@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>groupby ו-resample על נתוני קרח הים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="22-pandas-groupby-sea-ice">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: אותם נתונים, הרבה פחות קוד</h2>
+    <p>
+      ב<a href="19-numpy-operations-sea-ice.html">פרק 19</a> נתוני קרח הים נקראו שורה אחר שורה לשני מילונים, והשנים סוננו ביד עם <span dir="ltr">np.where</span>.
+      כאן אותו קובץ, <span dir="ltr">sea-ice-fixed.csv</span> (שנוצר ב<a href="16-regex.html">פרק הביטויים הרגולריים</a>), נכנס ל-<span dir="ltr">DataFrame</span> בשורה אחת,
+      ו-<span dir="ltr">pandas</span> עושה את הפיצול לפי חצי כדור ולפי זמן: 40 שנה של מדידות לוויין.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 79</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. טעינת הנתונים</h2>
+<pre><code>sea_ice = pd.read_csv(gdrive_path + 'sea-ice-fixed.csv',
+                      index_col='Date')
+sea_ice.head()
+#                        Dataset hemisphere  Extent
+# Date
+# 1978-10-26 00:00:00  nsidc0051      north  10.231
+# 1978-10-28 00:00:00  nsidc0051      north  10.420
+# ...</code></pre>
+    <p>
+      <span dir="ltr">index_col='Date'</span> הופך את עמודת התאריך לתוויות של השורות. <span dir="ltr">Extent</span> הוא שטח הקרח, במיליוני קמ״ר.
+    </p>
+<pre><code>sea_ice.index
+# Index(['1978-10-26 00:00:00', '1978-10-28 00:00:00', ...],
+#       dtype='object', name='Date')</code></pre>
+    <p>
+      התאריכים נקראו כטקסט פשוט (<span dir="ltr">dtype='object'</span>), ולכן <span dir="ltr">pandas</span> עוד לא יכולה להשוות אותם או לקבץ אותם לפי זמן.
+    </p>
+<pre><code>sea_ice.index = pd.to_datetime(sea_ice.index)
+# DatetimeIndex(['1978-10-26', '1978-10-28', ...],
+#               dtype='datetime64[ns]', name='Date')
+
+sea_ice[sea_ice.index &gt; '1980'].head(4)
+# 1980-01-03  nsidc0051  north  14.302
+# 1980-01-05  nsidc0051  north  14.414 ...</code></pre>
+    <p>
+      <span dir="ltr">pd.to_datetime</span> הופך את הטקסט לתאריכים אמיתיים: <span dir="ltr">DatetimeIndex</span>.
+      עכשיו תאריכים מושווים כמו מספרים, והטקסט <span dir="ltr">'1980'</span> בהשוואה נקרא כתאריך.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 80–83</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. groupby: לפצל, להפעיל, לחבר</h2>
+<pre><code>sea_ice.groupby('hemisphere')['Extent'].mean()</code></pre>
+    <p>
+      <span class="term" data-term="groupby"><span dir="ltr">groupby</span></span> עובד בשלושה צעדים. הנה הם על ארבע שורות אמיתיות מהקובץ:
+    </p>
+    <table>
+      <thead><tr><th>Date</th><th>hemisphere</th><th>Extent</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">1987-12-02</td><td dir="ltr">north</td><td dir="ltr">12.584</td></tr>
+        <tr><td dir="ltr">1988-01-13</td><td dir="ltr">north</td><td dir="ltr">14.826</td></tr>
+        <tr><td dir="ltr">1987-12-02</td><td dir="ltr">south</td><td dir="ltr">13.311</td></tr>
+        <tr><td dir="ltr">1988-01-13</td><td dir="ltr">south</td><td dir="ltr">4.450</td></tr>
+      </tbody>
+    </table>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הצעדים">שלושת הצעדים על ארבע השורות</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>צעד 1, פיצול (<span dir="ltr">split</span>):</strong> קבוצה אחת לכל ערך של <span dir="ltr">'hemisphere'</span>. <span dir="ltr">north</span>: 12.584, 14.826. <span dir="ltr">south</span>: 13.311, 4.450.</div>
+        <div class="reveal-step"><strong>צעד 2, הפעלה (<span dir="ltr">apply</span>):</strong> לוקחים בכל קבוצה את <span dir="ltr">['Extent']</span> ומריצים <span dir="ltr">.mean()</span>. <span dir="ltr">north</span>: 13.705. <span dir="ltr">south</span>: 8.8805.</div>
+        <div class="reveal-step"><strong>צעד 3, חיבור (<span dir="ltr">combine</span>):</strong> שורה אחת לכל קבוצה, ב-<span dir="ltr">Series</span> אחת שהאינדקס שלה הוא <span dir="ltr">north</span> ו-<span dir="ltr">south</span>.</div>
+      </div>
+    </div>
+    <p>על כל 28,400 השורות הממוצעים כמעט שווים:</p>
+<pre><code>hemisphere
+north    11.363766
+south    11.448278</code></pre>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 84–87</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. למה בוחרים עמודה קודם?</h2>
+<pre><code>sea_ice.groupby('hemisphere').mean()
+# TypeError: ... does not support operation 'mean'
+sea_ice.groupby('hemisphere')['Extent'].mean()   # works</code></pre>
+    <p>
+      עמודת <span dir="ltr">Dataset</span> היא טקסט, ולטקסט אין ממוצע. בוחרים את העמודה (או העמודות) המספרית לפני החישוב.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 88</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. גרף אחד לכל קבוצה</h2>
+<pre><code>fig, ax = plt.subplots(figsize=(12, 6))
+for name, group in sea_ice.groupby('hemisphere'):
+    group.plot(y='Extent', ax=ax, label=name)</code></pre>
+    <ul>
+      <li>לולאה על <span dir="ltr">groupby</span> נותנת זוגות של <span dir="ltr">(name, group)</span>, וה-<span dir="ltr">group</span> הוא <span dir="ltr">DataFrame</span> רגיל.</li>
+      <li>בסיבוב הראשון <span dir="ltr">name = 'north'</span> ו-<span dir="ltr">group</span> הוא 14,191 שורות הצפון; בשני <span dir="ltr">name = 'south'</span> ו-14,209 שורות הדרום.</li>
+      <li>שני הקווים נוחתים על אותו <span dir="ltr">ax</span>, כך שצפון ודרום חולקים גרף אחד. בזכות <span dir="ltr">groupby</span> אין צורך לכתוב את הסינון ביד.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 89–90</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. resample: לקבץ לפי זמן</h2>
+<pre><code>for name, group in sea_ice.groupby('hemisphere'):
+    group[['Extent']].resample('1ME').mean()</code></pre>
+    <p>
+      כשהאינדקס הוא <span dir="ltr">DatetimeIndex</span>, <span class="term" data-term="resample"><span dir="ltr">resample</span></span> מקבץ שורות לפי תקופת זמן, ואחריו בא חישוב כמו ב-<span dir="ltr">groupby</span>.
+      מחברות ישנות כותבות <span dir="ltr">'M'</span>; היום <span dir="ltr">pandas</span> דורשת <span dir="ltr">'ME'</span>.
+    </p>
+    <table>
+      <thead><tr><th>קוד</th><th>תקופה</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">'W'</td><td>שבוע</td></tr>
+        <tr><td dir="ltr">'ME'</td><td>סוף חודש</td></tr>
+        <tr><td dir="ltr">'SME'</td><td>חצי חודש</td></tr>
+        <tr><td dir="ltr">'QE'</td><td>סוף רבעון</td></tr>
+        <tr><td dir="ltr">'YE'</td><td>סוף שנה</td></tr>
+      </tbody>
+    </table>
+<pre><code>north = sea_ice[sea_ice.hemisphere == 'north']
+north['Extent'].resample('YE').count()
+# 1978     34
+# ...
+# 1986    183
+# 1987    220
+# 1988    354
+# 1989    365</code></pre>
+
+    <h3>תרגול</h3>
+    <p>הספירה קופצת מ-183 ל-365 בשנה. מה השתנה?</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>עד 1987 הלוויין מדד פעם ביומיים</strong> (בערך 183 מדידות בשנה), ומאז מדד כל יום (365).</div>
+        <div class="reveal-step"><strong>ובין 2 בדצמבר 1987 ל-13 בינואר 1988 אין נתונים בכלל</strong>: לכן גם 1987 וגם 1988 יוצאות נמוכות משנה מלאה.</div>
+        <div class="reveal-step"><span dir="ltr">count()</span> הוא דרך מהירה לגלות שינוי בתדירות המדידה וחורים בנתונים.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 91–93</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. לקבץ לפי שני דברים</h2>
+<pre><code>monthly = sea_ice.groupby(['hemisphere', sea_ice.index.month])
+mon_mean = monthly.mean(numeric_only=True)</code></pre>
+    <ul>
+      <li>שני מפתחות יוצרים <span class="term" data-term="multiindex"><span dir="ltr">MultiIndex</span></span> בשתי רמות: קודם <span dir="ltr">hemisphere</span>, אחר כך החודש. <span dir="ltr">2 × 12 = 24</span> שורות.</li>
+      <li><span dir="ltr">numeric_only=True</span> מדלג על עמודת הטקסט. בלעדיו, גרסאות חדשות זורקות את אותה <span dir="ltr">TypeError</span> כמו קודם.</li>
+    </ul>
+<pre><code>hemisphere  Date
+north       1     14.090466
+            2     14.958877
+            3     15.128740
+            ...
+south       1      4.896593
+            ...
+            12    10.315254</code></pre>
+    <table>
+      <thead><tr><th>הקוד</th><th>מה חוזר</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">mon_mean.loc['north']</td><td><span dir="ltr">loc</span> עם התווית החיצונית נותן את כל 12 החודשים של חצי הכדור הזה</td></tr>
+        <tr><td dir="ltr">mon_mean.loc[('north', 3):('south', 3)]</td><td>טאפל נותן שם לשתי הרמות: מ-(צפון, מרץ) עד (דרום, מרץ), הסוף כלול</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 94–97</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. unstack: מטבלה ארוכה לרחבה</h2>
+<pre><code>mon_mean.unstack(level=0)</code></pre>
+    <p>
+      <span class="term" data-term="unstack"><span dir="ltr">unstack</span></span> מעביר רמה של האינדקס לתוך העמודות. <span dir="ltr">level=0</span> היא הרמה החיצונית, <span dir="ltr">hemisphere</span>.
+      לפני: 24 שורות על עמודה אחת (ארוכה). אחרי: 12 שורות על 2 עמודות (רחבה). אותם 24 מספרים, צורה חדשה:
+      צפון ודרום הופכים לשתי עמודות זו לצד זו, טבלת ציר של חודש מול חצי כדור.
+    </p>
+    <table>
+      <thead><tr><th>חודש</th><th dir="ltr">north</th><th dir="ltr">south</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>14.09</td><td>4.90</td></tr>
+        <tr><td>2</td><td>14.96</td><td>3.01</td></tr>
+        <tr><td>3</td><td>15.13</td><td>3.97</td></tr>
+        <tr><td>4</td><td>14.39</td><td>6.77</td></tr>
+        <tr><td>5</td><td>12.99</td><td>10.09</td></tr>
+        <tr><td>6</td><td>11.48</td><td>13.40</td></tr>
+        <tr><td>7</td><td>9.04</td><td>16.02</td></tr>
+        <tr><td>8</td><td>6.72</td><td>17.77</td></tr>
+        <tr><td>9</td><td>5.93</td><td>18.51</td></tr>
+        <tr><td>10</td><td>7.84</td><td>18.13</td></tr>
+        <tr><td>11</td><td>10.41</td><td>15.81</td></tr>
+        <tr><td>12</td><td>12.60</td><td>10.32</td></tr>
+      </tbody>
+    </table>
+<pre><code>mon_mean.unstack(level=0)['Extent'].plot(ax=ax)</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/22-pandas-groupby-sea-ice/ice-through-the-year.png" alt="גרף קווי של שטח הקרח הממוצע בכל חודש: הקו של הצפון גבוה בחורף ונמוך בספטמבר, והקו של הדרום נמוך בפברואר וגבוה בספטמבר, כך ששני הקווים נחצים" loading="lazy">
+      <figcaption>שטח הקרח הממוצע בכל חודש, במיליוני קמ״ר. שני חצאי הכדור נעים בכיוונים הפוכים. מתוך <span dir="ltr">lecture-07.pdf</span>, עמ׳ 100.</figcaption>
+    </figure>
+    <p>
+      בצפון השיא במרץ (15.13) והשפל בספטמבר (5.93). בדרום השפל בפברואר (3.01) והשיא בספטמבר (18.51).
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 98–100</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">בטבלה שלוש שורות: <span dir="ltr">city=A, temp=2</span>; <span dir="ltr">city=A, temp=4</span>; <span dir="ltr">city=B, temp=10</span>. מה נותן <span dir="ltr">df.groupby('city')['temp'].mean()</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה ממוצע של כל שלוש השורות יחד. groupby מפצל קודם לקבוצה לכל עיר, ומחשב בכל קבוצה בנפרד.">ערך אחד: 5.33</button></li>
+        <li><button data-correct="true" data-feedback="נכון. פיצול: A עם 2 ו-4, B עם 10. הפעלה: ממוצע בכל קבוצה. חיבור: שורה לכל עיר.">A 3.0, B 10.0</button></li>
+        <li><button data-feedback="groupby לא מחזיר את השורות המקוריות: צעד החיבור משאיר שורה אחת לכל קבוצה.">שלוש שורות, אחת לכל מדידה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">כמה שורות יחזיר <span dir="ltr">sea_ice.groupby('Dataset')['Extent'].mean()</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. שורה אחת לכל ערך של Dataset. בקובץ יש שני מאגרי לוויין, nsidc0051 ו-nsidc0081, כמו שראו בפרק 19.">2, אחת לכל מאגר לוויין</button></li>
+        <li><button data-feedback="אפשר לקבץ לפי עמודת טקסט: הטקסט הוא המפתח של הקבוצה. הבעיה היא רק כשמבקשים ממוצע של עמודת טקסט.">TypeError, כי Dataset היא טקסט</button></li>
+        <li><button data-feedback="המספר הזה הוא שורות הצפון. כאן המפתח הוא Dataset, לא hemisphere.">14,191</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מישהו מריץ <span dir="ltr">resample('YE')</span> מיד אחרי <span dir="ltr">read_csv</span>, בלי <span dir="ltr">pd.to_datetime</span>. למה זה לא יעבוד כמו בפרק?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="'YE' הוא בדיוק קוד סוף השנה. 'M' הוא הקוד הישן של החודש.">כי צריך לכתוב 'Y' במקום 'YE'</button></li>
+        <li><button data-correct="true" data-feedback="נכון. resample מקבץ לפי תקופות זמן, וזה דורש DatetimeIndex. אחרי read_csv התאריכים הם טקסט (dtype='object'), ו-pandas לא יודעת לקבץ אותם לפי זמן.">כי האינדקס הוא עדיין טקסט, לא תאריכים</button></li>
+        <li><button data-feedback="resample עובד על כל עמודה מספרית, כמו count() על Extent. הבעיה היא באינדקס.">כי Extent היא לא עמודת זמן</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בשנה שבה הלוויין מדד פעם ביומיים לאורך כל השנה, בערך מה יחזיר <span dir="ltr">resample('YE').count()</span> לצפון?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="365 הוא מדידה כל יום, כמו מ-1989 והלאה.">365</button></li>
+        <li><button data-correct="true" data-feedback="נכון. מדידה כל יומיים היא בערך חצי מ-365, כמו ה-183 של 1986.">בערך 183</button></li>
+        <li><button data-feedback="count סופר שורות בכל שנה, לא ממוצע של Extent.">בערך 12, הממוצע של הקרח</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מקבצים לפי <span dir="ltr">['hemisphere', sea_ice.index.year]</span> במקום לפי החודש, על השנים 1978 עד 2019. כמה שורות ב-<span dir="ltr">MultiIndex</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה מספר השנים לחצי כדור אחד. יש שני חצאי כדור, וכל אחד מקבל את כל השנים.">42</button></li>
+        <li><button data-correct="true" data-feedback="נכון. 42 שנים כפול 2 חצאי כדור, כמו 2 × 12 = 24 בקיבוץ לפי חודש.">84</button></li>
+        <li><button data-feedback="24 היה עם חודשים. מספר השורות הוא מספר הערכים של המפתח הראשון כפול מספר הערכים של השני.">24</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">כמה שורות מחזיר <span dir="ltr">mon_mean.loc[('south', 6):('south', 8)]</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="חיתוך עם loc כולל את הסוף גם כשהתוויות הן טאפלים: אוגוסט בפנים.">2: יוני ויולי</button></li>
+        <li><button data-correct="true" data-feedback="נכון. יוני, יולי ואוגוסט של הדרום: 13.40, 16.02 ו-17.77. הסוף כלול, כמו ב-('north', 3):('south', 3).">3: יוני, יולי ואוגוסט של הדרום</button></li>
+        <li><button data-feedback="הטאפל קובע את שתי הרמות: הדרום בלבד, מחודש 6 עד 8.">6: אותם חודשים בצפון ובדרום</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לפי טבלת הממוצעים החודשיים, באיזה חודש הדרום עוקף את הצפון לראשונה בשנה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="במאי הצפון עדיין גבוה יותר: 12.99 מול 10.09.">מאי</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ביוני הצפון 11.48 והדרום 13.40. זו נקודת החצייה בגרף, כי שני חצאי הכדור נעים בכיוונים הפוכים.">יוני</button></li>
+        <li><button data-feedback="בספטמבר הדרום בשיא שלו, אבל הוא עקף את הצפון כבר קודם.">ספטמבר</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה תהיה הצורה של <span dir="ltr">mon_mean.unstack(level=1)</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה מה ש-level=0 נותן: הרמה החיצונית (hemisphere) עוברת לעמודות.">12 שורות על 2 עמודות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. level=1 היא הרמה הפנימית, החודש. היא עוברת לעמודות, ונשארות שורה לצפון ושורה לדרום. אותם 24 מספרים, צורה אחרת.">2 שורות על 12 עמודות</button></li>
+        <li><button data-feedback="unstack לא מוחק נתונים: 24 המספרים כולם נשארים, רק בצורה אחרת.">24 שורות על עמודה אחת</button></li>
+      </ul>
+    </div>
+
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

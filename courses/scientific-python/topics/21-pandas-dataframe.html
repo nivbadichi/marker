@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DataFrame: עמודות, מסכות ו-[שורה, עמודה]</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="21-pandas-dataframe">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: טבלה של Series שחולקות אינדקס</h2>
+    <p>
+      <span class="term" data-term="dataframe"><span dir="ltr">DataFrame</span></span> היא טבלה: כל עמודה היא <span dir="ltr">Series</span>, ולכל העמודות יש אותו אינדקס של שורות.
+      הפרק בונה טבלה קטנה מ-<span dir="ltr">ascii_series</span> של <a href="20-pandas-series.html">הפרק הקודם</a>, ועליה מראה איך בוחרים עמודה, שורות ותא אחד, ואיך מוסיפים ומורידים עמודות.
+    </p>
+    <h3>zip מצמיד זוגות</h3>
+<pre><code>list(zip(['A', 'B', 'C'], [41, 42, 43]))
+# [('A', 41), ('B', 42), ('C', 43)]</code></pre>
+    <p><span dir="ltr">zip</span> לוקח את הראשון מכל רשימה, אחר כך את השני מכל רשימה, וכן הלאה. <span dir="ltr">dict()</span> הופך את הזוגות למפתח וערך.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 40–41</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. שתי Series הופכות לטבלה</h2>
+<pre><code>unicode_series = pd.Series(dict(zip(list('ABCDEFGHIabcdefghi'),
+        [i for i in range(41, 50)] + [i for i in range(61, 70)])))
+df = pd.DataFrame({'ascii': ascii_series,
+                   'unicode': unicode_series})</code></pre>
+<pre><code>   ascii  unicode
+A     65       41
+B     66       42
+...
+I     73       49
+a     97       61
+...
+i    105       69</code></pre>
+    <ul>
+      <li>לשתי ה-<span dir="ltr">Series</span> יש אותן 18 תוויות, ולכן הן מתיישרות שורה מול שורה לפי התווית.</li>
+      <li>כל מפתח של המילון הופך לשם של עמודה.</li>
+    </ul>
+<pre><code>print(df.index)     # Index(['A', 'B', ... 'h', 'i'])
+print(df.columns)   # Index(['ascii', 'unicode'])</code></pre>
+    <p>לטבלה יש עכשיו שני אינדקסים: אחד לשורות (<span dir="ltr">index</span>) ואחד לעמודות (<span dir="ltr">columns</span>).</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 42–43</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. שם אחד בסוגריים הוא עמודה, חיתוך הוא שורות</h2>
+    <table>
+      <thead><tr><th>הקוד</th><th>מה חוזר</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">df['ascii']</td><td><strong>עמודה</strong>. התוצאה היא <span dir="ltr">Series</span>, עם האינדקס</td></tr>
+        <tr><td dir="ltr">df['A']</td><td><span dir="ltr">KeyError: 'A'</span>. שם אחד בסוגריים הוא תמיד עמודה, ואין עמודה <span dir="ltr">'A'</span></td></tr>
+        <tr><td dir="ltr">df.unicode</td><td>העמודה <span dir="ltr">unicode</span>, כמאפיין: קצר יותר להקליד, אבל מסוכן יותר</td></tr>
+        <tr><td dir="ltr">df['A':'a']</td><td>אבל <strong>חיתוך</strong> בסוגריים בוחר <strong>שורות</strong> לפי תווית: מ-A עד a, שתיהן כלולות</td></tr>
+        <tr><td dir="ltr">df[0:9]</td><td>או שורות לפי מיקום: 0 עד 8, תשע האותיות הגדולות</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-warn">
+      <p>אם עמודה נקראת <span dir="ltr">count</span>, <span dir="ltr">sum</span> או <span dir="ltr">T</span>, אז <span dir="ltr">df.count</span> הוא המתודה ולא העמודה. <span dir="ltr">df['count']</span> עובד תמיד.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 44–48</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. מסכה בוליאנית: לבחור שורות לפי תנאי</h2>
+<pre><code>df.ascii &gt; 70
+# A False, B False, ... F False, G True, H True, I True, a True, ... i True
+type(df.ascii &gt; 70)     # pandas.Series
+
+df[df.ascii &gt; 70]       # only the True rows: G onward</code></pre>
+    <ul>
+      <li>השוואה על עמודה נותנת <span dir="ltr">True</span> או <span dir="ltr">False</span> לכל שורה: <span class="term" data-term="boolean-mask">מסכה בוליאנית</span>.</li>
+      <li>המסכה היא בעצמה <span dir="ltr">Series</span>, עם אותו אינדקס כמו <span dir="ltr">df</span>.</li>
+      <li>כששמים אותה בתוך <span dir="ltr">[ ]</span>, נשארות רק השורות שהן <span dir="ltr">True</span>: מ-G והלאה (<span dir="ltr">G = 71</span>).</li>
+    </ul>
+
+    <h3>תרגול</h3>
+    <p>אילו שורות חוזרות?</p>
+<pre><code>df[df.unicode &lt; 45]</code></pre>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>A, B, C, D.</strong> ערכי ה-<span dir="ltr">unicode</span> שלהן הם 41 עד 44, הקטנים מ-45. כל השאר 45 ומעלה.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 49–53</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. להפוך, ולהציץ בהתחלה ובסוף</h2>
+    <table>
+      <thead><tr><th>הקוד</th><th>מה הוא עושה</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">df.T</td><td>שורות הופכות לעמודות ועמודות לשורות: 2 שורות על 18 עמודות</td></tr>
+        <tr><td dir="ltr">df.head()</td><td>5 השורות הראשונות: מבט מהיר בטבלה גדולה</td></tr>
+        <tr><td dir="ltr">df.tail()</td><td>5 השורות האחרונות</td></tr>
+        <tr><td dir="ltr">df.head(2)</td><td>מספר בסוגריים קובע כמה שורות</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 54–57</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. האם שינוי בחתיכה משנה את df?</h2>
+<pre><code>head = df.head()
+head['ascii']['A'] = 0
+print(df.loc['A', 'ascii'])     # 65</code></pre>
+    <p>
+      <strong>לא.</strong> מאז <span dir="ltr">pandas 3.0</span> (<span class="term" data-term="copy-on-write"><span dir="ltr">Copy-on-Write</span></span>), כל מה שמוציאים מ-<span dir="ltr">df</span> מתנהג כמו עותק.
+      <span dir="ltr">head['ascii']['A'] = 0</span> היא השמה בשרשרת (<span dir="ltr">chained assignment</span>): היא לא מגיעה ל-<span dir="ltr">df</span>, ו-<span dir="ltr">pandas</span> מזהירה.
+      מחברות ישנות מראות כאן את <span dir="ltr">df</span> משתנה; ההתנהגות הזו נעלמה.
+    </p>
+<pre><code>df.loc['A', 'ascii'] = 0    # one step: this does change df
+df.loc['A', 'ascii'] = 65   # and back</code></pre>
+    <aside class="callout callout-key">
+      <p>כדי לשנות את <span dir="ltr">df</span>, עושים אינדקס על <span dir="ltr">df</span> עצמה <strong>בצעד אחד</strong>: <span dir="ltr">.loc[row, column] = value</span>. כלל אצבע: אף פעם לא שני <span dir="ltr">[ ][ ]</span> בצד שמאל של <span dir="ltr">=</span>.</p>
+    </aside>
+    <p>זה שונה מ-<span class="term" data-term="view">מבט</span> ב-<span dir="ltr">NumPy</span> (<a href="18-numpy-types-and-shape.html">פרק 18</a>), שחולק זיכרון עם המערך המקורי.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 58–59</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. להוסיף עמודה ולהוריד עמודה</h2>
+<pre><code>df['lower'] = df.index.str.lower()</code></pre>
+    <p>
+      השמה לשם עמודה חדש מוסיפה אותה מימין לטבלה. <span dir="ltr">.str</span> מריץ מתודה של מחרוזת על כל תווית באינדקס: <span dir="ltr">A</span> הופך ל-<span dir="ltr">a</span>, ו-<span dir="ltr">a</span> נשאר <span dir="ltr">a</span>.
+    </p>
+<pre><code>df['order'] = df['lower'].apply(ord) - ord('a') + 1</code></pre>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת המעקב">מעקב אחרי שורה C</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>בעמודה <span dir="ltr">lower</span></strong> של שורה C יש <span dir="ltr">'c'</span>.</div>
+        <div class="reveal-step"><strong><span dir="ltr">apply(ord)</span></strong> מריץ את <span dir="ltr">ord</span> על כל ערך בעמודה: <span dir="ltr">ord('c')</span> הוא 99, מספר ה-unicode של התו.</div>
+        <div class="reveal-step"><strong>מחסרים <span dir="ltr">ord('a')</span>:</strong> <span dir="ltr">99 - 97 = 2</span>.</div>
+        <div class="reveal-step"><strong>מוסיפים 1:</strong> <span dir="ltr">2 + 1 = 3</span>. C היא האות השלישית.</div>
+        <div class="reveal-step">שורה אחת עושה את זה לכל 18 השורות: גם A וגם a מקבלות 1.</div>
+      </div>
+    </div>
+<pre><code>df.drop('lower', axis=1, inplace=True)
+#    ascii  unicode  order
+# A     65       41      1
+# B     66       42      2 ...</code></pre>
+    <p><span dir="ltr">axis=1</span> אומר להוריד <strong>עמודה</strong> בשם <span dir="ltr">'lower'</span>. <span dir="ltr">axis=0</span> היה מחפש <strong>שורה</strong> בשם הזה.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 60–67</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. שני מפתחות: [שורה, עמודה]</h2>
+    <p>
+      <span class="term" data-term="loc"><span dir="ltr">loc</span></span> ו-<span class="term" data-term="iloc"><span dir="ltr">iloc</span></span> מקבלים שני מפתחות, מופרדים בפסיק: קודם שורה, אחר כך עמודה.
+      <span dir="ltr">df.loc['A', 'ascii']</span> הוא תווית שורה ותווית עמודה; <span dir="ltr">df.iloc[0, 0]</span> הוא מיקום שורה ומיקום עמודה.
+      הטבלה עכשיו: העמודות <span dir="ltr">ascii</span>, <span dir="ltr">unicode</span>, <span dir="ltr">order</span>.
+    </p>
+    <table>
+      <thead><tr><th>הקוד</th><th>התוצאה</th><th>מה קרה</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">df.loc['A', 'ascii']</td><td dir="ltr">65</td><td>תווית שורה אחת, תווית עמודה אחת: ערך יחיד</td></tr>
+        <tr><td dir="ltr">df.loc['A', ['ascii']]</td><td><span dir="ltr">Series</span>: <span dir="ltr">ascii 65</span></td><td><strong>רשימה</strong> של עמודות מחזירה <span dir="ltr">Series</span>, והתווית נשמרת</td></tr>
+        <tr><td dir="ltr">df.loc['A', ['ascii', 'order']]</td><td><span dir="ltr">ascii 65, order 1</span></td><td>שתי עמודות משורה A</td></tr>
+        <tr><td dir="ltr">df.loc['A':'E', ['ascii', 'order']]</td><td>השורות A עד E, שתי עמודות</td><td>חיתוך תוויות: E כלולה</td></tr>
+        <tr><td dir="ltr">df.iloc[1, 2]</td><td dir="ltr">2</td><td>מיקום שורה 1 (B), מיקום עמודה 2 (<span dir="ltr">order</span>)</td></tr>
+        <tr><td dir="ltr">df.iloc[6:, -1]</td><td>G עד i בעמודה <span dir="ltr">order</span></td><td>משורה 6 עד הסוף, העמודה האחרונה</td></tr>
+        <tr><td dir="ltr">df.iloc[1:4, 1:3]</td><td>B, C, D על <span dir="ltr">unicode</span>, <span dir="ltr">order</span></td><td>שורות 1 עד 3, עמודות 1 עד 2: הסוף לא נכלל</td></tr>
+      </tbody>
+    </table>
+
+    <h3>תרגול</h3>
+    <p>שתי השורות האלה מחזירות אותו דבר. מה?</p>
+<pre><code>df.iloc[9:12, 0]
+df.loc['a':'c', 'ascii']</code></pre>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong><span dir="ltr">iloc[9:12, 0]</span>:</strong> השורות במיקומים 9, 10, 11 (אחרי תשע האותיות הגדולות באים a, b, c), והעמודה במיקום 0, <span dir="ltr">ascii</span>.</div>
+        <div class="reveal-step"><strong><span dir="ltr">loc['a':'c', 'ascii']</span>:</strong> התוויות a עד c, כולל c, בעמודה <span dir="ltr">ascii</span>.</div>
+        <div class="reveal-step">שתיהן נותנות: <span dir="ltr">a 97, b 98, c 99</span>.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 68–78</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">איזו מהשורות מחזירה את השורות B, C ו-D של <span dir="ltr">df</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. חיתוך בסוגריים בוחר שורות לפי תווית, והסוף נכלל, כמו df['A':'a'].">df['B':'D']</button></li>
+        <li><button data-feedback="שם אחד בסוגריים הוא עמודה, ואין עמודה 'B'. זה ייתן KeyError, כמו df['A'].">df['B']</button></li>
+        <li><button data-feedback="iloc עובד לפי מיקומים, לא לפי תוויות. בשביל תוויות משתמשים ב-loc.">df.iloc['B':'D']</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">כמה שורות מחזיר <span dir="ltr">df[df.order &gt; 7]</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="גם לאותיות הקטנות יש order: a היא 1 בדיוק כמו A. h ו-i מקבלות 8 ו-9 גם כן.">2: H ו-I</button></li>
+        <li><button data-correct="true" data-feedback="נכון. order גדול מ-7 רק ל-h ו-i (8 ו-9), וזה קורה גם באותיות הגדולות וגם בקטנות: H, I, h, i.">4: H, I, h ו-i</button></li>
+        <li><button data-feedback="המסכה לא מחזירה True ו-False: בתוך [ ] היא משאירה את השורות שבהן היה True.">18, עם True או False בכל אחת</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">איזו שורה באמת משנה את הערך של B בעמודה <span dir="ltr">unicode</span> בתוך <span dir="ltr">df</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה שני [ ][ ] בצד שמאל של =: השמה בשרשרת. מאז pandas 3.0 היא לא מגיעה ל-df.">df['unicode']['B'] = 0</button></li>
+        <li><button data-correct="true" data-feedback="נכון. אינדקס על df עצמה בצעד אחד, עם loc[row, column].">df.loc['B', 'unicode'] = 0</button></li>
+        <li><button data-feedback="head היא חתיכה שהוצאה מ-df, והיא מתנהגת כמו עותק. השינוי נשאר ב-head.">head = df.head(); head.loc['B', 'unicode'] = 0</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה הערך של <span dir="ltr">order</span> בשורה e?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה ord('e') לפני החיסור. הקוד מחסר את ord('a') ומוסיף 1.">101</button></li>
+        <li><button data-feedback="זה ord('e') - ord('a') בלי ה-+1. הקוד מוסיף 1, כך ש-a היא 1 ולא 0.">4</button></li>
+        <li><button data-correct="true" data-feedback="נכון. 101 - 97 + 1 = 5. e היא האות החמישית.">5</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לפני שהורידו את <span dir="ltr">lower</span>, מישהו כתב <span dir="ltr">df.drop('lower', axis=0)</span>. מה הבעיה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. axis=0 מחפש שורה בשם 'lower', ואין שורה כזו: התוויות של השורות הן אותיות. לעמודה צריך axis=1.">axis=0 מחפש שורה בשם 'lower', לא עמודה</button></li>
+        <li><button data-feedback="axis=0 לא מוחק את כל השורות: הוא אומר שהשם 'lower' הוא שם של שורה.">זה מוחק את כל השורות של הטבלה</button></li>
+        <li><button data-feedback="axis הוא בדיוק מה שמבדיל כאן בין שורה לעמודה, והוא נכתב לא נכון.">אין בעיה, axis לא משנה כשיש רק עמודה אחת בשם הזה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בטבלה עם העמודות <span dir="ltr">ascii, unicode, order</span>, מה מחזיר <span dir="ltr">df.iloc[2:4, 1]</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ב-iloc הסוף לא נכלל: מיקומים 2 ו-3 בלבד, כלומר C ו-D.">C, D ו-E בעמודה unicode</button></li>
+        <li><button data-correct="true" data-feedback="נכון. שורות 2 ו-3 (C ו-D), עמודה במיקום 1 (unicode): 43 ו-44.">C 43, D 44</button></li>
+        <li><button data-feedback="עמודה במיקום 1 היא השנייה, unicode. הספירה מתחילה ב-0, ו-ascii היא 0.">C 67, D 68</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בטבלה יש עמודה בשם <span dir="ltr">sum</span>. למה עדיף <span dir="ltr">df['sum']</span> על <span dir="ltr">df.sum</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="אין הבדל במהירות. ההבדל הוא במה שהשם מצביע עליו.">כי סוגריים מהירים יותר</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ל-DataFrame יש מתודה בשם sum, ולכן df.sum מצביע עליה ולא על העמודה. df['sum'] תמיד מחפש עמודה.">כי df.sum היא המתודה, לא העמודה</button></li>
+        <li><button data-feedback="עמודות זמינות גם כמאפיינים, כמו df.unicode. הבעיה רק בשמות שמתנגשים עם מתודות.">כי עמודות אף פעם לא זמינות כמאפיינים</button></li>
+      </ul>
+    </div>
+
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>
