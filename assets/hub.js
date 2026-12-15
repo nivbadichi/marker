@@ -691,7 +691,6 @@
       });
       h += '</div></section>';
     });
-    if (degree !== null) h += '</div>';
     main.innerHTML = h;
   }
 
@@ -1142,7 +1141,6 @@
       });
       h += '</div></section>';
     });
-    if (degree !== null) h += '</div>';
     main.innerHTML = h;
   }
 
