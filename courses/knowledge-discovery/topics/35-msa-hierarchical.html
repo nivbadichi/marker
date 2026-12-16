@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יישור מרובה ואשכול היררכי: ClustalW, AGNES ו-DIANA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="35-msa-hierarchical">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: ליישר שלושה רצפים ויותר</h2>
+    <p>
+      <span class="term" data-term="msa">יישור מרובה</span> (<span dir="ltr">Multiple Sequence Alignment, MSA</span>) הוא אוסף של שלושה רצפים או יותר (של חלבון או של חומצת גרעין) שמיושרים באופן חלקי או מלא.
+      שיירים (<span dir="ltr">residues</span>) הומולוגיים מסודרים בעמודות לאורך הרצפים; ההומולוגיה היא במובן האבולוציוני ובמובן המבני.
+    </p>
+    <table>
+      <thead><tr><th>הסוג</th><th>מה מיושר בו</th></tr></thead>
+      <tbody>
+        <tr><td>יישור מרובה גלובלי</td><td>עמודות מיושרות לאורך כל הרצפים</td></tr>
+        <tr><td>יישור מרובה לוקלי</td><td>רק בלוקים קצרים ושמורים מיושרים</td></tr>
+      </tbody>
+    </table>
+    <figure class="pdf-figure">
+      <img src="../figures/35-msa-hierarchical/global-local.png" alt="ארבעה רצפים: ביישור גלובלי קווים אנכיים לאורך כל הרצף, ביישור לוקלי רק בבלוקים A עד D" loading="lazy">
+      <figcaption>יישור מרובה גלובלי (בצד שמאל) ולוקלי (בצד ימין) · <span dir="ltr">lecture-08.pdf</span>, עמ׳ 83</figcaption>
+    </figure>
+    <p>
+      בדוגמה ליישור לוקלי מופיע ״לוגו״ של רצף: בכל עמדה גובה האותיות, בסיביות, מראה כמה היא שמורה.
+      בנוסף מופיע המאגר <span dir="ltr">OnTheFly</span> של אתרי קישור לדנ״א של פקטורי שעתוק בזבוב הפירות.
+    </p>
+    <figure class="pdf-figure">
+      <img src="../figures/35-msa-hierarchical/logo.png" alt="תרשים של בלוקים ביישור לוקלי, ומתחתיו לוגו רצף באורך 16 עמדות שבו חלק מהאותיות גבוהות ושמורות" loading="lazy">
+      <figcaption>בלוקים שמורים ביישור לוקלי, ולוגו של רצף · <span dir="ltr">lecture-08.pdf</span>, עמ׳ 81</figcaption>
+    </figure>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08.pdf</span>, עמ׳ 79–84</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. שיטה מדויקת ושיטה פרוגרסיבית</h2>
+    <p>
+      <strong>שיטות מדויקות</strong> משתמשות בתכנות דינמי ומבטיחות פתרון אופטימלי, אבל אינן מעשיות ליותר מכמה רצפים בודדים. בשלושה רצפים המטריצה היא כבר קובייה תלת-ממדית.
+    </p>
+    <figure class="pdf-figure">
+      <img src="../figures/35-msa-hierarchical/cube.png" alt="קובייה תלת-ממדית של שלושה רצפים ומסלול יישור שעובר באלכסון דרכה" loading="lazy">
+      <figcaption>התאמה של שלושה רצפים בחלל תלת-ממדי · <span dir="ltr">lecture-08.pdf</span>, עמ׳ 87</figcaption>
+    </figure>
+    <p>
+      <span class="term" data-term="progressive-alignment">שיטות פרוגרסיביות</span> (<span dir="ltr">progressive methods</span>) משתמשות ב<span class="term" data-term="guide-tree">עץ מנחה</span> (<span dir="ltr">guide tree</span>), שקשור במידה מסוימת לעץ פילוגנטי,
+      כדי להחליט איך לצרף יישורים זוגיים אחד אחרי השני עד ליישור מרובה. את הגישה הציעו לראשונה <span dir="ltr">Feng</span> ו-<span dir="ltr">Doolittle</span> בשנת <span dir="ltr">1987</span>. דוגמה: <span dir="ltr">ClustalW</span>.
+    </p>
+    <aside class="callout callout-key">
+      <p>השיטה הפרוגרסיבית מהירה, אבל התוצאה תלויה בסדר שבו הרצפים מצורפים.</p>
+    </aside>
+    <p>
+      <strong>״רווח שנוצר נשאר״</strong> (<span dir="ltr">once a gap, always a gap</span>): יש הרבה דרכים לבנות יישור מרובה, והמקום של הרווחים הוא שאלה קריטית.
+      רווחים נוספים לרוב כבר בזוג הראשון, הקרוב ביותר. שינוי שלהם בהמשך היה נותן משקל רב יותר לרצפים רחוקים; השארתם אומרת שסומכים עליהם כאמינים ביותר.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08.pdf</span>, עמ׳ 87–88, 91</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. דוגמת הגלובינים</h2>
+    <p>
+      מיישרים חמישה חלבוני גלובין (בטא גלובין, מיוגלובין, נוירוגלובין, גלובין של סויה ושל אורז). השקף מציין את התוכנות <span dir="ltr">ClustalW</span> ו-<span dir="ltr">MAFFT</span>,
+      ועוקב אחר היסטידין (<span dir="ltr">H</span>) שיש לו תפקיד קריטי בקשירת חמצן ולכן אמור להיות מיושר.
+      לפעמים הוא לא מיושר, ותוכנות שונות נותנות תשובות שונות. מסקנת השקף: אין גישה אחת שהיא הטובה ביותר, ועשרות תוכנות חדשות הוצגו בשנים האחרונות.
+    </p>
+    <figure class="pdf-figure">
+      <img src="../figures/35-msa-hierarchical/clustalw.png" alt="יישור ClustalW של חמישה גלובינים עם סימון ההיסטידין השמור ומסגרת סביב האזור המשתנה" loading="lazy">
+      <figcaption>יישור <span dir="ltr">ClustalW</span>: האזור סביב ההיסטידין משתנה בין אלגוריתמים · <span dir="ltr">lecture-08.pdf</span>, עמ׳ 86</figcaption>
+    </figure>
+    <p>
+      השקפים מציגים גם יישור של חמישה גלובינים <strong>רחוקים</strong> מול יישור של בטא גלובין מחמישה מינים <strong>קרובים</strong> (אדם, שימפנזה, כלב, עכבר, תרנגולת):
+      בקרובים אין רווחים בקטע המוצג, ויש הרבה יותר עמודות שמורות.
+    </p>
+    <figure class="pdf-figure">
+      <img src="../figures/35-msa-hierarchical/closely.png" alt="יישור של בטא גלובין מחמישה מינים קרובים: רצפים כמעט זהים בלי רווחים" loading="lazy">
+      <figcaption>חמישה אורתולוגים קרובים של בטא גלובין · <span dir="ltr">lecture-08.pdf</span>, עמ׳ 90</figcaption>
+    </figure>
+    <p>שקף נוסף מציג יישור <span dir="ltr">ClustalW</span> של כמה רצפים ומתחתיו עץ שהתקבל מהם.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08.pdf</span>, עמ׳ 85–86, 89–90, 92–93</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. אשכול היררכי: מרצפים לעץ</h2>
+    <p>
+      <span class="term" data-term="hierarchical-clustering">אשכול היררכי</span> לא מחלק לאשכולות בדידים אלא מייצר עץ סיווג, <span class="term" data-term="dendrogram">דנדרוגרמה</span>.
+      דוגמה אינטואיטיבית: מרצפים מיושרים של מינים שונים בונים את ההיסטוריה האבולוציונית שלהם, <span class="term" data-term="phylogeny">פילוגניה</span> (<span dir="ltr">phylogeny</span>).
+    </p>
+    <table>
+      <thead><tr><th>הכיוון</th><th>השיטה</th></tr></thead>
+      <tbody>
+        <tr><td>מלמטה למעלה: ממזגים</td><td><span class="term" data-term="agnes">אגלומרטיבי</span> (<span dir="ltr">AGNES</span>)</td></tr>
+        <tr><td>מלמעלה למטה: מפצלים</td><td><span class="term" data-term="diana">מפצל</span> (<span dir="ltr">Divisive, DIANA</span>)</td></tr>
+      </tbody>
+    </table>
+    <p>אשכול היררכי עם קישור יחיד ומלא מתורגל גם ב<a href="29-clustering-exercises.html">פרק תרגול האשכולות</a>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08.pdf</span>, עמ׳ 94–95</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. דוגמת AGNES: חמישה פרימטים</h2>
+    <p>
+      הנתונים הם <span class="term" data-term="p-distance">מרחקי p</span> (<span dir="ltr">p-distances</span>) בין חמישה רצפי נוקלאוטידים (חלק מהגנום המיטוכונדריאלי): מספר ההבדלים בנוקלאוטידים, מנורמל באורך הרצף.
+    </p>
+    <table dir="ltr">
+      <thead><tr><th></th><th>Chimp</th><th>Gorilla</th><th>Orang</th><th>Gibbon</th></tr></thead>
+      <tbody>
+        <tr><th>Human</th><td>0.0882682</td><td>0.102793</td><td>0.159598</td><td>0.179688</td></tr>
+        <tr><th>Chimp</th><td></td><td>0.106145</td><td>0.170759</td><td>0.1875</td></tr>
+        <tr><th>Gorilla</th><td></td><td></td><td>0.166295</td><td>0.1875</td></tr>
+        <tr><th>Orang</th><td></td><td></td><td></td><td>0.188616</td></tr>
+      </tbody>
+    </table>
+    <p>האלגוריתם:</p>
+<pre><code>repeat until one cluster:
+  (m, n) = closest pair
+  a = merge(m, n)
+  for each other x:
+    d(x, a) = linkage(x, m, n)</code></pre>
+    <p>כל צעד מצרף את שני הרצפים הקרובים ביותר לאב קדמון ומקטין את המטריצה באחד. את המרחק מהאב החדש <span dir="ltr">a</span> לכל <span dir="ltr">x</span> אפשר לחשב בכמה דרכים:</p>
+    <table>
+      <thead><tr><th>השיטה</th><th>הנוסחה בשקף</th></tr></thead>
+      <tbody>
+        <tr><td><span class="term" data-term="single-link">קישור יחיד</span></td><td dir="ltr">min[d(x,m), d(x,n)]</td></tr>
+        <tr><td><span class="term" data-term="complete-link">קישור מלא</span></td><td dir="ltr">max[d(x,m), d(x,n)]</td></tr>
+        <tr><td>שיטת <span class="term" data-term="upgma">UPGMA</span></td><td dir="ltr">[d(x,m) + d(x,n)] / 2</td></tr>
+        <tr><td>שיטת <span dir="ltr">WPGMA</span></td><td dir="ltr">[s(m)·d(x,m)<br>+ s(n)·d(x,n)]<br>/ [s(m) + s(n)]</td></tr>
+      </tbody>
+    </table>
+    <p>כאן <span dir="ltr">s(n)</span> הוא מספר הרצפים בפועל שהצומת <span dir="ltr">n</span> מייצג.</p>
+    <div class="reveal">
+      <p><strong>תרגיל:</strong> בנו את העץ בקישור מלא, כמו בשקפים.</p>
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>צעד 1:</strong> הזוג הקרוב ביותר הוא אדם ושימפנזה (<span dir="ltr">0.0882682</span>). המרחקים מהאשכול <span dir="ltr">HC</span>: לגורילה <span dir="ltr">0.106145</span>, לאורנגאוטן <span dir="ltr">0.170759</span>, לגיבון <span dir="ltr">0.1875</span>.</div>
+        <div class="reveal-step"><strong>צעד 2:</strong> המינימום הוא <span dir="ltr">0.106145</span>: גורילה מצטרפת. מהאשכול <span dir="ltr">HCG</span>: לאורנגאוטן <span dir="ltr">0.170759</span>, לגיבון <span dir="ltr">0.1875</span>.</div>
+        <div class="reveal-step"><strong>צעד 3:</strong> המינימום הוא <span dir="ltr">0.170759</span>: אורנגאוטן מצטרף. מהאשכול <span dir="ltr">HCGO</span> לגיבון <span dir="ltr">0.188616</span>.</div>
+        <div class="reveal-step"><strong>צעד 4:</strong> גיבון מצטרף אחרון. העץ:<br><span dir="ltr">((((Human, Chimp), Gorilla), Orang), Gibbon)</span></div>
+      </div>
+    </div>
+    <figure class="pdf-figure">
+      <img src="../figures/35-msa-hierarchical/agnes-tree.png" alt="עץ שהתקבל בשלבים: אדם ושימפנזה, אחר כך גורילה, אורנגאוטן ולבסוף גיבון" loading="lazy">
+      <figcaption>העץ הסופי בקישור מלא · <span dir="ltr">lecture-08.pdf</span>, עמ׳ 101</figcaption>
+    </figure>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08.pdf</span>, עמ׳ 96–101</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. אשכול מפצל: DIANA</h2>
+    <p>
+      שיטת <span dir="ltr">DIANA</span> (<span dir="ltr">Divisive Analysis</span>) עובדת בסדר הפוך מזה של <span dir="ltr">AGNES</span>: מתחילים באשכול אחד של כל <span dir="ltr">n</span> העצמים, ובכל צעד מפצלים אשכול אחד לשניים, עד שכל אשכול הוא עצם יחיד. ההיררכיה נבנית ב-<span dir="ltr">n − 1</span> צעדים. השיטה ממומשת בחבילות ניתוח סטטיסטי כמו <span dir="ltr">Splus</span>.
+    </p>
+    <p>יש הרבה דרכים לפצל קבוצה לשתיים, ולכן האלגוריתם לא בודק את כולן:</p>
+    <ol>
+      <li>מוצאים את העצם עם אי-הדמיון הממוצע הגבוה ביותר לכל האחרים. הוא פותח <span class="term" data-term="splinter-group">קבוצה מתפצלת</span> (<span dir="ltr">splinter group</span>).</li>
+      <li>לכל עצם <span dir="ltr">i</span> שמחוץ לקבוצה מחשבים את ההפרש <span dir="ltr">D<sub>i</sub></span>.</li>
+      <li>מוצאים את העצם <span dir="ltr">h</span> עם ההפרש הגדול ביותר. אם <span dir="ltr">D<sub>h</sub></span> חיובי, הוא קרוב בממוצע לקבוצה המתפצלת ועובר אליה.</li>
+      <li>חוזרים עד שכל ההפרשים שליליים. אז הקבוצה מפוצלת לשני אשכולות.</li>
+      <li>בוחרים את האשכול עם <span class="term" data-term="cluster-diameter">הקוטר</span> הגדול ביותר (אי-הדמיון הגדול ביותר בין שני עצמים בו) ומפצלים אותו באותה דרך.</li>
+      <li>חוזרים על הבחירה והפיצול עד שכל אשכול מכיל עצם יחיד.</li>
+    </ol>
+<pre><code>D(i) = avg d(i,j), j not in splinter
+     - avg d(i,j), j in splinter</code></pre>
+    <aside class="callout callout-note">
+      <p>בטקסט של השקף סימני ״שייך״ ו״לא שייך״ בנוסחה אינם מופיעים. לפי ההסבר בשאר הצעדים, הממוצע הראשון הוא על עצמים שמחוץ לקבוצה המתפצלת, והשני על עצמים שבתוכה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08.pdf</span>, עמ׳ 102–103</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. דוגמת DIANA: חמישה עצמים</h2>
+    <p>המרחקים לפי השקף:</p>
+    <table dir="ltr">
+      <thead><tr><th></th><th>B</th><th>C</th><th>D</th><th>E</th></tr></thead>
+      <tbody>
+        <tr><th>A</th><td>1</td><td>2</td><td>2</td><td>3</td></tr>
+        <tr><th>B</th><td></td><td>2</td><td>4</td><td>3</td></tr>
+        <tr><th>C</th><td></td><td></td><td>1</td><td>5</td></tr>
+        <tr><th>D</th><td></td><td></td><td></td><td>3</td></tr>
+      </tbody>
+    </table>
+    <figure class="pdf-figure">
+      <img src="../figures/35-msa-hierarchical/diana-graph.png" alt="גרף מלא של חמישה עצמים A עד E עם המרחקים, ולידו שרשרת A-B-C-D-E עם המרחקים 1, 2, 1, 3" loading="lazy">
+      <figcaption>כל המרחקים, ולידם השלד <span dir="ltr">A-B-C-D-E</span> · <span dir="ltr">lecture-08.pdf</span>, עמ׳ 104</figcaption>
+    </figure>
+    <p>
+      בשקפים הפיצול מוצג כחיתוך קשתות בשלד: קודם חותכים את הקשת הגדולה ביותר, <span dir="ltr">ED</span>, ומתקבלים <span dir="ltr">{E}</span> ו-<span dir="ltr">{A,B,C,D}</span>.
+      אחר כך חותכים את הקשת בין <span dir="ltr">B</span> לבין <span dir="ltr">C</span> ומתקבלים, לפי השקף, <span dir="ltr">{A,C}</span> ו-<span dir="ltr">{B,D}</span>. לבסוף כל עצם לבדו.
+    </p>
+    <aside class="callout callout-warn">
+      <p>
+        בשקפים 105–107 האותיות <span dir="ltr">B</span> ו-<span dir="ltr">C</span> מוחלפות בין הציורים. לפי המרחקים בשקף 104 (<span dir="ltr">AB = 1</span>, <span dir="ltr">CD = 1</span>) חיתוך הקשת <span dir="ltr">BC</span> נותן <span dir="ltr">{A,B}</span> ו-<span dir="ltr">{C,D}</span>.
+      </p>
+    </aside>
+    <div class="reveal">
+      <p><strong>תרגיל:</strong> הריצו את אלגוריתם הקבוצה המתפצלת על מטריצת המרחקים.</p>
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong> ממוצע המרחקים לאחרים: <span dir="ltr">A = 2</span>, <span dir="ltr">B = 2.5</span>, <span dir="ltr">C = 2.5</span>, <span dir="ltr">D = 2.5</span>, <span dir="ltr">E = 3.5</span>. העצם <span dir="ltr">E</span> פותח את הקבוצה המתפצלת.</div>
+        <div class="reveal-step">ההפרשים:<br><span dir="ltr">A: 1.67 − 3 = −1.33</span><br><span dir="ltr">B: 2.33 − 3 = −0.67</span><br><span dir="ltr">C: 1.67 − 5 = −3.33</span><br><span dir="ltr">D: 2.33 − 3 = −0.67</span><br>כולם שליליים, ולכן הפיצול הוא <span dir="ltr">{E}</span> ו-<span dir="ltr">{A,B,C,D}</span>, כמו בשקף.</div>
+        <div class="reveal-step">באשכול <span dir="ltr">{A,B,C,D}</span> (קוטר <span dir="ltr">4</span>) הממוצעים הגבוהים הם של <span dir="ltr">B</span> ושל <span dir="ltr">D</span> (<span dir="ltr">2.33</span>). בוחרים את <span dir="ltr">B</span>. ההפרש של <span dir="ltr">A</span> הוא <span dir="ltr">2 − 1 = 1</span>, חיובי, ולכן <span dir="ltr">A</span> עובר אליו.</div>
+        <div class="reveal-step">ההפרשים הבאים:<br><span dir="ltr">C: 1 − 2 = −1</span><br><span dir="ltr">D: 1 − 3 = −2</span><br>שניהם שליליים, ולכן <span dir="ltr">{A,B}</span> ו-<span dir="ltr">{C,D}</span>. גם בחירה ב-<span dir="ltr">D</span> מביאה לאותה חלוקה.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08.pdf</span>, עמ׳ 104–107</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">צריך ליישר 200 רצפי חלבון. מדוע לא משתמשים בתכנות דינמי מדויק?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="השיטה המדויקת מבטיחה דווקא פתרון אופטימלי. הבעיה היא העלות.">כי הוא נותן פתרון לא אופטימלי</button></li>
+        <li><button data-correct="true" data-feedback="נכון. המטריצה גדלה בממד לכל רצף, ולכן זה מעשי רק לכמה רצפים בודדים.">כי הוא אינו מעשי ליותר מכמה רצפים</button></li>
+        <li><button data-feedback="התכנות הדינמי עובד גם על חלבונים, עם מטריצות ניקוד.">כי הוא עובד רק על דנ״א</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">שתי הרצות של שיטה פרוגרסיבית על אותם רצפים, בסדר צירוף שונה, נתנו יישורים שונים. מה ההסבר?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. רווחים שנקבעו בצעדים הראשונים נשארים, ולכן הסדר משפיע על התוצאה.">התוצאה תלויה בסדר הצירוף</button></li>
+        <li><button data-feedback="התוצאה השונה היא תכונה של השיטה, לא בהכרח תקלה.">זו בהכרח תקלה בתוכנה</button></li>
+        <li><button data-feedback="בשיטה הפרוגרסיבית לא משנים בדיעבד רווחים שנקבעו.">הרווחים המוקדמים תמיד מתוקנים בסוף</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">המרחק מ-<span dir="ltr">x</span> אל <span dir="ltr">m</span> הוא <span dir="ltr">0.2</span>, ואל <span dir="ltr">n</span> הוא <span dir="ltr">0.5</span>. הצומת <span dir="ltr">m</span> מייצג 3 רצפים, והצומת <span dir="ltr">n</span> רצף אחד. מה נותנת הנוסחה של <span dir="ltr">WPGMA</span> מהשקף?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הערך 0.35 הוא הממוצע הפשוט, בלי לשקלל את מספר הרצפים.">המרחק 0.35</button></li>
+        <li><button data-feedback="הערך 0.2 הוא קישור יחיד, המינימום.">המרחק 0.2</button></li>
+        <li><button data-correct="true" data-feedback="נכון. (3·0.2 + 1·0.5) / 4 = 1.1 / 4 = 0.275.">המרחק 0.275</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">המרחקים: <span dir="ltr">PQ = 3</span>, <span dir="ltr">PR = 7</span>, <span dir="ltr">QR = 5</span>. אחרי מיזוג <span dir="ltr">P</span> עם <span dir="ltr">Q</span> בקישור מלא, מה המרחק אל <span dir="ltr">R</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. קישור מלא לוקח את המקסימום: max(7, 5) = 7.">המרחק 7</button></li>
+        <li><button data-feedback="המספר 5 הוא תוצאת קישור יחיד, המינימום.">המרחק 5</button></li>
+        <li><button data-feedback="המספר 6 הוא הממוצע, לא המקסימום.">המרחק 6</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בשיטת <span dir="ltr">DIANA</span>, ממוצע המרחק של עצם לשאר שמחוץ לקבוצה המתפצלת הוא <span dir="ltr">4</span>, ולעצמים שבתוכה <span dir="ltr">6</span>. מה עושים איתו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההפרש הוא 4 − 6 = −2, שלילי. מרחק גדול יותר לקבוצה המתפצלת הוא סיבה להישאר.">מעבירים אותו, כי המרחק אליה גדול יותר</button></li>
+        <li><button data-correct="true" data-feedback="נכון. D = 4 − 6 = −2 שלילי: העצם קרוב יותר לאשכול המקורי.">משאירים אותו, כי D שלילי</button></li>
+        <li><button data-feedback="כל עצם שייך לצד אחד בלבד.">משייכים אותו לשני הצדדים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">יש שני אשכולות: באחד 6 עצמים והמרחק הגדול בתוכו <span dir="ltr">2</span>, ובשני 3 עצמים והמרחק הגדול <span dir="ltr">9</span>. את מי תפצל <span dir="ltr">DIANA</span> קודם לפי צעדי השקף?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הבחירה לפי הקוטר, לא לפי מספר העצמים.">את בן 6 העצמים, כי הוא הגדול</button></li>
+        <li><button data-feedback="בכל צעד מפצלים אשכול אחד, הנבחר לפי הקוטר.">את שניהם באותו צעד</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בוחרים את האשכול עם הקוטר הגדול ביותר, כלומר 9.">את בן 3 העצמים, כי קוטרו גדול</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">שני יישורים מרובים של אותו חלבון משתי תוכנות ממקמים היסטידין חשוב בעמודות שונות. מה סביר לעשות?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="לפי השקף אין גישה אחת שהיא הטובה ביותר, ולכן אין תוכנה שצודקת תמיד.">להאמין תמיד לתוכנה הוותיקה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. אלגוריתמים שונים נותנים תשובות שונות, והידוע על תפקיד השייר עוזר לשפוט.">לבדוק את התוצאה מול הידוע על תפקיד השייר</button></li>
+        <li><button data-feedback="גם שייר שמור וחשוב יכול שלא להתיישר באלגוריתם מסוים.">להסיק שההיסטידין אינו שמור כלל</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

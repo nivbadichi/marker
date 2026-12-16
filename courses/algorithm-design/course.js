@@ -73,6 +73,66 @@ window.COURSE = {
       ]
     },
     {
+      title: 'אשכולות (Clustering)',
+      modules: [
+        { id: '22-clustering-intro', title: 'אשכולות (Clustering): הבעיה וקללת הממדיות', short: 'מבוא לאשכולות',
+          desc: 'מה זה אשכול, למה קשה לאשכל נתונים רב-ממדיים, ואילו שיטות קיימות', minutes: 20, sources: ['clustering.pdf'] },
+        { id: '23-hierarchical', title: 'אשכול היררכי: מרכז כובד ונציג מרכזי', short: 'אשכול היררכי',
+          desc: 'ממזגים שוב ושוב את שני האשכולות הקרובים, במרחב אוקלידי ולא-אוקלידי', minutes: 25, sources: ['clustering.pdf'] },
+        { id: '24-k-means', title: 'אלגוריתם K-means ובחירת k', short: 'אלגוריתם K-means',
+          desc: 'שיוך נקודות ועדכון מרכזים עד התכנסות, ושיטת המרפק לבחירת מספר האשכולות', minutes: 20, sources: ['clustering.pdf'] },
+        { id: '25-bfr', title: 'אלגוריתם BFR: אשכול נתונים גדולים', short: 'אלגוריתם BFR',
+          desc: 'סיכום אשכולות בכמה מספרים, שלוש קבוצות נקודות ומרחק מהלנוביס', minutes: 30, sources: ['clustering.pdf'] },
+        { id: '26-cure-streams', title: 'אלגוריתם CURE ואשכול בזרמי נתונים', short: 'אלגוריתם CURE וזרמים',
+          desc: 'אשכולות בכל צורה בעזרת נקודות מייצגות, ואשכול של החלק האחרון בזרם בעזרת דליים', minutes: 30, sources: ['clustering.pdf'] }
+      ]
+    },
+    {
+      title: 'פרסום ברשת (Advertising on the Web)',
+      modules: [
+        { id: '27-online-matching', title: 'אלגוריתמים מקוונים ושידוך מקוון (Online Matching)', short: 'שידוך מקוון',
+          desc: 'פרסום לפי ביצועים, אלגוריתמים מקוונים, יחס תחרותי, ולמה החמדן לשידוך מקוון מגיע לפחות לחצי', minutes: 30, sources: ['advertising-web.pdf'] },
+        { id: '28-adwords-balance', title: 'בעיית AdWords והאלגוריתם BALANCE', short: 'AdWords ו-BALANCE',
+          desc: 'דירוג לפי הצעה כפול CTR, תקציבים, החמדן מול BALANCE, וההוכחה ליחס 3/4 בשני מפרסמים', minutes: 35, sources: ['advertising-web.pdf'] },
+        { id: '29-balance-general', title: 'האלגוריתם BALANCE במקרה הכללי', short: 'BALANCE הכללי',
+          desc: 'הקלט הגרוע שנותן 1−1/e, ומה משנים כשההצעות והתקציבים שונים', minutes: 30, sources: ['advertising-web.pdf'] },
+        { id: '30-adwords-implementation', title: 'מימוש AdWords: התאמת הצעות', short: 'מימוש AdWords',
+          desc: 'טבלאות גיבוב להצעות, זיכרון, והתאמת זרם מסמכים בעזרת סטטוס וסדר מילים', minutes: 30, sources: ['advertising-web.pdf'] }
+      ]
+    },
+    {
+      title: 'מערכות המלצה (Recommendation Systems)',
+      modules: [
+        { id: '31-recommender-model', title: 'מערכות המלצה: המודל ומטריצת התועלת', short: 'מודל ההמלצה',
+          desc: 'למה צריך מסננים כשיש שפע, איך מתארים העדפות במטריצה דלילה, ואילו בעיות צריך לפתור', minutes: 20, sources: ['recommender-systems.pdf'] },
+        { id: '32-content-based', title: 'המלצה מבוססת תוכן (Content-based) ו-TF-IDF', short: 'מבוסס תוכן',
+          desc: 'פרופילים של פריטים ושל משתמשים, ניקוד TF-IDF וניבוי לפי קוסינוס', minutes: 25, sources: ['recommender-systems.pdf'] },
+        { id: '33-collaborative-filtering', title: 'סינון שיתופי (Collaborative Filtering)', short: 'סינון שיתופי',
+          desc: 'מוצאים משתמשים או פריטים דומים ומנבאים דירוג בממוצע משוקלל', minutes: 35, sources: ['recommender-systems.pdf'] },
+        { id: '34-hybrid-evaluation', title: 'שיטות משולבות, הערכת המלצות וסיבוכיות', short: 'הערכה וסיבוכיות',
+          desc: 'משלבים גישות, מודדים את איכות הניבויים, ומבינים מה יקר בחישוב', minutes: 20, sources: ['recommender-systems.pdf'] },
+        { id: '35-uv-decomposition', title: 'הורדת ממדים: פירוק UV', short: 'פירוק UV',
+          desc: 'מקרבים את מטריצת התועלת במכפלה של שתי מטריצות דקות, איבר אחר איבר', minutes: 45, sources: ['recommender-systems.pdf'] }
+      ]
+    },
+    {
+      title: 'למידת מכונה בקנה מידה גדול',
+      modules: [
+        { id: '36-ml-intro-knn', title: 'למידת מכונה ולמידה מהשכנים הקרובים', short: 'מבוא ושכנים קרובים',
+          desc: 'למידה מונחית ולא מונחית, אימון ומבחן, ואיך חוזים לפי הנקודות הקרובות', minutes: 30, sources: ['large-scale-ml.pdf'] },
+        { id: '37-decision-trees', title: 'עצי החלטה ומדדי אי-טוהר', short: 'עצי החלטה',
+          desc: 'ג׳יני, אנטרופיה ובחירת המבחן שבכל צומת, למאפיין מספרי ולמאפיין קטגוריאלי', minutes: 35, sources: ['large-scale-ml.pdf'] },
+        { id: '38-perceptron', title: 'פרספטרון: מסווג ליניארי שלומד מטעויות', short: 'פרספטרון',
+          desc: 'כלל העדכון, התכנסות וחסם טעויות, מתי לעצור, וסיווג לכמה מחלקות', minutes: 35, sources: ['large-scale-ml.pdf'] },
+        { id: '39-winnow', title: 'אלגוריתם Winnow, מפריד עבה והשוואה לפרספטרון', short: 'Winnow',
+          desc: 'עדכון כפלי במקום חיבורי, גרסה מאוזנת, שוליים, ומתי לבחור בכל אלגוריתם', minutes: 30, sources: ['large-scale-ml.pdf'] },
+        { id: '40-svm-margin', title: 'מכונת וקטורים תומכים (SVM): השוליים הגדולים ביותר', short: 'שוליים ב-SVM',
+          desc: 'למה בוחרים את המפריד עם השוליים הרחבים ביותר, איך γ = 1/‖w‖, ומהם וקטורים תומכים', minutes: 30, sources: ['svm.pdf'] },
+        { id: '41-svm-training', title: 'אימון SVM: קנסות, ירידה בגרדיאנט ומחלקות מרובות', short: 'אימון SVM',
+          desc: 'משתני רפיון, הפרמטר C, הפסד ציר, ירידה בגרדיאנט רגילה וסטוכסטית, וסיווג ליותר משתי מחלקות', minutes: 35, sources: ['svm.pdf'] }
+      ]
+    },
+    {
       title: 'מבחני תרגול',
       modules: [
         { id: '19-mock-exam-easy', title: 'מבחן תרגול: רמה קלה', short: 'מבחן תרגול: קל',
@@ -85,19 +145,6 @@ window.COURSE = {
           desc: 'מבחן תרגול שנכתב לאתר: תרחישים שמחברים כמה פרקים וחישובים במספרים חדשים, עם פתרונות מאחורי כפתור', minutes: 135,
           sources: ['approximation-algorithms.pdf', 'lp-approximation.pdf', 'finding-similar-items-1.pdf', 'finding-similar-items-2.pdf'] }
       ]
-    },
-    {
-      title: 'בהמשך הסמסטר',
-      modules: [
-        { soon: true, when: 'מפגשים 7–8', title: 'אשכולות (Clustering)',
-          desc: 'מבוא לטכניקות אשכול, אשכול היררכי, אלגוריתמי K-means, אלגוריתם CURE, אשכול במרחבים לא-אוקלידיים ואשכול לזרמים' },
-        { soon: true, when: 'מפגשים 9–10', title: 'פרסום ברשת (Advertising on the Web)',
-          desc: 'פרסום מקוון, אלגוריתמים מקוונים, בעיית השידוך (Matching), בעיית Adwords ומימוש Adwords' },
-        { soon: true, when: 'מפגשים 11–12', title: 'מערכות המלצה (Recommendation Systems)',
-          desc: 'מודל למערכות המלצה, המלצות מבוססות תוכן, סינון שיתופי (Collaborative Filtering) והורדת ממדים' },
-        { soon: true, when: 'מפגשים 13–14', title: 'למידת מכונה בקנה מידה גדול',
-          desc: 'מודל הלמידה, פרספטרונים, SVM ולמידה מהשכנים הקרובים' }
-      ]
     }
   ],
 
@@ -109,7 +156,12 @@ window.COURSE = {
       { title: 'אלגוריתמי קירוב', file: 'approximation-algorithms.pdf', pages: 51 },
       { title: 'קירוב מבוסס תכנון ליניארי (LP)', file: 'lp-approximation.pdf', pages: 55 },
       { title: 'מציאת פריטים דומים, חלק א׳: מסמכים, Minhash ו-LSH', file: 'finding-similar-items-1.pdf', pages: 50 },
-      { title: 'מציאת פריטים דומים, חלק ב׳: מדדי מרחק ומשפחות LSH', file: 'finding-similar-items-2.pdf', pages: 30 }
+      { title: 'מציאת פריטים דומים, חלק ב׳: מדדי מרחק ומשפחות LSH', file: 'finding-similar-items-2.pdf', pages: 30 },
+      { title: 'אשכולות (Clustering)', file: 'clustering.pdf', pages: 60 },
+      { title: 'פרסום ברשת (Advertising on the Web)', file: 'advertising-web.pdf', pages: 45 },
+      { title: 'מערכות המלצה (Recommender Systems)', file: 'recommender-systems.pdf', pages: 68 },
+      { title: 'למידת מכונה בקנה מידה גדול', file: 'large-scale-ml.pdf', pages: 45 },
+      { title: 'מכונות וקטורים תומכים (SVM)', file: 'svm.pdf', pages: 30 }
     ] }
   ]
 };

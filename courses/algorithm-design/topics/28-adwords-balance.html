@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>בעיית AdWords והאלגוריתם BALANCE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="28-adwords-balance">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: לא לשרוף תקציב מוקדם מדי</h2>
+    <p>
+      שאילתות מגיעות בזו אחר זו, ולכל מפרסם תקציב מוגבל. מי שמקבל את השאילתות הראשונות עלול לגמור את התקציב,
+      ואז שאילתות מאוחרות שרק הוא רוצה נשארות בלי מודעה. הפתרון שהפרק בונה: להעדיף את מי שנשאר לו הכי הרבה.
+      זה ממשיך ישירות את <a href="27-online-matching.html">השידוך המקוון</a>.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">advertising-web.pdf</span>, עמ׳ 6–7, 26</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. בעיית AdWords</h2>
+    <p><span class="term" data-term="adwords-problem">בעיית AdWords</span>. נתונים:</p>
+    <ol>
+      <li>קבוצה של הצעות מחיר (<span dir="ltr">bids</span>) של מפרסמים על שאילתות חיפוש.</li>
+      <li>שיעור הקלקה (<span class="term" data-term="click-through-rate">CTR</span>) לכל זוג של מפרסם ושאילתה.</li>
+      <li>תקציב לכל מפרסם (למשל לחודש).</li>
+      <li>מגבלה על מספר המודעות שמוצגות עם כל שאילתה.</li>
+    </ol>
+    <p>לכל שאילתה צריך להחזיר קבוצת מפרסמים כך ש:</p>
+    <ol>
+      <li>גודל הקבוצה לא עולה על מגבלת המודעות לשאילתה.</li>
+      <li>כל מפרסם בה הציע מחיר על השאילתה.</li>
+      <li>לכל מפרסם בה נשאר מספיק תקציב לשלם אם ילחצו על המודעה.</li>
+    </ol>
+    <p>
+      זרם שאילתות <span dir="ltr">q<sub>1</sub>, q<sub>2</sub>, …</span> מגיע למנוע החיפוש. כש-<span dir="ltr">q<sub>i</sub></span> מגיעה,
+      המנוע חייב לבחור את תת-הקבוצה של המפרסמים שיוצגו. המטרה: למקסם את ההכנסות של המנוע. ברור שצריך
+      <a href="27-online-matching.html">אלגוריתם מקוון</a>.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">advertising-web.pdf</span>, עמ׳ 19–20</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. החידוש של AdWords: לדרג לפי הצעה כפול CTR</h2>
+    <p>
+      המדד <span dir="ltr">CTR</span> (<span dir="ltr">Click-Through Rate</span>) הוא היחס בין מספר ההקלקות שמודעה מקבלת למספר
+      החשיפות (<span dir="ltr">impressions</span>, כמה פעמים הוצגה). הפתרון הפשוט: במקום ההצעה הגולמית, משתמשים
+      ב<span class="term" data-term="expected-revenue">תוחלת ההכנסה</span>, <span dir="ltr">Bid&nbsp;×&nbsp;CTR</span>.
+    </p>
+    <table>
+      <thead><tr><th>מפרסם</th><th>הצעה</th><th>שיעור הקלקה</th><th>תוחלת ההכנסה</th></tr></thead>
+      <tbody>
+        <tr><td>מפרסם <span dir="ltr">A</span></td><td>סכום <span dir="ltr">$1.00</span></td><td>שיעור <span dir="ltr">1%</span></td><td>תוחלת <span dir="ltr">1¢</span></td></tr>
+        <tr><td>מפרסם <span dir="ltr">B</span></td><td>סכום <span dir="ltr">$0.75</span></td><td>שיעור <span dir="ltr">2%</span></td><td>תוחלת <span dir="ltr">1.5¢</span></td></tr>
+        <tr><td>מפרסם <span dir="ltr">C</span></td><td>סכום <span dir="ltr">$0.50</span></td><td>שיעור <span dir="ltr">2.5%</span></td><td>תוחלת <span dir="ltr">1.125¢</span></td></tr>
+      </tbody>
+    </table>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הדירוג">באיזה סדר ידורגו המפרסמים?</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step">לפי ההצעה בלבד הסדר היה <span dir="ltr">A, B, C</span>.</div>
+        <div class="reveal-step">לפי <span dir="ltr">Bid&nbsp;×&nbsp;CTR</span> הסדר הוא <span dir="ltr">B</span> (<span dir="ltr">1.5¢</span>), אחריו <span dir="ltr">C</span> (<span dir="ltr">1.125¢</span>) ואחרון <span dir="ltr">A</span> (<span dir="ltr">1¢</span>). המציע הגבוה ביותר ירד לסוף.</div>
+      </div>
+    </div>
+    <aside class="callout callout-warn">
+      <p>
+        השקף קורא לגודל הזה “<span dir="ltr">expected revenue per click</span>”. לפי ההגדרות שלו עצמו, ההצעה משולמת על הקלקה,
+        ולכן <span dir="ltr">Bid&nbsp;×&nbsp;CTR</span> הוא תוחלת ההכנסה מ<strong>חשיפה</strong> אחת. למשל <span dir="ltr">$1.00&nbsp;×&nbsp;1%&nbsp;=&nbsp;1¢</span> לכל הצגה.
+      </p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">advertising-web.pdf</span>, עמ׳ 20–22</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. סיבוכים: תקציב ו-CTR</h2>
+    <p><strong>תקציב.</strong> לכל מפרסם תקציב מוגבל, ומנוע החיפוש מתחייב לא לחייב אותו ביותר מהתקציב היומי.</p>
+    <aside class="callout callout-note">
+      <p>בהגדרת הבעיה התקציב ניתן “למשל לחודש”, וכאן הוא יומי. בשני המקרים העיקרון זהה: יש תקרה שאסור לעבור.</p>
+    </aside>
+    <p><strong>שיעור ההקלקה.</strong> לכל מודעה סיכוי שונה שילחצו עליה. בשקף:</p>
+    <ul>
+      <li>מפרסם 1 מציע <span dir="ltr">$2</span>, והסתברות ההקלקה היא <span dir="ltr">0.1</span>.</li>
+      <li>מפרסם 2 מציע <span dir="ltr">$1</span>, והסתברות ההקלקה היא <span dir="ltr">0.5</span>.</li>
+    </ul>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">את מי עדיף להציג?</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים:</strong> תוחלת ההכנסה של מפרסם 1 היא <span dir="ltr">$2&nbsp;×&nbsp;0.1&nbsp;=&nbsp;$0.20</span>.</div>
+        <div class="reveal-step">תוחלת ההכנסה של מפרסם 2 היא <span dir="ltr">$1&nbsp;×&nbsp;0.5&nbsp;=&nbsp;$0.50</span>, ולכן הוא עדיף, אף שההצעה שלו חצי.</div>
+      </div>
+    </div>
+    <p>
+      את ה-<span dir="ltr">CTR</span> מודדים לפי ההיסטוריה, וזו בעיה קשה מאוד:
+      <span class="term" data-term="exploration-exploitation">חקירה מול ניצול</span> (<span dir="ltr">Exploration vs. exploitation</span>).
+    </p>
+    <ul>
+      <li>ניצול (<span dir="ltr">Exploit</span>): להמשיך להציג מודעה שיש עליה הערכת <span dir="ltr">CTR</span> טובה.</li>
+      <li>חקירה (<span dir="ltr">Explore</span>): להציג מודעה חדשה לגמרי כדי להכיר טוב יותר את ה-<span dir="ltr">CTR</span> שלה.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">advertising-web.pdf</span>, עמ׳ 23</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. הסביבה המפושטת והאלגוריתם החמדן</h2>
+    <p>כדי לנתח, מפשטים:</p>
+    <ul>
+      <li>לכל שאילתה מוצגת מודעה אחת.</li>
+      <li>לכל המפרסמים אותו תקציב <span dir="ltr">B</span>.</li>
+      <li>לכל המודעות אותה הסתברות הקלקה.</li>
+      <li>הערך של כל מודעה זהה ושווה 1.</li>
+    </ul>
+    <p>האלגוריתם הפשוט ביותר הוא חמדן: לשאילתה בוחרים מפרסם כלשהו שהציע 1 עליה (ויש לו עוד תקציב). היחס התחרותי שלו הוא <span dir="ltr">1/2</span>.</p>
+
+    <h3>תרחיש גרוע לחמדן</h3>
+    <ul>
+      <li>שני מפרסמים: <span dir="ltr">A</span> מציע על שאילתה <span dir="ltr">x</span>, ו-<span dir="ltr">B</span> מציע על <span dir="ltr">x</span> ועל <span dir="ltr">y</span>.</li>
+      <li>לשניהם תקציב <span dir="ltr">$4</span>.</li>
+      <li>זרם השאילתות: <span dir="ltr">x x x x y y y y</span>.</li>
+    </ul>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">מה הבחירה הגרועה של החמדן, ומה האופטימום?</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step">החמדן במקרה הגרוע: <span dir="ltr">B B B B _ _ _ _</span>. התקציב של <span dir="ltr">B</span> נגמר, ו-<span dir="ltr">A</span> לא מציע על <span dir="ltr">y</span>. הכנסה 4.</div>
+        <div class="reveal-step">האופטימום: <span dir="ltr">A A A A B B B B</span>. הכנסה 8.</div>
+        <div class="reveal-step">היחס הוא <span dir="ltr">4/8&nbsp;=&nbsp;1/2</span>, וזה המקרה הגרוע ביותר.</div>
+      </div>
+    </div>
+    <aside class="callout callout-note">
+      <p>החמדן דטרמיניסטי: שוויון נשבר תמיד באותה דרך.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">advertising-web.pdf</span>, עמ׳ 24–25</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. האלגוריתם BALANCE</h2>
+    <p>
+      האלגוריתם <span class="term" data-term="balance-algorithm">BALANCE</span> הוא של
+      <span dir="ltr">Mehta, Saberi, Vazirani, Vazirani</span> (מסומן <span dir="ltr">MSVV</span>):
+      לכל שאילתה בוחרים את המפרסם עם <strong>התקציב הלא-מנוצל הגדול ביותר</strong> (מבין אלה שהציעו עליה).
+      שוויון נשבר באופן שרירותי, אבל דטרמיניסטי.
+    </p>
+<pre><code>for each query q:
+  S = bidders on q with budget left
+  if S is empty: show nothing
+  else: pick i in S with the
+        largest unspent budget
+        budget[i] -= 1</code></pre>
+    <p>בדוגמה מקודם (<span dir="ltr">x x x x y y y y</span>, תקציב 4 לכל אחד):</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת ההרצה">הצגת הבחירות של BALANCE</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step">הבחירות בשקף: <span dir="ltr">A B A B B B _ _</span>. האלגוריתם בוחר כאן בשוויון את <span dir="ltr">A</span>.</div>
+        <div class="reveal-step">הכנסה 6 לעומת 8 באופטימום <span dir="ltr">A A A A B B B B</span>.</div>
+        <div class="reveal-step">באופן כללי, לשני מפרסמים היחס התחרותי של <span dir="ltr">BALANCE</span> הוא <span dir="ltr">3/4</span>.</div>
+      </div>
+    </div>
+    <figure class="viz-wrap">
+      <div class="viz" data-viz="28-balance"></div>
+      <figcaption>הריצו את הזרם שאילתה אחר שאילתה והשוו בין החמדן במקרה הגרוע ל-<span dir="ltr">BALANCE</span> · <span dir="ltr">advertising-web.pdf</span>, עמ׳ 24–27</figcaption>
+    </figure>
+    <p class="source-tag">מקור: <span dir="ltr">advertising-web.pdf</span>, עמ׳ 26–27</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. ניתוח: שני מפרסמים, יחס 3/4</h2>
+    <p>
+      המקרה הפשוט, בלי הגבלת הכלליות: מפרסמים <span dir="ltr">A<sub>1</sub></span> ו-<span dir="ltr">A<sub>2</sub></span>,
+      לכל אחד תקציב <span dir="ltr">B&nbsp;≥&nbsp;1</span>, והאופטימום ממצה את שני התקציבים. לכן הכנסת האופטימום היא <span dir="ltr">2B</span>.
+    </p>
+    <p><strong>אבחנה:</strong> <span dir="ltr">BALANCE</span> חייב למצות לפחות תקציב אחד.</p>
+    <ul>
+      <li>אילו לא, היה אפשר להקצות עוד שאילתות.</li>
+      <li>בכל פעם ש-<span dir="ltr">BALANCE</span> טועה (שני המפרסמים מציעים על השאילתה), התקציב הלא-מנוצל רק קטן.</li>
+      <li>האופטימום ממצה את שני התקציבים, ולכן אחד מהם בוודאות יתמצה.</li>
+    </ul>
+    <p>
+      בהנחה ש-<span dir="ltr">BALANCE</span> ממצה את התקציב של <span dir="ltr">A<sub>2</sub></span> ומקצה <span dir="ltr">x</span> שאילתות פחות מהאופטימום,
+      ההכנסה שלו היא <span dir="ltr">BAL&nbsp;=&nbsp;2B&nbsp;−&nbsp;x&nbsp;=&nbsp;B&nbsp;+&nbsp;y</span>, כאשר <span dir="ltr">y</span> היא מספר השאילתות ש-<span dir="ltr">A<sub>1</sub></span> קיבל,
+      ו-<span dir="ltr">x&nbsp;+&nbsp;y&nbsp;=&nbsp;B</span>. השאילתות שלא הוקצו שייכות ל-<span dir="ltr">A<sub>2</sub></span> באופטימום: אילו היה אפשר לתת אותן
+      ל-<span dir="ltr">A<sub>1</sub></span>, זה היה קורה, כי נשאר לו תקציב.
+    </p>
+    <figure class="pdf-figure">
+      <img src="../figures/28-adwords-balance/analysis.png" alt="עמודות תקציב: בפתרון האופטימלי כל מפרסם מקבל B שאילתות; אצל BALANCE נשארות x שאילתות שלא שובצו ו-A1 מקבל y; מוצגים שני מקרים לפי כמה משאילתות A1 עברו אל A2" loading="lazy">
+      <figcaption>שני המקרים בהוכחה. בציור: כחול הן שאילתות של <span dir="ltr">A<sub>1</sub></span> באופטימום, ירוק של <span dir="ltr">A<sub>2</sub></span> · <span dir="ltr">advertising-web.pdf</span>, עמ׳ 29</figcaption>
+    </figure>
+    <p><strong>המטרה:</strong> להראות <span dir="ltr">y&nbsp;≥&nbsp;x</span>.</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת ההוכחה">הצגת שני המקרים</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>מקרה 1:</strong> לכל היותר חצי מהשאילתות של <span dir="ltr">A<sub>1</sub></span> הוקצו ל-<span dir="ltr">A<sub>2</sub></span>. אז <span dir="ltr">y&nbsp;≥&nbsp;B/2</span>, ולכן <span dir="ltr">y&nbsp;≥&nbsp;x</span>.</div>
+        <div class="reveal-step"><strong>מקרה 2:</strong> יותר מחצי מהן הוקצו ל-<span dir="ltr">A<sub>2</sub></span>. מסתכלים על האחרונה שהוקצתה כך. באותו רגע, לפי השקף, היתרה של <span dir="ltr">A<sub>2</sub></span> הייתה גדולה מזו של <span dir="ltr">A<sub>1</sub></span>: <span dir="ltr">B<sub>2</sub>&nbsp;&gt;&nbsp;B<sub>1</sub></span> (כאן <span dir="ltr">B<sub>i</sub></span> היא היתרה, לא התקציב ההתחלתי).</div>
+        <div class="reveal-step">גם <span dir="ltr">B<sub>2</sub>&nbsp;&lt;&nbsp;B/2</span>, כי יותר מחצי משאילתות <span dir="ltr">A<sub>1</sub></span> כבר הלכו אליו. לכן <span dir="ltr">B<sub>1</sub>&nbsp;&lt;&nbsp;B/2</span>, ומה שנשאר לא מנוצל הוא <span dir="ltr">x&nbsp;≤&nbsp;B/2</span>. מכיוון ש-<span dir="ltr">x&nbsp;+&nbsp;y&nbsp;=&nbsp;B</span>, מתקבל <span dir="ltr">y&nbsp;≥&nbsp;x</span>.</div>
+        <div class="reveal-step"><strong>מסקנה:</strong> ההכנסה המינימלית מתקבלת ב-<span dir="ltr">x&nbsp;=&nbsp;y&nbsp;=&nbsp;B/2</span>, והיא <span dir="ltr">3B/2</span>. היחס התחרותי: <span dir="ltr">(3B/2)&nbsp;/&nbsp;2B&nbsp;=&nbsp;3/4</span>.</div>
+      </div>
+    </div>
+    <aside class="callout callout-note">
+      <p>בשוויון יתרות האלגוריתם עדיין יכול לבחור ב-<span dir="ltr">A<sub>2</sub></span>, ואז <span dir="ltr">B<sub>2</sub>&nbsp;=&nbsp;B<sub>1</sub></span>. המסקנה <span dir="ltr">B<sub>1</sub>&nbsp;&lt;&nbsp;B/2</span> לא משתנה.</p>
+    </aside>
+    <p>ומה קורה עם הרבה מפרסמים, או עם הצעות שונות? <a href="29-balance-general.html">BALANCE במקרה הכללי</a>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">advertising-web.pdf</span>, עמ׳ 28–29</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">שלוש הצעות: <span dir="ltr">P</span> מציע <span dir="ltr">$2.00</span> עם <span dir="ltr">CTR</span> של <span dir="ltr">0.5%</span>, <span dir="ltr">Q</span> מציע <span dir="ltr">$0.60</span> עם <span dir="ltr">3%</span>, <span dir="ltr">R</span> מציע <span dir="ltr">$1.20</span> עם <span dir="ltr">1%</span>. מוצגת מודעה אחת. את מי לבחור?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="לו ההצעה הגבוהה ביותר, אבל 2.00 כפול 0.5% הוא 1 סנט בלבד לחשיפה, הנמוך מכולם.">המפרסם P</button></li>
+        <li><button data-correct="true" data-feedback="נכון. התוחלות הן 1 סנט ל-P, 1.8 סנט ל-Q ו-1.2 סנט ל-R.">המפרסם Q</button></li>
+        <li><button data-feedback="התוחלת של R היא 1.2 סנט, פחות מ-1.8 סנט של Q.">המפרסם R</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מותר להציג 2 מודעות. <span dir="ltr">A</span> הציע על השאילתה ויש לו תקציב; <span dir="ltr">B</span> לא הציע עליה; <span dir="ltr">C</span> הציע <span dir="ltr">$0.75</span> ונשארו לו <span dir="ltr">$0.40</span>; <span dir="ltr">D</span> הציע ויש לו תקציב. איזו קבוצה חוקית?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ל-C נשארו 0.40 דולר, פחות ממה שהוא צריך לשלם אם ילחצו.">הקבוצה של A ושל C</button></li>
+        <li><button data-correct="true" data-feedback="נכון. שניהם הציעו על השאילתה, לשניהם יש תקציב, והקבוצה לא גדולה מהמגבלה.">הקבוצה של A ושל D</button></li>
+        <li><button data-feedback="המפרסם B לא הציע על השאילתה, ולכן אסור להציג אותו גם אם יש לו תקציב.">הקבוצה של B ושל D</button></li>
+        <li><button data-feedback="שלוש מודעות חורגות מהמגבלה של 2, וגם B לא הציע על השאילתה.">הקבוצה של A, של B ושל D</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">אותם <span dir="ltr">A</span> (על <span dir="ltr">x</span>) ו-<span dir="ltr">B</span> (על <span dir="ltr">x, y</span>), תקציב 3 לכל אחד, והזרם הוא <span dir="ltr">y y y x x x</span>. מה ההכנסה של החמדן במקרה הגרוע?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="לא. שלוש שאילתות y מקבלות את B, וגם שאילתות x מקבלות מודעה, מ-A.">הכנסה של 3</button></li>
+        <li><button data-feedback="לא. אחרי שלוש שאילתות y התקציב של B נגמר, אבל A פנוי לגמרי לכל שלוש שאילתות x.">הכנסה של 4</button></li>
+        <li><button data-correct="true" data-feedback="נכון. B לוקח את שלוש ה-y, ואז x יכולות ללכת רק ל-A. אין מקום לטעות, והחמדן משיג את האופטימום. הסדר של הקלט קובע.">הכנסה של 6, כמו האופטימום</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">שוב <span dir="ltr">A</span> (על <span dir="ltr">x</span>) ו-<span dir="ltr">B</span> (על <span dir="ltr">x, y</span>), תקציב 2 לכל אחד, זרם <span dir="ltr">x x y y</span>, ובשוויון <span dir="ltr">BALANCE</span> בוחר ב-<span dir="ltr">B</span>. מה ההכנסה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זו הבחירה של החמדן הגרוע (B B). BALANCE נותן את x השנייה ל-A, כי אז יתרתו גדולה יותר.">הכנסה של 2</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הבחירות: B (שוויון), A (יתרה 2 מול 1), B ל-y, ואז ל-B אין תקציב. 3 מתוך 4 אפשריים.">הכנסה של 3</button></li>
+        <li><button data-feedback="זה האופטימום (A A B B). כדי להגיע אליו צריך לדעת מראש שיגיעו שאילתות y.">הכנסה של 4</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בדוגמה של <span dir="ltr">x x x x y y y y</span> עם תקציב 4, משנים את שבירת השוויון: תמיד <span dir="ltr">B</span>. מה ההכנסה של <span dir="ltr">BALANCE</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. על x הבחירות הן B, A, B, A, כלומר כל אחד מקבל שתיים. ל-B נשארות 2 עבור y. סך הכל 6, כמו בשבירה לטובת A.">הכנסה של 6</button></li>
+        <li><button data-feedback="לא. BALANCE לא נותן ל-B את כל ה-x: אחרי כל בחירה ב-B היתרה של A גדולה יותר.">הכנסה של 4</button></li>
+        <li><button data-feedback="לא. כדי לקבל 8 כל ארבע ה-x צריכות ללכת ל-A, ו-BALANCE מחלק אותן בין השניים.">הכנסה של 8</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">שני מפרסמים, תקציב <span dir="ltr">B&nbsp;=&nbsp;100</span> לכל אחד, והאופטימום ממצה את שניהם. איזו הכנסה <strong>לא</strong> ייתכן ש-<span dir="ltr">BALANCE</span> ישיג?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. ההכנסה המינימלית היא 3B/2, כלומר 150.">הכנסה של 140</button></li>
+        <li><button data-feedback="ייתכן: זה בדיוק המינימום, x = y = 50.">הכנסה של 150</button></li>
+        <li><button data-feedback="ייתכן: כאן x = 40 ו-y = 60, ומתקיים y ≥ x.">הכנסה של 160</button></li>
+        <li><button data-feedback="ייתכן: בקלט נוח BALANCE משיג את האופטימום.">הכנסה של 200</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מנוע מציג תמיד רק את המודעה עם התוחלת הגבוהה ביותר לפי המדידות עד היום. מודעה חדשה, שאין עליה נתונים, עלתה למערכת. מה הבעיה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. זה ניצול בלי חקירה: בלי חשיפות אין הקלקות ואין הערכת CTR, גם אם המודעה החדשה טובה יותר.">בלי להציג אותה לפעמים לא תהיה לה הערכת <span dir="ltr">CTR</span></button></li>
+        <li><button data-feedback="לא. CTR לא ידוע מראש; מודדים אותו לפי ההיסטוריה של הצגות והקלקות.">אפשר לחשב את ה-<span dir="ltr">CTR</span> שלה מההצעה שלה</button></li>
+        <li><button data-feedback="לא. חקירה פירושה להציג את החדשה מדי פעם; להציג רק אותה היה מוותר על הניצול לגמרי.">צריך להציג אותה בכל שאילתה מעכשיו</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+<script src="../viz/28-balance.js" defer></script>
+</body>
+</html>

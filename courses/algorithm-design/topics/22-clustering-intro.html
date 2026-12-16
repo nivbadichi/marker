@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אשכולות: הבעיה, קללת הממדיות ושיטות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="22-clustering-intro">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: להבין את המבנה של ענן נקודות</h2>
+<p>השקף הראשון מציג נתונים במרחב רב-ממדי, ואת המטרה: כשנתון ענן של נקודות, רוצים להבין את המבנה שלו. הכלי לכך הוא
+<span class="term" data-term="clustering">אשכול</span> (<span dir="ltr">Clustering</span>): חלוקה של הנקודות לקבוצות.</p>
+<p>דוגמה לתמונה בראש: נקודות על דף. חלק מהן מצטופפות בפינה אחת, חלק בפינה אחרת, ונקודה בודדה עומדת רחוק מכולן.
+כל צופף כזה הוא <span class="term" data-term="cluster">אשכול</span> (<span dir="ltr">cluster</span>), והבודדה היא <span class="term" data-term="outlier">חריגה</span> (<span dir="ltr">outlier</span>).</p>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 1</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. הגדרת בעיית האשכול</h2>
+<p>ההגדרה שבשקף: נתונה <strong>קבוצה של נקודות</strong> עם מושג של <strong>מרחק</strong> בין נקודות. יש לקבץ את הנקודות למספר כלשהו של אשכולות, כך ש:</p>
+<ul>
+<li>חברים באותו אשכול קרובים, כלומר דומים, זה לזה.</li>
+<li>חברים באשכולות שונים אינם דומים.</li>
+</ul>
+<figure class="pdf-figure">
+<img src="../figures/22-clustering-intro/problem.png" alt="שלושה אשכולות של נקודות, כל אחד בתוך אליפסה צבעונית, ושתי נקודות בודדות מחוץ לאליפסות שאחת מהן מסומנת כחריגה" loading="lazy">
+<figcaption>אשכולות ונקודה חריגה; בדרך כלל הנקודות במרחב רב-ממדי והדמיון מוגדר בעזרת מדד מרחק · <span dir="ltr">clustering.pdf</span>, עמ׳ 3</figcaption>
+</figure>
+<p>לפי השקף, בדרך כלל הנקודות נמצאות במרחב רב-ממדי, והדמיון מוגדר בעזרת <span class="term" data-term="distance-measure">מדד מרחק</span> (<span dir="ltr">distance measure</span>), למשל:
+<span class="term" data-term="euclidean-distance">אוקלידי</span> (<span dir="ltr">Euclidean</span>), <span class="term" data-term="cosine-distance">קוסינוס</span> (<span dir="ltr">Cosine</span>), <span class="term" data-term="jaccard-distance">ז׳קאר</span> (<span dir="ltr">Jaccard</span>) או <span class="term" data-term="edit-distance">מרחק עריכה</span> (<span dir="ltr">edit distance</span>).</p>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 2–3</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. למה אשכול הוא בעיה קשה</h2>
+<p>לפי השקף, אשכול בשני ממדים <em>נראה</em> קל, וגם אשכול של כמות קטנה של נתונים נראה קל. ברוב המקרים המראה אינו מטעה.
+הקושי מתחיל כשהיישום כולל לא 2 ממדים אלא 10 או 10,000.</p>
+<figure class="pdf-figure">
+<img src="../figures/22-clustering-intro/hard.png" alt="ענן נקודות צבעוני עם אשכולות חופפים, ולצידו ההסבר שאשכול בשני ממדים נראה קל ומרחבים רב-ממדיים נראים אחרת" loading="lazy">
+<figcaption>אשכולות בשני ממדים מול מרחבים רב-ממדיים · <span dir="ltr">clustering.pdf</span>, עמ׳ 5</figcaption>
+</figure>
+<p>מרחבים רב-ממדיים נראים אחרת: כמעט כל זוגות הנקודות נמצאים בערך באותו מרחק. לתופעה קוראים
+<span class="term" data-term="curse-of-dimensionality">קללת הממדיות</span> (<span dir="ltr">The curse of dimensionality</span>):</p>
+<ul>
+<li>הכול "רחוק" זה מזה בערך באותה מידה.</li>
+<li>המרחקים בין נקודות אקראיות נוטים להתכנס לטווח צר.</li>
+</ul>
+<p>לדוגמה, במרחק אוקלידי ב-<span dir="ltr">d</span> ממדים:</p>
+<p>המרחק: <span dir="ltr">d(x, y) = √( Σ (x<sub>i</sub> − y<sub>i</sub>)<sup>2</sup> )</span>, כאשר <span dir="ltr">i</span> רץ מ-1 עד <span dir="ltr">d</span>.</p>
+<p>שתי נקודות אקראיות צריכות להיות קרובות <strong>בכל הממדים בו-זמנית</strong>. ככל שמספר הממדים גדל, גם הפרשים קטנים מצטברים,
+וההסתברות שהנקודות יהיו קרובות שואפת ל-0.</p>
+<p>יתר על כן, בממדים גבוהים המרחק המינימלי והמרחק המקסימלי בין נקודות כמעט זהים. זו הגבולה שבשקף:</p>
+<p>הגבול: <span dir="ltr">lim<sub>d→∞</sub> (max d(x,y) − min d(x,y)) / min d(x,y) = 0</span></p>
+<aside class="callout callout-key">
+<p>כשהפער בין הקרוב ביותר לרחוק ביותר נעלם ביחס למרחק עצמו, "קרוב" ו"רחוק" כמעט מפסיקים להבדיל בין זוגות, ולכן קשה להחליט מי שייך לאשכול של מי.</p>
+</aside>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 4–7</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. דוגמה: אשכולות של שירים</h2>
+<p>באופן אינטואיטיבי, מוזיקה מתחלקת לקטגוריות, ולקוחות מעדיפים כמה קטגוריות. אבל מה זו קטגוריה בעצם? לפי השקף:</p>
+<ul>
+<li>ייצוג כל שיר בקבוצת הלקוחות שהאזינו לו.</li>
+<li>שירים דומים הם אלה שיש להם קבוצות לקוחות דומות, ולהפך.</li>
+</ul>
+<p>מרחב כל השירים: מרחב עם ממד אחד לכל לקוח, שבו הערך בכל ממד הוא 0 או 1 בלבד. שיר הוא הנקודה <span dir="ltr">(x<sub>1</sub>, x<sub>2</sub>, …, x<sub>d</sub>)</span>,
+כאשר <span dir="ltr">x<sub>i</sub> = 1</span> אם ורק אם הלקוח ה-<span dir="ltr">i</span> האזין לשיר.</p>
+<p>לפי השקף, אצל <span dir="ltr">Amazon</span> הממד הוא עשרות מיליונים, והמשימה היא למצוא אשכולות של שירים דומים.</p>
+<p><strong>תרגול:</strong> יש 5 לקוחות. לשיר א׳ האזינו לקוחות 1, 2, 4, ולשיר ב׳ האזינו לקוחות 2, 4, 5. איך נראות שתי הנקודות?</p>
+<div class="reveal">
+<button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+<div class="reveal-body" hidden>
+<div class="reveal-step">פתרון מוצע, לא מהשקפים (הדוגמה המספרית נועדה להמחשה).</div>
+<div class="reveal-step">שיר א׳ הוא הנקודה <span dir="ltr">(1, 1, 0, 1, 0)</span>.</div>
+<div class="reveal-step">שיר ב׳ הוא הנקודה <span dir="ltr">(0, 1, 0, 1, 1)</span>.</div>
+<div class="reveal-step">שתי הנקודות שונות בשני ממדים (לקוחות 1 ו-5), ולכן המרחק האוקלידי הוא <span dir="ltr">√2 ≈&nbsp;1.41</span>.</div>
+</div>
+</div>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 8</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. שלוש דרכים למדוד מרחק בין קבוצות</h2>
+<p>כמו בשירים, גם מסמכים אפשר לראות כקבוצות של מילים או של <span class="term" data-term="shingling">שינגלים</span> (<span dir="ltr">shingles</span>), ואז יש בחירה:</p>
+<table>
+<thead><tr><th>איך מסתכלים על הקבוצה</th><th>מדד המרחק</th></tr></thead>
+<tbody>
+<tr><td>קבוצות כווקטורים</td><td>מרחק קוסינוס (<span dir="ltr">cosine distance</span>)</td></tr>
+<tr><td>קבוצות כקבוצות</td><td>מרחק ז׳קאר (<span dir="ltr">Jaccard distance</span>)</td></tr>
+<tr><td>קבוצות כנקודות</td><td>מרחק אוקלידי (<span dir="ltr">Euclidean distance</span>)</td></tr>
+</tbody>
+</table>
+<p>ההגדרות המלאות של המדדים נמצאות <a href="17-ls-families.html">בפרק על מדדי מרחק</a>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 9</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. מפת השיטות</h2>
+<p>השקף מחלק את שיטות האשכול לשתי משפחות.</p>
+<p><strong><span class="term" data-term="hierarchical-clustering">אשכול היררכי</span> (<span dir="ltr">Hierarchical</span>):</strong></p>
+<ul>
+<li>מלמטה למעלה, <span class="term" data-term="agglomerative">מצבר</span> (<span dir="ltr">Agglomerative</span>): בהתחלה כל נקודה היא אשכול, ושוב ושוב ממזגים את שני האשכולות "הקרובים ביותר" לאחד.</li>
+<li>מלמעלה למטה, <span class="term" data-term="divisive">מפצל</span> (<span dir="ltr">Divisive</span>): מתחילים באשכול אחד ומפצלים אותו רקורסיבית.</li>
+</ul>
+<p><strong><span class="term" data-term="point-assignment">שיוך נקודות</span> (<span dir="ltr">Point assignment</span>):</strong></p>
+<ul>
+<li>מחזיקים קבוצה של אשכולות.</li>
+<li>כל נקודה שייכת לאשכול "הקרוב ביותר".</li>
+</ul>
+<figure class="pdf-figure">
+<img src="../figures/22-clustering-intro/methods.png" alt="רשימת שיטות האשכול לצד דנדרוגרם צבעוני ולצד שלושה ענני נקודות" loading="lazy">
+<figcaption>שתי משפחות השיטות: עץ מיזוגים מול חלוקה לעננים · <span dir="ltr">clustering.pdf</span>, עמ׳ 10</figcaption>
+</figure>
+<p>המשך היחידה: <a href="23-hierarchical.html">אשכול היררכי</a>, <a href="24-k-means.html">אלגוריתם K-means</a>,
+<a href="25-bfr.html">אלגוריתם BFR לנתונים גדולים</a> ו<a href="26-cure-streams.html">אלגוריתם CURE ואשכול בזרמים</a>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 10</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. בדקו את עצמכם</h2>
+<div class="quiz">
+<p class="quiz-q">חנות מקוונת מייצגת כל ספר בווקטור של 0 ו-1 באורך מספר הלקוחות. מתי שני ספרים יהיו קרובים במרחב הזה?</p>
+<ul class="quiz-opts">
+<li><button data-feedback="לא בהכרח. שני ספרים פופולריים יכולים להימכר ללקוחות שונים לגמרי, ואז הם שונים בהרבה ממדים.">כששניהם נמכרו הרבה</button></li>
+<li><button data-correct="true" data-feedback="נכון. כל לקוח הוא ממד, ושני ספרים עם קבוצות לקוחות דומות מסכימים ברוב הממדים.">כשכמעט אותם לקוחות קנו את שניהם</button></li>
+<li><button data-feedback="לא. הייצוג לא משתמש בקטגוריות; המטרה היא לגלות אותן מתוך קבוצות הלקוחות.">כשהם מאותה קטגוריה בקטלוג</button></li>
+</ul>
+</div>
+<div class="quiz">
+<p class="quiz-q">נתונות 500 נקודות אקראיות ב-10,000 ממדים. לכל נקודה מחפשים את השכנה הקרובה ביותר ואת הרחוקה ביותר. מה צפוי לפי קללת הממדיות?</p>
+<ul class="quiz-opts">
+<li><button data-correct="true" data-feedback="נכון. היחס (מקסימום פחות מינימום) חלקי מינימום שואף ל-0 כשמספר הממדים גדל.">שני המרחקים יהיו קרובים זה לזה ביחס לגודלם</button></li>
+<li><button data-feedback="הפוך. להיות קרובות בכל 10,000 הממדים בו-זמנית כמעט לא קורה, ולכן ההסתברות לקרבה שואפת ל-0.">השכנה הקרובה תהיה במרחק כמעט 0</button></li>
+<li><button data-feedback="לא. דווקא הפער היחסי נעלם, כי המרחקים מתרכזים בטווח צר.">המרחק המקסימלי יהיה גדול פי אלף מהמינימלי</button></li>
+</ul>
+</div>
+<div class="quiz">
+<p class="quiz-q">למה בדיקה בעין של אשכולות בציור דו-ממדי לא מלמדת מה יקרה ב-10,000 ממדים?</p>
+<ul class="quiz-opts">
+<li><button data-feedback="יש: מרחק אוקלידי פועל בכל מספר ממדים.">כי בשני ממדים אין מדד מרחק</button></li>
+<li><button data-correct="true" data-feedback="נכון. מרחבים רב-ממדיים מתנהגים אחרת, והאינטואיציה מהדף לא עוברת אליהם.">כי במרחב רב-ממדי המרחקים בין זוגות כמעט שווים, תופעה שלא רואים בשני ממדים</button></li>
+<li><button data-feedback="אפשר להגדיר אשכול בכל ממד; הקושי הוא להפריד בין קרוב לרחוק.">כי ב-10,000 ממדים אין אפשרות להגדיר אשכול</button></li>
+</ul>
+</div>
+<div class="quiz">
+<p class="quiz-q">שני מסמכים מיוצגים כקבוצות מילים, ורוצים מדד שמסתכל רק על החיתוך והאיחוד. מה מתאים?</p>
+<ul class="quiz-opts">
+<li><button data-feedback="זה המדד כשמסתכלים על הקבוצות כנקודות, לא כקבוצות.">מרחק אוקלידי</button></li>
+<li><button data-feedback="זה המדד כשמסתכלים על הקבוצות כווקטורים, לפי הזווית ביניהם.">מרחק קוסינוס</button></li>
+<li><button data-correct="true" data-feedback="נכון. כשהקבוצות נשארות קבוצות, משתמשים במרחק ז׳קאר, שמבוסס על החיתוך והאיחוד.">מרחק ז׳קאר</button></li>
+</ul>
+</div>
+<div class="quiz">
+<p class="quiz-q">אלגוריתם מתחיל מ-100 נקודות, כל אחת אשכול לבדה, ומבצע מיזוגים עד שנשארים 4 אשכולות. איך קוראים לגישה, וכמה מיזוגים בוצעו?</p>
+<ul class="quiz-opts">
+<li><button data-correct="true" data-feedback="נכון. זו גישה מלמטה למעלה, וכל מיזוג מקטין את מספר האשכולות באחד: 100 − 4 = 96.">אשכול מצבר, 96 מיזוגים</button></li>
+<li><button data-feedback="מפצל מתחיל מאשכול אחד ומפצל אותו; כאן מתחילים מנקודות בודדות וממזגים.">אשכול מפצל, 96 מיזוגים</button></li>
+<li><button data-feedback="בשיוך נקודות לא ממזגים אשכולות בהדרגה; מחזיקים אשכולות ומשייכים אליהם נקודות.">שיוך נקודות, 4 מיזוגים</button></li>
+</ul>
+</div>
+<div class="quiz">
+<p class="quiz-q">בציור יש נקודה אחת רחוקה משלושה צופפי נקודות. מה נכון לגביה?</p>
+<ul class="quiz-opts">
+<li><button data-feedback="אשכול הוא קבוצה של נקודות קרובות; נקודה בודדה ורחוקה אינה צופף גדול.">היא חייבת להיות אשכול גדול</button></li>
+<li><button data-correct="true" data-feedback="נכון. בציורי השקפים נקודה כזאת מסומנת כחריגה.">היא חריגה: לא קרובה לחברי אף אשכול</button></li>
+<li><button data-feedback="לא. חריגות הן חלק רגיל מנתונים; אין בהן כשלעצמן כישלון.">היא מוכיחה שהאשכול נכשל</button></li>
+</ul>
+</div>
+<div class="quiz">
+<p class="quiz-q">מה ההבדל בין אשכול מצבר לשיוך נקודות?</p>
+<ul class="quiz-opts">
+<li><button data-feedback="שתי המשפחות משתמשות במרחק: האחת כדי למצוא את שני האשכולות הקרובים, והשנייה כדי לשייך נקודה.">רק שיוך נקודות משתמש במרחק</button></li>
+<li><button data-feedback="שתי המשפחות מייצרות אשכולות.">רק אשכול מצבר מייצר אשכולות</button></li>
+<li><button data-correct="true" data-feedback="נכון. זה ההבדל בין שתי המשפחות בשקף הסקירה.">מצבר ממזג אשכולות צעד אחר צעד, ושיוך נקודות מחזיק אשכולות ומצרף כל נקודה לקרוב אליה</button></li>
+</ul>
+</div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ביואינפורמטיקה והתא: המפגש בין ביולוגיה למחשבים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="31-bioinformatics-cell">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: ביולוגיה עם הרבה מאוד נתונים</h2>
+    <p>
+      <span class="term" data-term="bioinformatics">ביואינפורמטיקה</span> (<span dir="ltr">Bioinformatics</span>) היא ענף מדעי שעוסק בחקר, בעיבוד ובאחסון של מידע ביולוגי באמצעים ממוחשבים.
+      הענף משלב תחומים ממדעי החיים ומטכנולוגיות המידע, והתפתח יחד עם הגידול האקספוננציאלי במידע הביולוגי הזמין:
+      דנ״א, רנ״א, רצפים של חלבונים ומטבוליטים, ועד מידע על אינטראקציות ומבנים של ביומולקולות.
+    </p>
+    <p>
+      לפי השקף, מהפכת ה״אומיקות״ (גנום, טרנסקריפטום, פרוטאום, מטבולום, אינטראקטום ועוד) יצרה צורך בכלים חישוביים להצגה ולניתוח של כמויות נתונים גדולות,
+      כולל ניבוי של מאפיינים כמו מבנה ותפקיד.
+    </p>
+    <figure class="pdf-figure">
+      <img src="../figures/31-bioinformatics-cell/fields.png" alt="עיגול מרכזי Bioinformatics מוקף בעיגולים של מדעי המחשב, כימיה, ביוכימיה, ביולוגיה, סטטיסטיקה, מתמטיקה והנדסה" loading="lazy">
+      <figcaption>ביואינפורמטיקה כנקודת המפגש של כמה תחומים · <span dir="ltr">lecture-08.pdf</span>, עמ׳ 3</figcaption>
+    </figure>
+    <p>
+      ההגדרה הקצרה באנגלית: התחום המדעי שבו ביולוגיה, מדעי המחשב וטכנולוגיית המידע מתמזגים לדיסציפלינה אחת.
+      השקף מלווה אותה בציור: כמה מדענים ממששים פיל, וכל אחד מתאר את הביואינפורמטיקה לפי החלק שמולו.
+    </p>
+    <aside class="callout callout-key">
+      <p>ביואינפורמטיקה = שימוש בכלים חישוביים כדי להפיק ידע ממידע ביולוגי גדול.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08.pdf</span>, עמ׳ 2–4</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. שלושה כיווני מפגש בין ביולוגיה למחשבים</h2>
+    <table>
+      <thead><tr><th>הכיוון</th><th>מה כלול בו</th></tr></thead>
+      <tbody>
+        <tr><td>מחשבים ביולוגיים (<span dir="ltr">Biological computers</span>)</td><td>מתגים, חיישנים וזיכרונות ביולוגיים, וחישוב מולקולרי (<span dir="ltr">Molecular computation</span>)</td></tr>
+        <tr><td>ביולוגיה בתוך מדעי המחשב (<span dir="ltr">Biology in Computer Science</span>)</td><td>רשתות נוירונים, אלגוריתמים גנטיים, רובוטיקה, בינה מלאכותית, ראייה מלאכותית</td></tr>
+        <tr><td>מחשבים בתוך הביולוגיה (<span dir="ltr">Computers in biology</span>)</td><td>התאמת מחרוזות, פרויקטי גנום, חיזוי מבנה תלת-ממדי ותפקיד של חלבונים, ניתוח בתפוקה גבוהה (ביטוי גנים), חקר המוח, אימונולוגיה חישובית, אוטומטים תאיים, דינמיקת אוכלוסיות (אפידמיולוגיה)</td></tr>
+      </tbody>
+    </table>
+    <p>
+      בשקף, את הכיוון השלישי מסמנת הכותרת <span dir="ltr">bioinformatics</span>.
+      בנוסף, ארבעה נושאים צבועים בירוק לצד הכיתוב ״חישוביות ביולוגית״: חישוב מולקולרי, רשתות נוירונים, אלגוריתמים גנטיים ואוטומטים תאיים.
+      רשתות נוירונים מוסברות בפרק <a href="14-perceptron.html">מנוירון ביולוגי לפרספטרון</a>.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08.pdf</span>, עמ׳ 5</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. מהתא ועד היצור החי</h2>
+    <p>
+      הרקע הביולוגי נפתח בשאלה, תחת הכותרת ״סיפור דוד וגולית״: איך אנטיביוטיקה קטנה משביתה את הריבוזום הענק?
+      כדי לענות עליה צריך להכיר את התא ואת מה שקורה בתוכו. המשך הסיפור נמצא ב<a href="32-dna-proteins.html">פרק הבא</a>.
+    </p>
+    <p>גוף האדם מורכב מתאים, והם מסודרים בהיררכיה:</p>
+    <table>
+      <thead><tr><th>הרמה</th><th>ההגדרה</th><th>הדוגמה מהשקף</th></tr></thead>
+      <tbody>
+        <tr><td><span class="term" data-term="cell">תא</span></td><td>יחידת החיים הקטנה ביותר</td><td>תא שריר</td></tr>
+        <tr><td>רקמה</td><td>קבוצת תאים בעלי תפקיד ומבנה זהה</td><td>רקמת שריר</td></tr>
+        <tr><td>איבר</td><td>כמה סוגי רקמות שפועלות יחד</td><td>זרוע</td></tr>
+        <tr><td>מערכת</td><td>כמה איברים שמתפקדים יחד בגוף</td><td>מערכת הקיבה</td></tr>
+        <tr><td>יצור (אורגניזם)</td><td>כלל המערכות שמאפשרות את תפקודו של היצור החי</td><td>אדם</td></tr>
+      </tbody>
+    </table>
+    <p>התא הוא היחידה הביולוגית הקטנה ביותר שיש לה מאפייני חיים. תא (של צמח או של בעל חיים):</p>
+    <ul>
+      <li>מקיים פעילות של חילוף חומרים.</li>
+      <li>חש ומגיב לשינויים בסביבתו.</li>
+      <li>בעל כושר התרבות.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08.pdf</span>, עמ׳ 7–9</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. תאים וסדרי גודל</h2>
+    <p>
+      קיימים סוגים רבים של תאים, שמבצעים תפקידים שונים ויש להם גדלים וצורות שונים. אולם לכולם מבנה בסיסי דומה.
+      תאים נמדדים במיקרומטרים: מיקרו הוא מיליונית, כלומר מיקרומטר הוא מיליונית המטר, שהיא אלפית המילימטר.
+    </p>
+    <table>
+      <thead><tr><th>התא</th><th>הגודל במילימטר</th><th>הגודל במיקרומטר</th></tr></thead>
+      <tbody>
+        <tr><td>תא עצב (אורך)</td><td dir="ltr">1000</td><td dir="ltr">1,000,000</td></tr>
+        <tr><td>תא שריר (אורך)</td><td dir="ltr">10</td><td dir="ltr">10,000</td></tr>
+        <tr><td>תא ביצה של אישה (קוטר)</td><td dir="ltr">0.1</td><td dir="ltr">100</td></tr>
+        <tr><td>תא אפיתל לחי (קוטר)</td><td dir="ltr">0.02</td><td dir="ltr">20</td></tr>
+        <tr><td>תא דם אדום (קוטר)</td><td dir="ltr">0.009</td><td dir="ltr">9</td></tr>
+        <tr><td>תא זרע של גבר (אורך)</td><td dir="ltr">0.004</td><td dir="ltr">4</td></tr>
+        <tr><td>תא חיידק, סטפילוקוקוס (קוטר)</td><td dir="ltr">0.002</td><td dir="ltr">2</td></tr>
+      </tbody>
+    </table>
+    <figure class="pdf-figure">
+      <img src="../figures/31-bioinformatics-cell/cell-sizes.png" alt="ציור של תא עצב, תא שריר, תא ביצה ותא זרע, תא אפיתל, תא דם אדום וחיידק, מהגדול לקטן, עם הגודל של כל אחד" loading="lazy">
+      <figcaption>גודלם היחסי של התאים · <span dir="ltr">lecture-08.pdf</span>, עמ׳ 17</figcaption>
+    </figure>
+    <p>התמונות בשקפים 11–16 צולמו במיקרוסקופ אלקטרונים, מוגדלות אלפי מונים, והצבעים בהן הם צביעת מחשב.</p>
+    <div class="reveal">
+      <p><strong>תרגיל:</strong> פי כמה ארוך תא שריר (<span dir="ltr">10</span> מ״מ) מקוטרו של תא חיידק (<span dir="ltr">0.002</span> מ״מ)?</p>
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים:</strong> באותן יחידות, <span dir="ltr">10,000 / 2 = 5,000</span>. תא שריר ארוך פי <span dir="ltr">5,000</span>.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08.pdf</span>, עמ׳ 10–17</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. מבנה התא והגרעין</h2>
+    <p>שלושה חלקים של התא שחשובים להמשך:</p>
+    <table>
+      <thead><tr><th>החלק</th><th>מה הוא עושה</th></tr></thead>
+      <tbody>
+        <tr><td>קרום התא</td><td>מעין גדר: מפריד בין התא לסביבתו החיצונית ומשמש מסננת לחומרים שונים</td></tr>
+        <tr><td>גרעין התא</td><td>שם נמצא הצופן, ההוראות לבניית חלבונים, במולקולת הדנ״א</td></tr>
+        <tr><td><span class="term" data-term="ribosome">ריבוזום</span></td><td>אברון שאחראי על ייצור החלבונים בתא</td></tr>
+      </tbody>
+    </table>
+    <figure class="pdf-figure">
+      <img src="../figures/31-bioinformatics-cell/cell-structure.png" alt="תרשים תא עם חצים אל קרום התא, גרעין התא והריבוזום והסבר לכל אחד" loading="lazy">
+      <figcaption>מבנה התא: קרום, גרעין וריבוזום · <span dir="ltr">lecture-08.pdf</span>, עמ׳ 18</figcaption>
+    </figure>
+    <p>בתמונת הגרעין בשקף 19 מסומנים, בין היתר, קרום הגרעין, נקבוביות הגרעין (<span dir="ltr">Nuclear pore</span>), הגרעינון (<span dir="ltr">Nucleolus</span>) ואזורי הדנ״א.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08.pdf</span>, עמ׳ 18–19</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">מעבדה אוספת מיליוני רצפים של חלבונים וכותבת תוכנה שמנבאת את תפקידם. לאיזה כיוון מפגש בשקף זה שייך?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. כאן המחשב משרת שאלה ביולוגית, וחיזוי תפקיד של חלבונים מופיע ברשימה של מחשבים בביולוגיה.">מחשבים בתוך הביולוגיה</button></li>
+        <li><button data-feedback="בכיוון הזה רעיון ביולוגי נכנס לתוך מדעי המחשב, כמו רשתות נוירונים. כאן התוכנה פותרת בעיה ביולוגית.">ביולוגיה בתוך מדעי המחשב</button></li>
+        <li><button data-feedback="מחשבים ביולוגיים הם רכיבים ביולוגיים שמחשבים, כמו מתגים וזיכרונות ביולוגיים. כאן המחשב רגיל.">מחשבים ביולוגיים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מהנדסת משתמשת ברעיון של ברירה ותורשה כדי לפתור בעיית שיבוץ משמרות. לאיזה כיוון שייכת הדוגמה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הבעיה לא ביולוגית בכלל. מה שמגיע מהביולוגיה הוא השיטה.">ביואינפורמטיקה של מידע ביולוגי</button></li>
+        <li><button data-correct="true" data-feedback="נכון. אלגוריתם גנטי לוקח רעיון ביולוגי ופותר איתו בעיה במדעי המחשב.">ביולוגיה בתוך מדעי המחשב</button></li>
+        <li><button data-feedback="חישוב מולקולרי שייך למחשבים ביולוגיים. כאן רק הרעיון ביולוגי, והחישוב רץ על מחשב.">חישוב מולקולרי</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">קבוצה של תאים זהים במבנה ובתפקיד, שעדיין אינם משולבים עם תאים מסוג אחר. איזו רמה זו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="איבר נוצר רק כשכמה סוגי רקמות פועלים יחד.">רמת האיבר</button></li>
+        <li><button data-feedback="מערכת היא כמה איברים שמתפקדים יחד.">רמת המערכת</button></li>
+        <li><button data-correct="true" data-feedback="נכון. זו בדיוק ההגדרה של רקמה: קבוצת תאים בעלי תפקיד ומבנה זהה.">רמת הרקמה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">עצם עגול בקוטר <span dir="ltr">0.05</span> מ״מ נצפה במיקרוסקופ. כמה מיקרומטרים קוטרו?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. מילימטר אחד הוא 1,000 מיקרומטר, ולכן 0.05 × 1,000 = 50.">בדיוק 50 מיקרומטר</button></li>
+        <li><button data-feedback="כאן הכפל היה ב-100. מילימטר מכיל 1,000 מיקרומטר, לא 100.">בדיוק 5 מיקרומטר</button></li>
+        <li><button data-feedback="זה כפל במיליון, המעבר ממטר למיקרומטר. כאן הנתון במילימטרים.">בדיוק 50,000 מיקרומטר</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">חומר מסוים פוגע רק בקרום התא. איזו יכולת של התא נפגעת ישירות?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הצופן נמצא בגרעין, בתוך מולקולת הדנ״א, ולא בקרום.">שמירת ההוראות לבניית חלבונים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הקרום מפריד בין התא לסביבתו ומסנן חומרים.">סינון החומרים בין התא לסביבה</button></li>
+        <li><button data-feedback="ייצור החלבונים הוא תפקיד הריבוזום.">הרכבת החלבון עצמו</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בתא יש גרעין תקין והוראות תקינות, אבל כל הריבוזומים מושבתים. מה יקרה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההוראות נשארות בגרעין. הן לא תלויות בריבוזום.">ההוראות בדנ״א יימחקו</button></li>
+        <li><button data-feedback="הקרום כבר קיים, והשבתת הריבוזום לא נוגעת ישירות בתפקיד הסינון שלו.">הקרום יפסיק מיד לסנן</button></li>
+        <li><button data-correct="true" data-feedback="נכון. יש הוראות אבל אין מי שמייצר לפיהן: הריבוזום הוא האחראי על ייצור החלבונים.">לא ייוצרו חלבונים חדשים</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

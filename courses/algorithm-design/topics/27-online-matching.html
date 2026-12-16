@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פרסום ברשת, אלגוריתמים מקוונים ושידוך מקוון</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="27-online-matching">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: איזו מודעה להציג, ולמי</h2>
+    <p>
+      לפי השקפים יש שלושה מודלים להכנסה של מדיה: פרסום (<span dir="ltr">Advertising</span>: טלוויזיה, רדיו, יישומי רשת),
+      מינוי (<span dir="ltr">Subscription</span>: שירותים) ומודל משולב (<span dir="ltr">Hybrid</span>: עיתונים, כתבי עת).
+    </p>
+    <p>
+      לרשת יש יתרון שאין למדיה מודפסת: אפשר להתאים את המודעה. משתמשים במידע על הגולש כדי להחליט איזו מודעה להציג לו,
+      בלי תלות בדף שהוא קורא.
+    </p>
+    <p>איפה מופיעות מודעות ברשת:</p>
+    <ul>
+      <li>אתרים כמו <span dir="ltr">eBay</span> שמאפשרים פרסום ישיר של מודעות, בחינם, בתשלום או בעמלה.</li>
+      <li>אתרים שמציגים מודעות במחיר קבוע לכל חשיפה (<span dir="ltr">impression</span>, בשקף: הצגה לכל הורדה).</li>
+      <li>חנויות מקוונות כמו <span dir="ltr">Amazon</span>: ספק המוצר לא משלם על המודעה. החנות בוחרת אותה כדי להגדיל את ההסתברות שהלקוח יתעניין.</li>
+      <li>מודעות חיפוש (<span dir="ltr">Search ads</span>): משובצות בין תוצאות של שאילתות חיפוש. בהן עוסק הנושא.</li>
+    </ul>
+    <aside class="callout callout-key">
+      <p>השאלה של כל הנושא: איך מטפלים בפרסום בצורה אלגוריתמית?</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">advertising-web.pdf</span>, עמ׳ 1–2</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. פרסום לפי ביצועים</h2>
+    <p>
+      בסביבות שנת 2000 הציגה חברת <span dir="ltr">Overture</span>
+      <span class="term" data-term="performance-based-advertising">פרסום לפי ביצועים</span> (<span dir="ltr">Performance-Based Advertising</span>):
+    </p>
+    <ul>
+      <li>מפרסמים מגישים <span class="term" data-term="bid">הצעת מחיר</span> (<span dir="ltr">bid</span>) על מילות חיפוש.</li>
+      <li>כשמישהו מחפש את המילה, מוצגת המודעה של המציע הגבוה ביותר.</li>
+      <li>המפרסם מחויב רק אם לוחצים על המודעה.</li>
+    </ul>
+    <p>
+      בסביבות 2002 אימצה <span dir="ltr">Google</span> מודל דומה עם כמה שינויים, בשם
+      <span class="term" data-term="adwords">AdWords</span>. לפי השקף זה עובד: תעשייה של מיליארדי דולרים.
+    </p>
+    <p>יש כאן שתי שאלות שונות:</p>
+    <ul>
+      <li>אילו מודעות להציג לשאילתה נתונה? <strong>זו השאלה שהנושא עוסק בה.</strong></li>
+      <li>אילו מילים כדאי למפרסם לקנות, ובאיזה מחיר? בזה הנושא לא עוסק.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">advertising-web.pdf</span>, עמ׳ 3–4</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. אלגוריתמים מקוונים</h2>
+    <p>
+      במודל הקלאסי, <span class="term" data-term="offline-algorithm">אלגוריתם לא מקוון</span> (<span dir="ltr">offline algorithm</span>)
+      רואה את כל הקלט ואז מחשב ממנו משהו.
+    </p>
+    <p>
+      לעומתו, <span class="term" data-term="online-algorithm">אלגוריתם מקוון</span> (<span dir="ltr">online algorithm</span>)
+      רואה את הקלט חלק אחר חלק, וחייב לקבל החלטות <strong>בלתי הפיכות</strong> בדרך. השקף מציין שהמודל דומה למודל זרם הנתונים
+      (<span dir="ltr">data stream model</span>).
+    </p>
+    <aside class="callout callout-note">
+      <p>
+        השקף שואל גם: מה ההבדל בין מודל הזרם למודל המקוון? המצגת לא נותנת תשובה. מה שכן נאמר בה על המודל המקוון:
+        כל החלטה מתקבלת בדרך ואי אפשר לבטל אותה.
+      </p>
+    </aside>
+
+    <h3>דוגמה: ספה</h3>
+    <ul>
+      <li>יצרן רהיטים <span dir="ltr">A</span> הציע 10 סנט על מילת החיפוש <span dir="ltr">“chesterfield”</span> (סוג של ספה).</li>
+      <li>יצרן <span dir="ltr">B</span> הציע 20 סנט גם על <span dir="ltr">“chesterfield”</span> וגם על <span dir="ltr">“sofa”</span>.</li>
+      <li>לכל אחד תקציב חודשי של <span dir="ltr">$100</span>, ואין מציעים נוספים על המילים האלה.</li>
+      <li>בתחילת החודש מגיעה שאילתה <span dir="ltr">“chesterfield”</span>, ומותר להציג מודעה אחת בלבד.</li>
+    </ul>
+    <p>את מי להציג?</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הדיון">הצגת הדיון שבשקף</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step">טבעי להציג את <span dir="ltr">B</span>, כי הוא משלם יותר.</div>
+        <div class="reveal-step">אבל אם בהמשך החודש יגיעו הרבה שאילתות <span dir="ltr">“sofa”</span> ומעט מאוד <span dir="ltr">“chesterfield”</span>, אז <span dir="ltr">B</span> ינצל את כל התקציב שלו, ו-<span dir="ltr">A</span> לא ינצל את שלו.</div>
+        <div class="reveal-step">לכן אפשר היה לעשות טוב יותר לכולם. ידיעת העתיד הייתה עוזרת, ואלגוריתם מקוון לא יודע אותו.</div>
+      </div>
+    </div>
+    <aside class="callout callout-warn">
+      <p>
+        בשקף כתוב שאפשר היה לעשות טוב יותר ל-<span dir="ltr">A</span>, ל-<span dir="ltr">B</span> “<span dir="ltr">and the advertiser</span>”.
+        הרי <span dir="ltr">A</span> ו-<span dir="ltr">B</span> הם עצמם המפרסמים, ולכן כנראה הכוונה למי שמציג את המודעות, כלומר מנוע החיפוש.
+      </p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">advertising-web.pdf</span>, עמ׳ 5–7</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. אלגוריתמים חמדנים ויחס תחרותי</h2>
+    <p>
+      אלגוריתמים מקוונים רבים הם <span class="term" data-term="greedy-algorithm">חמדנים</span> (<span dir="ltr">greedy</span>):
+      לכל איבר קלט שמגיע, הם מחליטים לפי מה שממקסם פונקציה כלשהי של האיבר ושל העבר. דוגמה מהשקף:
+      להקצות שאילתה למציע הגבוה ביותר שעוד נשאר לו תקציב.
+    </p>
+    <aside class="callout callout-note">
+      <p>אלגוריתם חמדן שהקורס כבר פגש: בחירת הקבוצה המכסה ביותר ב<a href="05-set-cover.html">כיסוי קבוצות</a>.</p>
+    </aside>
+    <p>
+      אלגוריתם מקוון לא חייב להגיע לתוצאה טובה כמו האלגוריתם הלא-מקוון הטוב ביותר. כדי למדוד כמה הוא מפסיד מגדירים
+      <span class="term" data-term="competitive-ratio">יחס תחרותי</span> (<span dir="ltr">competitive ratio</span>).
+    </p>
+    <p>
+      לקלט <span dir="ltr">I</span>, מסמנים ב-<span dir="ltr">S<sub>online</sub>(I)</span> את הפתרון של האלגוריתם המקוון
+      וב-<span dir="ltr">S<sub>opt</sub>(I)</span> את הפתרון של אלגוריתם לא-מקוון אופטימלי. אז:
+    </p>
+    <p><strong>היחס התחרותי:</strong> <span dir="ltr">min<sub>I</sub> |S<sub>online</sub>(I)| / |S<sub>opt</sub>(I)|</span></p>
+    <p>כלומר: הביצוע הגרוע ביותר של האלגוריתם המקוון, על פני כל הקלטים האפשריים.</p>
+    <aside class="callout callout-key">
+      <p>כדי להראות שיחס תחרותי הוא לכל היותר <span dir="ltr">c</span> מספיק קלט גרוע אחד. כדי להראות שהוא לפחות <span dir="ltr">c</span> צריך הוכחה לכל קלט.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">advertising-web.pdf</span>, עמ׳ 8–9</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. שידוך בגרף דו-צדדי</h2>
+    <p>
+      בדוגמה יש בנים ובנות (צמתים), וצלע בין בן לבת פירושה העדפה. זו בעיית
+      <span class="term" data-term="bipartite-matching">שידוך בגרף דו-צדדי</span> (<span dir="ltr">Bipartite Matching</span>):
+      לשדך בנים לבנות כך שיסופקו כמה שיותר העדפות.
+    </p>
+    <ul>
+      <li><span class="term" data-term="graph-matching">שידוך</span> (<span dir="ltr">matching</span>): קבוצת צלעות שבה כל צומת מופיע לכל היותר פעם אחת. הגודל שלו הוא <span dir="ltr">|M|</span>.</li>
+      <li><span class="term" data-term="perfect-matching">שידוך מושלם</span> (<span dir="ltr">perfect matching</span>): כל צמתי הגרף משודכים.</li>
+      <li><span class="term" data-term="maximum-matching">שידוך מקסימום</span> (<span dir="ltr">maximum matching</span>): שידוך עם מספר הצלעות הגדול ביותר האפשרי.</li>
+    </ul>
+    <p>צלעות הגרף בדוגמה: <span dir="ltr">1–a, 1–c, 2–b, 3–b, 3–d, 4–a</span>. שידוך אפשרי לפי השקף: <span dir="ltr">M = {(1,a), (2,b), (3,d)}</span>.</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">האם זה שידוך מקסימום? ומה הגודל המקסימלי?</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step">הגודל של <span dir="ltr">M</span> הוא <span dir="ltr">|M|&nbsp;=&nbsp;3</span>, והוא לא מקסימום.</div>
+        <div class="reveal-step">בשקף מוצג <span dir="ltr">{(1,c), (2,b), (3,d), (4,a)}</span>: ארבע צלעות, כל הצמתים משודכים, ולכן זה שידוך מושלם (וגם מקסימום).</div>
+        <figure class="pdf-figure">
+          <img src="../figures/27-online-matching/perfect-matching.png" alt="גרף דו-צדדי של בנים 1 עד 4 ובנות a עד d; הצלעות המודגשות 1-c, 2-b, 3-d, 4-a יוצרות שידוך מושלם" loading="lazy">
+          <figcaption>שידוך מושלם בדוגמה של השקף · <span dir="ltr">advertising-web.pdf</span>, עמ׳ 12</figcaption>
+        </figure>
+      </div>
+    </div>
+    <p>
+      לבעיה הלא-מקוונת, למצוא שידוך מקסימום (ומושלם אם קיים), יש אלגוריתם בזמן פולינומי שמבוסס על מסלולים משפרים
+      (<span dir="ltr">augmenting paths</span>), לפי <span dir="ltr">Hopcroft &amp; Karp 1973</span>.
+      אבל מה אם הגרף כולו לא ידוע מראש?
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">advertising-web.pdf</span>, עמ׳ 10–13</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. שידוך מקוון והאלגוריתם החמדן</h2>
+    <p>
+      בגרסה המקוונת (<span dir="ltr">Online Bipartite Matching</span>) קבוצת הבנים נתונה מראש. בכל סבב נחשפות ההעדפות של בת אחת,
+      כלומר הצלעות שלה, ואז צריך להחליט: לשדך אותה לאחד הבנים, או לא לשדך אותה בכלל. יישום לדוגמה: הקצאת משימות לשרתים.
+    </p>
+    <figure class="pdf-figure">
+      <img src="../figures/27-online-matching/online-reveal.png" alt="אותו גרף בגרסה המקוונת: רק הבת b נחשפה, עם הצלעות לבנים 2 ו-3, ושאר הצלעות מקווקוות" loading="lazy">
+      <figcaption>רק הצלעות של הבת שהגיעה ידועות · <span dir="ltr">advertising-web.pdf</span>, עמ׳ 14</figcaption>
+    </figure>
+    <p><strong>האלגוריתם החמדן:</strong></p>
+<pre><code>for each arriving girl g:
+  if g has a free neighbor boy:
+    match g with any such boy
+  else:
+    leave g unmatched</code></pre>
+    <p>
+      בדוגמה של השקף, כשהבנות מגיעות לפי הסדר <span dir="ltr">a, b, c, d</span>, יוצא
+      <span dir="ltr">(1,a), (2,b), (3,d)</span>. הבת <span dir="ltr">c</span> מחוברת רק לבן 1, שכבר תפוס. שלושה זוגות מתוך ארבעה אפשריים.
+      כמה האלגוריתם טוב במקרה הגרוע?
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">advertising-web.pdf</span>, עמ׳ 14–15</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. ניתוח: היחס התחרותי של החמדן הוא לפחות ½</h2>
+    <p>
+      יהיו <span dir="ltr">M<sub>opt</sub></span> שידוך אופטימלי ו-<span dir="ltr">M<sub>greedy</sub></span> התוצאה של החמדן, במקרה שבו הם שונים.
+    </p>
+    <ul>
+      <li>הקבוצה <span dir="ltr">G</span>: בנות שמשודכות ב-<span dir="ltr">M<sub>opt</sub></span> ולא משודכות ב-<span dir="ltr">M<sub>greedy</sub></span>.</li>
+      <li>הקבוצה <span dir="ltr">B</span>: הבנים הסמוכים (<span dir="ltr">adjacent</span>) לבנות שב-<span dir="ltr">G</span>.</li>
+    </ul>
+    <figure class="pdf-figure">
+      <img src="../figures/27-online-matching/greedy-proof.png" alt="גרף שבו צלעות האופטימום אופקיות וצלעות החמדן אדומות ואלכסוניות; הבת d נשארה בלי שידוך, והבנים 3 ו-4 שסמוכים אליה צבועים בצהוב" loading="lazy">
+      <figcaption>בציור: <span dir="ltr">G</span> היא הבת האפורה ו-<span dir="ltr">B</span> הם שני הבנים הצהובים · <span dir="ltr">advertising-web.pdf</span>, עמ׳ 17</figcaption>
+    </figure>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת ההוכחה">הצגת ההוכחה שלב אחר שלב</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>שלב 1:</strong> כל בן ב-<span dir="ltr">B</span> כבר משודך ב-<span dir="ltr">M<sub>greedy</sub></span>. אילו היה בן פנוי שסמוך לבת לא משודכת, החמדן היה משדך ביניהם. לכן <span dir="ltr">|M<sub>greedy</sub>|&nbsp;≥&nbsp;|B|</span>.</div>
+        <div class="reveal-step"><strong>שלב 2:</strong> יש לפחות <span dir="ltr">|G|</span> בנים כאלה, אחרת גם האופטימום לא היה יכול לשדך את כל הבנות שב-<span dir="ltr">G</span>. לכן <span dir="ltr">|G|&nbsp;≤&nbsp;|B|&nbsp;≤&nbsp;|M<sub>greedy</sub>|</span>.</div>
+        <div class="reveal-step"><strong>שלב 3:</strong> לפי ההגדרה של <span dir="ltr">G</span>: <span dir="ltr">|M<sub>opt</sub>| ≤ |M<sub>greedy</sub>| + |G|</span>. המקרה הגרוע הוא <span dir="ltr">|G|&nbsp;=&nbsp;|B|&nbsp;=&nbsp;|M<sub>greedy</sub>|</span>.</div>
+        <div class="reveal-step"><strong>שלב 4:</strong> לכן <span dir="ltr">|M<sub>opt</sub>|&nbsp;≤&nbsp;2·|M<sub>greedy</sub>|</span>, כלומר <span dir="ltr">|M<sub>greedy</sub>| / |M<sub>opt</sub>| ≥ 1/2</span>.</div>
+      </div>
+    </div>
+
+    <h3>המקרה הגרוע</h3>
+    <figure class="pdf-figure">
+      <img src="../figures/27-online-matching/worst-case.png" alt="גרף המקרה הגרוע: הצלעות 1-a, 1-c, 2-b, 2-d, 3-b, 4-a, והחמדן בוחר רק את הזוגות (1,a) ו-(2,b)" loading="lazy">
+      <figcaption>החמדן מוצא כאן רק <span dir="ltr">(1,a)</span> ו-<span dir="ltr">(2,b)</span> · <span dir="ltr">advertising-web.pdf</span>, עמ׳ 18</figcaption>
+    </figure>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">מה השידוך האופטימלי כאן?</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים:</strong> הבנות <span dir="ltr">c</span> ו-<span dir="ltr">d</span> מחוברות רק לבנים 1 ו-2, שהחמדן כבר תפס.</div>
+        <div class="reveal-step">האופטימום: <span dir="ltr">(4,a), (3,b), (1,c), (2,d)</span>, ארבעה זוגות. היחס הוא <span dir="ltr">2/4&nbsp;=&nbsp;1/2</span>, בדיוק החסם.</div>
+      </div>
+    </div>
+    <aside class="callout callout-key">
+      <p>החמדן לשידוך מקוון תמיד מוצא לפחות חצי מהאופטימום, ויש קלט שבו הוא מוצא בדיוק חצי.</p>
+    </aside>
+    <p>הפרק הבא לוקח את הרעיון לפרסום עצמו: <a href="28-adwords-balance.html">בעיית AdWords והאלגוריתם BALANCE</a>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">advertising-web.pdf</span>, עמ׳ 16–18</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">איזו מהמשימות האלה מחייבת אלגוריתם מקוון?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="לא. כל הקובץ ידוע מראש, ולכן אפשר לראות את כל הקלט לפני שמחליטים משהו.">מיון של קובץ מכירות שהסתיים אתמול</button></li>
+        <li><button data-correct="true" data-feedback="נכון. המשימות מגיעות אחת אחת, וההקצאה נעשית מיד ולא משתנה אחר כך, בלי לדעת מה יגיע.">הקצאה מיידית וקבועה של כל משימה לשרת ברגע שהיא מגיעה</button></li>
+        <li><button data-feedback="לא. כאן רואים את כל הגרף לפני שמחליטים, וזו בדיוק הגרסה הלא-מקוונת של השידוך.">שידוך של מתמחים למחלקות אחרי שכל ההעדפות נאספו</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מפרסם <span dir="ltr">C</span> הציע 50 סנט על <span dir="ltr">“desk”</span> ועל <span dir="ltr">“lamp”</span>, ומפרסם <span dir="ltr">D</span> הציע 40 סנט על <span dir="ltr">“desk”</span> בלבד. התקציבים קטנים, וידוע שבהמשך יגיעו בעיקר שאילתות <span dir="ltr">“lamp”</span>. למי כדאי לתת את שאילתות ה-<span dir="ltr">“desk”</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה מה שהחמדן היה עושה. אבל כך התקציב של C נגמר על desk, שאילתות lamp נשארות בלי מפרסם, ו-D לא מוציא כלום.">למפרסם C, כי ההצעה שלו גבוהה יותר</button></li>
+        <li><button data-correct="true" data-feedback="נכון. כך התקציב של C נשמר לשאילתות lamp, שרק הוא יכול לקחת, וגם D מנצל תקציב. זו אותה תופעה כמו בדוגמת הספה.">למפרסם D, כדי לשמור את התקציב של C לשאילתות שרק הוא רוצה</button></li>
+        <li><button data-feedback="לא. אלגוריתם מקוון חייב להחליט כשהשאילתה מגיעה; דחייה פשוט מאבדת את ההכנסה.">לאף אחד, ולהחליט בסוף החודש</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לבעיית מקסימום יש בדיוק שלושה קלטים אפשריים. האלגוריתם המקוון משיג בהם 8, 30 ו-9, והאופטימום 10, 50 ו-9. מה היחס התחרותי?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה היחס בקלט הראשון בלבד. היחס התחרותי נקבע לפי הקלט הגרוע ביותר.">יחס של 0.8</button></li>
+        <li><button data-correct="true" data-feedback="נכון. היחסים הם 0.8, 0.6 ו-1, ולוקחים את המינימום.">יחס של 0.6</button></li>
+        <li><button data-feedback="לא. זה ממוצע היחסים. ההגדרה לוקחת מינימום על כל הקלטים, לא ממוצע.">יחס של 0.8 בממוצע על שלושת הקלטים</button></li>
+        <li><button data-feedback="לא. זה הקלט הטוב ביותר. ההגדרה בודקת את הגרוע ביותר.">יחס של 1</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בנים 1, 2, 3. הבנות מגיעות בסדר הזה: <span dir="ltr">x</span> (מחוברת ל-1 ול-2), <span dir="ltr">y</span> (מחוברת ל-1), <span dir="ltr">z</span> (מחוברת ל-2 ול-3). מה הגודל הקטן ביותר שהחמדן יכול לקבל?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="לא. כש-x מגיעה יש לה שכן פנוי, ולכן החמדן משדך אותה. גם z תמצא בן פנוי, כי אחרי שידוך אחד עוד נשאר לה לפחות שכן אחד.">שידוך בגודל 1</button></li>
+        <li><button data-correct="true" data-feedback="נכון. אם x משודכת ל-1, הבת y נשארת בלי בן, ו-z מקבלת את 2 או 3. האופטימום הוא 3, כי x יכולה לקחת את 2, ואז y את 1 ו-z את 3.">שידוך בגודל 2</button></li>
+        <li><button data-feedback="זה האופטימום, והחמדן מגיע אליו רק אם הוא בוחר ל-x את בן 2. הכלל &quot;בן פנוי כלשהו&quot; לא מבטיח זאת.">שידוך בגודל 3</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">החמדן סיים עם 5 זוגות. איזה גודל של שידוך מקסימום <strong>לא</strong> אפשרי באותו גרף?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="אפשרי: ייתכן שהחמדן הגיע בדיוק לאופטימום.">גודל 5</button></li>
+        <li><button data-feedback="אפשרי: 8 לא גדול מפעמיים 5.">גודל 8</button></li>
+        <li><button data-feedback="אפשרי, וזה הקצה: החסם מתיר בדיוק פי 2.">גודל 10</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי הניתוח האופטימום לכל היותר פעמיים התוצאה של החמדן, כלומר 10.">גודל 11</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בת <span dir="ltr">g</span> נשארה לא משודכת אצל החמדן. מה אפשר להסיק על השכנים שלה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. כשהיא הגיעה לא היה לה שכן פנוי, ובן שנתפס לא משתחרר, כי ההחלטות בלתי הפיכות.">כולם משודכים בשידוך של החמדן</button></li>
+        <li><button data-feedback="לא. אילו היה לה שכן פנוי כשהגיעה, החמדן היה משדך ביניהם.">לפחות אחד מהם פנוי</button></li>
+        <li><button data-feedback="לא. היא יכולה להיות מחוברת להרבה בנים שכולם כבר תפוסים.">אין לה שכנים בכלל</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בגרף עם 5 בנים ו-5 בנות, השידוך הגדול ביותר האפשרי הוא בגודל 4. מה נכון?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. שידוך בגודל 4 הוא מקסימום, אבל נשארים בן אחד ובת אחת לא משודכים, ולכן אין שידוך מושלם.">יש בגרף שידוך מקסימום שאינו מושלם, ואין שידוך מושלם</button></li>
+        <li><button data-feedback="לא. שידוך מושלם דורש שכל 10 הצמתים יהיו משודכים, כלומר 5 צלעות.">השידוך בגודל 4 הוא מושלם, כי הוא הגדול ביותר</button></li>
+        <li><button data-feedback="לא. מקסימום מוגדר כגדול ביותר האפשרי, והוא קיים תמיד, גם בלי שידוך מושלם.">אין בגרף שידוך מקסימום</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

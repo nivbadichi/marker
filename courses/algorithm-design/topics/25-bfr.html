@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אלגוריתם BFR: אשכול נתונים גדולים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="25-bfr">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: לזכור סיכומים במקום נקודות</h2>
+<p>כשהנתונים גדולים מאוד ונמצאים בדיסק, אי אפשר להחזיק את כולם בזיכרון. <span class="term" data-term="bfr">אלגוריתם BFR</span> (<span dir="ltr">Bradley-Fayyad-Reina</span>) הוא
+וריאציה של <span class="term" data-term="k-means">K-means</span> שנועדה בדיוק לזה: במקום לשמור נקודות, שומרים על כל אשכול כמה מספרים.</p>
+<p>ההנחה: אשכולות מפולגים <strong>נורמלית</strong> סביב מרכז הכובד במרחב אוקלידי.</p>
+<ul>
+<li>סטיות התקן בממדים השונים יכולות להיות שונות.</li>
+<li>האשכולות הם אליפסות שציריהן מקבילים לצירים (<span dir="ltr">axis-aligned</span>), כלומר הממדים בלתי תלויים.</li>
+</ul>
+<figure class="pdf-figure">
+<img src="../figures/25-bfr/assumptions.png" alt="תיאור האלגוריתם לצד עקומת פעמון של התפלגות נורמלית ושלוש אליפסות אשכולות שציריהן מקבילים לצירים" loading="lazy">
+<figcaption>ההנחות של BFR · <span dir="ltr">clustering.pdf</span>, עמ׳ 28</figcaption>
+</figure>
+<aside class="callout callout-key">
+<p>הזיכרון הדרוש הוא <span dir="ltr">O(clusters)</span>, לפי מספר האשכולות, ולא <span dir="ltr">O(data)</span>, לפי כמות הנתונים.</p>
+</aside>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 28</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. מעברי הטעינה והאתחול</h2>
+<ul>
+<li>קוראים את הנקודות מהדיסק, בכל פעם כמות שממלאת את הזיכרון הראשי.</li>
+<li>רוב הנקודות מטעינות קודמות מסוכמות בסטטיסטיקות פשוטות.</li>
+<li>בהתחלה בוחרים מהטעינה הראשונה <span dir="ltr">k</span> מרכזים בדרך הגיונית.</li>
+</ul>
+<p>הדרכים שבשקף לבחירת המרכזים:</p>
+<ul>
+<li>לקחת <span dir="ltr">k</span> נקודות אקראיות.</li>
+<li>לקחת מדגם אקראי קטן ולאשכל אותו באופן אופטימלי.</li>
+<li>לקחת מדגם, לבחור נקודה אקראית, ואז עוד <span dir="ltr">k − 1</span> נקודות, כל אחת רחוקה ככל האפשר מהקודמות.</li>
+</ul>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 29</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. שלוש קבוצות הנקודות</h2>
+<p>לאורך הריצה עוקבים אחרי שלוש קבוצות:</p>
+<table>
+<thead><tr><th>קבוצה</th><th>אילו נקודות</th></tr></thead>
+<tbody>
+<tr><td>קבוצת הנזרקים <span class="term" data-term="discard-set">(DS)</span> (<span dir="ltr">Discard set</span>)</td><td>נקודות קרובות מספיק למרכז כובד, שאפשר לסכם אותן</td></tr>
+<tr><td>קבוצת הדחיסה <span class="term" data-term="compression-set">(CS)</span> (<span dir="ltr">Compression set</span>)</td><td>חבורות של נקודות שקרובות זו לזו אך לא לאף מרכז קיים. מסכמים אותן, אך לא משייכים לאשכול</td></tr>
+<tr><td>קבוצת השמורים <span class="term" data-term="retained-set">(RS)</span> (<span dir="ltr">Retained set</span>)</td><td>נקודות מבודדות שמחכות לשיוך לקבוצת דחיסה</td></tr>
+</tbody>
+</table>
+<figure class="pdf-figure">
+<img src="../figures/25-bfr/three-sets.png" alt="אשכול גדול עם מרכז שנקודותיו בקבוצת הנזרקים, שלוש חבורות דחוסות קטנות, ונקודות בודדות בקבוצת השמורים" loading="lazy">
+<figcaption>שלוש הקבוצות בתמונה אחת · <span dir="ltr">clustering.pdf</span>, עמ׳ 31</figcaption>
+</figure>
+<aside class="callout callout-note">
+<p>בענן שבעמ׳ 30 כתוב שנקודות ה-DS נכתבות לזיכרון המשני במקום לזיכרון הראשי, ובעמ׳ 34 כתוב שאחרי הסיכום משליכים אותן. המשותף לשני הניסוחים: הן לא נשארות בזיכרון הראשי.</p>
+</aside>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 30–31</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. הסיכום: N, SUM ו-SUMSQ</h2>
+<p>לכל אשכול, קבוצת הנזרקים מסוכמת בעזרת <span class="term" data-term="cluster-summary">שלושה נתונים</span>:</p>
+<ul>
+<li>מספר הנקודות <span dir="ltr">N</span>.</li>
+<li>הווקטור <span dir="ltr">SUM</span>: הרכיב ה-<span dir="ltr">i</span> הוא סכום הקואורדינטות של הנקודות בממד ה-<span dir="ltr">i</span>.</li>
+<li>הווקטור <span dir="ltr">SUMSQ</span>: הרכיב ה-<span dir="ltr">i</span> הוא סכום ריבועי הקואורדינטות בממד ה-<span dir="ltr">i</span>.</li>
+</ul>
+<p>בסך הכול <span dir="ltr">2d + 1</span> ערכים מייצגים אשכול <strong>בכל גודל</strong>, כאשר <span dir="ltr">d</span> הוא מספר הממדים. קל לתחזק אותם כשמוסיפים נקודות: פשוט מחברים.</p>
+<p>מרכז הכובד, בכל ממד: <span dir="ltr">SUM<sub>i</sub> / N</span></p>
+<p>השונות בממד <span dir="ltr">i</span>: <span dir="ltr">SUMSQ<sub>i</sub> / N − (SUM<sub>i</sub> / N)<sup>2</sup></span></p>
+<p>סטיית התקן (<span class="term" data-term="standard-deviation">סטיית תקן</span>, <span dir="ltr">standard deviation</span>) היא שורש השונות.</p>
+<p><strong>דוגמה להמחשה</strong> (המספרים לא מהשקפים): אשכול עם שתי נקודות, <span dir="ltr">(1,&nbsp;4)</span> ו-<span dir="ltr">(3,&nbsp;6)</span>.</p>
+<div class="reveal">
+<button class="reveal-btn" type="button" data-hide="הסתרת החישוב">הצגת החישוב</button>
+<div class="reveal-body" hidden>
+<div class="reveal-step">ספירה: <span dir="ltr">N = 2</span>.</div>
+<div class="reveal-step">סכומים: <span dir="ltr">SUM = (4,&nbsp;10)</span>.</div>
+<div class="reveal-step">סכומי ריבועים: <span dir="ltr">SUMSQ = (10,&nbsp;52)</span>.</div>
+<div class="reveal-step">מרכז: <span dir="ltr">(4/2, 10/2) = (2,&nbsp;5)</span>.</div>
+<div class="reveal-step">שונות: <span dir="ltr">(10/2 − 2<sup>2</sup>, 52/2 − 5<sup>2</sup>) = (1,&nbsp;1)</span>, ולכן סטיית התקן היא <span dir="ltr">(1,&nbsp;1)</span>.</div>
+</div>
+</div>
+<aside class="callout callout-note">
+<p>יישור לצירים מאפשר לחשב כל ממד לבדו, כי השונויות המשותפות (<span dir="ltr">covariances</span>) הן 0. בלי ההנחה הזאת היה צריך מטריצת שונות משותפת מלאה בגודל <span dir="ltr">d × d</span> במקום וקטור באורך <span dir="ltr">d</span>, וזה גדול מדי.</p>
+</aside>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 32–33</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. עיבוד טעינה אחת</h2>
+<ol>
+<li>מוצאים נקודות "קרובות מספיק" למרכז של אשכול, ומוסיפים אותן לאשכול ול-DS. הן קרובות כל כך שאפשר לסכם ולהשליך אותן.</li>
+<li>מאשכלים את הנקודות שנותרו יחד עם ה-RS הישן, בכל אלגוריתם שרץ בזיכרון הראשי. אשכולות עוברים ל-CS, ונקודות חריגות ל-RS.</li>
+<li>מעדכנים את הסטטיסטיקות של האשכולות ב-DS: מחברים את ה-<span dir="ltr">N</span>, ה-<span dir="ltr">SUM</span> וה-<span dir="ltr">SUMSQ</span>.</li>
+<li>שוקלים למזג קבוצות דחוסות בתוך ה-CS.</li>
+<li>אם זה הסיבוב האחרון, ממזגים את כל קבוצות ה-CS ואת כל נקודות ה-RS לאשכול הקרוב ביותר.</li>
+</ol>
+<pre><code>for each memory load:
+    near points  -> cluster + DS
+    cluster the rest + old RS
+        clusters -> CS
+        outliers -> RS
+    update N, SUM, SUMSQ
+    maybe merge sets in CS
+at the last load:
+    merge CS and RS into clusters</code></pre>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 34–35</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. שאלה 1: מתי נקודה "קרובה מספיק"?</h2>
+<p>צריך כלל שקובע אם להכניס נקודה חדשה לאשכול (ואז להשליך אותה). לפי השקף, ל-BFR יש שתי דרכים:</p>
+<ul>
+<li>בדיקה ש<span class="term" data-term="mahalanobis-distance">מרחק מהלנוביס</span> (<span dir="ltr">Mahalanobis distance</span>) קטן מסף.</li>
+<li>בדיקה שיש סבירות גבוהה שהנקודה שייכת למרכז הקרוב ביותר כרגע.</li>
+</ul>
+<p>מרחק מהלנוביס הוא מרחק אוקלידי <strong>מנורמל</strong> ממרכז הכובד. עבור נקודה <span dir="ltr">(x<sub>1</sub>, …, x<sub>d</sub>)</span> ומרכז <span dir="ltr">(c<sub>1</sub>, …, c<sub>d</sub>)</span>:</p>
+<ol>
+<li>מנרמלים בכל ממד: <span dir="ltr">y<sub>i</sub> = (x<sub>i</sub> − c<sub>i</sub>) / σ<sub>i</sub></span>.</li>
+<li>מחברים את ריבועי ה-<span dir="ltr">y<sub>i</sub></span>.</li>
+<li>לוקחים שורש.</li>
+</ol>
+<p>הנוסחה: <span dir="ltr">d(x, c) = √( Σ ((x<sub>i</sub> − c<sub>i</sub>) / σ<sub>i</sub>)<sup>2</sup> )</span></p>
+<p>כאן <span dir="ltr">σ<sub>i</sub></span> היא סטיית התקן של נקודות האשכול בממד ה-<span dir="ltr">i</span>. הנוסחה משתמשת בהנחות של התפלגות נורמלית ויישור לצירים.</p>
+<p>לפי השקף, אם האשכולות מפולגים נורמלית ב-<span dir="ltr">d</span> ממדים, אז אחרי הנרמול סטיית תקן אחת שווה <span dir="ltr">√d</span>, כלומר ל-68% מנקודות האשכול יהיה מרחק קטן מ-<span dir="ltr">√d</span>.
+מקבלים נקודה אם המרחק קטן מסף כלשהו, למשל 2 סטיות תקן.</p>
+<p><strong>תרגול:</strong> מרכז <span dir="ltr">(2,&nbsp;5)</span>, <span dir="ltr">σ = (2,&nbsp;1)</span>, סף 2 סטיות תקן (<span dir="ltr">2√2 ≈&nbsp;2.83</span>). האם לקבל את הנקודה <span dir="ltr">(6,&nbsp;6)</span>?</p>
+<div class="reveal">
+<button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+<div class="reveal-body" hidden>
+<div class="reveal-step">פתרון מוצע, לא מהשקפים (הנתונים להמחשה).</div>
+<div class="reveal-step">נרמול: <span dir="ltr">y = ((6 − 2)/2, (6 − 5)/1) = (2,&nbsp;1)</span>.</div>
+<div class="reveal-step">מרחק: <span dir="ltr">√(4 + 1) = √5 ≈&nbsp;2.24</span>.</div>
+<div class="reveal-step">המרחק קטן מ-<span dir="ltr">2.83</span>, ולכן הנקודה מצטרפת לאשכול ולקבוצת הנזרקים.</div>
+</div>
+</div>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 36–39</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. אוקלידי מול מהלנוביס</h2>
+<figure class="pdf-figure">
+<img src="../figures/25-bfr/contours.png" alt="שלושה ציורים של קווי מרחק שווה: מעגלים על נקודות מפוזרות אחיד, מעגלים על ענן מתוח, ואליפסות שמתאימות את עצמן לענן לפי מהלנוביס" loading="lazy">
+<figcaption>קווי מרחק שווה מהראשית · <span dir="ltr">clustering.pdf</span>, עמ׳ 40</figcaption>
+</figure>
+<ul>
+<li>קווי המרחק האוקלידי מהראשית הם תמיד מעגלים (או כדורים), ואילו קווי מהלנוביס הם אליפסות שמתאימות את עצמן להתפלגות.</li>
+<li>המרחק האוקלידי "עיוור" להתפלגות הנקודות. לפי השקף, מהלנוביס מביא בחשבון את סטיית התקן (המתיחה) ואת השונות המשותפת (הקורלציה או הזווית) של ענן הנקודות.</li>
+</ul>
+<aside class="callout callout-warn">
+<p>הנוסחה של BFR בעמ׳ 38 משתמשת רק בסטיית תקן לכל ממד, בלי שונות משותפת, כי היא מניחה יישור לצירים. לכן היא מתאימה למתיחה לאורך הצירים, אבל לא לאליפסה בזווית.</p>
+</aside>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 40–42</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. שאלה 2: מתי למזג שתי קבוצות דחוסות?</h2>
+<ul>
+<li>מחשבים את השונות של תת-האשכול המאוחד. הנתונים <span dir="ltr">N</span>, <span dir="ltr">SUM</span> ו-<span dir="ltr">SUMSQ</span> מאפשרים לעשות זאת במהירות.</li>
+<li>ממזגים אם השונות המאוחדת קטנה מסף כלשהו.</li>
+<li>יש חלופות רבות, למשל להתייחס לממדים באופן שונה או להביא בחשבון צפיפות.</li>
+</ul>
+<p>מה קורה כשהאשכולות אינם אליפסות מיושרות? בפרק הבא: <a href="26-cure-streams.html">אלגוריתם CURE</a>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 43</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
+<div class="quiz">
+<p class="quiz-q">שתי חבורות בממד אחד: בראשונה <span dir="ltr">N = 2, SUM = 4, SUMSQ = 10</span>, בשנייה <span dir="ltr">N = 2, SUM = 8, SUMSQ = 34</span>. מהי השונות של האיחוד?</p>
+<ul class="quiz-opts">
+<li><button data-feedback="זו השונות של כל חבורה לבדה. באיחוד המרכז זז, והפיזור גדל.">שונות 1</button></li>
+<li><button data-correct="true" data-feedback="נכון. מחברים: N = 4, SUM = 12, SUMSQ = 44. השונות היא 44/4 − 3² = 11 − 9 = 2.">שונות 2</button></li>
+<li><button data-feedback="זה רק SUMSQ חלקי N; צריך להחסיר את ריבוע הממוצע.">שונות 11</button></li>
+</ul>
+</div>
+<div class="quiz">
+<p class="quiz-q">אשכול ב-10 ממדים מכיל מיליון נקודות ב-DS. כמה מספרים שומרים עליו?</p>
+<ul class="quiz-opts">
+<li><button data-correct="true" data-feedback="נכון. 2d + 1 = 21, בלי קשר לגודל האשכול.">בדיוק 21 מספרים</button></li>
+<li><button data-feedback="זה היה נדרש לשמירת הנקודות עצמן, ו-BFR משליך אותן.">בערך 10 מיליון</button></li>
+<li><button data-feedback="זה היה קרוב לגודל הנדרש עם מטריצת שונות משותפת מלאה, שאותה לא שומרים תחת הנחת היישור לצירים.">בדיוק 101 מספרים</button></li>
+</ul>
+</div>
+<div class="quiz">
+<p class="quiz-q">בטעינה מסוימת מתגלה חבורה צפופה של 50 נקודות, רחוקה מכל <span dir="ltr">k</span> המרכזים. לאן היא עוברת?</p>
+<ul class="quiz-opts">
+<li><button data-feedback="ל-DS נכנסות רק נקודות קרובות מספיק למרכז קיים.">לקבוצת הנזרקים</button></li>
+<li><button data-feedback="ב-RS יושבות נקודות מבודדות, לא חבורה צפופה.">לקבוצת השמורים</button></li>
+<li><button data-correct="true" data-feedback="נכון. נקודות קרובות זו לזו אך לא לאף מרכז מסוכמות ב-CS בלי שיוך לאשכול.">לקבוצת הדחיסה</button></li>
+</ul>
+</div>
+<div class="quiz">
+<p class="quiz-q">אשכול עם <span dir="ltr">σ = (10,&nbsp;1)</span> ומרכז בראשית. נקודה <span dir="ltr">A = (10,&nbsp;0)</span> ונקודה <span dir="ltr">B = (0,&nbsp;3)</span>. מי קרובה יותר לפי מהלנוביס?</p>
+<ul class="quiz-opts">
+<li><button data-correct="true" data-feedback="נכון. מרחק A הוא 10/10 = 1, ומרחק B הוא 3/1 = 3, אף שאוקלידית B קרובה יותר.">הנקודה A</button></li>
+<li><button data-feedback="זה הסדר האוקלידי. מהלנוביס מחלק בסטיית התקן של כל ממד.">הנקודה B</button></li>
+<li><button data-feedback="המרחקים המנורמלים הם 1 ו-3.">שתיהן באותו מרחק</button></li>
+</ul>
+</div>
+<div class="quiz">
+<p class="quiz-q">בנתונים יש אשכול בצורת אליפסה צרה באלכסון. מה הבעיה עבור BFR?</p>
+<ul class="quiz-opts">
+<li><button data-feedback="מותרות רק לאורך הצירים. אליפסה בזווית אומרת שהממדים תלויים.">אין בעיה, כי סטיות תקן שונות מותרות</button></li>
+<li><button data-correct="true" data-feedback="נכון. לתיאור זווית צריך שונות משותפת, ו-BFR לא שומר אותה.">הנחת היישור לצירים מופרת, וסיכום בשני וקטורים לא מתאר את הזווית</button></li>
+<li><button data-feedback="מרכז הכובד תמיד מחושב כ-SUM חלקי N.">אי אפשר לחשב את מרכז הכובד</button></li>
+</ul>
+</div>
+<div class="quiz">
+<p class="quiz-q">למה שומרים <span dir="ltr">SUMSQ</span> ולא שומרים את השונות עצמה?</p>
+<ul class="quiz-opts">
+<li><button data-feedback="היא נדרשת, גם למרחק מהלנוביס וגם להחלטת מיזוג.">כי השונות לא נדרשת לאלגוריתם</button></li>
+<li><button data-correct="true" data-feedback="נכון. שונות של איחוד אינה סכום השונויות, אבל N, SUM ו-SUMSQ כן מתחברים.">כי סכומים מתעדכנים בחיבור פשוט, והשונות מחושבת מהם בכל רגע</button></li>
+<li><button data-feedback="שניהם וקטורים באורך d; ההבדל הוא בקלות העדכון.">כי SUMSQ תופס פחות מקום משונות</button></li>
+</ul>
+</div>
+<div class="quiz">
+<p class="quiz-q">זו הטעינה האחרונה, ונשארו קבוצות ב-CS ונקודות ב-RS. מה עושים איתן?</p>
+<ul class="quiz-opts">
+<li><button data-feedback="לפי השלב האחרון לא משליכים אותן.">משליכים אותן</button></li>
+<li><button data-feedback="מספר האשכולות k נקבע מראש.">יוצרים מכל אחת אשכול חדש</button></li>
+<li><button data-correct="true" data-feedback="נכון. זה צעד 5 בעיבוד הטעינה.">ממזגים כל אחת לאשכול הקרוב ביותר אליה</button></li>
+</ul>
+</div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

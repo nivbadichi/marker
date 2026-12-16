@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יישור בתכנות דינמי ומטריצות PAM ו-BLOSUM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="34-dynamic-programming-alignment">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: לרשום רצף מעל רצף</h2>
+    <p>
+      ביישור זוגי ב<span class="term" data-term="dynamic-programming-alignment">תכנות דינמי</span> (<span dir="ltr">dynamic programming</span>) כותבים רצף אחד מעל השני ומכניסים <span class="term" data-term="gap">רווחים</span> (<span dir="ltr">gaps</span>) בשניהם כדי לחשוף את הדמיון:
+    </p>
+<pre><code>A: C A T - T C A - C
+   |   |     | |   |
+B: C - T C G C A G C</code></pre>
+    <p>יש שני סוגי יישור. עבור <span dir="ltr">S = CTGTCGCTGCACG</span> ו-<span dir="ltr">T = TGCCGTG</span>:</p>
+    <p><span class="term" data-term="global-alignment">יישור גלובלי</span> מיישר את שני הרצפים לכל אורכם. כך זה מופיע בשקף:</p>
+<pre><code>CTGTCG-CTGCACG
+-TGC-CG-TG----</code></pre>
+    <p><span class="term" data-term="local-alignment">יישור לוקלי</span> מיישר רק את הקטע הדומה ביותר, <span dir="ltr">TGCACG</span> מול <span dir="ltr">TGC-CG</span>:</p>
+<pre><code>CTGTCGCTGCACG--
+-------TGC-CGTG</code></pre>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08.pdf</span>, עמ׳ 54–55</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. ניקוד של יישור</h2>
+    <p>
+      מתגמלים התאמה ומענישים אי-התאמה ורווח. כאן <span dir="ltr">α</span> הוא התגמול להתאמה, <span dir="ltr">β</span> הקנס לאי-התאמה ו-<span dir="ltr">γ</span> הקנס לרווח:
+    </p>
+<pre><code>score(A) = α·w − β·x − γ·y</code></pre>
+    <p>ההגדרות: <span dir="ltr">w</span> מספר ההתאמות, <span dir="ltr">x</span> מספר אי-ההתאמות, <span dir="ltr">y</span> מספר הרווחים.</p>
+    <p><strong>דוגמה מהשקף:</strong> <span dir="ltr">α = 10, β = 2, γ = 5</span>, על <span dir="ltr">11</span> עמודות:</p>
+<pre><code> C  T  G  T  C  G  -  C  T  G  C
+ -  T  G  C  -  C  G  -  T  G  -
+-5 10 10 -2 -5 -2 -5 -5 10 10 -5</code></pre>
+    <p>
+      בספירה: <span dir="ltr">w = 4</span>, <span dir="ltr">x = 2</span>, <span dir="ltr">y = 5</span>, והציון:
+    </p>
+<pre><code>10·4 − 2·2 − 5·5 = 11</code></pre>
+    <aside class="callout callout-warn">
+      <p>
+        בשקף 57 הציון <span dir="ltr">11</span> מחושב על <span dir="ltr">11</span> העמודות הראשונות בלבד. היישור המלא משקף 56 כולל עוד שלוש עמודות (<span dir="ltr">ACG</span> מול שלושה רווחים). על כל <span dir="ltr">14</span> העמודות <span dir="ltr">y = 8</span>, והציון הוא <span dir="ltr">40 − 4 − 40 = −4</span>.
+      </p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08.pdf</span>, עמ׳ 56–57</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. אלגוריתם Needleman-Wunsch: שלושה צעדים</h2>
+    <p>
+      האלגוריתם ליישור גלובלי נקרא <span class="term" data-term="needleman-wunsch">נידלמן-וונש</span> (<span dir="ltr">Needleman-Wunsch</span>), ושלושת צעדיו:
+    </p>
+    <ol>
+      <li>בניית מטריצה.</li>
+      <li>ניקוד המטריצה.</li>
+      <li>זיהוי היישור או היישורים האופטימליים.</li>
+    </ol>
+    <p>כל צעד ביישור הוא אחת מארבע אפשרויות, וכל אחת היא תנועה במטריצה:</p>
+    <table>
+      <thead><tr><th>המקרה</th><th>התנועה</th></tr></thead>
+      <tbody>
+        <tr><td>זהות</td><td>אלכסון</td></tr>
+        <tr><td>אי-התאמה</td><td>אלכסון</td></tr>
+        <tr><td>רווח ברצף אחד</td><td>אנכית</td></tr>
+        <tr><td>רווח ברצף השני</td><td>אופקית</td></tr>
+      </tbody>
+    </table>
+    <figure class="pdf-figure">
+      <img src="../figures/34-dynamic-programming-alignment/path.png" alt="מסלול במטריצה: קטע אלכסוני בלי רווחים, קטע אנכי שהוא רווח ברצף 2 וקטע אופקי שהוא רווח ברצף 1" loading="lazy">
+      <figcaption>ארבע התוצאות האפשריות ביישור שני רצפים · <span dir="ltr">lecture-08.pdf</span>, עמ׳ 59</figcaption>
+    </figure>
+    <figure class="pdf-figure">
+      <img src="../figures/34-dynamic-programming-alignment/four-cases.png" alt="ארבע מטריצות קטנות: זהות, אי-התאמה, רווח ברצף 1 ורווח ברצף 2, ומתחת לכל אחת היישור" loading="lazy">
+      <figcaption>ארבעת המקרים על רצפים קצרים · <span dir="ltr">lecture-08.pdf</span>, עמ׳ 60</figcaption>
+    </figure>
+    <p>כדי למלא תא <span dir="ltr">S<sub>i,j</sub></span> לוקחים את הגדולה מבין שלוש אפשרויות, כאשר <span dir="ltr">w</span> הוא ציון הרווח ו-<span dir="ltr">s<sub>i,j</sub></span> ציון ההתאמה או אי-ההתאמה:</p>
+<pre><code>S[i,j] = max(
+  S[i,j-1]   + w,       # left
+  S[i-1,j]   + w,       # up
+  S[i-1,j-1] + s[i,j]   # diagonal
+)</code></pre>
+    <p>בשורה ובעמודה הראשונות אין ממה לבחור: כל צעד הוא רווח, ולכן כשציון הרווח <span dir="ltr">−2</span> הערכים הם <span dir="ltr">0, −2, −4, −6</span> וכן הלאה. בכל תא שומרים <strong>מצביע אחורה</strong> אל התא שממנו הגיע המקסימום.</p>
+    <p>למילוי טבלה לרצפים באורך <span dir="ltr">m</span> ו-<span dir="ltr">n</span> דרושים <span dir="ltr">m·n</span> תאים, ובכל תא בדיקה של שלוש אפשרויות.</p>
+    <aside class="callout callout-note">
+      <p>כאן מחפשים מקסימום של ציוני התאמה. לפי השקף, באותו אופן אפשר לחשב מטריצת מרחקים ולחפש מינימום.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08.pdf</span>, עמ׳ 58–63</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. דוגמה פתורה מהשקפים</h2>
+    <p>
+      הנתונים: <span dir="ltr">match = 2</span>, <span dir="ltr">mismatch = −1</span>, <span dir="ltr">gap = −2</span>. הרצפים בשקף הם <span dir="ltr">ATCGC</span> ו-<span dir="ltr">ACGTG</span>,
+      והמילוי המוצג משתמש בשלוש האותיות הראשונות: <span dir="ltr">ATC</span> (בצד) מול <span dir="ltr">ACG</span> (למעלה).
+    </p>
+    <table dir="ltr">
+      <thead><tr><th></th><th>−</th><th>A</th><th>C</th><th>G</th></tr></thead>
+      <tbody>
+        <tr><th>−</th><td>0</td><td>−2</td><td>−4</td><td>−6</td></tr>
+        <tr><th>A</th><td>−2</td><td>2</td><td>0</td><td>−2</td></tr>
+        <tr><th>T</th><td>−4</td><td>0</td><td>1</td><td>−1</td></tr>
+        <tr><th>C</th><td>−6</td><td>−2</td><td>2</td><td>0</td></tr>
+      </tbody>
+    </table>
+    <div class="reveal">
+      <p><strong>תרגיל:</strong> ארבעה תאים מהשקפים. איך מתקבל כל ערך?</p>
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step">התא <span dir="ltr">A/A</span>: <span dir="ltr">max(0+2, −2−2, −2−2) = 2</span>, מהאלכסון.</div>
+        <div class="reveal-step">התא <span dir="ltr">T/A</span>: <span dir="ltr">max(−2−1, −4−2, 2−2) = 0</span>, מלמעלה.</div>
+        <div class="reveal-step">התא <span dir="ltr">T/C</span>: <span dir="ltr">max(2−1, 0−2, 0−2) = 1</span>, מהאלכסון.</div>
+        <div class="reveal-step">התא <span dir="ltr">C/C</span>: <span dir="ltr">max(0+2, −2−2, 1−2) = 2</span>, מהאלכסון.</div>
+      </div>
+    </div>
+    <aside class="callout callout-warn">
+      <p>בשקף 65 כתוב <span dir="ltr">−2+1</span> באפשרות האלכסונית של התא <span dir="ltr">T/A</span>. האותיות שונות, ולכן הנכון <span dir="ltr">−2−1</span>. הערך בתא, <span dir="ltr">0</span>, לא משתנה.</p>
+    </aside>
+    <p>
+      התא האחרון הוא ציון היישור: <span dir="ltr">0</span>. כשהולכים ממנו אחורה לפי המצביעים מתקבלים <strong>שני</strong> יישורים באותו ציון:
+    </p>
+<pre><code>1)  A T C -     2)  A T C
+    A - C G         A C G</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/34-dynamic-programming-alignment/traceback.png" alt="המטריצה המלאה עם מסלולי החזרה ושני היישורים בציון אפס" loading="lazy">
+      <figcaption>שני יישורים בציון <span dir="ltr">0</span> · <span dir="ltr">lecture-08.pdf</span>, עמ׳ 72</figcaption>
+    </figure>
+    <figure class="viz-wrap">
+      <div class="viz" data-viz="34-dp-matrix"></div>
+      <figcaption>לחצו על תא כדי לראות את האפשרויות שלו, ועברו בין יישור גלובלי ללוקלי · <span dir="ltr">lecture-08.pdf</span>, עמ׳ 61–73</figcaption>
+    </figure>
+    <div class="reveal">
+      <p><strong>תרגיל:</strong> מלאו את המטריצה המלאה של <span dir="ltr">ATCGC</span> מול <span dir="ltr">ACGTG</span> באותו ניקוד. מה הציון, ומה היישורים?</p>
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong> הציון בתא האחרון הוא <span dir="ltr">1</span>.</div>
+        <div class="reveal-step">
+          <table dir="ltr">
+            <thead><tr><th></th><th>−</th><th>A</th><th>C</th><th>G</th><th>T</th><th>G</th></tr></thead>
+            <tbody>
+              <tr><th>−</th><td>0</td><td>−2</td><td>−4</td><td>−6</td><td>−8</td><td>−10</td></tr>
+              <tr><th>A</th><td>−2</td><td>2</td><td>0</td><td>−2</td><td>−4</td><td>−6</td></tr>
+              <tr><th>T</th><td>−4</td><td>0</td><td>1</td><td>−1</td><td>0</td><td>−2</td></tr>
+              <tr><th>C</th><td>−6</td><td>−2</td><td>2</td><td>0</td><td>−2</td><td>−1</td></tr>
+              <tr><th>G</th><td>−8</td><td>−4</td><td>0</td><td>4</td><td>2</td><td>0</td></tr>
+              <tr><th>C</th><td>−10</td><td>−6</td><td>−2</td><td>2</td><td>3</td><td>1</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="reveal-step">שני יישורים בציון <span dir="ltr">1</span>:
+<pre><code>ATCG-C      ATCGC-
+A-CGTG      A-CGTG</code></pre>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08.pdf</span>, עמ׳ 61–72</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. יישור לוקלי</h2>
+    <p>ביישור לוקלי מחפשים את הקטע הדומה ביותר. שלושה הבדלים בחישוב:</p>
+    <ul>
+      <li>האתחול שונה: השורה והעמודה הראשונות הן אפסים.</li>
+      <li>החישוב ממקסם התאמות.</li>
+      <li>אין מעבר לערכים שליליים: האפס הוא אפשרות רביעית.</li>
+    </ul>
+<pre><code>S[i,j] = max(
+  S[i,j-1]   + w,
+  S[i-1,j]   + w,
+  S[i-1,j-1] + s[i,j],
+  0
+)</code></pre>
+    <table dir="ltr">
+      <thead><tr><th></th><th>−</th><th>A</th><th>C</th><th>G</th></tr></thead>
+      <tbody>
+        <tr><th>−</th><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><th>A</th><td>0</td><td>2</td><td>0</td><td>0</td></tr>
+        <tr><th>T</th><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+        <tr><th>C</th><td>0</td><td>0</td><td>2</td><td>0</td></tr>
+      </tbody>
+    </table>
+    <p>הערך הגבוה ביותר, <span dir="ltr">2</span>, מופיע בשני תאים: התאמה של <span dir="ltr">A</span> עם <span dir="ltr">A</span> ושל <span dir="ltr">C</span> עם <span dir="ltr">C</span>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08.pdf</span>, עמ׳ 73</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. מטריצות חלבון: PAM ו-BLOSUM</h2>
+    <p>
+      בחלבונים לא כל אי-התאמה שווה: יש חומצות אמיניות דומות. לכן הציון <span dir="ltr">s<sub>i,j</sub></span> נלקח ממטריצה.
+      שתי המשפחות בשקפים: <span class="term" data-term="pam">מטריצות PAM</span> (<span dir="ltr">Point Accepted Mutations</span>) ו<span class="term" data-term="blosum">מטריצות BLOSUM</span> (<span dir="ltr">Blocks Substitution Matrix</span>).
+    </p>
+    <table>
+      <thead><tr><th>נושא</th><th>משפחת <span dir="ltr">PAM</span></th><th>משפחת <span dir="ltr">BLOSUM</span></th></tr></thead>
+      <tbody>
+        <tr><td>על מה מבוססות</td><td>יישורים גלובליים של חלבונים קרובים</td><td>יישורים לוקליים, בלוקים שמורים</td></tr>
+        <tr><td>מה המספר בשם</td><td>המטריצה <span dir="ltr">PAM1</span> מחושבת מרצפים שנבדלים בלא יותר מ-<span dir="ltr">1%</span></td><td>המטריצה <span dir="ltr">BLOSUM62</span> מחושבת מרצפים עם זהות של <span dir="ltr">62%</span> לפחות בבלוקים</td></tr>
+        <tr><td>שאר המטריצות</td><td>מוסקות (אקסטרפולציה) מהמטריצה <span dir="ltr">PAM1</span></td><td>כולן מבוססות על יישורים שנצפו, בלי אקסטרפולציה מחלבונים קרובים</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-exam">
+      <p>ההבדל המרכזי: משפחת <span dir="ltr">PAM</span> גלובלית ומוסקת מחלבונים קרובים, ומשפחת <span dir="ltr">BLOSUM</span> לוקלית ונצפית ישירות. מטרת <span dir="ltr">BLOSUM</span>: מדד טוב יותר להבדלים בין חלבונים רחוקים יותר.</p>
+    </aside>
+    <figure class="pdf-figure">
+      <img src="../figures/34-dynamic-programming-alignment/pam1.png" alt="מטריצת המוטציות PAM1: עשרים חומצות אמיניות בשורות ובעמודות, וערכים גדולים מאוד על האלכסון" loading="lazy">
+      <figcaption>מטריצת <span dir="ltr">PAM1</span>: קצב המוטציות בין חלבונים קרובים, סטייה של <span dir="ltr">1%</span> · <span dir="ltr">lecture-08.pdf</span>, עמ׳ 76</figcaption>
+    </figure>
+    <figure class="pdf-figure">
+      <img src="../figures/34-dynamic-programming-alignment/blosum-collapse.png" alt="שלושה עמודים BLOSUM80, BLOSUM62 ו-BLOSUM30: רצפים עם זהות מעל הסף מאוחדים" loading="lazy">
+      <figcaption>המספר הוא סף הזהות: רצפים דומים יותר ממנו מאוחדים (<span dir="ltr">collapse</span>) · <span dir="ltr">lecture-08.pdf</span>, עמ׳ 77</figcaption>
+    </figure>
+    <figure class="pdf-figure">
+      <img src="../figures/34-dynamic-programming-alignment/blosum62.png" alt="מטריצת BLOSUM62 משולשת עם ציונים, וחץ אל ציון גבוה עם ההערה שחומצות דומות מקבלות ציון גבוה" loading="lazy">
+      <figcaption>מטריצת <span dir="ltr">BLOSUM62</span>: ציון גבוה לזוגות דומים · <span dir="ltr">lecture-08.pdf</span>, עמ׳ 78</figcaption>
+    </figure>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08.pdf</span>, עמ׳ 74–78</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">ניקוד: התאמה <span dir="ltr">3</span>, קנס אי-התאמה <span dir="ltr">1</span>, קנס רווח <span dir="ltr">2</span>. ביישור יש 5 התאמות, 2 אי-התאמות ו-3 רווחים. מה הציון?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. 3·5 − 1·2 − 2·3 = 15 − 2 − 6 = 7.">הציון הוא 7</button></li>
+        <li><button data-feedback="כאן הרווחים לא נוקדו. כל רווח מוריד 2.">הציון הוא 13</button></li>
+        <li><button data-feedback="כאן הקנסות נוספו במקום להיות מופחתים.">הציון הוא 23</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">שני חלבונים שונים מאוד חוץ מקטע משותף קצר. איזה יישור יחשוף את הקטע?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="יישור גלובלי חייב ליישר את הכול, והשוני מחוץ לקטע מוריד את הציון ומטשטש אותו.">יישור גלובלי</button></li>
+        <li><button data-correct="true" data-feedback="נכון. יישור לוקלי לא יורד מתחת לאפס ומחפש את הקטע הטוב ביותר.">יישור לוקלי</button></li>
+        <li><button data-feedback="בלי רווחים ובלי ניקוד אין דרך להעדיף קטע אחד על אחר.">יישור בלי ניקוד</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בתא גלובלי: באלכסון <span dir="ltr">3</span> והאותיות שונות, מלמעלה <span dir="ltr">5</span>, משמאל <span dir="ltr">4</span>. הניקוד כמו בדוגמה. מה יהיה בתא?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זו אפשרות האלכסון: 3 − 1 = 2. יש אפשרות גבוהה יותר.">הערך 2, מהאלכסון</button></li>
+        <li><button data-feedback="המספר 5 הוא הערך בתא שמעל, לפני קנס הרווח.">הערך 5, מלמעלה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. max(3−1, 5−2, 4−2) = max(2, 3, 2) = 3.">הערך 3, מלמעלה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ביישור לוקלי שלוש האפשרויות בתא הן <span dir="ltr">−1, −2, −2</span>. מה נכתב בתא?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. ביישור לוקלי האפס הוא אפשרות נוספת, ולכן אין ערכים שליליים.">הערך 0</button></li>
+        <li><button data-feedback="זה מה שקורה ביישור גלובלי. בלוקלי לא יורדים מתחת לאפס.">הערך −1</button></li>
+        <li><button data-feedback="בוחרים מקסימום, ו-−2 אינו המקסימום.">הערך −2</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מסלול החזרה במטריצה כולל צעד אופקי אחד. מה הוא אומר, כשרצף 1 כתוב למעלה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="אי-התאמה היא צעד אלכסוני.">אי-התאמה בין שתי אותיות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. צעד אופקי מתקדם ברצף 1 בלבד, ולכן מולו נכנס רווח ברצף 2.">אות מרצף 1 מול רווח ברצף 2</button></li>
+        <li><button data-feedback="צעד אופקי מתקדם ברצף שלמעלה, כאן רצף 1, ולכן הרווח ברצף 2.">אות מרצף 2 מול רווח ברצף 1</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מחפשים מטריצה לניקוד חלבונים רחוקים זה מזה, שמבוססת על תצפיות ישירות. מה מתאים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="המטריצה PAM1 מחושבת מרצפים שנבדלים ב-1% לכל היותר: חלבונים קרובים מאוד.">מטריצת PAM1</button></li>
+        <li><button data-feedback="מטריצות PAM אחרות מוסקות מ-PAM1, לא נצפות ישירות.">מטריצת PAM אחרת, שמוסקת מהראשונה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. BLOSUM מבוססת על יישורים שנצפו, ומיועדת למדוד טוב יותר הבדלים בין חלבונים רחוקים.">מטריצת BLOSUM מתאימה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בשני יישורים מתקבל אותו ציון מרבי. מה זה אומר על האלגוריתם?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="תיקו הוא תקין: לתא יכולים להיות כמה מקורות שנותנים אותו מקסימום.">נפלה טעות במילוי המטריצה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. כמו בדוגמה, שני מסלולי חזרה יכולים לתת שני יישורים אופטימליים.">שניהם אופטימליים, ואפשר להגיע לשניהם</button></li>
+        <li><button data-feedback="אין בשיטה כלל שמעדיף יישור בלי רווחים כשהציון זהה.">רק היישור בלי רווחים תקף</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+<script src="../viz/34-dp-matrix.js"></script>
+</body>
+</html>

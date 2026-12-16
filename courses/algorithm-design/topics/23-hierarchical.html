@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אשכול היררכי: מרכז כובד, נציג מרכזי ולכידות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="23-hierarchical">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון ושלוש השאלות</h2>
+<p><span class="term" data-term="hierarchical-clustering">אשכול היררכי</span> (<span dir="ltr">Hierarchical Clustering</span>) בגישה ה<span class="term" data-term="agglomerative">מצברת</span> מתחיל בכך שכל נקודה היא אשכול,
+ופעולת המפתח היא אחת: <strong>שוב ושוב ממזגים את שני האשכולות הקרובים ביותר</strong>.
+התוצאה היא עץ של מיזוגים, <span class="term" data-term="dendrogram">דנדרוגרם</span> (<span dir="ltr">Dendrogram</span>).</p>
+<p>כדי לבצע את הפעולה צריך לענות על שלוש שאלות:</p>
+<ol>
+<li>איך מייצגים אשכול של יותר מנקודה אחת?</li>
+<li>איך קובעים את ה"קרבה" בין אשכולות?</li>
+<li>מתי מפסיקים למזג?</li>
+</ol>
+<aside class="callout callout-note">
+<p>השקפים עונים בפירוט על שתי השאלות הראשונות. לשאלה השלישית, מתי לעצור, לא ניתנת בהם תשובה מפורשת.</p>
+</aside>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 11</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. המקרה האוקלידי: מרכז כובד</h2>
+<p>הבעיה המרכזית: אחרי מיזוג, איך מייצגים את ה"מיקום" של כל אשכול כדי לדעת איזה זוג הכי קרוב?</p>
+<p>במרחב אוקלידי לכל אשכול יש <span class="term" data-term="centroid">מרכז כובד</span> (<span dir="ltr">centroid</span>): הממוצע של נקודות הנתונים שלו.
+את המרחק בין אשכולות מודדים לפי המרחק בין מרכזי הכובד.</p>
+<p>לדוגמה, מרכז הכובד של <span dir="ltr">(1,2)</span> ושל <span dir="ltr">(2,1)</span> הוא <span dir="ltr">(1.5,&nbsp;1.5)</span>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 12</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. דוגמה: שש נקודות במישור</h2>
+<p>בשקף שש נקודות: <span dir="ltr">(0,0)</span>, <span dir="ltr">(1,2)</span>, <span dir="ltr">(2,1)</span>, <span dir="ltr">(4,1)</span>, <span dir="ltr">(5,0)</span>, <span dir="ltr">(5,3)</span>. באיזה סדר הן מתמזגות, ומה מרכזי הכובד?</p>
+<div class="reveal">
+<button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון צעד אחר צעד</button>
+<div class="reveal-body" hidden>
+<div class="reveal-step">פתרון מוצע, לא מהשקפים: השקף מציג רק את הציור הסופי, וחישובי המרחקים נעשו כאן מהנתונים שלו.</div>
+<div class="reveal-step"><strong>צעד 1:</strong> הזוגות הקרובים ביותר הם <span dir="ltr">(1,2), (2,1)</span> וגם <span dir="ltr">(4,1), (5,0)</span>, שניהם במרחק <span dir="ltr">√2 ≈&nbsp;1.41</span>. ממזגים את שניהם (בזה אחר זה), ומתקבלים המרכזים <span dir="ltr">(1.5,&nbsp;1.5)</span> ו-<span dir="ltr">(4.5,&nbsp;0.5)</span>.</div>
+<div class="reveal-step"><strong>צעד 2:</strong> עכשיו הנקודה <span dir="ltr">(0,0)</span> קרובה ביותר למרכז <span dir="ltr">(1.5,&nbsp;1.5)</span>, במרחק <span dir="ltr">≈&nbsp;2.12</span>. ממזגים, והמרכז החדש הוא <span dir="ltr">(1,&nbsp;1)</span>.</div>
+<div class="reveal-step"><strong>צעד 3:</strong> הנקודה <span dir="ltr">(5,3)</span> קרובה ביותר למרכז <span dir="ltr">(4.5,&nbsp;0.5)</span>, במרחק <span dir="ltr">≈&nbsp;2.55</span>. ממזגים, והמרכז החדש הוא <span dir="ltr">(4.7,&nbsp;1.3)</span> (בעיגול).</div>
+<div class="reveal-step"><strong>צעד 4:</strong> נשארו שני אשכולות של שלוש נקודות, והם מתמזגים לשורש העץ.</div>
+</div>
+</div>
+<figure class="pdf-figure">
+<img src="../figures/23-hierarchical/six-points.png" alt="שש נקודות במישור עם מרכזי הכובד שנוצרו בכל מיזוג, מעגלים מקוננים סביב האשכולות ודנדרוגרם עם שישה עלים צבעוניים" loading="lazy">
+<figcaption>הנקודות, מרכזי הכובד והדנדרוגרם · <span dir="ltr">clustering.pdf</span>, עמ׳ 13</figcaption>
+</figure>
+<p>כל מעגל בציור הוא אשכול שנוצר בדרך, והמעגלים מקוננים. הדנדרוגרם מראה את אותו הדבר כעץ: עלה לכל נקודה וצומת לכל מיזוג.</p>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 13</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. מה עושים במרחב לא-אוקלידי: נציג מרכזי</h2>
+<p>במרחב לא-אוקלידי ה"מיקומים" היחידים שאפשר לדבר עליהם הם הנקודות עצמן. אין "ממוצע" של שתי נקודות.</p>
+<p><strong>גישה 1:</strong> מייצגים אשכול בעזרת <span class="term" data-term="clustroid">נציג מרכזי</span> (<span dir="ltr">clustroid</span>): נקודת הנתונים ה"קרובה ביותר" לשאר הנקודות.
+בחישוב מרחקים בין אשכולות מתייחסים אליו כאילו היה מרכז הכובד.</p>
+<p>שלוש משמעויות אפשריות ל"קרובה ביותר":</p>
+<ul>
+<li>המרחק המקסימלי הקטן ביותר לשאר הנקודות.</li>
+<li>המרחק הממוצע הקטן ביותר לשאר הנקודות.</li>
+<li>סכום ריבועי המרחקים הקטן ביותר לשאר הנקודות.</li>
+</ul>
+<p>לפי המשמעות השלישית, עבור מדד מרחק <span dir="ltr">d</span>, הנציג <span dir="ltr">c</span> של אשכול <span dir="ltr">C</span> הוא זה שמשיג:</p>
+<p>הנציג: <span dir="ltr">min<sub>c</sub> Σ<sub>x∈C</sub> d(x, c)<sup>2</sup></span></p>
+<figure class="pdf-figure">
+<img src="../figures/23-hierarchical/clustroid.png" alt="אשכול של שלוש נקודות נתונים: מרכז הכובד מסומן ב-x בנקודה שאינה אחת מהן, והנציג המרכזי הוא אחת מנקודות הנתונים" loading="lazy">
+<figcaption>מרכז כובד מול נציג מרכזי באשכול של שלוש נקודות · <span dir="ltr">clustering.pdf</span>, עמ׳ 15</figcaption>
+</figure>
+<aside class="callout callout-key">
+<p>מרכז כובד הוא ממוצע, ולכן הוא נקודה "מלאכותית". נציג מרכזי הוא תמיד נקודת נתונים קיימת.</p>
+</aside>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 14–15</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. עוד דרכים להגדיר קרבה: מרחק מינימלי ולכידות</h2>
+<p><strong>גישה 2:</strong> <span class="term" data-term="inter-cluster-distance">מרחק בין אשכולות</span> (<span dir="ltr">Inter-cluster distance</span>) הוא המינימום של המרחקים בין שתי נקודות כלשהן, אחת מכל אשכול.</p>
+<p><strong>גישה 3:</strong> בוחרים מושג של <span class="term" data-term="cohesion">לכידות</span> (<span dir="ltr">cohesion</span>), למשל המרחק המקסימלי מהנציג המרכזי, וממזגים את האשכולות ש<strong>איחודם</strong> הוא הלכיד ביותר.</p>
+<table>
+<thead><tr><th>וריאציה</th><th>מה מודדים על האשכול הממוזג</th></tr></thead>
+<tbody>
+<tr><td>גישה 3.1</td><td>קוטר (<span class="term" data-term="cluster-diameter">קוטר</span>, <span dir="ltr">diameter</span>): המרחק המקסימלי בין נקודות באשכול</td></tr>
+<tr><td>גישה 3.2</td><td>מרחק ממוצע (<span dir="ltr">average distance</span>) בין נקודות האשכול</td></tr>
+<tr><td>גישה 3.3</td><td>צפיפות (<span dir="ltr">density-based</span>): למשל הקוטר או המרחק הממוצע, חלקי מספר הנקודות</td></tr>
+</tbody>
+</table>
+<p><strong>תרגול:</strong> על ישר יש שלושה אשכולות: <span dir="ltr">A = {0, 3</span>}, <span dir="ltr">B = {5</span>}, <span dir="ltr">C = {8, 9</span>}. איזה זוג ממזגים לפי גישה 2, ואיזה לפי גישה 3.1?</p>
+<div class="reveal">
+<button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+<div class="reveal-body" hidden>
+<div class="reveal-step">פתרון מוצע, לא מהשקפים (הנתונים להמחשה).</div>
+<div class="reveal-step">לפי גישה 2 המרחקים המינימליים הם: <span dir="ltr">A–B = 2</span>, <span dir="ltr">B–C = 3</span>, <span dir="ltr">A–C = 5</span>. ממזגים את <span dir="ltr">A</span> עם <span dir="ltr">B</span>.</div>
+<div class="reveal-step">לפי גישה 3.1 הקטרים של האיחוד הם: <span dir="ltr">A∪B = 5</span>, <span dir="ltr">B∪C = 4</span>, <span dir="ltr">A∪C = 9</span>. ממזגים את <span dir="ltr">B</span> עם <span dir="ltr">C</span>.</div>
+<div class="reveal-step">אותם נתונים, שתי הגדרות, שתי החלטות שונות.</div>
+</div>
+</div>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 16–17</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. מימוש וסיבוכיות</h2>
+<p><span class="term" data-term="agglomerative">המימוש הנאיבי</span>: בכל צעד מחשבים את המרחקים בין כל זוגות האשכולות, ואז ממזגים. הזמן הכולל <span dir="ltr">O(N<sup>3</sup>)</span>.</p>
+<pre><code>clusters = each point alone
+while more clusters are wanted:
+    compute all pairwise distances
+    merge the closest pair</code></pre>
+<p>מימוש זהיר עם תור עדיפויות (<span dir="ltr">priority queue</span>) מקטין את הזמן ל-<span dir="ltr">O(N<sup>2</sup> log N)</span>.</p>
+<aside class="callout callout-warn">
+<p>גם זה יקר מדי עבור מאגרי נתונים גדולים מאוד שאינם נכנסים לזיכרון.</p>
+</aside>
+<p>הפרק הבא עובר לשיטה מהמשפחה השנייה, שיוך נקודות: <a href="24-k-means.html">אלגוריתם K-means</a>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 18</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. בדקו את עצמכם</h2>
+<div class="quiz">
+<p class="quiz-q">אשכול מכיל את הנקודות <span dir="ltr">(2,1)</span>, <span dir="ltr">(4,3)</span>, <span dir="ltr">(6,8)</span>. מהו מרכז הכובד שלו?</p>
+<ul class="quiz-opts">
+<li><button data-feedback="זו אחת מנקודות האשכול, אבל מרכז הכובד הוא ממוצע ולא חייב להיות אחת מהן.">הנקודה <span dir="ltr">(4,&nbsp;3)</span></button></li>
+<li><button data-correct="true" data-feedback="נכון. הממוצע בציר הראשון (2+4+6)/3 = 4, ובציר השני (1+3+8)/3 = 4.">הנקודה <span dir="ltr">(4,&nbsp;4)</span></button></li>
+<li><button data-feedback="אלה הסכומים; צריך לחלק במספר הנקודות.">הנקודה <span dir="ltr">(12,&nbsp;12)</span></button></li>
+</ul>
+</div>
+<div class="quiz">
+<p class="quiz-q">על ישר יש אשכול עם הנקודות 0, 1, 2, 9. מהו הנציג המרכזי לפי סכום ריבועי המרחקים?</p>
+<ul class="quiz-opts">
+<li><button data-feedback="נציג מרכזי חייב להיות נקודת נתונים קיימת, ו-3 אינה באשכול.">הנקודה 3, שהיא הממוצע</button></li>
+<li><button data-feedback="סכום הריבועים של 1 הוא 1+1+64 = 66, ויש נקודה עם סכום קטן יותר.">הנקודה 1</button></li>
+<li><button data-correct="true" data-feedback="נכון. הסכומים: ל-0 הוא 86, ל-1 הוא 66, ל-2 הוא 54, ל-9 הוא 194. המינימום ב-2.">הנקודה 2</button></li>
+</ul>
+</div>
+<div class="quiz">
+<p class="quiz-q">שלושה אשכולות על ישר: <span dir="ltr">A = {0, 10</span>}, <span dir="ltr">B = {12</span>}, <span dir="ltr">C = {6</span>}. עם מי יתמזג <span dir="ltr">A</span> לפי מרחק בין מרכזי כובד, ועם מי לפי המרחק המינימלי?</p>
+<ul class="quiz-opts">
+<li><button data-correct="true" data-feedback="נכון. מרכז A הוא 5: הוא במרחק 1 מ-C ובמרחק 7 מ-B. המרחק המינימלי הוא 2 ל-B (מ-10) ו-4 ל-C.">לפי מרכזים עם C, ולפי המינימום עם B</button></li>
+<li><button data-feedback="לפי מרכזים, המרכז 5 של A קרוב הרבה יותר ל-C.">בשתי הדרכים עם B</button></li>
+<li><button data-feedback="לפי המינימום, הנקודה 10 של A קרובה ל-12 (מרחק 2) יותר מאשר ל-6.">בשתי הדרכים עם C</button></li>
+</ul>
+</div>
+<div class="quiz">
+<p class="quiz-q">נתוני הבעיה הם מחרוזות עם מרחק עריכה. למה אי אפשר להשתמש במרכז כובד?</p>
+<ul class="quiz-opts">
+<li><button data-feedback="מרחק עריכה הוא מדד מרחק; הקושי הוא בממוצע.">כי מרחק עריכה אינו מדד מרחק</button></li>
+<li><button data-correct="true" data-feedback="נכון. במרחב לא-אוקלידי המיקומים היחידים הם הנקודות עצמן, ומשתמשים בנציג מרכזי.">כי אין משמעות לממוצע של מחרוזות, ולכן בוחרים נציג מתוך הנתונים</button></li>
+<li><button data-feedback="ניתנות; צריך רק ייצוג אחר לאשכול.">כי מחרוזות לא ניתנות לאשכול</button></li>
+</ul>
+</div>
+<div class="quiz">
+<p class="quiz-q">בגישה מבוססת צפיפות (קוטר חלקי מספר נקודות): האיחוד <span dir="ltr">X</span> הוא בקוטר 6 עם 3 נקודות, והאיחוד <span dir="ltr">Y</span> בקוטר 8 עם 8 נקודות. מי לכיד יותר?</p>
+<ul class="quiz-opts">
+<li><button data-feedback="זה לפי גישה 3.1. בגישה מבוססת צפיפות מחלקים במספר הנקודות.">האיחוד X, כי הקוטר שלו קטן יותר</button></li>
+<li><button data-correct="true" data-feedback="נכון. ערך קטן יותר אומר יותר נקודות ביחס לפיזור.">האיחוד Y, כי 8/8 = 1 קטן מ-6/3 = 2</button></li>
+<li><button data-feedback="הערכים הם 2 ו-1, ולכן אינם שווים.">שניהם שווים</button></li>
+</ul>
+</div>
+<div class="quiz">
+<p class="quiz-q">מימוש נאיבי רץ על 1,000 נקודות בזמן מסוים. בערך פי כמה יגדל הזמן ב-10,000 נקודות?</p>
+<ul class="quiz-opts">
+<li><button data-feedback="זה היה נכון לזמן ליניארי, וכאן הזמן מסדר N בשלישית.">בערך פי 10</button></li>
+<li><button data-feedback="זה היה נכון לזמן ריבועי.">בערך פי 100</button></li>
+<li><button data-correct="true" data-feedback="נכון. בזמן מסדר N בשלישית, הגדלת N פי 10 מגדילה את הזמן פי 10³.">בערך פי 1,000</button></li>
+</ul>
+</div>
+<div class="quiz">
+<p class="quiz-q">דנדרוגרם נבנה על 20 נקודות, והמיזוגים נמשכו עד שנשאר אשכול אחד. מפסיקים מוקדם יותר, אחרי 17 מיזוגים. כמה אשכולות יהיו?</p>
+<ul class="quiz-opts">
+<li><button data-correct="true" data-feedback="נכון. מתחילים מ-20 וכל מיזוג מוריד אחד: 20 − 17 = 3.">שלושה אשכולות</button></li>
+<li><button data-feedback="זה מספר המיזוגים, לא מספר האשכולות.">נשארים 17 אשכולות</button></li>
+<li><button data-feedback="כדי להגיע לשניים צריך 18 מיזוגים.">שני אשכולות</button></li>
+</ul>
+</div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

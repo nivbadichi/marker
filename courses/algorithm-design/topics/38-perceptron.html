@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פרספטרון: מסווג ליניארי שלומד מטעויות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="38-perceptron">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: קו שמפריד בין שתי מחלקות</h2>
+    <p>
+      כל מאפיין מקבל משקל, מסכמים, ומשווים לסף. אם המאפיינים מצביעים יחד מספיק חזק לצד אחד, התשובה היא <span dir="ltr">+1</span>.
+      <span class="term" data-term="perceptron">פרספטרון</span> (<span dir="ltr">Perceptron</span>) הוא מסווג בינארי ליניארי:
+    </p>
+    <p>כלל ההחלטה: החיזוי <span dir="ltr">f(x)</span> הוא <span dir="ltr">+1</span> כאשר הסכום המשוקלל מגיע לסף, ואחרת <span dir="ltr">−1</span>:</p>
+    <p><span dir="ltr">w<sub>1</sub>x<sub>1</sub> + … + w<sub>d</sub>x<sub>d</sub> ≥ θ</span></p>
+    <ul>
+      <li>הקלט: וקטורים <span dir="ltr">x<sup>(j)</sup></span> ותוויות <span dir="ltr">y<sup>(j)</sup></span>. הוקטורים ממשיים, עם <span dir="ltr">‖x‖<sub>2</sub> = 1</span>.</li>
+      <li>המטרה: למצוא וקטור משקלים <span dir="ltr">w = (w<sub>1</sub>, …, w<sub>d</sub>)</span> של מספרים ממשיים.</li>
+      <li>גבול ההחלטה ליניארי: <span dir="ltr">w</span> מגדיר על-מישור בממד <span dir="ltr">d − 1</span>, קבוצת הנקודות שבהן <span dir="ltr">w · x = θ</span>.</li>
+    </ul>
+    <figure class="pdf-figure">
+      <img src="../figures/38-perceptron/linear-model.png" alt="גרף דו-ממדי: נקודות חיוביות מעל קו w כפול x שווה תטא, סימני מינוס מתחתיו, ווקטור w ניצב לקו העובר בראשית" loading="lazy">
+      <figcaption>הקו <span dir="ltr">w · x = θ</span> מפריד בין המחלקות, והווקטור <span dir="ltr">w</span> ניצב לו · <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 29</figcaption>
+    </figure>
+    <p class="source-tag">מקור: <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 29</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. דוגמה: סינון דואר זבל</h2>
+    <p>מרחב המופעים <span dir="ltr">X</span> מכיל <span dir="ltr">n</span> נקודות. כל <span dir="ltr">x</span> הוא וקטור בינארי או ממשי של הופעות מילים, עם <span dir="ltr">d</span> מאפיינים (מילים ועוד, <span dir="ltr">d ~ 100,000</span>). התווית: זבל <span dir="ltr">+1</span>, לא זבל <span dir="ltr">−1</span>.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ההודעה</th><th><span dir="ltr">viagra</span></th><th><span dir="ltr">learning</span></th><th><span dir="ltr">the</span></th><th><span dir="ltr">dating</span></th><th><span dir="ltr">nigeria</span></th><th><span dir="ltr">y</span></th></tr></thead>
+        <tbody>
+          <tr><td><span dir="ltr">x<sub>1</sub></span></td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td><span dir="ltr">+1</span></td></tr>
+          <tr><td><span dir="ltr">x<sub>2</sub></span></td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td><span dir="ltr">−1</span></td></tr>
+          <tr><td><span dir="ltr">x<sub>3</sub></span></td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td><span dir="ltr">+1</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      ההשראה (הרופפת מאוד, לפי השקף) היא <strong>נוירון</strong>: ערכי המאפיינים הם הקלטים, לכל אחד משקל <span dir="ltr">w<sub>i</sub></span>,
+      וההפעלה (<span dir="ltr">Activation</span>) היא הסכום <span dir="ltr">f(x) = Σ<sub>i</sub> w<sub>i</sub> x<sub>i</sub> = w · x</span>.
+      הפעלה חיובית: חוזים <span dir="ltr">+1</span>. הפעלה שלילית: חוזים <span dir="ltr">−1</span>.
+    </p>
+    <figure class="pdf-figure">
+      <img src="../figures/38-perceptron/neuron.png" alt="ציור של נוירון, תרשים של ארבעה קלטים משוקללים הנכנסים לסכום ואז להשוואה לאפס, וגרף של הודעות זבל ושאינן זבל משני צידי קו" loading="lazy">
+      <figcaption>מנוירון לסכום משוקלל ולקו שמפריד בין זבל לשאינו זבל · <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 31</figcaption>
+    </figure>
+    <p class="source-tag">מקור: <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 30–31</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. אימון: לתקן רק כשטועים</h2>
+    <p>החיזוי הוא <span dir="ltr">y′ = sign(w · x)</span>. כך מוצאים את <span dir="ltr">w</span>:</p>
+<pre><code>w(0) = 0
+for t = 0, 1, 2, ...:
+  read example x(t)   // one by one, from disk
+  y' = sign(w(t) · x(t))
+  if y' == y(t):
+    w(t+1) = w(t)
+  else:
+    w(t+1) = w(t) + η · y(t) · x(t)</code></pre>
+    <ul>
+      <li>הפרמטר <span dir="ltr">η</span> הוא <span class="term" data-term="learning-rate">קצב הלמידה</span> (<span dir="ltr">learning rate</span>).</li>
+      <li>הזוג <span dir="ltr">x<sup>(t)</sup>, y<sup>(t)</sup></span> הוא דוגמת האימון ה-<span dir="ltr">t</span> והתווית שלה מתוך <span dir="ltr">{+1, −1}</span>.</li>
+      <li>האלגוריתם <strong>שמרני</strong> (<span dir="ltr">conservative</span>): הוא מתעלם מדוגמאות שסיווג נכון.</li>
+    </ul>
+    <p>
+      מבחינת זמן ומקום: כל דוגמה נקראת לבד, וכל צעד מחשב מכפלה סקלרית אחת ולכל היותר עדכון אחד של <span dir="ltr">w</span>. לכן אין צורך להחזיק את כל הנתונים בזיכרון.
+    </p>
+    <figure class="pdf-figure">
+      <img src="../figures/38-perceptron/training-update.png" alt="וקטור המשקלים הישן מקבל תוספת של eta כפול y כפול x, והווקטור החדש וקו ההפרדה מסתובבים" loading="lazy">
+      <figcaption>העדכון מסובב את <span dir="ltr">w</span> ואת קו ההפרדה לכיוון הדוגמה שטעו בה · <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 32</figcaption>
+    </figure>
+    <p class="source-tag">מקור: <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 32</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. דוגמה מלאה בשני ממדים</h2>
+    <p>
+      דוגמה לתרגול עם נקודות שנבחרו כאן, לא מהשקפים. הסף <span dir="ltr">θ = 0</span>, קצב הלמידה <span dir="ltr">η = 1</span>,
+      ולפי כלל החיזוי של עמ׳ 29, כש-<span dir="ltr">w · x = 0</span> חוזים <span dir="ltr">+1</span>. כל הנקודות באורך 1.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>הנקודה</th><th><span dir="ltr">x</span></th><th><span dir="ltr">y</span></th></tr></thead>
+        <tbody>
+          <tr><td>א׳</td><td><span dir="ltr">(1, 0)</span></td><td><span dir="ltr">+1</span></td></tr>
+          <tr><td>ב׳</td><td><span dir="ltr">(0, 1)</span></td><td><span dir="ltr">−1</span></td></tr>
+          <tr><td>ג׳</td><td><span dir="ltr">(−0.6, 0.8)</span></td><td><span dir="ltr">−1</span></td></tr>
+          <tr><td>ד׳</td><td><span dir="ltr">(0.8, 0.6)</span></td><td><span dir="ltr">+1</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>מה קורה במעבר הראשון על ארבע הנקודות?</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת המעבר">הצגת המעבר צעד אחר צעד</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>נקודה א׳:</strong> <span dir="ltr">w = (0, 0)</span>, <span dir="ltr">w · x = 0</span>, חוזים <span dir="ltr">+1</span>. נכון, אין שינוי.</div>
+        <div class="reveal-step"><strong>נקודה ב׳:</strong> <span dir="ltr">w · x = 0</span>, חוזים <span dir="ltr">+1</span>, טעות. <span dir="ltr">w = (0, 0) − (0, 1) = (0, −1)</span>.</div>
+        <div class="reveal-step"><strong>נקודה ג׳:</strong> <span dir="ltr">w · x = −0.8</span>, חוזים <span dir="ltr">−1</span>. נכון.</div>
+        <div class="reveal-step"><strong>נקודה ד׳:</strong> <span dir="ltr">w · x = −0.6</span>, חוזים <span dir="ltr">−1</span>, טעות. <span dir="ltr">w = (0, −1) + (0.8, 0.6) = (0.8, −0.4)</span>.</div>
+        <div class="reveal-step"><strong>מעבר שני:</strong> הערכים <span dir="ltr">w · x</span> הם <span dir="ltr">0.8, −0.4, −0.8, 0.4</span>. כל הסימנים נכונים: האלגוריתם התכנס אחרי 2 טעויות.</div>
+      </div>
+    </div>
+    <figure class="viz-wrap">
+      <div class="viz" data-viz="38-perceptron"></div>
+      <figcaption>צעד אחר צעד על ארבע הנקודות; הוספת נקודה חמישית הופכת את הנתונים לבלתי ניתנים להפרדה · דוגמה לתרגול לפי האלגוריתם שבעמ׳ 32–33</figcaption>
+    </figure>
+    <p class="source-tag">מקור: <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 29, 32 (הנקודות נבחרו כאן)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. התכנסות וחסם הטעויות</h2>
+    <p>
+      נתונים <span class="term" data-term="linearly-separable">ניתנים להפרדה ליניארית</span> (<span dir="ltr">linearly separable</span>) כאשר קיימים משקלים שמסווגים נכון את כל קבוצת האימון. שני משפטים:
+    </p>
+    <ul>
+      <li>משפט ההתכנסות (<span dir="ltr">Perceptron Convergence Theorem</span>): אם הנתונים ניתנים להפרדה, האלגוריתם יתכנס. התכנסות פירושה שאין עוד שינויים בגלל נקודות שמסווגות לא נכון.</li>
+      <li>משפט המחזור (<span dir="ltr">Perceptron Cycling Theorem</span>): אם הנתונים לא ניתנים להפרדה, בסופו של דבר האלגוריתם יחזור על אותה קבוצת משקלים, ולכן ייכנס ללולאה אינסופית.</li>
+    </ul>
+    <figure class="pdf-figure">
+      <img src="../figures/38-perceptron/separability.png" alt="שקף התכונות: ציור של נתונים ניתנים להפרדה עם שני קווים מפרידים, ציור של נתונים שלא ניתנים להפרדה, וחסם הטעויות" loading="lazy">
+      <figcaption>נתונים ניתנים להפרדה ונתונים שלא, וחסם הטעויות · <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 34</figcaption>
+    </figure>
+    <p>
+      חסם הטעויות באימון (<span class="term" data-term="mistake-bound">Mistake bound</span>): מספר הטעויות קטן מ-<span dir="ltr">1 / γ<sup>2</sup></span>.
+      כאן <span dir="ltr">γ</span> הוא המרחק המינימלי של דוגמה כלשהי מהמישור <span dir="ltr">u</span>, כאשר <span dir="ltr">‖u‖<sub>2</sub> = 1</span>.
+      ככל שיש יותר מרווח בין המחלקות, פחות טעויות אפשריות. החסם לא תלוי במספר הדוגמאות.
+    </p>
+    <aside class="callout callout-warn">
+      <p>
+        בשקף כתוב <span dir="ltr">γ = min<sub>t,u</sub> |x<sup>(t)</sup> u|</span>. לפי ההסבר שמתחתיו, <span dir="ltr">u</span> הוא מישור מפריד נתון,
+        והמינימום הוא על הדוגמאות <span dir="ltr">t</span>. מינימום גם על כל המישורים היה מגיע לאפס ולא היה נותן חסם.
+      </p>
+    </aside>
+    <p><strong>תרגול:</strong> בדוגמה מבלוק 4, מה החסם עבור המפריד בכיוון <span dir="ltr">(0.8, −0.4)</span>?</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <p>פתרון מוצע, לא מהשקפים:</p>
+        <div class="reveal-step"><strong>נרמול:</strong> <span dir="ltr">u = (0.8, −0.4) / √0.8 ≈ (0.894, −0.447)</span>.</div>
+        <div class="reveal-step"><strong>מרחקים:</strong> הערכים <span dir="ltr">|u · x|</span> הם <span dir="ltr">0.894, 0.447, 0.894, 0.447</span>, ולכן <span dir="ltr">γ ≈ 0.447</span>.</div>
+        <div class="reveal-step"><strong>חסם:</strong> <span dir="ltr">1 / γ<sup>2</sup> = 5</span>. בפועל היו 2 טעויות, בתוך החסם.</div>
+      </div>
+    </div>
+    <p>שתי שאלות נשארות פתוחות בשקף: כמה זמן לוקח להתכנס, ואיך להוסיף חוסן (<span dir="ltr">robustness</span>) וכוח ביטוי.</p>
+    <p class="source-tag">מקור: <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 33–34</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. מתי להפסיק ללמוד?</h2>
+    <p>כשהנתונים לא ניתנים להפרדה, הפרספטרון מתנדנד ולא מתכנס. ארבע דרכים לעצור:</p>
+    <ol>
+      <li>להקטין לאט את קצב הלמידה. דרך קלאסית: <span dir="ltr">η = c<sub>1</sub> / (t + c<sub>2</sub>)</span> בסבב <span dir="ltr">t</span>. צריך לקבוע גם את הקבועים <span dir="ltr">c<sub>1</sub>, c<sub>2</sub></span>.</li>
+      <li>לעצור כששגיאת האימון מפסיקה להשתנות.</li>
+      <li>להחזיק קבוצת מבחן קטנה ולעצור כששגיאת המבחן מפסיקה לרדת.</li>
+      <li>לעצור אחרי מספר מקסימלי של מעברים על הנתונים.</li>
+    </ol>
+    <p class="source-tag">מקור: <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 35</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. יותר משתי מחלקות</h2>
+    <p>מאמנים וקטור משקלים <span dir="ltr">w<sub>c</sub></span> לכל מחלקה <span dir="ltr">c</span>, בשיטת מחלקה אחת מול כל השאר. למשל בסיווג ל-<span dir="ltr">{A, B, C}</span> מאמנים שלושה מסווגים:</p>
+    <ul>
+      <li>המסווג <span dir="ltr">w<sub>A</sub></span>: <span dir="ltr">A</span> מול <span dir="ltr">B, C</span>.</li>
+      <li>המסווג <span dir="ltr">w<sub>B</sub></span>: <span dir="ltr">B</span> מול <span dir="ltr">A, C</span>.</li>
+      <li>המסווג <span dir="ltr">w<sub>C</sub></span>: <span dir="ltr">C</span> מול <span dir="ltr">A, B</span>.</li>
+    </ul>
+    <p>מחשבים הפעלה לכל מחלקה, <span dir="ltr">f(x, c) = Σ<sub>i</sub> w<sub>c,i</sub> x<sub>i</sub> = w<sub>c</sub> · x</span>, והגבוהה ביותר מנצחת:</p>
+    <p><span dir="ltr">c = arg max<sub>c</sub> f(x, c)</span></p>
+    <p>
+      הפעולה <span dir="ltr">arg max</span> מחזירה את <strong>הקלט</strong> שנותן את הערך המקסימלי (כאן: שם המחלקה), לא את הערך עצמו.
+    </p>
+    <figure class="pdf-figure">
+      <img src="../figures/38-perceptron/multiclass.png" alt="שלושה וקטורי משקלים wA, wB, wC ושלושה אזורים צבועים, בכל אזור המכפלה של וקטור אחר היא הגדולה ביותר" loading="lazy">
+      <figcaption>בכל אזור מנצח וקטור אחר · <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 36</figcaption>
+    </figure>
+    <p><strong>תרגול:</strong> עבור <span dir="ltr">x = (1, 2)</span> ו-<span dir="ltr">w<sub>A</sub> = (3, 0)</span>, <span dir="ltr">w<sub>B</sub> = (1, 2)</span>, <span dir="ltr">w<sub>C</sub> = (−1, 1)</span>, איזו מחלקה נבחרת?</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <p>פתרון מוצע, לא מהשקפים: ההפעלות הן <span dir="ltr">A: 3, B: 5, C: 1</span>, ולכן נבחרת <span dir="ltr">B</span>.</p>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 36</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. החולשות של פרספטרון</h2>
+    <ul>
+      <li>התאמת <span class="term" data-term="overfitting">יתר</span> (<span dir="ltr">Overfitting</span>): בגרף שבשקף הדיוק על האימון ממשיך לעלות, ואילו על המבחן ועל הקבוצה השמורה (<span dir="ltr">held-out</span>) הוא עולה ואז יורד.</li>
+      <li>רגולריזציה (<span dir="ltr">Regularization</span>): אם הנתונים לא ניתנים להפרדה, המשקלים "רוקדים" ולא מתייצבים.</li>
+      <li>הכללה בינונית (<span dir="ltr">Mediocre generalization</span>): נמצא פתרון שמפריד "בקושי", צמוד לנקודות.</li>
+    </ul>
+    <figure class="pdf-figure">
+      <img src="../figures/38-perceptron/issues.png" alt="שלושה ציורים: גרף דיוק לפי מספר איטרציות, משקלים שקופצים בין קווים, וקו מפריד שעובר צמוד לנקודות" loading="lazy">
+      <figcaption>שלוש החולשות בציור · <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 37</figcaption>
+    </figure>
+    <p>
+      שני שיפורים מופיעים ב<a href="39-winnow.html">פרק הבא</a>: כלל עדכון אחר (<span dir="ltr">Winnow</span>) ומפריד עם שוליים.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 37</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">נתון <span dir="ltr">w = (2, −1)</span> וסף <span dir="ltr">θ = 1</span>. מה החיזוי עבור <span dir="ltr">x = (0.6, 0.8)</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="⁦w · x = 0.4⁩ אמנם נותן ערך חיובי, אבל משווים לסף 1 ולא לאפס.">חיזוי <span dir="ltr">+1</span>, כי המכפלה חיובית</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ⁦w · x = 1.2 − 0.8 = 0.4⁩, וזה קטן מ-1.">חיזוי <span dir="ltr">−1</span>, כי המכפלה קטנה מהסף</button></li>
+        <li><button data-feedback="חישוב שגוי: הרכיב השני שלילי, ולכן מחסרים 0.8 ולא מוסיפים.">חיזוי <span dir="ltr">+1</span>, כי המכפלה היא 2</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">נתון <span dir="ltr">w = (1, 1)</span>, <span dir="ltr">η = 0.5</span>, ודוגמה <span dir="ltr">x = (1, 0)</span> עם <span dir="ltr">y = −1</span> (סף 0). מה יהיה <span dir="ltr">w</span> אחרי הדוגמה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. ⁦w · x = 1⁩, חוזים ⁦+1⁩, טעות. ⁦w + 0.5 · (−1) · (1, 0) = (0.5, 1)⁩."><span dir="ltr">(0.5, 1)</span></button></li>
+        <li><button data-feedback="זה הסימן ההפוך: כש-⁦y = −1⁩ מחסרים את x."><span dir="ltr">(1.5, 1)</span></button></li>
+        <li><button data-feedback="רכיב ש-x שלו 0 לא משתנה."><span dir="ltr">(0.5, 0.5)</span></button></li>
+        <li><button data-feedback="הדוגמה סווגה לא נכון, ולכן יש עדכון."><span dir="ltr">(1, 1)</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">שתי קבוצות נתונים ניתנות להפרדה: בראשונה <span dir="ltr">γ = 0.5</span>, בשנייה <span dir="ltr">γ = 0.1</span>. מה חסמי הטעויות?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="החסם הוא ⁦1 / γ²⁩, לא ⁦1 / γ⁩."><span dir="ltr">2</span> ו-<span dir="ltr">10</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. ⁦1/0.25 = 4⁩ ו-⁦1/0.01 = 100⁩. מרווח צר פי 5 מגדיל את החסם פי 25."><span dir="ltr">4</span> ו-<span dir="ltr">100</span></button></li>
+        <li><button data-feedback="זה γ² עצמו; צריך את ההופכי."><span dir="ltr">0.25</span> ו-<span dir="ltr">0.01</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בקבוצת האימון אותה נקודה מופיעה פעם עם <span dir="ltr">+1</span> ופעם עם <span dir="ltr">−1</span>. מה יקרה לאלגוריתם שרץ עד שאין טעויות?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. אין w שמסווג את שתי ההופעות נכון, ולכן הנתונים לא ניתנים להפרדה ולפי משפט המחזור המשקלים יחזרו על עצמם. צריך כלל עצירה.">לא יעצור לעולם, כי הנתונים לא ניתנים להפרדה</button></li>
+        <li><button data-feedback="לא. אין מפריד שיכול לתת שתי תשובות לאותה נקודה.">יתכנס, אבל לאט</button></li>
+        <li><button data-feedback="לא. האלגוריתם לא מזהה סתירות ולא מדלג על דוגמאות שטעה בהן.">יתעלם מהנקודה ויתכנס</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה קורה כשדוגמה מסווגת נכון עם הפעלה קרובה מאוד לסף?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. הפרספטרון הבסיסי שמרני ומעדכן רק בטעות. לכן הוא עלול להישאר עם פתרון שמפריד בקושי.">דבר לא משתנה, גם אם ההפרדה בקושי</button></li>
+        <li><button data-feedback="לא. עדכון כזה קורה רק בגרסה עם שוליים, לא בפרספטרון הבסיסי.">המשקלים מתעדכנים כדי להגדיל את המרווח</button></li>
+        <li><button data-feedback="לא. קצב הלמידה לא משתנה מעצמו בגלל קרבה לסף.">קצב הלמידה קטן</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בסיווג לארבע מחלקות בשיטת אחד מול השאר, אף הפעלה אינה חיובית: <span dir="ltr">−3, −0.5, −2, −4</span> למחלקות א׳ עד ד׳. מה נבחר?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. arg max בוחר את המחלקה עם ההפעלה הגבוהה ביותר, גם אם היא שלילית.">מחלקה ב׳</button></li>
+        <li><button data-feedback="זו ההפעלה הגדולה בערכה המוחלט, אבל היא הנמוכה ביותר.">מחלקה ד׳</button></li>
+        <li><button data-feedback="לא. הכלל הוא ההפעלה הגבוהה ביותר; אין דרישה שתהיה חיובית.">אף מחלקה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">דיוק האימון ממשיך לעלות ממעבר למעבר, ודיוק קבוצת התיקוף מתחיל לרדת. מה כדאי לעשות?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. זה סימן להתאמת יתר: עוצרים כשהביצועים על נתונים שלא משמשים לעדכון מפסיקים להשתפר.">לעצור את הלמידה: זו התאמת יתר</button></li>
+        <li><button data-feedback="לא. עוד מעברים יחריפו את הפער בין אימון לנתונים חדשים.">להמשיך עד שדיוק האימון מלא</button></li>
+        <li><button data-feedback="לא. ערבוב של קבוצת התיקוף באימון מבטל את האפשרות לזהות את הבעיה.">להוסיף את קבוצת התיקוף לאימון ולהמשיך</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+<script src="../viz/38-perceptron.js" defer></script>
+</body>
+</html>

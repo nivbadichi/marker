@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אלגוריתם K-means ובחירת k</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="24-k-means">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: לנחש מרכזים, לשייך, לתקן</h2>
+<p>אלגוריתם <span class="term" data-term="k-means">K-means</span> שייך למשפחת <span class="term" data-term="point-assignment">שיוך הנקודות</span>. מנחשים <span dir="ltr">k</span> מרכזים, משייכים כל נקודה למרכז הקרוב,
+מזיזים כל מרכז לאמצע הנקודות שקיבל, וחוזרים על כך עד ששום דבר לא משתנה.</p>
+<p>לפי השקף:</p>
+<ul>
+<li>ההנחה היא מרחב ומרחק אוקלידיים.</li>
+<li>מתחילים בבחירת <span dir="ltr">k</span>, מספר האשכולות.</li>
+<li>מאתחלים את האשכולות בבחירת נקודה אחת לכל אשכול.</li>
+</ul>
+<p>דוגמה לאתחול: בוחרים נקודה אחת באקראי, ואז עוד <span dir="ltr">k − 1</span> נקודות, כל אחת רחוקה ככל האפשר מהנקודות שכבר נבחרו.</p>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 19</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. האלגוריתם: מילוי האשכולות</h2>
+<ol>
+<li>לכל נקודה, שמים אותה באשכול ש<span class="term" data-term="centroid">מרכז הכובד</span> הנוכחי שלו הוא הקרוב ביותר אליה.</li>
+<li>אחרי ששויכו כל הנקודות, מעדכנים את מיקומי מרכזי הכובד של <span dir="ltr">k</span> האשכולות.</li>
+<li>משייכים מחדש את כל הנקודות למרכז הקרוב ביותר. לעיתים זה מעביר נקודות בין אשכולות.</li>
+</ol>
+<p>חוזרים על צעדים 2 ו-3 עד <span class="term" data-term="convergence">התכנסות</span> (<span dir="ltr">Convergence</span>): נקודות לא עוברות בין אשכולות ומרכזי הכובד מתייצבים.</p>
+<pre><code>pick k starting points
+assign to nearest centroid
+repeat:
+    update the k centroids
+    reassign all points
+until nothing moves</code></pre>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 20</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. דוגמה: שיוך נקודות לאשכולות</h2>
+<p>בדוגמה שבשקפים <span dir="ltr">k = 2</span>. בסיבוב הראשון המרכזים יושבים על שתי נקודות נתונים. שימו לב איך נקודות מהשורה התחתונה עוברות בהדרגה לאשכול הוורוד.</p>
+<figure class="pdf-figure">
+<img src="../figures/24-k-means/round-1.png" alt="אחרי סיבוב 1: באשכול הוורוד שלוש נקודות בשורה אופקית, ובאשכול התכלת שמונה נקודות, שלוש בשורה התחתונה וחמש באלכסון" loading="lazy">
+<figcaption>אחרי סיבוב 1 · <span dir="ltr">clustering.pdf</span>, עמ׳ 21</figcaption>
+</figure>
+<figure class="pdf-figure">
+<img src="../figures/24-k-means/round-end.png" alt="בסוף: באשכול הוורוד כל שש נקודות השורה האופקית ובאשכול התכלת חמש נקודות האלכסון" loading="lazy">
+<figcaption>בסוף התהליך · <span dir="ltr">clustering.pdf</span>, עמ׳ 23</figcaption>
+</figure>
+<p>בסיבוב 1 האשכול הוורוד מקבל 3 נקודות. מרכזי הכובד זזים, בסיבוב 2 עוברת אליו נקודה נוספת, ובסוף כל השורה האופקית שלו ונקודות האלכסון באשכול התכלת.
+אפשר להריץ את זה צעד אחר צעד:</p>
+<figure class="viz-wrap">
+<div class="viz" data-viz="24-k-means"></div>
+<figcaption>שיוך ועדכון מרכזים לסירוגין; הקואורדינטות מקורבות לפי הציורים ואינן נתונים מהשקפים · <span dir="ltr">clustering.pdf</span>, עמ׳ 21–23</figcaption>
+</figure>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 21–23</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. איך בוחרים את k? שיטת המרפק</h2>
+<p>מנסים ערכים שונים של <span dir="ltr">k</span>, ובודקים איך משתנה <strong>המרחק הממוצע למרכז הכובד</strong> כש-<span dir="ltr">k</span> גדל.
+הממוצע יורד במהירות עד ה-<span dir="ltr">k</span> הנכון, ואחר כך משתנה מעט. לזה קוראים <span class="term" data-term="elbow-method">שיטת המרפק</span> (<span dir="ltr">Elbow method</span>).</p>
+<figure class="pdf-figure">
+<img src="../figures/24-k-means/elbow.png" alt="גרף של המרחק הממוצע למרכז הכובד כפונקציה של k: ירידה תלולה ואז קו כמעט אופקי, וחץ שמסמן את הערך הטוב ביותר של k בנקודת השבירה" loading="lazy">
+<figcaption>גרף המרפק · <span dir="ltr">clustering.pdf</span>, עמ׳ 24</figcaption>
+</figure>
+<p>שלושת המצבים בדוגמה שבשקפים:</p>
+<table>
+<thead><tr><th>בחירת k</th><th>מה רואים</th></tr></thead>
+<tbody>
+<tr><td>מעט מדי</td><td>הרבה מרחקים ארוכים למרכז הכובד</td></tr>
+<tr><td>בדיוק</td><td>המרחקים קצרים למדי</td></tr>
+<tr><td>יותר מדי</td><td>שיפור קטן בלבד במרחק הממוצע</td></tr>
+</tbody>
+</table>
+<figure class="pdf-figure">
+<img src="../figures/24-k-means/too-few.png" alt="בחירה של שני אשכולות: אשכול ירוק גדול שכולל שתי קבוצות נקודות נפרדות, עם קווים ארוכים אל המרכז" loading="lazy">
+<figcaption>מעט מדי אשכולות · <span dir="ltr">clustering.pdf</span>, עמ׳ 25</figcaption>
+</figure>
+<figure class="pdf-figure">
+<img src="../figures/24-k-means/just-right.png" alt="בחירה של שלושה אשכולות שמתאימים לשלוש קבוצות הנקודות, עם קווים קצרים אל המרכזים" loading="lazy">
+<figcaption>מספר אשכולות מתאים · <span dir="ltr">clustering.pdf</span>, עמ׳ 26</figcaption>
+</figure>
+<figure class="pdf-figure">
+<img src="../figures/24-k-means/too-many.png" alt="בחירה של יותר מדי אשכולות: קבוצה אחת פוצלה לשני אשכולות קטנים" loading="lazy">
+<figcaption>יותר מדי אשכולות · <span dir="ltr">clustering.pdf</span>, עמ׳ 27</figcaption>
+</figure>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 24–27</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. תרגול</h2>
+<p>נתונות הנקודות 1, 2, 4, 9 על ישר, עם <span dir="ltr">k = 2</span> ומרכזים התחלתיים 0 ו-10. מה יקרה בסיבוב הראשון ולאחריו?</p>
+<div class="reveal">
+<button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+<div class="reveal-body" hidden>
+<div class="reveal-step">פתרון מוצע, לא מהשקפים (הנתונים להמחשה).</div>
+<div class="reveal-step"><strong>שיוך:</strong> הנקודות 1, 2, 4 קרובות ל-0, והנקודה 9 קרובה ל-10.</div>
+<div class="reveal-step"><strong>עדכון:</strong> המרכזים החדשים הם <span dir="ltr">7/3 ≈&nbsp;2.33</span> ו-<span dir="ltr">9</span>.</div>
+<div class="reveal-step"><strong>שיוך מחדש:</strong> אף נקודה לא עוברת, ולכן האלגוריתם התכנס.</div>
+</div>
+</div>
+<p>ומה עושים כשהנתונים לא נכנסים לזיכרון? בפרק הבא: <a href="25-bfr.html">אלגוריתם BFR</a>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 19–20</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. בדקו את עצמכם</h2>
+<div class="quiz">
+<p class="quiz-q">הנקודות 0, 2, 6, 7, 8 על ישר, <span dir="ltr">k = 2</span>, מרכזים התחלתיים 0 ו-2. אחרי שיוך ראשון ועדכון מרכזים, מה קורה לנקודה 2 בשיוך הבא?</p>
+<ul class="quiz-opts">
+<li><button data-correct="true" data-feedback="נכון. בשיוך הראשון 0 לבד ו-2,6,7,8 יחד, ולכן המרכזים 0 ו-5.75. הנקודה 2 במרחק 2 מ-0 ו-3.75 מ-5.75.">היא עוברת לאשכול הראשון</button></li>
+<li><button data-feedback="המרכז השני זז ל-5.75 והתרחק ממנה, ועכשיו 0 קרוב יותר.">היא נשארת באשכול השני</button></li>
+<li><button data-feedback="ב-K-means מספר האשכולות קבוע מראש.">היא הופכת לאשכול שלישי</button></li>
+</ul>
+</div>
+<div class="quiz">
+<p class="quiz-q">הנקודות 0, 1, 2, 10, 20. הנקודה הראשונה שנבחרה באקראי היא 1, ו-<span dir="ltr">k = 3</span>. לפי האתחול של "הרחוקות ביותר", מה ייבחר?</p>
+<ul class="quiz-opts">
+<li><button data-feedback="אחרי 1 ו-20, הנקודה 0 קרובה מאוד ל-1; יש נקודה רחוקה יותר מהנבחרות.">קודם 20 ואז 0</button></li>
+<li><button data-correct="true" data-feedback="נכון. 20 היא הרחוקה ביותר מ-1. מבין הנותרות, 10 היא במרחק 9 לפחות מכל נבחרת, ו-0 ו-2 רק במרחק 1.">קודם 20 ואז 10</button></li>
+<li><button data-feedback="הנקודה 20 רחוקה מ-1 יותר מאשר 10.">קודם 10 ואז 2</button></li>
+</ul>
+</div>
+<div class="quiz">
+<p class="quiz-q">עבור <span dir="ltr">k</span> מ-1 עד 5 המרחק הממוצע למרכז הוא: 20, 11, 4, 3.6, 3.3. איזה <span dir="ltr">k</span> נבחר לפי שיטת המרפק?</p>
+<ul class="quiz-opts">
+<li><button data-feedback="הממוצע ימשיך לרדת כש-k גדל; מחפשים את המקום שבו הירידה נעשית קטנה.">הערך 5, כי שם הממוצע הנמוך ביותר</button></li>
+<li><button data-feedback="בין 2 ל-3 הממוצע עדיין יורד מאוד (מ-11 ל-4), ולכן לא הגענו ל-k הנכון.">הערך 2</button></li>
+<li><button data-correct="true" data-feedback="נכון. הירידה חדה עד 3 ואחריו כמעט אין שינוי.">הערך 3</button></li>
+</ul>
+</div>
+<div class="quiz">
+<p class="quiz-q">מישהו בוחר <span dir="ltr">k</span> השווה למספר הנקודות, ומקבל מרחק ממוצע 0. למה זו אינה בחירה טובה?</p>
+<ul class="quiz-opts">
+<li><button data-correct="true" data-feedback="נכון. זה מצב קיצוני של &quot;יותר מדי&quot;: לפי שיטת המרפק מחפשים את ה-k שאחריו השיפור זניח, לא את המינימום.">כי כל אשכול הוא נקודה אחת ולא מתגלה שום מבנה</button></li>
+<li><button data-feedback="הוא מתכנס מיד: כל נקודה היא המרכז של עצמה.">כי האלגוריתם לא מתכנס</button></li>
+<li><button data-feedback="הוא כן יכול, כשכל נקודה היא אשכול בפני עצמו.">כי המרחק הממוצע לא יכול להיות 0</button></li>
+</ul>
+</div>
+<div class="quiz">
+<p class="quiz-q">למה K-means כפי שהוגדר לא מתאים לאשכול מחרוזות עם מרחק עריכה?</p>
+<ul class="quiz-opts">
+<li><button data-feedback="בחירת k אינה תלויה בסוג הנקודות.">כי אי אפשר לבחור k למחרוזות</button></li>
+<li><button data-correct="true" data-feedback="נכון. אין ממוצע למחרוזות.">כי עדכון המרכז דורש ממוצע, והאלגוריתם מניח מרחב אוקלידי</button></li>
+<li><button data-feedback="יש: מרחק עריכה מודד אותה.">כי אין קרבה בין מחרוזות</button></li>
+</ul>
+</div>
+<div class="quiz">
+<p class="quiz-q">אחרי עדכון מרכזים ושיוך מחדש, אף נקודה לא החליפה אשכול. מה יקרה בעדכון המרכזים הבא?</p>
+<ul class="quiz-opts">
+<li><button data-feedback="המרכז הוא ממוצע של נקודות האשכול; אם הקבוצה לא השתנתה, גם הממוצע לא.">המרכזים יזוזו שוב</button></li>
+<li><button data-correct="true" data-feedback="נכון. אלה שני סימני ההתכנסות: אין מעברים והמרכזים יציבים.">המרכזים לא יזוזו, והאלגוריתם התכנס</button></li>
+<li><button data-feedback="התכנסות אינה סיבה לשנות את k.">צריך להגדיל את k</button></li>
+</ul>
+</div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+<script src="../viz/24-k-means.js" defer></script>
+</body>
+</html>

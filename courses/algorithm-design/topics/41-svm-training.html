@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אימון SVM: קנסות, ירידה בגרדיאנט ומחלקות מרובות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="41-svm-training">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. כשאין קו שמפריד: קנס על טעויות</h2>
+    <p><a href="40-svm-margin.html">הפרק הקודם</a> דרש שלכל דוגמה יתקיים <span dir="ltr">y<sub>i</sub>(w · x<sub>i</sub> + b) ≥ 1</span>. כשהנתונים אינם ניתנים להפרדה, אין <span dir="ltr">w, b</span> שמקיימים את זה. לכן מוסיפים <strong>קנס</strong>:</p>
+<pre><code>min over w:
+  ½‖w‖² + C · (number of mistakes)
+s.t. for all i:
+  yᵢ(w · xᵢ + b) ≥ 1</code></pre>
+    <ul>
+      <li>מקטינים יחד את <span dir="ltr">‖w‖<sup>2</sup></span> ואת מספר הטעויות באימון.</li>
+      <li>את <span dir="ltr">C</span> קובעים בעזרת תיקוף צולב (<span dir="ltr">Cross validation</span>).</li>
+    </ul>
+    <p>איך להעניש טעויות? לא כל הטעויות גרועות באותה מידה.</p>
+    <aside class="callout callout-warn">
+      <p>בניסוח של עמ׳ 16 נשאר האילוץ "לכל <span dir="ltr">i</span>", אף שטעות פירושה בדיוק הפרה שלו. זהו שלב ביניים: הניסוח העקבי הוא זה של הבלוק הבא, שמרשה להפר את האילוץ ומודד בכמה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">svm.pdf</span>, עמ׳ 16</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. משתני רפיון (Slack variables)</h2>
+    <p>לכל דוגמה מוסיפים <span class="term" data-term="slack-variables">משתנה רפיון</span> <span dir="ltr">ξ<sub>i</sub> ≥ 0</span>:</p>
+<pre><code>min over w, b, ξᵢ ≥ 0:
+  ½‖w‖² + C · Σᵢ₌₁ⁿ ξᵢ
+s.t. for all i:
+  yᵢ(w · xᵢ + b) ≥ 1 − ξᵢ</code></pre>
+    <p>נקודה <span dir="ltr">x<sub>i</sub></span> שנמצאת בצד הלא נכון של השוליים משלמת קנס <span dir="ltr">ξ<sub>i</sub></span>. לכל נקודה:</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>מצב הנקודה</th><th>הקנס</th></tr></thead>
+      <tbody>
+        <tr><td>ערך <span dir="ltr">≥ 1</span></td><td>אין קנס, לא אכפת</td></tr>
+        <tr><td>ערך <span dir="ltr">&lt; 1</span></td><td>קנס ליניארי</td></tr>
+      </tbody>
+    </table></div>
+    <figure class="pdf-figure">
+      <img src="../figures/41-svm-training/slack.png" alt="קו מפריד ושני קווי שוליים; שתי נקודות בצד הלא נכון, וחצים בשם ξi ו-ξj מקו השוליים של כל אחת אליה" loading="lazy">
+      <figcaption>הקנס נמדד מקו השוליים של המחלקה · <span dir="ltr">svm.pdf</span>, עמ׳ 17</figcaption>
+    </figure>
+    <aside class="callout callout-key">
+      <p>גם נקודה שסווגה נכון משלמת, אם היא בתוך השוליים: הדרישה היא ערך של 1, לא רק סימן נכון.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">svm.pdf</span>, עמ׳ 17</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. תפקיד הקנס C</h2>
+    <p><span class="term" data-term="slack-penalty">פרמטר הקנס</span> <span dir="ltr">C</span> (פרמטר הרגולריזציה, <span dir="ltr">Regularization parameter</span>) קובע כמה יקרות הטעויות. מה קורה בקצוות?</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">מה קורה כש-C אינסופי, ומה כש-C הוא 0?</button>
+      <div class="reveal-body" hidden>
+        <p>כאשר <span dir="ltr">C = ∞</span>: מקבלים רק <span dir="ltr">w, b</span> שמפרידים את הנתונים, בלי אף טעות.</p>
+        <p>כאשר <span dir="ltr">C = 0</span>: אפשר לתת ל-<span dir="ltr">ξ<sub>i</sub></span> כל ערך, הטעויות לא משנות, ואז <span dir="ltr">w = 0</span>. בפועל מתעלמים מהנתונים.</p>
+      </div>
+    </div>
+    <figure class="pdf-figure">
+      <img src="../figures/41-svm-training/penalty-c.png" alt="שלושה קווים על אותם נתונים: קו של C קטן שחוצה את הדוגמאות החיוביות, קו של C טוב באמצע, וקו של C גדול שנדחק ליד הדוגמאות השליליות" loading="lazy">
+      <figcaption>ציור השקף: <span dir="ltr">C</span> קטן, <span dir="ltr">C</span> "טוב" ו-<span dir="ltr">C</span> גדול · <span dir="ltr">svm.pdf</span>, עמ׳ 18</figcaption>
+    </figure>
+    <p>בציור, הקו של <span dir="ltr">C</span> גדול נדחק כך שגם הדוגמה החיובית הבודדת ליד השליליות תהיה בצד הנכון. הקו ה"טוב" מוותר עליה ונשאר רחוק משתי הקבוצות. הקו של <span dir="ltr">C</span> קטן חותך את קבוצת החיוביים עצמה.</p>
+    <p class="source-tag">מקור: <span dir="ltr">svm.pdf</span>, עמ׳ 18</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. הפסד הציר (Hinge Loss)</h2>
+    <p>את אותה בעיה אפשר לכתוב בלי אילוצים ובלי <span dir="ltr">ξ</span>. אלגוריתם SVM משתמש ב<span class="term" data-term="hinge-loss">הפסד ציר</span>:</p>
+<pre><code>arg min over w, b:
+  ½ w · w
+  + C · Σᵢ₌₁ⁿ
+    max{0, 1 − yᵢ(w · xᵢ + b)}</code></pre>
+    <div class="table-wrap"><table>
+      <thead><tr><th>החלק</th><th>תפקידו</th></tr></thead>
+      <tbody>
+        <tr><td>הביטוי <span dir="ltr">½ w · w</span></td><td>השוליים (<span dir="ltr">Margin</span>)</td></tr>
+        <tr><td>המקדם <span dir="ltr">C</span></td><td>פרמטר הרגולריזציה</td></tr>
+        <tr><td>הסכום</td><td>ההפסד האמפירי <span dir="ltr">L</span>: כמה טוב המודל מתאים לנתוני האימון</td></tr>
+      </tbody>
+    </table></div>
+    <p>מסמנים <span dir="ltr">z = y<sub>i</sub> · (x<sub>i</sub> · w + b)</span>. הפסד הציר הוא <span dir="ltr">max{0, 1 − z}</span>. לעומתו, הפסד <span dir="ltr">0/1</span> הוא מדרגה: 1 לטעות ו-0 לסיווג נכון.</p>
+    <figure class="pdf-figure">
+      <img src="../figures/41-svm-training/hinge-loss.png" alt="גרף הקנס לפי z: הפסד 0/1 הוא מדרגה שיורדת ב-0, והפסד הציר הוא ישר יורד שנשבר ב-1 ונשאר 0; מעליו שתי הצורות של בעיית SVM" loading="lazy">
+      <figcaption>הפסד ציר מול הפסד <span dir="ltr">0/1</span> · <span dir="ltr">svm.pdf</span>, עמ׳ 19</figcaption>
+    </figure>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת החישוב">תרגול: מה הקנס כאשר z שווה 2, 1, 0.4 ו-−1?</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong></div>
+        <div class="reveal-step"><strong>ערך <span dir="ltr">z = 2</span>:</strong> <span dir="ltr">max{0, −1} = 0</span>.</div>
+        <div class="reveal-step"><strong>ערך <span dir="ltr">z = 1</span>:</strong> <span dir="ltr">max{0, 0} = 0</span>, בדיוק על השוליים.</div>
+        <div class="reveal-step"><strong>ערך <span dir="ltr">z = 0.4</span>:</strong> <span dir="ltr">max{0, 0.6} = 0.6</span>. הסיווג נכון, ובכל זאת יש קנס.</div>
+        <div class="reveal-step"><strong>ערך <span dir="ltr">z = −1</span>:</strong> <span dir="ltr">max{0, 2} = 2</span>.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">svm.pdf</span>, עמ׳ 19</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. איך מוצאים את w ואת b? פותר ריבועי</h2>
+    <p>הדרך הרגילה: להשתמש בפותר (<span dir="ltr">Solver</span>), תוכנה שמוצאת פתרונות לבעיות אופטימיזציה "נפוצות". כאן מתאים <span class="term" data-term="quadratic-solver">פותר ריבועי</span> (<span dir="ltr">Quadratic solver</span>): פונקציה ריבועית למזער, תחת אילוצים ליניאריים.</p>
+    <aside class="callout callout-warn">
+      <p>הבעיה: פותרים אינם יעילים לנתונים גדולים, כי כל החישובים צריכים להיות בזיכרון.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">svm.pdf</span>, עמ׳ 20</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. ירידה בגרדיאנט (Gradient descent)</h2>
+    <p>הגישה החלופית היא למזער ישירות את הפונקציה:</p>
+<pre><code>f(w, b) = ½ Σⱼ₌₁ᵈ (w⁽ʲ⁾)²
+  + C · Σᵢ₌₁ⁿ L(xᵢ, yᵢ)
+
+L(xᵢ, yᵢ) =
+  max{0, 1 − yᵢ(Σⱼ w⁽ʲ⁾xᵢ⁽ʲ⁾ + b)}</code></pre>
+    <p>ככלל, כדי למזער פונקציה קמורה <span dir="ltr">g(z)</span> משתמשים ב<span class="term" data-term="gradient-descent">ירידה בגרדיאנט</span>: חוזרים על <span dir="ltr">z<sub>t+1</sub> ← z<sub>t</sub> − η∇g(z<sub>t</sub>)</span>, כאשר <span dir="ltr">η</span> (קצב הלמידה) קובע איזה חלק קבוע מהגרדיאנט זזים בכל סבב.</p>
+    <figure class="pdf-figure">
+      <img src="../figures/41-svm-training/gradient-descent.png" alt="פרבולה של g(z) עם משיק בנקודה אחת, לצד נוסחאות SVM והסבר על צעד הירידה בגרדיאנט" loading="lazy">
+      <figcaption>ירידה בגרדיאנט על פונקציה קמורה · <span dir="ltr">svm.pdf</span>, עמ׳ 21</figcaption>
+    </figure>
+    <p>הנגזרת לפי רכיב אחד <span dir="ltr">w<sup>(j)</sup></span>:</p>
+<pre><code>∇f⁽ʲ⁾ = ∂f(w, b) / ∂w⁽ʲ⁾
+  = w⁽ʲ⁾ + C · Σᵢ₌₁ⁿ ∂L(xᵢ, yᵢ)/∂w⁽ʲ⁾
+
+∂L(xᵢ, yᵢ)/∂w⁽ʲ⁾ =
+  0          if yᵢ(w · xᵢ + b) ≥ 1
+  −yᵢxᵢ⁽ʲ⁾    else</code></pre>
+    <p>האלגוריתם:</p>
+<pre><code>iterate until convergence:
+  for j = 1 … d:
+    evaluate ∇f⁽ʲ⁾
+    w⁽ʲ⁾ ← w⁽ʲ⁾ − η ∇f⁽ʲ⁾</code></pre>
+    <p><strong>הסיבוכיות:</strong> חישוב <span dir="ltr">∇f<sup>(j)</sup></span> אחד לוקח <span dir="ltr">O(n)</span>, כאשר <span dir="ltr">n</span> הוא גודל נתוני האימון, וזה חוזר לכל אחד מ-<span dir="ltr">d</span> הרכיבים בכל איטרציה.</p>
+    <aside class="callout callout-note">
+      <p>השקפים מציגים את הנגזרת ואת העדכון עבור <span dir="ltr">w</span> בלבד; עדכון ל-<span dir="ltr">b</span> לא מופיע בהם.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">svm.pdf</span>, עמ׳ 21–23</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. ירידה בגרדיאנט סטוכסטית (SGD)</h2>
+    <p>במקום לחשב את הגרדיאנט על כל הדוגמאות, מחשבים אותו על <strong>כל דוגמה בנפרד</strong> ומעדכנים מיד. זו <span class="term" data-term="stochastic-gradient-descent">ירידה בגרדיאנט סטוכסטית</span> (<span dir="ltr">Stochastic Gradient Descent, SGD</span>).</p>
+<pre><code>∇f⁽ʲ⁾(xᵢ) =
+  w⁽ʲ⁾ + C · ∂L(xᵢ, yᵢ)/∂w⁽ʲ⁾</code></pre>
+    <p>שימו לב: אין יותר סכום על <span dir="ltr">i</span>.</p>
+<pre><code>iterate until convergence:
+  for i = 1 … n:
+    for j = 1 … d:
+      compute ∇f⁽ʲ⁾(xᵢ)
+      w⁽ʲ⁾ ← w⁽ʲ⁾ − η ∇f⁽ʲ⁾(xᵢ)</code></pre>
+    <div class="table-wrap"><table>
+      <thead><tr><th>ההשוואה</th><th>ירידה בגרדיאנט</th><th>הגרסה הסטוכסטית</th></tr></thead>
+      <tbody>
+        <tr><td>הנתונים לעדכון אחד</td><td>כל <span dir="ltr">n</span> הדוגמאות</td><td>דוגמה אחת</td></tr>
+        <tr><td>מתי <span dir="ltr">w</span> משתנה</td><td>אחרי חישוב על כל הנתונים</td><td>אחרי כל דוגמה</td></tr>
+      </tbody>
+    </table></div>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת החישוב">תרגול: שני צעדים של SGD על נקודות הדוגמה</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong> מתחילים מ-<span dir="ltr">w = [0, 0]</span>, עם <span dir="ltr">b = 0</span> קבוע, <span dir="ltr">C = 10</span> ו-<span dir="ltr">η = 0.1</span>. את תנאי ההפסד בודקים פעם אחת לכל דוגמה, לפני עדכון הרכיבים.</div>
+        <div class="reveal-step"><strong>דוגמה <span dir="ltr">([1, 2], +1)</span>:</strong> <span dir="ltr">z = 0 &lt; 1</span>, לכן <span dir="ltr">∇f = w − C · y · x = [−10, −20]</span>.</div>
+        <div class="reveal-step"><strong>עדכון:</strong> <span dir="ltr">w = [0, 0] − 0.1 · [−10, −20] = [1, 2]</span>.</div>
+        <div class="reveal-step"><strong>דוגמה <span dir="ltr">([2, 1], −1)</span>:</strong> <span dir="ltr">z = −(2 + 2) = −4 &lt; 1</span>, לכן <span dir="ltr">∇f = [1, 2] + 10 · [2, 1] = [21, 12]</span>.</div>
+        <div class="reveal-step"><strong>עדכון:</strong> <span dir="ltr">w = [1, 2] − 0.1 · [21, 12] = [−1.1, 0.8]</span>.</div>
+        <div class="reveal-step"><strong>מה רואים:</strong> כבר אחרי שתי דוגמאות <span dir="ltr">w</span> מצביע בכיוון קרוב לפתרון <span dir="ltr">[−1, 1]</span> של <a href="40-svm-margin.html">הפרק הקודם</a>.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">svm.pdf</span>, עמ׳ 24</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. דוגמה: סיווג טקסטים</h2>
+    <p>הדוגמה של <span dir="ltr">Leon Bottou</span> בשקף:</p>
+    <ul>
+      <li>מאגר המסמכים <span dir="ltr">Reuters RCV1</span>: חוזים את הקטגוריה של מסמך, בסיווג אחד מול כל השאר.</li>
+      <li>דוגמאות אימון: <span dir="ltr">n = 781,000</span> מסמכים. דוגמאות מבחן: <span dir="ltr">23,000</span>.</li>
+      <li>תכונות: <span dir="ltr">d = 50,000</span>, תכונה לכל מילה, אחרי הסרת מילות עצירה (<span dir="ltr">stop-words</span>) ומילים נדירות.</li>
+    </ul>
+    <p>שלוש שאלות: האם SGD מצליח למזער את <span dir="ltr">f(w, b)</span>? כמה מהר? ומה השגיאה על קבוצת המבחן? נסו לנחש לפני שפותחים.</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת התוצאות">הצגת התוצאות</button>
+      <div class="reveal-body" hidden>
+        <div class="table-wrap"><table>
+          <thead><tr><th>השיטה</th><th>זמן (שניות)</th><th>ערך <span dir="ltr">f(w, b)</span></th><th>שגיאת מבחן</th></tr></thead>
+          <tbody>
+            <tr><td>רגילה (<span dir="ltr">Standard</span>)</td><td><span dir="ltr">23,642</span></td><td><span dir="ltr">0.2275</span></td><td><span dir="ltr">6.02%</span></td></tr>
+            <tr><td>מהירה (<span dir="ltr">"Fast"</span>)</td><td><span dir="ltr">66</span></td><td><span dir="ltr">0.2278</span></td><td><span dir="ltr">6.03%</span></td></tr>
+            <tr><td>סטוכסטית (<span dir="ltr">SGD</span>)</td><td><span dir="ltr">1.4</span></td><td><span dir="ltr">0.2275</span></td><td><span dir="ltr">6.02%</span></td></tr>
+          </tbody>
+        </table></div>
+        <ul>
+          <li>ההצלחה במזעור: SGD מגיע לאותו ערך של <span dir="ltr">f(w, b)</span>.</li>
+          <li>המהירות: SGD מהיר מאוד (חישוב מהטבלה: פי כ-17,000 מהשיטה הרגילה).</li>
+          <li>השגיאה: שגיאת המבחן דומה.</li>
+        </ul>
+      </div>
+    </div>
+    <figure class="pdf-figure">
+      <img src="../figures/41-svm-training/sgd-time.png" alt="גרף זמן אימון מול דיוק האופטימיזציה: SGD מתחת ל-SVM הרגיל בדיוק גס, ועולה בחדות מעליו בדיוק עדין מאוד" loading="lazy">
+      <figcaption>זמן אימון מול דיוק האופטימיזציה · <span dir="ltr">svm.pdf</span>, עמ׳ 27</figcaption>
+    </figure>
+    <p>הציר האופקי הוא ההפרש בין עלות האימון שהושגה לעלות האופטימלית; ככל שזזים ימינה הדיוק גבוה יותר. ירידה סטוכסטית מהירה מאוד כשמספיק דיוק סביר. בדיוק גבוה מאוד, בין <span dir="ltr">10<sup>−6</sup></span> ל-<span dir="ltr">10<sup>−7</sup></span>, העקומות נחתכות והשיטה הרגילה מהירה יותר.</p>
+    <aside class="callout callout-key">
+      <p>ירידה סטוכסטית מגיעה מהר לפתרון טוב מספיק. היא פחות משתלמת כשדורשים פתרון מדויק מאוד.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">svm.pdf</span>, עמ׳ 25–27</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. יותר משתי מחלקות</h2>
+    <p><strong>רעיון 1:</strong> <span class="term" data-term="one-vs-all">אחד מול כולם</span> (<span dir="ltr">One against all</span>). עם שלוש מחלקות, <span dir="ltr">+</span>, <span dir="ltr">−</span> ו-<span dir="ltr">o</span>, לומדים שלושה מסווגים:</p>
+    <div class="table-wrap"><table>
+      <thead><tr><th>המסווג</th><th>מול</th><th>מתקבל</th></tr></thead>
+      <tbody>
+        <tr><td>של <span dir="ltr">+</span></td><td>המחלקות <span dir="ltr">{o, −}</span></td><td>הזוג <span dir="ltr">w<sub>+</sub>, b<sub>+</sub></span></td></tr>
+        <tr><td>של <span dir="ltr">−</span></td><td>המחלקות <span dir="ltr">{o, +}</span></td><td>הזוג <span dir="ltr">w<sub>−</sub>, b<sub>−</sub></span></td></tr>
+        <tr><td>של <span dir="ltr">o</span></td><td>המחלקות <span dir="ltr">{+, −}</span></td><td>הזוג <span dir="ltr">w<sub>o</sub>, b<sub>o</sub></span></td></tr>
+      </tbody>
+    </table></div>
+    <figure class="pdf-figure">
+      <img src="../figures/41-svm-training/one-vs-all.png" alt="שלוש קבוצות נקודות, פלוסים, מינוסים ועיגולים, ולצידן שלושת המסווגים וכלל ההחלטה" loading="lazy">
+      <figcaption>שלוש מחלקות, שלושה מסווגים · <span dir="ltr">svm.pdf</span>, עמ׳ 28</figcaption>
+    </figure>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">איך מסווגים נקודה חדשה?</button>
+      <div class="reveal-body" hidden>
+        <p>מחזירים את המחלקה <span dir="ltr">c</span> עם הציון הגבוה ביותר: <span dir="ltr">arg max<sub>c</sub> (w<sub>c</sub> · x + b<sub>c</sub>)</span>.</p>
+      </div>
+    </div>
+    <p><strong>רעיון 2:</strong> <span class="term" data-term="multiclass-svm">SVM רב-מחלקתי</span> (<span dir="ltr">Multiclass SVM</span>): לומדים את כל קבוצות המשקלות <span dir="ltr">w<sub>c</sub>, b<sub>c</sub></span> בו-זמנית, ודורשים שהמחלקה הנכונה תקבל ציון גבוה מכל אחרת בהפרש של 1 לפחות (עד כדי הרפיון <span dir="ltr">ξ<sub>i</sub></span>):</p>
+<pre><code>min over w, b:
+  ½ Σ_c ‖w_c‖² + C · Σᵢ₌₁ⁿ ξᵢ
+s.t. for all i and all c ≠ yᵢ:
+  w_yᵢ · xᵢ + b_yᵢ
+    ≥ w_c · xᵢ + b_c + 1 − ξᵢ
+and ξᵢ ≥ 0 for all i</code></pre>
+    <p>את הפרמטרים <span dir="ltr">w<sub>c</sub>, b<sub>c</sub></span> מוצאים בטכניקות דומות לאלה של SVM עם שתי מחלקות.</p>
+    <aside class="callout callout-note">
+      <p>לפי סיום השקפים, SVM נתפס באופן נרחב כאלגוריתם למידה חזק מאוד.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">svm.pdf</span>, עמ׳ 28–30</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">דוגמה חיובית מקבלת <span dir="ltr">w · x + b = 0.3</span>. מה נכון לגביה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. הסימן חיובי ולכן החיזוי נכון, אבל z = 0.3 קטן מ-1, והקנס הוא 1 − 0.3 = 0.7.">סווגה נכון, ובכל זאת הקנס הוא <span dir="ltr">0.7</span></button></li>
+        <li><button data-feedback="זה מה שהפסד 0/1 היה נותן. הפסד הציר דורש ערך 1 לפחות כדי לבטל את הקנס.">סווגה נכון, ולכן אין קנס</button></li>
+        <li><button data-feedback="הסיווג נקבע לפי הסימן של w · x + b, והוא חיובי, כמו התיוג.">סווגה לא נכון, כי הערך קטן מ-1</button></li>
+        <li><button data-feedback="הערך 0.3 הוא z עצמו. הקנס הוא max{0, 1 − z}.">סווגה נכון, והקנס הוא <span dir="ltr">0.3</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">נתונות שלוש דוגמאות עם <span dir="ltr">z = 1.5</span>, <span dir="ltr">z = 0.5</span> ו-<span dir="ltr">z = −2</span>. מה סכום הפסדי הציר?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. ההפסדים הם 0, 0.5 ו-3, וסכומם 3.5.">הסכום <span dir="ltr">3.5</span></button></li>
+        <li><button data-feedback="זה סכום של 1 − z כולל הערך השלילי של הדוגמה הראשונה. ה-max מאפס אותו: נקודה טובה לא מקזזת טעויות.">הסכום <span dir="ltr">3</span></button></li>
+        <li><button data-feedback="זו ספירת הטעויות של הפסד 0/1: רק z = −2 טעות. הפסד הציר מעניש גם לפי הגודל.">הסכום <span dir="ltr">1</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בנתוני אימון יש כמה תיוגים שגויים, והמודל נדחק סביבם ומקבל שוליים צרים מאוד. מה סביר לנסות?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. C קטן יותר מוזיל טעויות, ומאפשר לוותר על נקודות חריגות בתמורה לשוליים רחבים. את הערך בוחרים בתיקוף צולב.">להקטין את <span dir="ltr">C</span> ולבדוק בתיקוף צולב</button></li>
+        <li><button data-feedback="הפוך. C גדול מייקר כל טעות, והמודל יידחק עוד יותר סביב הנקודות החריגות.">להגדיל את <span dir="ltr">C</span></button></li>
+        <li><button data-feedback="עם C = 0 הטעויות לא עולות כלום, ואז w = 0: המודל מתעלם מהנתונים.">לקבוע <span dir="ltr">C = 0</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בצעד SGD על דוגמה שעבורה <span dir="ltr">y(w · x + b) = 2</span>, מה קורה ל-<span dir="ltr">w</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. הנגזרת של ההפסד היא 0, ולכן הגרדיאנט הוא w עצמו, והעדכון הוא w − ηw.">הוא מתכווץ: <span dir="ltr">w ← w − ηw</span></button></li>
+        <li><button data-feedback="ההפסד אכן לא תורם, אבל האיבר של w עצמו בגרדיאנט נשאר.">הוא לא משתנה</button></li>
+        <li><button data-feedback="התרומה של y · x קיימת רק כשהערך קטן מ-1.">הוא זז לכיוון <span dir="ltr">y · x</span> בגודל <span dir="ltr">ηC</span>, בנוסף לכיווץ</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מגדילים את נתוני האימון פי 100. מה קורה לעלות של עדכון אחד של <span dir="ltr">w<sup>(j)</sup></span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. בגרדיאנט המלא יש סכום על כל n הדוגמאות, ולכן O(n). בעדכון סטוכסטי משתתפת דוגמה אחת בלבד.">בירידה הרגילה היא גדלה פי 100; בסטוכסטית היא לא תלויה ב-<span dir="ltr">n</span></button></li>
+        <li><button data-feedback="בגרסה הסטוכסטית אין סכום על i, ולכן עדכון אחד לא נוגע בשאר הנתונים.">בשתי השיטות היא גדלה פי 100</button></li>
+        <li><button data-feedback="הגרדיאנט המלא סוכם על כל הדוגמאות בכל חישוב, ולכן תלוי ב-n.">בשתי השיטות היא לא משתנה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צריך פתרון קרוב מאוד לאופטימום, בהפרש של <span dir="ltr">10<sup>−9</sup></span> בעלות. לפי הגרף, מה נכון?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. עקומת SGD עולה בחדות בדיוק עדין, ואילו העקומה של השיטה הרגילה עולה לאט.">השיטה הרגילה מהירה יותר בדרישה כזו</button></li>
+        <li><button data-feedback="זה נכון רק לדיוק סביר. אחרי נקודת החיתוך של העקומות SGD איטי יותר.">הגרסה הסטוכסטית מהירה יותר בכל רמת דיוק</button></li>
+        <li><button data-feedback="לפי הגרף זמני האימון שונים מאוד ברוב רמות הדיוק.">שתי השיטות לוקחות אותו זמן</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בסיווג אחד מול כולם, לנקודה חדשה הציונים <span dir="ltr">w<sub>c</sub> · x + b<sub>c</sub></span> הם: מחלקה א׳ <span dir="ltr">−0.2</span>, מחלקה ב׳ <span dir="ltr">−1.5</span>, מחלקה ג׳ <span dir="ltr">−3</span>. מה מוחזר?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. הכלל הוא arg max, והציון הגבוה ביותר הוא −0.2, גם אם כל הציונים שליליים.">מחלקה א׳</button></li>
+        <li><button data-feedback="זה הציון הנמוך ביותר. הכלל בוחר את הגבוה ביותר.">מחלקה ג׳</button></li>
+        <li><button data-feedback="לפי הכלל arg max תמיד מוחזרת מחלקה, גם כשאף מסווג לא נותן ציון חיובי.">אף מחלקה, כי כל הציונים שליליים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ב-SVM רב-מחלקתי, לדוגמה שמחלקתה א׳ הציון של א׳ הוא <span dir="ltr">2</span> ושל ב׳ <span dir="ltr">1.6</span> (שאר המחלקות נמוכות בהרבה). מה הערך הקטן ביותר של <span dir="ltr">ξ</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. נדרש 2 ≥ 1.6 + 1 − ξ, כלומר ξ ≥ 0.6. המחלקה הנכונה מנצחת, אבל בפחות מ-1.">הערך <span dir="ltr">0.6</span></button></li>
+        <li><button data-feedback="המחלקה הנכונה אכן מקבלת את הציון הגבוה, אבל נדרש הפרש של 1 לפחות.">הערך <span dir="ltr">0</span></button></li>
+        <li><button data-feedback="הערך 0.4 הוא ההפרש בין הציונים. הרפיון הוא מה שחסר כדי להגיע להפרש 1.">הערך <span dir="ltr">0.4</span></button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

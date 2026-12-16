@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אלגוריתם Winnow, מפריד עבה והשוואה לפרספטרון</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="39-winnow">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: להכפיל במקום להוסיף</h2>
+    <p>
+      <a href="38-perceptron.html">הפרספטרון</a> מוסיף למשקלים או מחסר מהם. <span class="term" data-term="winnow">אלגוריתם <span dir="ltr">Winnow</span></span>
+      דומה לו, ורק כלל העדכון שונה: הוא <strong>מכפיל</strong> כל משקל בגורם. כך משקלו של מאפיין לא מועיל יכול לקטון במהירות.
+    </p>
+    <p>כלל החיזוי זהה: <span dir="ltr">f(x) = +1</span> אם ורק אם <span dir="ltr">w · x ≥ θ</span>. ההנחה: <span dir="ltr">x</span> ממשי ו-<span dir="ltr">‖x‖<sub>2</sub> = 1</span>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 38</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. האלגוריתם</h2>
+<pre><code>θ = d / 2
+w = [1/d, ..., 1/d]
+for every training example x(t):
+  y' = f(x(t))
+  if y' == y(t):
+    do nothing
+  else:
+    for every i:
+      w_i = w_i · exp(η · y(t) · x_i(t))
+    divide all w_i by Z(t)</code></pre>
+    <p>הגורם <span dir="ltr">Z<sup>(t)</sup></span> מנרמל את המשקלים:</p>
+    <p><span dir="ltr">Z<sup>(t)</sup> = Σ<sub>i</sub> w<sub>i</sub> exp(η y<sup>(t)</sup> x<sub>i</sub><sup>(t)</sup>)</span></p>
+    <ul>
+      <li>המשקלים של <span dir="ltr">Winnow</span> לעולם אינם שליליים.</li>
+      <li>טעות מסוג שלילי שגוי (<span dir="ltr">false negative</span>): מגדילים את <span dir="ltr">w<sub>i</sub></span> (קידום, <span dir="ltr">promote</span>).</li>
+      <li>טעות מסוג חיובי שגוי (<span dir="ltr">false positive</span>): מקטינים את <span dir="ltr">w<sub>i</sub></span> (הורדה, <span dir="ltr">demote</span>).</li>
+    </ul>
+    <p>הקידום וההורדה נוגעים במאפיינים עם <span dir="ltr">x<sub>i</sub> &gt; 0</span>. עבור <span dir="ltr">x<sub>i</sub> &lt; 0</span> הכיוון מתהפך, לפי הסימן של <span dir="ltr">y x<sub>i</sub></span>.</p>
+    <aside class="callout callout-warn">
+      <p>
+        עם הערכים שבשקף האתחול בעייתי: המשקלים המנורמלים מסתכמים ל-<span dir="ltr">1</span>, וכל <span dir="ltr">|x<sub>i</sub>| ≤ 1</span>,
+        ולכן <span dir="ltr">w · x ≤ 1</span>. כאשר <span dir="ltr">d &gt; 2</span> הסף <span dir="ltr">θ = d/2</span> גדול מ-1, ואף דוגמה לא תסווג <span dir="ltr">+1</span>.
+        זו הערה על השקף; בבחינה כדאי לכתוב את האלגוריתם כפי שהוא ולציין את הקושי.
+      </p>
+    </aside>
+    <aside class="callout callout-note">
+      <p>
+        סיבוכיות: טעות אחת דורשת מעבר על <span dir="ltr">d</span> המשקלים, גם כדי לחשב את <span dir="ltr">Z</span>. זו גזירה מהנוסחה; בשקפים לא מופיע ניתוח זמן ריצה.
+      </p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 38–39</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. רוב משוקלל של "מומחים"</h2>
+    <p>כשכל מאפיין הוא <span dir="ltr">x<sub>i</sub> ∈ {−1, +1}</span>, העדכון בטעות נעשה פשוט (עד כדי נרמול):</p>
+    <ul>
+      <li>אם <span dir="ltr">x<sub>i</sub> = y</span>, המשקל מוכפל ב-<span dir="ltr">e<sup>η</sup></span>.</li>
+      <li>אחרת הוא מוכפל ב-<span dir="ltr">e<sup>−η</sup></span>.</li>
+    </ul>
+    <aside class="callout callout-key">
+      <p>זה אלגוריתם רוב משוקלל (<span dir="ltr">weighted majority</span>): כל מאפיין הוא "מומחה", ומומחה שמסכים עם התשובה הנכונה צובר משקל.</p>
+    </aside>
+    <p><strong>תרגול:</strong> שלושה מומחים עם משקלים <span dir="ltr">1/3</span> כל אחד, <span dir="ltr">e<sup>η</sup> = 2</span>. בדוגמה <span dir="ltr">y = +1</span>, הערכים <span dir="ltr">x = (+1, −1, −1)</span>, והאלגוריתם טעה. מה המשקלים החדשים?</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <p>פתרון מוצע, לא מהשקפים:</p>
+        <div class="reveal-step"><strong>עדכון:</strong> <span dir="ltr">(2/3, 1/6, 1/6)</span>.</div>
+        <div class="reveal-step"><strong>נרמול:</strong> <span dir="ltr">Z = 2/3 + 1/6 + 1/6 = 1</span>, ולכן אלה גם המשקלים המנורמלים.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 39</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. איך לקבל השפעה שלילית: Balanced Winnow</h2>
+    <p>
+      הבעיה: כל <span dir="ltr">w<sub>i</sub></span> יכול להיות רק אי-שלילי, ולכן מאפיין לא יכול "להצביע נגד".
+      הפתרון: לכל מאפיין <span dir="ltr">x<sub>i</sub></span> מוסיפים מאפיין חדש <span dir="ltr">x<sub>i</sub>′ = −x<sub>i</sub></span>, ומפעילים <span dir="ltr">Winnow</span> על <span dir="ltr">2d</span> מאפיינים.
+      זה <span class="term" data-term="balanced-winnow"><span dir="ltr">Balanced Winnow</span></span>.
+    </p>
+    <p><strong>הדוגמה מהשקף:</strong></p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>הווקטור</th><th>לפני</th><th>אחרי</th></tr></thead>
+        <tbody>
+          <tr><td>הקלט <span dir="ltr">x</span></td><td><span dir="ltr">[1, .7, −.4]</span></td><td><span dir="ltr">[1, .7, −.4, −1, −.7, .4]</span></td></tr>
+          <tr><td>המשקלים <span dir="ltr">w</span></td><td><span dir="ltr">[.5, .2, −.3]</span></td><td><span dir="ltr">[.5, .2, 0, 0, 0, .3]</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>שימו לב: המשקל השלילי <span dir="ltr">−.3</span> של המאפיין השלישי עבר להיות משקל חיובי <span dir="ltr">.3</span> של המאפיין ההפוך.</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הבדיקה">בדיקה: המכפלה נשמרת</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>לפני:</strong> <span dir="ltr">.5 · 1 + .2 · .7 + (−.3) · (−.4) = .76</span>.</div>
+        <div class="reveal-step"><strong>אחרי:</strong> <span dir="ltr">.5 · 1 + .2 · .7 + .3 · .4 = .76</span>.</div>
+      </div>
+    </div>
+    <h3>כך מממשים בפועל</h3>
+    <p>מחזיקים שני וקטורי משקלים <span dir="ltr">w<sup>+</sup>, w<sup>−</sup></span>, והמשקל האפקטיבי הוא ההפרש שלהם:</p>
+    <p>כלל ההחלטה: <span dir="ltr">f(x) = +1</span> אם <span dir="ltr">(w<sup>+</sup> − w<sup>−</sup>) · x ≥ θ</span></p>
+    <p>בטעות מעדכנים את שניהם בכיוונים הפוכים:</p>
+    <p><span dir="ltr">w<sub>i</sub><sup>+</sup> ← w<sub>i</sub><sup>+</sup> exp(η y x<sub>i</sub>) / Z<sup>+</sup></span></p>
+    <p><span dir="ltr">w<sub>i</sub><sup>−</sup> ← w<sub>i</sub><sup>−</sup> exp(−η y x<sub>i</sub>) / Z<sup>−</sup></span></p>
+    <p>כאן <span dir="ltr">y, x<sub>i</sub></span> הם של דוגמה <span dir="ltr">t</span>, ו-<span dir="ltr">Z<sup>+</sup>, Z<sup>−</sup></span> הם גורמי הנרמול.</p>
+    <aside class="callout callout-note">
+      <p>
+        בשקף כתוב <span dir="ltr">Z<sup>−</sup> = Σ<sub>i</sub> w<sub>i</sub> exp(−η y x<sub>i</sub>)</span>. כדי שהמשקלים <span dir="ltr">w<sup>−</sup></span> יהיו מנורמלים, הסכום צריך להיות על <span dir="ltr">w<sub>i</sub><sup>−</sup></span>.
+      </p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 40–41</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. מפריד עבה (Thick Separator)</h2>
+    <p>
+      הפרספטרון מסתפק בסיווג נכון, גם אם הנקודה צמודה לקו. <span class="term" data-term="thick-separator">מפריד עבה</span>,
+      שנקרא גם <span dir="ltr">Perceptron with Margin</span>, דורש מרווח ביטחון. הוא מתאים גם לפרספטרון וגם ל-<span dir="ltr">Winnow</span>.
+      קובעים פרמטר שוליים <span dir="ltr">γ</span>, ומעדכנים:
+    </p>
+    <ul>
+      <li>כאשר <span dir="ltr">y = +1</span> אבל <span dir="ltr">w · x &lt; θ + γ</span>.</li>
+      <li>או כאשר <span dir="ltr">y = −1</span> אבל <span dir="ltr">w · x &gt; θ − γ</span>.</li>
+    </ul>
+    <figure class="pdf-figure">
+      <img src="../figures/39-winnow/thick-separator.png" alt="קו ההפרדה w כפול x שווה תטא ושני קווים מקווקווים משני צידיו, בתטא ועוד גמא ובתטא פחות גמא" loading="lazy">
+      <figcaption>רצועת ביטחון בין <span dir="ltr">θ − γ</span> ל-<span dir="ltr">θ + γ</span> · <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 42</figcaption>
+    </figure>
+    <aside class="callout callout-note">
+      <p>
+        הפרמטר <span dir="ltr">γ</span> הוא שוליים פונקציונליים (<span dir="ltr">functional margin</span>): השפעתו עלולה להיעלם כש-<span dir="ltr">w</span> גדל.
+        למרות זאת, לפי השקף, זו תוספת יעילה מאוד.
+      </p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 42</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. סיכום: עדכון חיבורי מול עדכון כפלי</h2>
+    <p>בסיכום שבשקף: דוגמאות <span dir="ltr">x ∈ {0, 1}</span>, משקלים <span dir="ltr">w ∈ R<sup>d</sup></span>, חיזוי <span dir="ltr">+1</span> אם ורק אם <span dir="ltr">w · x ≥ θ</span>.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>כלל</th><th>פרספטרון</th><th><span dir="ltr">Winnow</span></th></tr></thead>
+        <tbody>
+          <tr><td>סוג העדכון</td><td>חיבורי (<span dir="ltr">Additive</span>)</td><td>כפלי (<span dir="ltr">Multiplicative</span>)</td></tr>
+          <tr><td>העדכון</td><td><span dir="ltr">w ← w + η y x</span></td><td><span dir="ltr">w ← w exp{η y x}</span></td></tr>
+          <tr><td>קידום: <span dir="ltr">y = +1</span>, <span dir="ltr">w · x ≤ θ</span></td><td><span dir="ltr">w<sub>i</sub> ← w<sub>i</sub> + 1</span></td><td><span dir="ltr">w<sub>i</sub> ← 2 w<sub>i</sub></span></td></tr>
+          <tr><td>הורדה: <span dir="ltr">y = −1</span>, <span dir="ltr">w · x &gt; θ</span></td><td><span dir="ltr">w<sub>i</sub> ← w<sub>i</sub> − 1</span></td><td><span dir="ltr">w<sub>i</sub> ← w<sub>i</sub> / 2</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>בשתי השורות האחרונות משתנים רק משקלים של מאפיינים עם <span dir="ltr">x<sub>i</sub> = 1</span>.</p>
+    <aside class="callout callout-warn">
+      <p>
+        בשקף תנאי הקידום הוא <span dir="ltr">w · x ≤ θ</span>, אף שלפי כלל החיזוי כש-<span dir="ltr">w · x = θ</span> החיזוי <span dir="ltr">+1</span> כבר נכון.
+        בנוסף, כאן העדכון של <span dir="ltr">Winnow</span> מופיע בלי הנרמול <span dir="ltr">Z</span>. הגורם <span dir="ltr">2</span> מתאים ל-<span dir="ltr">e<sup>η</sup> = 2</span>.
+      </p>
+    </aside>
+    <p><strong>תרגול:</strong> נתון <span dir="ltr">θ = 4</span>, <span dir="ltr">w = (1, 1, 1, 1)</span>, <span dir="ltr">x = (1, 1, 0, 1)</span>, <span dir="ltr">y = +1</span>, <span dir="ltr">η = 1</span>. מה כל אלגוריתם עושה? (דוגמה שנבחרה כאן.)</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <p>פתרון מוצע, לא מהשקפים:</p>
+        <div class="reveal-step"><strong>חיזוי:</strong> <span dir="ltr">w · x = 3 &lt; 4</span>, חוזים <span dir="ltr">−1</span>, טעות. זה קידום.</div>
+        <div class="reveal-step"><strong>פרספטרון:</strong> <span dir="ltr">w = (2, 2, 1, 2)</span>.</div>
+        <div class="reveal-step"><strong>שיטת <span dir="ltr">Winnow</span>:</strong> <span dir="ltr">w = (2, 2, 1, 2)</span> גם כן. ההבדל נראה בטעות הבאה.</div>
+        <div class="reveal-step"><strong>עוד קידום על אותם מאפיינים:</strong> משקל פעיל יהיה <span dir="ltr">3</span> בפרספטרון ו-<span dir="ltr">4</span> לפי <span dir="ltr">Winnow</span>.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 43</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. איך בוחרים אלגוריתם?</h2>
+    <p>השיקולים להשוואה:</p>
+    <ul>
+      <li>מספר המאפיינים <span dir="ltr">d</span> גדול מאוד.</li>
+      <li>מרחב המופעים דליל (<span dir="ltr">sparse</span>): בכל דוגמת אימון רק מעט מאפיינים שונים מאפס.</li>
+      <li>המודל דליל: ההחלטות תלויות בתת-קבוצה קטנה של מאפיינים, ובמודל ה"אמיתי" רק מעט <span dir="ltr">w<sub>i</sub></span> שונים מאפס.</li>
+      <li>רוצים ללמוד ממספר דוגמאות קטן יחסית לממד <span dir="ltr">d</span>.</li>
+    </ul>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>תכונה</th><th>פרספטרון</th><th><span dir="ltr">Winnow</span></th></tr></thead>
+        <tbody>
+          <tr><td>למידה מקוונת, מסתגל ליעד משתנה</td><td>כן</td><td>כן</td></tr>
+          <tr><td>פשוט</td><td>כן</td><td>כן</td></tr>
+          <tr><td>מובטח ללמוד בעיה ניתנת להפרדה ליניארית</td><td>כן</td><td>כן</td></tr>
+          <tr><td>יתרון מיוחד</td><td>מעט מאפיינים רלוונטיים בכל דוגמה: מעדכן מהר לפי טעויות</td><td>הרבה מאפיינים לא רלוונטיים: מוריד את משקלם ביעילות</td></tr>
+          <tr><td>רק הפרדות ליניאריות</td><td>כן</td><td>כן</td></tr>
+          <tr><td>מתכנס רק לנתונים ניתנים להפרדה</td><td>כן</td><td>כן</td></tr>
+          <tr><td>"לא באמת יעיל עם הרבה מאפיינים"</td><td>כן</td><td>כן</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <aside class="callout callout-key">
+      <p>ההבדל שהשקף מדגיש: <span dir="ltr">Winnow</span> מתאים כשיש הרבה מאפיינים לא רלוונטיים. המגבלות משותפות לשניהם.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 44–45</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">מאפיין פעיל (<span dir="ltr">x<sub>i</sub> = 1</span>) עם משקל <span dir="ltr">1</span> עובר שלושה קידומים. מה משקלו בפרספטרון (<span dir="ltr">η = 1</span>) ובכלל ההכפלה של הסיכום?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. חיבור: ⁦1 + 3 = 4⁩. הכפלה: ⁦1 · 2 · 2 · 2 = 8⁩.">בפרספטרון <span dir="ltr">4</span>, בהכפלה <span dir="ltr">8</span></button></li>
+        <li><button data-feedback="6 מתקבל מ-⁦3 · 2;⁩ הכפלה חוזרת היא חזקה.">בפרספטרון <span dir="ltr">4</span>, בהכפלה <span dir="ltr">6</span></button></li>
+        <li><button data-feedback="ההפך: הפרספטרון מוסיף ו-Winnow מכפיל.">בפרספטרון <span dir="ltr">8</span>, בהכפלה <span dir="ltr">4</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">שני משקלים <span dir="ltr">(0.5, 0.5)</span>, <span dir="ltr">e<sup>η</sup> = 3</span>, ודוגמה <span dir="ltr">x = (1, 0)</span> עם <span dir="ltr">y = +1</span> שסווגה לא נכון. מה המשקלים אחרי נרמול?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="חסר נרמול: הסכום כאן 2, לא 1."><span dir="ltr">(1.5, 0.5)</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפני נרמול (1.5, 0.5), כי ⁦exp(0) = 1⁩. ⁦Z = 2⁩, ולכן (0.75, 0.25)."><span dir="ltr">(0.75, 0.25)</span></button></li>
+        <li><button data-feedback="זה עדכון כאילו גם x₂ היה 1 עם סימן הפוך; כאן ⁦x₂ = 0⁩ ולכן הגורם שלו 1."><span dir="ltr">(0.9, 0.1)</span></button></li>
+        <li><button data-feedback="זה עדכון של חיובי שגוי; כאן ⁦y = +1⁩ והמשקל עולה."><span dir="ltr">(0.25, 0.75)</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מילה שמעידה על הודעה <em>שאינה</em> זבל צריכה להוריד את הציון. איך <span dir="ltr">Balanced Winnow</span> מאפשר זאת?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="לא. משקלי Winnow לא נעשים שליליים; הם רק מוכפלים בגורמים חיוביים.">המשקל שלה נעשה שלילי אחרי מספיק הכפלות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. המשקל האפקטיבי הוא ההפרש בין w⁺ ל-w⁻, וכש-w⁻ גדול יותר ההשפעה שלילית.">המשקל שלה ב-<span dir="ltr">w<sup>−</sup></span> גדול מהמשקל ב-<span dir="ltr">w<sup>+</sup></span></button></li>
+        <li><button data-feedback="לא. הסף משותף לכל המילים ולא פותר השפעה של מילה מסוימת.">הסף <span dir="ltr">θ</span> נעשה שלילי</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מפריד עבה עם <span dir="ltr">θ = 5</span>, <span dir="ltr">γ = 1</span>. דוגמה חיובית קיבלה <span dir="ltr">w · x = 5.5</span>. מה קורה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה הכלל של פרספטרון בלי שוליים. כאן נדרש לפחות ⁦θ + γ = 6⁩.">אין עדכון, כי הסיווג נכון</button></li>
+        <li><button data-correct="true" data-feedback="נכון. 5.5 קטן מ-6, ולכן הנקודה בתוך רצועת הביטחון, ויש קידום אף שהחיזוי נכון.">יש עדכון, אף שהחיזוי נכון</button></li>
+        <li><button data-feedback="לא. הדוגמה חיובית, ולכן אם מעדכנים, מעלים את המשקלים.">יש הורדה של המשקלים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לפי ההשוואה שבשקף: 100,000 מאפיינים, וההחלטה תלויה רק ב-20 מהם. איזה אלגוריתם מודגש כמתאים?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. יש כאן הרבה מאפיינים לא רלוונטיים, ו-Winnow מוריד את משקלם ביעילות.">שיטת <span dir="ltr">Winnow</span></button></li>
+        <li><button data-feedback="היתרון של פרספטרון בשקף מנוסח למספר קטן של מאפיינים רלוונטיים בכל דוגמה; להרבה מאפיינים לא רלוונטיים מודגש Winnow.">פרספטרון, כי הוא פשוט יותר</button></li>
+        <li><button data-feedback="לא. שניהם לומדים בעיות ניתנות להפרדה; ההבדל הוא ביעילות מול מאפיינים לא רלוונטיים.">אף אחד, כי אי אפשר ללמוד כך</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">הנתונים אינם ניתנים להפרדה ליניארית. האם מעבר מפרספטרון ל-<span dir="ltr">Winnow</span> פותר זאת?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. שניהם מפרידים ליניאריים ומתכנסים רק כשהנתונים ניתנים להפרדה. שינוי כלל העדכון לא משנה את צורת הגבול.">לא; הגבול נשאר ליניארי בשניהם</button></li>
+        <li><button data-feedback="לא. עדכון כפלי משנה את הדרך אל המשקלים, לא את צורת הגבול.">כן, כי עדכון כפלי יוצר גבול עקום</button></li>
+        <li><button data-feedback="לא. Balanced Winnow מאפשר משקלים אפקטיביים שליליים, אבל המסווג עדיין ליניארי.">כן, אם משתמשים ב-<span dir="ltr">Balanced Winnow</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ב-<span dir="ltr">Winnow</span> עם <span dir="ltr">x<sub>i</sub> ∈ {−1, +1}</span> הייתה טעות, ו-<span dir="ltr">y = −1</span>. אילו משקלים גדלים, לפני הנרמול?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. מומחה שאמר ⁦−1⁩ הסכים עם התשובה הנכונה, ולכן מוכפל ב-e^η.">של המאפיינים עם <span dir="ltr">x<sub>i</sub> = −1</span></button></li>
+        <li><button data-feedback="אלה המומחים שטעו; הם מוכפלים ב-⁦e^(−η)⁩.">של המאפיינים עם <span dir="ltr">x<sub>i</sub> = +1</span></button></li>
+        <li><button data-feedback="לא. גם כשהתשובה היא ⁦−1⁩, מומחים שהסכימו איתה צוברים משקל.">אף משקל, כי זו הורדה</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

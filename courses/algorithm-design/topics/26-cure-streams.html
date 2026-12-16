@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אלגוריתם CURE ואשכול בזרמי נתונים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="26-cure-streams">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הבעיה: אשכולות בכל צורה</h2>
+<p>הבעיה ב-<span class="term" data-term="bfr">BFR</span> וב-<span class="term" data-term="k-means">K-means</span>: ההנחה שאשכולות מפולגים נורמלית בכל ממד, ושהצירים קבועים. אליפסות בזווית אינן מתאימות.</p>
+<p><span class="term" data-term="cure">אלגוריתם CURE</span> (<span dir="ltr">Clustering Using REpresentatives</span>):</p>
+<ul>
+<li>מניח מרחק אוקלידי.</li>
+<li>מאפשר לאשכולות כל צורה שהיא.</li>
+<li>מייצג אשכול באוסף של <span class="term" data-term="representative-points">נקודות מייצגות</span> (<span dir="ltr">representative points</span>), ולא בנקודה אחת.</li>
+</ul>
+<figure class="pdf-figure">
+<img src="../figures/26-cure-streams/cure-problem.png" alt="שלושה ענני נקודות עגולים מול אליפסות בזוויות, ולמטה שני אשכולות בצורת סהר" loading="lazy">
+<figcaption>למה נדרשת שיטה נוספת · <span dir="ltr">clustering.pdf</span>, עמ׳ 44</figcaption>
+</figure>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 44</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. דוגמה: משכורות באקדמיה</h2>
+<p>בדוגמה שבשקפים כל נקודה מתארת לפי גיל (<span dir="ltr">age</span>) ומשכורת (<span dir="ltr">salary</span>), ומסומנת באות <span dir="ltr">h</span> או <span dir="ltr">e</span>. שתי הקבוצות הן צורות ארוכות שחוצות זו את זו.</p>
+<figure class="pdf-figure">
+<img src="../figures/26-cure-streams/salaries.png" alt="גרף של משכורת מול גיל עם שתי רצועות מתוחות ומעוקלות, אחת של נקודות h ואחת של נקודות e, שחופפות בחלקן" loading="lazy">
+<figcaption>שתי הקבוצות בנתונים · <span dir="ltr">clustering.pdf</span>, עמ׳ 45</figcaption>
+</figure>
+<figure class="pdf-figure">
+<img src="../figures/26-cure-streams/initial.png" alt="שלושה אשכולות התחלתיים: אליפסה של נקודות e, אליפסה של נקודות h, ועיגול שמכיל את שני הסוגים" loading="lazy">
+<figcaption>האשכולות ההתחלתיים · <span dir="ltr">clustering.pdf</span>, עמ׳ 47</figcaption>
+</figure>
+<p>בציור האשכולות ההתחלתיים יש שלושה אשכולות, ובאחד מהם מעורבות נקודות משני הסוגים.</p>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 45, 47</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. מעבר 1: מדגם ונקודות מייצגות</h2>
+<p>האלגוריתם עובר פעמיים. מעבר 1:</p>
+<ol>
+<li>בוחרים מדגם אקראי של נקודות שנכנס לזיכרון הראשי.</li>
+<li>אשכולות התחלתיים: מאשכלים את המדגם <span class="term" data-term="hierarchical-clustering">היררכית</span>, כלומר מקבצים נקודות ואשכולות קרובים.</li>
+<li>לכל אשכול בוחרים מדגם של נקודות, מפוזרות ככל האפשר (למשל 4 נקודות מרוחקות).</li>
+<li>את הנקודות המייצגות מקבלים בהזזתן (למשל) 20% לעבר מרכז הכובד של האשכול.</li>
+</ol>
+<p>לפי השקף, ההזזה:</p>
+<ul>
+<li>מקטינה את הרגישות לחריגות.</li>
+<li>שומרת על צורת האשכול.</li>
+<li>משפרת את החלטות המיזוג.</li>
+</ul>
+<figure class="pdf-figure">
+<img src="../figures/26-cure-streams/dispersed.png" alt="ארבע נקודות בקצוות של אחד האשכולות מסומנות בעיגולים כנקודות מרוחקות" loading="lazy">
+<figcaption>בחירת נקודות מפוזרות · <span dir="ltr">clustering.pdf</span>, עמ׳ 48</figcaption>
+</figure>
+<p><strong>תרגול:</strong> מרכז הכובד של אשכול הוא <span dir="ltr">(10,&nbsp;10)</span>, ואחת הנקודות שנבחרו היא <span dir="ltr">(20,&nbsp;0)</span>. היכן הנקודה המייצגת אחרי הזזה של 20%?</p>
+<div class="reveal">
+<button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+<div class="reveal-body" hidden>
+<div class="reveal-step">פתרון מוצע, לא מהשקפים (הנתונים להמחשה).</div>
+<div class="reveal-step">הווקטור מהנקודה אל המרכז: <span dir="ltr">(10 − 20, 10 − 0) = (−10, 10)</span>.</div>
+<div class="reveal-step">חמישית ממנו: <span dir="ltr">(−2, 2)</span>.</div>
+<div class="reveal-step">הנקודה המייצגת: <span dir="ltr">(18,&nbsp;2)</span>.</div>
+</div>
+</div>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 46, 48–49</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. מעבר 2: שיוך כל הנתונים</h2>
+<ul>
+<li>סורקים שוב את כל מאגר הנתונים ועוברים על כל נקודה <span dir="ltr">p</span>.</li>
+<li>שמים אותה ב"אשכול הקרוב ביותר".</li>
+<li>ההגדרה הרגילה של "קרוב": מוצאים את הנקודה המייצגת הקרובה ביותר ל-<span dir="ltr">p</span>, ומשייכים אותה לאשכול של המייצגת.</li>
+</ul>
+<pre><code>pass 1:
+  sample (fits in memory)
+  cluster hierarchically
+  pick spread points
+  move 20% to centroid
+pass 2:
+  for each point p:
+    r = closest rep
+    put p in r's cluster</code></pre>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 46, 50</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. סיכום ארבעת האלגוריתמים</h2>
+<table>
+<thead><tr><th>אלגוריתם</th><th>המרחב</th><th>איך מיוצג אשכול</th></tr></thead>
+<tbody>
+<tr><td>אשכול היררכי</td><td>אוקלידי או לא-אוקלידי</td><td>מרכז כובד (<span dir="ltr">centroid</span>) או נציג מרכזי (<span dir="ltr">clustroid</span>)</td></tr>
+<tr><td>אלגוריתם K-means</td><td>אוקלידי</td><td>מרכז כובד</td></tr>
+<tr><td>אלגוריתם BFR</td><td>אוקלידי, התפלגות נורמלית ומיושרת לצירים</td><td>סיכום: <span dir="ltr">N, SUM, SUMSQ</span></td></tr>
+<tr><td>אלגוריתם CURE</td><td>אוקלידי, כל צורה</td><td>אוסף נקודות מייצגות</td></tr>
+</tbody>
+</table>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 51</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. אשכול בזרם נתונים: המודל</h2>
+<p>במודל הזרם (<span dir="ltr">Streaming Model</span>) יש <span class="term" data-term="sliding-window">חלון נע</span> (<span dir="ltr">sliding window</span>) של <span dir="ltr">N</span> נקודות, ואפשר לשאול רק על <span dir="ltr">m < N</span> הנקודות האחרונות:
+מהם האשכולות של <span dir="ltr">m</span> הנקודות האחרונות?</p>
+<p>מה אפשר לעשות תלוי בהנחות על האופן שבו האשכולות משתנים בזרם:</p>
+<ul>
+<li>אם הסטטיסטיקה של איברי הזרם <strong>אינה משתנה</strong> לאורכו, הבעיה קלה יותר: מדגם מהזרם מספיק לאמוד את האשכולות.</li>
+<li>בדרך כלל ההנחה היא שהסטטיסטיקה <strong>כן משתנה</strong> לאורך הזמן.</li>
+</ul>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 52–55</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. הדליים: גודל, תוכן וחותמת זמן</h2>
+<p>נקודות הזרם מחולקות ומסוכמות ב<span class="term" data-term="stream-bucket">דליים</span> (<span dir="ltr">buckets</span>). גודל דלי (<span dir="ltr">size</span>) הוא מספר הנקודות שהוא מייצג,
+וכל גודל הוא פי שניים מהקודם, למשל 3, 6, 12, 24. מכאן שיש <span dir="ltr">O(log N)</span> דליים.</p>
+<aside class="callout callout-warn">
+<p>בעמ׳ 56 כתוב שגדלי הדליים הם חזקות של 2, ואילו הדוגמה שם היא 3, 6, 12, 24, שאינן חזקות של 2. המשותף לשתיהן: כל גודל כפול מהקודם. עוד כתוב בעמ׳ 56 שדלי בגודל 1 אסור.</p>
+</aside>
+<p>תוכן הדלי:</p>
+<ul>
+<li>גודל הדלי.</li>
+<li>חותמת הזמן (<span dir="ltr">timestamp</span>): הנקודה האחרונה שתרמה לדלי, נרשמת כמספר מודולו <span dir="ltr">N</span>.</li>
+<li>אוסף רשומות שמייצגות את האשכולות שאליהם חולקו נקודות הדלי. כל רשומה מכילה את מספר הנקודות באשכול, את מרכז הכובד או הנציג המרכזי, ופרמטרים נוספים למיזוג ולשאילתות מקורבות.</li>
+</ul>
+<p>יש לכל היותר שני דליים מאותו גודל.</p>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 56–57</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. יצירה ומיזוג של דליים</h2>
+<p><strong>אתחול:</strong> הדלי הקטן ביותר הוא בגודל <span dir="ltr">p</span> (בשקף: 2). כל <span dir="ltr">p</span> איברי זרם יוצרים דלי חדש מ-<span dir="ltr">p</span> האיברים האחרונים,
+וחותמת הזמן שלו היא הנקודה האחרונה שבו. את נקודות הדלי אפשר לאשכל בכל שיטה (למשל K-means עם <span dir="ltr">k < p</span>), ולכל אשכול נשמרת רשומה.</p>
+<aside class="callout callout-note">
+<p>האות <span dir="ltr">p</span> משמשת כאן לגודל הדלי הקטן ביותר, ובמעבר השני של CURE היא סימנה נקודה. כמו כן, כשגודל הדלי הוא 2 והדרישה <span dir="ltr">k < p</span>, אפשרי רק <span dir="ltr">k = 1</span>.</p>
+</aside>
+<p><strong>מיזוג:</strong> בכל פעם שנוצר דלי חדש סוקרים את רצף הדליים:</p>
+<ul>
+<li>דלי שחותמת הזמן שלו ישנה ביותר מ-<span dir="ltr">N</span> יחידות זמן מושלך.</li>
+<li>שלושה דליים רצופים בגודל <span dir="ltr">p</span>: ממזגים את שני הישנים.</li>
+<li>המיזוג עלול ליצור יותר משני דליים בגודל <span dir="ltr">2p</span>, ולכן התהליך ממשיך.</li>
+</ul>
+<p>במיזוג: הגודל מוכפל, חותמת הזמן היא זו של הדלי החדש יותר מבין השניים, ואולי ממזגים אשכולות ומחשבים את הפרמטרים שלהם.</p>
+<pre><code>every p elements:
+  add bucket of size p
+  drop old buckets (> N)
+  s = p
+  while 3 have size s:
+    merge 2 oldest
+    s = 2 * s</code></pre>
+<p>אפשר לראות את המיזוגים והשאילתות בפעולה:</p>
+<figure class="viz-wrap">
+<div class="viz" data-viz="26-cure-streams"></div>
+<figcaption>דליים עם <span dir="ltr">p = 2</span>: הוספת נקודות, מיזוג, השלכה ושאילתה · <span dir="ltr">clustering.pdf</span>, עמ׳ 58–60</figcaption>
+</figure>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 58–59</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. מענה לשאילתות</h2>
+<p>שאילתה (<span dir="ltr">query</span>) היא בקשה לאשכולות של <span dir="ltr">m</span> הנקודות האחרונות.</p>
+<ul>
+<li>ייתכן שאין דליים שמכסים בדיוק <span dir="ltr">m</span> נקודות, כי דליים מוזגו.</li>
+<li>בוחרים את קבוצת הדליים הקטנה ביותר שמכסה את <span dir="ltr">m</span> הנקודות. היא כוללת לכל היותר <span dir="ltr">2m</span> נקודות.</li>
+<li>התשובה: מרכזי הכובד (או הנציגים המרכזיים) של כל הנקודות בדליים האלה.</li>
+<li>אם הסטטיסטיקה לא משתנה מהר מדי בין <span dir="ltr">m + 1</span> ל-<span dir="ltr">2m</span>, זו הערכה טובה לאשכולות של <span dir="ltr">m</span> הנקודות האחרונות בלבד.</li>
+</ul>
+<p>לפי השקף, סכמת דליים מורכבת יותר יכולה להבטיח כיסוי של לכל היותר <span dir="ltr">(1 + ε)m</span> הנקודות האחרונות, לכל <span dir="ltr">ε > 0</span>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 60</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
+<div class="quiz">
+<p class="quiz-q">עם <span dir="ltr">p = 2</span> הגיעו 10 איברי זרם, ושום דלי לא פג. אילו גדלי דליים קיימים, מהחדש לישן?</p>
+<ul class="quiz-opts">
+<li><button data-feedback="אסור שיהיו שלושה דליים מאותו גודל; ממזגים את שני הישנים.">גדלים 2, 2, 2, 2, 2</button></li>
+<li><button data-correct="true" data-feedback="נכון. אחרי 6 איברים: 2, 4. אחרי 8: 2, 2, 4. באיבר ה-10 יש שלושה דליים של 2, והשניים הישנים מתמזגים ל-4.">גדלים 2, 4, 4</button></li>
+<li><button data-feedback="מיזוג ל-8 קורה רק כשיש שלושה דליים בגודל 4.">גדלים 2, 8</button></li>
+</ul>
+</div>
+<div class="quiz">
+<p class="quiz-q">הדליים מהחדש לישן בגדלים 2, 4, 4, והשאילתה היא על <span dir="ltr">m = 5</span> הנקודות האחרונות. אילו דליים משמשים?</p>
+<ul class="quiz-opts">
+<li><button data-correct="true" data-feedback="נכון. דלי של 2 לא מספיק; עם הדלי של 4 יש 6 נקודות, פחות מ-2m = 10.">שני החדשים, שמכסים 6 נקודות</button></li>
+<li><button data-feedback="זו לא הקבוצה הקטנה ביותר שמכסה 5 נקודות.">כל השלושה, שמכסים 10 נקודות</button></li>
+<li><button data-feedback="הוא מכסה 2 נקודות בלבד.">רק הדלי החדש</button></li>
+</ul>
+</div>
+<div class="quiz">
+<p class="quiz-q">ממזגים דלי עם חותמת זמן 40 ודלי עם חותמת זמן 48, שניהם בגודל 8. מה יהיו הגודל והחותמת?</p>
+<ul class="quiz-opts">
+<li><button data-feedback="החותמת היא הנקודה האחרונה שתרמה לדלי, ולכן לוקחים את החדשה.">גודל 16 וחותמת 40</button></li>
+<li><button data-feedback="הגודל מוכפל, ולא ממצעים חותמות.">גודל 8 וחותמת 44</button></li>
+<li><button data-correct="true" data-feedback="נכון. הגודל מוכפל והחותמת של הדלי החדש יותר.">גודל 16 וחותמת 48</button></li>
+</ul>
+</div>
+<div class="quiz">
+<p class="quiz-q">בנתונים יש שני אשכולות בצורת סהר. למה CURE מתאים להם יותר מ-K-means?</p>
+<ul class="quiz-opts">
+<li><button data-feedback="הוא מניח מרחק אוקלידי.">כי CURE לא צריך מדד מרחק</button></li>
+<li><button data-correct="true" data-feedback="נכון. שיוך לפי הנקודה המייצגת הקרובה עוקב אחרי צורת האשכול.">כי כמה נקודות מייצגות מפוזרות מתארות צורה שמרכז אחד לא מתאר</button></li>
+<li><button data-feedback="הוא עובר פעמיים.">כי CURE עובר על הנתונים רק פעם אחת</button></li>
+</ul>
+</div>
+<div class="quiz">
+<p class="quiz-q">נקודה חריגה נבחרה כאחת הנקודות המפוזרות של אשכול. איך עוזרת ההזזה לעבר מרכז הכובד?</p>
+<ul class="quiz-opts">
+<li><button data-correct="true" data-feedback="נכון. זו הסיבה הראשונה שבשקף: פחות רגישות לחריגות.">היא מקרבת אותה לגוף האשכול ולכן מקטינה את השפעתה</button></li>
+<li><button data-feedback="הנקודה לא נמחקת; רק המייצגת זזה.">היא מוחקת את הנקודה</button></li>
+<li><button data-feedback="זה היה קורה רק בהזזה של 100%, וצורת האשכול הייתה אובדת.">היא הופכת את כל המייצגות למרכז הכובד</button></li>
+</ul>
+</div>
+<div class="quiz">
+<p class="quiz-q">נקודה <span dir="ltr">p</span> קרובה למרכז הכובד של אשכול א׳, אבל הנקודה המייצגת הקרובה ביותר אליה שייכת לאשכול ב׳. לאן CURE ישייך אותה?</p>
+<ul class="quiz-opts">
+<li><button data-feedback="במעבר השני לפי ההגדרה הרגילה לא משווים למרכזי כובד.">לאשכול א׳</button></li>
+<li><button data-correct="true" data-feedback="נכון. מוצאים את המייצגת הקרובה ביותר ומשייכים לאשכול שלה.">לאשכול ב׳</button></li>
+<li><button data-feedback="קבוצת השמורים שייכת ל-BFR.">לקבוצת השמורים</button></li>
+</ul>
+</div>
+<div class="quiz">
+<p class="quiz-q">בזרם של חיפושים, הנושאים מתחלפים משעה לשעה. למה מדגם אחד מכל הזרם אינו מספיק לשאלה על הדקות האחרונות?</p>
+<ul class="quiz-opts">
+<li><button data-feedback="אפשר; הבעיה היא מה המדגם מייצג.">כי אי אפשר לאשכל מדגם</button></li>
+<li><button data-correct="true" data-feedback="נכון. לכן שומרים דליים עם חותמות זמן, כדי לענות על החלק האחרון של הזרם.">כי מדגם מספיק כשהסטטיסטיקה אינה משתנה, וכאן היא משתנה</button></li>
+<li><button data-feedback="לא נאמר כך, וזו אינה הסיבה.">כי הזרם קצר מהחלון</button></li>
+</ul>
+</div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+<script src="../viz/26-cure-streams.js" defer></script>
+</body>
+</html>

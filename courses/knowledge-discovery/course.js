@@ -114,6 +114,21 @@ window.COURSE = {
       ]
     },
     {
+      title: 'ביואינפורמטיקה וביולוגיה חישובית',
+      modules: [
+        { id: '31-bioinformatics-cell', title: 'ביואינפורמטיקה והתא: המפגש בין ביולוגיה למחשבים', short: 'ביואינפורמטיקה והתא',
+          desc: 'מהי ביואינפורמטיקה, שלושה כיווני מפגש בין ביולוגיה למחשבים, ומבנה התא וסדרי הגודל שלו', minutes: 20, sources: ['lecture-08.pdf'] },
+        { id: '32-dna-proteins', title: 'מדנ״א לחלבון: שעתוק, תרגום ואנטיביוטיקה', short: 'מדנ״א לחלבון',
+          desc: 'תפקידי החלבונים, השעתוק והתרגום, ואנטיביוטיקה שפוגעת בריבוזום', minutes: 20, sources: ['lecture-08.pdf'] },
+        { id: '33-sequence-alignment-dotplot', title: 'יישור רצפים ומטריצות נקודות', short: 'מטריצות נקודות',
+          desc: 'מדוע מיישרים רצפים, תרשים נקודות, סינון בחלון וסף, והתוכנות dottup ו-dotmatcher', minutes: 30, sources: ['lecture-08.pdf'] },
+        { id: '34-dynamic-programming-alignment', title: 'יישור בתכנות דינמי ומטריצות PAM ו-BLOSUM', short: 'תכנות דינמי ביישור',
+          desc: 'יישור גלובלי ולוקלי, ניקוד, מילוי המטריצה וחזרה אחורה, ומטריצות PAM ו-BLOSUM', minutes: 40, sources: ['lecture-08.pdf'] },
+        { id: '35-msa-hierarchical', title: 'יישור מרובה ואשכול היררכי: ClustalW, AGNES ו-DIANA', short: 'יישור מרובה ועצים',
+          desc: 'יישור של שלושה רצפים ויותר, שיטות פרוגרסיביות, ובניית עצים בשיטות AGNES ו-DIANA', minutes: 35, sources: ['lecture-08.pdf'] }
+      ]
+    },
+    {
       title: 'מבחני תרגול',
       modules: [
         { id: '24-mock-exam-easy', title: 'מבחן תרגול: רמה קלה', short: 'מבחן תרגול: קל',
@@ -130,8 +145,6 @@ window.COURSE = {
     {
       title: 'בהמשך הסמסטר',
       modules: [
-        { soon: true, when: 'מפגש 9', title: 'ביואינפורמטיקה וביולוגיה חישובית',
-          desc: 'מבוא לביואינפורמטיקה ושיטות מרכזיות, רשתות ביולוגיות' },
         { soon: true, when: 'מפגש 10', title: 'סוגיות אתיות ומשפטיות בכריית נתונים',
           desc: 'פרטיות, הסכמה, שקיפות, בעלות על נתונים, GDPR ו-HIPAA' },
         { soon: true, when: 'מפגש 11', title: 'נתוני סדרות עתיות',
@@ -155,7 +168,8 @@ window.COURSE = {
       { title: 'הרצאה 4: טקסט, תמונה ורשתות נוירונים', file: 'lecture-04.pdf', pages: 194 },
       { title: 'הרצאה 5: רשתות חברתיות ומדדי מרכזיות', file: 'lecture-05.pdf', pages: 149 },
       { title: 'הרצאה 6: קהילות, אבטחת סייבר וניתוח סיבתי', file: 'lecture-06.pdf', pages: 122 },
-      { title: 'הרצאה 7: חריגות בנתונים ותרגול אשכולות', file: 'lecture-07.pdf', pages: 83 }
+      { title: 'הרצאה 7: חריגות בנתונים ותרגול אשכולות', file: 'lecture-07.pdf', pages: 83 },
+      { title: 'הרצאה 8: ביואינפורמטיקה, ביולוגיה חישובית ורשתות ביולוגיות', file: 'lecture-08.pdf', pages: 107 }
     ] },
     { group: 'כלים', items: [
       { title: 'מדריך לשימוש ב-Google Colab', file: 'colab-guide.docx' }

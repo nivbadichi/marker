@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>יישור רצפים ומטריצות נקודות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="33-sequence-alignment-dotplot">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: להשוות רצפים כדי להסיק</h2>
+    <p>
+      <span class="term" data-term="sequence-alignment">יישור רצפים</span> (<span dir="ltr">Sequence Alignment</span>) הוא תהליך של השוואה וסידור של רצפי דנ״א או חלבון,
+      כדי לזהות אזורים של דמיון שמעידים על קשרים תפקודיים, מבניים או אבולוציוניים.
+    </p>
+    <table>
+      <thead><tr><th>הסוג</th><th>הדוגמה מהשקף</th><th>מה מזהים</th></tr></thead>
+      <tbody>
+        <tr><td>יישור דנ״א</td><td dir="ltr"><code>ATCGTAGCTA<br>ATCGTAGCTA<br>ATCG--GCTA</code></td><td>מוטציות, הכנסות ומחיקות</td></tr>
+        <tr><td>יישור חלבון</td><td dir="ltr"><code>MKLAVSP<br>MKLAVSP<br>MRLAVSP</code></td><td>אתרים פעילים ושמורים</td></tr>
+      </tbody>
+    </table>
+    <p>הנושא נפתח בדוגמה של משפחת הקולטנים לפקטור הגדילה של פיברובלסטים (<span dir="ltr">FGFR, fibroblast growth factor receptors</span>): כמה רצפים מסודרים זה מתחת לזה, ועמודות שמורות בולטות בצבע.</p>
+    <figure class="pdf-figure">
+      <img src="../figures/33-sequence-alignment-dotplot/fgfr.png" alt="יישור של שמונה רצפי חלבון ממשפחת FGFR בשלושה בלוקים, עם צביעה לפי חומצה אמינית ומדד שימור מתחת לכל בלוק" loading="lazy">
+      <figcaption>יישור של רצפי <span dir="ltr">FGFR</span> · <span dir="ltr">lecture-08.pdf</span>, עמ׳ 32</figcaption>
+    </figure>
+    <p>השקף על היישומים המרכזיים מחלק אותם לארבעה תחומים:</p>
+    <table>
+      <thead><tr><th>התחום</th><th>שימושים</th></tr></thead>
+      <tbody>
+        <tr><td>מחקר אבולוציוני</td><td>בניית עצים פילוגנטיים, מעקב אחר אבולוציה של גנים, זיהוי אבות קדמונים משותפים</td></tr>
+        <tr><td>ביולוגיה מבנית</td><td>חיזוי מבנה תלת-ממדי, זיהוי מוטיבים תפקודיים, השוואת משפחות חלבונים</td></tr>
+        <tr><td>רפואה מותאמת אישית</td><td>זיהוי וריאנטים גנטיים, אבחון מחלות תורשתיות, פיתוח תרופות ממוקדות</td></tr>
+        <tr><td>מחקר פתוגנים</td><td>מעקב אחר מוטציות וירוסים, זיהוי גורמי וירולנטיות, פיתוח חיסונים</td></tr>
+      </tbody>
+    </table>
+    <p>לפי שקף נוסף, יישור מספר על:</p>
+    <ul>
+      <li>תפקידו או פעילותו של גן או חלבון חדש.</li>
+      <li>מבנהו או צורתו של חלבון חדש.</li>
+      <li>מיקומו, או המיקום המועדף, של חלבון.</li>
+      <li>יציבותו של גן או חלבון.</li>
+      <li>מוצאו של גן, חלבון, אברון או אורגניזם.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08.pdf</span>, עמ׳ 32–37</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. שלוש משפחות של שיטות</h2>
+    <p>
+      <span class="term" data-term="pairwise-alignment">יישור זוגי</span> (<span dir="ltr">Pairwise alignment</span>) משווה שני רצפים. בין שני הרצפים מסומנים שלושה מצבים: התאמה (<span dir="ltr">match</span>), אי-התאמה (<span dir="ltr">mismatch</span>) ורווח (<span dir="ltr">gap</span>).
+    </p>
+    <table>
+      <thead><tr><th>השיטה</th><th>התוכנה בשקף</th></tr></thead>
+      <tbody>
+        <tr><td>תרשימי נקודות</td><td dir="ltr">dottup, dotmatcher</td></tr>
+        <tr><td>תכנות דינמי, יישור גלובלי</td><td dir="ltr">Needle</td></tr>
+        <tr><td>תכנות דינמי, יישור לוקלי</td><td dir="ltr">Water</td></tr>
+        <tr><td>מטריצות חלבון</td><td dir="ltr">PAM, BLOSUM</td></tr>
+      </tbody>
+    </table>
+    <p>הפרק הזה עוסק בתרשימי נקודות. שתי השיטות האחרות ב<a href="34-dynamic-programming-alignment.html">פרק על תכנות דינמי ומטריצות חלבון</a>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08.pdf</span>, עמ׳ 36, 38</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. מטריצת הנקודות</h2>
+    <p>
+      ב<span class="term" data-term="dot-matrix">מטריצת נקודות</span> (<span dir="ltr">Dot Matrix</span>) רצף אחד <span dir="ltr">A</span> נמצא על ציר <span dir="ltr">X</span> והרצף השני <span dir="ltr">B</span> על ציר <span dir="ltr">Y</span>,
+      ומשווים <strong>כל</strong> אות ברצף הראשון עם <strong>כל</strong> אות ברצף השני. בכל התאמה שמים נקודה ומחברים נקודות שעל אותו אלכסון.
+    </p>
+<pre><code>for i in 1..len(B):
+  for j in 1..len(A):
+    if B[i] == A[j]:
+      dot(i, j)</code></pre>
+    <p>לרצפים באורך <span dir="ltr">m</span> ו-<span dir="ltr">n</span> הטבלה מכילה <span dir="ltr">m·n</span> תאים, וכל אחד נבדק פעם אחת.</p>
+    <p>השיטה ויזואלית: היא מאפשרת לראות אזורים דומים, אזורים שמורים וחזרות. היא <strong>אינה כמותית</strong>, ולכן לא מתקבל ציון שאומר עד כמה הרצפים דומים.</p>
+    <p><strong>דוגמה מהשקף:</strong> הרצף <span dir="ltr">atacg</span> מול עצמו. האלכסון הראשי מלא, כי כל אות שווה לעצמה, והאות <span dir="ltr">a</span> שמופיעה פעמיים מוסיפה שתי נקודות מחוץ לאלכסון.</p>
+    <table dir="ltr">
+      <thead><tr><th></th><th>a</th><th>t</th><th>a</th><th>c</th><th>g</th></tr></thead>
+      <tbody>
+        <tr><th>a</th><td>●</td><td></td><td>●</td><td></td><td></td></tr>
+        <tr><th>t</th><td></td><td>●</td><td></td><td></td><td></td></tr>
+        <tr><th>a</th><td>●</td><td></td><td>●</td><td></td><td></td></tr>
+        <tr><th>c</th><td></td><td></td><td></td><td>●</td><td></td></tr>
+        <tr><th>g</th><td></td><td></td><td></td><td></td><td>●</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-warn">
+      <p>בציור שבשקף 40 יש נקודה נוספת, בשורה <span dir="ltr">c</span> ובעמודה <span dir="ltr">t</span>, וקו אלכסוני שמגיע אליה. האותיות שם שונות, ולכן לפי כלל השיטה אין שם נקודה. הטבלה למעלה היא התוצאה הנכונה.</p>
+    </aside>
+    <p>בשקף הבא משווים את <span dir="ltr">acgcg</span> (למעלה) עם <span dir="ltr">acacg</span> (בצד). כשיש קטעים שחוזרים, מופיעים כמה קווים אלכסוניים, והתמונה מסתבכת.</p>
+    <figure class="viz-wrap">
+      <div class="viz" data-viz="33-dot-plot"></div>
+      <figcaption>בחרו דוגמה מהשקפים או הקלידו רצפים, ושנו את גודל החלון ואת הסף · <span dir="ltr">lecture-08.pdf</span>, עמ׳ 40–44</figcaption>
+    </figure>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08.pdf</span>, עמ׳ 39–42</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. סינון: חלון וסף</h2>
+    <p>
+      ברצפים ארוכים הטבלה רועשת, כי יש המון התאמות חסרות משמעות. הפתרון: <span class="term" data-term="window-stringency">חלון וסף</span> (<span dir="ltr">window and threshold</span>).
+      משווים אות מול אות בתוך חלון באורך שנבחר מראש, ושמים נקודה רק אם חלק מספיק מהאותיות בחלון תואם.
+    </p>
+<pre><code>W = 11   # window size
+T = 7    # stringency
+for each (i, j):
+  k = matches in next W positions
+  if k >= T:
+    dot(i, j)</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/33-sequence-alignment-dotplot/noise.png" alt="טבלת נקודות צפופה ורועשת של רצף באורך כ-200, שבה קשה לראות אלכסונים" loading="lazy">
+      <figcaption>בלי סינון: הנקודות מכסות את הטבלה · <span dir="ltr">lecture-08.pdf</span>, עמ׳ 42</figcaption>
+    </figure>
+    <figure class="pdf-figure">
+      <img src="../figures/33-sequence-alignment-dotplot/window.png" alt="טבלת נקודות אחרי סינון בחלון 11 וסף 7: נשארות נקודות מעטות ובהן רואים קטעים אלכסוניים" loading="lazy">
+      <figcaption>סינון בחלון <span dir="ltr">11</span> וסף <span dir="ltr">7</span> · <span dir="ltr">lecture-08.pdf</span>, עמ׳ 44</figcaption>
+    </figure>
+    <p>אפשר גם לתת לנקודות משקל: יש התאמות שמתוגמלות יותר מאחרות, לפי הסבירות שלהן, בעזרת מטריצת <span dir="ltr">PAM</span> או <span dir="ltr">BLOSUM</span>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08.pdf</span>, עמ׳ 43–45</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. שתי תוכנות: dottup ו-dotmatcher</h2>
+    <table>
+      <thead><tr><th>נושא</th><th>בתוכנה <span dir="ltr">dottup</span></th><th>בתוכנה <span dir="ltr">dotmatcher</span></th></tr></thead>
+      <tbody>
+        <tr><td>מתי יש התאמה</td><td>רק כשהקטעים זהים לחלוטין</td><td>כשציון הדמיון בחלון עובר את הסף</td></tr>
+        <tr><td>רגישות</td><td>נמוכה, כי נדרשת זהות</td><td>גבוהה יותר, כי מספיק דמיון</td></tr>
+        <tr><td>מה אפשר לשנות</td><td>אורך המילה או החלון</td><td>אורך החלון וגם את הסף</td></tr>
+      </tbody>
+    </table>
+    <p>
+      המערכת משתמשת ב<span class="term" data-term="substitution-matrix">מטריצת ניקוד</span> שנותנת ציון לכל זוג אותיות. נקודה מסומנת רק אם סכום הציונים של כל הזוגות בחלון עובר את הסף המינימלי.
+      בדנ״א סופרים בדרך כלל זהויות (זהה או לא זהה), ובחלבונים החישוב מתחשב גם בדמיון בין שתי חומצות אמיניות.
+    </p>
+    <aside class="callout callout-exam">
+      <p>בדרך כלל מומלץ להשתמש בערכי ברירת המחדל. שני הערכים שהשקף מדגיש: גודל החלון (<span dir="ltr">Word size / window</span>) בשתי התוכנות, והסף (<span dir="ltr">threshold</span>) בתוכנה <span dir="ltr">dotmatcher</span>, שצריך לעדכן בהתאם לאורך החלון.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08.pdf</span>, עמ׳ 46–48</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. תרגיל מהשיעור: המוגלובין אלפא מול בטא</h2>
+    <p>
+      משווים את המוגלובין <span dir="ltr">α</span> (הגן <span dir="ltr">HBA2</span>) והמוגלובין <span dir="ltr">β</span> (הגן <span dir="ltr">HBB</span>) פעמיים:
+      פעם כרצפי נוקלאוטידים (<span dir="ltr">mRNA</span>) ופעם כרצפי חומצות אמיניות.
+    </p>
+    <div class="reveal">
+      <p><strong>שאלה:</strong> מה מחפשים בתרשים כדי להחליט שהרצפים דומים, ואיך נראות חזרות?</p>
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step">קווים ארוכים לאורך <strong>האלכסון הראשי</strong> מצביעים על רצפים דומים.</div>
+        <div class="reveal-step">קווים אלכסוניים <strong>במקביל</strong> לאלכסון הראשי מראים חזרות באותו אזור של הרצף.</div>
+      </div>
+    </div>
+    <figure class="pdf-figure">
+      <img src="../figures/33-sequence-alignment-dotplot/dna-plot.png" alt="תרשים נקודות של רצפי הדנ״א: המוני קטעים קצרים בכל התרשים ואזור אחד מסומן על האלכסון" loading="lazy">
+      <figcaption>תוצאת הרצת רצפי הנוקלאוטידים · <span dir="ltr">lecture-08.pdf</span>, עמ׳ 51</figcaption>
+    </figure>
+    <figure class="pdf-figure">
+      <img src="../figures/33-sequence-alignment-dotplot/protein-plot.png" alt="תרשים נקודות של רצפי החלבון: כמעט ריק, עם שלושה קטעים קצרים על האלכסון המסומנים באליפסות" loading="lazy">
+      <figcaption>תוצאת הרצת רצפי החלבונים · <span dir="ltr">lecture-08.pdf</span>, עמ׳ 52</figcaption>
+    </figure>
+    <div class="reveal">
+      <p><strong>שאלה:</strong> מדוע אותם חלבונים נראים כמעט לא דומים בפלט של <span dir="ltr">dottup</span> ודומים מאוד בפלט של <span dir="ltr">dotmatcher</span>?</p>
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step">התוכנה <span dir="ltr">dottup</span> דורשת זהות מלאה של כל המילה: עם מילה באורך 4 נשארים קטעים בודדים, ועם מילה באורך 10 התרשים כמעט ריק.</div>
+        <div class="reveal-step">התוכנה <span dir="ltr">dotmatcher</span> מתחשבת גם בדמיון בין חומצות האמינו, ולכן (במילה באורך 10) מתקבל קו אלכסוני שמעיד על דמיון רב בין הרצפים.</div>
+      </div>
+    </div>
+    <figure class="pdf-figure">
+      <img src="../figures/33-sequence-alignment-dotplot/dotmatcher-dottup.png" alt="משמאל פלט dotmatcher עם אלכסון מלא ברובו, מימין פלט dottup כמעט ריק" loading="lazy">
+      <figcaption>פלט <span dir="ltr">dotmatcher</span> מול פלט <span dir="ltr">dottup</span> · <span dir="ltr">lecture-08.pdf</span>, עמ׳ 53</figcaption>
+    </figure>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08.pdf</span>, עמ׳ 49–53</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">משווים את <span dir="ltr">gat</span> מול <span dir="ltr">gat</span> בלי סינון. כמה נקודות יופיעו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="המספר 9 הוא מספר התאים בטבלה. נקודה מופיעה רק כשהאותיות זהות.">תשע נקודות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. כל אות שונה מהאחרות, ולכן יש נקודות רק על האלכסון הראשי.">שלוש נקודות</button></li>
+        <li><button data-feedback="שש הוא מספר האותיות בשני הרצפים יחד, לא מספר ההתאמות.">שש נקודות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ברצף שהושווה מול עצמו מופיעים, מלבד האלכסון הראשי, שני קווים קצרים המקבילים לו. מה זה אומר?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. קו מקביל לאלכסון אומר שאותו קטע מופיע גם במקום אחר ברצף.">יש בו קטע שחוזר</button></li>
+        <li><button data-feedback="רווחים אינם מסומנים בקווים מקבילים. קו מקביל הוא התאמה בין מקומות שונים.">יש בו רווחים</button></li>
+        <li><button data-feedback="רצף מול עצמו זהה לגמרי, ולכן הקווים הנוספים לא מעידים על הבדל.">שני העותקים שונים זה מזה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">חלון באורך <span dir="ltr">5</span> וסף <span dir="ltr">4</span>. בחלון מסוים הקטעים הם <span dir="ltr">ACGTA</span> ו-<span dir="ltr">ACCTG</span>. האם תסומן נקודה (לפי ספירת זהויות)?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="יש רק שלוש זהויות: מקומות 1, 2 ו-4.">כן, יש ארבע זהויות</button></li>
+        <li><button data-feedback="התאמה אחת לא מספיקה: בסינון בודקים את מספר הזהויות בכל החלון מול הסף.">כן, כי האות הראשונה זהה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. זהויות במקומות 1, 2 ו-4 בלבד: שלוש, פחות מהסף.">לא, יש רק שלוש זהויות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">התרשים של שני רצפים ארוכים שחור כמעט לגמרי. איזה שינוי ינקה אותו?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. חלון ארוך יותר עם סף גבוה מסננים התאמות מקריות.">להגדיל את החלון ולדרוש סף גבוה</button></li>
+        <li><button data-feedback="סף נמוך יותר מעביר עוד חלונות, והתרשים יהיה רועש יותר.">להוריד את הסף</button></li>
+        <li><button data-feedback="חלון של אות אחת הוא בדיוק המצב בלי סינון.">לקצר את החלון לאות אחת</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">שני חלבונים חולקים הרבה חומצות אמיניות דומות אך לא זהות. איזו תוכנה צפויה לגלות זאת?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="התוכנה dottup דורשת זהות מוחלטת, ולכן תדלג על חומצות דומות.">התוכנה dottup, כי היא מחמירה יותר</button></li>
+        <li><button data-correct="true" data-feedback="נכון. התוכנה dotmatcher מנקדת דמיון לפי מטריצת ניקוד ומשווה את הסכום לסף.">התוכנה dotmatcher עם מטריצת ניקוד</button></li>
+        <li><button data-feedback="שתי התוכנות שונות בדיוק בנקודה הזו: זהות מול דמיון.">אין הבדל בין התוכנות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">חוקרת צריכה מספר אחד שאומר עד כמה שני רצפים דומים. מה נכון לגבי תרשים נקודות?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ספירת נקודות אינה ציון יישור, והשקף קובע שהשיטה אינה כמותית.">ספירת הנקודות היא הציון</button></li>
+        <li><button data-feedback="הקווים מראים איפה יש דמיון, לא נותנים ציון.">אורך האלכסון הוא הציון הרשמי</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לציון צריך יישור עם ניקוד, כמו בתכנות דינמי.">התרשים לא נותן ציון, רק מראה אזורים דומים</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+<script src="../viz/33-dot-plot.js"></script>
+</body>
+</html>
