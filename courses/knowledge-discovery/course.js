@@ -169,7 +169,7 @@ window.COURSE = {
       { title: 'הרצאה 5: רשתות חברתיות ומדדי מרכזיות', file: 'lecture-05.pdf', pages: 149 },
       { title: 'הרצאה 6: קהילות, אבטחת סייבר וניתוח סיבתי', file: 'lecture-06.pdf', pages: 122 },
       { title: 'הרצאה 7: חריגות בנתונים ותרגול אשכולות', file: 'lecture-07.pdf', pages: 83 },
-      { title: 'הרצאה 8: ביואינפורמטיקה, ביולוגיה חישובית ורשתות ביולוגיות', file: 'lecture-08.pdf', pages: 107 }
+      { title: 'הרצאה 8: ביואינפורמטיקה, יישור רצפים ואשכול היררכי', file: 'lecture-08.pdf', pages: 107 }
     ] },
     { group: 'כלים', items: [
       { title: 'מדריך לשימוש ב-Google Colab', file: 'colab-guide.docx' }
