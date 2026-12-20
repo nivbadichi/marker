@@ -1134,15 +1134,18 @@ html[data-area="own"]:not([data-theme="dark"]) {
 body.has-exit { padding-bottom: 5rem; }
 
 /* ---------- the letters of the home title, and the curtain between the two sites ---------- */
-.ltr-key { display: inline-block; position: relative; padding: .2em .08em; margin: -.2em -.08em; cursor: pointer;
+.ltr-key { display: inline-block; position: relative; isolation: isolate; padding: .2em .08em; margin: -.2em -.08em; cursor: pointer;
   touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
   transition: transform .22s var(--ease-out); }
-.ltr-key::after { content: ""; position: absolute; inset: .2em 0; border-radius: .2em; background: var(--hl); opacity: 0; transform: scale(.7); pointer-events: none;
+.ltr-key::after { content: ""; z-index: -1; position: absolute; inset: .2em 0; border-radius: .2em; background: var(--hl); opacity: 0; transform: scale(.7); pointer-events: none;
   transition: opacity .25s var(--ease-out), transform .25s var(--ease-out); }
 .ltr-key.hit { transform: scale(.9); transition-duration: .08s; }
 .ltr-key.hit::after { opacity: .32; transform: scale(1); transition-duration: .08s; }
 .home-hero h1.trying { animation: trying .9s ease-in-out infinite; }
 .home-hero h1.no { animation: shrug .3s var(--ease-out); }
+.home-hero h1.yes .ltr-key { color: #10172A; animation: yes .42s var(--ease-spring); }
+.home-hero h1.yes .ltr-key::after { opacity: 1; transform: scale(1.04); box-shadow: 0 0 26px 6px rgba(216, 245, 66, .55); }
+@keyframes yes { 45% { transform: translateY(-6px) scale(1.14); } }
 @keyframes trying { 50% { opacity: .55; } }
 @keyframes shrug { 25% { transform: translateX(-7px); } 55% { transform: translateX(5px); } 80% { transform: translateX(-2px); } }
 .curtain { position: fixed; inset: 0; z-index: 300; background: #0A0F1E; display: grid; place-items: center;
@@ -1160,6 +1163,7 @@ html.arrived main { animation-delay: .06s; }
   .ltr-key, .ltr-key.hit, .ltr-key::after, .ltr-key.hit::after, .exit-btn:active { transform: none; }
   .exit-btn:active { transform: translateX(-50%); opacity: .8; }
   .home-hero h1.no { animation: trying .3s; }
+  .home-hero h1.yes .ltr-key { animation: none; }
   .curtain i { transform: scaleX(1); transition: none; }
   html.arrived .home-hero, html.arrived main { animation: none; }
 }

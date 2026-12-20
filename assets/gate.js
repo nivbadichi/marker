@@ -19,6 +19,7 @@
   curtain.appendChild(document.createElement('i'));
   document.body.appendChild(curtain);
   function cameBack() {                                  // fade in from the curtain the exit button left up
+    h1.classList.remove('yes');
     var out = false;
     try { out = sessionStorage.getItem('mk-out'); sessionStorage.removeItem('mk-out'); } catch (e) {}
     if (!out) { curtain.classList.remove('on'); return; }
@@ -62,7 +63,7 @@
   }
 
   function open(code) {
-    if (busy || !window.crypto || !crypto.subtle) return;
+    if (busy || h1.classList.contains('yes') || !window.crypto || !crypto.subtle) return;
     busy = true;
     h1.classList.add('trying');
     var data, raw;
@@ -85,8 +86,12 @@
         alert('הדפדפן הזה לא תומך. נסו לעדכן את הטלפון, ובלי גלישה פרטית.');
         return;
       }
-      curtain.classList.add('on');
-      setTimeout(function () { location.href = 'view.html'; }, 620);
+      // the success moment: all the letters light up together, then the curtain
+      h1.classList.remove('trying');
+      h1.classList.add('yes');
+      if (navigator.vibrate) navigator.vibrate([20, 50, 35]);
+      setTimeout(function () { curtain.classList.add('on'); }, 620);
+      setTimeout(function () { location.href = 'view.html'; }, 1240);
     }, function () {                                    // a wrong order: the title only shrugs
       h1.classList.remove('no'); void h1.offsetWidth; h1.classList.add('no');
     }).then(function () { busy = false; h1.classList.remove('trying'); });
