@@ -1175,11 +1175,33 @@
     body.appendChild(a);
   }
 
+  /* Pages unlocked by assets/gate.js are served under p/. They get a clear way
+     out that goes to the normal home page and removes the unlocked pages. */
+  function initExit() {
+    if (!/\/p\/$/.test(ROOT)) return;
+    var home = ROOT.replace(/p\/$/, '') + 'index.html';
+    var b = el('button', 'exit-btn', 'יציאה לדף הראשי');
+    b.type = 'button';
+    b.addEventListener('click', function () {
+      try {
+        var last = store('studyhub:last');
+        if (last && COURSE && last.course === COURSE.id) localStorage.removeItem('studyhub:last');
+      } catch (e) {}
+      var go = function () { location.replace(home); };
+      if (window.caches) caches.delete('p1').then(go, go); else go();
+    });
+    body.classList.add('has-exit');
+    body.appendChild(b);
+    // a page brought back by the back button is loaded again, and finds the area locked
+    window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
+  }
+
   /* =====================================================================
      BOOT
      ===================================================================== */
   function boot() {
     initSpotlight();
+    initExit();
     if (!document.querySelector('link[rel="icon"]')) {   // one tab icon for every page, without editing each page
       var fav = document.createElement('link'); fav.rel = 'icon'; fav.type = 'image/svg+xml'; fav.href = ROOT + 'assets/icon.svg';
       document.head.appendChild(fav);

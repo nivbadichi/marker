@@ -1116,3 +1116,9 @@ body.home { min-height: 100vh; display: flex; flex-direction: column; align-item
   .course-grid > .course-card:only-child p { max-width: 62ch; }
   .course-grid > .course-card:only-child .cc-foot { display: flex; }
 }
+
+/* way out of an unlocked area (hub.js, initExit) */
+.exit-btn { position: fixed; z-index: 90; bottom: max(.85rem, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+  min-height: 48px; padding: .6rem 1.4rem; white-space: nowrap; cursor: pointer; font: 700 1rem var(--font-display);
+  background: var(--hl); color: var(--hl-ink); border: 2px solid var(--hl-ink); border-radius: 999px; box-shadow: 0 4px 0 var(--hl-deep), 0 8px 24px rgba(7, 12, 24, .35); }
+body.has-exit { padding-bottom: 5rem; }
