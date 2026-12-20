@@ -21,7 +21,7 @@
 | קורס | על מה |
 |---|---|
 | [תכנות מערכות](https://nivbadichi.github.io/marker/courses/system-programming/index.html) | מערכת ההפעלה וה-kernel, מצבי המעבד, מהמחשב הריק עד מערכת מותקנת, מערכת הקבצים EXT4 וקריאות מערכת |
-| [שיטות בתכנון אלגוריתמים](https://nivbadichi.github.io/marker/courses/algorithm-design/index.html) | אלגוריתמי קירוב, קירוב בעזרת תכנון ליניארי ודואליות, ומציאת פריטים דומים עם Minhash ו-LSH |
+| [שיטות בתכנון אלגוריתמים](https://nivbadichi.github.io/marker/courses/algorithm-design/index.html) | אלגוריתמי קירוב, קירוב בעזרת תכנון ליניארי ודואליות, ומציאת פריטים דומים עם Minhash ו-LSH, אשכולות, פרסום ברשת, מערכות המלצה ולמידת מכונה בקנה מידה גדול, כולל SVM |
 | [הנדסת אבטחה](https://nivbadichi.github.io/marker/courses/security-engineering/index.html) | קריפטוגרפיה, תקיפות רשת ו-TLS, אבטחת אפליקציות ווב, קוד מאובטח, אבטחת מערכת ההפעלה ונוזקות |
 | [תכנות מדעי בשפת פייתון](https://nivbadichi.github.io/marker/courses/scientific-python/index.html) | מחזור החיים של הנתונים, יסודות פייתון, מבני נתונים, pandas, ביטויים רגולריים ו-NumPy |
 | [מחשוב ענן](https://nivbadichi.github.io/marker/courses/cloud-computing/index.html) | מודלי שירות ומימוש, התשתית הגלובלית של AWS, רשתות בענן, אחסון ומחשוב, Linux |

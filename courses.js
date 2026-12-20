@@ -29,7 +29,7 @@ window.STUDY_HUB = {
           chips: ['יצחק נודלר', 'בהמשך הסמסטר: עוד 11 נושאים'] },
         { slug: 'algorithm-design', title: 'שיטות בתכנון אלגוריתמים', titleEn: 'Methods in Algorithm Design',
           mark: 'א', color: 'sage', chapters: 41,
-          desc: 'אלגוריתמי קירוב, קירוב בעזרת תכנון ליניארי ודואליות, ומציאת פריטים דומים עם Minhash ו-LSH.',
+          desc: 'אלגוריתמי קירוב, קירוב בעזרת תכנון ליניארי ודואליות, ומציאת פריטים דומים עם Minhash ו-LSH, אשכולות, פרסום ברשת, מערכות המלצה ולמידת מכונה בקנה מידה גדול, כולל SVM.',
           chips: ['פרופ׳ אביבית לוי'] },
         { slug: 'security-engineering', title: 'הנדסת אבטחה', titleEn: 'Security Engineering',
           mark: 'ה', color: 'teal', chapters: 86,
