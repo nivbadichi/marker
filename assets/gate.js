@@ -16,6 +16,8 @@
     var s = document.createElement('span');
     s.textContent = ch;
     s.setAttribute('aria-hidden', 'true');
+    // a finger-sized target that iOS treats as a button: no zoom, selection or callout on quick taps
+    s.style.cssText = 'display:inline-block;position:relative;cursor:pointer;touch-action:manipulation;padding:.2em .08em;margin:-.2em -.08em;-webkit-touch-callout:none';
     s.addEventListener('click', function () { tap(i + 1); });
     h1.appendChild(s);
   });
@@ -31,10 +33,14 @@
     if (seq.length === TAPS) timer = setTimeout(function () { open(seq.join('')); }, 700);
   }
 
+  function say() {
+    alert('כדי להיכנס צריך לפתוח את האתר בדפדפן Safari או Chrome, לא בתוך אפליקציה ולא בגלישה פרטית.');
+  }
+
   function open(code) {
-    if (busy || !('serviceWorker' in navigator) || !window.DecompressionStream) return;
+    if (busy) return;
     busy = true;
-    var data;
+    var data, unlocked = false;
     fetch('assets/d.bin', { cache: 'no-cache' }).then(function (r) { return r.arrayBuffer(); }).then(function (buf) {
       data = new Uint8Array(buf);
       return crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveKey']);
@@ -44,6 +50,7 @@
     }).then(function (key) {
       return crypto.subtle.decrypt({ name: 'AES-GCM', iv: data.slice(16, 28) }, key, data.slice(28));
     }).then(function (zipped) {
+      unlocked = true;                                  // the order was right, so failures may now be said
       var stream = new Blob([zipped]).stream().pipeThrough(new DecompressionStream('gzip'));
       return new Response(stream).json();
     }).then(function (files) {
@@ -57,7 +64,7 @@
           }));
         })
         .then(function () { location.href = 'p/index.html'; });
-    }).catch(function () { /* wrong order: nothing happens */ })
+    }).catch(function () { if (unlocked) say(); })          // a wrong order: nothing happens
       .then(function () { busy = false; });
   }
 })();
