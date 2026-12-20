@@ -68,7 +68,7 @@ window.COURSE = {
         { id: '11-devops-and-ai', title: 'DevOps, אספקה רציפה ופיתוח בעידן ה-AI', short: 'DevOps ו-AI',
           desc: 'CALMS, שלוש הדרכים, CI ו-CD, מדדי DORA, ומה AI משנה בתהליך', minutes: 30, sources: ['process-architecture.pdf', 'process-models.pdf'] },
         { id: '12-choosing-a-process', title: 'איך בוחרים תהליך לפרויקט', short: 'בחירת תהליך',
-          desc: 'הגורמים שמכריעים בין משמעת לזריזות, והמציאות ההיברידית', minutes: 20, sources: ['process-architecture.pdf', 'process-models.pdf'] }
+          desc: 'הגורמים שמכריעים בין משמעת לזריזות, והמציאות ההיברידית', minutes: 20, sources: ['process-architecture.pdf', 'process-models.pdf', 'lifecycle-models.pdf'] }
       ]
     },
     {
@@ -157,6 +157,7 @@ window.COURSE = {
       { title: 'תכנון ותהליכי פיתוח (Planning)', file: 'lecture-02-planning.pdf', pages: 40 },
       { title: 'מחזור החיים של מערכת (SDLC)', file: 'sdlc.pdf', pages: 12 },
       { title: 'מודלים של תהליכי פיתוח', file: 'process-models.pdf', pages: 11 },
+      { title: 'המודלים של מחזור החיים: טבלת השוואה', file: 'lifecycle-models.pdf', pages: 1 },
       { title: 'ארכיטקטורת תהליך הפיתוח (Process Architecture)', file: 'process-architecture.pdf', pages: 23 },
       { title: 'הנדסת דרישות (Requirements Engineering)', file: 'lecture-03-requirements.pdf', pages: 32 },
       { title: 'תכנון ארכיטקטורה (Architecture Design)', file: 'lecture-04-architecture.pdf', pages: 75 }
