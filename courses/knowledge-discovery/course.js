@@ -132,14 +132,14 @@ window.COURSE = {
       title: 'מבחני תרגול',
       modules: [
         { id: '24-mock-exam-easy', title: 'מבחן תרגול: רמה קלה', short: 'מבחן תרגול: קל',
-          desc: 'מבחן תרגול שנכתב לאתר: רעיון אחד מהשיעורים בכל סעיף, על מקרה קטן וחדש, עם פתרונות מאחורי כפתור', minutes: 60,
-          sources: ['intro-kdd.pdf', 'lecture-02.pdf', 'lecture-03.pdf', 'lecture-04.pdf', 'lecture-05.pdf', 'lecture-06.pdf', 'lecture-07.pdf'] },
+          desc: 'מבחן תרגול שנכתב לאתר: רעיון אחד מהשיעורים בכל סעיף, על מקרה קטן וחדש, עם פתרונות מאחורי כפתור', minutes: 75,
+          sources: ['intro-kdd.pdf', 'lecture-02.pdf', 'lecture-03.pdf', 'lecture-04.pdf', 'lecture-05.pdf', 'lecture-06.pdf', 'lecture-07.pdf', 'lecture-08.pdf'] },
         { id: '25-mock-exam-medium', title: 'מבחן תרגול: רמה בינונית', short: 'מבחן תרגול: בינוני',
-          desc: 'מבחן תרגול שנכתב לאתר: להסביר, להשוות ולחשב בשיטות של השקפים, על מספרים חדשים', minutes: 90,
-          sources: ['intro-kdd.pdf', 'lecture-02.pdf', 'lecture-03.pdf', 'lecture-04.pdf', 'lecture-05.pdf', 'lecture-06.pdf', 'lecture-07.pdf'] },
+          desc: 'מבחן תרגול שנכתב לאתר: להסביר, להשוות ולחשב בשיטות של השקפים, על מספרים חדשים', minutes: 110,
+          sources: ['intro-kdd.pdf', 'lecture-02.pdf', 'lecture-03.pdf', 'lecture-04.pdf', 'lecture-05.pdf', 'lecture-06.pdf', 'lecture-07.pdf', 'lecture-08.pdf'] },
         { id: '26-mock-exam-hard', title: 'מבחן תרגול: רמה קשה', short: 'מבחן תרגול: קשה',
-          desc: 'מבחן תרגול שנכתב לאתר: תרחישים שמחברים כמה פרקים, עם החלטה על השיטה וחישובים במספרים חדשים', minutes: 120,
-          sources: ['intro-kdd.pdf', 'lecture-02.pdf', 'lecture-03.pdf', 'lecture-04.pdf', 'lecture-05.pdf', 'lecture-06.pdf', 'lecture-07.pdf'] }
+          desc: 'מבחן תרגול שנכתב לאתר: תרחישים שמחברים כמה פרקים, עם החלטה על השיטה וחישובים במספרים חדשים', minutes: 140,
+          sources: ['intro-kdd.pdf', 'lecture-02.pdf', 'lecture-03.pdf', 'lecture-04.pdf', 'lecture-05.pdf', 'lecture-06.pdf', 'lecture-07.pdf', 'lecture-08.pdf'] }
       ]
     },
     {

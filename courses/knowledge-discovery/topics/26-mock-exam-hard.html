@@ -16,7 +16,7 @@
     <h2>1. לפני שמתחילים</h2>
     <p>
       זה מבחן תרגול שנכתב לאתר. הקורס לא פרסם מבחן לדוגמה ולא תבנית של מבחן, ולכן המבנה כאן הוא של האתר עצמו. בשקפים של המרצה יש שאלה אחת בסגנון מבחן, על <span dir="ltr">PageRank</span> עם שלושה דפים, והיא מוצגת עם הפתרון שלה בפרק <a href="11-complex-data.html">נתונים מורכבים</a>, בלוק 6.
-      השאלות בנויות רק מהפרקים שכבר הוצגו בהרצאות, מהפרק הראשון ועד הפרק האחרון באתר, "זיהוי אנומליות במודלים".
+      השאלות בנויות רק מהפרקים שכבר הוצגו בהרצאות, מהפרק הראשון ועד הפרק האחרון באתר, "יישור מרובה ואשכול היררכי".
       כשיתווספו הרצאות, גם מבחני התרגול יגדלו.
     </p>
     <p>
@@ -26,12 +26,12 @@
     <table>
       <thead><tr><th>חלק</th><th>מה עושים</th></tr></thead>
       <tbody>
-        <tr><td>חלק א׳: שאלות פתוחות</td><td>5 תרחישים, בכל אחד 4 סעיפים. כל תרחיש מחבר בין 3 ל-5 פרקים</td></tr>
-        <tr><td>חלק ב׳: בדקו את עצמכם</td><td>10 שאלות אמריקאיות על נקודות עדינות, עם הסבר מיידי לכל תשובה</td></tr>
+        <tr><td>חלק א׳: שאלות פתוחות</td><td>6 תרחישים, בכל אחד 4 סעיפים. כל תרחיש מחבר בין 3 ל-5 פרקים</td></tr>
+        <tr><td>חלק ב׳: בדקו את עצמכם</td><td>14 שאלות אמריקאיות על נקודות עדינות, עם הסבר מיידי לכל תשובה</td></tr>
       </tbody>
     </table>
     <p>
-      זמן מומלץ, הצעה של האתר: כשעתיים. כדאי לפתור עם דף, עט ומחשבון, בלי השקפים, ולכתוב בכל סעיף גם את הנימוק, לא רק את המספר.
+      זמן מומלץ, הצעה של האתר: כשעתיים ורבע. כדאי לפתור עם דף, עט ומחשבון, בלי השקפים, ולכתוב בכל סעיף גם את הנימוק, לא רק את המספר.
     </p>
     <aside class="callout callout-key">
       <p>פתרו לבד ורק אז פתחו את הפתרון. כל סעיף בפתרון נגמר בקישור לפרק ולבלוק שמלמדים את הנושא, ובסוף כל פתרון כתובים המצגת והעמודים.</p>
@@ -39,7 +39,7 @@
     <aside class="callout callout-note">
       <p>הפתרונות נכתבו לאתר, מתוך העובדות שבשקפים. הם לא פתרונות של המרצה. ביחידה יש גם מבחן ברמה קלה ומבחן ברמה בינונית; אם תרחיש כאן נתקע, כדאי לחזור קודם לסעיפים המקבילים שם.</p>
     </aside>
-    <p class="source-tag">מקור: המבנה של האתר; השאלות חדשות, מתוך <span dir="ltr">intro-kdd.pdf</span> ו-<span dir="ltr">lecture-02.pdf</span> עד <span dir="ltr">lecture-07.pdf</span></p>
+    <p class="source-tag">מקור: המבנה של האתר; השאלות חדשות, מתוך <span dir="ltr">intro-kdd.pdf</span> ו-<span dir="ltr">lecture-02.pdf</span> עד <span dir="ltr">lecture-08.pdf</span></p>
   </section>
 
   <section class="lesson-block">
@@ -244,7 +244,37 @@ Accuracy = (45 + 9455) / 10000 = 0.95</code></pre>
   </section>
 
   <section class="lesson-block">
-    <h2>7. חלק ב׳: בדקו את עצמכם</h2>
+    <h2>7. חלק א׳, שאלה 6: תרחיש: ארבעה רצפים ועץ</h2>
+    <p>מדדו מרחקים בין ארבעה רצפים:</p>
+    <table>
+            <thead><tr><th></th><th>B</th><th>C</th><th>D</th></tr></thead>
+            <tbody>
+              <tr><td dir="ltr">A</td><td dir="ltr">0.10</td><td dir="ltr">0.30</td><td dir="ltr">0.50</td></tr>
+              <tr><td dir="ltr">B</td><td dir="ltr"></td><td dir="ltr">0.24</td><td dir="ltr">0.44</td></tr>
+              <tr><td dir="ltr">C</td><td dir="ltr"></td><td dir="ltr"></td><td dir="ltr">0.40</td></tr>
+            </tbody>
+          </table>
+    <ol>
+      <li>בנו את העץ ב-<span dir="ltr">AGNES</span> בקישור מלא: מה ממזגים בכל צעד, ובאיזה מרחק?</li>
+      <li>אחרי האשכול <span dir="ltr">{A,B,C}</span>, מה המרחק ל-<span dir="ltr">D</span> לפי <span dir="ltr">UPGMA</span> ולפי <span dir="ltr">WPGMA</span>, כשמשתמשים בנוסחאות שבשקף? למה הם שונים?</li>
+      <li>בצעו את הפיצול הראשון לפי <span dir="ltr">DIANA</span>.</li>
+      <li>בונים יישור מרובה פרוגרסיבי, ובזוג הראשון נוסף רווח במקום הלא נכון. מה יקרה לו, ומה המשמעות לבחירת סדר הצירוף?</li>
+    </ol>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong></div>
+        <div class="reveal-step"><strong>סעיף 1:</strong> ממזגים <span dir="ltr">A, B</span> ב-<span dir="ltr">0.10</span>. <span dir="ltr">d(AB,C) = 0.30</span>, <span dir="ltr">d(AB,D) = 0.50</span>. <span dir="ltr">0.30</span> קטן מ-<span dir="ltr">0.40</span>, ולכן <span dir="ltr">C</span> מצטרף. אחר כך <span dir="ltr">D</span> ב-<span dir="ltr">max(0.50, 0.40) = 0.50</span>. לומדים בפרק <a href="35-msa-hierarchical.html">יישור מרובה ואשכול היררכי</a>, בלוק 5.</div>
+        <div class="reveal-step"><strong>סעיף 2:</strong> לפי <span dir="ltr">UPGMA</span> בשקף: <span dir="ltr">d(AB,C) = 0.27</span>, <span dir="ltr">d(AB,D) = 0.47</span>, ואז <span dir="ltr">(0.47 + 0.40)/2 = 0.435</span>. לפי <span dir="ltr">WPGMA</span> בשקף, עם <span dir="ltr">s(AB) = 2</span> ו-<span dir="ltr">s(C) = 1</span>: <span dir="ltr">(2·0.47 + 0.40)/3 ≈ 0.447</span>. הנוסחה השנייה משקללת את הצומת לפי מספר הרצפים שהוא מייצג. לומדים בפרק <a href="35-msa-hierarchical.html">יישור מרובה ואשכול היררכי</a>, בלוק 5.</div>
+        <div class="reveal-step"><strong>סעיף 3:</strong> ממוצעי המרחקים: <span dir="ltr">A = 0.30</span>, <span dir="ltr">B = 0.26</span>, <span dir="ltr">C ≈ 0.31</span>, <span dir="ltr">D ≈ 0.45</span>, ולכן <span dir="ltr">D</span> פותח את הקבוצה המתפצלת. ההפרשים: <span dir="ltr">A: 0.20 − 0.50 = −0.30</span>, <span dir="ltr">B: 0.17 − 0.44 = −0.27</span>, <span dir="ltr">C: 0.27 − 0.40 = −0.13</span>. כולם שליליים, והפיצול הוא <span dir="ltr">{D}</span> ו-<span dir="ltr">{A,B,C}</span>. לומדים בפרק <a href="35-msa-hierarchical.html">יישור מרובה ואשכול היררכי</a>, בלוק 6.</div>
+        <div class="reveal-step"><strong>סעיף 4:</strong> הרווח נשאר (<span dir="ltr">once a gap, always a gap</span>) גם כשמצרפים עוד רצפים. לכן התוצאה תלויה בסדר, ומתחילים מהזוג הקרוב ביותר, שעליו סומכים יותר. לומדים בפרק <a href="35-msa-hierarchical.html">יישור מרובה ואשכול היררכי</a>, בלוק 2.</div>
+        <p class="source-tag">מקור: <span dir="ltr">lecture-08.pdf</span>, עמ׳ 88–103</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. חלק ב׳: בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">למשתנה מקרי יש 8 תוצאות אפשריות. מה ה<span class="term" data-term="entropy">אנטרופיה</span> הגבוהה ביותר שיכולה להיות לו, ומתי מגיעים אליה?</p>
@@ -338,7 +368,43 @@ Accuracy = (45 + 9455) / 10000 = 0.95</code></pre>
         <li><button data-feedback="מספר הפיצולים הוא בדיוק מה שהאלגוריתם מודד: אורך המסלול בעץ קובע את ציון האנומליה.">לשתיהן אותו ציון, כי שתיהן בודדו בסוף</button></li>
       </ul>
     </div>
-    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 8, 94; <span dir="ltr">lecture-03.pdf</span>, עמ׳ 11, 105–106; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 99–101; <span dir="ltr">lecture-05.pdf</span>, עמ׳ 101–104; <span dir="ltr">lecture-06.pdf</span>, עמ׳ 13–16, 73–77, 119–122; <span dir="ltr">lecture-07.pdf</span>, עמ׳ 24–25, 41–42, 62–63</p>
+    <div class="quiz">
+      <p class="quiz-q">ממלאים מטריצה לרצף באורך 200 מול רצף באורך 300. בערך כמה תאים מחשבים (בלי השורה והעמודה הראשונות), ומה קורה לסדר הגודל אם מוסיפים רצף שלישי באורך 100 ליישור מדויק?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה חיבור של האורכים; המטריצה היא מכפלה."><span dir="ltr">500</span> תאים, ו-<span dir="ltr">600</span> עם השלישי</button></li>
+        <li><button data-feedback="רצף שלישי לא מוסיף שורה אלא ממד שלם."><span dir="ltr">60,000</span> תאים, ו-<span dir="ltr">60,100</span> עם השלישי</button></li>
+        <li><button data-correct="true" data-feedback="נכון. m·n, ורצף שלישי מוסיף ממד."><span dir="ltr">60,000</span> תאים, ופי 100 בערך עם הרצף השלישי</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">שתי תוכנות נותנות ליישור של אותם חמישה גלובינים תוצאות שונות סביב היסטידין חשוב. מה המסקנה שהשקף מציע?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההבדל נובע מהאלגוריתמים, לא מהנתונים.">ההבדל אומר שהרצפים אינם גלובינים</button></li>
+        <li><button data-feedback="השקף לא קובע כך.">התוכנה החדשה יותר תמיד צודקת</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ההיסטידין משמש כבדיקה.">אין גישה אחת שהיא הטובה ביותר, וצריך לבדוק עמדות שידוע שהן שמורות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ב-<span dir="ltr">DIANA</span> על שישה עצמים, כמה צעדי פיצול דרושים עד שכל אשכול הוא עצם יחיד?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. ההיררכיה נבנית ב-n − 1 צעדים.">5</button></li>
+        <li><button data-feedback="כל פיצול מוסיף אשכול אחד: מ-1 ל-6 דרושים 5.">6</button></li>
+        <li><button data-feedback="זה היה נכון רק אם כל אשכול היה מתפצל באותו צעד, וכאן בוחרים אשכול אחד בכל צעד.">3</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ריבוזומים מקבלים עותקי רנ״א ולא את הדנ״א עצמו. מה היתרון לפי הנימוק בשקפים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="רנ״א הוא חומצת גרעין, ועדיין צריך לתרגם אותו.">רנ״א הוא חלבון, ולכן אין צורך לתרגם</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הדנ״א יקר מדי להסתכן בו.">הדנ״א לא מעורב ישירות בייצור, ולכן תקלה בייצור לא פוגעת במקור שעובר לדורות הבאים</button></li>
+        <li><button data-feedback="הריבוזום הוא שמתרגם את העותקים.">העותקים מבטלים את הצורך בריבוזום</button></li>
+      </ul>
+    </div>
+
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 8, 94; <span dir="ltr">lecture-03.pdf</span>, עמ׳ 11, 105–106; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 99–101; <span dir="ltr">lecture-05.pdf</span>, עמ׳ 101–104; <span dir="ltr">lecture-06.pdf</span>, עמ׳ 13–16, 73–77, 119–122; <span dir="ltr">lecture-07.pdf</span>, עמ׳ 24–25, 41–42, 62–63; <span dir="ltr">lecture-08.pdf</span>, עמ׳ 25, 58, 86–87, 103</p>
   </section>
 
 </main>

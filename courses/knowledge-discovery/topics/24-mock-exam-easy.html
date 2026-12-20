@@ -16,7 +16,7 @@
     <h2>1. לפני שמתחילים</h2>
     <p>
       זה מבחן תרגול שנכתב לאתר. הקורס לא פרסם מבחן לדוגמה ולא תבנית של מבחן, ולכן המבנה כאן הוא של האתר עצמו. בשקפים של המרצה יש שאלה אחת בסגנון מבחן, על <span dir="ltr">PageRank</span> עם שלושה דפים, והיא מוצגת עם הפתרון שלה בפרק <a href="11-complex-data.html">נתונים מורכבים</a>, בלוק 6.
-      השאלות בנויות רק מהפרקים שכבר הוצגו בהרצאות, מהפרק הראשון ועד הפרק האחרון באתר, "זיהוי אנומליות במודלים".
+      השאלות בנויות רק מהפרקים שכבר הוצגו בהרצאות, מהפרק הראשון ועד הפרק האחרון באתר, "יישור מרובה ואשכול היררכי".
       כשיתווספו הרצאות, גם מבחני התרגול יגדלו.
     </p>
     <p>
@@ -26,12 +26,12 @@
     <table>
       <thead><tr><th>חלק</th><th>מה עושים</th></tr></thead>
       <tbody>
-        <tr><td>חלק א׳: שאלות פתוחות</td><td>5 שאלות, בכל אחת 4 סעיפים. כל שאלה עוברת על כמה פרקים קרובים</td></tr>
-        <tr><td>חלק ב׳: בדקו את עצמכם</td><td>10 שאלות אמריקאיות, עם הסבר מיידי לכל תשובה</td></tr>
+        <tr><td>חלק א׳: שאלות פתוחות</td><td>6 שאלות, בכל אחת 4 סעיפים. כל שאלה עוברת על כמה פרקים קרובים</td></tr>
+        <tr><td>חלק ב׳: בדקו את עצמכם</td><td>14 שאלות אמריקאיות, עם הסבר מיידי לכל תשובה</td></tr>
       </tbody>
     </table>
     <p>
-      זמן מומלץ, הצעה של האתר: כשעה. כדאי לפתור עם דף, עט ומחשבון, בלי השקפים, ולענות על כל הסעיפים.
+      זמן מומלץ, הצעה של האתר: כשעה ורבע. כדאי לפתור עם דף, עט ומחשבון, בלי השקפים, ולענות על כל הסעיפים.
     </p>
     <aside class="callout callout-key">
       <p>פתרו לבד, על דף או בעל פה, ורק אז פתחו את הפתרון. כל סעיף בפתרון נגמר בקישור לפרק ולבלוק שמלמדים את הנושא, ובסוף כל פתרון כתובים המצגת והעמודים.</p>
@@ -39,7 +39,7 @@
     <aside class="callout callout-note">
       <p>הפתרונות נכתבו לאתר, מתוך העובדות שבשקפים. הם לא פתרונות של המרצה. ביחידה יש גם מבחן ברמה בינונית ומבחן ברמה קשה.</p>
     </aside>
-    <p class="source-tag">מקור: המבנה של האתר; השאלות חדשות, מתוך <span dir="ltr">intro-kdd.pdf</span> ו-<span dir="ltr">lecture-02.pdf</span> עד <span dir="ltr">lecture-07.pdf</span></p>
+    <p class="source-tag">מקור: המבנה של האתר; השאלות חדשות, מתוך <span dir="ltr">intro-kdd.pdf</span> ו-<span dir="ltr">lecture-02.pdf</span> עד <span dir="ltr">lecture-08.pdf</span></p>
   </section>
 
   <section class="lesson-block">
@@ -178,7 +178,28 @@
   </section>
 
   <section class="lesson-block">
-    <h2>7. חלק ב׳: בדקו את עצמכם</h2>
+    <h2>7. חלק א׳, שאלה 6: ביואינפורמטיקה ויישור רצפים</h2>
+    <ol>
+      <li>תא דם אדום הוא בקוטר <span dir="ltr">9</span> מיקרומטר. כמה תאים כאלה, זה ליד זה, ימלאו קו באורך <span dir="ltr">0.9</span> מילימטר?</li>
+      <li>לפי ההתאמה בפרק על תרגום (<span dir="ltr">AGC = Ser</span>, <span dir="ltr">CAC = His</span>, <span dir="ltr">UUA = Leu</span>, <span dir="ltr">GAC = Asp</span>, <span dir="ltr">AAA = Lys</span>, <span dir="ltr">CUA = Leu</span>), לאיזה רצף חומצות אמיניות יתורגם <span dir="ltr">GACUUAAGC</span>?</li>
+      <li>בתרשים נקודות בלי חלון, הרצף <span dir="ltr">gata</span> על ציר <span dir="ltr">X</span> והרצף <span dir="ltr">tag</span> על ציר <span dir="ltr">Y</span>. כמה נקודות יהיו?</li>
+      <li>נקדו את היישור <span dir="ltr">ACG-TA</span> מעל <span dir="ltr">ATGCT-</span> לפי <span dir="ltr">score = α·w − β·x − γ·y</span> עם <span dir="ltr">α = 5</span>, <span dir="ltr">β = 2</span>, <span dir="ltr">γ = 3</span>.</li>
+    </ol>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong></div>
+        <div class="reveal-step"><strong>סעיף 1:</strong> <span dir="ltr">0.9</span> מילימטר הם <span dir="ltr">900</span> מיקרומטר, ולכן <span dir="ltr">900/9 = 100</span> תאים. לומדים בפרק <a href="31-bioinformatics-cell.html">התא</a>, בלוק 4.</div>
+        <div class="reveal-step"><strong>סעיף 2:</strong> מחלקים לשלשות <span dir="ltr">GAC | UUA | AGC</span>: <span dir="ltr">Asp – Leu – Ser</span>. לומדים בפרק <a href="32-dna-proteins.html">דנ״א וחלבונים</a>, בלוק 4.</div>
+        <div class="reveal-step"><strong>סעיף 3:</strong> האות <span dir="ltr">t</span> מופיעה ב-<span dir="ltr">gata</span> פעם אחת, <span dir="ltr">a</span> פעמיים ו-<span dir="ltr">g</span> פעם אחת: <span dir="ltr">1 + 2 + 1 = 4</span> נקודות. לומדים בפרק <a href="33-sequence-alignment-dotplot.html">יישור ותרשימי נקודות</a>, בלוק 3.</div>
+        <div class="reveal-step"><strong>סעיף 4:</strong> התאמות: <span dir="ltr">A, G, T</span>, כלומר <span dir="ltr">w = 3</span>. אי-התאמה אחת (<span dir="ltr">C</span> מול <span dir="ltr">T</span>), ושני רווחים. <span dir="ltr">15 − 2 − 6 = 7</span>. לומדים בפרק <a href="34-dynamic-programming-alignment.html">תכנות דינמי</a>, בלוק 2.</div>
+        <p class="source-tag">מקור: <span dir="ltr">lecture-08.pdf</span>, עמ׳ 17, 26, 39–40, 57</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. חלק ב׳: בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">חנות רוצה לחלק את הלקוחות שלה לקבוצות לפי הרגלי הקנייה. אין בנתונים עמודה שאומרת לאיזו קבוצה שייך כל לקוח. איזו משימה של כריית נתונים זו, ומאיזה סוג?</p>
@@ -275,7 +296,43 @@
         <li><button data-feedback="0.02 ו-0.03 נמוכות בהרבה מהסף 0.1. סימון כולן כאנומליות היה מייצר חיוביים שקריים.">כל השלוש</button></li>
       </ul>
     </div>
-    <p class="source-tag">מקור: <span dir="ltr">intro-kdd.pdf</span>, עמ׳ 27, 33–34; <span dir="ltr">lecture-03.pdf</span>, עמ׳ 39–41, 84–90; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 121–122, 152–162; <span dir="ltr">lecture-05.pdf</span>, עמ׳ 88–96; <span dir="ltr">lecture-06.pdf</span>, עמ׳ 6–9, 47–51, 54–62; <span dir="ltr">lecture-07.pdf</span>, עמ׳ 24–25, 41–42, 68</p>
+    <div class="quiz">
+      <p class="quiz-q">חוקרת משווה חלבון לעצמו בתרשים נקודות, ורואה חוץ מהאלכסון הראשי כמה קווים ארוכים המקבילים לו. מה זה אומר?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. קו מקביל לאלכסון הראשי פירושו שאותו קטע מופיע גם במקום אחר ברצף.">יש בחלבון קטעים שחוזרים על עצמם</button></li>
+        <li><button data-feedback="האלכסון הראשי תמיד מלא, אבל חזרות מוסיפות קווים נוספים.">התרשים שגוי, כי בהשוואה של רצף לעצמו יש רק אלכסון אחד</button></li>
+        <li><button data-feedback="רווחים לא יוצרים עותקים של קטע. קו מקביל מעיד על חזרה.">בחלבון יש הרבה רווחים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">אנטיביוטיקה פוגעת בריבוזום של חיידק. מה נפגע ישירות?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="את השעתוק מבצע רנ״א פולימראז, לא הריבוזום.">השעתוק: לא נוצר רנ״א מהדנ״א</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הריבוזום הוא המכונה של התרגום.">התרגום: מהרנ״א השליח לא נבנים חלבונים</button></li>
+        <li><button data-feedback="שכפול הוא מדנ״א לדנ״א, ואינו תפקיד הריבוזום.">השכפול: הדנ״א לא מוכפל</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לשני חלבונים ארוכים ושונים מאוד יש תחום קצר אחד משותף. איזה יישור זוגי ימצא אותו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="יישור גלובלי מיישר את כל האורך, והשונוּת של שאר הרצף מטביעה את התחום.">יישור גלובלי (<span dir="ltr">Needle</span>)</button></li>
+        <li><button data-feedback="זו שיטת אשכול, לא יישור זוגי.">אשכול <span dir="ltr">DIANA</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. יישור לוקלי מחפש את הקטע הדומה ביותר.">יישור לוקלי (<span dir="ltr">Water</span>)</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צריך ליישר 40 רצפים. למה לא מריצים תכנות דינמי מדויק על כולם יחד?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="יישור מרובה מוגדר לשלושה רצפים ויותר.">כי אפשר ליישר רק חלבונים זה מול זה</button></li>
+        <li><button data-feedback="להפך: הוא מבטיח אופטימליות, אבל יקר מדי.">כי תכנות דינמי לא נותן פתרון אופטימלי</button></li>
+        <li><button data-correct="true" data-feedback="נכון. כבר בשלושה רצפים המטריצה היא קובייה.">כל רצף מוסיף ממד למטריצה, וזה לא מעשי ליותר מכמה רצפים; משתמשים בשיטה פרוגרסיבית</button></li>
+      </ul>
+    </div>
+
+    <p class="source-tag">מקור: <span dir="ltr">intro-kdd.pdf</span>, עמ׳ 27, 33–34; <span dir="ltr">lecture-03.pdf</span>, עמ׳ 39–41, 84–90; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 121–122, 152–162; <span dir="ltr">lecture-05.pdf</span>, עמ׳ 88–96; <span dir="ltr">lecture-06.pdf</span>, עמ׳ 6–9, 47–51, 54–62; <span dir="ltr">lecture-07.pdf</span>, עמ׳ 24–25, 41–42, 68; <span dir="ltr">lecture-08.pdf</span>, עמ׳ 26–31, 50, 54–55, 87</p>
   </section>
 
 </main>

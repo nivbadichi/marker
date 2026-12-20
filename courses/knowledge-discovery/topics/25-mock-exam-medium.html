@@ -16,7 +16,7 @@
     <h2>1. לפני שמתחילים</h2>
     <p>
       זה מבחן תרגול שנכתב לאתר. הקורס לא פרסם מבחן לדוגמה ולא תבנית של מבחן, ולכן המבנה כאן הוא של האתר עצמו. בשקפים של המרצה יש שאלה אחת בסגנון מבחן, על <span dir="ltr">PageRank</span> עם שלושה דפים, והיא מוצגת עם הפתרון שלה בפרק <a href="11-complex-data.html">נתונים מורכבים</a>, בלוק 6.
-      השאלות בנויות רק מהפרקים שכבר הוצגו בהרצאות, מהפרק הראשון ועד הפרק האחרון באתר, "זיהוי אנומליות במודלים".
+      השאלות בנויות רק מהפרקים שכבר הוצגו בהרצאות, מהפרק הראשון ועד הפרק האחרון באתר, "יישור מרובה ואשכול היררכי".
       כשיתווספו הרצאות, גם מבחני התרגול יגדלו.
     </p>
     <p>
@@ -26,12 +26,12 @@
     <table>
       <thead><tr><th>חלק</th><th>מה עושים</th></tr></thead>
       <tbody>
-        <tr><td>חלק א׳: שאלות פתוחות</td><td>5 שאלות, בכל אחת 4 סעיפים. רוב הסעיפים מבקשים חישוב והסבר של התוצאה</td></tr>
-        <tr><td>חלק ב׳: בדקו את עצמכם</td><td>10 שאלות אמריקאיות, עם הסבר מיידי לכל תשובה</td></tr>
+        <tr><td>חלק א׳: שאלות פתוחות</td><td>6 שאלות, בכל אחת 4 סעיפים. רוב הסעיפים מבקשים חישוב והסבר של התוצאה</td></tr>
+        <tr><td>חלק ב׳: בדקו את עצמכם</td><td>14 שאלות אמריקאיות, עם הסבר מיידי לכל תשובה</td></tr>
       </tbody>
     </table>
     <p>
-      זמן מומלץ, הצעה של האתר: כשעה וחצי. כדאי לפתור עם דף, עט ומחשבון, בלי השקפים, ולכתוב את שלבי החישוב, כדי שיהיה ברור מאיפה הגיע כל מספר.
+      זמן מומלץ, הצעה של האתר: קצת פחות משעתיים. כדאי לפתור עם דף, עט ומחשבון, בלי השקפים, ולכתוב את שלבי החישוב, כדי שיהיה ברור מאיפה הגיע כל מספר.
     </p>
     <aside class="callout callout-key">
       <p>פתרו לבד ורק אז פתחו את הפתרון. כל סעיף בפתרון נגמר בקישור לפרק ולבלוק שמלמדים את הנושא, ובסוף כל פתרון כתובים המצגת והעמודים.</p>
@@ -39,7 +39,7 @@
     <aside class="callout callout-note">
       <p>הפתרונות נכתבו לאתר, מתוך העובדות שבשקפים. הם לא פתרונות של המרצה. ביחידה יש גם מבחן ברמה קלה (רעיון אחד בכל סעיף) ומבחן ברמה קשה (תרחישים שמחברים כמה פרקים). אם כאן היה קשה מדי, התחילו מהקל; אם היה קל, עברו לקשה.</p>
     </aside>
-    <p class="source-tag">מקור: המבנה של האתר; השאלות חדשות, מתוך <span dir="ltr">intro-kdd.pdf</span> ו-<span dir="ltr">lecture-02.pdf</span> עד <span dir="ltr">lecture-07.pdf</span></p>
+    <p class="source-tag">מקור: המבנה של האתר; השאלות חדשות, מתוך <span dir="ltr">intro-kdd.pdf</span> ו-<span dir="ltr">lecture-02.pdf</span> עד <span dir="ltr">lecture-08.pdf</span></p>
   </section>
 
   <section class="lesson-block">
@@ -228,7 +228,36 @@ r(D, Q) = 0.002161 + 0.001035 = 0.003196</code></pre>
   </section>
 
   <section class="lesson-block">
-    <h2>7. חלק ב׳: בדקו את עצמכם</h2>
+    <h2>7. חלק א׳, שאלה 6: יישור בתכנות דינמי ותרשימי נקודות</h2>
+    <ol>
+      <li>מלאו מטריצת יישור גלובלי ל-<span dir="ltr">GA</span> (בצד) מול <span dir="ltr">GCA</span> (למעלה), עם <span dir="ltr">match = 2</span>, <span dir="ltr">mismatch = −1</span>, <span dir="ltr">gap = −2</span>. מה הציון ומה היישור?</li>
+      <li>לאותו זוג ובאותו ניקוד, מה הציון הגבוה ביותר ביישור לוקלי, ובאילו תאים?</li>
+      <li>שני רצפי דנ״א זהים פרט לאות אחת בכל חמש אותיות. למה <span dir="ltr">dottup</span> עם מילה באורך 10 לא יסמן כלום, ומה אפשר לעשות ב-<span dir="ltr">dotmatcher</span>?</li>
+      <li>מה אומר המספר 62 בשם <span dir="ltr">BLOSUM62</span>, ובמה משפחת <span dir="ltr">BLOSUM</span> שונה ממשפחת <span dir="ltr">PAM</span> באופן שבו מטריצות נוספות נוצרות?</li>
+    </ol>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong></div>
+        <div class="reveal-step"><strong>סעיף 1:</strong> השורה והעמודה הראשונות הן רווחים:
+          <table>
+            <thead><tr><th></th><th>−</th><th>G</th><th>C</th><th>A</th></tr></thead>
+            <tbody>
+              <tr><td dir="ltr">−</td><td dir="ltr">0</td><td dir="ltr">−2</td><td dir="ltr">−4</td><td dir="ltr">−6</td></tr>
+              <tr><td dir="ltr">G</td><td dir="ltr">−2</td><td dir="ltr">2</td><td dir="ltr">0</td><td dir="ltr">−2</td></tr>
+              <tr><td dir="ltr">A</td><td dir="ltr">−4</td><td dir="ltr">0</td><td dir="ltr">1</td><td dir="ltr">2</td></tr>
+            </tbody>
+          </table>הציון <span dir="ltr">2</span>, והיישור <span dir="ltr">GCA</span> מעל <span dir="ltr">G-A</span>: <span dir="ltr">2 − 2 + 2 = 2</span>. לומדים בפרק <a href="34-dynamic-programming-alignment.html">תכנות דינמי</a>, בלוקים 3–4.</div>
+        <div class="reveal-step"><strong>סעיף 2:</strong> בלוקלי מאתחלים באפסים ואין ערכים שליליים. השורה של <span dir="ltr">G</span> היא <span dir="ltr">2, 0, 0</span> והשורה של <span dir="ltr">A</span> היא <span dir="ltr">0, 1, 2</span>. הציון <span dir="ltr">2</span>, בשני תאים: <span dir="ltr">G/G</span> ו-<span dir="ltr">A/A</span>. לומדים בפרק <a href="34-dynamic-programming-alignment.html">תכנות דינמי</a>, בלוק 5.</div>
+        <div class="reveal-step"><strong>סעיף 3:</strong> <span dir="ltr">dottup</span> דורשת זהות מלאה של כל המילה, ובכל חלון של 10 אותיות יש שתי אותיות שונות. ב-<span dir="ltr">dotmatcher</span> קובעים סף: נקודה מסומנת כשסכום הציונים בחלון עובר אותו, ולכן סף שמרשה שתי אי-התאמות יחשוף את האלכסון. לומדים בפרק <a href="33-sequence-alignment-dotplot.html">יישור ותרשימי נקודות</a>, בלוק 5.</div>
+        <div class="reveal-step"><strong>סעיף 4:</strong> <span dir="ltr">BLOSUM62</span> מחושבת מבלוקים שמורים, כשרצפים עם זהות של 62% לפחות מאוחדים. כל מטריצות <span dir="ltr">BLOSUM</span> מבוססות על יישורים שנצפו, ואילו ב-<span dir="ltr">PAM</span> המטריצות האחרות מוסקות מ-<span dir="ltr">PAM1</span>. לומדים בפרק <a href="34-dynamic-programming-alignment.html">תכנות דינמי</a>, בלוק 6.</div>
+        <p class="source-tag">מקור: <span dir="ltr">lecture-08.pdf</span>, עמ׳ 46–48, 61–78</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. חלק ב׳: בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">צוות KDD עובד לפי מפל מים: שלב אחרי שלב, ותוצאה רק בסוף. אחרי שנה מתברר שהנתונים שנבחרו בהתחלה לא מתאימים לשאלה. מה <span class="term" data-term="agilekdd">AgileKDD</span> היה משנה?</p>
@@ -325,7 +354,43 @@ r(D, Q) = 0.002161 + 0.001035 = 0.003196</code></pre>
         <li><button data-feedback="X קרובה לאשכול הצפוף, ולכן ב-DBSCAN עם eps שמתאים לאשכול הדליל היא תיכנס לשכונה של נקודות ליבה ולא תסומן כרעש.">‏DBSCAN עם eps שמתאים לאשכול הדליל</button></li>
       </ul>
     </div>
-    <p class="source-tag">מקור: <span dir="ltr">intro-kdd.pdf</span>, עמ׳ 22–25, 67–69; <span dir="ltr">lecture-02.pdf</span>, עמ׳ 49–51; <span dir="ltr">lecture-03.pdf</span>, עמ׳ 22–23; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 23–28, 44–45; <span dir="ltr">lecture-06.pdf</span>, עמ׳ 107, 114; <span dir="ltr">lecture-07.pdf</span>, עמ׳ 12–13, 16</p>
+    <div class="quiz">
+      <p class="quiz-q">מריצים יישור גלובלי, ומשנים את קנס הרווח מ-<span dir="ltr">−2</span> ל-<span dir="ltr">−10</span>. מה צפוי?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="קנס גדול יותר מרתיע מרווחים, לא מעודד אותם.">יהיו יותר רווחים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. רווח נעשה יקר לעומת אי-התאמה.">ביישור האופטימלי יהיו פחות רווחים, גם במחיר של יותר אי-התאמות</button></li>
+        <li><button data-feedback="כל תא בוחר מקסימום לפי הניקוד, ולכן המסלול תלוי בו.">היישור לא ישתנה, כי הניקוד לא משפיע על המסלול</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ביישור לוקלי תא יוצא <span dir="ltr">−3</span> משלוש האפשרויות. מה נכתב בו, ולמה זה מועיל?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ביישור לוקלי אין ערכים שליליים."><span dir="ltr">−3</span>, כמו ביישור גלובלי</button></li>
+        <li><button data-feedback="לא הופכים סימן; לוקחים את המקסימום עם 0.">3, הערך המוחלט</button></li>
+        <li><button data-correct="true" data-feedback="נכון. האפס הוא אפשרות רביעית.">0, כך שיישור חדש יכול להתחיל מהתא הזה בלי לסחוב את הקנסות שלפניו</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בחלון באורך 8 קובעים ב-<span dir="ltr">dotmatcher</span> (בדנ״א, לפי זהויות) סף ששווה לציון של 8 זהויות. מה מתקבל?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="בלי סינון כל התאמה בודדת מסומנת; כאן נדרשות שמונה.">תרשים זהה לזה שבלי סינון</button></li>
+        <li><button data-feedback="זה היה סף נמוך, לא מלא.">נקודה בכל מקום שבו יש לפחות זהות אחת</button></li>
+        <li><button data-correct="true" data-feedback="נכון. סף מלא מבטל את הסלחנות.">נקודה רק כשכל החלון זהה, כמו הדרישה של <span dir="ltr">dottup</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">אחרי מיזוג <span dir="ltr">a</span> ו-<span dir="ltr">b</span>, באיזה קישור המרחק מהאשכול החדש לעצם <span dir="ltr">x</span> לעולם לא גדול מהמרחק בקישור המלא?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. המינימום של שני המרחקים לא גדול מהמקסימום.">בקישור יחיד</button></li>
+        <li><button data-feedback="הקישור המלא לוקח את המקסימום.">אף פעם, הקישור המלא תמיד קטן יותר</button></li>
+        <li><button data-feedback="בקישור יחיד ומלא הגודל לא נכנס לנוסחה.">זה תלוי רק בגודל האשכול</button></li>
+      </ul>
+    </div>
+
+    <p class="source-tag">מקור: <span dir="ltr">intro-kdd.pdf</span>, עמ׳ 22–25, 67–69; <span dir="ltr">lecture-02.pdf</span>, עמ׳ 49–51; <span dir="ltr">lecture-03.pdf</span>, עמ׳ 22–23; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 23–28, 44–45; <span dir="ltr">lecture-06.pdf</span>, עמ׳ 107, 114; <span dir="ltr">lecture-07.pdf</span>, עמ׳ 12–13, 16; <span dir="ltr">lecture-08.pdf</span>, עמ׳ 48, 61–73, 97</p>
   </section>
 
 </main>

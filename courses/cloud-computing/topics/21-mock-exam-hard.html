@@ -16,7 +16,7 @@
     <h2>1. לפני שמתחילים</h2>
     <p>
       זה מבחן תרגול שנכתב לאתר, ברמה קשה. המבנה הוא של האתר בלבד: הקורס עוד לא פרסם מבחן לדוגמה, ולפי הסילבוס מבחן דוגמה יוצג בכיתה במפגש האחרון.
-      השאלות בנויות מפרקים 1–13, הרצאות 1–6.
+      השאלות בנויות מפרקים 1–13 ו-22, הרצאות 1–6 והחלק על Linux בהרצאה 7.
     </p>
     <p>
       ברמה הזו השאלות פתוחות יותר: מקבלים תוכנית של מישהו אחר ומוצאים בה טעויות, מתכננים מאפס תחת מגבלות, או מסבירים למה פתרון שנראה סביר לא יעבוד.
@@ -25,8 +25,8 @@
     <table>
       <thead><tr><th>חלק</th><th>מה עושים</th><th>זמן מומלץ</th></tr></thead>
       <tbody>
-        <tr><td>חלק א׳: שאלות פתוחות</td><td>4 שאלות, בכל אחת 4 סעיפים. עונים על כולן</td><td>60 דקות</td></tr>
-        <tr><td>חלק ב׳: בדקו את עצמכם</td><td>8 שאלות אמריקאיות, עם הסבר מיד אחרי הבחירה</td><td>15 דקות</td></tr>
+        <tr><td>חלק א׳: שאלות פתוחות</td><td>5 שאלות, בכל אחת 4 סעיפים. עונים על כולן</td><td>70 דקות</td></tr>
+        <tr><td>חלק ב׳: בדקו את עצמכם</td><td>11 שאלות אמריקאיות, עם הסבר מיד אחרי הבחירה</td><td>20 דקות</td></tr>
       </tbody>
     </table>
     <p>הזמן הוא הצעה של האתר, לא זמן הבחינה של הקורס.</p>
@@ -36,7 +36,7 @@
     <aside class="callout callout-note">
       <p>הפתרונות נכתבו לאתר, רק מתוך העובדות שבשקפים. הם לא פתרונות של המרצה.</p>
     </aside>
-    <p class="source-tag">מקור: שאלות חדשות, מתוך פרקים 1–13 והשקפים שלהם (<span dir="ltr">cloud-computing-2027-L1</span>, <span dir="ltr">L2</span>, <span dir="ltr">L3</span>, <span dir="ltr">L4-L5-L6</span>); סילבוס, עמ׳ 6</p>
+    <p class="source-tag">מקור: שאלות חדשות, מתוך פרקים 1–13 ו-22 והשקפים שלהם (<span dir="ltr">cloud-computing-2027-L1</span>, <span dir="ltr">L2</span>, <span dir="ltr">L3</span>, <span dir="ltr">L4-L5-L6</span>, <span dir="ltr">L7</span>); סילבוס, עמ׳ 6</p>
   </section>
 
   <section class="lesson-block">
@@ -135,7 +135,28 @@
   </section>
 
   <section class="lesson-block">
-    <h2>6. חלק ב׳: בדקו את עצמכם</h2>
+    <h2>6. חלק א׳, שאלה 5: הרשאות וסקריפטים בשרת</h2>
+    <ol>
+      <li>הקובץ <span dir="ltr">deploy.sh</span> מוגדר <span dir="ltr">-rw-rw-r--</span>. רוצים שהבעלים יקראו, יערכו ויריצו, שהקבוצה תקרא ותריץ, ושלאחרים לא תהיה גישה. מה הפקודה, ומה תהיה השורה?</li>
+      <li>מריצים <span dir="ltr"><code>for fn in app.{1..3}; do mv $fn `echo $fn | cut -d"." -f2`.bak; done</code></span> על <span dir="ltr">app.1 app.2 app.3</span>. מה שמות הקבצים אחר כך, והאם <span dir="ltr">rm *.{1..3}</span> ימחק אותם?</li>
+      <li>מישהו הריץ <span dir="ltr">chmod 775</span> על קובץ סודות כדי "לפתור בעיית הרשאות". מה זה פתח לאחרים?</li>
+      <li>חברי קבוצה צריכים להיכנס לתיקייה ולראות מה יש בה, אבל לא להוסיף או למחוק. איזו ספרה מתאימה לקבוצה?</li>
+    </ol>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong></div>
+        <div class="reveal-step"><strong>סעיף 1:</strong> <span dir="ltr">chmod 750 deploy.sh</span>, והשורה <span dir="ltr">-rwxr-x---</span>. לומדים בפרק <a href="22-linux-permissions-and-scripting.html">הרשאות וסקריפטים</a>, בלוק 4.</div>
+        <div class="reveal-step"><strong>סעיף 2:</strong> <span dir="ltr">1.bak 2.bak 3.bak</span>. הם לא ייתפסו: <span dir="ltr">*.{1..3}</span> דורש שם שמסתיים בנקודה ובספרה, והשמות מסתיימים ב-<span dir="ltr">.bak</span>. לומדים בפרק <a href="22-linux-permissions-and-scripting.html">הרשאות וסקריפטים</a>, בלוקים 6–7.</div>
+        <div class="reveal-step"><strong>סעיף 3:</strong> <span dir="ltr">5 = r-x</span>: כל אחד יכול לקרוא את הסודות (וגם להריץ). לומדים בפרק <a href="22-linux-permissions-and-scripting.html">הרשאות וסקריפטים</a>, בלוק 4.</div>
+        <div class="reveal-step"><strong>סעיף 4:</strong> <span dir="ltr">r-x</span>, כלומר <span dir="ltr">5</span>: קריאה לרשימה, <span dir="ltr">x</span> לכניסה, ובלי <span dir="ltr">w</span>. לומדים בפרק <a href="22-linux-permissions-and-scripting.html">הרשאות וסקריפטים</a>, בלוק 2.</div>
+        <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L7</span>, שקפים 6–20</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. חלק ב׳: בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">שרת ה-<span dir="ltr">TLD</span> של ‎.com לא עונה. משתמש מקליד amazon.com. לפי תשעת השלבים, מה יקרה?</p>
@@ -208,6 +229,35 @@
         <li><button data-feedback="ביצועים בפרצים הם המשפחה T.">עומס שקט עם קפיצות קצרות</button></li>
       </ul>
     </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לקבוצה יש <span dir="ltr">w</span> ו-<span dir="ltr">x</span> על תיקייה, ואין לה <span dir="ltr">w</span> על קובץ שבתוכה. לפי ההגדרה בשקף, האם חברי הקבוצה יכולים להסיר את הקובץ מהתיקייה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="w על קובץ שולט בעריכה, לא בהסרה מהתיקייה.">לא: בלי <span dir="ltr">w</span> על הקובץ אי אפשר לגעת בו</button></li>
+        <li><button data-correct="true" data-feedback="נכון. w על קובץ הוא עריכת התוכן.">כן: הוספה והסרה של פריטים הן הרשאת <span dir="ltr">w</span> על התיקייה</button></li>
+        <li><button data-feedback="x על קובץ הוא הרצה.">רק אם יש להם גם <span dir="ltr">x</span> על הקובץ</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">אילו ספרות מתארות את <span dir="ltr">-r-x-wx--x</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="-wx הוא 2+1 = 3."><span dir="ltr">521</span></button></li>
+        <li><button data-feedback="הסדר הוא משתמש, קבוצה, אחרים."><span dir="ltr">135</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. r-x = 4+1, -wx = 2+1, --x = 1."><span dir="ltr">531</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה תעשה <span dir="ltr">touch srv.{1..2} db.{1..3}</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="כל זוג סוגריים נפתח לכמה שמות לפני שהפקודה רצה, ולכן נוצרים יותר משני קבצים.">תיצור שני קבצים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. srv.1 ו-srv.2, ועוד db.1, db.2 ו-db.3.">תיצור חמישה קבצים</button></li>
+        <li><button data-feedback="הסוגריים נפתחים לרשימה לפני הפקודה, ולא נשארים כחלק מהשם.">תיצור קובץ אחד בשם <span dir="ltr">srv.{1..2}</span></button></li>
+      </ul>
+    </div>
+
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L7</span>, שקפים 6–20</p>
   </section>
 
 </main>

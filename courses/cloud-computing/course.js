@@ -98,14 +98,14 @@ window.COURSE = {
       title: 'מבחני תרגול',
       modules: [
         { id: '19-mock-exam-easy', title: 'מבחן תרגול: רמה קלה', short: 'מבחן תרגול: קל',
-          desc: 'מבחן תרגול שנכתב לאתר מתוך פרקים 1–13: רעיון אחד על מקרה קטן בכל סעיף, עם פתרונות מאחורי כפתור', minutes: 45,
-          sources: ['cloud-computing-2027-L1', 'cloud-computing-2027-L2.pdf', 'cloud-computing-2027-L3.pdf', 'cloud-computing-2027-L4-L5-L6.pdf'] },
+          desc: 'מבחן תרגול שנכתב לאתר מתוך פרקים 1–13 ו-22: רעיון אחד על מקרה קטן בכל סעיף, עם פתרונות מאחורי כפתור', minutes: 55,
+          sources: ['cloud-computing-2027-L1', 'cloud-computing-2027-L2.pdf', 'cloud-computing-2027-L3.pdf', 'cloud-computing-2027-L4-L5-L6.pdf', 'cloud-computing-2027-L7'] },
         { id: '20-mock-exam-medium', title: 'מבחן תרגול: רמה בינונית', short: 'מבחן תרגול: בינוני',
-          desc: 'מבחן תרגול שנכתב לאתר מתוך פרקים 1–13: חישובים ותכנון בכמה צעדים, עם פתרונות מאחורי כפתור', minutes: 60,
-          sources: ['cloud-computing-2027-L1', 'cloud-computing-2027-L2.pdf', 'cloud-computing-2027-L3.pdf', 'cloud-computing-2027-L4-L5-L6.pdf'] },
+          desc: 'מבחן תרגול שנכתב לאתר מתוך פרקים 1–13 ו-22: חישובים ותכנון בכמה צעדים, עם פתרונות מאחורי כפתור', minutes: 75,
+          sources: ['cloud-computing-2027-L1', 'cloud-computing-2027-L2.pdf', 'cloud-computing-2027-L3.pdf', 'cloud-computing-2027-L4-L5-L6.pdf', 'cloud-computing-2027-L7'] },
         { id: '21-mock-exam-hard', title: 'מבחן תרגול: רמה קשה', short: 'מבחן תרגול: קשה',
-          desc: 'מבחן תרגול שנכתב לאתר מתוך פרקים 1–13: תרחישים שעוברים דרך כמה פרקים, עם פתרונות מאחורי כפתור', minutes: 75,
-          sources: ['cloud-computing-2027-L1', 'cloud-computing-2027-L2.pdf', 'cloud-computing-2027-L3.pdf', 'cloud-computing-2027-L4-L5-L6.pdf'] }
+          desc: 'מבחן תרגול שנכתב לאתר מתוך פרקים 1–13 ו-22: תרחישים שעוברים דרך כמה פרקים, עם פתרונות מאחורי כפתור', minutes: 90,
+          sources: ['cloud-computing-2027-L1', 'cloud-computing-2027-L2.pdf', 'cloud-computing-2027-L3.pdf', 'cloud-computing-2027-L4-L5-L6.pdf', 'cloud-computing-2027-L7'] }
       ]
     },
     {

@@ -16,7 +16,7 @@
     <h2>1. לפני שמתחילים</h2>
     <p>
       זה מבחן תרגול שנכתב לאתר, ברמה בינונית. כמו במבחן הקל, המבנה הוא של האתר בלבד: הקורס עוד לא פרסם מבחן לדוגמה, ולפי הסילבוס מבחן דוגמה יוצג בכיתה במפגש האחרון.
-      השאלות בנויות מפרקים 1–13, הרצאות 1–6.
+      השאלות בנויות מפרקים 1–13 ו-22, הרצאות 1–6 והחלק על Linux בהרצאה 7.
     </p>
     <p>
       ברמה הזו כל שאלה מחברת שני רעיונות או יותר: למשל, להפוך דרישה של לקוח לאתגר ואז לרכיב רשת, או לחשב גודל של רשת משנה ואז לבדוק אם היא נכנסת בתוכנית.
@@ -25,8 +25,8 @@
     <table>
       <thead><tr><th>חלק</th><th>מה עושים</th><th>זמן מומלץ</th></tr></thead>
       <tbody>
-        <tr><td>חלק א׳: שאלות פתוחות</td><td>4 שאלות, בכל אחת 3–4 סעיפים. עונים על כולן</td><td>45 דקות</td></tr>
-        <tr><td>חלק ב׳: בדקו את עצמכם</td><td>8 שאלות אמריקאיות, עם הסבר מיד אחרי הבחירה</td><td>15 דקות</td></tr>
+        <tr><td>חלק א׳: שאלות פתוחות</td><td>5 שאלות, בכל אחת 3–4 סעיפים. עונים על כולן</td><td>55 דקות</td></tr>
+        <tr><td>חלק ב׳: בדקו את עצמכם</td><td>11 שאלות אמריקאיות, עם הסבר מיד אחרי הבחירה</td><td>20 דקות</td></tr>
       </tbody>
     </table>
     <p>הזמן הוא הצעה של האתר, לא זמן הבחינה של הקורס.</p>
@@ -36,7 +36,7 @@
     <aside class="callout callout-note">
       <p>הפתרונות נכתבו לאתר, רק מתוך העובדות שבשקפים. הם לא פתרונות של המרצה.</p>
     </aside>
-    <p class="source-tag">מקור: שאלות חדשות, מתוך פרקים 1–13 והשקפים שלהם (<span dir="ltr">cloud-computing-2027-L1</span>, <span dir="ltr">L2</span>, <span dir="ltr">L3</span>, <span dir="ltr">L4-L5-L6</span>); סילבוס, עמ׳ 6</p>
+    <p class="source-tag">מקור: שאלות חדשות, מתוך פרקים 1–13 ו-22 והשקפים שלהם (<span dir="ltr">cloud-computing-2027-L1</span>, <span dir="ltr">L2</span>, <span dir="ltr">L3</span>, <span dir="ltr">L4-L5-L6</span>, <span dir="ltr">L7</span>); סילבוס, עמ׳ 6</p>
   </section>
 
   <section class="lesson-block">
@@ -126,7 +126,28 @@
   </section>
 
   <section class="lesson-block">
-    <h2>6. חלק ב׳: בדקו את עצמכם</h2>
+    <h2>6. חלק א׳, שאלה 5: הרשאות, לולאה ומחיקה</h2>
+    <ol>
+      <li>כתבו את <span dir="ltr">-rwxr-x--x</span> בשלוש ספרות.</li>
+      <li>בתיקייה יש <span dir="ltr">log.1 log.2 log.3</span>. מה יש בה אחרי <span dir="ltr"><code>for fn in log.{1..3}; do mv $fn old.`echo $fn | cut -d"." -f2`; done</code></span>?</li>
+      <li>בתיקייה יש <span dir="ltr">old.1 old.2 old.3 data.2 notes.txt</span>. מה יישאר אחרי <span dir="ltr">rm *.{1..2}</span>?</li>
+      <li>תיקייה מוגדרת <span dir="ltr">drwxr-xr--</span>. מה יכולים לעשות בה ה"אחרים", ומה ההבדל ביניהם לבין הקבוצה?</li>
+    </ol>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong></div>
+        <div class="reveal-step"><strong>סעיף 1:</strong> <span dir="ltr">rwx = 7</span>, <span dir="ltr">r-x = 5</span>, <span dir="ltr">--x = 1</span>: <span dir="ltr">751</span>. לומדים בפרק <a href="22-linux-permissions-and-scripting.html">הרשאות וסקריפטים</a>, בלוק 4.</div>
+        <div class="reveal-step"><strong>סעיף 2:</strong> <span dir="ltr">old.1 old.2 old.3</span>: בכל סיבוב <span dir="ltr">cut</span> מחזיר את המספר שאחרי הנקודה. לומדים בפרק <a href="22-linux-permissions-and-scripting.html">הרשאות וסקריפטים</a>, בלוק 6.</div>
+        <div class="reveal-step"><strong>סעיף 3:</strong> הסוגריים נפתחים ל-<span dir="ltr">*.1 *.2</span>, ולכן נמחקים <span dir="ltr">old.1 old.2 data.2</span>. נשארים <span dir="ltr">old.3 notes.txt</span>. לומדים בפרק <a href="22-linux-permissions-and-scripting.html">הרשאות וסקריפטים</a>, בלוק 7.</div>
+        <div class="reveal-step"><strong>סעיף 4:</strong> האחרים (<span dir="ltr">r--</span>) רואים את רשימת הפריטים ולא יכולים להיכנס. לקבוצה (<span dir="ltr">r-x</span>) יש גם כניסה. לשניהם אין <span dir="ltr">w</span>, ולכן לא מוסיפים ולא מסירים. לומדים בפרק <a href="22-linux-permissions-and-scripting.html">הרשאות וסקריפטים</a>, בלוק 2.</div>
+        <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L7</span>, שקפים 6–20</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. חלק ב׳: בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">ספק ענן אומר: "אצלנו אין שרתים". לפי השקף על <span dir="ltr">Serverless</span>, מה הטעות במשפט?</p>
@@ -199,6 +220,35 @@
         <li><button data-feedback="אובדן של הזמנות הוא בדיוק מה שהשקף אוסר: Zero Data Loss.">מותר לאבד מעט הזמנות, אם אין השבתה</button></li>
       </ul>
     </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צריך שהבעלים יקראו ויכתבו, הקבוצה תקרא, ולאחרים לא יהיה כלום. מה מריצים?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. 6 = rw-, 4 = r--, 0."><span dir="ltr">chmod 640</span></button></li>
+        <li><button data-feedback="זה נותן לבעלים קריאה בלבד ולקבוצה קריאה וכתיבה: הספרות בסדר u, g, o."><span dir="ltr">chmod 460</span></button></li>
+        <li><button data-feedback="2 הוא כתיבה בלבד, לא קריאה."><span dir="ltr">chmod 620</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">סקריפט מוגדר <span dir="ltr">-rw-r--r--</span>, והבעלים מנסים להריץ אותו ישירות. מה חסר?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="כבר יש, והיא לעריכה.">הרשאת <span dir="ltr">w</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. הרצה של קובץ דורשת x.">הרשאת <span dir="ltr">x</span> למשתמש</button></li>
+        <li><button data-feedback="הם כבר הבעלים.">בעלות, ולכן צריך <span dir="ltr">chown</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">למה מסוכן להריץ <span dir="ltr">rm *.{1..4}</span> בתיקייה שלא בדקתם?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="רק שמות שמתאימים לתבנית.">היא מוחקת את כל הקבצים בתיקייה</button></li>
+        <li><button data-feedback="הסוגריים נפתחים לפני שהפקודה רצה.">היא מוחקת רק קבצים בשם <span dir="ltr">{1..4}</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. גם קבצים שלא התכוונתם אליהם.">התבנית תופסת כל שם שמסתיים בנקודה ובאחת הספרות, ו-<span dir="ltr">rm</span> מוחקת בלי לשאול</button></li>
+      </ul>
+    </div>
+
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L7</span>, שקפים 6–20</p>
   </section>
 
 </main>
