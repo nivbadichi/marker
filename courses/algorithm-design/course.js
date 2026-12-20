@@ -136,14 +136,14 @@ window.COURSE = {
       title: 'מבחני תרגול',
       modules: [
         { id: '19-mock-exam-easy', title: 'מבחן תרגול: רמה קלה', short: 'מבחן תרגול: קל',
-          desc: 'מבחן תרגול שנכתב לאתר: הפעלה של רעיון אחד מפרק על מקרה קטן וחדש, עם פתרונות מאחורי כפתור', minutes: 70,
-          sources: ['approximation-algorithms.pdf', 'lp-approximation.pdf', 'finding-similar-items-1.pdf', 'finding-similar-items-2.pdf'] },
+          desc: 'מבחן תרגול שנכתב לאתר: הפעלה של רעיון אחד מפרק על מקרה קטן וחדש, עם פתרונות מאחורי כפתור', minutes: 135,
+          sources: ['approximation-algorithms.pdf', 'lp-approximation.pdf', 'finding-similar-items-1.pdf', 'finding-similar-items-2.pdf', 'clustering.pdf', 'advertising-web.pdf', 'recommender-systems.pdf', 'large-scale-ml.pdf', 'svm.pdf'] },
         { id: '20-mock-exam-medium', title: 'מבחן תרגול: רמה בינונית', short: 'מבחן תרגול: בינוני',
-          desc: 'מבחן תרגול שנכתב לאתר: להסביר, להשוות ולהריץ דוגמאות קטנות עד הסוף, עם פתרונות מאחורי כפתור', minutes: 105,
-          sources: ['approximation-algorithms.pdf', 'lp-approximation.pdf', 'finding-similar-items-1.pdf', 'finding-similar-items-2.pdf'] },
+          desc: 'מבחן תרגול שנכתב לאתר: להסביר, להשוות ולהריץ דוגמאות קטנות עד הסוף, עם פתרונות מאחורי כפתור', minutes: 210,
+          sources: ['approximation-algorithms.pdf', 'lp-approximation.pdf', 'finding-similar-items-1.pdf', 'finding-similar-items-2.pdf', 'clustering.pdf', 'advertising-web.pdf', 'recommender-systems.pdf', 'large-scale-ml.pdf', 'svm.pdf'] },
         { id: '21-mock-exam-hard', title: 'מבחן תרגול: רמה קשה', short: 'מבחן תרגול: קשה',
-          desc: 'מבחן תרגול שנכתב לאתר: תרחישים שמחברים כמה פרקים וחישובים במספרים חדשים, עם פתרונות מאחורי כפתור', minutes: 135,
-          sources: ['approximation-algorithms.pdf', 'lp-approximation.pdf', 'finding-similar-items-1.pdf', 'finding-similar-items-2.pdf'] }
+          desc: 'מבחן תרגול שנכתב לאתר: תרחישים שמחברים כמה פרקים וחישובים במספרים חדשים, עם פתרונות מאחורי כפתור', minutes: 270,
+          sources: ['approximation-algorithms.pdf', 'lp-approximation.pdf', 'finding-similar-items-1.pdf', 'finding-similar-items-2.pdf', 'clustering.pdf', 'advertising-web.pdf', 'recommender-systems.pdf', 'large-scale-ml.pdf', 'svm.pdf'] }
       ]
     }
   ],

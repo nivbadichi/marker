@@ -20,7 +20,7 @@
     </p>
     <aside class="callout callout-warn">
       <p>הקורס לא פרסם מבחן לדוגמה ולא פרסם את מבנה הבחינה. לכן המבנה כאן הוא של האתר בלבד, ולא מבנה הבחינה האמיתית: אין כאן ניקוד, ואין "בחרו 3 מתוך 4".
-        השאלות בנויות רק מהפרקים שנלמדו עד עכשיו, עד הפרק האחרון, <a href="18-lsh-cosine-euclidean.html">LSH למדדי מרחק אחרים: קוסינוס ואוקלידי</a>. כשיתווספו הרצאות, יתווספו גם שאלות.</p>
+        השאלות בנויות רק מהפרקים שנלמדו עד עכשיו, עד הפרק האחרון, <a href="41-svm-training.html">אימון <span dir="ltr">SVM</span></a>. כשיתווספו הרצאות, יתווספו גם שאלות.</p>
     </aside>
     <table>
       <thead><tr><th>חלק</th><th>מה עושים</th><th>מאילו פרקים</th></tr></thead>
@@ -29,11 +29,15 @@
         <tr><td>חלק א׳, שאלה 2</td><td>4 סעיפים: הרצה מלאה וחישוב</td><td>כיסוי קבוצות החמדן, סכום תת-קבוצה</td></tr>
         <tr><td>חלק א׳, שאלה 3</td><td>4 סעיפים: הרצה מלאה וחישוב</td><td>דואליות, תנאי המשלימות, התאמת הדואלי, פרימל-דואל</td></tr>
         <tr><td>חלק א׳, שאלה 4</td><td>4 סעיפים: חישוב והשוואה</td><td>Minhash בפועל, רצועות, הגברה, קוסינוס</td></tr>
-        <tr><td>חלק ב׳: בדקו את עצמכם</td><td>8 שאלות אמריקאיות עם הסבר מיידי</td><td>מכל היחידות</td></tr>
+        <tr><td>חלק א׳, שאלה 5</td><td>4 סעיפים</td><td>אשכולות: היררכי, <span dir="ltr">K-means</span>, <span dir="ltr">BFR</span></td></tr>
+        <tr><td>חלק א׳, שאלה 6</td><td>4 סעיפים</td><td>פרסום ברשת: החמדן לשידוך, <span dir="ltr">BALANCE</span>, <span dir="ltr">ψ</span>, מימוש</td></tr>
+        <tr><td>חלק א׳, שאלה 7</td><td>4 סעיפים</td><td>מערכות המלצה: בסיס, מדדי דמיון, <span dir="ltr">UV</span>, שיטות</td></tr>
+        <tr><td>חלק א׳, שאלה 8</td><td>4 סעיפים</td><td>רגרסיית גרעין, עץ החלטה, פרספטרון, <span dir="ltr">SVM</span></td></tr>
+        <tr><td>חלק ב׳: בדקו את עצמכם</td><td>12 שאלות אמריקאיות עם הסבר מיידי</td><td>מכל היחידות</td></tr>
       </tbody>
     </table>
     <p>
-      זמן מומלץ, הצעה של האתר בלבד: כשעה וחצי לחלק א׳ וכרבע שעה לחלק ב׳. מחשבון עוזר בכמה סעיפים.
+      זמן מומלץ, הצעה של האתר בלבד: כשלוש שעות לחלק א׳ וכחצי שעה לחלק ב׳. אפשר לפתור בשתי ישיבות: שאלות 1–4, ואחר כך שאלות 5–8. מחשבון עוזר בכמה סעיפים.
     </p>
     <aside class="callout callout-key">
       <p>פתרו לבד, על דף, ורק אז פתחו את הפתרון. בסוף כל סעיף בפתרון יש קישור לפרק ולבלוק שמלמדים את הנושא, ובסוף כל שאלה מופיעים העמודים בשקפים.</p>
@@ -174,7 +178,91 @@ t = 0.3         ≈0.010      ≈0.040</code></pre>
   </section>
 
   <section class="lesson-block">
-    <h2>6. חלק ב׳: בדקו את עצמכם</h2>
+    <h2>6. חלק א׳, שאלה 5: אשכולות</h2>
+    <ol>
+      <li>שלושה אשכולות: <span dir="ltr">A = {(0,0), (8,0)}</span>, <span dir="ltr">B = {(10,0)}</span>, <span dir="ltr">C = {(4,4)}</span>. איזה זוג ימוזג לפי מרחק בין מרכזי כובד, ואיזה לפי המרחק המינימלי בין נקודות? הסבירו מה גורם להבדל.</li>
+      <li>המרחק הממוצע למרכז כובד עבור <span dir="ltr">k = 1, …, 6</span> יצא <span dir="ltr">40, 22, 9, 8, 7.5, 7.2</span>. איזה <span dir="ltr">k</span> תבחרו, ולמה לא את זה שנותן את המרחק הקטן ביותר?</li>
+      <li>ב-<span dir="ltr">BFR</span> שני אשכולות: הראשון עם מרכז <span dir="ltr">(0,0)</span> ו-<span dir="ltr">σ = (4, 1)</span>, השני עם מרכז <span dir="ltr">(10,0)</span> ו-<span dir="ltr">σ = (1, 1)</span>. לאיזה מרכז הנקודה <span dir="ltr">(6,0)</span> קרובה יותר במרחק אוקלידי, ולאיזה במרחק <span class="term" data-term="mahalanobis-distance">מהלנוביס</span>? האם היא תיכנס ל-<span dir="ltr">DS</span> עם סף <span dir="ltr">2√2</span>?</li>
+      <li>על ישר, שתי קבוצות ב-<span dir="ltr">CS</span>: <span dir="ltr">N = 2, SUM = 4, SUMSQ = 10</span> ו-<span dir="ltr">N = 2, SUM = 12, SUMSQ = 74</span>. ממזגים אם השונות המאוחדת קטנה מ-4. למזג?</li>
+    </ol>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong></div>
+        <div class="reveal-step"><strong>סעיף 1:</strong> מרכזי כובד: <span dir="ltr">A</span> ב-<span dir="ltr">(4,0)</span>. המרחקים: <span dir="ltr">A–B</span> הוא 6, <span dir="ltr">A–C</span> הוא 4, <span dir="ltr">B–C</span> הוא <span dir="ltr">√52 ≈ 7.21</span>; ממזגים את <span dir="ltr">A</span> עם <span dir="ltr">C</span>. מרחק מינימלי: <span dir="ltr">A–B</span> הוא 2 (מהנקודה <span dir="ltr">(8,0)</span>), <span dir="ltr">A–C</span> הוא <span dir="ltr">√32 ≈ 5.66</span>; ממזגים את <span dir="ltr">A</span> עם <span dir="ltr">B</span>. ל-<span dir="ltr">A</span> יש נקודה ממש ליד <span dir="ltr">B</span>, אבל המרכז שלו רחוק ממנה. לומדים בפרק <a href="23-hierarchical.html">אשכול היררכי</a>, בלוק 5.</div>
+        <div class="reveal-step"><strong>סעיף 2:</strong> הירידה חדה עד <span dir="ltr">k = 3</span> (מ-40 ל-9) ואחר כך כמעט נעצרת: זה המרפק, ו-<span dir="ltr">k = 3</span>. המרחק ממשיך לקטון כשמוסיפים אשכולות, עד 0 כשכל נקודה לבדה, ולכן "הקטן ביותר" תמיד יבחר הרבה מדי אשכולות. לומדים בפרק <a href="24-k-means.html">אלגוריתם <span dir="ltr">K-means</span></a>, בלוק 4.</div>
+        <div class="reveal-step"><strong>סעיף 3:</strong> אוקלידי: 6 לראשון, 4 לשני, ולכן השני. מהלנוביס: לראשון <span dir="ltr">6/4 = 1.5</span>, לשני <span dir="ltr">4/1 = 4</span>, ולכן הראשון. <span dir="ltr">1.5 &lt; 2√2 ≈ 2.83</span>, והנקודה נכנסת ל-<span dir="ltr">DS</span> של האשכול הראשון. הוא מתוח לאורך הציר הראשון, ולכן 6 יחידות בכיוון הזה אינן חריגות בשבילו. לומדים בפרק <a href="25-bfr.html">אלגוריתם <span dir="ltr">BFR</span></a>, בלוק 6.</div>
+        <div class="reveal-step"><strong>סעיף 4:</strong> מחברים: <span dir="ltr">N = 4, SUM = 16, SUMSQ = 84</span>. השונות <span dir="ltr">84/4 − (16/4)<sup>2</sup> = 21 − 16 = 5</span>. זה מעל 4, ולכן לא ממזגים, אף שהשונות של כל קבוצה לבדה היא רק 1: המרחק בין המרכזים מנפח את השונות. לומדים בפרק <a href="25-bfr.html">אלגוריתם <span dir="ltr">BFR</span></a>, בלוק 8.</div>
+        <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 16–17, 24–27, 33, 38–39, 43</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. חלק א׳, שאלה 6: פרסום ברשת</h2>
+    <ol>
+      <li>הסבירו למה החמדן לשידוך מקוון מוצא לפחות חצי מהשידוך המקסימלי, ובנו דוגמה עם שתי בנות שבה הוא מוצא בדיוק חצי.</li>
+      <li>ארבעה מפרסמים <span dir="ltr">A<sub>1</sub>, …, A<sub>4</sub></span> עם תקציב <span dir="ltr">B = 12</span> לכל אחד, וארבעה סבבים של 12 שאילתות. בסבב <span dir="ltr">i</span> מציעים <span dir="ltr">A<sub>i</sub>, …, A<sub>4</sub></span>. כמה מרוויח <span dir="ltr">BALANCE</span>, וכמה האופטימום?</li>
+      <li><span dir="ltr">A</span> מציע 2, תקציבו 100 והוציא 20. <span dir="ltr">B</span> מציע 3, תקציבו 30 והוציא 24. שניהם הציעו על השאילתה. מי יקבל אותה לפי <span class="term" data-term="psi-score"><span dir="ltr">ψ</span></span>? ומי לפי ההצעה הגבוהה ביותר, ומי לפי <span dir="ltr">BALANCE</span> המקורי?</li>
+      <li>המילים השכיחות, מהשכיחה ביותר: <span dir="ltr">the, new</span>. שמורה ההצעה <span dir="ltr">{sale, new, bike}</span>. עקבו אחרי שתי טבלאות הגיבוב כשמגיע המסמך <span dir="ltr">"new bike the sale"</span>. ומה קורה למסמך <span dir="ltr">"new sale"</span>?</li>
+    </ol>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong></div>
+        <div class="reveal-step"><strong>סעיף 1:</strong> תהי <span dir="ltr">G</span> קבוצת הבנות ששודכו בשידוך האופטימלי ולא בחמדן. כל בן שמועדף על ידי אחת מהן כבר תפוס בחמדן, אחרת החמדן היה משדך אותה אליו. האופטימום משדך את <span dir="ltr">G</span> לבנים כאלה, ולכן יש לפחות <span dir="ltr">|G|</span> בנים תפוסים: <span dir="ltr">|M| ≥ |G|</span>. מצד שני <span dir="ltr">|M<sub>opt</sub>| ≤ |M| + |G| ≤ 2|M|</span>. דוגמה: <span dir="ltr">g<sub>1</sub></span> אוהבת את <span dir="ltr">b<sub>1</sub>, b<sub>2</sub></span>, החמדן נותן לה את <span dir="ltr">b<sub>1</sub></span>, ואז מגיעה <span dir="ltr">g<sub>2</sub></span> שאוהבת רק את <span dir="ltr">b<sub>1</sub></span>. זוג אחד מתוך שניים. לומדים בפרק <a href="27-online-matching.html">שידוך מקוון</a>, בלוק 7.</div>
+        <div class="reveal-step"><strong>סעיף 2:</strong> סבב 1: 12 שאילתות מתחלקות בין ארבעה, 3 לכל אחד. סבב 2: בין <span dir="ltr">A<sub>2</sub>, A<sub>3</sub>, A<sub>4</sub></span>, עוד 4 לכל אחד (7). סבב 3: ל-<span dir="ltr">A<sub>3</sub>, A<sub>4</sub></span> נשארו 5 לכל אחד, ולכן נמכרות 10 ושתיים אובדות. סבב 4: ל-<span dir="ltr">A<sub>4</sub></span> לא נשאר תקציב. ההכנסה <span dir="ltr">12 + 12 + 10 = 34</span>, והאופטימום (סבב <span dir="ltr">i</span> ל-<span dir="ltr">A<sub>i</sub></span>) 48. היחס <span dir="ltr">34/48 ≈ 0.71</span>. לומדים בפרק <a href="29-balance-general.html"><span dir="ltr">BALANCE</span> הכללי</a>, בלוק 3.</div>
+        <div class="reveal-step"><strong>סעיף 3:</strong> ל-<span dir="ltr">A</span>: <span dir="ltr">f = 1 − 20/100 = 0.8</span>, <span dir="ltr">ψ = 2·(1 − e<sup>−0.8</sup>) ≈ 1.10</span>. ל-<span dir="ltr">B</span>: <span dir="ltr">f = 1 − 24/30 = 0.2</span>, <span dir="ltr">ψ = 3·(1 − e<sup>−0.2</sup>) ≈ 0.54</span>. לפי <span dir="ltr">ψ</span> זוכה <span dir="ltr">A</span>. לפי ההצעה זוכה <span dir="ltr">B</span>. <span dir="ltr">BALANCE</span> המקורי מסתכל רק על היתרה (80 מול 6) ובוחר ב-<span dir="ltr">A</span>. לומדים בפרק <a href="29-balance-general.html"><span dir="ltr">BALANCE</span> הכללי</a>, בלוק 6.</div>
+        <div class="reveal-step"><strong>סעיף 4:</strong> סדר ההצעה: <span dir="ltr">bike, sale, new</span>. מילות המסמך באותו סדר: <span dir="ltr">bike, sale, new, the</span>. <span dir="ltr">bike</span>: בטבלת כל ההצעות נמצאת ההצעה, ומעתיקים אותה לטבלת ההתאמות החלקיות עם סטטוס 1 ומפתח <span dir="ltr">sale</span>. <span dir="ltr">sale</span>: נמצאת בטבלה החלקית; זו לא המילה האחרונה, סטטוס 2 ומפתח <span dir="ltr">new</span>. <span dir="ltr">new</span>: המילה האחרונה, עוברים להצעות שהותאמו. <span dir="ltr">the</span>: אין כלום. במסמך <span dir="ltr">"new sale"</span> חסר <span dir="ltr">bike</span>, ולכן ההצעה לא מגיעה אף פעם לטבלה החלקית ולא נבדקת. לומדים בפרק <a href="30-adwords-implementation.html">מימוש <span dir="ltr">AdWords</span></a>, בלוק 6.</div>
+        <p class="source-tag">מקור: <span dir="ltr">advertising-web.pdf</span>, עמ׳ 16–17, 31–32, 36–37, 42–45</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. חלק א׳, שאלה 7: מערכות המלצה</h2>
+    <ol>
+      <li>הממוצע הכללי <span dir="ltr">μ = 3.5</span>, הממוצע של המשתמש <span dir="ltr">x</span> הוא 4, והסטייה של הפריט <span dir="ltr">i</span> היא <span dir="ltr">−0.3</span>. שני הפריטים השכנים: <span dir="ltr">j</span> (דמיון 0.6, <span dir="ltr">x</span> דירג 5, בסיס 4.2) ו-<span dir="ltr">k</span> (דמיון 0.2, <span dir="ltr">x</span> דירג 3, בסיס 3.4). נבאו עם <span class="term" data-term="baseline-estimate">הערכת בסיס</span> ובלעדיה, והסבירו את הפער.</li>
+      <li><span dir="ltr">A</span> דירג את שני הפריטים <span dir="ltr">(5, 1)</span> ו-<span dir="ltr">B</span> דירג אותם <span dir="ltr">(1, 5)</span>. חשבו ז׳קאר, קוסינוס, וקוסינוס אחרי חיסור ממוצע השורה. מה כל מדד "רואה"?</li>
+      <li>בפירוק <span dir="ltr">UV</span> עם <span dir="ltr">d = 2</span>: שורה ב-<span dir="ltr">M</span> היא <span dir="ltr">(5, ריק, 2)</span>, שורות <span dir="ltr">V</span> הן <span dir="ltr">(1, 1, 1)</span> ו-<span dir="ltr">(2, 1, 0)</span>, והשורה המתאימה ב-<span dir="ltr">U</span> היא <span dir="ltr">(x, 1)</span>. מה ה-<span dir="ltr">x</span> הטוב ביותר, בכמה קטן סכום ריבועי השגיאות לעומת <span dir="ltr">x = 1</span>, ומה הניבוי לתא הריק?</li>
+      <li>משתמש חדש דירג פריט אחד, ומשתמשת ותיקה אוהבת דברים שכמעט אף אחד אחר לא אוהב. מה הקושי של כל שיטה (תוכן, שיתופי) עם כל אחד מהם, ומה משלבים?</li>
+    </ol>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong></div>
+        <div class="reveal-step"><strong>סעיף 1:</strong> <span dir="ltr">b<sub>x</sub> = 4 − 3.5 = 0.5</span>, ולכן <span dir="ltr">b<sub>xi</sub> = 3.5 + 0.5 − 0.3 = 3.7</span>. הסטיות של השכנים: <span dir="ltr">5 − 4.2 = 0.8</span>, <span dir="ltr">3 − 3.4 = −0.4</span>. התיקון <span dir="ltr">(0.6·0.8 + 0.2·(−0.4))/0.8 = 0.5</span>, והניבוי <span dir="ltr">4.2</span>. בלי בסיס: <span dir="ltr">(0.6·5 + 0.2·3)/0.8 = 4.5</span>. השכנים פופולריים יותר מ-<span dir="ltr">i</span>, והבסיס מנכה את זה. לומדים בפרק <a href="33-collaborative-filtering.html">סינון שיתופי</a>, בלוק 7.</div>
+        <div class="reveal-step"><strong>סעיף 2:</strong> ז׳קאר: <span dir="ltr">2/2 = 1</span>, כי שניהם דירגו את אותם פריטים והערכים לא נכנסים. קוסינוס: <span dir="ltr">(5 + 5)/(√26·√26) = 10/26 ≈ 0.38</span>, חיובי כי כל הדירוגים חיוביים. אחרי מרכוז: <span dir="ltr">(2, −2)</span> ו-<span dir="ltr">(−2, 2)</span>, והקוסינוס <span dir="ltr">−1</span>: טעמים הפוכים. לומדים בפרק <a href="33-collaborative-filtering.html">סינון שיתופי</a>, בלוקים 2–3.</div>
+        <div class="reveal-step"><strong>סעיף 3:</strong> המכפלה בשורה: <span dir="ltr">(x + 2, ·, x)</span>. הסכום <span dir="ltr">(5 − x − 2)<sup>2</sup> + (2 − x)<sup>2</sup> = (3 − x)<sup>2</sup> + (2 − x)<sup>2</sup></span>, והנגזרת מתאפסת ב-<span dir="ltr">x = 2.5</span>. התא הריק לא נכנס. ב-<span dir="ltr">x = 1</span> הסכום <span dir="ltr">4 + 1 = 5</span>, וב-<span dir="ltr">x = 2.5</span> הוא <span dir="ltr">0.5</span>: ירידה של 4.5. הניבוי לתא הריק <span dir="ltr">2.5·1 + 1·1 = 3.5</span>. לומדים בפרק <a href="35-uv-decomposition.html">פירוק <span dir="ltr">UV</span></a>, בלוק 5.</div>
+        <div class="reveal-step"><strong>סעיף 4:</strong> משתמש חדש: בשיתופי קשה למצוא לו דומים מפריט אחד (התחלה קרה), ובתוכן הפרופיל שלו עני. משתמשת עם טעם ייחודי: בשיתופי אין מספיק דומים והשיטה נוטה לפופולרי; בתוכן הפרופיל שלה מספיק, אבל היא לא תקבל דברים מחוץ לו. משלבים: שתי שיטות וצירוף ליניארי של הניבויים, ונתונים דמוגרפיים למשתמשים חדשים. לומדים בפרק <a href="34-hybrid-evaluation.html">הערכה וסיבוכיות</a>, בלוק 1.</div>
+        <p class="source-tag">מקור: <span dir="ltr">recommender-systems.pdf</span>, עמ׳ 15–16, 18–19, 27, 29–30, 55–60</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. חלק א׳, שאלה 8: למידת מכונה ו-<span dir="ltr">SVM</span></h2>
+    <ol>
+      <li><span class="term" data-term="kernel-regression">רגרסיית גרעין</span> על שתי נקודות <span dir="ltr">(0, 1)</span> ו-<span dir="ltr">(2, 5)</span>, עם <span dir="ltr">K<sub>w</sub> = 1</span>. מה הניבוי ב-<span dir="ltr">q = 0.5</span>? למה הוא שואף כש-<span dir="ltr">K<sub>w</sub></span> גדול מאוד?</li>
+      <li>חמש דוגמאות ממוינות לפי גיל, עם התווית: <span dir="ltr">20 לא, 25 לא, 30 כן, 35 כן, 40 לא</span>. איזה חתך מקטין ביותר את הג׳יני המשוקלל?</li>
+      <li>פרספטרון עם <span dir="ltr">θ = 0</span>, <span dir="ltr">η = 1</span>, ו-<span dir="ltr">w·x = 0</span> נחשב <span dir="ltr">+1</span>, מתחילים מ-<span dir="ltr">w = (0,0)</span>. עוברים שוב ושוב על <span dir="ltr">((0,1), +1)</span>, <span dir="ltr">((1,0), −1)</span>, <span dir="ltr">((0.8,0.6), +1)</span> עד שאין טעויות. כמה טעויות היו, ומה חסם הטעויות עבור המפריד שהתקבל?</li>
+      <li><span dir="ltr">w = (1, 0)</span>, <span dir="ltr">b = 0</span>, <span dir="ltr">C = 2</span>, והדוגמאות <span dir="ltr">((2,0), +1)</span>, <span dir="ltr">((0.5,1), +1)</span>, <span dir="ltr">((−1,0), −1)</span>, <span dir="ltr">((0.25,0), −1)</span>. חשבו את הפסד הציר של כל אחת ואת <span dir="ltr">f(w, b)</span>. אילו סווגו נכון ובכל זאת משלמות?</li>
+    </ol>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong></div>
+        <div class="reveal-step"><strong>סעיף 1:</strong> <span dir="ltr">w<sub>1</sub> = e<sup>−0.25</sup> ≈ 0.779</span>, <span dir="ltr">w<sub>2</sub> = e<sup>−2.25</sup> ≈ 0.105</span>. הניבוי <span dir="ltr">(0.779·1 + 0.105·5)/(0.884) ≈ 1.48</span>. כש-<span dir="ltr">K<sub>w</sub></span> גדול שני המשקלים קרובים ל-1, והניבוי שואף לממוצע, 3. לומדים בפרק <a href="36-ml-intro-knn.html">מבוא ושכנים קרובים</a>, בלוק 7.</div>
+        <div class="reveal-step"><strong>סעיף 2:</strong> חתך אחרי 20: <span dir="ltr">4/5·0.5 = 0.4</span>. אחרי 25: משמאל טהור, מימין <span dir="ltr">(2 כן, 1 לא)</span> עם ג׳יני <span dir="ltr">4/9</span>, משוקלל <span dir="ltr">3/5·4/9 ≈ 0.267</span>. אחרי 30: <span dir="ltr">0.467</span>. אחרי 35: <span dir="ltr">4/5·0.5 = 0.4</span>. הטוב ביותר בין 25 ל-30: המבחן <span dir="ltr">גיל &lt; 27.5</span>. לומדים בפרק <a href="37-decision-trees.html">עצי החלטה</a>, בלוק 6.</div>
+        <div class="reveal-step"><strong>סעיף 3:</strong> מעבר 1: הנקודה הראשונה נכונה (<span dir="ltr">w = 0</span>). השנייה טעות: <span dir="ltr">w = (−1, 0)</span>. השלישית <span dir="ltr">w·x = −0.8</span>, טעות: <span dir="ltr">w = (−0.2, 0.6)</span>. מעבר 2: <span dir="ltr">0.6, −0.2, 0.2</span>, הכול נכון. 2 טעויות. <span dir="ltr">u = w/√0.4</span>, והמרחקים <span dir="ltr">0.95, 0.32, 0.32</span>, ולכן <span dir="ltr">γ ≈ 0.316</span> והחסם <span dir="ltr">1/γ<sup>2</sup> = 10</span>. לומדים בפרק <a href="38-perceptron.html">פרספטרון</a>, בלוק 5.</div>
+        <div class="reveal-step"><strong>סעיף 4:</strong> הערכים <span dir="ltr">z = y(w·x + b)</span>: <span dir="ltr">2, 0.5, 1, −0.25</span>. ההפסדים: <span dir="ltr">0, 0.5, 0, 1.25</span>, סכום <span dir="ltr">1.75</span>. <span dir="ltr">f = ½·1 + 2·1.75 = 4</span>. הדוגמה <span dir="ltr">(0.5,1)</span> סווגה נכון אבל היא בתוך השוליים ומשלמת; <span dir="ltr">(0.25,0)</span> סווגה לא נכון. לומדים בפרק <a href="41-svm-training.html">אימון <span dir="ltr">SVM</span></a>, בלוק 4.</div>
+        <p class="source-tag">מקור: <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 11, 23–26, 32–34; <span dir="ltr">svm.pdf</span>, עמ׳ 17–19</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. חלק ב׳: בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">סטודנט טוען: "הבנייה של הפרק על <span dir="ltr">TSP</span> הכללי מוכיחה שגם ל-<span dir="ltr">TSP</span> עם אי-שוויון המשולש אין קירוב בקבוע." מה הפגם?</p>
@@ -248,7 +336,43 @@ t = 0.3         ≈0.010      ≈0.040</code></pre>
         <li><button data-feedback="b נכנס לנוסחה 1 − (1 − t^r)^b ולסף (1/b)^(1/r); שינוי שלו משנה את ההסתברות לכל דמיון.">שום דבר, כי הסף תלוי רק ב-r</button></li>
       </ul>
     </div>
-    <p class="source-tag">מקור: <span dir="ltr">approximation-algorithms.pdf</span>, עמ׳ 23, 26–27; <span dir="ltr">lp-approximation.pdf</span>, עמ׳ 9–11, 25–26, 38–40, 47–53; <span dir="ltr">finding-similar-items-1.pdf</span>, עמ׳ 17–19, 33, 47–49</p>
+    <div class="quiz">
+      <p class="quiz-q">בנתונים שני אשכולות צרים וארוכים שמונחים באלכסון זה ליד זה. מה מתאים יותר, <span dir="ltr">BFR</span> או <span dir="ltr">CURE</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. BFR מניח אליפסות שציריהן מקבילים לצירים (פרק 26)."><span dir="ltr">CURE</span>, כי כמה נקודות מייצגות עוקבות אחרי צורה שאינה מיושרת לצירים</button></li>
+        <li><button data-feedback="ב-BFR יש רק סטיית תקן לכל ממד, בלי שונות משותפת, ולכן אליפסה בזווית לא מתוארת."><span dir="ltr">BFR</span>, כי מרחק מהלנוביס מתאים את עצמו לכל אליפסה</button></li>
+        <li><button data-feedback="שניהם אוקלידיים, אבל ההנחה על צורת האשכול שונה.">שניהם באותה מידה, כי הנתונים עדיין במרחב אוקלידי</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה <span dir="ltr">BALANCE</span> עושה כדי להימנע מהמקרה הגרוע של החמדן, ומה הוא עדיין לא יכול לעשות?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה אלגוריתם לא מקוון. BALANCE מחליט מיד ובלי לחזור בו.">מחכה לסוף הזרם ואז מקצה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הוא בוחר ביתרה הגדולה ביותר, ולכן מגיע ל-3/4 בשני מפרסמים ולא ל-1 (פרק 28).">מפזר את השאילתות כדי לא למצות תקציב גמיש מוקדם, אבל לא יודע אילו שאילתות עוד יגיעו</button></li>
+        <li><button data-feedback="להפך: בוחרים ביתרה הגדולה ביותר.">בוחר תמיד במפרסם עם הכי פחות כסף, כדי לסיים תקציבים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מערכת עם <span dir="ltr">RMSE</span> נמוך מאוד ממליצה לכולם על אותם עשרה להיטים. למה המדד לא תפס את הבעיה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="להפך: הוא מחושב על דירוגים ידועים שהוסתרו.">כי <span dir="ltr">RMSE</span> מחושב רק על תאים ריקים</button></li>
+        <li><button data-feedback="ניבוי מדויק לא מבטיח המלצות מועילות.">כי <span dir="ltr">RMSE</span> נמוך מוכיח שאין בעיה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. דיוק עלול להעדיף פופולרי, וגיוון מוסיף ערך (פרק 34).">הוא מודד כמה קרוב כל ניבוי לדירוג, ולא את הגיוון או את ההקשר של הרשימה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מאמנים <span dir="ltr">SVM</span> עם <span dir="ltr">C = 0</span>. מה יקרה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="C קובע את האיזון בין שוליים לקנסות, ולכן הפתרון תלוי בו.">אותו פתרון כמו בכל <span dir="ltr">C</span> אחר, כי השוליים לא תלויים בו</button></li>
+        <li><button data-feedback="זה המקרה C = ∞.">מפריד בלי אף טעות בכל מחיר</button></li>
+        <li><button data-correct="true" data-feedback="נכון. נשאר רק למזער את ‖w‖, ו-ξ יכול להיות כל ערך (פרק 41)."><span dir="ltr">w = 0</span>: לטעויות אין מחיר, והנתונים בעצם לא משפיעים</button></li>
+      </ul>
+    </div>
+
+    <p class="source-tag">מקור: <span dir="ltr">approximation-algorithms.pdf</span>, עמ׳ 23, 26–27; <span dir="ltr">lp-approximation.pdf</span>, עמ׳ 9–11, 25–26, 38–40, 47–53; <span dir="ltr">finding-similar-items-1.pdf</span>, עמ׳ 17–19, 33, 47–49; <span dir="ltr">clustering.pdf</span>, עמ׳ 28, 44; <span dir="ltr">advertising-web.pdf</span>, עמ׳ 26–29; <span dir="ltr">recommender-systems.pdf</span>, עמ׳ 34; <span dir="ltr">svm.pdf</span>, עמ׳ 18</p>
   </section>
 
 </main>
