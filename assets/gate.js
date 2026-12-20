@@ -1,12 +1,33 @@
 /* Home page only. Taps on the title's letters, in the right order, open an
-   encrypted pack (assets/d.bin). The order is the key: without it the pack
-   cannot be read, and nothing here says what it is. See tools/pack.mjs. */
+   encrypted pack (assets/d.bin) in view.html. The order is the key: without it
+   the pack cannot be read, and nothing here says what it is. See tools/pack.mjs. */
 (function () {
   'use strict';
-  var TAPS = 8, ITER = 2000000, CACHE = 'p1';
+  var TAPS = 8, ITER = 2000000;
   var h1 = document.querySelector('.home-hero h1');
-  if (!h1 || !window.crypto || !crypto.subtle) return;
-  if (window.caches) caches.delete(CACHE);              // coming back home locks it again
+  if (!h1) return;
+  // coming back home locks it again (and removes what an earlier version left behind)
+  try { sessionStorage.removeItem('mk'); } catch (e) {}
+  if (window.caches) caches.delete('p1').catch(function () {});
+  if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+    navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }).catch(function () {});
+  }
+
+  var curtain = document.createElement('div');
+  curtain.className = 'curtain';
+  curtain.setAttribute('aria-hidden', 'true');
+  curtain.appendChild(document.createElement('i'));
+  document.body.appendChild(curtain);
+  function cameBack() {                                  // fade in from the curtain the exit button left up
+    var out = false;
+    try { out = sessionStorage.getItem('mk-out'); sessionStorage.removeItem('mk-out'); } catch (e) {}
+    if (!out) { curtain.classList.remove('on'); return; }
+    curtain.classList.add('now', 'on');
+    document.documentElement.classList.remove('from-own');
+    requestAnimationFrame(function () { requestAnimationFrame(function () { curtain.classList.remove('now', 'on'); }); });
+  }
+  cameBack();
+  window.addEventListener('pageshow', function (e) { if (e.persisted) cameBack(); });
 
   var seq = [], timer = 0, last = 0, busy = false;
   var name = h1.textContent;
@@ -14,14 +35,21 @@
   h1.textContent = '';
   name.split('').forEach(function (ch, i) {
     var s = document.createElement('span');
+    s.className = 'ltr-key';
     s.textContent = ch;
     s.setAttribute('aria-hidden', 'true');
-    // a finger-sized target that iOS treats as a button: no zoom, selection or callout on quick taps
-    s.style.cssText = 'display:inline-block;position:relative;cursor:pointer;touch-action:manipulation;padding:.2em .08em;margin:-.2em -.08em;-webkit-touch-callout:none';
+    s.addEventListener('pointerdown', function () { press(s); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (t) {
+      s.addEventListener(t, function () { setTimeout(function () { s.classList.remove('hit'); }, 90); });
+    });
     s.addEventListener('click', function () { tap(i + 1); });
     h1.appendChild(s);
   });
-  h1.style.cssText += ';touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent';
+
+  function press(s) {
+    s.classList.add('hit');
+    if (navigator.vibrate) navigator.vibrate(8);
+  }
 
   function tap(n) {
     var now = Date.now();
@@ -30,41 +58,37 @@
     seq.push(n);
     if (seq.length > TAPS) seq.shift();
     clearTimeout(timer);
-    if (seq.length === TAPS) timer = setTimeout(function () { open(seq.join('')); }, 700);
-  }
-
-  function say() {
-    alert('כדי להיכנס צריך לפתוח את האתר בדפדפן Safari או Chrome, לא בתוך אפליקציה ולא בגלישה פרטית.');
+    if (seq.length === TAPS) timer = setTimeout(function () { open(seq.join('')); }, 280);
   }
 
   function open(code) {
-    if (busy) return;
+    if (busy || !window.crypto || !crypto.subtle) return;
     busy = true;
-    var data, unlocked = false;
+    h1.classList.add('trying');
+    var data, raw;
     fetch('assets/d.bin', { cache: 'no-cache' }).then(function (r) { return r.arrayBuffer(); }).then(function (buf) {
       data = new Uint8Array(buf);
-      return crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveKey']);
+      return crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveBits']);
     }).then(function (base) {
-      return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt: data.slice(0, 16), iterations: ITER },
-        base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+      return crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: data.slice(0, 16), iterations: ITER }, base, 256);
+    }).then(function (bits) {
+      raw = new Uint8Array(bits);
+      return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
     }).then(function (key) {
       return crypto.subtle.decrypt({ name: 'AES-GCM', iv: data.slice(16, 28) }, key, data.slice(28));
-    }).then(function (zipped) {
-      unlocked = true;                                  // the order was right, so failures may now be said
-      var stream = new Blob([zipped]).stream().pipeThrough(new DecompressionStream('gzip'));
-      return new Response(stream).json();
-    }).then(function (files) {
-      return navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; })
-        .then(function () { return caches.open(CACHE); })
-        .then(function (cache) {
-          return Promise.all(Object.keys(files).map(function (p) {
-            var bytes = Uint8Array.from(atob(files[p].b), function (c) { return c.charCodeAt(0); });
-            return cache.put(new URL('p/' + p, location.href).href.split('#')[0],
-              new Response(bytes, { headers: { 'Content-Type': files[p].t } }));
-          }));
-        })
-        .then(function () { location.href = 'p/index.html'; });
-    }).catch(function () { if (unlocked) say(); })          // a wrong order: nothing happens
-      .then(function () { busy = false; });
+    }).then(function () {
+      // the order was right, so a failure may now be said
+      try {
+        if (!window.DecompressionStream) throw 0;
+        sessionStorage.setItem('mk', btoa(String.fromCharCode.apply(null, raw)));
+      } catch (e) {
+        alert('הדפדפן הזה לא תומך. נסו לעדכן את הטלפון, ובלי גלישה פרטית.');
+        return;
+      }
+      curtain.classList.add('on');
+      setTimeout(function () { location.href = 'view.html'; }, 620);
+    }, function () {                                    // a wrong order: the title only shrugs
+      h1.classList.remove('no'); void h1.offsetWidth; h1.classList.add('no');
+    }).then(function () { busy = false; h1.classList.remove('trying'); });
   }
 })();

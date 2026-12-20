@@ -23,7 +23,8 @@
   'use strict';
 
   var HERE = document.currentScript && document.currentScript.src;
-  var ROOT = HERE ? HERE.replace(/assets\/hub\.js(\?.*)?$/, '') : '';
+  var VIEW = window.MARKER_VIEW || null;   // set by view.js for pages shown from the encrypted pack
+  var ROOT = VIEW ? VIEW.root : HERE ? HERE.replace(/assets\/hub\.js(\?.*)?$/, '') : '';
   var body = document.body;
   var PAGE = body.getAttribute('data-page') || '';
   var COURSE = window.COURSE || null;
@@ -177,7 +178,7 @@
   var COURSE_BASE = '';   // absolute URL of the course folder
   if (COURSE) {
     var cs = $('script[src$="course.js"]');
-    COURSE_BASE = cs ? cs.src.replace(/course\.js(\?.*)?$/, '') : '';
+    COURSE_BASE = VIEW ? VIEW.courseBase : cs ? cs.src.replace(/course\.js(\?.*)?$/, '') : '';
     (COURSE.units || []).forEach(function (u, ui) {
       (u.modules || []).forEach(function (m) {
         if (m.soon) { UPCOMING.push({ title: m.title, short: m.short || m.title, desc: m.desc || '', when: m.when || '', unitIndex: ui }); return; }
@@ -1053,7 +1054,7 @@
       var cur = $('#cmdk-' + sel, listEl);
       if (cur) { cur.scrollIntoView({ block: 'nearest' }); input.setAttribute('aria-activedescendant', cur.id); }
     }
-    function go(i) { var it = shown[i]; if (it) { close(); location.href = it.href; } }
+    function go(i) { var it = shown[i]; if (it) { close(); location.href = VIEW ? VIEW.url(it.href) : it.href; } }
     function open() {
       if (!box.hidden) return;
       items = searchItems();
@@ -1175,25 +1176,25 @@
     body.appendChild(a);
   }
 
-  /* Pages unlocked by assets/gate.js are served under p/. They get a clear way
-     out that goes to the normal home page and removes the unlocked pages. */
+  /* Pages shown from the encrypted pack (view.js) get a clear way out: back to
+     the normal home page, and locked again. */
   function initExit() {
-    if (!/\/p\/$/.test(ROOT)) return;
-    var home = ROOT.replace(/p\/$/, '') + 'index.html';
+    if (!VIEW) return;
     var b = el('button', 'exit-btn', 'יציאה לדף הראשי');
     b.type = 'button';
     b.addEventListener('click', function () {
       try {
         var last = store('studyhub:last');
         if (last && COURSE && last.course === COURSE.id) localStorage.removeItem('studyhub:last');
+        sessionStorage.removeItem('mk');
+        sessionStorage.setItem('mk-out', '1');
       } catch (e) {}
-      var go = function () { location.replace(home); };
-      if (window.caches) caches.delete('p1').then(go, go); else go();
+      var c = $('.curtain', document.documentElement);
+      if (c) c.classList.add('on');
+      setTimeout(function () { location.replace('index.html'); }, c ? 300 : 0);
     });
     body.classList.add('has-exit');
     body.appendChild(b);
-    // a page brought back by the back button is loaded again, and finds the area locked
-    window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
   }
 
   /* =====================================================================
@@ -1202,7 +1203,7 @@
   function boot() {
     initSpotlight();
     initExit();
-    if (!document.querySelector('link[rel="icon"]')) {   // one tab icon for every page, without editing each page
+    if (!VIEW && !document.querySelector('link[rel="icon"]')) {   // one tab icon for every page, without editing each page
       var fav = document.createElement('link'); fav.rel = 'icon'; fav.type = 'image/svg+xml'; fav.href = ROOT + 'assets/icon.svg';
       document.head.appendChild(fav);
     }
