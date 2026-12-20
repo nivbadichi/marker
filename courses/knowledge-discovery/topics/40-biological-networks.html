@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ביולוגיה של מערכות וניתוח רשתות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="40-biological-networks">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. מהי ביולוגיה של מערכות</h2>
+    <p>
+      <span class="term" data-term="systems-biology">ביולוגיה של מערכות</span> (<span dir="ltr">Systems Biology</span>) היא תחום בין-תחומי שמתמקד באינטראקציות המורכבות במערכות ביולוגיות.
+    </p>
+    <ul>
+      <li>הביולוגיה הייתה בעבר רדוקציוניסטית: מאורגניזמים לאיברים, לתא, לחלבון, לגן.</li>
+      <li>בעשורים האחרונים נוצרו כמויות עצומות של נתונים, מניסויים רחבי היקף ברמת הגנום כולו.</li>
+      <li>נעשים ניסיונות ליצור מודלים חוזים של תהליכים ביוכימיים, תאים, איברים ואורגניזמים שלמים.</li>
+      <li>מודל, סימולציה וניסוי מזינים זה את זה.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 92–93</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. רשתות ככלי: מיהם הצמתים ומהן הקשתות</h2>
+    <p>
+      <span class="term" data-term="graph">רשת</span> מייצגת יחסים (קשתות) בין יסודות שונים (צמתים), והאובייקט המתמטי הוא <span dir="ltr">G = (V, E)</span>.
+    </p>
+    <figure class="pdf-figure">
+      <img src="../figures/40-biological-networks/five-networks.png" alt="חמש רשתות ביולוגיות: בקרת שעתוק, וירוס-מאכסן, מטבולית, חלבון-חלבון ומחלות" loading="lazy">
+      <figcaption>סוגי רשתות בביולוגיה של מערכות · <span dir="ltr">lecture-09.pdf</span>, עמ׳ 94</figcaption>
+    </figure>
+    <table>
+      <thead><tr><th>הרשת</th><th>הצמתים</th><th>הקשתות</th></tr></thead>
+      <tbody>
+        <tr><td>בקרת שעתוק</td><td>פקטורי שעתוק או יסודות בקרה משוערים בדנ״א</td><td>קישור פיזי ביניהם</td></tr>
+        <tr><td>וירוס-מאכסן</td><td>חלבונים של הוירוס ושל המאכסן</td><td>אינטראקציות פיזיות</td></tr>
+        <tr><td>מטבולית</td><td>אנזימים</td><td>מטבוליטים שהם תוצרים או מצעים של האנזימים</td></tr>
+        <tr><td>חלבון-חלבון</td><td>חלבונים</td><td>אינטראקציות</td></tr>
+        <tr><td>מחלות</td><td>מחלות</td><td>מוטציות בגנים שקשורות למחלות המקושרות</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-note">
+      <p>בשקף אחר (101) מוצגת הרשת המטבולית גם בצורה ההפוכה: הצמתים הם מולקולות והקשתות הן תגובות (אנזימים). בכל רשת צריך להגדיר במפורש מהם הצמתים ומהן הקשתות.</p>
+    </aside>
+    <p>דוגמאות מחוץ לתא: באינטרנט הצמתים הם מחשבים והתקנים והקשתות חיבורים; ברשת חברתית אנשים ואינטראקציות; בכתיבה משותפת של מאמרים הצמתים הם מחברים והקשתות מאמרים.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 94–102</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. תכונות של גרף</h2>
+    <table>
+      <thead><tr><th>התכונה</th><th>המשמעות</th></tr></thead>
+      <tbody>
+        <tr><td>מכוון / לא מכוון</td><td>האם לקשת יש כיוון</td></tr>
+        <tr><td>ממושקל / לא ממושקל</td><td>האם לקשת יש משקל</td></tr>
+        <tr><td><span class="term" data-term="degree">דרגה</span> (<span dir="ltr">degree, connectivity</span>)</td><td>מספר השכנים הישירים של צומת</td></tr>
+      </tbody>
+    </table>
+    <figure class="pdf-figure">
+      <img src="../figures/40-biological-networks/degree.png" alt="ברשת לא מכוונת לצומת A דרגה 5, וברשת מכוונת דרגת כניסה 4 ודרגת יציאה 1" loading="lazy">
+      <figcaption>ברשת לא מכוונת <span dir="ltr">k = 5</span>, ובמכוונת <span dir="ltr">k<sub>in</sub> = 4</span>, <span dir="ltr">k<sub>out</sub> = 1</span> · <span dir="ltr">lecture-09.pdf</span>, עמ׳ 105</figcaption>
+    </figure>
+    <p>
+      <strong>המסלול הקצר ביותר</strong> (<span dir="ltr">shortest path</span>) מחבר שני צמתים במספר הקטן ביותר של קשתות. <span class="term" data-term="diameter">קוטר הרשת</span> (<span dir="ltr">diameter</span>) הוא <strong>הארוך ביותר מבין המסלולים הקצרים</strong>.
+    </p>
+    <figure class="pdf-figure">
+      <img src="../figures/40-biological-networks/diameter.png" alt="רשת קטנה ולידה ההגדרות של מסלול קצר ביותר וקוטר" loading="lazy">
+      <figcaption><span dir="ltr">lecture-09.pdf</span>, עמ׳ 109</figcaption>
+    </figure>
+    <p>מדדים אלה מוגדרים גם בפרק <a href="17-sna-basics.html">רשתות חברתיות</a>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 103–109</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. ״עולם קטן״</h2>
+    <p>
+      קוטר הרשת הוא לעיתים קרובות קצר מאוד: <span class="term" data-term="small-world">רשת ״עולם קטן״</span> (<span dir="ltr">small world</span>).
+      רוב הרשתות הביולוגיות ״זעירות במיוחד״ (<span dir="ltr">ultra-small</span>). למשל, קוטר הרשת המטבולית הוא בערך <span dir="ltr">3</span>: שלוש תגובות מחברות את רוב זוגות המטבוליטים (<span dir="ltr">Tombor et al., Nature 2000</span>).
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 109–110</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. רשתות אמיתיות אינן אקראיות</h2>
+    <p>ברשת אקראית לרוב הצמתים דרגה דומה, והתפלגות הדרגות מרוכזת סביב הממוצע <span dir="ltr">&lt;k&gt;</span>.</p>
+    <figure class="pdf-figure">
+      <img src="../figures/40-biological-networks/random-degree.png" alt="התפלגות דרגות בצורת פעמון וגרף אקראי" loading="lazy">
+      <figcaption>התפלגות הדרגות של גרף אקראי · <span dir="ltr">lecture-09.pdf</span>, עמ׳ 111</figcaption>
+    </figure>
+    <p>
+      במציאות פועל <strong>עקרון פארטו</strong> (כלל <span dir="ltr">80-20</span>): ב-<span dir="ltr">WWW</span>, <span dir="ltr">85%</span> מהקישורים מפנים ל-<span dir="ltr">15%</span> מהכתובות.
+      <span class="term" data-term="scale-free">רשת חסרת קנה מידה</span> (<span dir="ltr">scale-free</span>) מאופיינת במספר קטן של <span class="term" data-term="hub">מרכזים</span> (<span dir="ltr">hubs</span>), בעוד שלרוב הצמתים <span dir="ltr">1–2</span> קשרים בלבד.
+    </p>
+    <figure class="pdf-figure">
+      <img src="../figures/40-biological-networks/scale-free.png" alt="רשת אקראית לעומת רשת חסרת קנה מידה עם שלושה מרכזים" loading="lazy">
+      <figcaption>אקראית מול חסרת קנה מידה · <span dir="ltr">lecture-09.pdf</span>, עמ׳ 112</figcaption>
+    </figure>
+    <p>
+      <strong>״העשירים מתעשרים״:</strong> ברשת גדלה יש <span class="term" data-term="preferential-attachment">העדפה להתחבר למרכזים</span> (<span dir="ltr">preferential attachment</span>). ייתכן שהמנגנון הוא שכפול חלבונים.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 111–113</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. חוסן: מה קורה כשמוציאים צומת</h2>
+    <aside class="callout callout-key">
+      <p>זה תלוי: אם הצומת הוא מרכז, ההשפעה חמורה. ברוב הצמתים ההשפעה קטנה ומקומית.</p>
+    </aside>
+    <figure class="pdf-figure">
+      <img src="../figures/40-biological-networks/lethality.png" alt="רשת אינטראקציות חלבונים צבועה לפי ההשפעה של השבתת כל חלבון: קטלנית, לא קטלנית, לא ידועה או גדילה איטית" loading="lazy">
+      <figcaption>יש מתאם בין קישוריות לקטלניות (<span dir="ltr">Jeong et al., Nature 2001</span>) · <span dir="ltr">lecture-09.pdf</span>, עמ׳ 115</figcaption>
+    </figure>
+    <p>תקיפה של מרכזים גורמת לכשל. הדוגמאות בשקף: האקרים (<span dir="ltr">google</span>) וסרטן (<span dir="ltr">p53</span>).</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 114–116</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">חוקר בונה רשת שבה צומת הוא מטבוליט וקשת היא תגובה. חוקרת בונה רשת שבה צומת הוא אנזים. מה נכון לומר כשמשווים בין הדרגות בשתי הרשתות?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. לכל רשת הגדרה אחרת של צומת וקשת, ולכן דרגה מודדת דבר אחר.">הדרגות מודדות דברים שונים, ואי אפשר להשוות ישירות</button></li>
+        <li><button data-feedback="אותה מערכת ביולוגית יכולה להיות מיוצגת בגרפים שונים.">הדרגות חייבות להיות שוות, כי זו אותה מערכת</button></li>
+        <li><button data-feedback="רק ייצוג אחד אינו ״הנכון״; שניהם מופיעים בשקפים.">רק אחת הרשתות היא גרף</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בשרשרת <span dir="ltr">A-B-C-D</span> נוספת הקשת <span dir="ltr">A-D</span>. מה קורה לקוטר?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. בשרשרת הקוטר 3 (A עד D). במעגל של ארבעה, כל זוג במרחק לכל היותר 2.">יורד מ-<span dir="ltr">3</span> ל-<span dir="ltr">2</span></button></li>
+        <li><button data-feedback="הקוטר הוא המסלול הקצר הארוך ביותר, לא מספר הקשתות.">עולה מ-<span dir="ltr">3</span> ל-<span dir="ltr">4</span></button></li>
+        <li><button data-feedback="A ו-D מחוברים עכשיו ישירות, ולכן הקוטר הקודם כבר אינו.">נשאר <span dir="ltr">3</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ברשת מכוונת מצומת <span dir="ltr">X</span> יוצאות <span dir="ltr">6</span> קשתות ונכנסת קשת אחת. מה אפשר לומר?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="כאן הספירה הפוכה: k_in סופר נכנסות."><span dir="ltr">k<sub>in</sub> = 6, k<sub>out</sub> = 1</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. נכנסות נספרות בנפרד מיוצאות."><span dir="ltr">k<sub>in</sub> = 1, k<sub>out</sub> = 6</span></button></li>
+        <li><button data-feedback="ברשת מכוונת מפרידים בין נכנסות ליוצאות.">רק <span dir="ltr">k = 7</span>, בלי הבחנה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ברשת אינטראקציות חלבונים חסרת קנה מידה משביתים חלבון שנבחר באקראי. מה הסביר ביותר?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. לרוב הצמתים קשרים מעטים, ולכן צומת אקראי כנראה אינו מרכז.">השפעה קטנה ומקומית</button></li>
+        <li><button data-feedback="השפעה חמורה צפויה כשמוציאים מרכז, ויש מעט מרכזים.">קריסה של כל הרשת</button></li>
+        <li><button data-feedback="גם השבתה של צומת עם קשר או שניים פוגעת בשכניו.">שום השפעה, לעולם</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ברשת א׳ כמעט לכל צומת <span dir="ltr">4</span> קשרים. ברשת ב׳ לשלושה צמתים <span dir="ltr">60</span> קשרים ולשאר <span dir="ltr">1–2</span>. איזו רשת רגישה יותר לתקיפה מכוונת?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ברשת אקראית אין צומת שבולט בדרגתו, ולכן אין יעד ברור.">רשת א׳</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ברשת ב׳ יש מרכזים, ופגיעה בהם גורמת לכשל.">רשת ב׳</button></li>
+        <li><button data-feedback="ההתפלגות שונה, ולכן הפגיעות שונה.">שתיהן באותה מידה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לרשת נוסף חלבון חדש. לפי ״העשירים מתעשרים״, אל מי סביר שיתחבר?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. ברשת גדלה יש העדפה להתחבר למרכזים.">אל חלבון שכבר יש לו הרבה קשרים</button></li>
+        <li><button data-feedback="חיבור אקראי ושווה היה יוצר רשת אקראית, לא חסרת קנה מידה.">אל כל חלבון בסיכוי שווה</button></li>
+        <li><button data-feedback="ההעדפה היא למרכזים, לא לצמתים הדלילים.">אל חלבון עם קשר אחד בלבד</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

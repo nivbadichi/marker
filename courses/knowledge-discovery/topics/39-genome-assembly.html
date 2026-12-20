@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הרכבת גנום מחדש: המילטון, אוילר ו-de Bruijn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="39-genome-assembly">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הבעיה: להרכיב גנום מחתיכות</h2>
+    <p>
+      <span class="term" data-term="de-novo-assembly">הרכבה מחדש</span> (<span dir="ltr">De novo genome assembly</span>) נדרשת כשמרצפים גנום לראשונה ואין גנום דומה זמין.
+      היא מרכיבה <span class="term" data-term="read">קריאות</span> (<span dir="ltr">reads</span>) לגושים גדולים: <span class="term" data-term="contig">קונטיגים</span> (<span dir="ltr">contigs</span>) או כרומוזומים.
+      משתמשים בה גם כדי לזהות שינויים במספר העותקים (<span dir="ltr">copy number variation</span>).
+    </p>
+    <figure class="pdf-figure">
+      <img src="../figures/39-genome-assembly/reads-assembly.png" alt="עותקים רבים של הגנום, מהם נוצרות קריאות קצרות, ומהקריאות מורכב רצף הגנום" loading="lazy">
+      <figcaption>מעותקים של הגנום, לקריאות, ולגנום מורכב · <span dir="ltr">lecture-09.pdf</span>, עמ׳ 57</figcaption>
+    </figure>
+    <p>בהרצאה מוצגות שתי גישות, שתיהן על <span class="term" data-term="graph">גרף</span>: מסלול המילטון ומסלול אוילר.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 52–59</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. שתי חידות, גורלות שונים</h2>
+    <p>
+      תושבי קניגסברג תהו אם אפשר לטייל בעיר, לחצות כל גשר <strong>בדיוק פעם אחת</strong> ולחזור לנקודת ההתחלה.
+      הגרף: <span dir="ltr">4</span> צמתים (גושי היבשה) ו-<span dir="ltr">7</span> קשתות (הגשרים). ב-<span dir="ltr">1735</span> פיתח אוילר (<span dir="ltr">Euler</span>) דרך לענות על השאלה לכל עיר.
+    </p>
+    <figure class="pdf-figure">
+      <img src="../figures/39-genome-assembly/konigsberg.png" alt="מפת קניגסברג עם שבעה גשרים, ולידה גרף של ארבעה צמתים ושבע קשתות" loading="lazy">
+      <figcaption>העיר והגרף שלה · <span dir="ltr">lecture-09.pdf</span>, עמ׳ 61</figcaption>
+    </figure>
+    <p>
+      ב-<span dir="ltr">1857</span> תכנן המילטון (<span dir="ltr">Hamilton</span>) משחק של <span dir="ltr">20</span> ״איים״ שבו צריך לבקר בכל אי <strong>בדיוק פעם אחת</strong> ולחזור להתחלה.
+      שתי החידות מגדירות שני מושגים: <span class="term" data-term="eulerian-cycle">מעגל אוילר</span> ו<span class="term" data-term="hamiltonian-cycle">מעגל המילטון</span>.
+    </p>
+    <table>
+      <thead><tr><th></th><th>מעגל אוילר</th><th>מעגל המילטון</th></tr></thead>
+      <tbody>
+        <tr><td>מה עוברים בדיוק פעם אחת</td><td>כל <strong>קשת</strong></td><td>כל <strong>צומת</strong></td></tr>
+        <tr><td>הקושי</td><td>קל יותר, גם לעיר עם מיליון גשרים</td><td><span dir="ltr">NP-complete</span>: לא ידועה דרך יעילה למיליון צמתים</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 59–64, 70</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. גישת המילטון: הקריאות הן צמתים</h2>
+    <figure class="pdf-figure">
+      <img src="../figures/39-genome-assembly/two-strategies.png" alt="איור של שתי האסטרטגיות: גנום מעגלי קטן, קריאות כצמתים, k-מרים כצמתים במעגל המילטון ו-k-מרים כקשתות במעגל אוילר" loading="lazy">
+      <figcaption>מהמילטון לאוילר: אותו גנום בשלוש דרכים · <span dir="ltr">lecture-09.pdf</span>, עמ׳ 65</figcaption>
+    </figure>
+    <p>
+      הדוגמה: גנום מעגלי קטן <span dir="ltr">ATGGCGTGCA</span>, וממנו <span dir="ltr">5</span> קריאות באורך <span dir="ltr">7</span>: <span dir="ltr">ATGGCGT, GGCGTGC, CGTGCAA, TGCAATG, CAATGGC</span>.
+      כל קריאה היא צומת, ושתי קריאות מחוברות בקשת מכוונת רק אם הן חופפות לפחות ב-<span dir="ltr">5</span> בסיסים. מחפשים מעגל שמבקר בכל צומת פעם אחת, והוא משחזר את הגנום. זו הגישה של ריצוף <span dir="ltr">Sanger</span>.
+    </p>
+    <p>
+      מרכיבים מודרניים עובדים עם מחרוזות באורך קבוע, <span class="term" data-term="k-mer">k-מרים</span> (<span dir="ltr">k-mers</span>). עם <span dir="ltr">k = 3</span> מפרקים את הקריאות ל-<span dir="ltr">10</span> מרים:
+      <span dir="ltr">ATG, TGG, GGC, GCG, CGT, GTG, TGC, GCA, CAA, AAT</span>. כל <span dir="ltr">k</span>-מר הוא צומת, ומחברים שני צמתים שחופפים לפחות ב-<span dir="ltr">2</span> בסיסים. שוב מחפשים מעגל המילטון.
+    </p>
+    <aside class="callout callout-warn">
+      <p>גישת המילטון שימשה לריצוף הגנום האנושי ב-<span dir="ltr">2001</span> ולפרויקטים נוספים של <span dir="ltr">Sanger</span>, אבל אינה מתרחבת: רצף גנום יכול להגיע ל-<span dir="ltr">10<sup>6</sup></span> צמתים, ופתרון מעגל המילטון הוא <span dir="ltr">NP-complete</span>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 65–68, 70</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. השאלה של de Bruijn</h2>
+    <p>
+      ב-<span dir="ltr">1946</span> שאל המתמטיקאי <span dir="ltr">de Bruijn</span>: אפשר לתכנן מחרוזת מעגלית באורך מינימלי שמכילה כל מחרוזת בינארית באורך <span dir="ltr">k</span>? הוא ענה בעזרת הפתרון של אוילר.
+    </p>
+    <figure class="pdf-figure">
+      <img src="../figures/39-genome-assembly/debruijn-binary.png" alt="גרף de Bruijn בינארי עבור k=4, עם שמונה צמתים בני שלוש ספרות ו-16 קשתות ממוספרות" loading="lazy">
+      <figcaption>הגרף עבור <span dir="ltr">k = 4</span> והאלף-בית <span dir="ltr">{0,1}</span> · <span dir="ltr">lecture-09.pdf</span>, עמ׳ 72</figcaption>
+    </figure>
+    <p>
+      לגרף יש מעגל אוילר שעובר על <span dir="ltr">16</span> הקשתות. רישום התו הראשון של כל קשת לפי הסדר נותן את המחרוזת המעגלית <span dir="ltr">0000110010111101</span>.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 69, 71–72</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. גרף de Bruijn: ה-k-מרים הם קשתות</h2>
+    <aside class="callout callout-key">
+      <p>בונים צומת לכל <strong>רישא או סיפא שונה</strong> של ה-<span dir="ltr">k</span>-מרים (באורך <span dir="ltr">k − 1</span>). מחברים צומת <span dir="ltr">v</span> לצומת <span dir="ltr">w</span> בקשת מכוונת אם יש <span dir="ltr">k</span>-מר שהרישא שלו <span dir="ltr">v</span> והסיפא שלו <span dir="ltr">w</span>. מחפשים מעגל שעובר על כל <strong>קשת</strong> פעם אחת.</p>
+    </aside>
+    <p>בדוגמה: הצמתים הם <span dir="ltr">AT, TG, GG, GC, CG, GT, CA, AA</span> (שמונה), והקשתות הן עשרת ה-<span dir="ltr">3</span>-מרים. למשל <span dir="ltr">GTG</span> מחבר את <span dir="ltr">GT</span> אל <span dir="ltr">TG</span>.</p>
+    <figure class="pdf-figure">
+      <img src="../figures/39-genome-assembly/eulerian.png" alt="גרף de Bruijn של הדוגמה: שמונה צמתים ועשר קשתות ממוספרות לפי סדר מעגל אוילר" loading="lazy">
+      <figcaption>מעגל אוילר, לפי מספרי הקשתות · <span dir="ltr">lecture-09.pdf</span>, עמ׳ 89</figcaption>
+    </figure>
+    <p>הקשתות לפי הסדר: <span dir="ltr">ATG, TGG, GGC, GCG, CGT, GTG, TGC, GCA, CAA, AAT</span>. כל <span dir="ltr">k</span>-מר חופף לקודם ומוסיף אות אחת, וכך מתקבל <span dir="ltr">ATGGCGTGCA</span>.</p>
+    <aside class="callout callout-warn">
+      <p>בציור שבשקף 88 הצומת <span dir="ltr">GC</span> מופיע פעמיים. לפי הכלל ״צומת לכל רישא או סיפא שונה״ יש צומת <span dir="ltr">GC</span> אחד, כמו בציור שבשקף 89.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 73–89</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. תוכנות להרכבה מחדש</h2>
+    <p>השקף מציג: <span dir="ltr">ABySS, ALLPATHS-LG, Bambus2, CABOG, SGA, SOAPdenovo, Velvet</span>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 90</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">מעבדה מרצפת יצור שלא רוצף מעולם ואין לו קרוב עם גנום ידוע. למה צריך הרכבה מחדש?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. אין רצף ייחוס דומה, ולכן צריך להרכיב את הקריאות זו עם זו.">כי אין גנום דומה שאפשר להישען עליו</button></li>
+        <li><button data-feedback="ההרכבה נדרשת דווקא כשאי אפשר לקרוא את הגנום ברצף אחד.">כי הקריאות כבר מכסות את הגנום כולו ברצף אחד</button></li>
+        <li><button data-feedback="ההרכבה מסדרת את הקריאות, לא מתקנת את סדר הגנים במין קרוב.">כי צריך להשוות את סדר הגנים למין קרוב</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">גרף של קריאות עם מיליון צמתים, ומחפשים מעגל שמבקר בכל צומת פעם אחת. מה הבעיה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זו בעיית המילטון; בעיית אוילר עוסקת בקשתות.">זו בעיית אוילר, ולכן אין פתרון</button></li>
+        <li><button data-correct="true" data-feedback="נכון. זו בעיית המילטון, שהיא NP-complete: לא ידועה דרך יעילה בגודל כזה.">לא ידועה דרך יעילה לפתור אותה בגודל כזה</button></li>
+        <li><button data-feedback="גרף גדול לא מונע בנייה של הקשתות, אבל החיפוש הוא הקשה.">אי אפשר לבנות גרף מקריאות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ה-<span dir="ltr">3</span>-מרים הם <span dir="ltr">TAC</span> ו-<span dir="ltr">ACG</span>. איך נראה גרף <span dir="ltr">de Bruijn</span> שלהם?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זו הבנייה של גישת המילטון, שבה ה-k-מרים הם צמתים.">שני צמתים <span dir="ltr">TAC, ACG</span> וקשת אחת</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הצמתים הם הרישאות והסיפות: TA, AC, CG, וכל 3-מר הוא קשת.">צמתים <span dir="ltr">TA, AC, CG</span> וקשתות <span dir="ltr">TA→AC</span>, <span dir="ltr">AC→CG</span></button></li>
+        <li><button data-feedback="AC היא אותה מחרוזת בשני ה-3-מרים, ולכן צומת אחד.">ארבעה צמתים <span dir="ltr">TA, AC, AC, CG</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מעגל אוילר בגרף <span dir="ltr">de Bruijn</span> עבר לפי הסדר על הקשתות <span dir="ltr">CCT, CTA, TAC, ACC</span> (וחוזר ל-<span dir="ltr">CCT</span>). איזה גנום מעגלי באורך <span dir="ltr">4</span> מתקבל?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="שרשור של כל ה-3-מרים מתעלם מהחפיפה של שתי אותיות."><span dir="ltr">CCTCTATACACC</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. כל קשת מוסיפה אות אחת; מהתווים הראשונים: C, C, T, A."><span dir="ltr">CCTA</span></button></li>
+        <li><button data-feedback="כאן הסדר הפוך מסדר הקשתות."><span dir="ltr">ATCC</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">שתי קריאות באורך <span dir="ltr">7</span>, <span dir="ltr">ACCGTTA</span> ו-<span dir="ltr">CGTTAGG</span>, ולפי כלל חפיפה של לפחות <span dir="ltr">5</span> בסיסים. האם יש קשת מהראשונה לשנייה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. הסיפא CGTTA של הראשונה היא הרישא של השנייה, 5 בסיסים.">כן, הסיפא <span dir="ltr">CGTTA</span> היא רישא של השנייה</button></li>
+        <li><button data-feedback="אורך החפיפה נמדד בין סיפא של הראשונה לרישא של השנייה, והוא 5.">לא, החפיפה היא רק <span dir="ltr">3</span> בסיסים</button></li>
+        <li><button data-feedback="הקשת מכוונת וצריכה חפיפה של סוף אחת עם התחלה של אחרת, לא זהות.">לא, כי הקריאות אינן זהות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה ההבדל שמאפשר לגרף <span dir="ltr">de Bruijn</span> להתרחב לגנומים גדולים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ה-k-מרים נשארים; רק תפקידם בגרף שונה.">אין בו k-מרים כלל</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ה-k-מרים הם קשתות, ולכן מחפשים מעגל אוילר, בעיה קלה יותר.">מחפשים מעגל שעובר על כל קשת ולא על כל צומת</button></li>
+        <li><button data-feedback="המעגל עדיין חייב לכסות את כולם.">מספיק לעבור על חלק מה-k-מרים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ברשימה של <span dir="ltr">3</span>-מרים מופיעים <span dir="ltr">GTA</span> ו-<span dir="ltr">CTA</span>. כמה צמתים שונים מתאימים להם?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="TA היא סיפא של שניהם ונספרת פעם אחת."><span dir="ltr">4</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. GT, CT ו-TA (משותף)."><span dir="ltr">3</span></button></li>
+        <li><button data-feedback="זה מספר ה-k-מרים, שהם הקשתות."><span dir="ltr">2</span></button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

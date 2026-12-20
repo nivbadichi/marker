@@ -16,7 +16,7 @@
     <h2>1. לפני שמתחילים</h2>
     <p>
       זה מבחן תרגול שנכתב לאתר. הקורס לא פרסם מבחן לדוגמה ולא תבנית של מבחן, ולכן המבנה כאן הוא של האתר עצמו. בשקפים של המרצה יש שאלה אחת בסגנון מבחן, על <span dir="ltr">PageRank</span> עם שלושה דפים, והיא מוצגת עם הפתרון שלה בפרק <a href="11-complex-data.html">נתונים מורכבים</a>, בלוק 6.
-      השאלות בנויות רק מהפרקים שכבר הוצגו בהרצאות, מהפרק הראשון ועד הפרק האחרון באתר, "יישור מרובה ואשכול היררכי".
+      השאלות בנויות רק מהפרקים שכבר הוצגו בהרצאות, מהפרק הראשון ועד הפרק האחרון באתר, "ביולוגיה של מערכות וניתוח רשתות".
       כשיתווספו הרצאות, גם מבחני התרגול יגדלו.
     </p>
     <p>
@@ -26,12 +26,12 @@
     <table>
       <thead><tr><th>חלק</th><th>מה עושים</th></tr></thead>
       <tbody>
-        <tr><td>חלק א׳: שאלות פתוחות</td><td>6 שאלות, בכל אחת 4 סעיפים. כל שאלה עוברת על כמה פרקים קרובים</td></tr>
-        <tr><td>חלק ב׳: בדקו את עצמכם</td><td>14 שאלות אמריקאיות, עם הסבר מיידי לכל תשובה</td></tr>
+        <tr><td>חלק א׳: שאלות פתוחות</td><td>7 שאלות, בכל אחת 4 סעיפים. כל שאלה עוברת על כמה פרקים קרובים</td></tr>
+        <tr><td>חלק ב׳: בדקו את עצמכם</td><td>18 שאלות אמריקאיות, עם הסבר מיידי לכל תשובה</td></tr>
       </tbody>
     </table>
     <p>
-      זמן מומלץ, הצעה של האתר: כשעה ורבע. כדאי לפתור עם דף, עט ומחשבון, בלי השקפים, ולענות על כל הסעיפים.
+      זמן מומלץ, הצעה של האתר: כשעה וחצי. כדאי לפתור עם דף, עט ומחשבון, בלי השקפים, ולענות על כל הסעיפים.
     </p>
     <aside class="callout callout-key">
       <p>פתרו לבד, על דף או בעל פה, ורק אז פתחו את הפתרון. כל סעיף בפתרון נגמר בקישור לפרק ולבלוק שמלמדים את הנושא, ובסוף כל פתרון כתובים המצגת והעמודים.</p>
@@ -39,7 +39,7 @@
     <aside class="callout callout-note">
       <p>הפתרונות נכתבו לאתר, מתוך העובדות שבשקפים. הם לא פתרונות של המרצה. ביחידה יש גם מבחן ברמה בינונית ומבחן ברמה קשה.</p>
     </aside>
-    <p class="source-tag">מקור: המבנה של האתר; השאלות חדשות, מתוך <span dir="ltr">intro-kdd.pdf</span> ו-<span dir="ltr">lecture-02.pdf</span> עד <span dir="ltr">lecture-08.pdf</span></p>
+    <p class="source-tag">מקור: המבנה של האתר; השאלות חדשות, מתוך <span dir="ltr">intro-kdd.pdf</span> ו-<span dir="ltr">lecture-02.pdf</span> עד <span dir="ltr">lecture-09.pdf</span></p>
   </section>
 
   <section class="lesson-block">
@@ -199,7 +199,28 @@
   </section>
 
   <section class="lesson-block">
-    <h2>8. חלק ב׳: בדקו את עצמכם</h2>
+    <h2>8. חלק א׳, שאלה 7: עצים והרכבת גנום</h2>
+    <ol>
+      <li>בעץ <span dir="ltr">((Tiger,Lion),(Wolf,Fox));</span>, מי קבוצת האחות של <span dir="ltr">Tiger</span>, והאם <span dir="ltr">Tiger, Lion, Wolf</span> הם קבוצה מונופילטית?</li>
+      <li>המרחקים: <span dir="ltr">ab = 4</span>, <span dir="ltr">ac = 10</span>, <span dir="ltr">bc = 14</span>. בצעד הראשון של <span dir="ltr">UPGMA</span>, מה מאחדים ומה המרחק מהצומת החדש אל <span dir="ltr">c</span>?</li>
+      <li>לפי <span dir="ltr">Fitch</span>, שני ילדים של צומת הם <span dir="ltr">{A}</span> ו-<span dir="ltr">{T}</span>. מה מקבל הצומת? ואם אחיו של הצומת הזה הוא עלה <span dir="ltr">T</span>, מה קורה באב שלהם, וכמה שינויים נספרו בסך הכול?</li>
+      <li>מה הצמתים והקשתות בגרף <span dir="ltr">de Bruijn</span> של <span dir="ltr">GAT</span> ו-<span dir="ltr">ATC</span>, ואיזה רצף מתקבל מהמסלול?</li>
+    </ol>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong></div>
+        <div class="reveal-step"><strong>סעיף 1:</strong> <span dir="ltr">Lion</span>. לא: האב המשותף של השלושה הוא השורש, ו-<span dir="ltr">Fox</span> צאצא שלו שנשאר בחוץ, ולכן זו קבוצה פרהפילטית. לומדים בפרק <a href="36-phylogeny-trees.html">פילוגניה</a>, בלוק 2.</div>
+        <div class="reveal-step"><strong>סעיף 2:</strong> מאחדים את <span dir="ltr">a</span> ו-<span dir="ltr">b</span> (המרחק הקטן ביותר). המרחק אל <span dir="ltr">c</span>: <span dir="ltr">(10+14)/2 = 12</span>. לומדים בפרק <a href="37-upgma.html">UPGMA</a>, בלוק 3.</div>
+        <div class="reveal-step"><strong>סעיף 3:</strong> החיתוך ריק, ולכן <span dir="ltr">{A,T}</span> ושינוי אחד. באב: <span dir="ltr">{A,T} ∩ {T} = {T}</span>, בלי שינוי. בסך הכול שינוי אחד. לומדים בפרק <a href="38-fitch-parsimony.html">אלגוריתם Fitch</a>, בלוק 2.</div>
+        <div class="reveal-step"><strong>סעיף 4:</strong> צמתים <span dir="ltr">GA, AT, TC</span>, קשתות <span dir="ltr">GA→AT</span> (המר <span dir="ltr">GAT</span>) ו-<span dir="ltr">AT→TC</span> (המר <span dir="ltr">ATC</span>). הרצף: <span dir="ltr">GATC</span>. לומדים בפרק <a href="39-genome-assembly.html">הרכבת גנום</a>, בלוק 5.</div>
+        <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 6–8, 24–28, 34, 86</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. חלק ב׳: בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">חנות רוצה לחלק את הלקוחות שלה לקבוצות לפי הרגלי הקנייה. אין בנתונים עמודה שאומרת לאיזו קבוצה שייך כל לקוח. איזו משימה של כריית נתונים זו, ומאיזה סוג?</p>
@@ -332,7 +353,43 @@
       </ul>
     </div>
 
-    <p class="source-tag">מקור: <span dir="ltr">intro-kdd.pdf</span>, עמ׳ 27, 33–34; <span dir="ltr">lecture-03.pdf</span>, עמ׳ 39–41, 84–90; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 121–122, 152–162; <span dir="ltr">lecture-05.pdf</span>, עמ׳ 88–96; <span dir="ltr">lecture-06.pdf</span>, עמ׳ 6–9, 47–51, 54–62; <span dir="ltr">lecture-07.pdf</span>, עמ׳ 24–25, 41–42, 68; <span dir="ltr">lecture-08.pdf</span>, עמ׳ 26–31, 50, 54–55, 87</p>
+    <div class="quiz">
+      <p class="quiz-q">בעץ <span dir="ltr">((P,Q),(R,S));</span> מישהו טוען שהקבוצה <span dir="ltr">{P,Q}</span> היא קלדה. מה נכון?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. לאב של הזוג אין צאצאים אחרים.">נכון, כי היא כוללת את האב המשותף של <span dir="ltr">P</span> ו-<span dir="ltr">Q</span> ואת כל צאצאיו</button></li>
+        <li><button data-feedback="קלדה יכולה להתחיל בכל צומת פנימי, לא רק בשורש.">לא נכון, כי קלדה חייבת לכלול את השורש</button></li>
+        <li><button data-feedback="R ו-S אינם צאצאים של האב של P ו-Q.">לא נכון, כי <span dir="ltr">R</span> ו-<span dir="ltr">S</span> אינם בה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לשלושה מינים יש עץ אחד בלי שורש. חוקרת רוצה לרשום את כל העצים עם שורש שאפשר לקבל ממנו. כמה יהיו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="אפשר לשים את השורש על כל ענף, לא רק במרכז.">אחד, כי השורש נמצא תמיד במרכז</button></li>
+        <li><button data-correct="true" data-feedback="נכון. כל ענף הוא מקום אפשרי לשורש.">שלושה, אחד לכל ענף</button></li>
+        <li><button data-feedback="בעץ של שלושה עלים יש שלושה ענפים בלבד.">חמישה, כמו בעץ של ארבעה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">שליח צריך לנסוע בכל רחוב בשכונה בדיוק פעם אחת ולחזור להתחלה. אם הרחובות הם קשתות והצמתים הם צמתי כבישים, מה מחפשים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="מעגל המילטון מבקר בכל צומת פעם אחת, לא בכל רחוב.">מעגל המילטון</button></li>
+        <li><button data-correct="true" data-feedback="נכון. כל קשת בדיוק פעם אחת.">מעגל אוילר</button></li>
+        <li><button data-feedback="קוטר הוא המסלול הקצר הארוך ביותר.">את קוטר הרשת</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ברשת טיסות יש כמה שדות תעופה עם מאות יעדים, ורוב השדות מחוברים ליעד אחד או שניים. מה כנראה יקרה אם ייסגר שדה גדול?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה נכון לרוב הצמתים, אבל לא למרכז.">כמעט לא תהיה השפעה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. זו רשת חסרת קנה מידה, ופגיעה במרכז חמורה.">תהיה השפעה חמורה על הרשת</button></li>
+        <li><button data-feedback="דרגת הצומת משנה את ההשפעה.">ההשפעה תהיה כמו בסגירת שדה קטן</button></li>
+      </ul>
+    </div>
+
+    <p class="source-tag">מקור: <span dir="ltr">intro-kdd.pdf</span>, עמ׳ 27, 33–34; <span dir="ltr">lecture-03.pdf</span>, עמ׳ 39–41, 84–90; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 121–122, 152–162; <span dir="ltr">lecture-05.pdf</span>, עמ׳ 88–96; <span dir="ltr">lecture-06.pdf</span>, עמ׳ 6–9, 47–51, 54–62; <span dir="ltr">lecture-07.pdf</span>, עמ׳ 24–25, 41–42, 68; <span dir="ltr">lecture-08.pdf</span>, עמ׳ 26–31, 50, 54–55, 87; <span dir="ltr">lecture-09.pdf</span>, עמ׳ 6–13, 59–64, 112–114</p>
   </section>
 
 </main>

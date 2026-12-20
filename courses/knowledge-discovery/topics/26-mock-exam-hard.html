@@ -16,7 +16,7 @@
     <h2>1. לפני שמתחילים</h2>
     <p>
       זה מבחן תרגול שנכתב לאתר. הקורס לא פרסם מבחן לדוגמה ולא תבנית של מבחן, ולכן המבנה כאן הוא של האתר עצמו. בשקפים של המרצה יש שאלה אחת בסגנון מבחן, על <span dir="ltr">PageRank</span> עם שלושה דפים, והיא מוצגת עם הפתרון שלה בפרק <a href="11-complex-data.html">נתונים מורכבים</a>, בלוק 6.
-      השאלות בנויות רק מהפרקים שכבר הוצגו בהרצאות, מהפרק הראשון ועד הפרק האחרון באתר, "יישור מרובה ואשכול היררכי".
+      השאלות בנויות רק מהפרקים שכבר הוצגו בהרצאות, מהפרק הראשון ועד הפרק האחרון באתר, "ביולוגיה של מערכות וניתוח רשתות".
       כשיתווספו הרצאות, גם מבחני התרגול יגדלו.
     </p>
     <p>
@@ -26,12 +26,12 @@
     <table>
       <thead><tr><th>חלק</th><th>מה עושים</th></tr></thead>
       <tbody>
-        <tr><td>חלק א׳: שאלות פתוחות</td><td>6 תרחישים, בכל אחד 4 סעיפים. כל תרחיש מחבר בין 3 ל-5 פרקים</td></tr>
-        <tr><td>חלק ב׳: בדקו את עצמכם</td><td>14 שאלות אמריקאיות על נקודות עדינות, עם הסבר מיידי לכל תשובה</td></tr>
+        <tr><td>חלק א׳: שאלות פתוחות</td><td>7 תרחישים, בכל אחד 4 סעיפים. כל תרחיש מחבר בין 3 ל-5 פרקים</td></tr>
+        <tr><td>חלק ב׳: בדקו את עצמכם</td><td>18 שאלות אמריקאיות על נקודות עדינות, עם הסבר מיידי לכל תשובה</td></tr>
       </tbody>
     </table>
     <p>
-      זמן מומלץ, הצעה של האתר: כשעתיים ורבע. כדאי לפתור עם דף, עט ומחשבון, בלי השקפים, ולכתוב בכל סעיף גם את הנימוק, לא רק את המספר.
+      זמן מומלץ, הצעה של האתר: כשעתיים ושלושה רבעים. כדאי לפתור עם דף, עט ומחשבון, בלי השקפים, ולכתוב בכל סעיף גם את הנימוק, לא רק את המספר.
     </p>
     <aside class="callout callout-key">
       <p>פתרו לבד ורק אז פתחו את הפתרון. כל סעיף בפתרון נגמר בקישור לפרק ולבלוק שמלמדים את הנושא, ובסוף כל פתרון כתובים המצגת והעמודים.</p>
@@ -39,7 +39,7 @@
     <aside class="callout callout-note">
       <p>הפתרונות נכתבו לאתר, מתוך העובדות שבשקפים. הם לא פתרונות של המרצה. ביחידה יש גם מבחן ברמה קלה ומבחן ברמה בינונית; אם תרחיש כאן נתקע, כדאי לחזור קודם לסעיפים המקבילים שם.</p>
     </aside>
-    <p class="source-tag">מקור: המבנה של האתר; השאלות חדשות, מתוך <span dir="ltr">intro-kdd.pdf</span> ו-<span dir="ltr">lecture-02.pdf</span> עד <span dir="ltr">lecture-08.pdf</span></p>
+    <p class="source-tag">מקור: המבנה של האתר; השאלות חדשות, מתוך <span dir="ltr">intro-kdd.pdf</span> ו-<span dir="ltr">lecture-02.pdf</span> עד <span dir="ltr">lecture-09.pdf</span></p>
   </section>
 
   <section class="lesson-block">
@@ -274,7 +274,28 @@ Accuracy = (45 + 9455) / 10000 = 0.95</code></pre>
   </section>
 
   <section class="lesson-block">
-    <h2>8. חלק ב׳: בדקו את עצמכם</h2>
+    <h2>8. חלק א׳, שאלה 7: תרחיש: מהרכבת גנום אל עץ</h2>
+    <ol>
+      <li>מגנום מעגלי קטן התקבלו ה-<span dir="ltr">3</span>-מרים <span dir="ltr">ATG, TGG, GGT, GTG, TGC, GCA, CAT</span>. בנו גרף <span dir="ltr">de Bruijn</span>, מצאו מעגל אוילר שמתחיל ב-<span dir="ltr">AT</span> וכתבו את הגנום.</li>
+      <li>כמה צמתים היו בגרף בגישת המילטון לאותם מרים, ולמה הגישה ההיא אינה מתרחבת?</li>
+      <li>ארבעה רצפים: <span dir="ltr">W = AAG</span>, <span dir="ltr">X = ACG</span>, <span dir="ltr">Y = GCT</span>, <span dir="ltr">Z = GAT</span>. חשבו את ציון החיסכון של <span dir="ltr">((W,X),(Y,Z));</span> ושל <span dir="ltr">((W,Y),(X,Z));</span> בעזרת <span dir="ltr">Fitch</span>.</li>
+      <li>חשבו את מספר ההבדלים בין כל זוג רצפים, בנו עץ ב-<span dir="ltr">UPGMA</span>, והשוו לתוצאת החיסכון. איזו הנחה נוספת עומדת מאחורי <span dir="ltr">UPGMA</span>?</li>
+    </ol>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong></div>
+        <div class="reveal-step"><strong>סעיף 1:</strong> הצמתים <span dir="ltr">AT, TG, GG, GT, GC, CA</span>. בצומת <span dir="ltr">TG</span> יוצאות שתי קשתות: קודם <span dir="ltr">TGG</span> (שחוזר ל-<span dir="ltr">TG</span> דרך <span dir="ltr">GGT, GTG</span>), ורק אז <span dir="ltr">TGC</span>, אחרת המסלול נתקע. המעגל: <span dir="ltr">AT→TG→GG→GT→TG→GC→CA→AT</span>, והגנום <span dir="ltr">ATGGTGC</span>. לומדים בפרק <a href="39-genome-assembly.html">הרכבת גנום</a>, בלוק 5.</div>
+        <div class="reveal-step"><strong>סעיף 2:</strong> <span dir="ltr">7</span> צמתים, אחד לכל מר, ומחפשים מעגל שעובר בכל צומת פעם אחת. זו בעיה <span dir="ltr">NP-complete</span>, ולא ידועה דרך יעילה לגרף של מיליון צמתים. לומדים בפרק <a href="39-genome-assembly.html">הרכבת גנום</a>, בלוק 3.</div>
+        <div class="reveal-step"><strong>סעיף 3:</strong> בעץ הראשון הציונים לפי עמדה: <span dir="ltr">1, 2, 1</span>, סך הכול <span dir="ltr">4</span>. בעץ השני: <span dir="ltr">2, 2, 2</span>, סך הכול <span dir="ltr">6</span>. החיסכון מעדיף את <span dir="ltr">((W,X),(Y,Z));</span>. לומדים בפרק <a href="38-fitch-parsimony.html">אלגוריתם Fitch</a>, בלוקים 2 ו-5.</div>
+        <div class="reveal-step"><strong>סעיף 4:</strong> <span dir="ltr">WX = 1, YZ = 1, WZ = 2, XY = 2, WY = 3, XZ = 3</span>. מאחדים את <span dir="ltr">WX</span> ואת <span dir="ltr">YZ</span> (שוויון, בלי תלות בסדר), ואז <span dir="ltr">d(WX,YZ) = (3+2+2+3)/4 = 2.5</span>. העץ זהה לעץ החסכוני. <span dir="ltr">UPGMA</span> מניחה שעון מולקולרי: קצב אבולוציה קבוע. לומדים בפרק <a href="37-upgma.html">UPGMA</a>, בלוקים 2 ו-3.</div>
+        <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 24–32, 34–39, 65–70, 86–89</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. חלק ב׳: בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">למשתנה מקרי יש 8 תוצאות אפשריות. מה ה<span class="term" data-term="entropy">אנטרופיה</span> הגבוהה ביותר שיכולה להיות לו, ומתי מגיעים אליה?</p>
@@ -404,7 +425,43 @@ Accuracy = (45 + 9455) / 10000 = 0.95</code></pre>
       </ul>
     </div>
 
-    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 8, 94; <span dir="ltr">lecture-03.pdf</span>, עמ׳ 11, 105–106; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 99–101; <span dir="ltr">lecture-05.pdf</span>, עמ׳ 101–104; <span dir="ltr">lecture-06.pdf</span>, עמ׳ 13–16, 73–77, 119–122; <span dir="ltr">lecture-07.pdf</span>, עמ׳ 24–25, 41–42, 62–63; <span dir="ltr">lecture-08.pdf</span>, עמ׳ 25, 58, 86–87, 103</p>
+    <div class="quiz">
+      <p class="quiz-q">שני חוקרים השרישו אותו עץ ללא שורש במקומות שונים, וקיבלו אותו ציון חיסכון. כל אחד טוען שהציון מוכיח שהשורש שלו נכון. מה נכון?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. ההשרשה אינה משנה את הציון.">החיסכון אינו מבחין בין מקומות השורש</button></li>
+        <li><button data-feedback="סדר הציור אינו קריטריון.">העץ שצויר ראשון הוא הנכון</button></li>
+        <li><button data-feedback="ציון זהה הוא בדיוק מה שצפוי.">אחד מהם טעה בחישוב, כי השרשה משנה את הציון</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ברשת צומת מרכזי <span dir="ltr">H</span> מחובר לכל ששת הצמתים של טבעת (מעגל). מוציאים את <span dir="ltr">H</span>. מה קורה לקוטר?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="בלי H, צמתים מנוגדים בטבעת במרחק 3.">נשאר <span dir="ltr">2</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. עם המרכז כל זוג במרחק לכל היותר 2, ובטבעת של שישה עד 3.">עולה מ-<span dir="ltr">2</span> ל-<span dir="ltr">3</span></button></li>
+        <li><button data-feedback="הוצאת צומת לא מקצרת כאן מסלולים.">יורד מ-<span dir="ltr">2</span> ל-<span dir="ltr">1</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בעץ <span dir="ltr">((((Pine,Moss),Green),Red),Amoeba);</span> מגדירים קבוצה: <span dir="ltr">Red, Green, Moss</span>. איזה שינוי יהפוך אותה למונופילטית?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. אז הקבוצה כוללת את כל צאצאי האב המשותף.">להוסיף את <span dir="ltr">Pine</span></button></li>
+        <li><button data-feedback="אז האב המשותף הוא השורש, ו-Red ו-Pine חסרים.">להוסיף את <span dir="ltr">Amoeba</span> במקום <span dir="ltr">Red</span></button></li>
+        <li><button data-feedback="Red ו-Green בלבד משאירים בחוץ את Moss ואת Pine.">להוציא את <span dir="ltr">Moss</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">סטודנט מריץ את <span dir="ltr">Fitch</span> על ארבעה רצפים ומצפה לקבל את העץ. מה חסר לו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הקלט כולל עץ במבנה קבוע; האלגוריתם מחשב לו ציון.">שום דבר: האלגוריתם בונה את העץ מהרצפים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. Fitch מחשב ציון לעץ נתון.">עץ נתון, שאותו האלגוריתם מנקד; כדי לבחור משווים ציונים של עצים</button></li>
+        <li><button data-feedback="זה הקלט של שיטות מרחקים כמו UPGMA.">מטריצת מרחקים בין הזוגות</button></li>
+      </ul>
+    </div>
+
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 8, 94; <span dir="ltr">lecture-03.pdf</span>, עמ׳ 11, 105–106; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 99–101; <span dir="ltr">lecture-05.pdf</span>, עמ׳ 101–104; <span dir="ltr">lecture-06.pdf</span>, עמ׳ 13–16, 73–77, 119–122; <span dir="ltr">lecture-07.pdf</span>, עמ׳ 24–25, 41–42, 62–63; <span dir="ltr">lecture-08.pdf</span>, עמ׳ 25, 58, 86–87, 103; <span dir="ltr">lecture-09.pdf</span>, עמ׳ 7, 34–42, 109, 114</p>
   </section>
 
 </main>

@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פילוגניה: עצים, קבוצות ושורש</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="36-phylogeny-trees">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: עץ שמספר היסטוריה</h2>
+    <p>
+      <span class="term" data-term="phylogeny">פילוגניה</span> (<span dir="ltr">Phylogeny</span>) משתמשת בעצים כדי להציג קשרים בין ישויות ביולוגיות. מטרותיה לפי השקפים:
+    </p>
+    <ul>
+      <li>לשחזר את הקשרים הגניאולוגיים בין ישויות ביולוגיות (מינים, חלבונים).</li>
+      <li>להעריך את זמן הפיצול בין מינים.</li>
+      <li>לתזמן את רצף האירועים לאורך קווים אבולוציוניים.</li>
+    </ul>
+    <figure class="pdf-figure">
+      <img src="../figures/36-phylogeny-trees/tree-parts.png" alt="עץ פילוגנטי עם שורש, צמתים פנימיים, ענפים, חמישה עלים A עד E, זוג אחים D ו-E וציר זמן" loading="lazy">
+      <figcaption>חלקי העץ: העלים בצד ימין, השורש בצד שמאל, והזמן זורם מהשורש אל העלים · <span dir="ltr">lecture-09.pdf</span>, עמ׳ 5</figcaption>
+    </figure>
+    <table>
+      <thead><tr><th>המונח</th><th>המשמעות</th></tr></thead>
+      <tbody>
+        <tr><td><span class="term" data-term="otu">OTU</span> (<span dir="ltr">Operational taxonomic unit</span>)</td><td>צומת קיצוני (עלה): ישות שחיה היום. נקרא גם <span dir="ltr">tip</span> או <span dir="ltr">taxon</span></td></tr>
+        <tr><td><span class="term" data-term="htu">HTU</span> (<span dir="ltr">Hypothetical taxonomic unit</span>)</td><td>צומת פנימי: אב קדמון משוחזר, ישות שהייתה קיימת בעבר</td></tr>
+        <tr><td>ענפים (<span dir="ltr">Branches</span>)</td><td>הקשתות שמחברות את הצמתים</td></tr>
+        <tr><td>צמתים (<span dir="ltr">Nodes</span>)</td><td>כל הצמתים: <span dir="ltr">OTU</span>, <span dir="ltr">HTU</span> והשורש</td></tr>
+        <tr><td><span class="term" data-term="root-node">שורש</span> (<span dir="ltr">Root</span>)</td><td>האב הקדמון של כל העלים. ממנו יש מסלול יחיד לכל מין</td></tr>
+        <tr><td><span class="term" data-term="sister-taxa">קבוצות אחות</span> (<span dir="ltr">Sister taxa</span>)</td><td>היחסים הקרובים ביותר בעץ: רק צומת אחד מפריד ביניהן</td></tr>
+        <tr><td><span class="term" data-term="ingroup">Ingroup</span></td><td>קבוצת מינים שמשוער שהם קרובים זה לזה יותר מאשר לכל אחד ממיני ה-<span dir="ltr">outgroup</span></td></tr>
+        <tr><td><span class="term" data-term="outgroup">Outgroup</span></td><td>קבוצה חיצונית לקבוצה הנחקרת</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 3–6</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. קבוצה מונופילטית וקבוצה פרהפילטית</h2>
+    <aside class="callout callout-key">
+      <p><span class="term" data-term="monophyletic">קבוצה מונופילטית</span> (<span dir="ltr">monophyletic</span>, קלדה) כוללת את האב הקדמון המשותף ואת <strong>כל</strong> צאצאיו. <span class="term" data-term="paraphyletic">קבוצה פרהפילטית</span> (<span dir="ltr">paraphyletic</span>) כוללת את האב הקדמון המשותף אבל <strong>רק חלק</strong> מצאצאיו.</p>
+    </aside>
+    <figure class="pdf-figure">
+      <img src="../figures/36-phylogeny-trees/monophyletic.png" alt="העץ A עד E עם אליפסות סביב כל קלדה: B ו-C, A עם B ו-C, D עם E, וכל העלים יחד" loading="lazy">
+      <figcaption>כל אליפסה מקיפה קלדה · <span dir="ltr">lecture-09.pdf</span>, עמ׳ 7</figcaption>
+    </figure>
+    <p>הדוגמה לקבוצה פרהפילטית היא הזוחלים:</p>
+    <figure class="pdf-figure">
+      <img src="../figures/36-phylogeny-trees/reptiles.png" alt="עץ של ציפורים, תנינים, נחשים ולטאות, צבים ויונקים, וסוגריים שמסמנים את הזוחלים בלי הציפורים" loading="lazy">
+      <figcaption>״זוחלים״ כוללים את התנינים, הנחשים והלטאות והצבים, אבל לא את הציפורים, שהן צאצאיות של אותו אב · <span dir="ltr">lecture-09.pdf</span>, עמ׳ 8</figcaption>
+    </figure>
+    <div class="reveal">
+      <p><strong>שאלה מהשקפים:</strong> לפי העץ, איזה היגד נכון? (1) אצות ירוקות קרובות לאצות אדומות יותר מאשר לטחבים. (2) אצות ירוקות קרובות לטחבים יותר מאשר לאצות אדומות. (3) הן קרובות לשתי הקבוצות באותה מידה. (4) הן קרובות לאצות האדומות אך לא לטחבים.</p>
+      <figure class="pdf-figure">
+        <img src="../figures/36-phylogeny-trees/algae.png" alt="עץ מדורג: אמבה, אצה אדומה, אצה ירוקה, טחב ואורן" loading="lazy">
+        <figcaption><span dir="ltr">lecture-09.pdf</span>, עמ׳ 14</figcaption>
+      </figure>
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>התשובה (מסומנת בשקף): היגד 2.</strong> לאצה הירוקה ולטחב (ולאורן) יש אב קדמון משותף מאוחר יותר מהאב המשותף שלה ושל האצה האדומה.</div>
+        <div class="reveal-step">השקף מוסיף: אצות אדומות, אצות ירוקות וטחבים יחד הם קבוצה פרהפילטית, כי האורן, צאצא של אותו אב, אינו בתוכה.</div>
+      </div>
+    </div>
+    <aside class="callout callout-warn">
+      <p>קרבה נקראת לפי האב הקדמון המשותף, לא לפי הסמיכות של השמות בשורת העלים.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 6–8, 14–16</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. עצים עם שורש ובלי שורש</h2>
+    <p>
+      <span class="term" data-term="rooted-tree">עץ עם שורש</span> מראה כיוון בזמן: מהאב הקדמון אל הצאצאים. <span class="term" data-term="unrooted-tree">עץ ללא שורש</span> מראה רק מי קרוב למי.
+    </p>
+    <figure class="pdf-figure">
+      <img src="../figures/36-phylogeny-trees/rooted-unrooted.png" alt="משמאל עץ עם שורש וציר זמן, מימין אותם חמישה עלים בעץ ללא שורש" loading="lazy">
+      <figcaption><span dir="ltr">lecture-09.pdf</span>, עמ׳ 9</figcaption>
+    </figure>
+    <p>לשלושה <span dir="ltr">OTU</span> יש עץ אחד בלי שורש. אפשר לתקוע את השורש בכל אחד משלושת הענפים, ולכן יש שלושה עצים עם שורש:</p>
+    <figure class="pdf-figure">
+      <img src="../figures/36-phylogeny-trees/three-otus.png" alt="עץ ללא שורש של A, B ו-C עם נקודה צבעונית בכל ענף, ושלושה עצים עם שורש שמתקבלים מהן" loading="lazy">
+      <figcaption>כל צבע מסמן את מקום השורש · <span dir="ltr">lecture-09.pdf</span>, עמ׳ 10</figcaption>
+    </figure>
+    <p>לארבעה <span dir="ltr">OTU</span> יש שלושה עצים בלי שורש. לכל אחד מהם חמישה ענפים, וכל ענף הוא מקום אפשרי לשורש, ולכן יש <span dir="ltr">15</span> עצים עם שורש.</p>
+    <figure class="pdf-figure">
+      <img src="../figures/36-phylogeny-trees/five-rootings.png" alt="עץ ללא שורש של ארבעה עלים עם חמישה מקומות שורש, וחמשת העצים המתקבלים" loading="lazy">
+      <figcaption>חמישה מקומות שורש בעץ אחד של ארבעה · <span dir="ltr">lecture-09.pdf</span>, עמ׳ 12</figcaption>
+    </figure>
+    <table>
+      <thead><tr><th>מספר <span dir="ltr">OTU</span></th><th>עצים בלי שורש</th><th>עצים עם שורש</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">3</span></td><td><span dir="ltr">1</span></td><td><span dir="ltr">3</span></td></tr>
+        <tr><td><span dir="ltr">4</span></td><td><span dir="ltr">3</span></td><td><span dir="ltr">15</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 9–13</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. רק עץ אחד נכון</h2>
+    <p>
+      אבולוציה היא תהליך היסטורי, ולכן רק סיפור אבולוציוני אחד הוא הנכון. עבור <span dir="ltr">20</span> <span dir="ltr">OTU</span> יש <span dir="ltr">8,200,794,532,637,891,559,375</span> עצים אפשריים, וכולם חוץ מאחד שגויים.
+    </p>
+    <p>
+      את העץ משחזרים לפי <strong>קריטריון החלטה</strong>, למשל ״דמיון = קרבה״. העץ המשוחזר טוב לכל היותר כמו ההנחות של המודל שבנה אותו.
+    </p>
+    <aside class="callout callout-exam">
+      <p>שיטות שונות מניחות הנחות שונות. כשקוראים עץ משוחזר כדאי לשאול לפי איזה קריטריון נבנה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 17–18</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. עצים מולקולריים, עץ מינים ועץ גנים</h2>
+    <p>ההרצאה עוסקת בעצים מולקולריים. היתרונות של נתונים מולקולריים:</p>
+    <ul>
+      <li>ישויות מולקולריות הן תמיד מורשות.</li>
+      <li>תיאור המידע המולקולרי הוא חד-משמעי.</li>
+      <li>מידע מולקולרי הוא כמותי, ונפוץ.</li>
+      <li>קל יותר לזהות הומולוגיה מולקולרית מהומולוגיה מורפולוגית.</li>
+      <li>דמיון מולקולרי קורלטיבי למרחק אבולוציוני.</li>
+    </ul>
+    <table>
+      <thead><tr><th>העץ</th><th>מה הוא מייצג</th></tr></thead>
+      <tbody>
+        <tr><td><span class="term" data-term="species-tree">עץ מינים</span> (<span dir="ltr">species tree</span>)</td><td>היחסים האבולוציוניים בין מינים: תהליך הספציאציה</td></tr>
+        <tr><td><span class="term" data-term="gene-tree">עץ גנים</span> (<span dir="ltr">gene tree</span>)</td><td>האבולוציה של הגן. לגנים שונים יכולה להיות היסטוריה אבולוציונית שונה</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 19–20</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. לכתוב עץ כשורה: פורמט Newick</h2>
+    <p><span class="term" data-term="newick">פורמט <span dir="ltr">Newick</span></span> כותב עץ בטקסט, לפי שלושה כללים:</p>
+    <ul>
+      <li>סוגריים מקיפים קלדה.</li>
+      <li>פסיק מפריד בין חברי הקלדה.</li>
+      <li>התו האחרון הוא תמיד נקודה-פסיק.</li>
+    </ul>
+    <figure class="pdf-figure">
+      <img src="../figures/36-phylogeny-trees/newick.png" alt="עץ שבו A ו-C אחים ו-B ו-D אחים, ולידו הכתיב ((A,C),(B,D));" loading="lazy">
+      <figcaption><span dir="ltr">lecture-09.pdf</span>, עמ׳ 21</figcaption>
+    </figure>
+<pre><code>((A,C),(B,D));</code></pre>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 21</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">בעץ <span dir="ltr">(((P,Q),R),S);</span> חוקר מגדיר קבוצה של <span dir="ltr">P</span> ו-<span dir="ltr">R</span> יחד עם אביהם המשותף. איזו קבוצה זו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="קלדה חייבת לכלול את כל הצאצאים של האב, ו-Q חסר.">מונופילטית, כי יש בה אב משותף</button></li>
+        <li><button data-correct="true" data-feedback="נכון. האב המשותף של P ו-R הוא גם אביו של Q, ו-Q נשאר בחוץ: רק חלק מהצאצאים.">פרהפילטית, כי <span dir="ltr">Q</span> צאצא של אותו אב ואינו בה</button></li>
+        <li><button data-feedback="קבוצות אחות מופרדות בצומת אחד, ו-P ו-R אינם כאלה: האח של P הוא Q.">זוג קבוצות אחות</button></li>
+        <li><button data-feedback="Outgroup הוא קבוצה חיצונית לקבוצה הנחקרת, כאן S מתאים לתפקיד.">ה-<span dir="ltr">outgroup</span> של העץ</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בעץ <span dir="ltr">((Wolf,Dog),(Cat,Lion));</span> מה נכון לגבי הקרבה של <span dir="ltr">Dog</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הסמיכות בכתיבה לא קובעת. בין Dog ל-Cat עוברים דרך השורש.">הוא קרוב ל-<span dir="ltr">Cat</span> יותר, כי הם כתובים זה ליד זה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. Dog ו-Wolf בתוך אותם סוגריים פנימיים, ולכן הם קבוצות אחות.">קבוצת האחות שלו היא <span dir="ltr">Wolf</span></button></li>
+        <li><button data-feedback="ל-Dog ול-Lion אב משותף רק בשורש, כמו ל-Dog ול-Cat.">הוא קרוב ל-<span dir="ltr">Lion</span> יותר מאשר ל-<span dir="ltr">Cat</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">שני סטודנטים קיבלו אותו עץ ללא שורש של ארבעה מינים, ובחרו מקום שורש שונה. מה יכול להשתנות ביניהם?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. השורש קובע את כיוון הזמן, ולכן אילו קבוצות הן קלדות. החיבורים עצמם נשארים.">אילו קבוצות נחשבות קלדות ומי התפצל ראשון</button></li>
+        <li><button data-feedback="הענפים והצמתים המקוריים נשארים כפי שהם; רק נוסף שורש על ענף.">אילו ענפים מחברים בין הצמתים</button></li>
+        <li><button data-feedback="השורש לא מוסיף ולא מוריד עלים.">מספר ה-<span dir="ltr">OTU</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">עץ ללא שורש של חמישה עלים, שבו כל צומת פנימי מחבר שלושה ענפים, מכיל <span dir="ltr">7</span> ענפים. בכמה דרכים אפשר להפוך אותו לעץ עם שורש, לפי הרעיון של השקפים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="חמש הוא מספר העלים, אבל גם ענף פנימי יכול לקבל שורש.">ב-<span dir="ltr">5</span> דרכים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. כל ענף הוא מקום אפשרי לשורש, כמו 3 ענפים בשלושה עלים ו-5 ענפים בארבעה.">ב-<span dir="ltr">7</span> דרכים</button></li>
+        <li><button data-feedback="15 הוא מספר העצים עם שורש לארבעה OTU, ושם יש שלושה עצים ללא שורש כפול חמישה ענפים.">ב-<span dir="ltr">15</span> דרכים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">שני עצים של גנים שונים, מאותם ארבעה מינים, יצאו שונים. איזו מסקנה מתאימה לשקפים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ייתכן ששניהם מתארים נכון את הגן שלהם.">אחד מהם בהכרח חושב לא נכון</button></li>
+        <li><button data-correct="true" data-feedback="נכון. עץ גנים מתאר את האבולוציה של הגן, ולגנים שונים יכולה להיות היסטוריה שונה.">זה אפשרי: עץ גנים אינו בהכרח עץ המינים</button></li>
+        <li><button data-feedback="נתונים מולקולריים הם דווקא כמותיים וחד-משמעיים לפי השקף.">נתונים מולקולריים אינם מתאימים לבניית עצים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">תוכנה החזירה עץ של <span dir="ltr">20</span> מינים שנבנה לפי ״דמיון = קרבה״. מה אפשר לטעון עליו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="תוכנה בוחרת לפי קריטריון; היא לא יודעת מה קרה בהיסטוריה.">זה העץ הנכון, כי הוא חושב מכל העצים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. העץ המשוחזר טוב לכל היותר כמו ההנחות של המודל.">הוא טוב רק במידה שההנחה שלפיה נבנה נכונה</button></li>
+        <li><button data-feedback="אפשר לשחזר עץ לפי קריטריון; השאלה היא כמה הוא תקף.">אי אפשר לבנות עץ כלל, כי יש יותר מדי אפשרויות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">איזה כתיב <span dir="ltr">Newick</span> מתאר עץ שבו <span dir="ltr">X</span> ו-<span dir="ltr">Y</span> אחים, <span dir="ltr">Z</span> אח של הזוג, ו-<span dir="ltr">W</span> מחוץ לשלושתם?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="כאן יש שני זוגות, ו-Z אח של W ולא של הזוג X,Y."><span dir="ltr">((X,Y),(Z,W));</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. הסוגריים הפנימיים הם הזוג, אחריהם הקלדה עם Z, ולבסוף W."><span dir="ltr">(((X,Y),Z),W);</span></button></li>
+        <li><button data-feedback="כאן Y ו-Z הם הזוג הפנימי."><span dir="ltr">((X,(Y,Z)),W);</span></button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

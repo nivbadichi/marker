@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>חיסכון מרבי ואלגוריתם Fitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="38-fitch-parsimony">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: העץ שדורש הכי מעט שינויים</h2>
+    <p>
+      לפי עקרון <span class="term" data-term="maximum-parsimony">החיסכון</span> (<span dir="ltr">Parsimony</span>) מחפשים את <strong>המספר המינימלי</strong> של שינויים אבולוציוניים שדרוש כדי להסביר את הרצפים על עץ נתון.
+    </p>
+    <p>
+      <span class="term" data-term="parsimony-score">ציון החיסכון</span> (<span dir="ltr">Parsimony score</span>) נקרא גם <span dir="ltr">tree length</span>, והוא כולל את כל האתרים, גם האינפורמטיביים וגם שאינם אינפורמטיביים.
+      <span class="term" data-term="fitch-algorithm">אלגוריתם <span dir="ltr">Fitch</span></span> (<span dir="ltr">1971</span>) מחשב את הציון, ומאפשר לנתח בקלות עצים עם יותר מארבעה <span class="term" data-term="otu">OTU</span>.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 33, 35</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. האלגוריתם</h2>
+    <p><strong>הקלט:</strong> עץ במבנה קבוע, ותו (<span dir="ltr">A, C, G, T</span>) בכל עלה. האלגוריתם עובד על <strong>כל עמדה ברצף בנפרד</strong>, ועולה מהעלים אל השורש.</p>
+    <aside class="callout callout-key">
+      <p>בכל צומת פנימי מחשבים את <strong>החיתוך</strong> של קבוצות הילדים. אם אינו ריק, שומרים אותו, ואין צורך בשינוי. אם הוא ריק, לוקחים את <strong>האיחוד</strong> ומוסיפים שינוי אחד (<span dir="ltr">+1</span>).</p>
+    </aside>
+    <p><strong>הפלט:</strong> מספר השינויים המינימלי בעמדה, וקבוצת תווים אפשריים בכל צומת (אפשר אחר כך לבחור תו מסוים לכל צומת, בשלב <span dir="ltr">down-pass</span>). ציון העץ כולו הוא סכום הציונים של כל העמדות.</p>
+    <p>לפי השקף, האלגוריתם מהיר ואלגנטי (<span dir="ltr">O(n)</span>), משמש בסיס לשיטת <span dir="ltr">Maximum Parsimony</span>, מתאים לדנ״א ולחלבונים, וקל להרחבה לרצפים שלמים, עמדה אחר עמדה.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 34–39</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. דוגמה מהשקפים: עמדה אחת, חמישה מינים</h2>
+    <figure class="pdf-figure">
+      <img src="../figures/38-fitch-parsimony/fitch-tree.png" alt="עץ של תרנגולת C, ברווז A, גורילה C, אדם A ושימפנזה G, עם הקבוצות בכל צומת" loading="lazy">
+      <figcaption>הקבוצות בצמתים: באדום איחוד, בסגול חיתוך · <span dir="ltr">lecture-09.pdf</span>, עמ׳ 34</figcaption>
+    </figure>
+    <div class="reveal">
+      <p><strong>נסו לפני שמסתכלים:</strong> מה הקבוצה בכל צומת, וכמה שינויים?</p>
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step">תרנגולת-ברווז: <span dir="ltr">{C} ∩ {A}</span> ריק, לכן <span dir="ltr">{A,C}</span>, <span dir="ltr">+1</span>.</div>
+        <div class="reveal-step">אדם-שימפנזה: <span dir="ltr">{A} ∩ {G}</span> ריק, לכן <span dir="ltr">{A,G}</span>, <span dir="ltr">+1</span>.</div>
+        <div class="reveal-step">גורילה עם הזוג: <span dir="ltr">{C} ∩ {A,G}</span> ריק, לכן <span dir="ltr">{A,C,G}</span>, <span dir="ltr">+1</span>.</div>
+        <div class="reveal-step">שורש: <span dir="ltr">{A,C} ∩ {A,C,G} = {A,C}</span>, אינו ריק, בלי שינוי.</div>
+        <div class="reveal-step"><strong>הציון: <span dir="ltr">3</span></strong>, כמספר פעולות האיחוד.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 34, 37–39</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. ומה עם השורש?</h2>
+    <p>אפשר לשים את השורש על כל אחד מהענפים של העץ ללא שורש:</p>
+    <figure class="pdf-figure">
+      <img src="../figures/38-fitch-parsimony/root-places.png" alt="עץ ללא שורש של O, H, C ו-G עם חמישה מקומות שורש, וליד כל אחד העץ עם השורש המתקבל" loading="lazy">
+      <figcaption>חמש דרכים להשריש אותו עץ · <span dir="ltr">lecture-09.pdf</span>, עמ׳ 40</figcaption>
+    </figure>
+    <aside class="callout callout-key">
+      <p>ההשרשה אינה משנה את ציון החיסכון: אחרי ״כיפוף״ העץ, כל שינוי נשאר צמוד לאותו ענף. לכן מותר לחשב על עץ עם שורש.</p>
+    </aside>
+    <figure class="pdf-figure">
+      <img src="../figures/38-fitch-parsimony/rooting-score.png" alt="עץ ללא שורש ולידו אותו עץ עם שורש, עם שני הענפים שבהם יש שינוי מסומנים באדום" loading="lazy">
+      <figcaption>שני שינויים, על אותם ענפים בשתי הצורות · <span dir="ltr">lecture-09.pdf</span>, עמ׳ 41</figcaption>
+    </figure>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 40–42</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. תרגיל מהשקפים: שלוש עמדות</h2>
+    <figure class="pdf-figure">
+      <img src="../figures/38-fitch-parsimony/exercise-tree.png" alt="עץ ללא שורש של O, H, C, X ו-Y, וטבלת שלוש עמדות לכל מין" loading="lazy">
+      <figcaption>מה הציון של העץ? · <span dir="ltr">lecture-09.pdf</span>, עמ׳ 43</figcaption>
+    </figure>
+    <table dir="ltr">
+      <thead><tr><th>Taxon</th><th>1</th><th>2</th><th>3</th></tr></thead>
+      <tbody>
+        <tr><th>H</th><td>A</td><td>C</td><td>C</td></tr>
+        <tr><th>O</th><td>A</td><td>G</td><td>T</td></tr>
+        <tr><th>C</th><td>A</td><td>A</td><td>G</td></tr>
+        <tr><th>X</th><td>C</td><td>T</td><td>A</td></tr>
+        <tr><th>Y</th><td>C</td><td>A</td><td>G</td></tr>
+      </tbody>
+    </table>
+    <div class="reveal">
+      <p>העץ עם שורש: <span dir="ltr">((O,H),(C,(X,Y)));</span></p>
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>עמדה 1:</strong> <span dir="ltr">(O,H) = {A}</span>, <span dir="ltr">(X,Y) = {C}</span>, <span dir="ltr">C</span> עם <span dir="ltr">(X,Y)</span>: <span dir="ltr">{A,C}</span> (<span dir="ltr">+1</span>), שורש <span dir="ltr">{A}</span>. ציון <span dir="ltr">1</span>.</div>
+        <div class="reveal-step"><strong>עמדה 2:</strong> <span dir="ltr">(O,H) = {C,G}</span> (<span dir="ltr">+1</span>), <span dir="ltr">(X,Y) = {T,A}</span> (<span dir="ltr">+1</span>), <span dir="ltr">C</span> איתם <span dir="ltr">{A}</span>, שורש <span dir="ltr">{A,C,G}</span> (<span dir="ltr">+1</span>). ציון <span dir="ltr">3</span>.</div>
+        <div class="reveal-step"><strong>עמדה 3:</strong> <span dir="ltr">(O,H) = {C,T}</span> (<span dir="ltr">+1</span>), <span dir="ltr">(X,Y) = {G,A}</span> (<span dir="ltr">+1</span>), <span dir="ltr">C</span> איתם <span dir="ltr">{G}</span>, שורש <span dir="ltr">{C,T,G}</span> (<span dir="ltr">+1</span>). ציון <span dir="ltr">3</span>.</div>
+        <div class="reveal-step"><strong>ציון העץ: <span dir="ltr">1 + 3 + 3 = 7</span></strong>.</div>
+      </div>
+    </div>
+    <aside class="callout callout-note">
+      <p>בציורים של שקפים 46–47 התווים של <span dir="ltr">O</span> ושל <span dir="ltr">H</span>, ושל <span dir="ltr">X</span> ושל <span dir="ltr">Y</span>, מוחלפים לעומת הטבלה. הם אחים בעץ, ולכן הציון אינו משתנה. הטבלה כאן היא זו שבשקף 43.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 43–50</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">בצומת פנימי הקבוצות של שני הילדים הן <span dir="ltr">{G,T}</span> ו-<span dir="ltr">{T}</span>. מה קורה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. החיתוך אינו ריק, ולכן אין שינוי נוסף.">הקבוצה <span dir="ltr">{T}</span>, בלי שינוי</button></li>
+        <li><button data-feedback="איחוד לוקחים רק כשהחיתוך ריק.">הקבוצה <span dir="ltr">{G,T}</span>, ושינוי אחד</button></li>
+        <li><button data-feedback="החיתוך נשמר, אבל שינוי נספר רק כשהוא ריק.">הקבוצה <span dir="ltr">{T}</span>, ושינוי אחד</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בעמדה אחת, בעץ <span dir="ltr">((K,L),(M,N));</span> התווים הם <span dir="ltr">K=G, L=G, M=A, N=A</span>. מה ציון העמדה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ארבעה עלים אינם ארבעה שינויים; זוגות זהים לא עולים דבר."><span dir="ltr">2</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. (K,L)={G}, (M,N)={A}, ובשורש החיתוך ריק: שינוי אחד."><span dir="ltr">1</span></button></li>
+        <li><button data-feedback="יש שני תווים שונים בעץ, ולכן לפחות שינוי אחד."><span dir="ltr">0</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">אותם תווים, <span dir="ltr">K=G, L=G, M=A, N=A</span>, אבל העץ <span dir="ltr">((K,M),(L,N));</span>. מה הציון, ואיזה עץ עדיף לפי החיסכון?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. (K,M)={A,G} ו-(L,N)={A,G} עולים 2, והשורש לא עולה. בעץ הקודם הציון 1, ולכן הוא עדיף.">ציון <span dir="ltr">2</span>, ולכן עדיף העץ <span dir="ltr">((K,L),(M,N));</span></button></li>
+        <li><button data-feedback="המבנה משפיע על הציון: כאן כל זוג מערב שני תווים.">ציון <span dir="ltr">1</span>, ושני העצים שקולים</button></li>
+        <li><button data-feedback="חיסכון מעדיף את הציון הנמוך, לא הגבוה.">ציון <span dir="ltr">2</span>, ולכן הוא עדיף</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">חישבו ציון לעץ עם שורש, ואחר כך הזיזו את השורש לענף אחר של אותו עץ ללא שורש. מה צפוי לקרות לציון?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. השינויים נשארים על אותם ענפים.">הוא לא ישתנה</button></li>
+        <li><button data-feedback="ההשרשה משנה את כיוון הזמן, לא את מספר השינויים הדרוש.">הוא יגדל באחד</button></li>
+        <li><button data-feedback="הציון אינו תלוי במקום השורש, ולכן אין מקום ״טוב״ יותר מבחינתו.">הוא עשוי לרדת אם השורש ממוקם טוב</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לשלוש עמדות ציונים של <span dir="ltr">2</span>, <span dir="ltr">0</span> ו-<span dir="ltr">1</span>. מה אפשר לומר?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="עמדה עם ציון 0 היא עמדה שבה כל העלים זהים; היא לא מבטלת את האחרות.">ציון העץ <span dir="ltr">0</span>, כי יש עמדה בלי שינויים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ציון העץ הוא סכום העמדות.">ציון העץ <span dir="ltr">3</span></button></li>
+        <li><button data-feedback="ציון העץ אינו המקסימום אלא הסכום.">ציון העץ <span dir="ltr">2</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צומת פנימי קיבל את הקבוצה <span dir="ltr">{A,C}</span> בסוף המעבר מהעלים לשורש. איך נכון לקרוא את זה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="האב הקדמון נשא תו אחד בעמדה; הקבוצה מתארת את האפשרויות.">האב הקדמון נשא את שני התווים בעמדה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. אלה התווים האפשריים בצומת, ואפשר לבחור אחד בשלב down-pass.">שני תווים אפשריים, ואחד מהם ייבחר בהמשך</button></li>
+        <li><button data-feedback="שינוי נספר בזמן בניית הקבוצה, לא מעצם גודלה.">בצומת הזה יש שני שינויים</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

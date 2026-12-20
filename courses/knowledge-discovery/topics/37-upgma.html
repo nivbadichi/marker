@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>שחזור עצים לפי מרחקים: UPGMA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="37-upgma">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. שני סוגי נתונים, שתי משפחות שיטות</h2>
+    <table>
+      <thead><tr><th>המשפחה</th><th>מה נכנס אליה</th></tr></thead>
+      <tbody>
+        <tr><td><span class="term" data-term="distance-methods">שיטות מבוססות מרחקים</span> (<span dir="ltr">distance methods</span>)</td><td>מידע על <strong>זוגות</strong> של <span class="term" data-term="otu">OTU</span></td></tr>
+        <tr><td><span class="term" data-term="character-methods">שיטות מבוססות עמדה</span> (<span dir="ltr">character based methods</span>)</td><td>נתונים על עמדות מסוימות ב<span class="term" data-term="msa">יישור מרובה</span> (<span dir="ltr">MSA</span>) ומה יש בהן</td></tr>
+      </tbody>
+    </table>
+    <p>
+      בשיטות מרחקים הקלט הוא <strong>מטריצת מרחקים</strong>: מרחק בין כל זוג, שנגזר ממספר השינויים בין הבסיסים או חומצות האמינו.
+      ההנחה: זוג רצפים ששונים זה מזה ב-<span dir="ltr">5%</span> קרוב אבולוציונית יותר מזוג ששונה ב-<span dir="ltr">10%</span>.
+      אלגוריתמים: <span dir="ltr">UPGMA</span>, <span dir="ltr">Minimum Evolution (ME)</span> ו-<span dir="ltr">Neighbor Joining (NJ)</span>.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 22–23</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. מהי UPGMA</h2>
+    <p>
+      <span class="term" data-term="upgma">UPGMA</span> (<span dir="ltr">Unweighted pair-group method with arithmetic means</span>):
+    </p>
+    <ul>
+      <li>השיטה הפשוטה ביותר לשחזור עצים.</li>
+      <li>אחת השיטות היחידות שמסתיימות בעץ <span class="term" data-term="rooted-tree">עם שורש</span>.</li>
+      <li>הטופולוגיה ואורכי הענפים משוחזרים בה יחד.</li>
+      <li>מניחה <span class="term" data-term="molecular-clock">שעון מולקולרי</span>: קצב האבולוציה קבוע לאורך זמן בענפים השונים.</li>
+    </ul>
+    <aside class="callout callout-key">
+      <p>בכל צעד: מוצאים את הזוג עם המרחק הקטן ביותר, מאחדים אותו לצומת, ומחשבים את המרחק מהצומת החדש לכל האחרים כממוצע. חוזרים עד שנשאר עץ אחד.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 24, 27–31</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. הדוגמה מהשקפים: חמישה מינים</h2>
+    <figure class="pdf-figure">
+      <img src="../figures/37-upgma/matrix.png" alt="מטריצת מרחקים בין תרד, אורז, יתוש, קוף ואדם" loading="lazy">
+      <figcaption>מרחקים ביחידות של החלפות נוקלאוטידים לכל <span dir="ltr">1,000</span> אתרים, מחושבים מתוך <span dir="ltr">MSA</span> · <span dir="ltr">lecture-09.pdf</span>, עמ׳ 25</figcaption>
+    </figure>
+    <p><strong>צעד 1.</strong> המרחק הקטן ביותר הוא בין אדם לקוף (<span dir="ltr">3</span>). מאחדים אותם לצומת <span dir="ltr">Mon-Hum</span> ומחשבים מחדש, למשל:</p>
+<pre><code>Dist[Spinach, MonHum]
+  = (Dist[Spinach, Monkey] + Dist[Spinach, Human]) / 2
+  = (91 + 86) / 2 = 88.5</code></pre>
+    <table dir="ltr">
+      <thead><tr><th></th><th>Rice</th><th>Mosquito</th><th>Mon-Hum</th></tr></thead>
+      <tbody>
+        <tr><th>Spinach</th><td>9</td><td>106</td><td>88.5</td></tr>
+        <tr><th>Rice</th><td></td><td>118</td><td>122</td></tr>
+        <tr><th>Mosquito</th><td></td><td></td><td>53</td></tr>
+      </tbody>
+    </table>
+    <p><strong>צעד 2.</strong> עכשיו הקטן ביותר הוא תרד-אורז (<span dir="ltr">9</span>): הם אחים בעץ. מהטבלה הבאה:</p>
+    <table dir="ltr">
+      <thead><tr><th></th><th>Mosquito</th><th>Mon-Hum</th></tr></thead>
+      <tbody>
+        <tr><th>Spi-Ric</th><td>112</td><td>105.25</td></tr>
+        <tr><th>Mosquito</th><td></td><td>53</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-warn">
+      <p>בשקף 31 כתוב <span dir="ltr">165</span> בתא של <span dir="ltr">Rice-Spin</span> מול יתוש. לפי הכלל והמספרים של השקפים, <span dir="ltr">(106+118)/2 = 112</span>, וזה הערך שבטבלה כאן. העץ זהה בשני המקרים, כי המינימום הוא <span dir="ltr">53</span>.</p>
+    </aside>
+    <p><strong>צעד 3.</strong> הקטן ביותר הוא יתוש מול <span dir="ltr">Mon-Hum</span> (<span dir="ltr">53</span>): היתוש מצטרף אליהם. לבסוף מתחברים שני הענפים, <span dir="ltr">Spi-Ric</span> ו-<span dir="ltr">Mos-Mon-Hum</span>, בשורש.</p>
+    <figure class="pdf-figure">
+      <img src="../figures/37-upgma/final-tree.png" alt="העץ הסופי: אורז ותרד בענף אחד, ובענף השני יתוש עם הזוג אדם וקוף" loading="lazy">
+      <figcaption>העץ הסופי · <span dir="ltr">lecture-09.pdf</span>, עמ׳ 32</figcaption>
+    </figure>
+    <p>בפורמט <span class="term" data-term="newick">Newick</span>: <span dir="ltr">((Rice,Spinach),(Mosquito,(Human,Monkey)));</span></p>
+    <p>אותה דרך של איחוד זוגות וחישוב מטריצה חדשה מופיעה בפרק <a href="35-msa-hierarchical.html">אשכול היררכי</a>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 25–32</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. תרגיל על מספרים חדשים</h2>
+    <table dir="ltr">
+      <thead><tr><th></th><th>Q</th><th>R</th><th>S</th></tr></thead>
+      <tbody>
+        <tr><th>P</th><td>20</td><td>8</td><td>30</td></tr>
+        <tr><th>Q</th><td></td><td>24</td><td>26</td></tr>
+        <tr><th>R</th><td></td><td></td><td>34</td></tr>
+      </tbody>
+    </table>
+    <div class="reveal">
+      <p>בנו את העץ ב-<span dir="ltr">UPGMA</span> לפי הכלל של השקפים.</p>
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong></div>
+        <div class="reveal-step"><strong>צעד 1:</strong> המינימום <span dir="ltr">8</span>: מאחדים את <span dir="ltr">P</span> ו-<span dir="ltr">R</span>.</div>
+        <div class="reveal-step"><strong>צעד 2:</strong> <span dir="ltr">d(PR,Q) = (20+24)/2 = 22</span>, <span dir="ltr">d(PR,S) = (30+34)/2 = 32</span>, ו-<span dir="ltr">d(Q,S) = 26</span>. המינימום <span dir="ltr">22</span>: <span dir="ltr">Q</span> מצטרף ל-<span dir="ltr">PR</span>.</div>
+        <div class="reveal-step"><strong>צעד 3:</strong> <span dir="ltr">S</span> מתחבר אחרון, בשורש: <span dir="ltr">(((P,R),Q),S);</span></div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 24–32</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">לחוקרת יש רק טבלה של אחוזי שוני בין כל זוג מינים, בלי הרצפים עצמם. איזו משפחת שיטות אפשר להפעיל?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. הקלט של שיטות אלה הוא בדיוק מטריצת מרחקים בין זוגות.">שיטות מבוססות מרחקים, כמו <span dir="ltr">UPGMA</span></button></li>
+        <li><button data-feedback="שיטות אלה צריכות לדעת מה יש בכל עמדה ביישור.">שיטות מבוססות עמדה</button></li>
+        <li><button data-feedback="לשתי המשפחות קלט שונה, והטבלה מתאימה רק לאחת.">את שתי המשפחות, באותה מידה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בטבלה נוכחית: <span dir="ltr">KL = 14</span>, <span dir="ltr">KM = 40</span>, <span dir="ltr">LM = 36</span>, <span dir="ltr">KN = 25</span>, <span dir="ltr">LN = 31</span>, <span dir="ltr">MN = 18</span>. מאחדים את הזוג הקרוב. מה המרחק מהצומת החדש אל <span dir="ltr">M</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. KL הוא המינימום, וממוצע 40 ו-36 הוא 38.">המרחק <span dir="ltr">38</span></button></li>
+        <li><button data-feedback="36 הוא המינימום, כלומר קישור יחיד ולא ממוצע.">המרחק <span dir="ltr">36</span></button></li>
+        <li><button data-feedback="40 הוא המקסימום, כלומר קישור מלא.">המרחק <span dir="ltr">40</span></button></li>
+        <li><button data-feedback="28 הוא הממוצע של 25 ו-31, כלומר המרחק אל N ולא אל M.">המרחק <span dir="ltr">28</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ידוע שבאחד הענפים קצב השינויים מהיר בהרבה מבאחרים. למה <span dir="ltr">UPGMA</span> עלולה להטעות?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. השיטה מניחה שעון מולקולרי, קצב קבוע; ענף מהיר נראה רחוק יותר ממה שהקרבה ההיסטורית שלו מצדיקה.">היא מניחה קצב אבולוציה קבוע (שעון מולקולרי)</button></li>
+        <li><button data-feedback="היא דווקא מסתיימת בעץ עם שורש.">היא בונה רק עצים ללא שורש</button></li>
+        <li><button data-feedback="UPGMA עובדת על מרחקים, ולא על עמדות בודדות.">היא בודקת כל עמדה ביישור בנפרד</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בשיטת <span dir="ltr">UPGMA</span>, אחרי שאוחדו <span dir="ltr">A</span> ו-<span dir="ltr">B</span>, המרחק הקטן ביותר בטבלה החדשה הוא בין <span dir="ltr">C</span> ל-<span dir="ltr">D</span> ולא אל <span dir="ltr">AB</span>. מה קורה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="אין חובה להרחיב את הצומת שנוצר אחרון; תמיד בוחרים את המינימום.">מצרפים בכל זאת את <span dir="ltr">C</span> אל <span dir="ltr">AB</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. נוצר ענף שני, כמו Spi-Ric לצד Mon-Hum בדוגמה של השקפים.">מאחדים את <span dir="ltr">C</span> ו-<span dir="ltr">D</span> לצומת נפרד</button></li>
+        <li><button data-feedback="ממשיכים עד שהכול מחובר לעץ אחד.">מפסיקים, כי נוצרו שני עצים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">שלושה מינים: <span dir="ltr">XY = 12</span>, <span dir="ltr">XZ = 6</span>, <span dir="ltr">YZ = 14</span>. מה העץ ב-<span dir="ltr">UPGMA</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="X ו-Y במרחק 12, לא הקטן ביותר."><span dir="ltr">((X,Y),Z);</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. XZ = 6 הוא המינימום, ו-Y מתחבר בשורש."><span dir="ltr">((X,Z),Y);</span></button></li>
+        <li><button data-feedback="14 הוא המרחק הגדול ביותר, והשיטה מאחדת את הקטן."><span dir="ltr">((Y,Z),X);</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">זוג רצפים <span dir="ltr">A</span> שונה ב-<span dir="ltr">12</span> עמדות מתוך <span dir="ltr">300</span>, וזוג <span dir="ltr">B</span> ב-<span dir="ltr">15</span> עמדות מתוך <span dir="ltr">500</span>. לפי ההנחה של שיטות המרחקים, איזה זוג קרוב יותר?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="משווים שיעור שוני, לא מספר גולמי: 4% מול 3%.">זוג <span dir="ltr">A</span>, כי יש בו פחות עמדות שונות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. 15/500 = 3%, לעומת 12/300 = 4%.">זוג <span dir="ltr">B</span>, כי שיעור השוני בו קטן יותר</button></li>
+        <li><button data-feedback="שיעורי השוני אינם שווים.">הם קרובים באותה מידה</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

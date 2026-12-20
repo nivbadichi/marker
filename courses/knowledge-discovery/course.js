@@ -10,7 +10,7 @@ window.COURSE = {
   titleEn: 'Methods of Knowledge Discovery',
   subtitle: 'שנקר · תואר שני בהנדסת תוכנה · תשפ״ז',
   lecturer: 'ד״ר שולה שצמן',
-  intro: '<p>איך מפיקים ידע מכמויות גדולות של נתונים: תהליך ה-<span dir="ltr">KDD</span>, עצי החלטה, הערכת מודלים, אשכולות, ייצוג ידע, טקסט ותמונה, רשתות נוירונים, רשתות חברתיות ואבטחת סייבר. הכול לפי ההרצאות של הקורס.</p>',
+  intro: '<p>איך מפיקים ידע מכמויות גדולות של נתונים: תהליך ה-<span dir="ltr">KDD</span>, עצי החלטה, הערכת מודלים, אשכולות, ייצוג ידע, טקסט ותמונה, רשתות נוירונים, רשתות חברתיות, אבטחת סייבר, זיהוי חריגות וביואינפורמטיקה. הכול לפי ההרצאות של הקורס.</p>',
 
   banner: {
     title: 'הבחינה ותנאי המעבר',
@@ -125,21 +125,31 @@ window.COURSE = {
         { id: '34-dynamic-programming-alignment', title: 'יישור בתכנות דינמי ומטריצות PAM ו-BLOSUM', short: 'תכנות דינמי ביישור',
           desc: 'יישור גלובלי ולוקלי, ניקוד, מילוי המטריצה וחזרה אחורה, ומטריצות PAM ו-BLOSUM', minutes: 40, sources: ['lecture-08.pdf'] },
         { id: '35-msa-hierarchical', title: 'יישור מרובה ואשכול היררכי: ClustalW, AGNES ו-DIANA', short: 'יישור מרובה ועצים',
-          desc: 'יישור של שלושה רצפים ויותר, שיטות פרוגרסיביות, ובניית עצים בשיטות AGNES ו-DIANA', minutes: 35, sources: ['lecture-08.pdf'] }
+          desc: 'יישור של שלושה רצפים ויותר, שיטות פרוגרסיביות, ובניית עצים בשיטות AGNES ו-DIANA', minutes: 35, sources: ['lecture-08.pdf'] },
+        { id: '36-phylogeny-trees', title: 'פילוגניה: עצים, קבוצות ושורש', short: 'עצים פילוגנטיים',
+          desc: 'חלקי העץ, קבוצות מונופילטיות ופרהפילטיות, עצים עם שורש ובלעדיו, עץ מינים ועץ גנים ופורמט Newick', minutes: 25, sources: ['lecture-09.pdf'] },
+        { id: '37-upgma', title: 'שחזור עצים לפי מרחקים: UPGMA', short: 'UPGMA',
+          desc: 'שיטות מרחקים מול שיטות עמדה, שעון מולקולרי ובניית עץ צעד אחר צעד', minutes: 20, sources: ['lecture-09.pdf'] },
+        { id: '38-fitch-parsimony', title: 'חיסכון מרבי ואלגוריתם Fitch', short: 'אלגוריתם Fitch',
+          desc: 'ציון החיסכון, חיתוך ואיחוד מהעלים לשורש, ולמה מקום השורש אינו משנה את הציון', minutes: 25, sources: ['lecture-09.pdf'] },
+        { id: '39-genome-assembly', title: 'הרכבת גנום מחדש: המילטון, אוילר ו-de Bruijn', short: 'הרכבת גנום',
+          desc: 'קריאות וקונטיגים, מעגל המילטון מול מעגל אוילר וגרפי de Bruijn', minutes: 35, sources: ['lecture-09.pdf'] },
+        { id: '40-biological-networks', title: 'ביולוגיה של מערכות וניתוח רשתות', short: 'רשתות ביולוגיות',
+          desc: 'רשתות ביולוגיות, דרגה וקוטר, עולם קטן, רשתות חסרות קנה מידה וחוסן', minutes: 25, sources: ['lecture-09.pdf'] }
       ]
     },
     {
       title: 'מבחני תרגול',
       modules: [
         { id: '24-mock-exam-easy', title: 'מבחן תרגול: רמה קלה', short: 'מבחן תרגול: קל',
-          desc: 'מבחן תרגול שנכתב לאתר: רעיון אחד מהשיעורים בכל סעיף, על מקרה קטן וחדש, עם פתרונות מאחורי כפתור', minutes: 75,
-          sources: ['intro-kdd.pdf', 'lecture-02.pdf', 'lecture-03.pdf', 'lecture-04.pdf', 'lecture-05.pdf', 'lecture-06.pdf', 'lecture-07.pdf', 'lecture-08.pdf'] },
+          desc: 'מבחן תרגול שנכתב לאתר: רעיון אחד מהשיעורים בכל סעיף, על מקרה קטן וחדש, עם פתרונות מאחורי כפתור', minutes: 90,
+          sources: ['intro-kdd.pdf', 'lecture-02.pdf', 'lecture-03.pdf', 'lecture-04.pdf', 'lecture-05.pdf', 'lecture-06.pdf', 'lecture-07.pdf', 'lecture-08.pdf', 'lecture-09.pdf'] },
         { id: '25-mock-exam-medium', title: 'מבחן תרגול: רמה בינונית', short: 'מבחן תרגול: בינוני',
-          desc: 'מבחן תרגול שנכתב לאתר: להסביר, להשוות ולחשב בשיטות של השקפים, על מספרים חדשים', minutes: 110,
-          sources: ['intro-kdd.pdf', 'lecture-02.pdf', 'lecture-03.pdf', 'lecture-04.pdf', 'lecture-05.pdf', 'lecture-06.pdf', 'lecture-07.pdf', 'lecture-08.pdf'] },
+          desc: 'מבחן תרגול שנכתב לאתר: להסביר, להשוות ולחשב בשיטות של השקפים, על מספרים חדשים', minutes: 130,
+          sources: ['intro-kdd.pdf', 'lecture-02.pdf', 'lecture-03.pdf', 'lecture-04.pdf', 'lecture-05.pdf', 'lecture-06.pdf', 'lecture-07.pdf', 'lecture-08.pdf', 'lecture-09.pdf'] },
         { id: '26-mock-exam-hard', title: 'מבחן תרגול: רמה קשה', short: 'מבחן תרגול: קשה',
-          desc: 'מבחן תרגול שנכתב לאתר: תרחישים שמחברים כמה פרקים, עם החלטה על השיטה וחישובים במספרים חדשים', minutes: 140,
-          sources: ['intro-kdd.pdf', 'lecture-02.pdf', 'lecture-03.pdf', 'lecture-04.pdf', 'lecture-05.pdf', 'lecture-06.pdf', 'lecture-07.pdf', 'lecture-08.pdf'] }
+          desc: 'מבחן תרגול שנכתב לאתר: תרחישים שמחברים כמה פרקים, עם החלטה על השיטה וחישובים במספרים חדשים', minutes: 165,
+          sources: ['intro-kdd.pdf', 'lecture-02.pdf', 'lecture-03.pdf', 'lecture-04.pdf', 'lecture-05.pdf', 'lecture-06.pdf', 'lecture-07.pdf', 'lecture-08.pdf', 'lecture-09.pdf'] }
       ]
     },
     {
@@ -169,7 +179,8 @@ window.COURSE = {
       { title: 'הרצאה 5: רשתות חברתיות ומדדי מרכזיות', file: 'lecture-05.pdf', pages: 149 },
       { title: 'הרצאה 6: קהילות, אבטחת סייבר וניתוח סיבתי', file: 'lecture-06.pdf', pages: 122 },
       { title: 'הרצאה 7: חריגות בנתונים ותרגול אשכולות', file: 'lecture-07.pdf', pages: 83 },
-      { title: 'הרצאה 8: ביואינפורמטיקה, יישור רצפים ואשכול היררכי', file: 'lecture-08.pdf', pages: 107 }
+      { title: 'הרצאה 8: ביואינפורמטיקה, יישור רצפים ואשכול היררכי', file: 'lecture-08.pdf', pages: 107 },
+      { title: 'הרצאה 9: עצים פילוגנטיים, הרכבת גנום ורשתות ביולוגיות', file: 'lecture-09.pdf', pages: 116 }
     ] },
     { group: 'כלים', items: [
       { title: 'מדריך לשימוש ב-Google Colab', file: 'colab-guide.docx' }

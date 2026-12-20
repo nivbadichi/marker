@@ -16,22 +16,22 @@
     <h2>1. לפני שמתחילים</h2>
     <p>
       זה מבחן תרגול שנכתב לאתר. הקורס לא פרסם מבחן לדוגמה ולא תבנית של מבחן, ולכן המבנה כאן הוא של האתר עצמו. בשקפים של המרצה יש שאלה אחת בסגנון מבחן, על <span dir="ltr">PageRank</span> עם שלושה דפים, והיא מוצגת עם הפתרון שלה בפרק <a href="11-complex-data.html">נתונים מורכבים</a>, בלוק 6.
-      השאלות בנויות רק מהפרקים שכבר הוצגו בהרצאות, מהפרק הראשון ועד הפרק האחרון באתר, "יישור מרובה ואשכול היררכי".
+      השאלות בנויות רק מהפרקים שכבר הוצגו בהרצאות, מהפרק הראשון ועד הפרק האחרון באתר, "ביולוגיה של מערכות וניתוח רשתות".
       כשיתווספו הרצאות, גם מבחני התרגול יגדלו.
     </p>
     <p>
       הרמה בינונית: פחות "מה זה", יותר "למה", "מה ההבדל" ו"חשבו". יש כאן חישובים קטנים בשיטות של השקפים, על מספרים חדשים:
-      רווח מידע בעץ החלטה, מדדי הערכה וספים, <span dir="ltr">PageRank</span> ו-<span dir="ltr">TF-IDF</span>, מדדי רשת ובדיקת איזון, אשכול היררכי ו-<span dir="ltr">K-means</span>.
+      רווח מידע בעץ החלטה, מדדי הערכה וספים, <span dir="ltr">PageRank</span> ו-<span dir="ltr">TF-IDF</span>, מדדי רשת ובדיקת איזון, אשכול היררכי ו-<span dir="ltr">K-means</span>, עצים ב-<span dir="ltr">UPGMA</span> וציון <span dir="ltr">Fitch</span>.
     </p>
     <table>
       <thead><tr><th>חלק</th><th>מה עושים</th></tr></thead>
       <tbody>
-        <tr><td>חלק א׳: שאלות פתוחות</td><td>6 שאלות, בכל אחת 4 סעיפים. רוב הסעיפים מבקשים חישוב והסבר של התוצאה</td></tr>
-        <tr><td>חלק ב׳: בדקו את עצמכם</td><td>14 שאלות אמריקאיות, עם הסבר מיידי לכל תשובה</td></tr>
+        <tr><td>חלק א׳: שאלות פתוחות</td><td>7 שאלות, בכל אחת 4 סעיפים. רוב הסעיפים מבקשים חישוב והסבר של התוצאה</td></tr>
+        <tr><td>חלק ב׳: בדקו את עצמכם</td><td>18 שאלות אמריקאיות, עם הסבר מיידי לכל תשובה</td></tr>
       </tbody>
     </table>
     <p>
-      זמן מומלץ, הצעה של האתר: קצת פחות משעתיים. כדאי לפתור עם דף, עט ומחשבון, בלי השקפים, ולכתוב את שלבי החישוב, כדי שיהיה ברור מאיפה הגיע כל מספר.
+      זמן מומלץ, הצעה של האתר: קצת יותר משעתיים. כדאי לפתור עם דף, עט ומחשבון, בלי השקפים, ולכתוב את שלבי החישוב, כדי שיהיה ברור מאיפה הגיע כל מספר.
     </p>
     <aside class="callout callout-key">
       <p>פתרו לבד ורק אז פתחו את הפתרון. כל סעיף בפתרון נגמר בקישור לפרק ולבלוק שמלמדים את הנושא, ובסוף כל פתרון כתובים המצגת והעמודים.</p>
@@ -39,7 +39,7 @@
     <aside class="callout callout-note">
       <p>הפתרונות נכתבו לאתר, מתוך העובדות שבשקפים. הם לא פתרונות של המרצה. ביחידה יש גם מבחן ברמה קלה (רעיון אחד בכל סעיף) ומבחן ברמה קשה (תרחישים שמחברים כמה פרקים). אם כאן היה קשה מדי, התחילו מהקל; אם היה קל, עברו לקשה.</p>
     </aside>
-    <p class="source-tag">מקור: המבנה של האתר; השאלות חדשות, מתוך <span dir="ltr">intro-kdd.pdf</span> ו-<span dir="ltr">lecture-02.pdf</span> עד <span dir="ltr">lecture-08.pdf</span></p>
+    <p class="source-tag">מקור: המבנה של האתר; השאלות חדשות, מתוך <span dir="ltr">intro-kdd.pdf</span> ו-<span dir="ltr">lecture-02.pdf</span> עד <span dir="ltr">lecture-09.pdf</span></p>
   </section>
 
   <section class="lesson-block">
@@ -257,7 +257,29 @@ r(D, Q) = 0.002161 + 0.001035 = 0.003196</code></pre>
   </section>
 
   <section class="lesson-block">
-    <h2>8. חלק ב׳: בדקו את עצמכם</h2>
+    <h2>8. חלק א׳, שאלה 7: ארבעה מינים ורשת קטנה</h2>
+    <p>מרחקים בין ארבעה מינים: <span dir="ltr">AB = 6</span>, <span dir="ltr">AC = 20</span>, <span dir="ltr">AD = 24</span>, <span dir="ltr">BC = 22</span>, <span dir="ltr">BD = 26</span>, <span dir="ltr">CD = 10</span>.</p>
+    <ol>
+      <li>בנו עץ ב-<span dir="ltr">UPGMA</span> וכתבו אותו בפורמט <span dir="ltr">Newick</span>.</li>
+      <li>בעמדה אחת <span dir="ltr">A=G, B=T, C=T, D=T</span>. חשבו את ציון <span dir="ltr">Fitch</span> על העץ שקיבלתם.</li>
+      <li>בעמדה אחרת <span dir="ltr">A=C, B=C, C=G, D=G</span>. השוו את הציון על העץ שקיבלתם לציון על <span dir="ltr">((A,C),(B,D));</span>. מה מעדיף עקרון החיסכון ולמה?</li>
+      <li>ברשת לא מכוונת <span dir="ltr">H</span> מחובר ל-<span dir="ltr">P, Q, R, S</span>, ו-<span dir="ltr">S</span> מחובר גם ל-<span dir="ltr">T</span>. מה הדרגה של <span dir="ltr">H</span>, מה קוטר הרשת, ומה ההבדל בין הוצאת <span dir="ltr">H</span> להוצאת <span dir="ltr">P</span>?</li>
+    </ol>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong></div>
+        <div class="reveal-step"><strong>סעיף 1:</strong> המינימום <span dir="ltr">AB = 6</span>. <span dir="ltr">d(AB,C) = 21</span>, <span dir="ltr">d(AB,D) = 25</span>, ו-<span dir="ltr">CD = 10</span>, ולכן מאחדים <span dir="ltr">C</span> ו-<span dir="ltr">D</span>. בסוף <span dir="ltr">d(AB,CD) = 23</span>, והעץ <span dir="ltr">((A,B),(C,D));</span>. לומדים בפרק <a href="37-upgma.html">UPGMA</a>, בלוק 3.</div>
+        <div class="reveal-step"><strong>סעיף 2:</strong> <span dir="ltr">(A,B) = {G,T}</span> (<span dir="ltr">+1</span>), <span dir="ltr">(C,D) = {T}</span>, ובשורש החיתוך <span dir="ltr">{T}</span>. הציון <span dir="ltr">1</span>. לומדים בפרק <a href="38-fitch-parsimony.html">אלגוריתם Fitch</a>, בלוק 2.</div>
+        <div class="reveal-step"><strong>סעיף 3:</strong> בעץ שקיבלתם: <span dir="ltr">{C}</span> ו-<span dir="ltr">{G}</span>, איחוד בשורש בלבד, ציון <span dir="ltr">1</span>. בעץ השני: <span dir="ltr">(A,C) = {C,G}</span> ו-<span dir="ltr">(B,D) = {C,G}</span>, שני איחודים, ציון <span dir="ltr">2</span>. החיסכון מעדיף את העץ הראשון, כי הוא מסביר את הנתונים בפחות שינויים. לומדים בפרק <a href="38-fitch-parsimony.html">אלגוריתם Fitch</a>, בלוק 1.</div>
+        <div class="reveal-step"><strong>סעיף 4:</strong> הדרגה <span dir="ltr">4</span>. הקוטר <span dir="ltr">3</span> (למשל <span dir="ltr">P-H-S-T</span>). הוצאת <span dir="ltr">H</span> מפרקת את הרשת: <span dir="ltr">P, Q, R</span> מבודדים ו-<span dir="ltr">S-T</span> נשארים זוג; הוצאת <span dir="ltr">P</span> משפיעה רק מקומית. לומדים בפרק <a href="40-biological-networks.html">ניתוח רשתות</a>, בלוקים 3 ו-6.</div>
+        <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 24–32, 34–39, 105–114</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. חלק ב׳: בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">צוות KDD עובד לפי מפל מים: שלב אחרי שלב, ותוצאה רק בסוף. אחרי שנה מתברר שהנתונים שנבחרו בהתחלה לא מתאימים לשאלה. מה <span class="term" data-term="agilekdd">AgileKDD</span> היה משנה?</p>
@@ -390,7 +412,44 @@ r(D, Q) = 0.002161 + 0.001035 = 0.003196</code></pre>
       </ul>
     </div>
 
-    <p class="source-tag">מקור: <span dir="ltr">intro-kdd.pdf</span>, עמ׳ 22–25, 67–69; <span dir="ltr">lecture-02.pdf</span>, עמ׳ 49–51; <span dir="ltr">lecture-03.pdf</span>, עמ׳ 22–23; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 23–28, 44–45; <span dir="ltr">lecture-06.pdf</span>, עמ׳ 107, 114; <span dir="ltr">lecture-07.pdf</span>, עמ׳ 12–13, 16; <span dir="ltr">lecture-08.pdf</span>, עמ׳ 48, 61–73, 97</p>
+    <div class="quiz">
+      <p class="quiz-q">בעץ <span dir="ltr">((A,(B,C)),D);</span> איזו טענה נכונה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. הסוגריים הפנימיים הם זוג אחים, והחיצוניים מקיפים את שלושתם."><span dir="ltr">A, B, C</span> הם קלדה, ו-<span dir="ltr">B</span> ו-<span dir="ltr">C</span> קבוצות אחות</button></li>
+        <li><button data-feedback="B נמצא בסוגריים עם C, לא עם A."><span dir="ltr">A</span> ו-<span dir="ltr">B</span> קבוצות אחות, כי הם כתובים זה ליד זה</button></li>
+        <li><button data-feedback="האב המשותף של C ו-D הוא השורש, ושל C ו-A מאוחר יותר."><span dir="ltr">C</span> ו-<span dir="ltr">D</span> קרובים יותר מ-<span dir="ltr">C</span> ו-<span dir="ltr">A</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מרחק <span dir="ltr">x</span> מהרצף <span dir="ltr">m</span> הוא <span dir="ltr">10</span> ומהרצף <span dir="ltr">n</span> הוא <span dir="ltr">18</span>. מאחדים את <span dir="ltr">m</span> ו-<span dir="ltr">n</span> ב-<span dir="ltr">UPGMA</span>. מה המרחק של <span dir="ltr">x</span> מהצומת החדש?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה המינימום, כלומר קישור יחיד."><span dir="ltr">10</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. ממוצע של 10 ו-18."><span dir="ltr">14</span></button></li>
+        <li><button data-feedback="זה המקסימום, כלומר קישור מלא."><span dir="ltr">18</span></button></li>
+        <li><button data-feedback="זה הסכום, בלי לחלק בשניים."><span dir="ltr">28</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">שני ילדים של צומת הם <span dir="ltr">{A,C}</span> ו-<span dir="ltr">{C,G}</span>. מה מקבל הצומת לפי <span dir="ltr">Fitch</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. החיתוך אינו ריק."><span dir="ltr">{C}</span>, בלי שינוי</button></li>
+        <li><button data-feedback="איחוד רק כשהחיתוך ריק."><span dir="ltr">{A,C,G}</span>, ושינוי אחד</button></li>
+        <li><button data-feedback="כשהחיתוך אינו ריק לא נספר שינוי."><span dir="ltr">{C}</span>, ושינוי אחד</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בגרף <span dir="ltr">de Bruijn</span> עם <span dir="ltr">k = 4</span>, איזו קשת מוסיף ה-<span dir="ltr">4</span>-מר <span dir="ltr">AGTC</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הצמתים באורך k−1, כלומר 3.">מ-<span dir="ltr">AG</span> אל <span dir="ltr">TC</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. רישא וסיפא באורך 3.">מ-<span dir="ltr">AGT</span> אל <span dir="ltr">GTC</span></button></li>
+        <li><button data-feedback="הקשת מהרישא אל הסיפא, לא להפך.">מ-<span dir="ltr">GTC</span> אל <span dir="ltr">AGT</span></button></li>
+      </ul>
+    </div>
+
+    <p class="source-tag">מקור: <span dir="ltr">intro-kdd.pdf</span>, עמ׳ 22–25, 67–69; <span dir="ltr">lecture-02.pdf</span>, עמ׳ 49–51; <span dir="ltr">lecture-03.pdf</span>, עמ׳ 22–23; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 23–28, 44–45; <span dir="ltr">lecture-06.pdf</span>, עמ׳ 107, 114; <span dir="ltr">lecture-07.pdf</span>, עמ׳ 12–13, 16; <span dir="ltr">lecture-08.pdf</span>, עמ׳ 48, 61–73, 97; <span dir="ltr">lecture-09.pdf</span>, עמ׳ 6–7, 21, 28, 34, 86</p>
   </section>
 
 </main>
