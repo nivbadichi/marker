@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>תכן ומימוש: לקנות או לבנות, קוד פתוח ורישוי</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="32-implementation">
+<main class="content">
+
+<section class="lesson-block">
+    <h2>1. שתי פעילויות ששזורות זו בזו</h2>
+    <p>לפי ההרצאה, <b>תכן ומימוש</b> (<span dir="ltr">Design and implementation</span>) הוא השלב בתהליך הנדסת התוכנה שבו מפותחת מערכת תוכנה שאפשר להריץ. שתי הפעילויות משולבות תמיד זו בזו:</p>
+    <table>
+      <thead><tr><th>פעילות</th><th>מה עושים בה</th></tr></thead>
+      <tbody>
+        <tr><td>תכן (<span dir="ltr">Design</span>)</td><td>פעילות יצירתית: מזהים את רכיבי התוכנה ואת הקשרים ביניהם, על בסיס הדרישות של הלקוח</td></tr>
+        <tr><td>מימוש (<span dir="ltr">Implementation</span>)</td><td>מממשים את התכן כתוכנית</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>התכן והמימוש הם לא שני שלבים אטומים. הם משולבים: מזהים רכיבים, מממשים, וחוזרים.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05-implementation.pdf</span>, עמ׳ 2</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. לבנות או לקנות</h2>
+    <p>בהרבה תחומים אפשר היום לקנות <span class="term" data-term="cots">מערכת מדף מסחרית</span> (<span dir="ltr">Commercial off-the-shelf, COTS</span>) ולהתאים אותה לדרישות המשתמשים. הדוגמה בהרצאה: מערכת רשומות רפואיות. אפשר לקנות חבילה שכבר בשימוש בבתי חולים, ולפעמים זה זול ומהיר יותר מפיתוח בשפת תכנות רגילה.</p>
+    <p>כשמפתחים כך, אופי התכן משתנה: הוא עוסק בשאלה <b>איך להשתמש באפשרויות התצורה</b> (<span dir="ltr">configuration</span>) של המערכת שנקנתה כדי לספק את דרישות המערכת.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05-implementation.pdf</span>, עמ׳ 3</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. פיתוח בקוד פתוח</h2>
+    <p><span class="term" data-term="open-source">פיתוח בקוד פתוח</span> (<span dir="ltr">Open source development</span>) הוא גישה שבה קוד המקור של המערכת מתפרסם, ומתנדבים מוזמנים להשתתף בתהליך הפיתוח.</p>
+    <ul>
+      <li>השורשים בארגון <span dir="ltr">Free Software Foundation</span> (<span dir="ltr">www.fsf.org</span>), שטוען שקוד מקור לא צריך להיות קנייני, אלא זמין תמיד למשתמשים כדי לבחון אותו ולשנות אותו כרצונם.</li>
+      <li>תוכנת קוד פתוח הרחיבה את הרעיון: האינטרנט משמש לגיוס ציבור גדול בהרבה של מפתחים מתנדבים. רבים מהם גם משתמשים בקוד.</li>
+    </ul>
+    <p>דוגמאות מההרצאה: מערכת ההפעלה <span dir="ltr">Linux</span> (המוכרת ביותר, בשימוש נרחב בשרתים ובמידה גוברת גם כסביבת שולחן עבודה), <span dir="ltr">Java</span>, שרת הווב <span dir="ltr">Apache</span> ומערכת ניהול בסיסי הנתונים <span dir="ltr">MySQL</span>.</p>
+    <h3>שתי שאלות שונות</h3>
+    <p>מי שמפתח מוצר צריך לענות על שתיהן בנפרד:</p>
+    <ol>
+      <li>האם המוצר שמפותח <b>ישתמש ברכיבים</b> של קוד פתוח?</li>
+      <li>האם <b>הפיתוח עצמו</b> ייעשה בגישת קוד פתוח?</li>
+    </ol>
+    <h3>המודל העסקי</h3>
+    <p>יותר ויותר חברות מוצר מפתחות בקוד פתוח. ההכנסה שלהן לא נשענת על מכירת התוכנה אלא על <b>מכירת תמיכה</b> בה. הן מאמינות ששיתוף הקהילה יאפשר פיתוח זול ומהיר יותר, וייצור קהילת משתמשים לתוכנה.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05-implementation.pdf</span>, עמ׳ 4–7</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. רישוי: זמין לא אומר מותר הכול</h2>
+    <p>העיקרון הוא שקוד המקור זמין בחופשיות, אבל זה לא אומר שאפשר לעשות בו כל דבר. מבחינה משפטית, מי שכתב את הקוד (חברה או אדם) <b>עדיין הבעלים שלו</b>, ויכול להגביל את השימוש בו בתנאים מחייבים בתוך <span class="term" data-term="open-source-license">רישיון קוד פתוח</span>.</p>
+    <p>בקרב מפתחי קוד פתוח יש שתי עמדות: יש הסוברים שמערכת חדשה שמשתמשת ברכיב פתוח צריכה להיות פתוחה גם היא, ויש שמוכנים שהקוד ישמש בלי ההגבלה הזו, כך שהמערכת החדשה יכולה להיות קניינית ולהימכר כקוד סגור.</p>
+    <table>
+      <thead><tr><th>רישיון</th><th>סוג</th><th>מה חייבים לפרסם</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">GPL</span> (<span dir="ltr">GNU General Public License</span>)</td><td><span class="term" data-term="reciprocal-license">הדדי</span> (<span dir="ltr">reciprocal</span>)</td><td>מי שמשתמש בתוכנה ברישיון <span dir="ltr">GPL</span> חייב להפוך את התוכנה שלו לקוד פתוח</td></tr>
+        <tr><td><span dir="ltr">LGPL</span> (<span dir="ltr">GNU Lesser General Public License</span>)</td><td>גרסה של <span dir="ltr">GPL</span></td><td>אפשר לכתוב רכיבים שמקושרים (<span dir="ltr">link</span>) לקוד הפתוח בלי לפרסם את הקוד שלהם</td></tr>
+        <tr><td><span dir="ltr">BSD</span> (<span dir="ltr">Berkley Standard Distribution</span>, כך בשקף)</td><td>לא הדדי</td><td>אין חובה לפרסם שינויים בקוד הפתוח, ואפשר לכלול אותו במערכות קנייניות שנמכרות</td></tr>
+      </tbody>
+    </table>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">מקרה לתרגול: ספרייה לעיבוד תמונות בתוך מוצר סגור</button>
+      <div class="reveal-body" hidden>
+        <p>חברה מוכרת תוכנה בקוד סגור ורוצה לשלב בה ספרייה פתוחה.</p>
+        <div class="reveal-step"><strong>ספרייה ב-<span dir="ltr">BSD</span>:</strong> אפשר לכלול את הקוד במוצר שנמכר, גם אחרי שינויים, בלי לפרסם אותם.</div>
+        <div class="reveal-step"><strong>ספרייה ב-<span dir="ltr">LGPL</span>:</strong> אפשר לכתוב רכיבים שמקושרים אליה בלי לפרסם את הקוד שלהם.</div>
+        <div class="reveal-step"><strong>ספרייה ב-<span dir="ltr">GPL</span>:</strong> לפי ההרצאה, שימוש בה מחייב להפוך את התוכנה לקוד פתוח. זה מתנגש עם המודל של מוצר סגור.</div>
+      </div>
+    </div>
+    <h3>ניהול רישיונות</h3>
+    <p>ההרצאה ממליצה לארגון:</p>
+    <ul>
+      <li>להקים מערכת ששומרת מידע על כל רכיב פתוח שהורד ובשימוש.</li>
+      <li>להכיר את סוגי הרישיונות, ולהבין את הרישיון של רכיב <b>לפני</b> שמשתמשים בו.</li>
+      <li>לעקוב אחרי כיווני ההתפתחות (<span dir="ltr">evolution pathways</span>) של רכיבים.</li>
+      <li>להדריך אנשים בנושא קוד פתוח.</li>
+      <li>להפעיל מערכות ביקורת (<span dir="ltr">auditing</span>).</li>
+      <li>להשתתף בקהילת הקוד הפתוח.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05-implementation.pdf</span>, עמ׳ 8–10</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. תהליך תכן מונחה עצמים, ותבניות</h2>
+    <p>תהליכי תכן מונחה עצמים (<span dir="ltr">object-oriented</span>) מובנים כוללים פיתוח של כמה מודלים שונים של המערכת. פיתוח המודלים ותחזוקתם דורשים הרבה עבודה:</p>
+    <ul>
+      <li>במערכות <b>קטנות</b> זה עלול לא להצדיק את העלות.</li>
+      <li>במערכות <b>גדולות</b> שמפתחות קבוצות שונות, מודלי התכן הם <b>כלי תקשורת</b> חשוב.</li>
+    </ul>
+    <p>ההרצאה מסתיימת במושג <span class="term" data-term="design-pattern">תבנית עיצוב</span> (<span dir="ltr">Design pattern</span>): דרך לעשות שימוש חוזר בידע מופשט על בעיה ועל הפתרון שלה. זה הנושא של ארבעת הפרקים הבאים.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05-implementation.pdf</span>, עמ׳ 11–12</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>בדיקת הבנה</h2>
+    <div class="quiz">
+      <p class="quiz-q">עירייה קונה מערכת מדף לניהול פניות תושבים. מה צפוי להיות עיקר עבודת התכן?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="במערכת מדף המבנה הפנימי כבר קיים. התכן עוסק בהתאמה שלה לדרישות.">תכנון מבני הנתונים והמחלקות הפנימיות של המערכת</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בפיתוח על מערכת מדף, התכן עוסק באופן השימוש באפשרויות התצורה כדי לספק את הדרישות.">ההחלטה איך להגדיר את אפשרויות התצורה של המערכת כך שיענו על הדרישות</button></li>
+        <li><button data-feedback="קניית מערכת לא מבטלת את הדרישות. הן היעד שהתצורה צריכה להשיג.">אין עבודת תכן, כי המערכת כבר בנויה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מפתח אומר: "הקוד של הרכיב מפורסם באינטרנט, לכן מותר להכניס אותו למוצר איך שרוצים." מה הטעות?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. זמינות של קוד המקור לא מבטלת בעלות. תנאי הרישיון מחייבים משפטית.">הקוד עדיין בבעלות מי שכתב אותו, והרישיון יכול להגביל את השימוש</button></li>
+        <li><button data-feedback="יש רישיונות, כמו BSD, שמאפשרים לכלול קוד פתוח במוצר קנייני שנמכר.">קוד פתוח אסור לשימוש במוצר מסחרי</button></li>
+        <li><button data-feedback="חובת פרסום כזו קיימת ברישיון הדדי כמו GPL, לא בכל רישיון פתוח.">אין טעות, בתנאי שמפרסמים את כל קוד המוצר</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות שינה קוד שקיבל ברישיון <span dir="ltr">BSD</span> ושילב אותו במוצר שנמכר בקוד סגור. לקוח דורש לקבל את השינויים. מה נכון לפי ההרצאה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה התיאור של GPL, שהוא רישיון הדדי.">חייבים לפרסם את כל המוצר</button></li>
+        <li><button data-feedback="BSD לא מחייב לפרסם שינויים בכלל, גם לא חלקית.">חייבים לפרסם את השינויים, אבל לא את שאר המוצר</button></li>
+        <li><button data-correct="true" data-feedback="נכון. BSD הוא רישיון לא הדדי: אין חובה לפרסם שינויים, ומותר לכלול את הקוד במערכת קניינית.">אין חובה לפרסם את השינויים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">חברה רוצה לקשר את המוצר הסגור שלה לספרייה פתוחה, בלי לפרסם את הקוד של הרכיבים שלה. אילו שני רישיונות מאפשרים את זה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="GPL מחייב להפוך את התוכנה שמשתמשת בו לקוד פתוח."><span dir="ltr">GPL</span> ו-<span dir="ltr">BSD</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. LGPL מאפשר לקשר רכיבים בלי לפרסם אותם, ו-BSD לא הדדי."><span dir="ltr">LGPL</span> ו-<span dir="ltr">BSD</span></button></li>
+        <li><button data-feedback="LGPL מתאים, אבל GPL הוא רישיון הדדי שמחייב לפתוח את התוכנה."><span dir="ltr">GPL</span> ו-<span dir="ltr">LGPL</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">חברה שמרוויחה מתמיכה שוקלת לפתוח את קוד המוצר שלה. איזה טיעון תואם את ההיגיון שבהרצאה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההכנסה במודל הזה לא באה ממכירת התוכנה.">כך אפשר לגבות יותר על כל עותק שנמכר</button></li>
+        <li><button data-feedback="פתיחת הקוד לא מעבירה את הבעלות. היוצר נשאר הבעלים ויכול לקבוע תנאים ברישיון.">כך החברה מפסיקה להיות בעלת הקוד ואין לה אחריות עליו</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ההכנסה היא מתמיכה, והקהילה צפויה לעזור לפתח בזול ומהר יותר וליצור קהילת משתמשים.">ההכנסה לא תלויה במכירת התוכנה, והקהילה יכולה לקדם את הפיתוח ולהרחיב את ציבור המשתמשים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">שני מפתחים בונים כלי פנימי קטן. שלושים צוותים בונים מערכת גדולה. מה לגבי מודלי תכן מפורטים?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. העלות של פיתוח המודלים ותחזוקתם עלולה לא להשתלם בכלי קטן, ובמערכת גדולה עם קבוצות שונות הם כלי תקשורת.">בכלי הקטן ייתכן שהם לא יצדיקו את העלות; במערכת הגדולה הם אמצעי תקשורת חשוב בין הצוותים</button></li>
+        <li><button data-feedback="ההרצאה תולה את הכדאיות בגודל המערכת ובמספר הקבוצות.">בשני המקרים הם חובה באותה מידה</button></li>
+        <li><button data-feedback="ההפך: ככל שיש יותר קבוצות, הצורך בתקשורת גדל.">הם חשובים דווקא בכלי הקטן, כי קל לתחזק אותם</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

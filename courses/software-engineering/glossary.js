@@ -161,5 +161,21 @@ window.COURSE_GLOSSARY = [
   {"slug":"guardrails","term":"Guardrails","he":"מעטפת שמירה (guardrails): בחלופה 01, מנגנונים שעוטפים את המודל: לפני ההסקה הם מסננים הזרקות, משחירים מידע אישי ומזריקים היקף הרשאות; בפלט הם אוסרים ייצור של קוד פתרון מלא.","category":"המערכת המלווה","module":"30-alternative-01-components"},
   {"slug":"worker-pool","term":"Worker pool","he":"מאגר עובדים: בחלופה 01, תהליכים נפרדים לעבודה אסינכרונית: מאגר שמריץ קוד סטודנטים במכולות מבודדות, ומאגר שמפריד קליטה ובדיקה המונית מהבקשות האינטראקטיביות.","category":"המערכת המלווה","module":"30-alternative-01-components"},
   {"slug":"architectural-trade-off","term":"Trade-off","he":"פשרה ארכיטקטונית: מה שהחלופה מרוויחה מול מה שהיא מפסידה. בחלופה 01 החוזקות והמגבלות מוצגות זו מול זו, וכל מגבלה היא הצד השני של חוזקה.","category":"המערכת המלווה","module":"30-alternative-01-components"},
-  {"slug":"quality-attribute-matrix","term":"Quality Attribute Alignment Matrix","he":"מטריצת התאמה של תכונות איכות: טבלה שמחברת כל תכונת איכות למנגנון הארכיטקטוני שאחראי לה ולמדד שבודק שהיא מתקיימת.","category":"המערכת המלווה","module":"30-alternative-01-components"}
+  {"slug":"quality-attribute-matrix","term":"Quality Attribute Alignment Matrix","he":"מטריצת התאמה של תכונות איכות: טבלה שמחברת כל תכונת איכות למנגנון הארכיטקטוני שאחראי לה ולמדד שבודק שהיא מתקיימת.","category":"המערכת המלווה","module":"30-alternative-01-components"},
+  {"slug":"open-source","term":"Open Source Development","he":"פיתוח בקוד פתוח: קוד המקור מתפרסם ומתנדבים מוזמנים להשתתף בפיתוח.","category":"מימוש","module":"32-implementation"},
+  {"slug":"open-source-license","term":"Open Source License","he":"רישיון קוד פתוח: תנאים מחייבים משפטית שבהם בעל הקוד מגדיר איך מותר להשתמש בו.","category":"מימוש","module":"32-implementation"},
+  {"slug":"reciprocal-license","term":"Reciprocal License","he":"רישיון הדדי, כמו GPL: מי שמשתמש בקוד שברישיון חייב להפוך את התוכנה שלו לקוד פתוח.","category":"מימוש","module":"32-implementation"},
+  {"slug":"design-pattern","term":"Design Pattern","he":"תבנית עיצוב: תיאור של בעיה ושל מהות הפתרון שלה, מופשט מספיק כדי להשתמש בו שוב בהקשרים שונים.","category":"תבניות עיצוב","module":"32-implementation"},
+  {"slug":"encapsulation","term":"Encapsulation","he":"כימוס: הנתונים פרטיים, והגישה אליהם דרך מתודות ציבוריות.","category":"תבניות עיצוב","module":"33-design-patterns-intro"},
+  {"slug":"inheritance","term":"Inheritance","he":"ירושה: מחלקה מקבלת את התכונות והמתודות של מחלקת האב, בהיררכיה של יחס IS-A.","category":"תבניות עיצוב","module":"33-design-patterns-intro"},
+  {"slug":"polymorphism","term":"Polymorphism","he":"פולימורפיזם: היכולת להפעיל מתודות שהוגדרו במחלקת האב על מחלקות הבן, גם על כאלה שנוספו אחרי התכן הראשוני.","category":"תבניות עיצוב","module":"33-design-patterns-intro"},
+  {"slug":"abstract-class","term":"Abstract Class","he":"מחלקה מופשטת: מחלקה שאי אפשר ליצור ממנה מופע, רק להרחיב אותה. יכולה להכיל מתודות מופשטות.","category":"תבניות עיצוב","module":"33-design-patterns-intro"},
+  {"slug":"interface","term":"Interface","he":"ממשק: טיפוס שמחלקה מממשת (implement). מחלקה יכולה להרחיב מחלקה וגם לממש ממשקים.","category":"תבניות עיצוב","module":"33-design-patterns-intro"},
+  {"slug":"gof","term":"Gang of Four (GoF)","he":"כנופיית הארבעה: הקטלוג של 23 תבניות העיצוב שהמצגת מציגה, מחולקות ליצירה, מבנה והתנהגות.","category":"תבניות עיצוב","module":"33-design-patterns-intro"},
+  {"slug":"delegation","term":"Delegation","he":"האצלה: אובייקט מעביר את העבודה לאובייקט אחר שהוא מחזיק, ומשתף ממשק ולא מימוש.","category":"תבניות עיצוב","module":"33-design-patterns-intro"},
+  {"slug":"iterator-pattern","term":"Iterator","he":"איטרטור: תבנית שמוציאה את הגישה והמעבר מתוך האוסף לאובייקט נפרד, בלי לחשוף את המבנה הפנימי.","category":"תבניות עיצוב","module":"34-iterator-singleton"},
+  {"slug":"singleton-pattern","term":"Singleton","he":"סינגלטון: תבנית שמבטיחה מופע אחד בלבד למחלקה ונקודת גישה גלובלית אליו.","category":"תבניות עיצוב","module":"34-iterator-singleton"},
+  {"slug":"observer-pattern","term":"Observer","he":"צופה: תבנית של תלות אחד לרבים, שבה שינוי באובייקט אחד מעדכן אוטומטית את כל התלויים בו.","category":"תבניות עיצוב","module":"35-observer"},
+  {"slug":"loose-coupling","term":"Loose Coupling","he":"צימוד רופף: כל צד יודע על האחר רק את הממשק, ולכן אפשר לשנות אותו בלי לפגוע בשני.","category":"תבניות עיצוב","module":"35-observer"},
+  {"slug":"strategy-pattern","term":"Strategy","he":"אסטרטגיה: תבנית שמגדירה משפחת אלגוריתמים, כומסת כל אחד ועושה אותם ניתנים להחלפה.","category":"תבניות עיצוב","module":"36-strategy"}
 ];

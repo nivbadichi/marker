@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>התבנית Observer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="35-observer">
+<main class="content">
+
+<section class="lesson-block">
+    <h2>1. הרעיון</h2>
+    <p><span class="term" data-term="observer-pattern">תבנית הצופה</span> (<span dir="ltr">Observer</span>) מגדירה תלות של <b>אחד לרבים</b> בין אובייקטים: כשאובייקט אחד משנה מצב, כל מי שתלוי בו מקבל הודעה ומתעדכן אוטומטית. היא בנויה על מודל הפרסום וההרשמה (<span dir="ltr">publish/subscribe</span>), כמו מנוי לעיתון, למגזין או לרשימת תפוצה.</p>
+    <table>
+      <thead><tr><th>מרכיב</th><th>בתבנית <span dir="ltr">Observer</span></th></tr></thead>
+      <tbody>
+        <tr><td>תיאור</td><td>מפרידה את הצגת מצב האובייקט מהאובייקט עצמו</td></tr>
+        <tr><td>בעיה</td><td>צריך כמה תצוגות של אותו מצב</td></tr>
+        <tr><td>פתרון</td><td>תרשים ה-<span dir="ltr">UML</span> שבהמשך</td></tr>
+        <tr><td>השלכות</td><td>לא מעשי לבצע אופטימיזציות לשיפור ביצועי התצוגה</td></tr>
+      </tbody>
+    </table>
+    <figure class="pdf-figure">
+      <img src="../figures/35-observer/displays.png" alt="Subject עם ארבעה ערכים, ושני צופים שמציגים אותם כתרשים עוגה וכתרשים עמודות">
+      <figcaption>נושא (<span dir="ltr">Subject</span>) אחד, שני צופים, שתי תצוגות של אותם נתונים. עמ׳ 3</figcaption>
+    </figure>
+    <p class="source-tag">מקור: <span dir="ltr">design-patterns-3-observer.pdf</span>, עמ׳ 2–3, 11–12</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. המבנה</h2>
+    <figure class="pdf-figure">
+      <img src="../figures/35-observer/uml-gof.png" alt="Subject עם Attach, Detach ו-Notify; Observer עם Update; ומחלקות קונקרטיות">
+      <figcaption>עמ׳ 4</figcaption>
+    </figure>
+    <table>
+      <thead><tr><th>מחלקה</th><th>תפקיד</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">Subject</span></td><td>מחזיק את רשימת הצופים: <span dir="ltr">Attach, Detach, Notify</span></td></tr>
+        <tr><td><span dir="ltr">Observer</span></td><td>הממשק של הצופה: <span dir="ltr">Update()</span></td></tr>
+        <tr><td><span dir="ltr">ConcreteSubject</span></td><td>מחזיק את המצב ומחזיר אותו ב-<span dir="ltr">GetState()</span></td></tr>
+        <tr><td><span dir="ltr">ConcreteObserver</span></td><td>ב-<span dir="ltr">Update()</span> שואל את הנושא למצבו ומעדכן את המצב שאצלו</td></tr>
+      </tbody>
+    </table>
+    <p><span dir="ltr">Notify</span> עובר על כל הצופים וקורא לכל אחד <span dir="ltr">Update()</span>. בגרסת <span dir="ltr">Java</span> של ההרצאה השמות הם <span dir="ltr">registerObserver, removeObserver, notifyObservers</span>, ו-<span dir="ltr">Subject</span> ו-<span dir="ltr">Observer</span> הם ממשקים.</p>
+    <aside class="callout callout-key">
+      <p><span class="term" data-term="loose-coupling">צימוד רופף</span> (<span dir="ltr">loose coupling</span>): הדבר היחיד שהנושא יודע על צופה הוא שהוא מממש ממשק. אפשר להוסיף צופים בכל רגע בלי לשנות את הנושא, ואפשר לשנות כל צד בלי לפגוע בשני, כל עוד הממשק נשמר.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">design-patterns-3-observer.pdf</span>, עמ׳ 4, 13–14</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. דוגמה: תחנת מזג אוויר</h2>
+    <p>חיישני לחות, טמפרטורה ולחץ מחוברים לתחנה. האובייקט <span dir="ltr">WeatherData</span> מושך ממנה את הנתונים, ו-<span dir="ltr">measurementsChanged()</span> נקראת בכל שינוי. צריך לעדכן שלוש תצוגות (תנאים נוכחיים, סטטיסטיקה ותחזית פשוטה), והמערכת צריכה להיות ניתנת להרחבה.</p>
+    <h3>ניסיון ראשון</h3>
+<pre><code>public void measurementsChanged() {
+  float temp = getTemperature();
+  float humidity = getHumidity();
+  float pressure = getPressure();
+
+  currentConditionsDisplay.update(temp, humidity, pressure);
+  statisticsDisplay.update(temp, humidity, pressure);
+  forecastDisplay.update(temp, humidity, pressure);
+}</code></pre>
+    <aside class="callout callout-warn">
+      <p>הקוד תלוי במימושים קונקרטיים: כדי להוסיף תצוגה חייבים לשנות את <span dir="ltr">WeatherData</span>. שלוש שורות העדכון הן האזור שמשתנה, ואותו כדאי לכמוס.</p>
+    </aside>
+    <h3>עם התבנית</h3>
+    <figure class="pdf-figure">
+      <img src="../figures/35-observer/weather-classes.png" alt="WeatherData מממש את Subject; שלוש תצוגות מממשות את Observer ואת DisplayElement">
+      <figcaption>עמ׳ 15</figcaption>
+    </figure>
+<pre><code>public interface Subject {
+  public void registerObserver(Observer o);
+  public void removeObserver(Observer o);
+  public void notifyObservers();
+}
+public interface Observer {
+  public void update(float temp, float humidity, float pressure);
+}
+public interface DisplayElement {
+  public void display();
+}</code></pre>
+<pre><code>public class WeatherData implements Subject {
+  private ArrayList observers;
+  private float temperature;
+  private float humidity;
+  private float pressure;
+
+  public WeatherData() {
+    observers = new ArrayList();
+  }
+  public void registerObserver(Observer o) {
+    observers.add(o);
+  }
+  public void removeObserver(Observer o) {
+    int i = observers.indexOf(o);
+    if (i >= 0) {
+      observers.remove(i);
+    }
+  }
+  public void notifyObservers() {
+    for (int i = 0; i &lt; observers.size(); i++) {
+      Observer observer = (Observer) observers.get(i);
+      observer.update(temperature, humidity, pressure);
+    }
+  }
+  public void measurementsChanged() {
+    notifyObservers();
+  }
+}</code></pre>
+    <p>כאן הנושא <b>שולח</b> את הנתונים כפרמטרים של <span dir="ltr">update</span>, בעוד שבתרשים מעמ׳ 4 הצופה <b>שואל</b> את הנושא דרך <span dir="ltr">GetState()</span>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">design-patterns-3-observer.pdf</span>, עמ׳ 6–10, 15–19</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. תרגיל מהמצגת: המסעדה</h2>
+    <p>המצגת מביאה שאלה לתרגול. למסעדה <span dir="ltr">sPace</span> אוזלים מוצרים במטבח, ובעליה בונה מערכת עדכון אוטומטית:</p>
+    <ul>
+      <li>יש הרבה משפחות מוצרים (למשל שימורים וירקות).</li>
+      <li>במטבח מחסן קטן עם כל סוגי המוצרים; לכל מוצר כמות מינימלית וסף קיבולת עליון.</li>
+      <li>לכל משפחה יש מחסן נפרד (גם בו מינימום ומקסימום לכל מוצר) וספק משלה.</li>
+      <li>סוגי המוצרים מתחלפים כל הזמן, ולכן גם המחסנים והספקים עשויים להשתנות.</li>
+      <li>כשמוצר במטבח יורד מתחת למינימום, המחסן של המשפחה משלים אותו עד הסף העליון. כשמוצר במחסן גדול יורד מתחת למינימום, הספק משלים אותו עד הסף העליון.</li>
+    </ul>
+    <p>הפתרון בשני שלבים: בשלב הראשון <span dir="ltr">KitchenStorage</span>, <span dir="ltr">VegetablesStorage</span> ו-<span dir="ltr">CanStorage</span>; בשלב השני נוספים <span dir="ltr">VegSupplier</span> ו-<span dir="ltr">CanSupplier</span>.</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">שאלות 1 ו-3: מה התפקיד של כל מחלקה?</button>
+      <div class="reveal-body" hidden>
+        <p>פתרון מוצע לפי מבנה התבנית:</p>
+        <table>
+          <thead><tr><th>שלב</th><th>נושא (<span dir="ltr">Subject</span>)</th><th>צופים (<span dir="ltr">Observer</span>)</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><span dir="ltr">KitchenStorage</span></td><td><span dir="ltr">VegetablesStorage, CanStorage</span></td></tr>
+            <tr><td>2</td><td><span dir="ltr">VegetablesStorage</span></td><td><span dir="ltr">VegSupplier</span></td></tr>
+            <tr><td>2</td><td><span dir="ltr">CanStorage</span></td><td><span dir="ltr">CanSupplier</span></td></tr>
+          </tbody>
+        </table>
+        <p>מחסן של משפחה הוא אפוא צופה של המטבח וגם נושא של הספק שלו. משפחה חדשה מתווספת בהרשמה של צופה חדש, בלי לשנות את <span dir="ltr">KitchenStorage</span> (בתנאי שהכמויות נשמרות באוסף ולא בשדה נפרד לכל משפחה).</p>
+      </div>
+    </div>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">שאלה 2: להשלים את הקוד בלי הממשק של Java</button>
+      <div class="reveal-body" hidden>
+        <p>פתרון מוצע. במקום הממשק המוכן מגדירים ממשק חדש, <span dir="ltr">StorageObserver</span>, והמטבח מחזיק רשימה של צופים. המספרים בהערות מתאימים למקומות בשאלה. המתודה שהשלד קורא לה <span dir="ltr">notify()</span> נקראת כאן <span dir="ltr">notifyObservers()</span>, כמו בדוגמת מזג האוויר. <span dir="ltr">CanStorage</span> נכתבת באותה צורה.</p>
+<pre><code>// VEG_MIN, VEG_MAX, takeVegetable(), Vegetable, Can:
+// assumed to exist in the storage classes
+public interface StorageObserver {
+  void update(KitchenStorage kitchen);
+}
+
+public class KitchenStorage {
+  int _vegAmount;
+  int _canAmount;
+  // 1
+  private ArrayList observers = new ArrayList();
+  public void register(StorageObserver o) { observers.add(o); }
+  public void remove(StorageObserver o)   { observers.remove(o); }
+
+  public void consume() {
+    // Update local fields
+    // 2
+    notifyObservers();
+  }
+  public void add(Object o) {
+    // 3
+    if (o instanceof Vegetable) _vegAmount++;
+    else if (o instanceof Can)  _canAmount++;
+  }
+  public void notifyObservers() {
+    // 4
+    for (int i = 0; i &lt; observers.size(); i++) {
+      ((StorageObserver) observers.get(i)).update(this);
+    }
+  }
+}
+
+public class VegetablesStorage implements StorageObserver {
+  public void update(KitchenStorage kitchen) {
+    if (kitchen._vegAmount &lt; VEG_MIN) {
+      while (kitchen._vegAmount &lt; VEG_MAX) {
+        kitchen.add(takeVegetable());
+      }
+    }
+  }
+}</code></pre>
+      </div>
+    </div>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">שאלה 4: מה קורה כשהטבח צורך 20 עגבניות ו-20 קופסאות טונה?</button>
+      <div class="reveal-body" hidden>
+        <p>מצב ההתחלה: במטבח 25 עגבניות (מינימום 20) ו-40 קופסאות טונה (מינימום 30). במחסן הירקות 110 עגבניות (מינימום 100), ובמחסן השימורים 105 קופסאות (מינימום 100).</p>
+        <div class="reveal-step"><strong>1.</strong> הטבח קורא ל-<span dir="ltr">consume</span>. במטבח נשארות 5 עגבניות ו-20 קופסאות, שתיהן מתחת למינימום.</div>
+        <div class="reveal-step"><strong>2.</strong> <span dir="ltr">KitchenStorage</span> מודיע לצופים שלו.</div>
+        <div class="reveal-step"><strong>3.</strong> <span dir="ltr">VegetablesStorage</span> משלים את המטבח עד הסף העליון (מעביר <span dir="ltr">max − 5</span>). הסף העליון הוא לפחות 20, לכן הוא מעביר לפחות 15 ונשאר עם 95 לכל היותר, מתחת ל-100.</div>
+        <div class="reveal-step"><strong>4.</strong> <span dir="ltr">VegetablesStorage</span> מודיע ל-<span dir="ltr">VegSupplier</span>, שמשלים את מחסן הירקות עד הסף העליון שלו.</div>
+        <div class="reveal-step"><strong>5.</strong> <span dir="ltr">CanStorage</span> מעביר למטבח <span dir="ltr">max − 20</span>, כלומר לפחות 10, ונשאר עם 95 לכל היותר, ולכן גם הוא מודיע ל-<span dir="ltr">CanSupplier</span>, שמשלים אותו.</div>
+<pre><code>Cook -> KitchenStorage            : consume()
+KitchenStorage -> VegetablesStorage : update()
+VegetablesStorage -> KitchenStorage : add(tomatoes)
+VegetablesStorage -> VegSupplier    : update()
+VegSupplier -> VegetablesStorage    : add(tomatoes)
+KitchenStorage -> CanStorage        : update()
+CanStorage -> KitchenStorage        : add(cans)
+CanStorage -> CanSupplier           : update()
+CanSupplier -> CanStorage           : add(cans)</code></pre>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">design-patterns-3-observer.pdf</span>, עמ׳ 20–24. הפתרון המוצע נכתב לאתר; המצגת לא כוללת פתרון.</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>בדיקת הבנה</h2>
+    <div class="quiz">
+      <p class="quiz-q">לתחנת מזג האוויר מוסיפים תצוגת "מדד חום". מה צריך לעשות בעיצוב עם <span dir="ltr">Observer</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה הניסיון הראשון, שבו WeatherData מכיר כל תצוגה.">להוסיף שורה ב-<span dir="ltr">measurementsChanged()</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. הנושא מכיר רק את הממשק, ולכן הוא לא משתנה.">לכתוב מחלקה שמממשת את <span dir="ltr">Observer</span> ולרשום אותה אצל <span dir="ltr">WeatherData</span></button></li>
+        <li><button data-feedback="ירושה מ-WeatherData לא רושמת את התצוגה כצופה.">לרשת מ-<span dir="ltr">WeatherData</span> ולהציג בתוך היורשת</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מוסיפים חיישן רוח, והמתודה <code dir="ltr">update(float temp, float humidity, float pressure)</code> צריכה לקבל גם את מהירות הרוח. מה קורה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. ההפרדה בין הצדדים נשמרת רק כל עוד הממשק נשמר, וכאן הוא משתנה.">הממשק משתנה, ולכן כל הצופים צריכים להתעדכן</button></li>
+        <li><button data-feedback="צימוד רופף לא מגן מפני שינוי בממשק עצמו.">שום צופה לא מושפע, כי הצימוד רופף</button></li>
+        <li><button data-feedback="חתימה חדשה היא חלק מהממשק שכל צופה מממש.">רק הנושא משתנה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">תצוגה קראה ל-<span dir="ltr">removeObserver</span> על עצמה. אחר כך הטמפרטורה משתנה. מה היא תקבל?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="notifyObservers עובר רק על מי שנמצא ברשימה.">את העדכון, כי היא עדיין מממשת את <span dir="ltr">Observer</span></button></li>
+        <li><button data-feedback="ההסרה משפיעה רק על הצופה שהוסר.">את העדכון, וכל שאר הצופים לא יקבלו</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ההודעה נשלחת רק לצופים שרשומים ברגע ההודעה.">כלום, כי היא כבר לא ברשימת הצופים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">באפליקציית מניות, שינוי מחיר צריך להופיע בטבלה, בגרף ובהתראה לנייד, ובעתיד ייתכנו יעדים נוספים. למה <span dir="ltr">Observer</span> מתאימה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. זו תלות של אחד לרבים, שבה מספר התלויים וסוגם משתנים.">אובייקט אחד משתנה, ומספר לא קבוע של אחרים צריכים להתעדכן בלי שהוא יכיר את המחלקות שלהם</button></li>
+        <li><button data-feedback="מופע יחיד הוא העניין של Singleton.">היא מבטיחה שיהיה רק אובייקט מחיר אחד</button></li>
+        <li><button data-feedback="ההשלכה בשקף הפוכה: קשה לבצע אופטימיזציות לביצועי התצוגה.">היא משפרת את ביצועי הציור של כל תצוגה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בתרשים שבו <span dir="ltr">Update()</span> בלי פרמטרים, צופה צריך רק את אחד מנתוני הנושא. איך הוא משיג אותו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הנושא לא יודע מה כל צופה צריך, ולא כותב אל תוך הצופים.">הנושא כותב את הנתון ישירות לשדה של הצופה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ב-Update הצופה פונה לנושא ושואל את מצבו.">בתוך <span dir="ltr">Update()</span> הוא שואל את הנושא את המצב</button></li>
+        <li><button data-feedback="צופים לא מקבלים מידע זה מזה. כולם פונים לנושא.">הוא מבקש אותו מצופה אחר</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">במסעדה, הטבח צורך 3 עגבניות כשבמטבח יש 30 והמינימום 20. מה אמור לקרות אצל הספק?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הספק צופה במחסן הירקות, לא בצריכה במטבח.">הוא משלים את המטבח</button></li>
+        <li><button data-feedback="אין צורך: המטבח נשאר עם 27, מעל המינימום, ולכן גם מחסן הירקות לא משתנה.">הוא משלים את מחסן הירקות ב-3 עגבניות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. 27 מעל המינימום, אין העברה ממחסן הירקות, ולכן אין סיבה לפנות לספק.">כלום: המטבח לא ירד מתחת למינימום, ולכן שום מחסן לא השתנה</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

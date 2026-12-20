@@ -1,7 +1,7 @@
 /* =====================================================================
    שיטות בהנדסת תוכנה (3503141) · שנקר, תשפ"ז
    Built from the syllabus and its appendix, the lecture decks (introduction, planning,
-   requirements engineering, architecture design), the Hebrew decks on the life cycle (sdlc.pdf,
+   requirements engineering, architecture design, design and implementation, design patterns), the Hebrew decks on the life cycle (sdlc.pdf,
    process-models.pdf), the process-architecture deck, the project guide, the three project
    topics, the SRS template, and the lecturer's worked documents for the companion system
    ("המערכת המלווה": a multi-agent AI ecosystem for academic courses): one pager, project proposal,
@@ -14,8 +14,7 @@
        no example one pager, survey, SRS or architecture for the three topics;
      - worked examples come only from the lecturer's companion-system documents;
      - nothing from any student team's own work.
-   No slide pictures: no PDF renderer on this computer, so diagrams are described in words or
-   drawn with the site's own markup (as in the cloud course).
+   Slide figures (figures/<module-id>/) are cut with tools/render-pages.ps1.
    There is no exam: grading is five documents at 10% and a one-hour presentation at 50%, so no
    "important for the exam" callouts. The last unit is practice for the presentation's questions on
    course topics; its questions are the site's own.
@@ -27,7 +26,7 @@ window.COURSE = {
   titleEn: 'Software Engineering Methods',
   subtitle: 'שנקר · הנדסת תוכנה · תשפ״ז',
   lecturer: 'ד״ר מיכל חלמיש, יצחק נודלר',
-  intro: '<p>מחזור החיים של מערכת תוכנה, שלב אחרי שלב: מהטרום-דרישות, דרך הדרישות ומסמך ה-<span dir="ltr">SRS</span>, ועד הארכיטקטורה והתיכון. הקורס בנוי סביב פרויקט צוות שמתקדם לאורך הסמסטר, ולכן כל שלב באתר מראה את התיאוריה, את מה שמגישים בסוף השלב, ואת הדוגמה של המרצה מהמערכת המלווה. הכול לפי השקפים והמסמכים של הקורס.</p>',
+  intro: '<p>מחזור החיים של מערכת תוכנה, שלב אחרי שלב: מהטרום-דרישות, דרך הדרישות ומסמך ה-<span dir="ltr">SRS</span>, דרך הארכיטקטורה והתיכון, ועד המימוש ותבניות העיצוב. הקורס בנוי סביב פרויקט צוות שמתקדם לאורך הסמסטר, ולכן כל שלב באתר מראה את התיאוריה, את מה שמגישים בסוף השלב, ואת הדוגמה של המרצה מהמערכת המלווה. הכול לפי השקפים והמסמכים של הקורס.</p>',
 
   banner: {
     title: 'הרכב הציון והפרויקט',
@@ -128,10 +127,24 @@ window.COURSE = {
       ]
     },
     {
-      title: 'המשך הפרויקט',
+      title: 'תיכון, מימוש ותבניות עיצוב',
       modules: [
         { soon: true, when: 'מפגשים 6–7', title: 'SDD: תיכון מפורט (Low-Level Design)', desc: 'SDD – Low-Level Design' },
-        { soon: true, when: 'מפגשים 8–9', title: 'סוגיות מימוש', desc: 'Implementation Issues' },
+        { id: '32-implementation', title: 'תכן ומימוש: לקנות או לבנות, קוד פתוח ורישוי', short: 'מימוש וקוד פתוח',
+          desc: 'תכן ומימוש ששזורים זה בזה, מערכות מדף, פיתוח בקוד פתוח, רישיונות GPL, LGPL ו-BSD, ומודלים בתכן מונחה עצמים', minutes: 20, sources: ['lecture-05-implementation.pdf'] },
+        { id: '33-design-patterns-intro', title: 'תבניות עיצוב: יסודות מונחי עצמים וקטלוג GoF', short: 'מבוא לתבניות עיצוב',
+          desc: 'כימוס, ירושה, פולימורפיזם, מחלקות מופשטות וממשקים, 23 התבניות, מרכיבי תבנית ושני עקרונות־העל', minutes: 30, sources: ['design-patterns-1-intro.pdf', 'design-patterns-2-iterator-singleton.pdf'] },
+        { id: '34-iterator-singleton', title: 'התבניות Iterator ו-Singleton', short: 'Iterator ו-Singleton',
+          desc: 'מעבר על אוסף בלי לחשוף את המבנה שלו, ומחלקה עם מופע אחד ונקודת גישה גלובלית', minutes: 25, sources: ['design-patterns-2-iterator-singleton.pdf'] },
+        { id: '35-observer', title: 'התבנית Observer', short: 'Observer',
+          desc: 'תלות של אחד לרבים, צימוד רופף, תחנת מזג האוויר ותרגיל המסעדה', minutes: 35, sources: ['design-patterns-3-observer.pdf'] },
+        { id: '36-strategy', title: 'התבנית Strategy', short: 'Strategy',
+          desc: 'סימולציית הברווזים: למה ירושה וממשקים לא מספיקים, האצלה, והעדפת הרכבה על ירושה', minutes: 25, sources: ['design-patterns-4-strategy.pdf'] }
+      ]
+    },
+    {
+      title: 'המשך הפרויקט',
+      modules: [
         { soon: true, when: 'מפגש 10', title: 'תכנון ה-Validation', desc: 'Validation Design' },
         { soon: true, when: 'מפגשים 11–12', title: 'תוצאות ה-Validation ודיון', desc: 'Validation Results and Discussion' },
         { soon: true, when: 'מפגש 13', title: 'שדרוגים לפרויקט', desc: 'Upgrades to Project' },
@@ -160,7 +173,12 @@ window.COURSE = {
       { title: 'המודלים של מחזור החיים: טבלת השוואה', file: 'lifecycle-models.pdf', pages: 1 },
       { title: 'ארכיטקטורת תהליך הפיתוח (Process Architecture)', file: 'process-architecture.pdf', pages: 23 },
       { title: 'הנדסת דרישות (Requirements Engineering)', file: 'lecture-03-requirements.pdf', pages: 32 },
-      { title: 'תכנון ארכיטקטורה (Architecture Design)', file: 'lecture-04-architecture.pdf', pages: 75 }
+      { title: 'תכנון ארכיטקטורה (Architecture Design)', file: 'lecture-04-architecture.pdf', pages: 75 },
+      { title: 'תכן ומימוש (Design and Implementation)', file: 'lecture-05-implementation.pdf', pages: 12 },
+      { title: 'תבניות עיצוב: מבוא', file: 'design-patterns-1-intro.pdf', pages: 23 },
+      { title: 'תבניות עיצוב: Iterator ו-Singleton', file: 'design-patterns-2-iterator-singleton.pdf', pages: 16 },
+      { title: 'תבניות עיצוב: Observer', file: 'design-patterns-3-observer.pdf', pages: 24 },
+      { title: 'תבניות עיצוב: Strategy', file: 'design-patterns-4-strategy.pdf', pages: 18 }
     ] },
     { group: 'הפרויקט', items: [
       { title: 'מדריך למידה לפרויקט המלווה', file: 'project-guide.pdf', pages: 20 },

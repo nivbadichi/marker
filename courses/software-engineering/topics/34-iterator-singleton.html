@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>התבניות Iterator ו-Singleton</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="34-iterator-singleton">
+<main class="content">
+
+<section class="lesson-block">
+    <h2>1. <span dir="ltr">Iterator</span>: הבעיה</h2>
+    <p>יש אובייקט שמחזיק אוסף של איברים (<span dir="ltr">aggregate</span>), וצריך לעבור עליהם. <span class="term" data-term="iterator-pattern">תבנית האיטרטור</span> (<span dir="ltr">Iterator</span>) באה לענות על ארבעה צרכים:</p>
+    <ul>
+      <li>לגשת לאיברים בלי לחשוף את המבנה הפנימי של האוסף.</li>
+      <li>לעבור על האוסף בדרכים שונות, לפי הצורך.</li>
+      <li>לא לנפח את הממשק של האוסף בפעולות לכל סוג מעבר, גם אם אפשר לחזות אותן.</li>
+      <li>לאפשר כמה מעברים פתוחים בו-זמנית על אותו אוסף.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">design-patterns-2-iterator-singleton.pdf</span>, עמ׳ 6</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. הפתרון</h2>
+    <aside class="callout callout-key">
+      <p>מוציאים את האחריות לגישה ולמעבר מתוך האוסף, ושמים אותה באובייקט נפרד: האיטרטור.</p>
+    </aside>
+    <figure class="pdf-figure">
+      <img src="../figures/34-iterator-singleton/iterator-uml.png" alt="תרשים מחלקות: AbstractList עם List ו-SkipList, ו-Iterator עם ListIterator ו-SkipListIterator">
+      <figcaption>כל סוג רשימה יוצר את האיטרטור שמתאים לו. עמ׳ 7</figcaption>
+    </figure>
+    <table>
+      <thead><tr><th>מחלקה</th><th>תפקיד</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">AbstractList</span></td><td>הממשק של האוסף, ובו <span dir="ltr">CreateIterator()</span> לצד <span dir="ltr">Count, Append, Remove</span></td></tr>
+        <tr><td><span dir="ltr">Iterator</span></td><td>הממשק של המעבר: <span dir="ltr">First(), Next(), IsDone(), CurrentItem()</span></td></tr>
+        <tr><td><span dir="ltr">List, SkipList</span></td><td>אוספים קונקרטיים; כל אחד יוצר את האיטרטור שלו</td></tr>
+        <tr><td><span dir="ltr">ListIterator, SkipListIterator</span></td><td>איטרטורים קונקרטיים, כל אחד מכיר את האוסף שלו</td></tr>
+        <tr><td><span dir="ltr">Client</span></td><td>עובד מול שני הממשקים</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">design-patterns-2-iterator-singleton.pdf</span>, עמ׳ 7</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. דוגמה: מעבר על תיקייה</h2>
+    <p>המטרה: לאפשר לקוד לקוח לעבור על הקבצים שב-<span dir="ltr">Directory</span> בלי לחשוף את המבנה הפנימי שלה. הממשק:</p>
+<pre><code>interface Iterator {
+  public void first();      // set to first
+  public void next();       // advance
+  public boolean isDone();  // is done
+  public Object current();  // get current
+}</code></pre>
+    <p>התיקייה מגדירה את האיטרטור כ<b>מחלקה פנימית פרטית</b>. כך הוא לא נראה מחוץ למחלקה, ועדיין המתודות שלו יכולות לגשת לשדה הפרטי <code dir="ltr">_children</code>.</p>
+<pre><code>class Directory extends Node {
+  ...
+  public Iterator iterator() {
+    return new DirectoryIterator(this);
+  }
+
+  private class DirectoryIterator implements Iterator {
+    private Vector _files;
+    private int _fileCnt;
+
+    DirectoryIterator(Directory d) {
+      _files = d._children;
+      _fileCnt = 0;
+    }
+    public void first()     { _fileCnt = 0; }
+    public void next()      { _fileCnt++; }
+    public boolean isDone() { return _fileCnt == _files.size(); }
+    public Object current() { return _files.elementAt(_fileCnt); }
+  }
+}</code></pre>
+    <p>הלקוח בונה עץ קבצים ומדפיס את התוכן של <code dir="ltr">/usr</code>:</p>
+<pre><code>Directory root = new Directory("");
+File core = new File("core", root, "hello");
+Directory usr = new Directory("usr", root);
+File adm = new File("adm", usr, "there");
+Directory foo = new Directory("foo", usr);
+File bar1 = new File("bar1", foo, "abcdef");
+File bar2 = new File("xbar2", foo, "abcdef");
+File bar3 = new File("yybarzz3", foo, "abcdef");
+
+Iterator it = usr.iterator();
+for (it.first(); !it.isDone(); it.next()) {
+  Node n = (Node) it.current();
+  System.out.println(n.getAbsoluteName());
+}</code></pre>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפלט">מה יודפס?</button>
+      <div class="reveal-body" hidden>
+<pre><code>/usr/adm
+/usr/foo/</code></pre>
+        <p>האיטרטור עובר רק על הילדים <b>הישירים</b> של <span dir="ltr">usr</span>. התיקייה <span dir="ltr">foo</span> היא איבר אחד, והקבצים שבתוכה לא מודפסים.</p>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">design-patterns-2-iterator-singleton.pdf</span>, עמ׳ 8–12</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. <span dir="ltr">Singleton</span>: מופע אחד</h2>
+    <p>הכוונה של <span class="term" data-term="singleton-pattern">תבנית הסינגלטון</span> (<span dir="ltr">Singleton</span>): להבטיח שלמחלקה יש <b>מופע אחד בלבד</b>, ולתת נקודת גישה גלובלית אליו. משתמשים בה:</p>
+    <ul>
+      <li>כשחייב להיות בדיוק מופע אחד, והלקוחות צריכים להגיע אליו מנקודת גישה ידועה.</li>
+      <li>כשרוצים שאפשר יהיה להרחיב את המופע הזה בירושה.</li>
+    </ul>
+    <p>המחלקה מגדירה פעולה <b>סטטית</b> <span dir="ltr">Instance</span> שמחזירה את המופע היחיד, והיא עצמה אחראית ליצור אותו.</p>
+    <figure class="pdf-figure">
+      <img src="../figures/34-iterator-singleton/singleton-uml.png" alt="המחלקה Singleton: מתודה סטטית Instance שמחזירה את uniqueInstance">
+      <figcaption>עמ׳ 14</figcaption>
+    </figure>
+    <p class="source-tag">מקור: <span dir="ltr">design-patterns-2-iterator-singleton.pdf</span>, עמ׳ 13–14</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. יתרונות ומימוש</h2>
+    <p>היתרונות לפי ההרצאה:</p>
+    <ol>
+      <li>גישה מבוקרת למופע היחיד.</li>
+      <li>מרחב שמות מצומצם יותר (<span dir="ltr">Reduced namespace</span>).</li>
+      <li>אפשר להוריש ממנה ולעדן פעולות.</li>
+      <li>אפשר להתיר, אם רוצים, מספר משתנה של מופעים.</li>
+      <li>גמישה יותר ממתודות סטטיות.</li>
+    </ol>
+    <p>המימוש בשקף, ב-<span dir="ltr">C++</span>:</p>
+<pre><code>class Singleton {
+  private: static Singleton* inst = 0 ;
+  protected: Singleton() { }
+  public: static Singleton* getInstance() {
+      if (inst==0) inst = new Singleton() ;
+      return inst ;
+  }
+}</code></pre>
+    <ul>
+      <li>הבנאי לא ציבורי, ולכן קוד חיצוני לא יכול ליצור מופע בעצמו.</li>
+      <li>המופע נוצר רק בקריאה הראשונה ל-<code dir="ltr">getInstance()</code>; בכל קריאה נוספת חוזר אותו מופע.</li>
+    </ul>
+    <p>כשמורישים את הסינגלטון, השאלה היא איך להתקין את המופע היחיד. שלוש אפשרויות: להחליט בתוך <code dir="ltr">getInstance()</code>, לכתוב מחדש את <code dir="ltr">getInstance()</code> במחלקת הבן, או להחזיק מרשם (<span dir="ltr">registry</span>) של סינגלטונים.</p>
+    <p class="source-tag">מקור: <span dir="ltr">design-patterns-2-iterator-singleton.pdf</span>, עמ׳ 15–16</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>בדיקת הבנה</h2>
+    <div class="quiz">
+      <p class="quiz-q">שני חלקים במערכת עוברים בו-זמנית על אותה תיקייה: אחד נמצא באיבר השלישי, והשני רק מתחיל. למה זה עובד עם איטרטור?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. כל קריאה ל-iterator() יוצרת אובייקט חדש עם מונה משלו.">כל איטרטור שומר את המיקום שלו בנפרד מהאוסף</button></li>
+        <li><button data-feedback="אילו התיקייה הייתה שומרת מיקום אחד, שני המעברים היו מפריעים זה לזה.">התיקייה שומרת מיקום נוכחי אחד שמשותף לכולם</button></li>
+        <li><button data-feedback="בקוד המוצג האיטרטור מקבל הפניה לאותו Vector של הילדים, לא עותק.">כל איטרטור מעתיק את כל הקבצים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מחליפים בתוך <span dir="ltr">Directory</span> את ה-<span dir="ltr">Vector</span> במבנה נתונים אחר. איזה קוד צריך להשתנות?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הלקוח מכיר רק את first, next, isDone ו-current.">כל לולאות המעבר בקוד הלקוח</button></li>
+        <li><button data-correct="true" data-feedback="נכון. המבנה הפנימי ידוע רק לתיקייה ולאיטרטור הפנימי שלה."><span dir="ltr">Directory</span> והאיטרטור הפנימי שלה בלבד</button></li>
+        <li><button data-feedback="הממשק לא אומר דבר על מבנה הנתונים, ולכן הוא נשאר.">הממשק <span dir="ltr">Iterator</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מבקשים לאפשר גם מעבר על התיקייה מהסוף להתחלה. מה הפתרון ברוח התבנית?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה מנפח את ממשק האוסף בפעולות מעבר, בדיוק מה שהתבנית מונעת.">להוסיף ל-<span dir="ltr">Directory</span> את המתודות <span dir="ltr">last()</span> ו-<span dir="ltr">previous()</span></button></li>
+        <li><button data-feedback="חשיפת השדה שוברת את הסתרת המבנה הפנימי.">להפוך את <code dir="ltr">_children</code> לציבורי כדי שהלקוח יעבור לבד</button></li>
+        <li><button data-correct="true" data-feedback="נכון. דרך מעבר חדשה היא איטרטור חדש, והממשק של המעבר נשאר.">לכתוב איטרטור נוסף שמממש את אותו ממשק בסדר הפוך</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בקוד של <span dir="ltr">Singleton</span> שני מקומות שונים קוראים ל-<code dir="ltr">getInstance()</code>, ואף אחד לא קרא לה קודם. כמה פעמים יורץ הבנאי?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. בקריאה הראשונה inst הוא 0 ונוצר מופע; בשנייה הוא כבר לא 0 והוא מוחזר. כך לפי הקוד שבשקף, כשהקריאות באות זו אחר זו.">פעם אחת, בקריאה הראשונה</button></li>
+        <li><button data-feedback="התנאי inst==0 מתקיים רק לפני היצירה.">פעמיים, פעם לכל קריאה</button></li>
+        <li><button data-feedback="המופע לא נוצר מראש: inst מאותחל ל-0.">אף פעם, המופע נוצר לפני שהקוד קורא לו</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מפתח הופך את הבנאי של <span dir="ltr">Singleton</span> לציבורי "כדי שיהיה נוח בבדיקות". מה נפגע?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="getInstance ממשיכה להחזיר את אותו מופע. הבעיה היא שאפשר לעקוף אותה."><code dir="ltr">getInstance()</code> תחזיר בכל פעם מופע חדש</button></li>
+        <li><button data-correct="true" data-feedback="נכון. אפשר יהיה לכתוב new Singleton מכל מקום, ואז אין יותר שליטה על מספר המופעים.">ההבטחה למופע אחד: כל קוד יוכל ליצור מופע נוסף</button></li>
+        <li><button data-feedback="ירושה אפשרית גם עם בנאי protected, כך שזה לא מה שנפגע.">אי אפשר יהיה להוריש מהמחלקה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לאיזה צורך <span dir="ltr">Singleton</span> <b>לא</b> מתאים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה בדיוק המצב: מופע אחד ונקודת גישה ידועה.">מנהל תצורה יחיד שכל חלקי המערכת פונים אליו</button></li>
+        <li><button data-feedback="גם זה מתאים: מופע אחד, שאפשר להרחיב בירושה.">מתזמן הדפסות אחד, שבגרסה מסוימת מוחלף בתת-מחלקה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. כאן צריך אובייקט נפרד לכל משתמש, כלומר מופעים רבים ובלתי תלויים.">עגלת קניות נפרדת לכל משתמש מחובר</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

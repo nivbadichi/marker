@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>התבנית Strategy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="36-strategy">
+<main class="content">
+
+<section class="lesson-block">
+    <h2>1. סימולציית ברווזים</h2>
+    <p>בתחילה יש מחלקת <span dir="ltr">Duck</span> עם <span dir="ltr">quack(), swim(), display()</span>, וסוגי ברווזים שיורשים ממנה, כמו <span dir="ltr">MallardDuck</span> ו-<span dir="ltr">RedheadDuck</span>, ומחליפים את <span dir="ltr">display()</span>. עכשיו רוצים ברווזים שעפים, ומוסיפים <span dir="ltr">fly()</span> למחלקת האב.</p>
+    <p>הבעיה: <b>כל</b> הבנים יורשים את התעופה. ברווז גומי (<span dir="ltr">RubberDuck</span>) צריך לדרוס את <span dir="ltr">quack()</span> כדי לצייץ, ואת <span dir="ltr">fly()</span> כדי לא לעשות דבר. ברווז פיתיון מעץ (<span dir="ltr">DecoyDuck</span>) דורס את שתיהן כדי לא לעשות דבר.</p>
+    <aside class="callout callout-warn">
+      <p>ירושה לא תמיד התשובה: כל מחלקה חדשה שיורשת התנהגות לא רצויה חייבת לדרוס אותה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">design-patterns-4-strategy.pdf</span>, עמ׳ 2–5</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. ניסיון שני: ממשקים</h2>
+    <figure class="pdf-figure">
+      <img src="../figures/36-strategy/interfaces.png" alt="ממשקים Flyable ו-Quackable שרק חלק מהברווזים מממשים">
+      <figcaption>רק מי שעף מממש <span dir="ltr">Flyable</span>, רק מי שמשמיע קול מממש <span dir="ltr">Quackable</span>. עמ׳ 6</figcaption>
+    </figure>
+    <p>זה פותר את ההתנהגות הלא רצויה, אבל יוצר בעיה אחרת:</p>
+    <ul>
+      <li>כל מחלקה שתומכת בממשק צריכה לממש את ההתנהגות בעצמה, ו<b>השימוש החוזר בקוד אובד</b>.</li>
+      <li>שינוי בהתנהגות עלול לדרוש נגיעה בכל מחלקה שמממשת אותה.</li>
+    </ul>
+    <p>ובפיתוח תוכנה השינוי הוא הדבר הקבוע (<span dir="ltr">Change is constant</span>).</p>
+    <p class="source-tag">מקור: <span dir="ltr">design-patterns-4-strategy.pdf</span>, עמ׳ 6–8</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. שני עקרונות, והאצלה</h2>
+    <p><b>עיקרון ראשון:</b> לזהות את החלקים שמשתנים, להפריד אותם ממה שנשאר, ולכמוס אותם. אז אפשר לשנות ולהרחיב אותם בלי לפגוע בשאר. בסימולציה: מחלקת <span dir="ltr">Duck</span> נשארת, והתנהגויות התעופה והקול יוצאות ממנה.</p>
+    <p><b>עיקרון שני:</b> לתכנת מול ממשק ולא מול מימוש, כלומר מול טיפוס־על (<span dir="ltr">super type</span>):</p>
+<pre><code>// programming to an implementation
+Dog d = new Dog();
+d.bark();
+
+// programming to an interface
+Animal animal = new Dog();
+animal.makesound();</code></pre>
+    <p>לכן כל משפחת התנהגויות מקבלת ממשק, ולכל התנהגות מחלקה משלה:</p>
+    <table>
+      <thead><tr><th>ממשק</th><th>מימושים</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">FlyBehavior</span></td><td><span dir="ltr">FlyWithWings</span> (עף), <span dir="ltr">FlyNoWay</span> (לא עושה דבר)</td></tr>
+        <tr><td><span dir="ltr">QuackBehavior</span></td><td><span dir="ltr">Quack</span> (געגוע), <span dir="ltr">Squeak</span> (ציוץ), <span dir="ltr">MuteQuack</span> (שקט)</td></tr>
+      </tbody>
+    </table>
+    <p>ברווז כבר לא מממש את ההתנהגויות בעצמו אלא <span class="term" data-term="delegation">מאציל</span> אותן לאובייקט שהוא מחזיק.</p>
+    <p class="source-tag">מקור: <span dir="ltr">design-patterns-4-strategy.pdf</span>, עמ׳ 9–15</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. העיצוב החדש</h2>
+    <figure class="pdf-figure">
+      <img src="../figures/36-strategy/strategy.png" alt="Duck מחזיק FlyBehavior ו-QuackBehavior, ולכל ממשק כמה מימושים">
+      <figcaption>עמ׳ 16</figcaption>
+    </figure>
+<pre><code>public abstract class Duck {
+  FlyBehavior flyBehavior;
+  QuackBehavior quackBehavior;
+
+  public void performFly()   { flyBehavior.fly(); }
+  public void performQuack() { quackBehavior.quack(); }
+
+  public void setFlyBehavior(FlyBehavior fb)       { flyBehavior = fb; }
+  public void setQuackBehavior(QuackBehavior qb)   { quackBehavior = qb; }
+
+  public void swim() { /* all ducks swim */ }
+  public abstract void display();
+}
+
+public class RubberDuck extends Duck {
+  public RubberDuck() {
+    flyBehavior = new FlyNoWay();
+    quackBehavior = new Squeak();
+  }
+  public void display() { /* looks like a rubber duck */ }
+}</code></pre>
+    <p>הקוד הזה הוא כתיבה של התרשים שבשקף. המתודות <span dir="ltr">setFlyBehavior</span> ו-<span dir="ltr">setQuackBehavior</span> מאפשרות להחליף התנהגות <b>בזמן ריצה</b>.</p>
+    <aside class="callout callout-key">
+      <p><b>להעדיף הרכבה על ירושה.</b> יחס "יש לו" (<span dir="ltr">HAS-A</span>) יכול להיות טוב יותר מיחס "הוא" (<span dir="ltr">IS-A</span>), והוא מאפשר להחליף התנהגות בזמן ריצה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">design-patterns-4-strategy.pdf</span>, עמ׳ 16–17</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. ההגדרה</h2>
+    <p><span class="term" data-term="strategy-pattern">תבנית האסטרטגיה</span> (<span dir="ltr">Strategy</span>) מגדירה משפחה של אלגוריתמים, כומסת כל אחד מהם, ועושה אותם ניתנים להחלפה. כך האלגוריתם יכול להשתנות בלי תלות בלקוחות שמשתמשים בו.</p>
+    <table>
+      <thead><tr><th>בהגדרה</th><th>בסימולציה</th></tr></thead>
+      <tbody>
+        <tr><td>משפחת אלגוריתמים</td><td>דרכי התעופה; דרכי השמעת הקול</td></tr>
+        <tr><td>כמוס וניתן להחלפה</td><td>מחלקה לכל התנהגות, מאחורי ממשק משותף</td></tr>
+        <tr><td>הלקוח</td><td><span dir="ltr">Duck</span>, שמפעיל את ההתנהגות דרך הממשק</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">design-patterns-4-strategy.pdf</span>, עמ׳ 18</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>בדיקת הבנה</h2>
+    <div class="quiz">
+      <p class="quiz-q">ברווז נפצע במהלך הסימולציה ומפסיק לעוף. מה עושים בעיצוב עם <span dir="ltr">Strategy</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="אובייקט לא מחליף מחלקה בזמן ריצה. בשביל זה מחזיקים את ההתנהגות כאובייקט.">הופכים אותו למחלקה <span dir="ltr">InjuredDuck</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. ההתנהגות היא אובייקט שמוחלף בזמן ריצה.">קוראים ל-<code dir="ltr">setFlyBehavior(new FlyNoWay())</code></button></li>
+        <li><button data-feedback="שינוי ב-FlyWithWings היה משפיע על כל הברווזים שעפים.">משנים את <code dir="ltr">fly()</code> בתוך <span dir="ltr">FlyWithWings</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מוסיפים דרך תעופה חדשה: ברווז עם מנוע רקטי. אילו קבצים קיימים צריך לשנות כדי להוסיף את ההתנהגות?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. כותבים מחלקה חדשה שמממשת FlyBehavior, ומי שצריך אותה מקבל אותה.">אף אחד מהקיימים בהיררכיה של ההתנהגויות או ב-<span dir="ltr">Duck</span>; מוסיפים מחלקה חדשה</button></li>
+        <li><button data-feedback="Duck מכיר רק את הממשק FlyBehavior."><span dir="ltr">Duck</span>, כדי להוסיף ענף לרקטה</button></li>
+        <li><button data-feedback="הממשק כבר מגדיר fly, ואין צורך לשנות אותו."><span dir="ltr">FlyBehavior</span> וכל המימושים שלו</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">עשרים סוגי ברווזים עפים באותה צורה, ומגלים באג בתעופה. כמה מקומות מתקנים בעיצוב הממשקים (<span dir="ltr">Flyable</span>), וכמה ב-<span dir="ltr">Strategy</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="בעיצוב הממשקים אין מימוש משותף: כל מחלקה כתבה את fly בעצמה.">אחד בשניהם</button></li>
+        <li><button data-feedback="ב-Strategy הקוד נמצא במחלקת ההתנהגות אחת.">עשרים בשניהם</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ממשק לא משתף מימוש, ואילו ב-Strategy הקוד נמצא ב-FlyWithWings בלבד.">עשרים בממשקים, ואחד ב-<span dir="ltr">Strategy</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">חנות מחשבת משלוח בדרכים שונות (רגיל, מהיר, איסוף עצמי), והמשתמש בוחר בקופה. איזה עיצוב מתאים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ירושה קובעת את הדרך בזמן יצירת ההזמנה, ומכפילה מחלקות.">תת-מחלקה של <span dir="ltr">Order</span> לכל דרך משלוח</button></li>
+        <li><button data-correct="true" data-feedback="נכון. משפחת אלגוריתמים ניתנים להחלפה, שנבחרים בזמן ריצה.">ממשק <span dir="ltr">ShippingBehavior</span> עם מימוש לכל דרך, ו-<span dir="ltr">Order</span> מחזיקה את הנבחר</button></li>
+        <li><button data-feedback="כאן לא צריך להודיע לרבים על שינוי, אלא להחליף אלגוריתם.">כל דרך משלוח נרשמת כצופה של ההזמנה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ב-<span dir="ltr">Duck</span> כתוב <code dir="ltr">FlyWithWings flyBehavior;</code> במקום <code dir="ltr">FlyBehavior flyBehavior;</code>. מה אובד?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. זה תכנות מול מימוש: FlyNoWay אינו FlyWithWings ואי אפשר להציב אותו.">אי אפשר להציב בשדה התנהגות תעופה אחרת</button></li>
+        <li><button data-feedback="FlyWithWings עדיין מממש fly, כך שהקריאה עובדת.">אי אפשר לקרוא ל-<code dir="ltr">fly()</code></button></li>
+        <li><button data-feedback="הירושה מ-Duck לא תלויה בטיפוס של השדה.">אי אפשר לרשת מ-<span dir="ltr">Duck</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">גם <span dir="ltr">Strategy</span> וגם <span dir="ltr">Observer</span> עובדות מול ממשק. מה ההבדל במצב שכל אחת פותרת?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההפך.">ב-<span dir="ltr">Strategy</span> אובייקט מודיע לרבים; ב-<span dir="ltr">Observer</span> בוחרים אלגוריתם אחד</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ברווז מחזיק התנהגות אחת מכל משפחה ומפעיל אותה; נושא מחזיק רשימת צופים ומודיע לכולם.">ב-<span dir="ltr">Strategy</span> אובייקט מפעיל אלגוריתם אחד שאפשר להחליף; ב-<span dir="ltr">Observer</span> אובייקט מודיע לרבים על שינוי</button></li>
+        <li><button data-feedback="שתיהן נועדו לגמישות, אבל לבעיות שונות.">אין הבדל, רק השמות שונים</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

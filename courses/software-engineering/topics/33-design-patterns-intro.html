@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>תבניות עיצוב: יסודות מונחי עצמים וקטלוג GoF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="33-design-patterns-intro">
+<main class="content">
+
+<section class="lesson-block">
+    <h2>1. מה זו תבנית עיצוב</h2>
+    <p><span class="term" data-term="design-pattern">תבנית עיצוב</span> (<span dir="ltr">Design pattern</span>) היא דרך לעשות שימוש חוזר בידע מופשט על בעיה ועל הפתרון שלה. היא מתארת את הבעיה ואת <b>מהות</b> הפתרון, וצריכה להיות מופשטת מספיק כדי לחזור ולהשתמש בה בהקשרים שונים. תיאורי תבניות נשענים בדרך כלל על תכונות מונחות עצמים, כמו ירושה ופולימורפיזם.</p>
+    <p>למה זה כדאי, לפי ההרצאה:</p>
+    <ul>
+      <li>אוצר מילים משותף של תבניות הוא כלי חזק, ומאפשר לומר יותר בפחות מילים.</li>
+      <li>משתמשים בשיטות שכבר נוסו ונבדקו.</li>
+      <li>המוקד הוא בתוכניות גמישות שקל לתחזק.</li>
+    </ul>
+    <p>המקור שהמצגת מפנה אליו הוא הספר <span dir="ltr">Head First: Design Patterns</span> של <span dir="ltr">Eric Freeman</span> ו-<span dir="ltr">Elisabeth Freeman</span>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">design-patterns-1-intro.pdf</span>, עמ׳ 2–3, 20</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. כימוס (<span dir="ltr">Encapsulation</span>)</h2>
+    <p>התכן מונחה העצמים נשען על שלושה עמודים: <span class="term" data-term="encapsulation">כימוס</span> (<span dir="ltr">Encapsulation</span>), <span class="term" data-term="inheritance">ירושה</span> (<span dir="ltr">Inheritance</span>) ו<span class="term" data-term="polymorphism">פולימורפיזם</span> (<span dir="ltr">Polymorphism</span>).</p>
+    <p>כימוס פירושו להסתיר את הנתונים (שדות <span dir="ltr">private</span>) ולתת גישה אליהם דרך מתודות קריאה וכתיבה ציבוריות (<span dir="ltr">getters</span> ו-<span dir="ltr">setters</span>). מה מרוויחים:</p>
+    <ul>
+      <li>מתודת כתיבה יכולה לוודא ששדה לא מקבל ערך לא מתאים.</li>
+      <li>אפשר לשנות את המימוש בלי לפגוע במי שמשתמש באובייקט.</li>
+    </ul>
+    <figure class="pdf-figure">
+      <img src="../figures/33-design-patterns-intro/encapsulation.png" alt="המחלקה Medication: שדות פרטיים עטופים במתודות קריאה וכתיבה ציבוריות">
+      <figcaption>הדוגמה <span dir="ltr">Medication</span>: ארבעה שדות פרטיים (שם, מינון, דרך מתן, צורה) עטופים במתודות ציבוריות. עמ׳ 8</figcaption>
+    </figure>
+    <aside class="callout callout-warn">
+      <p>בשקף, בין מתודות הכתיבה מופיעה <code dir="ltr">public void getForm()</code>. לפי התרשים העגול באותו שקף הכוונה היא ל-<code dir="ltr">setForm()</code>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">design-patterns-1-intro.pdf</span>, עמ׳ 4–8</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. ירושה, פולימורפיזם ומחלקות מופשטות</h2>
+    <p><b>ירושה</b> מאפשרת שימוש חוזר בקוד ומסדרת אובייקטים בהיררכיה של יחס "הוא סוג של" (<span dir="ltr">IS-A</span>). בדוגמה: <span dir="ltr">Student</span> ו-<span dir="ltr">Employee</span> יורשים מ-<span dir="ltr">Person</span> את הגיל והשם, ומוסיפים שדות משלהם.</p>
+    <p><b>פולימורפיזם</b> הוא היכולת לתקשר עם אובייקטים שאפילו לא היו קיימים כשהתכן הראשוני נוצר: מפעילים על מחלקת הבן את המתודות שהוגדרו במחלקת האב. בדוגמה, מסמך <span dir="ltr">PDF</span> ומסמך <span dir="ltr">Word</span> מדפיסים ומציגים את עצמם, וסוג חדש שיתווסף בעתיד ייענה לאותן פעולות.</p>
+    <figure class="pdf-figure">
+      <img src="../figures/33-design-patterns-intro/animal-hierarchy.png" alt="היררכיה: animal, ומתחתיו herbivore, carnivore ו-omnivore, ומתחתיהם elephant, lion ו-bear">
+      <figcaption>האם יש טעם ליצור אובייקט מהמחלקות שבתוך המסגרת? עמ׳ 13</figcaption>
+    </figure>
+    <p>כשאין טעם ליצור מופע של מחלקה, אבל כן כדאי להגדיר אותה לצורך הארגון, מגדירים <span class="term" data-term="abstract-class">מחלקה מופשטת</span> (<span dir="ltr">Abstract class</span>):</p>
+    <ul>
+      <li>אי אפשר ליצור ממנה מופע, אפשר רק להרחיב אותה (<span dir="ltr">extend</span>).</li>
+      <li>היא יכולה להכיל מתודות מופשטות, שהמחלקות הקונקרטיות חייבות לממש.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">design-patterns-1-intro.pdf</span>, עמ׳ 10, 12–14</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. ירושה מרובה וממשקים</h2>
+    <p>חתול וכלב הם גם חיות וגם חיות מחמד; היפופוטם הוא רק חיה. כלומר יש מחלקות שרוצות לרשת משני מקורות. הבעיה בירושה מרובה:</p>
+    <figure class="pdf-figure">
+      <img src="../figures/33-design-patterns-intro/diamond.png" alt="Digirecord בראש, CDBurner ו-DVDBurner יורשים ממנו, ו-ComboBurner יורש משניהם">
+      <figcaption>לכל מחלקה יש <span dir="ltr">burn()</span>. איזו גרסה תקבל <span dir="ltr">ComboBurner</span>? עמ׳ 17</figcaption>
+    </figure>
+    <p>הגישה של <span dir="ltr">Java</span>: משתמשים ב<span class="term" data-term="interface">ממשקים</span> (<span dir="ltr">Interfaces</span>). מחלקה יכולה להרחיב (<span dir="ltr">extend</span>) מחלקה ולממש (<span dir="ltr">implement</span>) ממשקים. בדוגמה, <span dir="ltr">pet</span> הופך לממש: <span dir="ltr">cat</span> ו-<span dir="ltr">dog</span> יורשים מ-<span dir="ltr">animal</span> ומממשים את <span dir="ltr">pet</span>.</p>
+<pre><code>class Cat extends Animal implements Pet { ... }
+class Dog extends Animal implements Pet { ... }
+class Hippo extends Animal { ... }</code></pre>
+    <p class="source-tag">מקור: <span dir="ltr">design-patterns-1-intro.pdf</span>, עמ׳ 15–19</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. כנופיית הארבעה (<span dir="ltr">GoF</span>)</h2>
+    <p><span class="term" data-term="gof">כנופיית הארבעה</span> (<span dir="ltr">Gang of Four, GoF</span>) מתארת 23 תבניות. כל תבנית היא תיאור של אובייקטים ומחלקות שמתקשרים ביניהם: פתרון נפוץ ומוצלח לקטגוריה של בעיות, שאפשר להתאים לבעיה חדשה באותה קטגוריה.</p>
+    <p>תבנית <b>איננה</b> מחלקה בודדת או ספרייה (כמו רשימה או טבלת גיבוב), ואיננה תכן שלם. היא יותר כמו שרטוט לתכן.</p>
+    <p>השקף מחלק את 23 התבניות לשלוש קבוצות:</p>
+    <figure class="pdf-figure">
+      <img src="../figures/33-design-patterns-intro/gof-zoo.png" alt="23 התבניות, מחולקות ליצירה, מבנה והתנהגות">
+      <figcaption>"גן החיות" של תבניות <span dir="ltr">GoF</span>. עמ׳ 22</figcaption>
+    </figure>
+    <table>
+      <thead><tr><th>קבוצה</th><th>מספרים בשקף</th><th>דוגמאות</th></tr></thead>
+      <tbody>
+        <tr><td>יצירה (<span dir="ltr">Creation</span>)</td><td>1–5</td><td><span dir="ltr">Factory, Builder, Singleton</span></td></tr>
+        <tr><td>מבנה (<span dir="ltr">Structural</span>)</td><td>6–12</td><td><span dir="ltr">Adapter, Composite, Proxy, Decorator</span></td></tr>
+        <tr><td>התנהגות (<span dir="ltr">Behavioral</span>)</td><td>13–23</td><td><span dir="ltr">Observer, Iterator, Strategy</span></td></tr>
+      </tbody>
+    </table>
+    <p>הפרקים הבאים מפרטים ארבע מהן: <span dir="ltr">Iterator</span> ו-<span dir="ltr">Singleton</span>, <span dir="ltr">Observer</span> ו-<span dir="ltr">Strategy</span>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">design-patterns-1-intro.pdf</span>, עמ׳ 21–22</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. המרכיבים של תבנית, ושני עקרונות־על</h2>
+    <table>
+      <thead><tr><th>מרכיב</th><th>מה יש בו</th></tr></thead>
+      <tbody>
+        <tr><td>שם (<span dir="ltr">Name</span>)</td><td>מזהה משמעותי של התבנית</td></tr>
+        <tr><td>תיאור הבעיה (<span dir="ltr">Problem description</span>)</td><td>הבעיה שהתבנית פותרת</td></tr>
+        <tr><td>תיאור הפתרון (<span dir="ltr">Solution description</span>)</td><td>לא תכן קונקרטי, אלא תבנית לפתרון שאפשר לממש בדרכים שונות</td></tr>
+        <tr><td>השלכות (<span dir="ltr">Consequences</span>)</td><td>התוצאות והפשרות של הפעלת התבנית</td></tr>
+      </tbody>
+    </table>
+    <p>מעל התבניות עומד רעיון אחד: <b>להפריד את מה שמשתנה ממה שנשאר</b>. שני עקרונות (<span dir="ltr">Meta-Patterns</span>) נגזרים ממנו:</p>
+    <ol>
+      <li><b>לתכנת מול ממשק, לא מול מימוש.</b></li>
+      <li><b>להעדיף הרכבה והאצלה על ירושה.</b> <span class="term" data-term="delegation">האצלה</span> (<span dir="ltr">delegation</span>) משתפת ממשק, ואילו ירושה משתפת מימוש.</li>
+    </ol>
+    <p class="source-tag">מקור: <span dir="ltr">design-patterns-1-intro.pdf</span>, עמ׳ 23; <span dir="ltr">design-patterns-2-iterator-singleton.pdf</span>, עמ׳ 4–5</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>בדיקת הבנה</h2>
+    <div class="quiz">
+      <p class="quiz-q">במחלקה <span dir="ltr">Medication</span> מחליטים לשמור את המינון במיליגרמים במקום בגרמים, בתוך האובייקט. למה קוד שמשתמש במחלקה יכול להישאר כמו שהוא?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. הקוד החיצוני פונה רק למתודות הציבוריות, ולכן אפשר להחליף את המימוש ולהמיר בתוך המתודה.">כי הוא ניגש למינון רק דרך מתודות ציבוריות, ואלה יכולות להמשיך להחזיר ולקבל את אותן יחידות</button></li>
+        <li><button data-feedback="ירושה לא מגינה על קוד משתמש משינוי פנימי. מה שמגן הוא הסתרת השדה.">כי <span dir="ltr">Medication</span> יורשת את השדה ממחלקת אב</button></li>
+        <li><button data-feedback="שדה ציבורי היה חושף את היחידות לכל משתמש, והשינוי היה שובר אותם.">כי השדה ציבורי וכל אחד רואה את הערך החדש</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">במערכת יש מחלקה <span dir="ltr">Vehicle</span> עם מתודה <span dir="ltr">startEngine()</span> שכל סוג רכב מממש אחרת. אין משמעות ל"רכב" שאינו מסוג מסוים. איך כדאי להגדיר את <span dir="ltr">Vehicle</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ממחלקה רגילה אפשר ליצור מופע, ואז נוצר 'רכב כללי' חסר משמעות, ומחלקת בן יכולה לשכוח לממש.">כמחלקה רגילה עם מתודה ריקה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. אי אפשר ליצור ממנה מופע, והמחלקות הקונקרטיות חייבות לממש את המתודה המופשטת.">כמחלקה מופשטת עם מתודה מופשטת</button></li>
+        <li><button data-feedback="אז אין מקום משותף לארגון הסוגים, ואי אפשר להתייחס לכולם כרכב.">לוותר עליה, ולכתוב כל סוג רכב בנפרד</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מדפסת משרדית צריכה להיות גם סורק וגם פקס, ולשני המקורות יש מתודה <span dir="ltr">start()</span>. איך נמנעים בגישת <span dir="ltr">Java</span> מהשאלה "איזו <span dir="ltr">start</span> ירשתי"?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זו בדיוק ירושה מרובה, שמייצרת את בעיית ה-ComboBurner.">יורשים משתי המחלקות וסומכים על סדר ההכרזה</button></li>
+        <li><button data-feedback="כימוס מסתיר נתונים. הוא לא פותר התנגשות בין שני מקורות ירושה.">הופכים את <span dir="ltr">start()</span> לשדה פרטי</button></li>
+        <li><button data-correct="true" data-feedback="נכון. מחלקה מממשת כמה ממשקים, והמימוש של המתודה נכתב אצלה.">מגדירים את היכולות כממשקים, והמחלקה מממשת אותם וכותבת את המתודה בעצמה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">קוד להפקת דוחות קורא ל-<span dir="ltr">render()</span> על רשימת אובייקטים מסוג <span dir="ltr">Chart</span>. אחרי חצי שנה מוסיפים <span dir="ltr">RadarChart</span> שיורש מ-<span dir="ltr">Chart</span>. מה קורה לקוד ההפקה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. זה פולימורפיזם: הקוד מתקשר גם עם סוגים שלא היו קיימים כשנכתב.">הוא לא משתנה; הוא קורא ל-<span dir="ltr">render()</span> ומקבל את ההתנהגות של הסוג החדש</button></li>
+        <li><button data-feedback="אילו הקוד היה צריך לזהות כל סוג בשמו, זה היה תכנות מול מימוש.">צריך להוסיף בו ענף לכל סוג חדש</button></li>
+        <li><button data-feedback="אפשר להוסיף סוגים: הם יורשים את הממשק של Chart.">אי אפשר להוסיף סוג אחרי שהתכן הראשוני נסגר</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">חבר צוות אומר: "כבר יש לנו תבנית עיצוב: ייבאנו ספרייה עם טבלת גיבוב." מה התשובה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההפך: ספרייה או מחלקה בודדת אינן תבנית.">נכון, כל ספרייה בשימוש חוזר היא תבנית</button></li>
+        <li><button data-correct="true" data-feedback="נכון. תבנית היא תיאור של בעיה ושל מהות הפתרון, מעין שרטוט, ולא קוד מוכן.">לא; תבנית היא תיאור של פתרון מבני שמתאימים לבעיה, ולא קוד מוכן שמייבאים</button></li>
+        <li><button data-feedback="תבנית אינה תכן שלם של מערכת. היא עונה על קטגוריה של בעיות.">לא; תבנית היא תכן שלם של המערכת כולה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מחלקת <span dir="ltr">Report</span> צריכה יכולת שמירה. באפשרות א היא יורשת מ-<span dir="ltr">FileSaver</span>. באפשרות ב היא מחזיקה שדה מטיפוס הממשק <span dir="ltr">Saver</span> ומעבירה אליו את השמירה. איזו עוקבת אחרי שני עקרונות־העל?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ירושה קושרת את Report למימוש של FileSaver.">א, כי ירושה משתפת מימוש ולכן חוסכת קוד תמיד</button></li>
+        <li><button data-feedback="באפשרות ב Report תלויה רק בממשק, ולכן אפשר להחליף את המימוש.">שתיהן באותה מידה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. Report מתוכנתת מול ממשק ומאצילה את העבודה, וכך אפשר להחליף שומר בלי לשנות אותה.">ב, כי היא תלויה בממשק ומאצילה את העבודה</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>
