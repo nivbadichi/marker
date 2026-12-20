@@ -3,7 +3,7 @@
    cannot be read, and nothing here says what it is. See tools/pack.mjs. */
 (function () {
   'use strict';
-  var TAPS = 12, ITER = 2000000, CACHE = 'p1';
+  var TAPS = 8, ITER = 2000000, CACHE = 'p1';
   var h1 = document.querySelector('.home-hero h1');
   if (!h1 || !window.crypto || !crypto.subtle) return;
   if (window.caches) caches.delete(CACHE);              // coming back home locks it again
