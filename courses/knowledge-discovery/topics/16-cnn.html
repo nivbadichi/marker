@@ -78,6 +78,16 @@
 
   <section class="lesson-block">
     <h2>3. סינון: החשבון שמאחורי ההתאמה</h2>
+    <aside class="think">
+      <p class="think-q">מניחים מאפיין בגודל 3 על 3 על חתיכה שבה כל פיקסל הפוך ממה שיש במאפיין (איפה שבמאפיין 1 בחתיכה -1, ולהפך). מה לדעתכם תהיה תוצאת ההתאמה, אם מכפילים פיקסל בפיקסל, מחברים ומחלקים ב-9?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p><span dir="ltr">−1</span>. כשהפיקסלים שווים המכפלה היא 1, וכשהם שונים היא -1. אם כל תשעת הפיקסלים שונים, כל המכפלות הן -1, הסכום הוא -9, ואחרי החלוקה ב-9 יוצא -1. התוצאה נעה בין -1 (הפוך לגמרי) ל-1 (התאמה מושלמת).</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       איך מודדים עד כמה מאפיין מתאים לחתיכה בתמונה? בפעולה שנקראת
       <span class="term" data-term="filtering">סינון</span> (<span dir="ltr">Filtering</span>). האלגוריתם בשקף, בארבעה צעדים:
@@ -445,8 +455,47 @@
     <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 191–194 (איורים מתוך <span dir="ltr">datacamp.com</span>)</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>12. תרגול מודרך: סינון, ReLU ו-Pooling על נתונים חדשים</h2>
+    <div class="hints">
+      <p class="hints-q">מניחים את מאפיין 1 (<span dir="ltr">1 -1 -1 / -1 1 -1 / -1 -1 1</span>) על חתיכה אחרת של התמונה: <span dir="ltr">1 1 1 / -1 -1 -1 / -1 -1 1</span>. מה תוצאת הסינון? אחר כך המפה מקבלת ReLU, ומתוך חלון בגודל 2 עם ערכים <span dir="ltr">(התוצאה, −0.11, −0.33, 0.11)</span> עושים max pooling. מה נכנס למפה הקטנה?</p>
+      <div class="hint">מכפילים תא בתא: המאפיין בחתיכה, באותו מקום. כשהפיקסלים שווים המכפלה 1, וכשהם שונים -1. כמה תאים שווים וכמה שונים?</div>
+      <div class="hint">מחברים את כל המכפלות ומחלקים ב-9. את התוצאה כותבים בשתי ספרות אחרי הנקודה, כמו במפות בפרק.</div>
+      <div class="hint">ReLU מחליפה כל ערך שלילי ב-0 ומשאירה חיובי כמו שהוא. אחרי זה max pooling לוקח מהחלון את הערך הגדול ביותר.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>טבלת המכפלות:</strong> שורה 1: <span dir="ltr">1·1, −1·1, −1·1 = 1, −1, −1</span>. שורה 2: <span dir="ltr">−1·−1, 1·−1, −1·−1 = 1, −1, 1</span>. שורה 3: <span dir="ltr">−1·−1, −1·−1, 1·1 = 1, 1, 1</span>. שישה תאים תואמים ושלושה שונים.</div>
+          <div class="reveal-step"><strong>סינון:</strong> <span dir="ltr">(1 − 1 − 1 + 1 − 1 + 1 + 1 + 1 + 1) / 9 = 3/9 = 0.33</span>.</div>
+          <div class="reveal-step"><strong>ReLU:</strong> חלון <span dir="ltr">(0.33, −0.11, −0.33, 0.11)</span> הופך ל-<span dir="ltr">(0.33, 0, 0, 0.11)</span>.</div>
+          <div class="reveal-step"><strong>Max pooling:</strong> המקסימום הוא <span dir="ltr">0.33</span>, והוא זה שנכנס למפה הקטנה.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 145, 155, 161. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>12. בדקו את עצמכם</h2>
+    <h2>13. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>ארבעת הצעדים של הסינון</td><td class="hide">ליישר, לכפול פיקסל בפיקסל, לחבר, ולחלק במספר הפיקסלים במאפיין</td></tr>
+        <tr><td>התוצאה של התאמה מושלמת בסינון</td><td class="hide"><span dir="ltr">1</span></td></tr>
+        <tr><td>גודל המפה של קונבולוציה: תמונה <span dir="ltr">9×9</span> ומאפיין <span dir="ltr">3×3</span></td><td class="hide"><span dir="ltr">7×7</span></td></tr>
+        <tr><td>מה עושה max pooling עם חלון 2 וצעד 2</td><td class="hide">לוקח את הערך המקסימלי מכל חלון</td></tr>
+        <tr><td>גודל המפה אחרי max pooling של מפה <span dir="ltr">7×7</span></td><td class="hide"><span dir="ltr">4×4</span></td></tr>
+        <tr><td>הפעולה של ReLU</td><td class="hide"><span dir="ltr">ReLU(x) = max(0, x)</span>, כלומר כל ערך שלילי הופך ל-0</td></tr>
+        <tr><td>האם ReLU מקטינה את המפה</td><td class="hide">לא, רק הערכים השליליים נעלמים</td></tr>
+        <tr><td>איך השכבה המחוברת במלואה מחליטה</td><td class="hide">כל ערך מצביע, והאפשרות עם הציון הגבוה מנצחת (<span dir="ltr">.92</span> ל-X מול <span dir="ltr">.51</span> ל-O)</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 145, 155, 161, 170</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>14. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מאפיין 1 נתן התאמה מושלמת (1) על החתיכה בפינה השמאלית העליונה של ה-X (שורות 2–4, עמודות 2–4). מה ייתן <strong>מאפיין 3</strong> (האלכסון העולה) על אותה חתיכה בדיוק?</p>

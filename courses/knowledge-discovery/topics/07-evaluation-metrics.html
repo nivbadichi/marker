@@ -143,6 +143,16 @@
 
   <section class="lesson-block">
     <h2>5. סף ההחלטה: למה הרגישות והסגוליות זזות</h2>
+    <aside class="think">
+      <p class="think-q">לפני שרואים את הדוגמה: אם מזיזים את הסף כך שיותר אנשים נחשבים חיוביים, מה קורה לרגישות ומה קורה לסגוליות?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>הרגישות עולה, כי נתפסים יותר מהחולים. הסגוליות יורדת, כי גם יותר בריאים מסומנים בטעות כחולים. אין סף אחד נכון: הזזת הסף מחליפה סוג אחד של טעות בסוג השני, וזה מה שהדוגמה של T4 מראה במספרים.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       לפי המרצה, הרגישות והסגוליות של בדיקה תלויות לא רק ב"איכות" הבדיקה, אלא גם בהגדרה מה נחשב תוצאה לא תקינה.
       כדי להבין למה, היא מראה גרף אידיאלי: מספר המטופלים עם המחלה ובלי המחלה, לפי הערך שיצא להם בבדיקה.
@@ -302,8 +312,47 @@
     <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 83–84</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>9. תרגול מודרך: בדיקה חדשה וסף 4</h2>
+    <div class="hints">
+      <p class="hints-q">בדיקה חדשה נתנה את התוצאות האלה, ו"חיובי" הוא מי שנמצא בצד הנמוך של הסף, כמו בדוגמת T4. ערך הבדיקה <span dir="ltr">2</span> או פחות: 12 חולים ו-2 בריאים. <span dir="ltr">2.1 - 4</span>: 15 חולים ו-10 בריאים. <span dir="ltr">4.1 - 6</span>: 5 חולים ו-30 בריאים. מעל <span dir="ltr">6</span>: 2 חולים ו-58 בריאים. חשבו עבור סף 4 את הרגישות, הסגוליות והנקודה על עקומת ROC.</p>
+      <div class="hint">סף 4: חיובי הוא 4 או פחות, כלומר מחברים את שתי השורות הראשונות. כמה חולים וכמה בריאים יצאו חיוביים?</div>
+      <div class="hint">סכומי העמודות נותנים את כל החולים ואת כל הבריאים. מהם מחסרים את מי שיצא חיובי כדי לקבל <span dir="ltr">FN</span> ו-<span dir="ltr">TN</span>. אחר כך <span dir="ltr">TP/(TP+FN)</span> ו-<span dir="ltr">TN/(TN+FP)</span>.</div>
+      <div class="hint">בעקומת ROC ציר y הוא הרגישות, וציר x הוא <span dir="ltr">1 − Specificity</span>.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>סכומים:</strong> חולים <span dir="ltr">12+15+5+2 = 34</span>, בריאים <span dir="ltr">2+10+30+58 = 100</span>.</div>
+          <div class="reveal-step"><strong>סף 4:</strong> <span dir="ltr">TP = 12+15 = 27</span>, <span dir="ltr">FP = 2+10 = 12</span>, <span dir="ltr">FN = 34−27 = 7</span>, <span dir="ltr">TN = 100−12 = 88</span>.</div>
+          <div class="reveal-step"><strong>רגישות:</strong> <span dir="ltr">27/34 = 0.79</span>. <strong>סגוליות:</strong> <span dir="ltr">88/100 = 0.88</span>.</div>
+          <div class="reveal-step"><strong>נקודת ROC:</strong> <span dir="ltr">(x, y) = (1 − 0.88, 0.79) = (0.12, 0.79)</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 72–82. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>9. בדקו את עצמכם</h2>
+    <h2>10. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>Precision</td><td class="hide"><span dir="ltr">TP / (TP + FP)</span></td></tr>
+        <tr><td>Recall, ואיזה מדד עוד שווה לו</td><td class="hide"><span dir="ltr">TP / (TP + FN)</span>, שווה ל-<span dir="ltr">Sensitivity</span></td></tr>
+        <tr><td>Specificity</td><td class="hide"><span dir="ltr">TN / (TN + FP)</span></td></tr>
+        <tr><td>Accuracy</td><td class="hide"><span dir="ltr">(TP + TN) / (TP + TN + FP + FN)</span></td></tr>
+        <tr><td>F1</td><td class="hide"><span dir="ltr">2 × (Precision × Recall) / (Precision + Recall)</span></td></tr>
+        <tr><td>ציר x בעקומת ROC</td><td class="hide"><span dir="ltr">1 − Specificity</span>, שיעור החיוביים השגויים</td></tr>
+        <tr><td>ציר y בעקומת ROC</td><td class="hide">שיעור החיוביים האמיתיים (רגישות)</td></tr>
+        <tr><td>טווח ה-AUC של ציון "מצוין"</td><td class="hide"><span dir="ltr">.90 - 1</span> (ציון <span dir="ltr">A</span>)</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 72, 81–84</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מסווג קיבל TP = 30, FN = 20, FP = 10, TN = 40. מה ה-Precision וה-Recall שלו?</p>

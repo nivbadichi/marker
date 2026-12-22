@@ -58,6 +58,16 @@
 
   <section class="lesson-block">
     <h2>3. תכונות שמיות ובינאריות</h2>
+    <aside class="think">
+      <p class="think-q">תכונה שמית של צבע שיער מקודדת במספרים: שחור = 1, חום = 2, בלונד = 3, ג׳ינג׳י = 4. אם מחשבים את הממוצע של העמודה יוצא 2.5. האם המספר הזה אומר משהו על צבע השיער? ואיזה מדד מרכז כן מותר לחשב?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>הוא לא אומר כלום, כי לערכים של תכונה שמית אין סדר בעל משמעות, והמספרים הם רק קודים ולא כמויות. מדד המרכז היחיד שמותר הוא השכיח (<span dir="ltr">mode</span>): הערך הנפוץ ביותר.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       <span class="term" data-term="nominal-attribute">תכונה שמית</span> (<span dir="ltr">Nominal</span>, "קשור לשמות"): הערכים הם סמלים או שמות של דברים, כלומר קטגוריות, קודים או מצבים.
       לכן קוראים לה גם תכונה קטגוריאלית. <strong>אין לערכים סדר בעל משמעות.</strong>
@@ -334,8 +344,46 @@
     <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 66–67</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>11. תרגול מודרך: סלים בשכיחות שווה</h2>
+    <div class="hints">
+      <p class="hints-q">ערכים ממוינים של תכונה: <span dir="ltr">4, 6, 11, 13, 14, 18, 21, 25, 32</span>. חלקו אותם לשלושה סלים בשכיחות שווה, והחליקו פעם לפי ממוצע הסל ופעם לפי גבולות הסל.</p>
+      <div class="hint">שכיחות שווה: יש 9 ערכים ו-3 סלים. כמה ערכים בכל סל, ואילו (הם כבר ממוינים)?</div>
+      <div class="hint">החלקה לפי ממוצע: כל ערך בסל מוחלף בממוצע של כל ערכי הסל.</div>
+      <div class="hint">החלקה לפי גבולות: הגבולות של סל הם המינימום והמקסימום שלו, וכל ערך הופך לגבול הקרוב אליו. הערכים בקצוות כבר גבולות, ולכן בדקו רק את הערך האמצעי של כל סל.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>הסלים:</strong> <span dir="ltr">(4, 6, 11)</span>, <span dir="ltr">(13, 14, 18)</span>, <span dir="ltr">(21, 25, 32)</span>.</div>
+          <div class="reveal-step"><strong>לפי ממוצע:</strong> <span dir="ltr">(4+6+11)/3 = 7</span>, <span dir="ltr">(13+14+18)/3 = 15</span>, <span dir="ltr">(21+25+32)/3 = 26</span>. הערכים אחרי ההחלקה: <span dir="ltr">7, 7, 7 | 15, 15, 15 | 26, 26, 26</span>.</div>
+          <div class="reveal-step"><strong>לפי גבולות:</strong> ב-6, הגבול 4 במרחק 2 והגבול 11 במרחק 5, אז 6 הופך ל-4. ב-14, הגבול 13 במרחק 1 והגבול 18 במרחק 4, אז 14 הופך ל-13. ב-25, הגבול 21 במרחק 4 והגבול 32 במרחק 7, אז 25 הופך ל-21. התוצאה: <span dir="ltr">4, 4, 11 | 13, 13, 18 | 21, 21, 32</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 63–65. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>11. בדקו את עצמכם</h2>
+    <h2>12. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מדד המרכז היחיד של תכונה שמית</td><td class="hide">שכיח (<span dir="ltr">mode</span>)</td></tr>
+        <tr><td>מדדי המרכז של תכונה סודרת</td><td class="hide">שכיח וחציון, לא ממוצע</td></tr>
+        <tr><td>למה טמפרטורה בצלזיוס היא סולם רווחים</td><td class="hide">אין לה אפס אמיתי</td></tr>
+        <tr><td>סולם מנה: מה מיוחד בו</td><td class="hide">יש אפס מובנה, ולכן אפשר לדבר על יחסים</td></tr>
+        <tr><td>שיטה 1 לערכים חסרים: מתי מתעלמים מהשורה</td><td class="hide">כשחסרה תווית המחלקה</td></tr>
+        <tr><td>במה ממלאים ערך חסר בהתפלגות מוטה</td><td class="hide">בחציון</td></tr>
+        <tr><td>איזו שיטה לערכים חסרים מועדפת, לפי המרצה</td><td class="hide">שיטה 6: הערך הסביר ביותר</td></tr>
+        <tr><td>חלוקה לסלים בשכיחות שווה: מה שווה בין הסלים</td><td class="hide">מספר הערכים בכל סל</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 47–51, 56–58, 64–65</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>13. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">אתר מלונות שומר לכל מלון דירוג של 1 עד 5 כוכבים. אילו מדדי מרכז מותר לחשב על העמודה הזו?</p>

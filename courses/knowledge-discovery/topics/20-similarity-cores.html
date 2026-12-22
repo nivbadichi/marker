@@ -75,6 +75,16 @@
 
   <section class="lesson-block">
     <h2>3. דמיון Jaccard: הגרסה הסופית</h2>
+    <aside class="think">
+      <p class="think-q">שני צמתים <span dir="ltr">u</span> ו-<span dir="ltr">v</span> מחוברים זה לזה, ואין להם אף שכן אחר. מה יהיה <span dir="ltr">J(u,v)</span> בגרסה הראשונה, ומה אחרי התיקון שבו <span dir="ltr">N(v)</span> כולל את <span dir="ltr">v</span> עצמו?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>בגרסה הראשונה <span dir="ltr">N(u) = {v}</span> ו-<span dir="ltr">N(v) = {u}</span>, החיתוך ריק, ולכן <span dir="ltr">J = 0</span>, אף שהם מחוברים. אחרי התיקון <span dir="ltr">N(u) = N(v) = {u, v}</span>, החיתוך והאיחוד שווים, ולכן <span dir="ltr">J = 1</span>. זה בדיוק ההסבר לכך שצמתים מחוברים עם אותם שכנים מקבלים ציון 1.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       התיקון: מגדירים את <span dir="ltr">N(v)</span> כשכנים של <span dir="ltr">v</span> <b>כולל <span dir="ltr">v</span> עצמו</b>. הנוסחה עצמה לא משתנה.
       עכשיו צומת שמחובר לשני נכנס גם לחיתוך, והציון של צמתים מחוברים עולה.
@@ -319,8 +329,48 @@ Output: core[v] - core number for each node
     <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>, עמ׳ 45–46 (שקפים של <span dir="ltr">Omri Ben-Eliezer</span>)</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>11. תרגול מודרך: Jaccard ו-Cosine על גרף חדש</h2>
+    <div class="hints">
+      <p class="hints-q">בגרף של 5 צמתים עם הקשתות <span dir="ltr">1–2, 1–3, 2–3, 2–4, 3–4, 4–5</span>, חשבו את <span dir="ltr">J(2,4)</span> בגרסה הסופית ואת <span dir="ltr">cos(2,4)</span>. מה גדול יותר?</p>
+      <div class="hint">כתבו את <span dir="ltr">N(2)</span> ואת <span dir="ltr">N(4)</span>, כשכל צומת נכלל בשכנים של עצמו.</div>
+      <div class="hint">מצאו את החיתוך ואת האיחוד של שתי הקבוצות וספרו אותם.</div>
+      <div class="hint">כתבו את וקטורי השכנות במקומות 1 עד 5, חשבו מכפלה סקלרית ושתי נורמות, ובצעו את החלוקה של <span dir="ltr">cos</span>.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>שלב 1:</strong> <span dir="ltr">N(2) = {1, 2, 3, 4}</span> ו-<span dir="ltr">N(4) = {2, 3, 4, 5}</span>.</div>
+          <div class="reveal-step"><strong>שלב 2 (Jaccard):</strong> החיתוך <span dir="ltr">{2, 3, 4}</span> הוא 3 צמתים, והאיחוד <span dir="ltr">{1, 2, 3, 4, 5}</span> הוא 5. לכן <span dir="ltr">J(2,4) = 3/5</span>.</div>
+          <div class="reveal-step"><strong>שלב 3 (Cosine):</strong> הוקטורים <span dir="ltr">(1,1,1,1,0)</span> ו-<span dir="ltr">(0,1,1,1,1)</span>. מכפלה סקלרית: 3 מקומות משותפים, כלומר 3. כל נורמה היא <span dir="ltr">√4 = 2</span>. לכן <span dir="ltr">cos(2,4) = 3/(2·2) = 3/4</span>.</div>
+          <div class="reveal-step"><strong>השוואה:</strong> <span dir="ltr">3/4 &gt; 3/5</span>, כלומר Cosine נותן ציון גבוה יותר על אותו זוג, בדומה למה שרואים בהשוואה של סעיף 5.</div>
+          <div class="reveal-step"><strong>לשם הניגוד:</strong> בגרסה הראשונה, בלי הצמתים עצמם: <span dir="ltr">N(2) = {1, 3, 4}</span> ו-<span dir="ltr">N(4) = {2, 3, 5}</span>, חיתוך <span dir="ltr">{3}</span> ואיחוד של 5 צמתים, כלומר <span dir="ltr">1/5</span>. התיקון מעלה את הציון מ-<span dir="ltr">1/5</span> ל-<span dir="ltr">3/5</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>11. בדקו את עצמכם</h2>
+    <h2>12. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>דמיון Jaccard</td><td class="hide"><span dir="ltr">|N(u) ∩ N(v)| / |N(u) ∪ N(v)|</span></td></tr>
+        <tr><td>מה משתנה בגרסה הסופית של Jaccard</td><td class="hide">N(v) כולל את v עצמו</td></tr>
+        <tr><td>דמיון Cosine</td><td class="hide"><span dir="ltr">(a · b) / (|a| · |b|)</span></td></tr>
+        <tr><td>במדד לפי מרחק, מה עדיף</td><td class="hide">ערך קטן יותר</td></tr>
+        <tr><td>קליקה מקסימלית</td><td class="hide">קליקה שאי אפשר להגדיל בהוספת צמתים</td></tr>
+        <tr><td>קליקת מקסימום</td><td class="hide">הקליקה הגדולה ביותר בגרף</td></tr>
+        <tr><td>k-core</td><td class="hide">תת-גרף מקסימלי שבו לכל צומת לפחות k שכנים בתוך התת-גרף</td></tr>
+        <tr><td>הקשר בין הליבות</td><td class="hide"><span dir="ltr">(k+1)-core ⊆ k-core</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>13. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">לשני צמתים <span dir="ltr">u</span> ו-<span dir="ltr">v</span> יש כמה שכנים משותפים, אבל אין קשת ביניהם. מוסיפים את הקשת <span dir="ltr">u–v</span>. מה קורה לדמיון <span dir="ltr">Jaccard</span> שלהם בגרסה הראשונה ובגרסה הסופית?</p>

@@ -71,6 +71,16 @@
 
   <section class="lesson-block">
     <h2>3. מטריצת הנקודות</h2>
+    <aside class="think">
+      <p class="think-q">רצף A באורך 6 מונח על ציר X, ורצף B באורך 9 על ציר Y, ומשווים כל אות ברצף אחד עם כל אות ברצף השני. כמה השוואות מתבצעות?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>54, כלומר <span dir="ltr">6 · 9</span>. הטבלה מכילה תא לכל זוג אותיות, וכל תא נבדק פעם אחת.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       ב<span class="term" data-term="dot-matrix">מטריצת נקודות</span> (<span dir="ltr">Dot Matrix</span>) רצף אחד <span dir="ltr">A</span> נמצא על ציר <span dir="ltr">X</span> והרצף השני <span dir="ltr">B</span> על ציר <span dir="ltr">Y</span>,
       ומשווים <strong>כל</strong> אות ברצף הראשון עם <strong>כל</strong> אות ברצף השני. בכל התאמה שמים נקודה ומחברים נקודות שעל אותו אלכסון.
@@ -240,6 +250,48 @@ for each (i, j):
         <li><button data-correct="true" data-feedback="נכון. לציון צריך יישור עם ניקוד, כמו בתכנות דינמי.">התרשים לא נותן ציון, רק מראה אזורים דומים</button></li>
       </ul>
     </div>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>7. תרגול מודרך: מטריצה לרצפים חדשים</h2>
+    <div class="hints">
+      <p class="hints-q">בנו מטריצת נקודות לרצף <span dir="ltr">agaga</span> על ציר X ולרצף <span dir="ltr">gag</span> על ציר Y. כמה נקודות יש בה, ובאילו תאים?</p>
+      <div class="hint">מסדרים טבלה: עמודה לכל אות של <span dir="ltr">agaga</span> ושורה לכל אות של <span dir="ltr">gag</span>. כמה תאים יש בה?</div>
+      <div class="hint">עוברים שורה אחר שורה, ובכל שורה שמים נקודה בכל עמודה שבה האות שווה לאות של השורה.</div>
+      <div class="hint">בשורה של <span dir="ltr">g</span>: באילו עמודות מופיעה <span dir="ltr">g</span>? ובשורה של <span dir="ltr">a</span>?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>הטבלה:</strong> 15 תאים, <span dir="ltr">5 · 3</span>.</div>
+          <pre><code>      a g a g a
+  g   . ● . ● .
+  a   ● . ● . ●
+  g   . ● . ● .</code></pre>
+          <div class="reveal-step"><strong>ספירה:</strong> <span dir="ltr">2 + 3 + 2 = 7</span> נקודות. האות <span dir="ltr">a</span> מופיעה שלוש פעמים ב-<span dir="ltr">agaga</span> ולכן יש בשורה שלה שלוש נקודות.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08.pdf</span>, עמ׳ 39–42. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>איפה מונח כל רצף במטריצת נקודות</td><td class="hide">A על ציר X ו-B על ציר Y</td></tr>
+        <tr><td>כמה תאים נבדקים לרצפים באורך m ו-n</td><td class="hide"><span dir="ltr">m · n</span></td></tr>
+        <tr><td>מתי שמים נקודה בתא</td><td class="hide">כשהאות ברצף A שווה לאות ברצף B</td></tr>
+        <tr><td>האם השיטה כמותית</td><td class="hide">לא, אין ציון שאומר עד כמה הרצפים דומים</td></tr>
+        <tr><td>מה מראים קווים ארוכים לאורך האלכסון הראשי</td><td class="hide">רצפים דומים</td></tr>
+        <tr><td>מה מראים קווים אלכסוניים מקבילים לאלכסון הראשי</td><td class="hide">חזרות</td></tr>
+        <tr><td>איך מסננים רעש ברצפים ארוכים</td><td class="hide">חלון וסף (window and threshold)</td></tr>
+        <tr><td>מתי יש התאמה בתוכנה dottup</td><td class="hide">רק כשהקטעים זהים לחלוטין</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08.pdf</span>, עמ׳ 39–48</p>
   </section>
 
 </main>

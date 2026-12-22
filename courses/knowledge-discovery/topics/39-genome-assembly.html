@@ -88,6 +88,16 @@
 
   <section class="lesson-block">
     <h2>5. גרף de Bruijn: ה-k-מרים הם קשתות</h2>
+    <aside class="think">
+      <p class="think-q">בגרף de Bruijn כל צומת הוא רישא או סיפא באורך k − 1. כשה-k-מרים הם בני 3 אותיות, מה אורך כל צומת? ואל איזה צומת מחברת הקשת של ה-3-מר <span dir="ltr">CAT</span>, ומאיזה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>אורך כל צומת הוא 2. הקשת של <span dir="ltr">CAT</span> יוצאת מהרישא שלו, <span dir="ltr">CA</span>, אל הסיפא שלו, <span dir="ltr">AT</span>.</p>
+        </div>
+      </div>
+    </aside>
+
     <aside class="callout callout-key">
       <p>בונים צומת לכל <strong>רישא או סיפא שונה</strong> של ה-<span dir="ltr">k</span>-מרים (באורך <span dir="ltr">k − 1</span>). מחברים צומת <span dir="ltr">v</span> לצומת <span dir="ltr">w</span> בקשת מכוונת אם יש <span dir="ltr">k</span>-מר שהרישא שלו <span dir="ltr">v</span> והסיפא שלו <span dir="ltr">w</span>. מחפשים מעגל שעובר על כל <strong>קשת</strong> פעם אחת.</p>
     </aside>
@@ -174,6 +184,46 @@
         <li><button data-feedback="זה מספר ה-k-מרים, שהם הקשתות."><span dir="ltr">2</span></button></li>
       </ul>
     </div>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>7. תרגול מודרך: גרף de Bruijn חדש</h2>
+    <div class="hints">
+      <p class="hints-q">נתונים שישה 3-מרים: <span dir="ltr">ACG, CGG, GGT, GTC, TCA, CAC</span>. בנו את גרף de Bruijn שלהם: כמה צמתים יש, ומהן הקשתות? מצאו מעגל שעובר על כל קשת פעם אחת, וקראו ממנו את הגנום (רצף מעגלי).</p>
+      <div class="hint">לכל 3-מר יש רישא וסיפא באורך 2. רשמו את שתיהן, ומחקו כפילויות כדי לקבל את הצמתים.</div>
+      <div class="hint">כל 3-מר הוא קשת מהרישא שלו אל הסיפא שלו. רשמו את ששת הקשתות.</div>
+      <div class="hint">התחילו בצומת <span dir="ltr">AC</span> ועקבו אחרי הקשתות כך שכל קשת נעברת פעם אחת. כתבו את האות הראשונה של כל k-מר לפי הסדר.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>צמתים:</strong> <span dir="ltr">AC, CG, GG, GT, TC, CA</span>, שישה צמתים.</div>
+          <div class="reveal-step"><strong>קשתות:</strong> <span dir="ltr">ACG: AC→CG</span>, <span dir="ltr">CGG: CG→GG</span>, <span dir="ltr">GGT: GG→GT</span>, <span dir="ltr">GTC: GT→TC</span>, <span dir="ltr">TCA: TC→CA</span>, <span dir="ltr">CAC: CA→AC</span>.</div>
+          <div class="reveal-step"><strong>המעגל:</strong> <span dir="ltr">AC → CG → GG → GT → TC → CA → AC</span>. מכל צומת יוצאת קשת אחת בלבד, ולכן יש רק מעגל אחד.</div>
+          <div class="reveal-step"><strong>הגנום:</strong> האותיות הראשונות של הקשתות לפי הסדר: <span dir="ltr">A, C, G, G, T, C</span>, כלומר <span dir="ltr">ACGGTC</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 72–73, 86. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מעגל אוילר</td><td class="hide">עובר על כל קשת פעם אחת</td></tr>
+        <tr><td>מעגל המילטון</td><td class="hide">מבקר בכל צומת פעם אחת</td></tr>
+        <tr><td>איזו בעיה קשה</td><td class="hide">מעגל המילטון: NP-complete, אין דרך יעילה לגרף של מיליון צמתים</td></tr>
+        <tr><td>גשרי קניגסברג</td><td class="hide">4 צמתים (גושי יבשה) ו-7 קשתות (גשרים)</td></tr>
+        <tr><td>מה הצמתים בגישת המילטון</td><td class="hide">הקריאות (או ה-k-מרים)</td></tr>
+        <tr><td>מה הצמתים בגרף de Bruijn</td><td class="hide">רישא או סיפא שונה באורך <span dir="ltr">k − 1</span></td></tr>
+        <tr><td>מה הקשתות בגרף de Bruijn</td><td class="hide">ה-k-מרים</td></tr>
+        <tr><td>מה עושה הרכבה מחדש (de novo)</td><td class="hide">מרכיבה קריאות לקונטיגים או לכרומוזומים</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 52, 60–64, 70, 73, 86</p>
   </section>
 
 </main>

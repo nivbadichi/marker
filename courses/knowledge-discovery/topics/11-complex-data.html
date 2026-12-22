@@ -121,6 +121,16 @@
 
   <section class="lesson-block">
     <h2>4. PageRank: דף חשוב הוא דף שדפים חשובים מצביעים עליו</h2>
+    <aside class="think">
+      <p class="think-q">דף שאף דף אחר לא מצביע אליו. אין לו אף "הצבעה", אז האם הדירוג שלו יהיה אפס? נסו לחשוב לפני שאתם רואים את הנוסחה.</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לא. הנוסחה היא <span dir="ltr">P[j] = δ/N + (1 − δ) × Σ T[i,j]·P[i]</span>. כשאף דף לא מצביע אל <span dir="ltr">j</span>, הסכום ריק ושווה לאפס, ונשאר <span dir="ltr">P[j] = δ/N</span>. בדוגמה של ארבעת הדפים בהמשך, <span dir="ltr">P[A] = P[B] = 0.15/4 = 0.0375</span>.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       <span class="term" data-term="pagerank">PageRank</span> מדרג דפי אינטרנט לפי הקישורים אליהם. הרעיון, לפי השקף:
     </p>
@@ -520,8 +530,48 @@ WHERE
     <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 100–104 (מצגת של שרית סואל; בעמ׳ 103 מופיע גם השם אופירה שיימן-פרימן)</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>11. תרגול מודרך: PageRank על שלושה דפים אחרים</h2>
+    <div class="hints">
+      <p class="hints-q">שלושה דפים. A מצביע על B ועל C, B מצביע על C, ו-C מצביע על A. נתון <span dir="ltr">δ = 0.3</span>, וכל הדפים מתחילים ב-<span dir="ltr">1/3</span>. חשבו את הדירוג של שלושת הדפים אחרי איטרציה אחת (שלוש ספרות אחרי הנקודה). איזה דף הגבוה ביותר?</p>
+      <div class="hint">בהנחת הסתברות אחידה <span dir="ltr">T[i,j] = 1/N_i</span>. לכל דף: אל כמה דפים הוא מצביע, ומה ה-<span dir="ltr">T</span> מ-A, מ-B ומ-C?</div>
+      <div class="hint">מחשבים <span dir="ltr">δ/N</span> ו-<span dir="ltr">1 − δ</span>. אחר כך לכל דף <span dir="ltr">j</span> סוכמים רק את הדפים <span dir="ltr">i</span> שמצביעים אליו.</div>
+      <div class="hint">ל-A מצביע רק C. ל-B מצביע רק A, ו-A מחלק את הדירוג שלו לשניים. ל-C מצביעים גם A וגם B. ובסוף: האם סכום שלושת הדירוגים יוצא 1?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>הכנה:</strong> <span dir="ltr">δ/N = 0.3/3 = 0.1</span> ו-<span dir="ltr">1 − δ = 0.7</span>. <span dir="ltr">T[A,B] = T[A,C] = 1/2</span>, <span dir="ltr">T[B,C] = 1</span>, <span dir="ltr">T[C,A] = 1</span>.</div>
+          <div class="reveal-step"><span dir="ltr">P[A] = 0.1 + 0.7·(1·1/3) = 0.333</span></div>
+          <div class="reveal-step"><span dir="ltr">P[B] = 0.1 + 0.7·(1/2·1/3) = 0.217</span></div>
+          <div class="reveal-step"><span dir="ltr">P[C] = 0.1 + 0.7·(1/2·1/3 + 1·1/3) = 0.450</span></div>
+          <div class="reveal-step"><strong>המסקנה:</strong> C הדף הגבוה ביותר, כי שני דפים מצביעים עליו. הסכום הוא 1, כמו בהתחלה.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 65, 68. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>11. בדקו את עצמכם</h2>
+    <h2>12. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>התדירות של מונח במסמך</td><td class="hide"><span dir="ltr">TF(d,t) = log(1 + n(d,t)/n(d))</span></td></tr>
+        <tr><td>תדירות מסמכים הפוכה אצל המרצה</td><td class="hide"><span dir="ltr">IDF(t) = 1/n(t)</span>, בלי לוגריתם</td></tr>
+        <tr><td>הציון של מסמך לשאילתה <span dir="ltr">Q</span></td><td class="hide"><span dir="ltr">r(d,Q) = Σ TF(d,t)·IDF(t)</span> על כל <span dir="ltr">t ∈ Q</span></td></tr>
+        <tr><td>בדוגמת שלושת המסמכים: מי מדורג ראשון</td><td class="hide">Doc2, עם <span dir="ltr">r = 0.011416</span></td></tr>
+        <tr><td>ההסתברות <span dir="ltr">T[i,j]</span> בהנחה אחידה</td><td class="hide"><span dir="ltr">1/N_i</span>, כש-<span dir="ltr">N_i</span> הוא מספר הדפים ש-<span dir="ltr">i</span> מצביע עליהם</td></tr>
+        <tr><td>נוסחת PageRank</td><td class="hide"><span dir="ltr">P[j] = δ/N + (1 − δ) × Σ T[i,j]·P[i]</span></td></tr>
+        <tr><td>הטווח של הפרמטר <span dir="ltr">δ</span></td><td class="hide">בין 0 ל-1</td></tr>
+        <tr><td>הערך של פרמטר ה-damping ב-MATLAB, בדרך כלל</td><td class="hide"><span dir="ltr">0.85</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 58, 62, 65, 66</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>13. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">במאגר 20 מסמכים. במסמך d יש 100 מילים: המילה A מופיעה בו 10 פעמים, וגם המילה B מופיעה בו 10 פעמים. A מופיעה ב-2 מסמכים במאגר, ו-B ב-10. פי כמה התרומה של A לציון של d גדולה מזו של B?</p>

@@ -182,6 +182,16 @@
 
   <section class="lesson-block">
     <h2>6. ניתוח מורפולוגי: כללים לפי צורה</h2>
+    <aside class="think">
+      <p class="think-q">אחרי הסף יש בתמונה פיקסל בודד של 1, ובכל ארבעת שכניו (מעל, מתחת, מימין ומשמאל) יש 0. ברור שזה רעש. מה צריכה לעשות פעולה שמוחקת אותו, ולפי איזה כלל?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>שחיקה. בשחיקה, אם שכן כלשהו הוא 0, הפיקסל נהיה 0, ולכן ה-1 הבודד נמחק. הרחבה הייתה דווקא מגדילה אותו, כי היא הופכת לשכנים של 1 ל-1.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       אחרי הסף התמונה עדיין לא נקייה: יש נקודות רעש, חורים קטנים וקצוות משוננים.
       <span class="term" data-term="morphological-analysis">ניתוח מורפולוגי</span> (<span dir="ltr">Morphological Analysis</span>)
@@ -339,8 +349,50 @@
     <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 194</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>12. תרגול מודרך: הרחבה ושחיקה על מטריצה אחרת</h2>
+    <div class="hints">
+      <p class="hints-q">זו המטריצה, 3 שורות על 5 עמודות, ומפעילים אלמנט בצורת צלב על השורה השנייה בלבד (כמו בדוגמה למעלה):</p>
+      <pre><code>0 1 1 1 0
+0 1 1 1 0
+0 1 1 1 0</code></pre>
+      <p class="hints-q">מה תהיה השורה השנייה אחרי הרחבה, ומה אחרי שחיקה (כל פעולה בנפרד, על המטריצה המקורית)?</p>
+      <div class="hint">נזכרים בשני הכללים: בהרחבה, אם שכן כלשהו הוא 1 הפיקסל נהיה 1. בשחיקה, אם שכן כלשהו הוא 0 הפיקסל נהיה 0.</div>
+      <div class="hint">לכל תא בשורה השנייה מסתכלים על הצלב שלו: התא מעליו, מתחתיו, מימינו ומשמאלו. התאים בעמודות 1 ו-5 הם 0 בהתחלה, ולכן בשחיקה הם נשארים 0.</div>
+      <div class="hint">בהרחבה בודקים את התאים בעמודות 1 ו-5. בשחיקה בודקים את התאים בעמודות 2, 3 ו-4, ושואלים איזה מהם נשאר עם ארבעה שכנים של 1.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>הרחבה:</strong> לתא בעמודה 1 יש שכן מימין, העמודה 2, והוא 1, ולכן הוא נהיה 1. כך גם התא בעמודה 5, בגלל השכן משמאל. שלושת התאים האמצעיים כבר 1. השורה: <span dir="ltr">1 1 1 1 1</span>.</div>
+          <div class="reveal-step"><strong>שחיקה:</strong> התא בעמודה 2 יש לו שכן משמאל, העמודה 1, והוא 0, ולכן הוא נהיה 0. כך גם התא בעמודה 4, בגלל השכן מימין (עמודה 5). התא בעמודה 3 מוקף ב-1 מכל ארבעה צדדים ונשאר 1. השורה: <span dir="ltr">0 0 1 0 0</span>.</div>
+          <div class="reveal-step"><strong>המסקנה:</strong> הרחבה העבתה את הצורה, ושחיקה כיווצה אותה.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 44. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>12. בדקו את עצמכם</h2>
+    <h2>13. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>ערכי גווני האפור בתמונה של 8 ביטים</td><td class="hide"><span dir="ltr">0</span> שחור, <span dir="ltr">128</span> אפור, <span dir="ltr">255</span> לבן</td></tr>
+        <tr><td>מה מודד הערך של פיקסל בגווני אפור</td><td class="hide">בהירות (luminance)</td></tr>
+        <tr><td>שלושת ערוצי הצבע במודל <span dir="ltr">RGB</span></td><td class="hide">אדום, ירוק וכחול, כל אחד בין 0 ל-255</td></tr>
+        <tr><td>התוצאה של הפעלת סף של 130 על תמונה</td><td class="hide">תמונה בינארית, בשני ערכים בלבד</td></tr>
+        <tr><td>כלל ההרחבה (Dilation)</td><td class="hide">אם שכן כלשהו הוא 1, הפיקסל נהיה 1</td></tr>
+        <tr><td>כלל השחיקה (Erosion)</td><td class="hide">אם שכן כלשהו הוא 0, הפיקסל נהיה 0</td></tr>
+        <tr><td>פתיחה (Opening)</td><td class="hide">שחיקה ואז הרחבה: מסירה בליטות קטנות ורעש</td></tr>
+        <tr><td>סגירה (Closing)</td><td class="hide">הרחבה ואז שחיקה: ממלאת חורים ופערים קטנים</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 36, 39, 43, 44</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>14. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">תמונה צבעונית בגודל 100 על 200 פיקסלים מומרת לגווני אפור. כמה מספרים פחות צריך כדי לשמור אותה?</p>

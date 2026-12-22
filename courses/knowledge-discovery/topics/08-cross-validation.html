@@ -37,6 +37,16 @@
 
   <section class="lesson-block">
     <h2>2. מה מרוויחים מאימות צולב</h2>
+    <aside class="think">
+      <p class="think-q">לפני שקוראים את היתרונות: ציון אחד שמתקבל מחלוקה אחת לאימון ולבדיקה, לעומת ממוצע של כמה ציונים מחלוקות שונות. למה הממוצע אמין יותר?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>בחלוקה אחת הציון תלוי במזל: אילו דוגמאות במקרה נפלו לבדיקה. ממוצע של כמה בדיקות על חלקים שונים מקטין את התלות הזאת. זה היתרון הראשון ברשימה: הערכה אמינה יותר של הביצועים.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>המרצה מונה ארבעה יתרונות מרכזיים:</p>
     <table>
       <thead><tr><th>יתרון (כמו בשקף)</th><th>מה זה אומר</th></tr></thead>
@@ -203,8 +213,47 @@
     <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 12 (הספר של <span dir="ltr">Han, Kamber, Pei</span>)</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>9. תרגול מודרך: 5-Fold על 120 דוגמאות</h2>
+    <div class="hints">
+      <p class="hints-q">במאגר 120 דוגמאות מריצים 5-Fold. הציונים בחמשת הסבבים הם <span dir="ltr">0.72, 0.78, 0.75, 0.81, 0.74</span>. כמה דוגמאות יש בכל חלק? כמה דוגמאות מאמנים עליהן בכל סבב? כמה פעמים כל דוגמה משמשת לאימון? ומהם הביצועים הסופיים של המודל?</p>
+      <div class="hint">מחלקים את 120 הדוגמאות ל-K חלקים שווים. כמה דוגמאות בחלק אחד?</div>
+      <div class="hint">בכל סבב חלק אחד הוא בדיקה, והשאר אימון. כמה חלקים, וכמה דוגמאות, נשארים לאימון? ובכמה סבבים כל חלק לא היה הבדיקה?</div>
+      <div class="hint">לפי המרצה, הביצועים הסופיים הם הממוצע של כל ציוני הבדיקה. אל תבחרו ציון אחד.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>חלק:</strong> <span dir="ltr">120 / 5 = 24</span> דוגמאות.</div>
+          <div class="reveal-step"><strong>אימון בכל סבב:</strong> <span dir="ltr">K−1 = 4</span> חלקים, כלומר <span dir="ltr">4 × 24 = 96</span> דוגמאות. בדיקה: 24.</div>
+          <div class="reveal-step"><strong>פעמים באימון:</strong> כל דוגמה נבדקת פעם אחת בדיוק, ולכן משמשת לאימון בשאר <span dir="ltr">K−1 = 4</span> הסבבים.</div>
+          <div class="reveal-step"><strong>ביצועים סופיים:</strong> <span dir="ltr">(0.72+0.78+0.75+0.81+0.74)/5 = 3.80/5 = 0.76</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 88–89; <span dir="ltr">lecture-03.pdf</span>, עמ׳ 5–6. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>9. בדקו את עצמכם</h2>
+    <h2>10. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>על אילו נתונים בודקים מודל</td><td class="hide">על נתונים שהוא לא ראה באימון</td></tr>
+        <tr><td>הערכים הרגילים של <span dir="ltr">K</span></td><td class="hide">5 או 10</td></tr>
+        <tr><td>מה קורה בכל סבב ב-K-Fold</td><td class="hide"><span dir="ltr">K−1</span> חלקים לאימון וחלק אחד לבדיקה</td></tr>
+        <tr><td>הביצועים הסופיים</td><td class="hide">הממוצע של כל <span dir="ltr">K</span> ציוני הבדיקה</td></tr>
+        <tr><td>איזו שיטה לנתונים עם מחלקות לא מאוזנות</td><td class="hide"><span dir="ltr">Stratified K-Fold</span></td></tr>
+        <tr><td>איזו שיטה לנתונים שתלויים בזמן</td><td class="hide"><span dir="ltr">Time Series Split</span></td></tr>
+        <tr><td>איפה עושים עיבוד מקדים כדי למנוע דליפת מידע</td><td class="hide">בתוך כל חלק, אחרי החלוקה</td></tr>
+        <tr><td>איזה מדד מתאים למודל רגרסיה</td><td class="hide"><span dir="ltr">RMSE</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 88–94; <span dir="ltr">lecture-03.pdf</span>, עמ׳ 5–11</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">במאגר 200 דוגמאות, ומריצים K-Fold עם K = 5. על כמה דוגמאות מאמנים בכל סבב, וכמה פעמים בסך הכול כל דוגמה משמשת לאימון?</p>

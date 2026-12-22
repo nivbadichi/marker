@@ -31,6 +31,16 @@
 
   <section class="lesson-block">
     <h2>2. מהי UPGMA</h2>
+    <aside class="think">
+      <p class="think-q">אחרי שמאחדים שני OTU לצומת חדש, המרחק של OTU אחר אל הצומת הוא הממוצע של שני מרחקיו. אם המרחקים של X אל שני המאוחדים הם 10 ו-14, מה המרחק של X אל הצומת החדש?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p><span dir="ltr">(10 + 14) / 2 = 12</span>. זה אותו חישוב כמו בדוגמה של בלוק 3, שבה חישבו <span dir="ltr">(91 + 86) / 2 = 88.5</span>.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       <span class="term" data-term="upgma">UPGMA</span> (<span dir="ltr">Unweighted pair-group method with arithmetic means</span>):
     </p>
@@ -165,6 +175,45 @@
         <li><button data-feedback="שיעורי השוני אינם שווים.">הם קרובים באותה מידה</button></li>
       </ul>
     </div>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>5. תרגול מודרך: ארבעה מינים</h2>
+    <div class="hints">
+      <p class="hints-q">המרחקים: <span dir="ltr">A–B = 6</span>, <span dir="ltr">A–C = 14</span>, <span dir="ltr">A–D = 22</span>, <span dir="ltr">B–C = 10</span>, <span dir="ltr">B–D = 26</span>, <span dir="ltr">C–D = 18</span>. בנו עץ ב-UPGMA לפי הכלל של השקפים. באיזה סדר מתאחדים, מה המרחקים במטריצות החדשות, ומה העץ בפורמט Newick?</p>
+      <div class="hint">מאחדים את הזוג עם המרחק הקטן ביותר. את המרחק של כל אחד משני ה-OTU האחרים אל הצומת החדש מחשבים כממוצע.</div>
+      <div class="hint">במטריצה החדשה, בת שלוש שורות, מחפשים שוב את המינימום ומאחדים.</div>
+      <div class="hint">כשנשארים שני צמתים, מאחדים אותם בשורש. המרחק של ה-OTU האחרון אל הצומת הגדול הוא שוב ממוצע שני מרחקים.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>צעד 1:</strong> המינימום <span dir="ltr">6</span>: מאחדים A ו-B. <span dir="ltr">d(AB, C) = (14+10)/2 = 12</span>, <span dir="ltr">d(AB, D) = (22+26)/2 = 24</span>, ו-<span dir="ltr">d(C, D) = 18</span>.</div>
+          <div class="reveal-step"><strong>צעד 2:</strong> המינימום <span dir="ltr">12</span>: C מצטרף ל-AB. <span dir="ltr">d(ABC, D) = (24+18)/2 = 21</span>.</div>
+          <div class="reveal-step"><strong>צעד 3:</strong> D מתחבר אחרון, בשורש. העץ: <span dir="ltr">(((A,B),C),D);</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 24–32. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה פירוש UPGMA</td><td class="hide"><span dir="ltr">Unweighted pair-group method with arithmetic means</span></td></tr>
+        <tr><td>ההנחה של UPGMA</td><td class="hide">שעון מולקולרי: קצב האבולוציה קבוע לאורך זמן</td></tr>
+        <tr><td>איזה עץ מקבלים ב-UPGMA</td><td class="hide">עץ עם שורש</td></tr>
+        <tr><td>הקלט של שיטות מבוססות מרחקים</td><td class="hide">מטריצת מרחקים בין זוגות של OTU</td></tr>
+        <tr><td>הקלט של שיטות מבוססות עמדה</td><td class="hide">עמדות ביישור מרובה (MSA) ומה יש בהן</td></tr>
+        <tr><td>אלגוריתמי מרחקים נוספים מלבד UPGMA</td><td class="hide"><span dir="ltr">ME</span> ו-<span dir="ltr">NJ</span></td></tr>
+        <tr><td>איזה זוג מאחדים בכל צעד</td><td class="hide">הזוג עם המרחק הקטן ביותר</td></tr>
+        <tr><td>המרחק מהצומת החדש לכל OTU אחר</td><td class="hide">ממוצע שני המרחקים</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 22–24</p>
   </section>
 
 </main>

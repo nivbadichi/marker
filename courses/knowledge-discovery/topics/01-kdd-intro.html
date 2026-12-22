@@ -117,6 +117,16 @@
 
   <section class="lesson-block">
     <h2>4. תהליך ה-KDD בתמונה אחת</h2>
+    <aside class="think">
+      <p class="think-q">לפני שקוראים את התרשים: אם בשלב ההערכה מתברר שהדפוסים שנמצאו לא מעניינים, מה אפשר לעשות? ומה זה אומר על אופי התהליך כולו?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>אפשר לחזור לשלב מוקדם יותר, למשל לבחור נתונים אחרים או לנקות מחדש, ולהריץ שוב. לכן KDD הוא תהליך איטרטיבי (חוזר על עצמו) ולא רצף חד-פעמי. זה בדיוק מה שמציירים החיצים שחוזרים אחורה בתרשים.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       התרשים הבא לקוח מספר הלימוד הידוע של <span dir="ltr">Han and Kamber</span>. הוא מראה שכריית הנתונים היא רק שלב אחד, אמנם חיוני, בתוך תהליך ארוך יותר.
       קוראים אותו משמאל למטה ועד ימין למעלה:
@@ -315,8 +325,50 @@
     <p class="source-tag">מקור: <span dir="ltr">intro-kdd.pdf</span>, עמ׳ 86</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>11. תרגול מודרך: באיזה שלב זה קורה?</h2>
+    <div class="hints">
+      <p class="hints-q">צוות מבצע שש פעולות, והן רשומות כאן בלי סדר. (א) מציגים את הדפוסים שנמצאו בגרפים ובטבלאות. (ב) מחליפים ערכים חסרים ומסירים רעש. (ג) מפעילים אלגוריתם שמחפש דפוסים. (ד) מנרמלים את הנתונים ומקטינים את מספר הממדים. (ה) בוחרים אילו מאגרים ואילו תכונות רלוונטיים למטרה. (ו) בודקים אילו מהדפוסים שנמצאו באמת מעניינים. שייכו כל פעולה לאחד משישה שלבי ה-KDD של הקורס, וסדרו אותן לפי סדר השלבים.</p>
+      <div class="hint">איזו פעולה עוסקת בהחלטה אילו נתונים בכלל נכנסים לתהליך? היא פותחת את ששת השלבים.</div>
+      <div class="hint">שני השלבים הבאים מכינים את הנתונים לכרייה. באחד מתקנים בעיות באיכות הנתונים, ובשני משנים את צורתם (ממדים, נרמול, המרה). איזו פעולה שייכת לאיזה?</div>
+      <div class="hint">אחרי הכרייה יש עוד שני שלבים: בראשון מחליטים אילו דפוסים מעניינים באמת, ובאחרון מציגים את הידע. לאילו שתי פעולות זה מתאים?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>שלב 1, בחירת נתונים:</strong> (ה).</div>
+          <div class="reveal-step"><strong>שלב 2, ניקוי נתונים:</strong> (ב), כי חסרים ורעש הם בעיות איכות.</div>
+          <div class="reveal-step"><strong>שלב 3, שינוי נתונים:</strong> (ד), כי מקטינים ממדים ומנרמלים.</div>
+          <div class="reveal-step"><strong>שלב 4, כריית נתונים:</strong> (ג).</div>
+          <div class="reveal-step"><strong>שלב 5, הערכת התובנות:</strong> (ו).</div>
+          <div class="reveal-step"><strong>שלב 6, הצגת הידע:</strong> (א).</div>
+          <div class="reveal-step"><strong>הסדר:</strong> ה, ב, ד, ג, ו, א. הבנת התחום היא שלב מקדים ולכן לא הופיעה בין השישה.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">intro-kdd.pdf</span>, עמ׳ 12, 15. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>11. בדקו את עצמכם</h2>
+    <h2>12. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>ההגדרה של כריית נתונים בשקף</td><td class="hide">התהליך של חילוץ דפוסים מתוך נתונים</td></tr>
+        <tr><td>שלושת סוגי הדפוסים שהקורס עוסק בהם</td><td class="hide">סיווג, אשכולות וחוקי קשר</td></tr>
+        <tr><td>שלב 1 של KDD</td><td class="hide">בחירת נתונים (<span dir="ltr">Selection</span>)</td></tr>
+        <tr><td>שלב 2</td><td class="hide">ניקוי נתונים (<span dir="ltr">Preprocessing</span>)</td></tr>
+        <tr><td>שלב 3</td><td class="hide">שינוי נתונים (<span dir="ltr">Transformation</span>)</td></tr>
+        <tr><td>שלב 4</td><td class="hide">כריית נתונים (<span dir="ltr">Data Mining</span>)</td></tr>
+        <tr><td>שלב 5</td><td class="hide">הערכת התובנות (<span dir="ltr">Evaluation / Interpretation</span>)</td></tr>
+        <tr><td>השלב המקדים, שלא נספר בין השישה</td><td class="hide">הבנת התחום (<span dir="ltr">Understanding the Domain</span>)</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">intro-kdd.pdf</span>, עמ׳ 6, 12, 15</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>13. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">צוות הריץ כרייה על נתוני לקוחות, ובשלב ההערכה התברר שכל הדפוסים שנמצאו מוכרים לכולם בחברה ולא מעניינים. מה הצעד הנכון לפי תהליך ה-KDD?</p>

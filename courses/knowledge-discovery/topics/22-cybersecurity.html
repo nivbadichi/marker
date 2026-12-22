@@ -63,6 +63,16 @@
 
   <section class="lesson-block">
     <h2>3. מערכות לזיהוי חדירות (IDS)</h2>
+    <aside class="think">
+      <p class="think-q">מערכת לזיהוי חדירות מכירה רק דפוסי התקפה שנאספו בעבר. מה ההבדל בינה לבין מערכת שמשווה את ההתנהגות הנוכחית להתנהגות הרגילה, כשמופיעה התקפה שאף אחד לא ראה קודם?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>המערכת הראשונה היא זיהוי לפי חתימות: היא מחפשת דפוסים ידועים, ולכן אין לה מה לחפש כשהדפוס חדש. המערכת השנייה היא זיהוי לפי חריגות: היא מזהה סטייה מהנורמלי ולא תלויה בדפוס ידוע מראש. זה בדיוק ההבדל בין שתי שיטות הזיהוי שבבלוק.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       <span class="term" data-term="intrusion-detection-system">מערכת לזיהוי חדירות</span> (<span dir="ltr">Intrusion Detection System, IDS</span>) היא מערכת שמנטרת ומאתרת פעילות חשודה בנתוני רשת.
       ההבדל בין הסוגים הוא <b>איפה</b> המערכת יושבת ו<b>מה</b> היא עושה כשהיא מוצאת משהו:
@@ -181,8 +191,47 @@
     <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>, עמ׳ 108, 118</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: ניתוח של קובץ חשוד</h2>
+    <div class="hints">
+      <p class="hints-q">אנליסט בודק קובץ חשוד בארבע פעולות: (א) מחשב לו hash בלי להריץ אותו, (ב) בודק אילו קריאות <span dir="ltr">API</span> מופיעות בקוד בלי להריץ, (ג) מריץ אותו ב-<span dir="ltr">sandbox</span> ורושם שינויים ב-<span dir="ltr">Registry</span>, (ד) מנטר את התעבורה שהקובץ שולח בזמן ריצה. לכל פעולה: ניתוח סטטי או דינמי? ואיזו משתי פעולות (ג) ו-(ד) מתארת תכונות רשת?</p>
+      <div class="hint">מהי השאלה שמבדילה בין ניתוח סטטי לדינמי? מה שואלים על הקוד?</div>
+      <div class="hint">לכל פעולה, בדקו אם מריצים את הקוד. אילו מהפעולות מופיעות בשקף בעמודה של ניתוח סטטי, ואילו בעמודה של ניתוח דינמי?</div>
+      <div class="hint">בין התכונות לסיווג נוזקות יש קבוצה שמתארת תקשורת חיצונית. לאיזו פעולה היא קשורה?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א) hash:</strong> ניתוח <strong>סטטי</strong>: אין הרצה, וחישוב <span dir="ltr">Hashing</span> מופיע בעמודה הסטטית.</div>
+          <div class="reveal-step"><strong>(ב) קריאות API בקוד:</strong> ניתוח <strong>סטטי</strong>: קוראים את הקוד בלי להריץ, ו-<span dir="ltr">API calls</span> מופיע בעמודה הסטטית.</div>
+          <div class="reveal-step"><strong>(ג) sandbox ושינויי Registry:</strong> ניתוח <strong>דינמי</strong>: מריצים בסביבה מבוקרת ורואים מה הקוד עושה לרישום. <span dir="ltr">Sandboxing</span> ו-<span dir="ltr">Registry changes</span> בעמודה הדינמית.</div>
+          <div class="reveal-step"><strong>(ד) תעבורה בזמן ריצה:</strong> ניתוח <strong>דינמי</strong>: <span dir="ltr">Network traffic</span> בעמודה הדינמית. הפעולה הזו מתארת <span dir="ltr">Network features</span>, כלומר תקשורת חיצונית.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">NIDS</span> מנטר</td><td class="hide">תעבורה בנתוני הרשת</td></tr>
+        <tr><td><span dir="ltr">HIPS</span>: מה הוא עושה מעבר לניטור</td><td class="hide">חוסם איומים</td></tr>
+        <tr><td>זיהוי לפי חתימות</td><td class="hide">חיפוש דפוסים ידועים</td></tr>
+        <tr><td>זיהוי לפי חריגות</td><td class="hide">זיהוי סטייה מהנורמלי</td></tr>
+        <tr><td>וירוס מול תולעת</td><td class="hide">וירוס משכפל את עצמו, תולעת מתפשטת דרך הרשת</td></tr>
+        <tr><td>ניתוח סטטי</td><td class="hide">בלי להריץ את הקוד</td></tr>
+        <tr><td>ניתוח דינמי</td><td class="hide">בזמן ריצה, למשל <span dir="ltr">Sandboxing</span></td></tr>
+        <tr><td>מסווגים נפוצים לנוזקות</td><td class="hide"><span dir="ltr">SVM, Random Forest, Neural Networks, Gradient Boosting</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">תוקפים משתמשים בשיטת תקיפה חדשה לגמרי, שעוד לא נראתה בשום מקום. איזו שיטת זיהוי יכולה לתפוס אותה, ולמה?</p>

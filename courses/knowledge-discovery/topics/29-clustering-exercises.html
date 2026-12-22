@@ -14,6 +14,16 @@
 
   <section class="lesson-block">
     <h2>1. מה מתרגלים כאן</h2>
+    <aside class="think">
+      <p class="think-q">אשכול <span dir="ltr">K1 = {a, b}</span> ואשכול <span dir="ltr">K2 = {c}</span>. המרחקים בין הנקודות: <span dir="ltr">d(a, c) = 2</span> ו-<span dir="ltr">d(b, c) = 7</span>. מה המרחק בין שני האשכולות בקישור יחיד, ומה בקישור מלא?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>בקישור יחיד לוקחים את המרחק הקטן ביותר בין נקודה באשכול אחד לנקודה באשכול השני: 2. בקישור מלא לוקחים את הגדול ביותר: 7.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       באמצע ההרצאה יש סדרת תרגילי אשכולות. ה-<span dir="ltr">DBSCAN</span> שבהם נמצא בפרק <a href="28-density-anomalies.html">חריגות לפי מרחק וצפיפות</a>.
       כאן שני הסוגים האחרים: <span class="term" data-term="hierarchical-clustering">אשכול היררכי מצרף</span>, שהופיע בפרק <a href="21-communities.html">קהילות</a>, ו-<span class="term" data-term="k-means">K-means</span> מ<a href="09-kmeans.html">פרק האשכולות</a>.
@@ -236,6 +246,46 @@
         <li><button data-feedback="אין כאן שום אקראיות: אותה מטריצה ואותה שיטה תמיד נותנות את אותו עץ.">כי סדר האיחודים באשכול היררכי אקראי</button></li>
       </ul>
     </div>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>6. תרגול מודרך: קישור יחיד מול קישור מלא על מטריצה חדשה</h2>
+    <div class="hints">
+      <p class="hints-q">מטריצת המרחקים: <span dir="ltr">A–B = 1, A–C = 7, A–D = 10, B–C = 3, B–D = 9, C–D = 5</span>. בצעו אשכול היררכי בקישור יחיד ובקישור מלא. מה סדר האיחודים ובאיזה גובה, בכל אחד מהם?</p>
+      <div class="hint">מהו הזוג הקרוב ביותר? אותו מאחדים ראשון בשתי השיטות.</div>
+      <div class="hint">בקישור יחיד המרחק בין <span dir="ltr">A+B</span> לנקודה אחרת הוא המינימום, ובקישור מלא המקסימום. חשבו את <span dir="ltr">(A+B)–C</span> ו-<span dir="ltr">(A+B)–D</span> בכל שיטה, והשוו ל-<span dir="ltr">C–D = 5</span>.</div>
+      <div class="hint">אחרי האיחוד השני, חשבו את המרחק בין שני האשכולות שנשארו, שוב לפי הכלל של כל שיטה.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>בשתי השיטות:</strong> <span dir="ltr">A–B = 1</span> הקטן ביותר, ולכן <span dir="ltr">A+B</span> מתאחדים בגובה 1.</div>
+          <div class="reveal-step"><strong>קישור יחיד:</strong> <span dir="ltr">(A+B)–C = min(7, 3) = 3</span>, <span dir="ltr">(A+B)–D = min(10, 9) = 9</span>, <span dir="ltr">C–D = 5</span>. הקטן הוא 3: <span dir="ltr">C</span> מצטרף בגובה 3. אחר כך <span dir="ltr">(A+B+C)–D = min(10, 9, 5) = 5</span>: <span dir="ltr">D</span> מצטרף בגובה 5.</div>
+          <div class="reveal-step"><strong>קישור מלא:</strong> <span dir="ltr">(A+B)–C = max(7, 3) = 7</span>, <span dir="ltr">(A+B)–D = max(10, 9) = 10</span>, <span dir="ltr">C–D = 5</span>. הקטן הוא 5: הפעם <span dir="ltr">C+D</span> מתאחדים בגובה 5. אחר כך <span dir="ltr">(A+B)–(C+D) = max(7, 10, 3, 9) = 10</span>: האיחוד האחרון בגובה 10.</div>
+          <div class="reveal-step"><strong>ההבדל:</strong> בקישור יחיד <span dir="ltr">C</span> מצטרף ל-<span dir="ltr">A+B</span> כי <span dir="ltr">B</span> קרוב אליו (3). בקישור מלא כל הנקודות צריכות להיות קרובות, ולכן <span dir="ltr">C</span> מתאחד עם <span dir="ltr">D</span>. שני עצים שונים מאותה מטריצה.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 41–42 (תרגיל 4, שפותר באותה שיטה). התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>קישור יחיד</td><td class="hide">המרחק הקטן ביותר בין נקודה באשכול אחד לנקודה באשכול השני</td></tr>
+        <tr><td>קישור מלא</td><td class="hide">המרחק הגדול ביותר בין נקודה באשכול אחד לנקודה באשכול השני</td></tr>
+        <tr><td>גובה חיבור בדנדרוגרמה</td><td class="hide">המרחק שבו שני האשכולות התאחדו</td></tr>
+        <tr><td>מרחק מנהטן</td><td class="hide"><span dir="ltr">|x<sub>i1</sub> − x<sub>j1</sub>| + |x<sub>i2</sub> − x<sub>j2</sub>|</span></td></tr>
+        <tr><td>K-means: שלב השיוך</td><td class="hide">כל נקודה משויכת למרכז הקרוב ביותר</td></tr>
+        <tr><td>K-means: שלב העדכון</td><td class="hide">כל מרכז מחושב מחדש כממוצע הנקודות שלו</td></tr>
+        <tr><td>K-means: מתי עוצרים</td><td class="hide">כשהשיוך לא משתנה</td></tr>
+        <tr><td>איך משווים מרחקים ב-K-means בלי שורש</td><td class="hide">משווים את ריבועי המרחקים</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 42, 46</p>
   </section>
 
 </main>

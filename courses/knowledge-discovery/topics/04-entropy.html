@@ -101,6 +101,16 @@
 
   <section class="lesson-block">
     <h2>4. הטלת קובייה הוגנת</h2>
+    <aside class="think">
+      <p class="think-q">לפני החישוב: למטבע הוגן יש שתי תוצאות שוות, ולקובייה הוגנת שש. לאיזו מהן האנטרופיה גבוהה יותר, ולמה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לקובייה. כשכל התוצאות באותה הסתברות, האנטרופיה עולה ככל שיש יותר תוצאות (התכונה הרביעית בבלוק 5). המטבע נותן <span dir="ltr">log<sub>2</sub> 2 = 1</span> והקובייה <span dir="ltr">log<sub>2</sub> 6 = 2.585</span>.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>עכשיו שש תוצאות במקום שתיים. החישוב בשקף:</p>
     <ul>
       <li><span dir="ltr">X = {1,2,3,4,5,6}</span></li>
@@ -162,8 +172,46 @@
     <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 10</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: מחוג עם ארבעה אזורים</h2>
+    <div class="hints">
+      <p class="hints-q">מחוג נעצר על אחד מארבעה אזורים בהסתברויות <span dir="ltr">1/2, 1/4, 1/8, 1/8</span>. מה האנטרופיה שלו בבסיס 2? והאם היא מגיעה לתקרה של ארבע תוצאות?</p>
+      <div class="hint">לכל תוצאה חשבו את תוכן המידע <span dir="ltr">I(x<sub>i</sub>) = −log<sub>2</sub> p(x<sub>i</sub>)</span>. למשל <span dir="ltr">1/2 = 2<sup>−1</sup></span>.</div>
+      <div class="hint">כפלו כל תוכן מידע בהסתברות של אותה תוצאה, וחברו את ארבע המכפלות.</div>
+      <div class="hint">מהי התקרה לארבע תוצאות לפי הפרק, ובאיזה מקרה מגיעים אליה? השוו אותה לתוצאה שלכם.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>תוכן מידע:</strong> <span dir="ltr">−log<sub>2</sub>(1/2) = 1</span>, <span dir="ltr">−log<sub>2</sub>(1/4) = 2</span>, ושתי התוצאות בהסתברות 1/8: <span dir="ltr">3</span> כל אחת.</div>
+          <div class="reveal-step"><strong>הסכום:</strong> <span dir="ltr">H(X) = 1/2·1 + 1/4·2 + 1/8·3 + 1/8·3 = 0.5 + 0.5 + 0.375 + 0.375 = 1.75</span> ביט.</div>
+          <div class="reveal-step"><strong>התקרה:</strong> <span dir="ltr">log<sub>2</sub> 4 = 2</span>. התוצאה 1.75 קטנה ממנה, כי ההתפלגות אינה אחידה. רק כשכל ארבע התוצאות בהסתברות 1/4 מגיעים ל-2.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 5–8. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>הנוסחה של האנטרופיה</td><td class="hide"><span dir="ltr">H(X) = − Σ p(x<sub>i</sub>) · log<sub>b</sub> p(x<sub>i</sub>)</span></td></tr>
+        <tr><td>בסיס הלוגריתם הרגיל ויחידת המידה</td><td class="hide">b = 2, ביט (<span dir="ltr">bit</span>)</td></tr>
+        <tr><td>האנטרופיה של מטבע הוגן</td><td class="hide">1 ביט</td></tr>
+        <tr><td>האנטרופיה של קובייה הוגנת</td><td class="hide"><span dir="ltr">log<sub>2</sub> 6 = 2.585</span></td></tr>
+        <tr><td>מתי <span dir="ltr">H(X) = 0</span></td><td class="hide">כשהתוצאה דטרמיניסטית (כל ההסתברויות חוץ מאחת הן 0)</td></tr>
+        <tr><td>התקרה של האנטרופיה</td><td class="hide"><span dir="ltr">log</span> של מספר התוצאות</td></tr>
+        <tr><td>מתי מגיעים לתקרה</td><td class="hide">כשלכל התוצאות אותה הסתברות</td></tr>
+        <tr><td><span dir="ltr">Info(play)</span> כש-9 מתוך 14 הימים הם <span dir="ltr">yes</span></td><td class="hide"><span dir="ltr">0.94</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 5–8, 10</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מגרילים אחת מארבע עונות השנה, כולן באותה הסתברות (1/4). מה האנטרופיה, בבסיס 2?</p>

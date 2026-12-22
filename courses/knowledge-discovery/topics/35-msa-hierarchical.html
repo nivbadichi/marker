@@ -105,6 +105,16 @@
 
   <section class="lesson-block">
     <h2>5. דוגמת AGNES: חמישה פרימטים</h2>
+    <aside class="think">
+      <p class="think-q">שני אשכולות, m ו-n, מתמזגים לאשכול חדש. המרחק של x ל-m הוא 0.4 והמרחק של x ל-n הוא 0.6. מה המרחק של x לאשכול החדש בקישור יחיד, בקישור מלא ובשיטת UPGMA?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>בקישור יחיד לוקחים את הקטן מבין השניים: <span dir="ltr">0.4</span>. בקישור מלא את הגדול: <span dir="ltr">0.6</span>. ב-UPGMA את הממוצע: <span dir="ltr">0.5</span>. זו הטבלה של הנוסחאות שבבלוק.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       הנתונים הם <span class="term" data-term="p-distance">מרחקי p</span> (<span dir="ltr">p-distances</span>) בין חמישה רצפי נוקלאוטידים (חלק מהגנום המיטוכונדריאלי): מספר ההבדלים בנוקלאוטידים, מנורמל באורך הרצף.
     </p>
@@ -276,6 +286,45 @@
         <li><button data-feedback="גם שייר שמור וחשוב יכול שלא להתיישר באלגוריתם מסוים.">להסיק שההיסטידין אינו שמור כלל</button></li>
       </ul>
     </div>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>8. תרגול מודרך: קישור מלא על ארבעה עצמים</h2>
+    <div class="hints">
+      <p class="hints-q">המרחקים: <span dir="ltr">A–B = 2</span>, <span dir="ltr">A–C = 6</span>, <span dir="ltr">A–D = 10</span>, <span dir="ltr">B–C = 5</span>, <span dir="ltr">B–D = 9</span>, <span dir="ltr">C–D = 4</span>. בנו את העץ בקישור מלא, כמו בתרגיל שבבלוק 5. באיזה סדר מתמזגים, ומה המרחק במיזוג האחרון?</p>
+      <div class="hint">מצאו במטריצה את הזוג הקרוב ביותר ומזגו אותו לאשכול אחד.</div>
+      <div class="hint">בקישור מלא המרחק מהאשכול החדש לכל עצם אחר הוא המקסימום משני המרחקים. חשבו אותו לכל אחד משני העצמים הנותרים.</div>
+      <div class="hint">עכשיו יש מטריצה של שלוש שורות. חפשו שוב את המינימום ומזגו, וחזרו עד שנשארים שני אשכולות.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>צעד 1:</strong> המינימום הוא <span dir="ltr">2</span>: מתמזגים A ו-B. <span dir="ltr">d(AB, C) = max(6, 5) = 6</span> ו-<span dir="ltr">d(AB, D) = max(10, 9) = 10</span>.</div>
+          <div class="reveal-step"><strong>צעד 2:</strong> בין <span dir="ltr">6</span>, <span dir="ltr">10</span> ו-<span dir="ltr">d(C, D) = 4</span> המינימום הוא <span dir="ltr">4</span>: מתמזגים C ו-D. <span dir="ltr">d(AB, CD) = max(6, 10) = 10</span>.</div>
+          <div class="reveal-step"><strong>צעד 3:</strong> שני האשכולות מתמזגים במרחק <span dir="ltr">10</span>. העץ: <span dir="ltr">((A,B),(C,D))</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08.pdf</span>, עמ׳ 98–101. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>כמה רצפים ביישור מרובה (MSA)</td><td class="hide">שלושה או יותר</td></tr>
+        <tr><td>מה מאפיין שיטות מדויקות ליישור מרובה</td><td class="hide">תכנות דינמי ופתרון אופטימלי, אבל לא מעשיות ליותר מכמה רצפים</td></tr>
+        <tr><td>במה משתמשת שיטה פרוגרסיבית</td><td class="hide">בעץ מנחה (guide tree) שמצרף יישורים זוגיים אחד אחרי השני</td></tr>
+        <tr><td>החיסרון של שיטה פרוגרסיבית</td><td class="hide">התוצאה תלויה בסדר הצירוף</td></tr>
+        <tr><td>הכלל על רווחים בשיטה פרוגרסיבית</td><td class="hide">רווח שנוצר נשאר (once a gap, always a gap)</td></tr>
+        <tr><td>AGNES מול DIANA</td><td class="hide">מלמטה למעלה (ממזגים) מול מלמעלה למטה (מפצלים)</td></tr>
+        <tr><td>קישור יחיד, קישור מלא ו-UPGMA</td><td class="hide">מינימום, מקסימום וממוצע</td></tr>
+        <tr><td>כמה צעדים בונה DIANA</td><td class="hide"><span dir="ltr">n − 1</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08.pdf</span>, עמ׳ 79, 87–88, 91, 95, 98–103</p>
   </section>
 
 </main>

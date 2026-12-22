@@ -26,6 +26,16 @@
 
   <section class="lesson-block">
     <h2>2. האלגוריתם</h2>
+    <aside class="think">
+      <p class="think-q">בצומת פנימי הקבוצות של שני הילדים הן {A} ו-{A, C}. מה הקבוצה בצומת, והאם נוסף שינוי? ומה קורה אם הקבוצות של הילדים הן {G} ו-{T}?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>בראשון החיתוך הוא {A}, אינו ריק, ולכן זו הקבוצה בצומת ואין שינוי. בשני החיתוך ריק, ולכן לוקחים את האיחוד {G, T} ומוסיפים שינוי אחד.</p>
+        </div>
+      </div>
+    </aside>
+
     <p><strong>הקלט:</strong> עץ במבנה קבוע, ותו (<span dir="ltr">A, C, G, T</span>) בכל עלה. האלגוריתם עובד על <strong>כל עמדה ברצף בנפרד</strong>, ועולה מהעלים אל השורש.</p>
     <aside class="callout callout-key">
       <p>בכל צומת פנימי מחשבים את <strong>החיתוך</strong> של קבוצות הילדים. אם אינו ריק, שומרים אותו, ואין צורך בשינוי. אם הוא ריק, לוקחים את <strong>האיחוד</strong> ומוסיפים שינוי אחד (<span dir="ltr">+1</span>).</p>
@@ -160,6 +170,47 @@
         <li><button data-feedback="שינוי נספר בזמן בניית הקבוצה, לא מעצם גודלה.">בצומת הזה יש שני שינויים</button></li>
       </ul>
     </div>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>6. תרגול מודרך: עמדה אחת, עץ חדש</h2>
+    <div class="hints">
+      <p class="hints-q">בעמדה אחת, לעץ <span dir="ltr">((S1,S2),(S3,(S4,S5)));</span> יש בעלים התווים <span dir="ltr">A, A, C, G, C</span> לפי הסדר <span dir="ltr">S1</span> עד <span dir="ltr">S5</span>. מה הקבוצה בכל צומת פנימי, ומה ציון החיסכון של העמדה?</p>
+      <div class="hint">מתחילים מהעלים: מחשבים את הצומת של <span dir="ltr">S1, S2</span> ואת הצומת של <span dir="ltr">S4, S5</span>. האם החיתוך שלהם ריק?</div>
+      <div class="hint">אחר כך הצומת שמצרף את <span dir="ltr">S3</span> לזוג <span dir="ltr">S4, S5</span>, ולבסוף השורש.</div>
+      <div class="hint">ציון העמדה הוא מספר פעולות האיחוד. ספרו אותן.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><span dir="ltr">(S1,S2)</span>: <span dir="ltr">{A} ∩ {A} = {A}</span>, בלי שינוי.</div>
+          <div class="reveal-step"><span dir="ltr">(S4,S5)</span>: <span dir="ltr">{G} ∩ {C}</span> ריק, לכן <span dir="ltr">{C, G}</span> ו-<span dir="ltr">+1</span>.</div>
+          <div class="reveal-step"><span dir="ltr">S3</span> עם <span dir="ltr">(S4,S5)</span>: <span dir="ltr">{C} ∩ {C, G} = {C}</span>, בלי שינוי.</div>
+          <div class="reveal-step">שורש: <span dir="ltr">{A} ∩ {C}</span> ריק, לכן <span dir="ltr">{A, C}</span> ו-<span dir="ltr">+1</span>.</div>
+          <div class="reveal-step"><strong>הציון:</strong> <span dir="ltr">2</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 34–39. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה מחשב אלגוריתם Fitch</td><td class="hide">את ציון החיסכון: מספר השינויים המינימלי על עץ נתון</td></tr>
+        <tr><td>באיזה כיוון עוברים על העץ</td><td class="hide">מהעלים אל השורש</td></tr>
+        <tr><td>חיתוך שאינו ריק</td><td class="hide">שומרים אותו, בלי שינוי</td></tr>
+        <tr><td>חיתוך ריק</td><td class="hide">לוקחים את האיחוד ומוסיפים שינוי אחד</td></tr>
+        <tr><td>ציון העץ כולו</td><td class="hide">סכום הציונים של כל העמדות</td></tr>
+        <tr><td>שם נוסף לציון החיסכון</td><td class="hide"><span dir="ltr">tree length</span></td></tr>
+        <tr><td>השפעת מיקום השורש על הציון</td><td class="hide">אין השפעה</td></tr>
+        <tr><td>השנה של אלגוריתם Fitch</td><td class="hide"><span dir="ltr">1971</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 33–41</p>
   </section>
 
 </main>

@@ -168,6 +168,16 @@
 
   <section class="lesson-block">
     <h2>5. אשכולות: לקבץ את הדומים</h2>
+    <aside class="think">
+      <p class="think-q">באשכולות אין עמודת מחלקה שאומרת מה התשובה הנכונה. איך אפשר בכל זאת להחליט ששתי נקודות שייכות לאותו אשכול?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לפי מדד דמיון בין הנקודות. נקודות שדומות זו לזו יותר נכנסות לאותו אשכול, ונקודות שדומות פחות נפרדות. כשהתכונות רציפות מודדים את הדמיון במרחק אוקלידי.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       באשכולות אין עמודת מחלקה. נתונות נקודות נתונים, לכל אחת יש תכונות, ויש מדד דמיון ביניהן.
       המטרה היא למצוא אשכולות (<span dir="ltr">clusters</span>) כך ש:
@@ -307,8 +317,46 @@
     <p class="source-tag">מקור: <span dir="ltr">intro-kdd.pdf</span>, עמ׳ 43–44</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>9. תרגול מודרך: סופרים סלי קניות</h2>
+    <div class="hints">
+      <p class="hints-q">בטבלה שישה סלי קניות. סל 1: <span dir="ltr">Bread, Milk, Diaper</span>. סל 2: <span dir="ltr">Beer, Coke, Diaper</span>. סל 3: <span dir="ltr">Bread, Coke, Milk, Beer</span>. סל 4: <span dir="ltr">Milk, Diaper, Beer</span>. סל 5: <span dir="ltr">Bread, Milk, Coke, Diaper</span>. סל 6: <span dir="ltr">Coke, Beer, Diaper</span>. בכמה מהסלים שיש בהם חיתולים יש גם בירה, כלומר מה הספירה לחוק <span dir="ltr">{Diaper} --> {Beer}</span>? ובכמה מהסלים שיש בהם לחם וחלב יש גם קולה, כלומר לחוק <span dir="ltr">{Bread, Milk} --> {Coke}</span>?</p>
+      <div class="hint">בכל חוק, האגף השמאלי הוא התנאי. קודם מסמנים את הסלים שבהם כל פריטי התנאי מופיעים.</div>
+      <div class="hint">מבין הסלים שסימנתם, סופרים רק את אלה שיש בהם גם הפריט מהאגף הימני.</div>
+      <div class="hint">כותבים את התשובה כ"k מתוך m", כש-m הוא מספר הסלים עם התנאי. נסו את החוק הראשון, ואחר כך את השני.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>החוק הראשון:</strong> חיתולים יש בסלים 1, 2, 4, 5 ו-6, כלומר 5 סלים. בירה יש מתוכם בסלים 2, 4 ו-6, כלומר 3 מתוך 5.</div>
+          <div class="reveal-step"><strong>החוק השני:</strong> לחם וחלב יחד יש בסלים 1, 3 ו-5, כלומר 3 סלים. קולה יש מתוכם בסלים 3 ו-5, כלומר 2 מתוך 3.</div>
+          <div class="reveal-step">הפרק מציג את הרעיון ואת הספירה בלבד. השקף לא נותן נוסחה למדידת החוזק של חוק.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">intro-kdd.pdf</span>, עמ׳ 42. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>9. בדקו את עצמכם</h2>
+    <h2>10. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>סיווג: חוזה או מתאר?</td><td class="hide">חוזה (<span dir="ltr">Predictive</span>)</td></tr>
+        <tr><td>אשכולות: חוזה או מתאר?</td><td class="hide">מתאר (<span dir="ltr">Descriptive</span>)</td></tr>
+        <tr><td>גילוי חוקי קשר: חוזה או מתאר?</td><td class="hide">מתאר (<span dir="ltr">Descriptive</span>)</td></tr>
+        <tr><td>רגרסיה וזיהוי חריגות: חוזים או מתארים?</td><td class="hide">חוזים (<span dir="ltr">Predictive</span>)</td></tr>
+        <tr><td>מה חוזה סיווג, ומה חוזה רגרסיה</td><td class="hide">סיווג חוזה מחלקה (קטגוריה), רגרסיה חוזה ערך רציף</td></tr>
+        <tr><td>בשביל מה סט הבדיקה</td><td class="hide">לבדוק את דיוק המודל על רשומות שהוא לא ראה</td></tr>
+        <tr><td>אשכול טוב: המרחקים בתוך האשכול ובין האשכולות</td><td class="hide">בתוך האשכול קטנים ככל האפשר, בין אשכולות גדולים ככל האפשר</td></tr>
+        <tr><td>מדד הדמיון באשכולות כשהתכונות רציפות</td><td class="hide">מרחק אוקלידי</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">intro-kdd.pdf</span>, עמ׳ 27–28, 33–34, 43</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">שירות סטרימינג שואל ארבע שאלות על המנויים שלו. איזו מהן היא שאלה של חיזוי?</p>

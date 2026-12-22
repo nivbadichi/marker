@@ -186,6 +186,16 @@ C*_C(v) = (n − 1) / Σ_{u≠v} d(u, v)      (normalized: multiply by n − 1)<
 
   <section class="lesson-block">
     <h2>6. מרכזיות תיווך: מי יושב על המסלולים</h2>
+    <aside class="think">
+      <p class="think-q">בגרף כוכב יש מרכז <span dir="ltr">A</span> וחמישה עלים, ואין קשתות בין העלים. כמה זוגות של עלים יש, ומה לדעתכם מרכזיות התיווך של <span dir="ltr">A</span>? (הרעיון: כמה מסלולים קצרים ביותר עוברים דרך הצומת.)</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>יש <span dir="ltr">(5 choose 2) = 10</span> זוגות עלים. בין כל שני עלים יש מסלול קצר אחד בלבד, והוא עובר דרך <span dir="ltr">A</span>, ולכן <span dir="ltr">C_B(A) = 10</span>. לכל עלה התיווך 0, כי אף מסלול קצר בין שני צמתים אחרים לא עובר דרכו.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>מרכזיות תיווך סופרת כמה מסלולים קצרים ביותר עוברים דרך <span dir="ltr">v</span>:</p>
 <pre><code>C_B(v)  = Σ_{s≠t≠v} σ_st(v) / σ_st
 C*_B(v) = [2 / ((n−1)(n−2))] · C_B(v)      (normalized: divide by (n−1 choose 2))</code></pre>
@@ -399,8 +409,47 @@ C*_B(v) = [2 / ((n−1)(n−2))] · C_B(v)      (normalized: divide by (n−1 ch
     <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 28, 108, 147–149 (עמ׳ 108: שקף של <span dir="ltr">Omri Ben-Eliezer</span>)</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>11. תרגול מודרך: תיווך וקרבה על קו של שישה צמתים</h2>
+    <div class="hints">
+      <p class="hints-q">גרף קו של שישה צמתים: <span dir="ltr">A–B–C–D–E–F</span>. חשבו את מרכזיות התיווך (הלא מנורמלת) של <span dir="ltr">B</span> ושל <span dir="ltr">C</span>, ואת מרכזיות הקרבה (הלא מנורמלת, <span dir="ltr">1 / Σ d</span>) של <span dir="ltr">C</span>.</p>
+      <div class="hint">בקו יש מסלול קצר אחד בלבד בין כל שני צמתים. לכן <span dir="ltr">σ_st(v)/σ_st</span> הוא 1 כשהצומת <span dir="ltr">v</span> נמצא בין <span dir="ltr">s</span> ל-<span dir="ltr">t</span>, ו-0 אחרת.</div>
+      <div class="hint">לצומת <span dir="ltr">v</span> סופרים את הזוגות <span dir="ltr">(s, t)</span> שיושבים משני צדדיו. אם בצד אחד יש <span dir="ltr">p</span> צמתים ובצד השני <span dir="ltr">q</span>, כמה זוגות יש?</div>
+      <div class="hint">לקרבה של <span dir="ltr">C</span> רושמים את המרחק שלו לכל אחד מחמשת הצמתים האחרים, מחברים, והתוצאה היא המכנה של <span dir="ltr">1 / Σ d</span>.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>תיווך של B:</strong> בצד אחד רק <span dir="ltr">A</span>, ובצד השני <span dir="ltr">C, D, E, F</span>. <span dir="ltr">1 × 4 = 4</span>.</div>
+          <div class="reveal-step"><strong>תיווך של C:</strong> בצד אחד <span dir="ltr">A, B</span>, ובצד השני <span dir="ltr">D, E, F</span>. <span dir="ltr">2 × 3 = 6</span>.</div>
+          <div class="reveal-step"><strong>קרבה של C:</strong> המרחקים: <span dir="ltr">A: 2, B: 1, D: 1, E: 2, F: 3</span>. הסכום <span dir="ltr">2 + 1 + 1 + 2 + 3 = 9</span>, ולכן <span dir="ltr">C_C(C) = 1/9</span>.</div>
+          <div class="reveal-step"><strong>השוואה:</strong> <span dir="ltr">C</span> מקבל יותר תיווך מ-<span dir="ltr">B</span>, כי יש לו יותר זוגות משני צדדיו. בקו הזה <span dir="ltr">D</span> סימטרי ל-<span dir="ltr">C</span> ומקבל אותם ערכים.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 94, 97, 100. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>11. בדקו את עצמכם</h2>
+    <h2>12. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>אקסצנטריות של צומת <span dir="ltr">v</span></td><td class="hide">המרחק המקסימלי ממנו לצומת אחר, <span dir="ltr">max d(u, v)</span></td></tr>
+        <tr><td>רדיוס מול קוטר</td><td class="hide">רדיוס: האקסצנטריות המינימלית. קוטר: האקסצנטריות המקסימלית</td></tr>
+        <tr><td>מרכזיות דרגה בכוכב של 7 צמתים</td><td class="hide"><span dir="ltr">C_D(A) = 6</span>, וכל עלה 1</td></tr>
+        <tr><td>מרכזיות קרבה בכוכב של 7 צמתים</td><td class="hide"><span dir="ltr">C_C(A) = 1/6</span>, וכל עלה <span dir="ltr">1/11</span></td></tr>
+        <tr><td>נוסחת מרכזיות תיווך</td><td class="hide"><span dir="ltr">C_B(v) = Σ σ_st(v) / σ_st</span></td></tr>
+        <tr><td>מרכזיות תיווך של הצומת האמצעי בקו של 7 צמתים</td><td class="hide"><span dir="ltr">C_B(D) = 9</span></td></tr>
+        <tr><td>שיטת החזקה (Power Iteration)</td><td class="hide">מכפילים את מטריצת השכנות בווקטור, מנרמלים, וחוזרים</td></tr>
+        <tr><td>מה האיבר <span dir="ltr">(1 − β) · 1/n</span> ב-PageRank</td><td class="hide">ההסתברות לקפוץ (טלפורט) לצומת אקראי</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 86, 90, 94, 97, 100, 103, 113</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>13. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">בגרף קו של 5 צמתים, <span dir="ltr">A–B–C–D–E</span>, מה מרכזיות התיווך (הלא מנורמלת) של הצומת האמצעי <span dir="ltr">C</span>?</p>

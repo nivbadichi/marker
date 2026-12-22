@@ -63,6 +63,16 @@
 
   <section class="lesson-block">
     <h2>2. רשתות סמנטיות: ידע כגרף</h2>
+    <aside class="think">
+      <p class="think-q">ברשת יש צומת <span dir="ltr">Bird</span> שאומר "עף", ומתחתיו צומת <span dir="ltr">Penguin</span> שאומר "לא עף". <span dir="ltr">Pingu</span> הוא פינגווין. האם הוא עף, ולפי מה קובעים?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לא עף. כשיש שתי תשובות על אותו מסלול, הצומת הכי ספציפי מנצח, ו-<span dir="ltr">Penguin</span> דורס את ברירת המחדל של <span dir="ltr">Bird</span>. זה בדיוק מה שהפרק מראה בהמשך הבלוק.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       <span class="term" data-term="semantic-network">רשת סמנטית</span> (<span dir="ltr">Semantic network</span>) היא גרף עם תוויות.
       צמתים הם מושגים או פרטים, וקשתות עם שם הן יחסים: <span dir="ltr">is-a</span>, <span dir="ltr">part-of</span>, <span dir="ltr">has-property</span>.
@@ -564,8 +574,47 @@ ex:CS101 ex:title "Databases" .</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 111–112</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>13. תרגול מודרך: ערך אמת של גרירה במודל</h2>
+    <div class="hints">
+      <p class="hints-q">במודל שבו <span dir="ltr">Rain = F</span>, <span dir="ltr">Wet = T</span> ו-<span dir="ltr">Cold = T</span>, מה ערך האמת של כל אחד מהמשפטים <span dir="ltr">Rain → Wet</span>, <span dir="ltr">Wet → Rain</span> ו-<span dir="ltr">Cold → Rain</span>?</p>
+      <div class="hint">נזכרים בטבלה של <span dir="ltr">P → Q</span>. באיזו שורה אחת בלבד הגרירה שקרית?</div>
+      <div class="hint">בכל משפט קובעים מי ה-<span dir="ltr">P</span> (האטום משמאל לחץ) ומי ה-<span dir="ltr">Q</span> (מימין), ומציבים את ערכי המודל.</div>
+      <div class="hint">בשני המשפטים האחרונים ה-<span dir="ltr">Q</span> הוא <span dir="ltr">Rain</span>, שערכו שקר. כשה-<span dir="ltr">P</span> שקר, מה אומרת השורה של "הנחה שקרית"?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong><span dir="ltr">Rain → Wet</span>:</strong> <span dir="ltr">P = F</span> ו-<span dir="ltr">Q = T</span>. הנחה שקרית הופכת את הגרירה לאמת, ולכן המשפט אמת.</div>
+          <div class="reveal-step"><strong><span dir="ltr">Wet → Rain</span>:</strong> <span dir="ltr">P = T</span> ו-<span dir="ltr">Q = F</span>. זו השורה היחידה שבה הגרירה שקרית, ולכן המשפט שקר.</div>
+          <div class="reveal-step"><strong><span dir="ltr">Cold → Rain</span>:</strong> גם כאן <span dir="ltr">P = T</span> ו-<span dir="ltr">Q = F</span>, ולכן המשפט שקר.</div>
+          <div class="reveal-step"><strong>המסקנה:</strong> אותו מודל והאטומים עצמם, ורק הכיוון של החץ קובע. <span dir="ltr">Rain → Wet</span> אמת, ושני האחרים שקר.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 45. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>13. בדקו את עצמכם</h2>
+    <h2>14. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>דוגמה ל"ידע" ברפואה, לפי השקף</td><td class="hide">כלל כללי: <span dir="ltr">HbA1c</span> של 6.5% ומעלה מצביע על סוכרת</td></tr>
+        <tr><td>מה אומר <span dir="ltr">KB ⊨ α</span></td><td class="hide"><span dir="ltr">α</span> אמת בכל מודל של <span dir="ltr">KB</span></td></tr>
+        <tr><td>הסקה נאותה (Sound)</td><td class="hide"><span dir="ltr">⊢</span> גורר <span dir="ltr">⊨</span></td></tr>
+        <tr><td>מתי <span dir="ltr">P → Q</span> שקרי</td><td class="hide">רק כש-<span dir="ltr">P</span> אמת ו-<span dir="ltr">Q</span> שקר</td></tr>
+        <tr><td>עם איזה קשר הולך <span dir="ltr">∀</span>, ועם איזה <span dir="ltr">∃</span></td><td class="hide"><span dir="ltr">∀</span> עם <span dir="ltr">→</span>, ו-<span dir="ltr">∃</span> עם <span dir="ltr">∧</span></td></tr>
+        <tr><td>התשובה על <span dir="ltr">takes(alice, CS102)?</span> בעולם סגור ובעולם פתוח</td><td class="hide">לא, ולא ידוע</td></tr>
+        <tr><td>ההבדל בין TBox ל-ABox</td><td class="hide">TBox: אקסיומות על מחלקות. ABox: טענות על פרטים</td></tr>
+        <tr><td>ההפשרה בין הייצוגים</td><td class="hide">כוח ביטוי מול יכולת חישוב</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 35, 44, 45, 47, 50, 105, 109</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>15. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">ברשת סמנטית: Bird –is-a→ Animal, ל-Animal יש breathes, ל-Bird יש can-fly = true. Ostrich –is-a→ Bird, ול-Ostrich יש can-fly = false. Ozzy הוא מופע של Ostrich. מה עונים על Ozzy?</p>

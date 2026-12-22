@@ -310,6 +310,16 @@
 
   <section class="lesson-block">
     <h2>8. העץ שיצא</h2>
+    <aside class="think">
+      <p class="think-q">לפני שמסתכלים על הפלט: כל יום מסט האימון מגיע בדיוק לעלה אחד בעץ, ובכל עלה כתוב כמה ימים הגיעו אליו. אם סט האימון הוא 14 הימים של הגולף, כמה יהיה סכום המספרים שבחמשת העלים?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>14, בדיוק מספר הימים. כל יום נעצר בעלה אחד ויחיד, ולכן הספירות בעלים מתחלקות בין כל הימים בלי חפיפה ובלי שאריות. בפלט אלה 3 + 2 + 4 + 2 + 3.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>כך נראה העץ שבנה J48 על נתוני הגולף:</p>
     <figure class="pdf-figure">
       <img src="../figures/03-weka-practice/j48-tree.png" alt="עץ ההחלטה מ-WEKA: בשורש outlook; sunny מוביל ל-humidity (high no 3, normal yes 2); overcast מוביל ל-yes 4; rainy מוביל ל-windy (FALSE yes 3, TRUE no 2)" loading="lazy">
@@ -371,8 +381,47 @@ Size of the tree :        8</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">intro-kdd.pdf</span>, עמ׳ 72–85</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>10. תרגול מודרך: קוראים מטריצת בלבול</h2>
+    <div class="hints">
+      <p class="hints-q">הרצת J48 על סט אחר של 24 ימים נתנה את מטריצת הבלבול הזאת, באותו פורמט כמו בפרק: שורה <span dir="ltr">a = no</span> היא <span dir="ltr">8  4</span>, ושורה <span dir="ltr">b = yes</span> היא <span dir="ltr">3  9</span>. כל שורה היא המחלקה האמיתית וכל עמודה היא מה שהמודל אמר. כמה ימים סווגו נכון, כמה סווגו לא נכון ובאיזה אחוז? כמה ימים שבאמת היו <span dir="ltr">yes</span> המודל סיווג כ-<span dir="ltr">no</span>? וכמה פעמים בסך הכול המודל אמר <span dir="ltr">yes</span>?</p>
+      <div class="hint">אילו תאים במטריצה הם הסיווגים הנכונים? סיווג נכון הוא כשהמחלקה האמיתית והתחזית זהות.</div>
+      <div class="hint">את התאים הנכונים מחברים, ואת כל השאר סופרים כשגויים. האחוז הוא החלק הזה מתוך כל הימים, 24.</div>
+      <div class="hint">לשאלה על ימי <span dir="ltr">yes</span> שסווגו כ-<span dir="ltr">no</span> מסתכלים בשורה של <span dir="ltr">yes</span>, בעמודה של <span dir="ltr">no</span>. את מספר הפעמים שהמודל אמר <span dir="ltr">yes</span> מוצאים בעמודה שלמה אחת. באיזו?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>נכונים:</strong> האלכסון, <span dir="ltr">8 + 9 = 17</span> מתוך 24, כלומר <span dir="ltr">17/24 ≈ 70.8%</span>.</div>
+          <div class="reveal-step"><strong>שגויים:</strong> <span dir="ltr">4 + 3 = 7</span> (בפלט <span dir="ltr">Incorrectly Classified Instances 7</span>), כלומר <span dir="ltr">7/24 ≈ 29.2%</span>.</div>
+          <div class="reveal-step"><strong>ימי yes שסווגו כ-no:</strong> שורה <span dir="ltr">b</span>, עמודה <span dir="ltr">a</span>: 3.</div>
+          <div class="reveal-step"><strong>כמה פעמים נאמר yes:</strong> עמודה <span dir="ltr">b</span>: <span dir="ltr">4 + 9 = 13</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">intro-kdd.pdf</span>, עמ׳ 67–69. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>10. בדקו את עצמכם</h2>
+    <h2>11. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>השפה שבה <span dir="ltr">WEKA</span> כתובה</td><td class="hide">Java</td></tr>
+        <tr><td>הרישיון של <span dir="ltr">WEKA</span></td><td class="hide">חינמית ובקוד פתוח</td></tr>
+        <tr><td>היישום שבו עובדים בתרגול</td><td class="hide">Explorer</td></tr>
+        <tr><td>הלשונית שבה טוענים ומסננים נתונים</td><td class="hide"><span dir="ltr">Pre-process</span></td></tr>
+        <tr><td>האלגוריתם של <span dir="ltr">WEKA</span> שבונה עץ החלטה</td><td class="hide">J48, והוא שווה ל-C4.5</td></tr>
+        <tr><td>אפשרות הבדיקה שנבחרה בהרצה</td><td class="hide">אימות צולב עם 10 קפלים (<span dir="ltr">Folds 10</span>)</td></tr>
+        <tr><td>גודל סט הגולף ב-<span dir="ltr">WEKA</span></td><td class="hide">14 רשומות ו-5 תכונות</td></tr>
+        <tr><td>איך קוראים מטריצת בלבול</td><td class="hide">שורה היא המחלקה האמיתית, עמודה היא מה שהמודל אמר</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">intro-kdd.pdf</span>, עמ׳ 58, 63, 67–69</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>12. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">בטבלת מנויים של חדר כושר רוצים לחזות מי יבטל מנוי. איזו פעולה שייכת לשלב הניקוי?</p>

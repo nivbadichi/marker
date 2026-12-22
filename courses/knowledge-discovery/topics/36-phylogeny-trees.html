@@ -76,6 +76,16 @@
 
   <section class="lesson-block">
     <h2>3. עצים עם שורש ובלי שורש</h2>
+    <aside class="think">
+      <p class="think-q">בעץ בלי שורש של שלושה OTU יש שלושה ענפים, ואפשר לתקוע את השורש על כל אחד מהם. כמה עצים עם שורש מתקבלים?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>שלושה, עץ אחד לכל ענף שעליו מונח השורש. אותו רעיון נותן לארבעה OTU חמישה ענפים לכל עץ, כפי שמופיע בהמשך הבלוק.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       <span class="term" data-term="rooted-tree">עץ עם שורש</span> מראה כיוון בזמן: מהאב הקדמון אל הצאצאים. <span class="term" data-term="unrooted-tree">עץ ללא שורש</span> מראה רק מי קרוב למי.
     </p>
@@ -219,6 +229,46 @@
         <li><button data-feedback="כאן Y ו-Z הם הזוג הפנימי."><span dir="ltr">((X,(Y,Z)),W);</span></button></li>
       </ul>
     </div>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>7. תרגול מודרך: כותבים עץ כשורה</h2>
+    <div class="hints">
+      <p class="hints-q">בעץ חמישה OTU. <span dir="ltr">A</span> ו-<span dir="ltr">B</span> הם קבוצות אחות. הקלדה שלהם יחד עם <span dir="ltr">C</span> היא קלדה אחת. <span dir="ltr">D</span> ו-<span dir="ltr">E</span> הם קבוצות אחות. שתי הקלדות הגדולות מתחברות בשורש. כתבו את העץ בפורמט Newick, והסבירו אם <span dir="ltr">{A, B, C}</span> היא קבוצה מונופילטית.</p>
+      <div class="hint">מתחילים מהזוגות: סוגריים סביב כל זוג אחות, ופסיק בין החברים.</div>
+      <div class="hint">את הזוג <span dir="ltr">A, B</span> מצרפים ל-<span dir="ltr">C</span> באותה צורה: סוגריים סביב הכול.</div>
+      <div class="hint">מחברים את שתי הקלדות הגדולות עם פסיק ביניהן ובסוגריים חיצוניים. מה התו האחרון?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>הזוגות:</strong> <span dir="ltr">(A,B)</span> ו-<span dir="ltr">(D,E)</span>.</div>
+          <div class="reveal-step"><strong>הקלדה עם C:</strong> <span dir="ltr">((A,B),C)</span>.</div>
+          <div class="reveal-step"><strong>העץ:</strong> <span dir="ltr">(((A,B),C),(D,E));</span>. התו האחרון הוא נקודה-פסיק.</div>
+          <div class="reveal-step"><strong>מונופילטית?</strong> כן. <span dir="ltr">{A, B, C}</span> כוללת את האב הקדמון המשותף שלהם ואת כל צאצאיו, ואף OTU אחר אינו יורד ממנו.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 6, 21. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>OTU</td><td class="hide">צומת קיצוני (עלה): ישות שחיה היום</td></tr>
+        <tr><td>HTU</td><td class="hide">צומת פנימי: אב קדמון משוחזר</td></tr>
+        <tr><td>קבוצות אחות</td><td class="hide">רק צומת אחד מפריד ביניהן</td></tr>
+        <tr><td>קבוצה מונופילטית</td><td class="hide">האב הקדמון המשותף וכל צאצאיו</td></tr>
+        <tr><td>קבוצה פרהפילטית</td><td class="hide">האב הקדמון המשותף אבל רק חלק מצאצאיו</td></tr>
+        <tr><td>מספר העצים עם שורש לשלושה OTU</td><td class="hide">3</td></tr>
+        <tr><td>מספר העצים עם שורש לארבעה OTU</td><td class="hide">15</td></tr>
+        <tr><td>התו האחרון בפורמט Newick</td><td class="hide">נקודה-פסיק</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 5–6, 9–13, 21</p>
   </section>
 
 </main>

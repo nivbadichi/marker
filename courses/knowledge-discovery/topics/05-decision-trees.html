@@ -66,6 +66,16 @@
 
   <section class="lesson-block">
     <h2>3. שלב 1: כמה אי-ודאות יש בהתחלה?</h2>
+    <aside class="think">
+      <p class="think-q">בסט הגולף 9 ימים של <span dir="ltr">yes</span> ו-5 ימים של <span dir="ltr">no</span>. לפי מה שלמדתם על מטבע, האם <span dir="ltr">Info(play)</span> יהיה קרוב ל-0 או קרוב ל-1? ולמה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>קרוב ל-1. התפלגות של 9 מול 5 קרובה למטבע הוגן, וכשהחלוקה קרובה ל-50:50 קשה לנחש את התשובה והאנטרופיה גבוהה. בפועל יוצא 0.94.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       לפני שבוחרים שאלה, מודדים כמה קשה לנחש את התשובה בלי לדעת כלום. זה
       <span class="term" data-term="expected-information">המידע הצפוי</span> (<span dir="ltr">Expected information</span>), כלומר האנטרופיה של עמודת <span dir="ltr">play</span>:
@@ -407,8 +417,47 @@ Info_outlook(play) = Info(play | outlook) = Σ_j P(outlook = v_j) · Info(play |
     <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 43</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>12. תרגול מודרך: רווח מידע בענף חדש</h2>
+    <div class="hints">
+      <p class="hints-q">בענף של עץ יש 10 ימים: 6 <span dir="ltr">yes</span> ו-4 <span dir="ltr">no</span>. מחלקים אותם לפי תכונה <span dir="ltr">X</span>: קבוצה של 4 ימים (4 <span dir="ltr">yes</span>, 0 <span dir="ltr">no</span>) וקבוצה של 6 ימים (2 <span dir="ltr">yes</span>, 4 <span dir="ltr">no</span>). לחלופין מחלקים לפי תכונה <span dir="ltr">Y</span>: שתי קבוצות של 5 ימים, ובכל אחת 3 <span dir="ltr">yes</span> ו-2 <span dir="ltr">no</span>. מה רווח המידע של כל תכונה, ואיזו תיבחר?</p>
+      <div class="hint">קודם <span dir="ltr">Info(play)</span> של כל 10 הימים: <span dir="ltr">p(Yes) = 0.6</span> ו-<span dir="ltr">p(No) = 0.4</span>. הערכים <span dir="ltr">−log<sub>2</sub> 0.6 ≈ 0.737</span> ו-<span dir="ltr">−log<sub>2</sub> 0.4 ≈ 1.322</span> מופיעים בפרק.</div>
+      <div class="hint">לכל תכונה מחשבים אנטרופיה בכל קבוצה (קבוצה טהורה היא 0), ואז ממוצע משוקלל לפי גודל הקבוצה: 4/10 ו-6/10 עבור <span dir="ltr">X</span>, 5/10 ו-5/10 עבור <span dir="ltr">Y</span>.</div>
+      <div class="hint"><span dir="ltr">Gain = Info(play) − Info<sub>attribute</sub>(play)</span>. מה קורה לרווח של תכונה שבכל הקבוצות שלה נשאר אותו יחס של <span dir="ltr">yes</span> ו-<span dir="ltr">no</span>?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>הענף כולו:</strong> <span dir="ltr">Info(play) = 0.6·0.737 + 0.4·1.322 ≈ 0.971</span>.</div>
+          <div class="reveal-step"><strong>תכונה X:</strong> קבוצה של 4 ימים טהורה, אנטרופיה 0. קבוצה של 6 ימים עם 2 <span dir="ltr">yes</span> ו-4 <span dir="ltr">no</span>: <span dir="ltr">(1/3)·1.585 + (2/3)·0.585 ≈ 0.918</span>. <span dir="ltr">Info<sub>X</sub>(play) = 0.4·0 + 0.6·0.918 ≈ 0.551</span>. <span dir="ltr">Gain(X) = 0.971 − 0.551 ≈ 0.420</span>.</div>
+          <div class="reveal-step"><strong>תכונה Y:</strong> בשתי הקבוצות 3 <span dir="ltr">yes</span> ו-2 <span dir="ltr">no</span>, כלומר 0.971 בכל אחת. <span dir="ltr">Info<sub>Y</sub>(play) = 0.971</span> ו-<span dir="ltr">Gain(Y) = 0</span>.</div>
+          <div class="reveal-step"><strong>הבחירה:</strong> <span dir="ltr">X</span>, כי הרווח שלה הגדול יותר. תכונה שלא משנה את היחס בין <span dir="ltr">yes</span> ל-<span dir="ltr">no</span> באף קבוצה לא מורידה אי-ודאות.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 10–16. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>12. בדקו את עצמכם</h2>
+    <h2>13. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">Info(play)</span> על כל 14 הימים</td><td class="hide"><span dir="ltr">0.94</span></td></tr>
+        <tr><td><span dir="ltr">Gain(outlook)</span></td><td class="hide"><span dir="ltr">0.242</span></td></tr>
+        <tr><td><span dir="ltr">Gain(temperature)</span></td><td class="hide"><span dir="ltr">0.03</span></td></tr>
+        <tr><td><span dir="ltr">Gain(humidity)</span></td><td class="hide"><span dir="ltr">0.16</span></td></tr>
+        <tr><td><span dir="ltr">Gain(windy)</span></td><td class="hide"><span dir="ltr">0.05</span></td></tr>
+        <tr><td>התכונה בשורש העץ, ולמה</td><td class="hide"><span dir="ltr">outlook</span>, כי יש לה הרווח הגדול ביותר</td></tr>
+        <tr><td>מה קורה בענף <span dir="ltr">overcast</span></td><td class="hide">כל 4 הימים <span dir="ltr">yes</span>, אנטרופיה 0, ולכן עלה <span dir="ltr">Yes</span></td></tr>
+        <tr><td>התכונה שנבחרה בענף <span dir="ltr">sunny</span> ובענף <span dir="ltr">rainy</span></td><td class="hide"><span dir="ltr">humidity</span> ו-<span dir="ltr">windy</span> (רווח 0.971)</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 10–16, 22, 28</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>14. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">בטבלה 8 שורות: 4 yes ו-4 no, כלומר Info = 1. התכונה X מחלקת אותן לשתי קבוצות של 4: בערך a יש 3 yes ו-1 no, ובערך b יש 1 yes ו-3 no. האנטרופיה של 3 מול 1 היא 0.811. מה Gain(X)?</p>

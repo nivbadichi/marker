@@ -40,6 +40,16 @@
 
   <section class="lesson-block">
     <h2>2. טוקניזציה: לפרק טקסט לחתיכות</h2>
+    <aside class="think">
+      <p class="think-q">מפצלים את המשפט <span dir="ltr">"Good morning, class."</span> לטוקנים. כמה טוקנים יש, ומה הכלל שקבע את המספר?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>5 טוקנים: <span dir="ltr">"Good" "morning" "," "class" "."</span>. הכלל: טוקן הוא לא בהכרח מילה, וכל סימן פיסוק נספר כטוקן בפני עצמו, כמו הפסיק וסימן השאלה בדוגמה של השקף.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       <span class="term" data-term="tokenization">טוקניזציה</span> (<span dir="ltr">Tokenization</span>) היא פירוק של טקסט
       ליחידות קטנות יותר שנקראות <span class="term" data-term="token">טוקנים</span> (<span dir="ltr">tokens</span>).
@@ -481,8 +491,47 @@ highlight(df[['reviewText', 'reviewText_processed', 'Positive', 'sentiment']])</
     <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 30</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>12. תרגול מודרך: מטריצת בלבול של ריצה אחרת</h2>
+    <div class="hints">
+      <p class="hints-q">במחברת של הפרק רצו על 10 ביקורות, ויצאה מטריצת הבלבול <span dir="ltr">[[4 2] [1 3]]</span> (שורה ראשונה = אמת 0, שורה שנייה = אמת 1, ועמודות = תחזית). חשבו את ה-precision וה-recall של מחלקה 1, ואת הדיוק (accuracy).</p>
+      <div class="hint">קודם מפענחים את המטריצה: כמה ביקורות היו באמת 0 וכמה באמת 1? כמה מהן סווגו נכון?</div>
+      <div class="hint">ה-precision של מחלקה 1: מבין כל מה שסווג 1 (העמודה השנייה), כמה באמת 1? ה-recall: מבין כל מה שבאמת 1 (השורה השנייה), כמה סווגו 1?</div>
+      <div class="hint">הדיוק הוא כל מה שסווג נכון חלקי כל הביקורות. אילו תאים במטריצה הם הסיווגים הנכונים?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>פענוח:</strong> שורה ראשונה: 6 ביקורות שהן באמת 0, מהן 4 סווגו 0 ו-2 סווגו בטעות 1 (False Positive). שורה שנייה: 4 ביקורות שהן באמת 1, מהן 1 סווגה בטעות 0 ו-3 סווגו נכון.</div>
+          <div class="reveal-step"><strong>Precision של 1:</strong> עמודה שנייה: <span dir="ltr">2 + 3 = 5</span> סווגו 1, ו-3 מהן באמת 1. <span dir="ltr">3/5 = 0.60</span>.</div>
+          <div class="reveal-step"><strong>Recall של 1:</strong> שורה שנייה: 4 באמת 1, ו-3 מהן נתפסו. <span dir="ltr">3/4 = 0.75</span>.</div>
+          <div class="reveal-step"><strong>דיוק:</strong> האלכסון: <span dir="ltr">4 + 3 = 7</span> מתוך 10, כלומר <span dir="ltr">0.70</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 28. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>12. בדקו את עצמכם</h2>
+    <h2>13. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מספר הטוקנים ב-<span dir="ltr">"Hello, how are you?"</span></td><td class="hide">6, כי סימני הפיסוק נספרים</td></tr>
+        <tr><td>שלושת סוגי הטוקניזציה</td><td class="hide">מילים, משפטים ותת-מילים</td></tr>
+        <tr><td>הפלט של טוקניזציה לתת-מילים על <span dir="ltr">"unhappiness"</span></td><td class="hide"><span dir="ltr">["un", "happiness"]</span></td></tr>
+        <tr><td>ארבעת השלבים של ניתוח סנטימנט</td><td class="hide">עיבוד מקדים, טוקניזציה, חילוץ תכונות, סיווג</td></tr>
+        <tr><td>הציון של <span dir="ltr">"The food was excellent"</span> במילון</td><td class="hide">+3, חיובי</td></tr>
+        <tr><td>הגישה המשולבת</td><td class="hide">מילון לציון ראשוני, ולמידת מכונה להבנת ההקשר</td></tr>
+        <tr><td>מתי <span dir="ltr">get_sentiment</span> מחזיר 1</td><td class="hide"><span dir="ltr">scores['pos'] > 0</span></td></tr>
+        <tr><td>הדיוק של המחברת על חמש הביקורות</td><td class="hide">0.80, והטעות היחידה היא <span dir="ltr">"Okay, nothing special."</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 5, 6, 13, 15, 26, 28</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>14. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">כמה טוקנים יש ב-<span dir="ltr">"Great food, slow service."</span> בטוקניזציה למילים?</p>

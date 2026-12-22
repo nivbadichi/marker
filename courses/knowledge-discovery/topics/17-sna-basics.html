@@ -246,6 +246,16 @@
 
   <section class="lesson-block">
     <h2>7. תכונות בסיסיות: התפלגות דרגות, מרחקים וקוטר</h2>
+    <aside class="think">
+      <p class="think-q">ברשת השרשרת <span dir="ltr">Alice – Bob – Carol</span> (שלושה צמתים ושתי קשתות): מהו המרחק בין Alice ל-Carol, ומה לדעתכם הקוטר של הרשת?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>המרחק <span dir="ltr">d(Alice, Carol) = 2</span>, כי המסלול הקצר ביותר ביניהן עובר בשתי קשתות, דרך Bob. הקוטר הוא המרחק הגדול ביותר בין שני צמתים, ובשרשרת הזו הוא 2, כי כל זוג אחר רחוק פחות.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       <strong><span class="term" data-term="degree-distribution">התפלגות הדרגות</span></strong> (<span dir="ltr">Degree distribution</span>) עונה על השאלה:
       לכל <span dir="ltr">k</span>, איזה חלק מהצמתים הם בעלי דרגה בדיוק <span dir="ltr">k</span>?
@@ -391,8 +401,48 @@
     <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 11–14</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>11. תרגול מודרך: מקדם האשכול בגרף קטן</h2>
+    <div class="hints">
+      <p class="hints-q">בגרף לא מכוון יש ארבעה צמתים <span dir="ltr">a, b, c, d</span> וחמש קשתות: <span dir="ltr">a–b, a–c, b–c, b–d, c–d</span>. חשבו את מקדם האשכול של כל צומת, ואת מקדם האשכול הממוצע של הגרף.</p>
+      <div class="hint">לכל צומת קודם רושמים את השכנים שלו ומחשבים כמה זוגות של שכנים אפשריים יש: <span dir="ltr">(k choose 2)</span>.</div>
+      <div class="hint">אחר כך סופרים כמה מהזוגות האלה באמת מחוברים בקשת. המקדם הוא מספר הקשתות בין השכנים חלקי מספר הזוגות.</div>
+      <div class="hint">את הממוצע מחשבים כסכום ארבעת המקדמים חלקי <span dir="ltr">n = 4</span>. שימו לב: ל-<span dir="ltr">a</span> ול-<span dir="ltr">d</span> יש אותה דרגה, ול-<span dir="ltr">b</span> ול-<span dir="ltr">c</span> יש אותה דרגה.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>a:</strong> שכנים <span dir="ltr">b, c</span>. זוג אחד אפשרי, והקשת <span dir="ltr">b–c</span> קיימת. <span dir="ltr">C(a) = 1/1 = 1</span>.</div>
+          <div class="reveal-step"><strong>d:</strong> שכנים <span dir="ltr">b, c</span>, והקשת <span dir="ltr">b–c</span> קיימת. <span dir="ltr">C(d) = 1</span>.</div>
+          <div class="reveal-step"><strong>b:</strong> שכנים <span dir="ltr">a, c, d</span>. שלושה זוגות אפשריים: <span dir="ltr">a–c</span> קיימת, <span dir="ltr">a–d</span> לא קיימת, <span dir="ltr">c–d</span> קיימת. <span dir="ltr">C(b) = 2/3</span>.</div>
+          <div class="reveal-step"><strong>c:</strong> שכנים <span dir="ltr">a, b, d</span>. <span dir="ltr">a–b</span> קיימת, <span dir="ltr">a–d</span> לא קיימת, <span dir="ltr">b–d</span> קיימת. <span dir="ltr">C(c) = 2/3</span>.</div>
+          <div class="reveal-step"><strong>הממוצע:</strong> <span dir="ltr">C = (1 + 1 + 2/3 + 2/3) / 4 = (10/3) / 4 = 5/6</span>. הצמתים עם שני שכנים (דרגה 2) קיבלו 1, והצמתים עם שלושה שכנים קיבלו פחות.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 73. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>11. בדקו את עצמכם</h2>
+    <h2>12. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>התפלגות הדרגות <span dir="ltr">Pr(k)</span></td><td class="hide"><span dir="ltr">n_k / n</span>, כש-<span dir="ltr">n_k</span> הוא מספר הצמתים בדרגה <span dir="ltr">k</span></td></tr>
+        <tr><td>הנחת חוק החזקה</td><td class="hide"><span dir="ltr">Pr(k) ~ k^(−α)</span>, עבור <span dir="ltr">α</span> קבוע</td></tr>
+        <tr><td>איך נקרא גרף עם התפלגות דרגות של חוק חזקה</td><td class="hide">חסר סקאלה (scale-free)</td></tr>
+        <tr><td>מקדם האשכול של צומת <span dir="ltr">v</span></td><td class="hide">מספר הקשתות בין השכנים של <span dir="ltr">v</span>, חלקי <span dir="ltr">(k choose 2)</span></td></tr>
+        <tr><td>מקדם האשכול של <span dir="ltr">u</span> עם 3 שכנים ושתי קשתות ביניהם</td><td class="hide"><span dir="ltr">2/3</span></td></tr>
+        <tr><td>גרף מכוון קשיר חזק</td><td class="hide">יש מסלול מכל צומת לכל צומת אחר</td></tr>
+        <tr><td>גרף מכוון קשיר חלש</td><td class="hide">קשיר אם מתעלמים מכיווני הקשתות</td></tr>
+        <tr><td>מה יש בדרך כלל ברשת חברתית מבחינת רכיבים</td><td class="hide">רכיב ענק אחד, ולצדו הרבה רכיבים קטנים</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 65, 70, 73, 82</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>13. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">ברשת חברויות (לא מכוונת) יש 100 אנשים ו-300 חברויות. ברשת עוקבים (מכוונת) יש 100 משתמשים ו-300 קשתות מעקב. כמה חברים יש בממוצע לאדם ברשת הראשונה, ואחרי כמה חשבונות עוקב בממוצע משתמש ברשת השנייה?</p>

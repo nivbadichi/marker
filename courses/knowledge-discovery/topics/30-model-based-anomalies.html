@@ -24,6 +24,16 @@
 
   <section class="lesson-block">
     <h2>2. Isolation Forest: קל יותר לבודד את מה שחריג</h2>
+    <aside class="think">
+      <p class="think-q">בעץ בידוד נקודה אחת הגיעה לעלה אחרי 2 פיצולים, ונקודה אחרת אחרי 9 פיצולים. איזו נקודה חשודה יותר כאנומליה, ולמה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>הנקודה שהגיעה אחרי 2 פיצולים. ציון האנומליה מבוסס על אורך המסלול בעץ: מסלול קצר פירושו שמעט פיצולים הספיקו לבודד את הנקודה, כלומר ציון אנומליה גבוה. נקודה רגילה מוקפת בדומות לה, וצריך הרבה פיצולים כדי להפריד אותה.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       <span class="term" data-term="isolation-forest"><span dir="ltr">Isolation Forest</span></span> הוא אלגוריתם מבוסס עצים שתוכנן במיוחד לזיהוי אנומליות.
       העיקרון: <strong>אנומליות קל יותר לבודד מנקודות רגילות</strong>. האלגוריתם בונה עצי החלטה אקראיים לבידוד תצפיות,
@@ -284,6 +294,46 @@
         <li><button data-feedback="זה הכיוון ההפוך. PCA מפחית ממדים; הליבה מעלה את הממד כדי לאפשר הפרדה ליניארית.">להפחית את מספר הממדים עד שנשאר ממד אחד</button></li>
       </ul>
     </div>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>10. תרגול מודרך: שתי שיטות, שתי תשובות</h2>
+    <div class="hints">
+      <p class="hints-q">לחמש נקודות יש אורך מסלול בעץ הבידוד ושגיאת שחזור של Autoencoder, בטבלה: <span dir="ltr">P1: 12, 0.04</span>; <span dir="ltr">P2: 3, 0.31</span>; <span dir="ltr">P3: 11, 0.35</span>; <span dir="ltr">P4: 2, 0.05</span>; <span dir="ltr">P5: 13, 0.03</span>. סף שגיאת השחזור הוא 0.2, ו-Isolation Forest נותן ציון גבוה לשתי הנקודות עם המסלול הקצר ביותר. אילו נקודות מסומנות בכל שיטה, ואילו בשתיהן?</p>
+      <div class="hint">ב-Isolation Forest, מסלול קצר או ארוך פירושו ציון אנומליה גבוה? סדרו את הנקודות לפי אורך המסלול.</div>
+      <div class="hint">ב-Autoencoder, מה קובע שנקודה היא אנומליה? השוו כל שגיאה לסף 0.2.</div>
+      <div class="hint">עכשיו חפשו נקודות שמופיעות בשתי הרשימות, ובנפרד נקודות שמופיעות רק באחת.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>Isolation Forest:</strong> מסלול קצר = ציון גבוה. שני המסלולים הקצרים ביותר הם <span dir="ltr">P4 (2)</span> ו-<span dir="ltr">P2 (3)</span>, ולכן הן מסומנות.</div>
+          <div class="reveal-step"><strong>Autoencoder:</strong> שגיאת שחזור מעל הסף 0.2 פירושה אנומליה: <span dir="ltr">P2 (0.31)</span> ו-<span dir="ltr">P3 (0.35)</span>.</div>
+          <div class="reveal-step"><strong>בשתי השיטות:</strong> <span dir="ltr">P2</span>. רק ב-Isolation Forest: <span dir="ltr">P4</span>. רק ב-Autoencoder: <span dir="ltr">P3</span>. הנקודות <span dir="ltr">P1</span> ו-<span dir="ltr">P5</span> לא מסומנות באף אחת.</div>
+          <div class="reveal-step"><strong>מה זה אומר:</strong> שתי השיטות בודקות דברים שונים, אורך מסלול בעץ מול שגיאת שחזור, ולכן אינן חייבות להסכים על כל נקודה.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>העיקרון של Isolation Forest</td><td class="hide">אנומליות קל יותר לבודד</td></tr>
+        <tr><td>ציון האנומליה ב-Isolation Forest</td><td class="hide">לפי אורך המסלול בעץ: מסלול קצר, ציון גבוה</td></tr>
+        <tr><td>One-Class SVM</td><td class="hide">לומד גבול סביב הנורמלי, ומה שמחוץ לגבול הוא אנומליה</td></tr>
+        <tr><td>פרמטרים של One-Class SVM שדורשים כיוון זהיר</td><td class="hide"><span dir="ltr">nu, gamma, kernel</span></td></tr>
+        <tr><td>הארכיטקטורה של Autoencoder</td><td class="hide">מקודד, מרחב סמוי, מפענח</td></tr>
+        <tr><td>מה מסמן אנומליה ב-Autoencoder</td><td class="hide">שגיאת שחזור מעל סף</td></tr>
+        <tr><td>מרחק מהלנוביס</td><td class="hide">מתחשב במתאמים בין משתנים</td></tr>
+        <tr><td>שכיחות אנומליות בנתונים</td><td class="hide">נדירות, לעתים פחות מ-1% מהנתונים</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span></p>
   </section>
 
 </main>

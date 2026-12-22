@@ -83,6 +83,16 @@
 
   <section class="lesson-block">
     <h2>3. נוירון McCulloch-Pitts: הנוירון המתמטי הראשון</h2>
+    <aside class="think">
+      <p class="think-q">נוירון עם שני קלטים <span dir="ltr">x₁ = 1</span> ו-<span dir="ltr">x₂ = 1</span>, משקלות <span dir="ltr">0.4</span> ו-<span dir="ltr">0.5</span>. האם הוא יורה כשהסף הוא <span dir="ltr">b = 1</span>? ומה קורה כשהסף הוא <span dir="ltr">b = 0.8</span>? הכלל נמצא למטה, אבל נסו להגיע אליו מהרעיון של "סכום שעובר סף".</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>הסכום המשוקלל הוא <span dir="ltr">0.4·1 + 0.5·1 = 0.9</span>. עם סף 1 הסכום לא עובר אותו, ולכן הפלט 0 (לא יורה). עם סף 0.8 הסכום עובר אותו, ולכן הפלט 1 (יורה). אותם משקלות עם סף אחר נותנים תשובה אחרת.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       במודל הפשוט של רשת נוירונים, יחידת היסוד היא נוירון אידיאלי שנקרא <span class="term" data-term="mcculloch-pitts-neuron">נוירון McCulloch-Pitts</span>.
       הוא מקבל קלטים <span dir="ltr">x<sub>1</sub>, ..., x<sub>n</sub></span>, כל קלט עם <span class="term" data-term="weight">משקל</span>
@@ -388,8 +398,46 @@ o = {  1    v > 0
     <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 90–92</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>12. תרגול מודרך: צעד למידה אחד של פרספטרון</h2>
+    <div class="hints">
+      <p class="hints-q">פרספטרון לבעיית ה-majority, כמו בדוגמה למעלה, עם קצב למידה <span dir="ltr">η = 0.5</span> והפלט 1 כשהסכום חיובי ו-0 אחרת. הקלט הוא <span dir="ltr">0, 1, 1</span> (רוב של אחדים, ולכן הפלט הרצוי הוא 1), וקלט ההטיה הקבוע הוא 1. המשקלות ההתחלתיים: <span dir="ltr">0.4, −0.2, 0.1</span> ולהטיה <span dir="ltr">−0.3</span>. מה הפלט, ומה המשקלות אחרי צעד למידה אחד?</p>
+      <div class="hint">מחשבים את הסכום המשוקלל של כל ארבעת הקלטים, כולל ההטיה, וקובעים את הפלט לפי הסימן שלו.</div>
+      <div class="hint">משווים את הפלט לפלט הרצוי. אם יש טעות, משתמשים בכלל <span dir="ltr">w + η(t − o)x</span> על כל משקל בנפרד, כולל המשקל של ההטיה.</div>
+      <div class="hint">אחרי העדכון: איזה משקל לא זז, ולמה? ואחרי שעדכנתם, מה הסכום החדש?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>שלב 1, הפלט:</strong> <span dir="ltr">0.4·0 + (−0.2)·1 + 0.1·1 + (−0.3)·1 = −0.4</span>. הסכום שלילי, ולכן <span dir="ltr">o = 0</span>, בעוד <span dir="ltr">t = 1</span>. יש טעות.</div>
+          <div class="reveal-step"><strong>שלב 2, העדכון:</strong> לכל משקל <span dir="ltr">w + 0.5·(1 − 0)·x</span>:<br>קלט 0: <span dir="ltr">0.4 + 0.5·0 = 0.4</span> (לא זז).<br>קלט 1: <span dir="ltr">−0.2 + 0.5·1 = 0.3</span>.<br>קלט 1: <span dir="ltr">0.1 + 0.5·1 = 0.6</span>.<br>הטיה: <span dir="ltr">−0.3 + 0.5·1 = 0.2</span>.</div>
+          <div class="reveal-step"><strong>שלב 3, בדיקה מחדש:</strong> <span dir="ltr">0 + 0.3 + 0.6 + 0.2 = 1.1</span>. הסכום חיובי, ולכן הפלט 1, כנדרש. המשקל של הקלט שערכו 0 לא זז, כי הוא לא השתתף בטעות.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 86–88. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>12. בדקו את עצמכם</h2>
+    <h2>13. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>הפלט של נוירון McCulloch-Pitts</td><td class="hide">1 אם <span dir="ltr">Σ wᵢxᵢ > b</span>, ואחרת 0</td></tr>
+        <tr><td>איך מממשים את הסף בפרספטרון</td><td class="hide">נוירון קלט נוסף <span dir="ltr">x₀ = 1</span> עם משקל <span dir="ltr">w₀</span> (הטיה)</td></tr>
+        <tr><td>המשקלות של שער AND בדוגמה</td><td class="hide"><span dir="ltr">0.5</span> ו-<span dir="ltr">0.6</span>, עם סף <span dir="ltr">1</span></td></tr>
+        <tr><td>המשקלות של שער OR בדוגמה</td><td class="hide"><span dir="ltr">1.2</span> ו-<span dir="ltr">1.4</span>, עם סף <span dir="ltr">1</span></td></tr>
+        <tr><td>מתי פרספטרון פשוט מסווג נכון את כל הקלטים</td><td class="hide">אם ורק אם המחלקות ניתנות להפרדה ליניארית</td></tr>
+        <tr><td>למה פרספטרון יחיד לא פותר XOR</td><td class="hide">XOR לא ניתן להפרדה ליניארית, וצריך רשת רב-שכבתית</td></tr>
+        <tr><td>כלל הלמידה של הפרספטרון</td><td class="hide"><span dir="ltr">Δw = η(t − o)x</span></td></tr>
+        <tr><td>מה זה epoch</td><td class="hide">מעבר אחד על כל קבוצת האימון</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 68, 75, 79, 83, 84, 86</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>14. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">פרספטרון עם קלטים <span dir="ltr">x = (1, 0, 1)</span> וקלט הטיה 1. המשקלות <span dir="ltr">(0.2, 0.5, -0.4)</span> ולהטיה <span dir="ltr">-0.1</span>, קצב הלמידה <span dir="ltr">η = 0.5</span>, הפלט 1 כשהסכום חיובי ו-0 אחרת. הפלט הרצוי הוא 1. מה המשקלות אחרי צעד למידה אחד (שלושת הקלטים, ואז ההטיה)?</p>

@@ -36,6 +36,16 @@
 
   <section class="lesson-block">
     <h2>2. גרף מכוון ללא מעגלים (DAG)</h2>
+    <aside class="think">
+      <p class="think-q">ב-DAG יש שרשרת <span dir="ltr">Z → Y → X</span>. מוסיפים חץ מ-<span dir="ltr">X</span> אל <span dir="ltr">Z</span>. האם עדיין מדובר ב-DAG? ולמה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לא. החץ החדש סוגר את המעגל <span dir="ltr">Z → Y → X → Z</span>, ו-DAG הוא גרף ללא מעגלים (<span dir="ltr">Acyclic</span>). מעגל אומר שמשתנה הוא הסיבה של עצמו דרך שרשרת, וזה לא ייתכן.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       הכלי המרכזי לתיאור סיבתיות הוא <span class="term" data-term="dag">גרף מכוון ללא מעגלים</span> (<span dir="ltr">Directed Acyclic Graph, DAG</span>): ייצוג גרפי של יחסים סיבתיים בין משתנים.
       הדוגמה בשקף היא שרשרת של שלושה משתנים:
@@ -268,8 +278,46 @@ src_bytes → duration → label</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>, עמ׳ 118</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>11. תרגול מודרך: מבלבל ומתווך ב-DAG חדש</h2>
+    <div class="hints">
+      <p class="hints-q">ב-DAG יש ארבעה משתנים וארבעה חיצים: <span dir="ltr">W → X</span>, <span dir="ltr">W → Y</span>, <span dir="ltr">X → M</span>, <span dir="ltr">M → Y</span>. רוצים להבין את ההשפעה של <span dir="ltr">X</span> על <span dir="ltr">Y</span>. מה התפקיד של <span dir="ltr">W</span>, מה התפקיד של <span dir="ltr">M</span>, ואיזה קריטריון (דלת אחורית או קדמית) מתאים לכל אחד?</p>
+      <div class="hint">סרטטו את הגרף. אילו משתנים מחוברים ל-<span dir="ltr">X</span> ול-<span dir="ltr">Y</span>?</div>
+      <div class="hint">חפשו משתנה שיש לו חץ גם אל <span dir="ltr">X</span> וגם אל <span dir="ltr">Y</span>, ומשתנה שיושב על המסלול בין <span dir="ltr">X</span> ל-<span dir="ltr">Y</span>. השוו להגדרות של מבלבל ומתווך.</div>
+      <div class="hint">לפי השקף, מה עושה קריטריון הדלת האחורית ומה עושה קריטריון הדלת הקדמית? איזה מהם עוסק במבלבלים?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>התפקידים:</strong> <span dir="ltr">W</span> משפיע גם על <span dir="ltr">X</span> וגם על <span dir="ltr">Y</span>, ולכן הוא <strong>משתנה מבלבל</strong>: הוא יוצר מתאם כוזב בין <span dir="ltr">X</span> ל-<span dir="ltr">Y</span>. <span dir="ltr">M</span> יושב במסלול <span dir="ltr">X → M → Y</span>, ולכן הוא <strong>משתנה מתווך</strong>.</div>
+          <div class="reveal-step"><strong>הקריטריונים:</strong> קריטריון הדלת האחורית שולט במשתנים המבלבלים כדי לחסום נתיבים כוזבים, ולכן הוא מתאים ל-<span dir="ltr">W</span>. קריטריון הדלת הקדמית מזהה סיבתיות דרך משתנים מתווכים, ולכן הוא מתאים ל-<span dir="ltr">M</span>.</div>
+          <div class="reveal-step"><strong>בדיקה שזה DAG:</strong> אין מעגל. כל החיצים הולכים קדימה: <span dir="ltr">W → X → M → Y</span> ו-<span dir="ltr">W → Y</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>11. בדקו את עצמכם</h2>
+    <h2>12. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה לא נובע ממתאם</td><td class="hide">סיבתיות (הדוגמה: כיבויי אש ונזק)</td></tr>
+        <tr><td>מה אומר חץ ב-DAG</td><td class="hide">משפיע ישירות על</td></tr>
+        <tr><td>למה אין מעגלים ב-DAG</td><td class="hide">משתנה לא יכול להיות הסיבה של עצמו</td></tr>
+        <tr><td>משתנה מבלבל</td><td class="hide">משפיע גם על X וגם על Y, ויוצר מתאם כוזב</td></tr>
+        <tr><td>משתנה מתווך</td><td class="hide"><span dir="ltr">X → M → Y</span>: X משפיע על Y דרכו</td></tr>
+        <tr><td>קריטריון הדלת האחורית</td><td class="hide">שולטים במשתנים המבלבלים כדי לחסום נתיבים כוזבים</td></tr>
+        <tr><td>קריטריון הדלת הקדמית</td><td class="hide">מזהים סיבתיות דרך משתנים מתווכים</td></tr>
+        <tr><td><span dir="ltr">ATE</span></td><td class="hide">ממוצע ההשפעה על כל האוכלוסייה</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>13. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">בסקר של חברות נמצא: בחברות עם יותר אנשי אבטחה מדווחים יותר אירועי אבטחה. מנהל מסיק שאנשי האבטחה &quot;גורמים&quot; לאירועים. מתברר שחברות גדולות מעסיקות יותר אנשי אבטחה וגם מותקפות יותר. מה התפקיד של גודל החברה?</p>

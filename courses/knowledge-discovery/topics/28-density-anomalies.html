@@ -51,6 +51,16 @@
 
   <section class="lesson-block">
     <h2>3. DBSCAN: אשכולות לפי צפיפות, עם רעש</h2>
+    <aside class="think">
+      <p class="think-q">נקודה אחת יושבת רחוק מכל שאר הנקודות, ואין אף נקודה אחרת ברדיוס <span dir="ltr">eps</span> ממנה. איזה תפקיד היא תקבל ב-DBSCAN, ולמה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>נקודת רעש (חריג). היא לא נקודת ליבה, כי אין בשכונה שלה מספיק נקודות, והיא גם לא בשכונה של נקודת ליבה. זה בדיוק התנאי שבהגדרה של נקודת רעש.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       <span class="term" data-term="dbscan"><span dir="ltr">DBSCAN</span></span> הוא אשכול מרחבי מבוסס צפיפות עם רעש.
       הוא מקבץ יחד נקודות שארוזות בצפיפות, ומסמן נקודות באזורי צפיפות נמוכה כערכים חריגים. כך הוא עושה שתי עבודות בבת אחת: מוצא אשכולות ומוצא חריגים.
@@ -221,6 +231,46 @@
         <li><button data-feedback="ב-DBSCAN יש שני פרמטרים, eps ו-minPts. הוא לא חופשי מפרמטרים.">אין לו שום פרמטר לכוונן</button></li>
       </ul>
     </div>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>7. תרגול מודרך: DBSCAN עם minPts = 4</h2>
+    <div class="hints">
+      <p class="hints-q">שבע נקודות: <span dir="ltr">P1(1,1), P2(2,1), P3(1,2), P4(2,2), P5(3,2), P6(8,8), P7(5,5)</span>. מריצים DBSCAN עם <span dir="ltr">eps = 1.5</span> ו-<span dir="ltr">minPts = 4</span>. מי נקודת ליבה, מי נקודת גבול, מי רעש, ואילו אשכולות מתקבלים?</p>
+      <div class="hint">חשבו את המרחקים האוקלידיים בין <span dir="ltr">P1</span> עד <span dir="ltr">P4</span>. אילו נקודות נמצאות ברדיוס <span dir="ltr">eps = 1.5</span> מכל אחת?</div>
+      <div class="hint">זכרו שהנקודה עצמה נספרת ב-<span dir="ltr">minPts</span>. כמה נקודות יש בשכונה של כל אחת מ-<span dir="ltr">P1</span> עד <span dir="ltr">P5</span>, ומי מגיע ל-4?</div>
+      <div class="hint">עכשיו <span dir="ltr">P5</span>, <span dir="ltr">P6</span> ו-<span dir="ltr">P7</span>: האם <span dir="ltr">P5</span> בשכונה של נקודת ליבה? האם ל-<span dir="ltr">P6</span> ול-<span dir="ltr">P7</span> יש שכנים?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>שלב 1, שכונות:</strong> <span dir="ltr">N(P1) = {P1, P2, P3, P4}</span>, <span dir="ltr">N(P3) = {P1, P2, P3, P4}</span>, <span dir="ltr">N(P2) = N(P4) = {P1, P2, P3, P4, P5}</span> (המרחקים: <span dir="ltr">P2–P5 = √2 ≈ 1.41</span>, <span dir="ltr">P4–P5 = 1</span>), <span dir="ltr">N(P5) = {P2, P4, P5}</span>. ל-<span dir="ltr">P6</span> ול-<span dir="ltr">P7</span> אין שכנים, והשכונה של כל אחת היא היא עצמה.</div>
+          <div class="reveal-step"><strong>שלב 2, ליבה:</strong> <span dir="ltr">P1, P2, P3, P4</span> הן נקודות ליבה, כי בשכונה של כל אחת לפחות 4 נקודות. ב-<span dir="ltr">P5</span> רק 3, ולכן היא לא ליבה.</div>
+          <div class="reveal-step"><strong>שלב 3, גבול ורעש:</strong> <span dir="ltr">P5</span> נמצאת בשכונה של <span dir="ltr">P4</span> (ליבה), ולכן היא נקודת גבול. <span dir="ltr">P6</span> ו-<span dir="ltr">P7</span> לא ליבה ולא בשכונה של ליבה, ולכן רעש.</div>
+          <div class="reveal-step"><strong>תוצאה:</strong> אשכול אחד, <span dir="ltr">{P1, P2, P3, P4, P5}</span>, וחריגים <span dir="ltr">P6</span> ו-<span dir="ltr">P7</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 20–23 (תרגיל 1 של השקפים, שפותר באותה שיטה). התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>KNN לזיהוי חריגים</td><td class="hide">נקודות רחוקות מ-k השכנים הקרובים, בלי הנחה על ההתפלגות</td></tr>
+        <tr><td>LOF</td><td class="hide">סטיית צפיפות מקומית של נקודה ביחס לשכנות שלה</td></tr>
+        <tr><td>מתי LOF מתאים</td><td class="hide">כשהצפיפות משתנה מאזור לאזור</td></tr>
+        <tr><td><span dir="ltr">eps</span></td><td class="hide">רדיוס השכונה</td></tr>
+        <tr><td><span dir="ltr">minPts</span></td><td class="hide">מספר הנקודות המינימלי כדי שאזור ייחשב צפוף</td></tr>
+        <tr><td>נקודת ליבה</td><td class="hide"><span dir="ltr">minPts</span> נקודות לפחות ברדיוס <span dir="ltr">eps</span></td></tr>
+        <tr><td>נקודת גבול</td><td class="hide">בשכונה של ליבה, אבל פחות מ-<span dir="ltr">minPts</span> ברדיוס <span dir="ltr">eps</span></td></tr>
+        <tr><td>נקודת רעש</td><td class="hide">לא ליבה, וגם לא בשכונה של ליבה</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span></p>
   </section>
 
 </main>

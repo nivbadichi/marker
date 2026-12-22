@@ -115,6 +115,16 @@
 
   <section class="lesson-block">
     <h2>4. אלגוריתם Newman-Girvan ותיווך של קשת</h2>
+    <aside class="think">
+      <p class="think-q">שני משולשים מחוברים זה לזה בקשת אחת בלבד. אם מסירים בכל פעם את הקשת שעוברים דרכה הכי הרבה מסלולים קצרים, איזו קשת תוסר ראשונה, ולמה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>הקשת שמחברת בין המשולשים. כל מסלול קצר בין צומת במשולש אחד לצומת במשולש השני חייב לעבור בה, ולכן התיווך שלה הגבוה ביותר. אחרי שמסירים אותה נשארים שני המשולשים, כלומר שתי הקהילות. זו אותה תמונה כמו בגשר <span dir="ltr">7–8</span> בדוגמה של הפרק.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>מפת הדרכים בשקפים לזיהוי קהילות: <span dir="ltr">k-core</span> (בפרק הקודם), אלגוריתם <span dir="ltr">Newman-Girvan</span> לקהילות לא חופפות, אלגוריתמים לקהילות חופפות (<span dir="ltr">CONGO</span> לחפיפות חלשות, <span dir="ltr">k-clique</span> למקרים כלליים), ו-<span dir="ltr">Label propagation</span> כגישה חלופית.</p>
     <p>ההנחות של <span dir="ltr">Newman-Girvan</span>: גרף לא מכוון ודליל (<span dir="ltr">m ≪ n²</span>), קהילות לא חופפות (בינתיים), וכל קהילה קשירה. הפתרון המדויק הוא <span dir="ltr">NP</span>-קשה, ולכן משתמשים בהיוריסטיקות ובקירובים.</p>
     <p>
@@ -461,8 +471,49 @@ BK(empty, V(G), empty)</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>, עמ׳ 88–97 (שקפים של <span dir="ltr">Omri Ben-Eliezer</span>)</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>12. תרגול מודרך: תיווך קשתות בגרף קטן</h2>
+    <div class="hints">
+      <p class="hints-q">בגרף עם הקשתות <span dir="ltr">A–B, A–C, B–C, C–D</span> (משולש וזנב), חשבו את תיווך הקשת <span dir="ltr">C–D</span> ואת תיווך הקשת <span dir="ltr">A–C</span> בשיטת ה-BFS מכל צומת (סכום המשקלים בכל העצים, חלקי 2). איזו קשת תוסר ראשונה ב-Newman-Girvan?</p>
+      <div class="hint">הריצו BFS מ-<span dir="ltr">D</span>. איזה עץ מתקבל, ומה משקל הצמתים <span dir="ltr">σ</span> בו?</div>
+      <div class="hint">מלמטה למעלה: כל צומת מתחיל עם קרדיט 1 ומעביר לקשת שמעליו את הקרדיט שלו ושל כל מה שתחתיו. מה מקבלת הקשת <span dir="ltr">C–D</span> בעץ של <span dir="ltr">D</span>?</div>
+      <div class="hint">חזרו על כך לכל אחד מארבעת צמתי המקור. שימו לב שב-BFS מ-<span dir="ltr">A</span> הצמתים <span dir="ltr">B</span> ו-<span dir="ltr">C</span> באותה שכבה, ולכן הקשת <span dir="ltr">B–C</span> לא בעץ.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>BFS מ-A:</strong> <span dir="ltr">A→B, A→C, C→D</span>. הקרדיט: <span dir="ltr">C–D = 1</span>, <span dir="ltr">A–C = 1 + 1 = 2</span>, <span dir="ltr">A–B = 1</span>.</div>
+          <div class="reveal-step"><strong>BFS מ-B:</strong> <span dir="ltr">B→A, B→C, C→D</span>. הקרדיט: <span dir="ltr">C–D = 1</span>, <span dir="ltr">B–C = 2</span>, <span dir="ltr">A–B = 1</span>.</div>
+          <div class="reveal-step"><strong>BFS מ-C:</strong> <span dir="ltr">C→A, C→B, C→D</span>. כל קשת מקבלת 1.</div>
+          <div class="reveal-step"><strong>BFS מ-D:</strong> <span dir="ltr">D→C, C→A, C→B</span>. הקרדיט: <span dir="ltr">C–D = 3</span>, <span dir="ltr">A–C = 1</span>, <span dir="ltr">B–C = 1</span>.</div>
+          <div class="reveal-step"><strong>סכום וחלוקה ב-2:</strong> <span dir="ltr">C–D = (1+1+1+3)/2 = 3</span> ו-<span dir="ltr">A–C = (2+0+1+1)/2 = 2</span>. (גם <span dir="ltr">B–C = 2</span> ו-<span dir="ltr">A–B = 1</span>.)</div>
+          <div class="reveal-step"><strong>מסקנה:</strong> הקשת <span dir="ltr">C–D</span> עם 3 היא הגבוהה ביותר, ולכן היא תוסר ראשונה. בדיקה: <span dir="ltr">D</span> מופרד משאר הצמתים רק דרכה, ושלושה מסלולים קצרים עוברים בה.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>12. בדקו את עצמכם</h2>
+    <h2>13. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>צפיפות פנימית של קהילה <span dir="ltr">S</span></td><td class="hide"><span dir="ltr">δint(S) = 2mS / (nS(nS−1))</span></td></tr>
+        <tr><td>התנאי לקהילה לפי הצפיפויות</td><td class="hide"><span dir="ltr">δint &gt; ρ</span> וגם <span dir="ltr">δext &lt; ρ</span></td></tr>
+        <tr><td>מודולריות כשכל הרשת קהילה אחת</td><td class="hide"><span dir="ltr">Q = 0</span></td></tr>
+        <tr><td>מה עושה Newman-Girvan בכל סיבוב</td><td class="hide">מסיר את הקשת עם התיווך הגדול ביותר</td></tr>
+        <tr><td>איפה חותכים את הדנדרוגרמה</td><td class="hide">בגובה שבו המודולריות Q הכי גבוהה</td></tr>
+        <tr><td>מתי שתי k-קליקות שכנות</td><td class="hide">כשהן חולקות <span dir="ltr">k − 1</span> צמתים</td></tr>
+        <tr><td>תיווך קשת בשיטת BFS</td><td class="hide">סכום המשקלים בכל עצי ה-BFS, חלקי 2</td></tr>
+        <tr><td>ההסתברות לקשת ב-BigCLAM</td><td class="hide"><span dir="ltr">1 − exp(−F<sub>u</sub> · F<sub>v</sub>)</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>14. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">בגרף קו של ארבעה צמתים, <span dir="ltr">A–B–C–D</span>, מה התיווך של הקשת האמצעית <span dir="ltr">B–C</span>?</p>

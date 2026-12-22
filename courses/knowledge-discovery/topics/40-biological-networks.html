@@ -54,6 +54,16 @@
 
   <section class="lesson-block">
     <h2>3. תכונות של גרף</h2>
+    <aside class="think">
+      <p class="think-q">ברשת יש הקשתות <span dir="ltr">a–b</span>, <span dir="ltr">a–c</span>, <span dir="ltr">a–d</span> ו-<span dir="ltr">d–e</span>. מה הדרגה של <span dir="ltr">a</span>, ומה אורך המסלול הקצר ביותר בין <span dir="ltr">b</span> ל-<span dir="ltr">e</span>?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>הדרגה של <span dir="ltr">a</span> היא 3, כי יש לו שלושה שכנים ישירים. המסלול הקצר ביותר מ-<span dir="ltr">b</span> ל-<span dir="ltr">e</span> הוא <span dir="ltr">b–a–d–e</span>, שלוש קשתות.</p>
+        </div>
+      </div>
+    </aside>
+
     <table>
       <thead><tr><th>התכונה</th><th>המשמעות</th></tr></thead>
       <tbody>
@@ -176,6 +186,45 @@
         <li><button data-feedback="ההעדפה היא למרכזים, לא לצמתים הדלילים.">אל חלבון עם קשר אחד בלבד</button></li>
       </ul>
     </div>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>7. תרגול מודרך: דרגות וקוטר</h2>
+    <div class="hints">
+      <p class="hints-q">ברשת לא מכוונת יש הקשתות <span dir="ltr">a–b</span>, <span dir="ltr">b–c</span>, <span dir="ltr">c–d</span>, <span dir="ltr">d–e</span> ו-<span dir="ltr">b–f</span>. מה הדרגה של כל צומת, מי הצומת שיש לו הכי הרבה שכנים, ומה קוטר הרשת?</p>
+      <div class="hint">לכל צומת ספרו את השכנים הישירים שלו.</div>
+      <div class="hint">הצומת עם הדרגה הגבוהה ביותר הוא זה שיש לו הכי הרבה שכנים.</div>
+      <div class="hint">קוטר הרשת הוא הארוך מבין המסלולים הקצרים. התחילו מהצמתים הרחוקים זה מזה, כמו <span dir="ltr">a</span> ו-<span dir="ltr">e</span>, וספרו קשתות.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>דרגות:</strong> <span dir="ltr">a = 1</span>, <span dir="ltr">b = 3</span>, <span dir="ltr">c = 2</span>, <span dir="ltr">d = 2</span>, <span dir="ltr">e = 1</span>, <span dir="ltr">f = 1</span>. הצומת <span dir="ltr">b</span> הוא זה עם הדרגה הגבוהה ביותר.</div>
+          <div class="reveal-step"><strong>מסלולים קצרים:</strong> <span dir="ltr">a–e</span> הוא <span dir="ltr">a–b–c–d–e</span>, ארבע קשתות. גם <span dir="ltr">f–e</span> הוא <span dir="ltr">f–b–c–d–e</span>, ארבע קשתות. אין זוג צמתים שהמסלול הקצר ביניהם ארוך יותר.</div>
+          <div class="reveal-step"><strong>הקוטר:</strong> <span dir="ltr">4</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 105–109. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>האובייקט המתמטי של רשת</td><td class="hide"><span dir="ltr">G = (V, E)</span></td></tr>
+        <tr><td>דרגה של צומת</td><td class="hide">מספר השכנים הישירים שלו</td></tr>
+        <tr><td>מסלול קצר ביותר</td><td class="hide">מחבר שני צמתים במספר הקטן ביותר של קשתות</td></tr>
+        <tr><td>קוטר הרשת</td><td class="hide">הארוך מבין המסלולים הקצרים</td></tr>
+        <tr><td>קוטר הרשת המטבולית</td><td class="hide">בערך 3</td></tr>
+        <tr><td>רשת חסרת קנה מידה (scale-free)</td><td class="hide">מעט מרכזים (hubs), ולרוב הצמתים 1–2 קשרים</td></tr>
+        <tr><td>מה פירוש "העשירים מתעשרים"</td><td class="hide">ברשת שגדלה יש העדפה להתחבר למרכזים (preferential attachment)</td></tr>
+        <tr><td>מה קורה כשמוציאים מרכז</td><td class="hide">השפעה חמורה (ברוב הצמתים ההשפעה קטנה ומקומית)</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09.pdf</span>, עמ׳ 105–114</p>
   </section>
 
 </main>

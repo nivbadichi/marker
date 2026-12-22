@@ -126,6 +126,16 @@
 
   <section class="lesson-block">
     <h2>6. שיטה סטטיסטית: IQR</h2>
+    <aside class="think">
+      <p class="think-q">מוסיפים לנתונים ערך קיצוני אחד גדול מאוד. מה ישתנה יותר: הממוצע וסטיית התקן, או הרבעונים <span dir="ltr">Q1</span> ו-<span dir="ltr">Q3</span>? ומה זה אומר על ההבדל בין Z-Score ל-IQR?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>הממוצע וסטיית התקן ישתנו הרבה, כי ערך קיצוני משנה את שניהם. הרבעונים כמעט לא יזוזו. לכן Z-Score רגיש לערכים קיצוניים, ו-IQR עמיד להם ואין בו הנחה על צורת ההתפלגות.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       <span class="term" data-term="iqr">הטווח הבין-רבעוני</span> (<span dir="ltr">IQR</span>) הוא הטווח בין האחוזון ה-25 לאחוזון ה-75:
     </p>
@@ -240,6 +250,46 @@ outlier:  value &lt; Q1 − 1.5×IQR   or   value &gt; Q3 + 1.5×IQR</code></pre
         <li><button data-feedback="ממוצע לבד מסתיר את הפיזור ואת החריגים, ובדיוק אותם צריך להראות.">טבלה של ממוצע לכל מחסן</button></li>
       </ul>
     </div>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>8. תרגול מודרך: Z-Score ו-IQR על מספרים חדשים</h2>
+    <div class="hints">
+      <p class="hints-q">(א) בנתונים עם <span dir="ltr">μ = 100</span> ו-<span dir="ltr">σ = 15</span>, אילו מהערכים 145, 60 ו-130 הם חריגים לפי הסף <span dir="ltr">|Z| &gt; 3</span>? (ב) בנתונים אחרים <span dir="ltr">Q1 = 12</span> ו-<span dir="ltr">Q3 = 28</span>. אילו מהערכים −15, 50 ו-53 הם חריגים לפי IQR?</p>
+      <div class="hint">(א) חשבו <span dir="ltr">Z = (X − μ) / σ</span> לכל אחד משלושת הערכים. זכרו שהסף הוא על הערך המוחלט.</div>
+      <div class="hint">(א) האם הסף הוא <span dir="ltr">|Z| &gt; 3</span> או <span dir="ltr">|Z| ≥ 3</span>? הסתכלו בנוסחה של השקף ובדקו ערך אחד בקפידה.</div>
+      <div class="hint">(ב) חשבו קודם <span dir="ltr">IQR = Q3 − Q1</span>, אחר כך <span dir="ltr">1.5×IQR</span>, ואז את שני הגבולות <span dir="ltr">Q1 − 1.5×IQR</span> ו-<span dir="ltr">Q3 + 1.5×IQR</span>.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א) Z-Score:</strong> <span dir="ltr">145: (145 − 100)/15 = 3</span>. <span dir="ltr">60: (60 − 100)/15 ≈ −2.67</span>. <span dir="ltr">130: (130 − 100)/15 = 2</span>.</div>
+          <div class="reveal-step"><strong>(א) מסקנה:</strong> הסף הוא <span dir="ltr">|Z| &gt; 3</span>, וערך 3 בדיוק אינו גדול מ-3. לכן <strong>אף אחד</strong> מהשלושה אינו חריג.</div>
+          <div class="reveal-step"><strong>(ב) IQR:</strong> <span dir="ltr">IQR = 28 − 12 = 16</span>, ו-<span dir="ltr">1.5 × 16 = 24</span>. הגבול התחתון <span dir="ltr">12 − 24 = −12</span>, והעליון <span dir="ltr">28 + 24 = 52</span>.</div>
+          <div class="reveal-step"><strong>(ב) מסקנה:</strong> <span dir="ltr">−15 &lt; −12</span>, ולכן חריג. <span dir="ltr">50 ≤ 52</span>, ולכן לא חריג. <span dir="ltr">53 &gt; 52</span>, ולכן חריג. החריגים: −15 ו-53.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>נוסחת Z-Score</td><td class="hide"><span dir="ltr">Z = (X − μ) / σ</span></td></tr>
+        <tr><td>הסף לערך חריג ב-Z-Score</td><td class="hide"><span dir="ltr">|Z| &gt; 3</span></td></tr>
+        <tr><td>ההנחה של Z-Score</td><td class="hide">התפלגות נורמלית</td></tr>
+        <tr><td>הטווח הבין-רבעוני</td><td class="hide"><span dir="ltr">IQR = Q3 − Q1</span></td></tr>
+        <tr><td>הגבול העליון ב-IQR</td><td class="hide"><span dir="ltr">Q3 + 1.5×IQR</span></td></tr>
+        <tr><td>הגבול התחתון ב-IQR</td><td class="hide"><span dir="ltr">Q1 − 1.5×IQR</span></td></tr>
+        <tr><td>ערך חריג קולקטיבי, הדוגמה בשקף</td><td class="hide">עלייה פתאומית בתעבורת רשת שמעידה על מתקפת DDoS</td></tr>
+        <tr><td>רעש מול ערך חריג</td><td class="hide">רעש הוא שינוי אקראי או שגיאה, בלתי צפוי</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span></p>
   </section>
 
 </main>

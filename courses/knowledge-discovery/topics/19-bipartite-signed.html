@@ -29,6 +29,16 @@
 
   <section class="lesson-block">
     <h2>2. גרף דו־צדדי: הגדרה ושני משפטים</h2>
+    <aside class="think">
+      <p class="think-q">מעגל של 7 צמתים, <span dir="ltr">1–2–3–4–5–6–7–1</span>. מנסים לצבוע את הצמתים בשני צבעים כך שלשני שכנים אין אותו צבע. האם זה יצליח? ולמה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לא. אם צובעים לסירוגין, הצמתים 1, 3, 5, 7 מקבלים צבע אחד, ו-7 הוא שכן של 1, כלומר לשני שכנים אותו צבע. זה מעגל באורך אי־זוגי, ולפי המשפט גרף כזה אינו דו־צדדי.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       <span class="term" data-term="bipartite-graph">גרף דו־צדדי</span> (<span dir="ltr">Bipartite graph</span>): גרף <span dir="ltr">G</span> הוא דו־צדדי אם אפשר לחלק את הצמתים שלו לשתי קבוצות זרות
       <span dir="ltr">U</span> ו־<span dir="ltr">V</span>, כך שכל הקשתות עוברות בין <span dir="ltr">U</span> ל־<span dir="ltr">V</span>. אין אף קשת בתוך אותה קבוצה.
@@ -265,8 +275,48 @@
     <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 137, 140–144 (שקפים של <span dir="ltr">Omri Ben-Eliezer</span>)</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>10. תרגול מודרך: בדיקת איזון ברשת לא מלאה</h2>
+    <div class="hints">
+      <p class="hints-q">ברשת על ששה צמתים, הקשתות החיוביות הן <span dir="ltr">1–2, 2–3, 4–5</span>, והקשתות השליליות הן <span dir="ltr">3–4, 5–6, 3–6</span>. האם הרשת מאוזנת? בדקו לפי חמשת צעדי האלגוריתם מסעיף 9.</p>
+      <div class="hint">מצאו את הרכיבים הקשירים לפי קשתות + בלבד (הצומת 6 הוא רכיב לבד). האם יש קשת − בתוך אחד הרכיבים?</div>
+      <div class="hint">הפכו כל רכיב לצומת־על, וחברו שני צמתי־על אם יש ביניהם קשת −. כמה צמתי־על יש, ואיזה גרף מתקבל ביניהם?</div>
+      <div class="hint">הריצו BFS על גרף צמתי־העל ושייכו אותם לשני צדדים. איזה צד מקבלים שני צמתי־העל הסמוכים לצומת־העל הראשון, והאם הם מחוברים זה לזה?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>צעד 1:</strong> הרכיבים לפי קשתות +: <span dir="ltr">X = {1, 2, 3}</span>, <span dir="ltr">Y = {4, 5}</span>, <span dir="ltr">Z = {6}</span>.</div>
+          <div class="reveal-step"><strong>צעד 2:</strong> אין קשת − בתוך אף רכיב: הקשתות <span dir="ltr">3–4, 5–6, 3–6</span> עוברות בין רכיבים שונים.</div>
+          <div class="reveal-step"><strong>צעדים 3–4:</strong> שלושה צמתי־על. קשתות −: <span dir="ltr">X–Y</span> (מ-<span dir="ltr">3–4</span>), <span dir="ltr">Y–Z</span> (מ-<span dir="ltr">5–6</span>), <span dir="ltr">X–Z</span> (מ-<span dir="ltr">3–6</span>). מתקבל משולש של צמתי־על.</div>
+          <div class="reveal-step"><strong>צעד 5:</strong> BFS מ-<span dir="ltr">X</span>: אם <span dir="ltr">X</span> בצד <span dir="ltr">L</span>, אז <span dir="ltr">Y</span> ו-<span dir="ltr">Z</span> בצד <span dir="ltr">R</span>. אבל <span dir="ltr">Y–Z</span> מחוברים, ושניהם באותו צד.</div>
+          <div class="reveal-step"><strong>מסקנה:</strong> הרשת <strong>לא מאוזנת</strong>. הסיבה: מעגל של קשתות − באורך 3, אי־זוגי, ואי אפשר לחלק אותו לשני צדדים.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span> (הבדיקה לפי סעיף 9 בפרק). התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>10. בדקו את עצמכם</h2>
+    <h2>11. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מתי גרף הוא דו־צדדי, מבחינת מעגלים</td><td class="hide">אין בו מעגל באורך אי־זוגי</td></tr>
+        <tr><td>מה עושים בבדיקת דו־צדדיות עם BFS</td><td class="hide">צובעים לסירוגין לפי המרחק מ-<span dir="ltr">v</span></td></tr>
+        <tr><td>מתי הבדיקה דוחה</td><td class="hide">לצומת יש שכן באותו צבע</td></tr>
+        <tr><td>רשת מקופלת: מתי שני צמתים מחוברים</td><td class="hide">כשיש להם שכן משותף בצד השני</td></tr>
+        <tr><td>משולש מאוזן</td><td class="hide">מספר הקשתות השליליות בו זוגי (0 או 2)</td></tr>
+        <tr><td>רשת מלאה מאוזנת אם ורק אם</td><td class="hide">מתחלקת לקואליציה אחת או שתיים: + בפנים, − בין החלקים</td></tr>
+        <tr><td>אויב של אויב</td><td class="hide">חבר</td></tr>
+        <tr><td>צעד 3 באלגוריתם בדיקת האיזון</td><td class="hide">כל רכיב של קשתות + הופך לצומת־על</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>12. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מעגל של 6 צמתים, <span dir="ltr">1–2–3–4–5–6–1</span>, ומוסיפים לו קשת אחת. באיזה מהמקרים הגרף נשאר דו-צדדי?</p>

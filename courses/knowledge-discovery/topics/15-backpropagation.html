@@ -159,6 +159,16 @@ S_i^l = g( h_i^l )</code></pre>
 
   <section class="lesson-block">
     <h2>5. השגיאה הרגעית וירידה במורד הגרדיאנט</h2>
+    <aside class="think">
+      <p class="think-q">השיפוע של השגיאה לפי משקל <span dir="ltr">w</span> חיובי: כלומר, אם מגדילים את <span dir="ltr">w</span> קצת, השגיאה גדלה. כדי שהשגיאה תרד, צריך להגדיל את <span dir="ltr">w</span> או להקטין אותו?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>להקטין. שיפוע חיובי אומר שהשגיאה עולה בכיוון של הגדלת <span dir="ltr">w</span>, ולכן הולכים לכיוון ההפוך. זה בדיוק הסימן מינוס בכלל <span dir="ltr">Δw = −η·∂E/∂w</span>.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       האלגוריתם שמוצג כאן מעדכן את המשקלות <strong>אחרי כל דוגמה</strong> שמוצגת לרשת (למידת גרדיאנט מקרי), ולא פעם אחת אחרי כל הנתונים (למידת <span dir="ltr">batch</span>).
       לכן מגדירים את <span class="term" data-term="instantaneous-error">השגיאה הרגעית</span> של הרשת, על דוגמה אחת:
@@ -497,8 +507,48 @@ for train_index, val_index in kf.split(X_train_scaled):
     <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 123–124</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>12. תרגול מודרך: תיקון אחורה ברשת עם נוירון חבוי אחד</h2>
+    <div class="hints">
+      <p class="hints-q">ברשת קטנה יש נוירון חבוי אחד <span dir="ltr">H</span> ונוירון פלט אחד, שניהם סיגמואידים. הקלט הוא <span dir="ltr">1</span>, והמשקל מהקלט אל <span dir="ltr">H</span> הוא <span dir="ltr">0.4</span>. בפועל <span dir="ltr">out(H) = 0.5</span>, והמשקל מ-<span dir="ltr">H</span> אל הפלט הוא <span dir="ltr">0.8</span>. הפלט של הרשת הוא <span dir="ltr">0.6</span>, והפלט הרצוי הוא <span dir="ltr">1</span>. עם <span dir="ltr">α = 0.5</span>, חשבו את התיקון (correct) של נוירון הפלט, של <span dir="ltr">H</span>, ואת שני המשקלות החדשים.</p>
+      <div class="hint">קודם נוירון הפלט: מחשבים את השגיאה <span dir="ltr">Desired − Output</span>, ומכפילים ב-<span dir="ltr">Output·(1 − Output)</span>.</div>
+      <div class="hint">אחר כך <span dir="ltr">H</span>: <span dir="ltr">out(H)·(1 − out(H))</span> כפול הסכום של (משקל החיבור למי ש-<span dir="ltr">H</span> מזין) כפול (התיקון שלו). כאן יש רק נוירון אחד כזה.</div>
+      <div class="hint">המשקלות: <span dir="ltr">w + α · out · correct</span>, כשה-<span dir="ltr">out</span> הוא הערך שיוצא מצד ההתחלה של הקשר, והתיקון הוא של הנוירון בצד הסיום. עבור המשקל מהקלט, ה-<span dir="ltr">out</span> הוא ערך הקלט.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>נוירון הפלט:</strong> <span dir="ltr">error = 1 − 0.6 = 0.4</span>, ולכן <span dir="ltr">correct = 0.4 · 0.6 · (1 − 0.6) = 0.096</span>.</div>
+          <div class="reveal-step"><strong>נוירון <span dir="ltr">H</span>:</strong> <span dir="ltr">correct(H) = 0.5 · (1 − 0.5) · (0.8 · 0.096) = 0.25 · 0.0768 = 0.0192</span>.</div>
+          <div class="reveal-step"><strong>משקל <span dir="ltr">H</span> → פלט:</strong> <span dir="ltr">0.8 + 0.5 · 0.5 · 0.096 = 0.824</span>.</div>
+          <div class="reveal-step"><strong>משקל קלט → <span dir="ltr">H</span>:</strong> <span dir="ltr">0.4 + 0.5 · 1 · 0.0192 = 0.4096</span>.</div>
+          <div class="reveal-step"><strong>הסדר:</strong> קודם מחשבים את כל התיקונים אחורה, ורק אז מעדכנים את המשקלות.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 112–113. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>12. בדקו את עצמכם</h2>
+    <h2>13. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>הטווח והנגזרת של סיגמואיד</td><td class="hide">0 עד 1, ו-<span dir="ltr">g'(x) = g(x)·(1 − g(x))</span></td></tr>
+        <tr><td>הטווח והנגזרת של tanh</td><td class="hide">−1 עד 1, ו-<span dir="ltr">g'(x) = 1 − g²(x)</span></td></tr>
+        <tr><td>פונקציית ReLU</td><td class="hide"><span dir="ltr">ReLU(x) = max(0, x)</span></td></tr>
+        <tr><td>השגיאה הרגעית של הרשת</td><td class="hide"><span dir="ltr">ε = ½ (y₀ − S₁ᵐ)²</span></td></tr>
+        <tr><td>כלל העדכון של gradient descent</td><td class="hide"><span dir="ltr">Δwᵢ = −η ∂E/∂wᵢ</span></td></tr>
+        <tr><td>שלושת שלבי האלגוריתם לכל דוגמה</td><td class="hide">קדימה, אחורה (סיגנלי שגיאה δ), עדכון משקלות</td></tr>
+        <tr><td>סיגנל השגיאה בשכבת הפלט</td><td class="hide"><span dir="ltr">δ = g'(h)·(y₀ − S)</span></td></tr>
+        <tr><td>עדכון משקל לפי האלגוריתם</td><td class="hide"><span dir="ltr">Δwᵢⱼˡ = η · Sⱼˡ⁻¹ · δᵢˡ</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 99–102, 104, 110</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>14. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">ברשת סיגמואידית, נוירון הפלט הוציא 0.8, והפלט הרצוי לדוגמה הוא 0. לפי הנוסחה של הדוגמה המחושבת, מה התיקון (<span dir="ltr">correct</span>) שלו?</p>

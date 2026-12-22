@@ -136,6 +136,16 @@
 
   <section class="lesson-block">
     <h2>5. איך בוחרים את K? מדד ה-SED</h2>
+    <aside class="think">
+      <p class="think-q">לפני שקוראים: אם נותנים לכל נקודה אשכול משלה, כלומר <span dir="ltr">K = N</span>, מה יהיה ה-SED לפי ההגדרה שלו, ומה זה אומר על הבחירה של K?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>המרכז הקרוב ביותר לכל נקודה הוא הנקודה עצמה, המרחק הוא 0, ולכן <span dir="ltr">SED = 0</span>. אי אפשר פשוט לבחור את ה-K עם ה-SED הקטן ביותר, כי תמיד יוצא <span dir="ltr">K = N</span>. מחפשים את הנקודה שבה התועלת מהגדלת K נחלשת.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       כדי להשוות בין חלוקות צריך מדד. המדד בשקפים הוא
       <span class="term" data-term="sed">עיוות השגיאה הריבועית</span> (<span dir="ltr">Squared Error Distortion, SED</span>). מגדירים אותו בשני שלבים:
@@ -284,8 +294,47 @@ Clustered Instances
     <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 27–32</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: K-means על ארבע נקודות</h2>
+    <div class="hints">
+      <p class="hints-q">ארבע נקודות במישור: <span dir="ltr">(1,1), (2,1), (4,3), (5,4)</span>. מריצים K-means עם <span dir="ltr">K = 2</span>, והמרכזים ההתחלתיים הם <span dir="ltr">(1,1)</span> ו-<span dir="ltr">(5,4)</span>. מה האשכולות אחרי שיוך הנקודות? מהם המרכזים החדשים? האם האלגוריתם עוצר? ומה ה-SED בסוף?</p>
+      <div class="hint">לשתי הנקודות שאינן מרכז, <span dir="ltr">(2,1)</span> ו-<span dir="ltr">(4,3)</span>, חשבו מרחק אוקלידי לכל אחד משני המרכזים, ושייכו כל אחת לקרוב. נקודה שהיא עצמה מרכז שייכת אליו.</div>
+      <div class="hint">מרכז הכובד של אשכול הוא הממוצע של ערכי ה-x ושל ערכי ה-y של הנקודות בו.</div>
+      <div class="hint">חזרו על השיוך עם המרכזים החדשים. אם אף נקודה לא עברה אשכול, המרכזים לא ישתנו והאלגוריתם עוצר. אחרי העצירה, SED הוא ממוצע ריבועי המרחקים של כל נקודה למרכז שלה.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>שיוך ראשון:</strong> <span dir="ltr">(2,1)</span>: מרחק 1 מ-<span dir="ltr">(1,1)</span> ו-<span dir="ltr">√18 ≈ 4.24</span> מ-<span dir="ltr">(5,4)</span>, אז לאשכול של <span dir="ltr">(1,1)</span>. <span dir="ltr">(4,3)</span>: <span dir="ltr">√13 ≈ 3.61</span> מ-<span dir="ltr">(1,1)</span> ו-<span dir="ltr">√2 ≈ 1.41</span> מ-<span dir="ltr">(5,4)</span>, אז לאשכול של <span dir="ltr">(5,4)</span>. האשכולות: <span dir="ltr">{(1,1), (2,1)}</span> ו-<span dir="ltr">{(4,3), (5,4)}</span>.</div>
+          <div class="reveal-step"><strong>מרכזים חדשים:</strong> <span dir="ltr">((1+2)/2, (1+1)/2) = (1.5, 1)</span> ו-<span dir="ltr">((4+5)/2, (3+4)/2) = (4.5, 3.5)</span>.</div>
+          <div class="reveal-step"><strong>שיוך שני:</strong> המרחקים לאשכול שלהן הם <span dir="ltr">0.5, 0.5, 0.71, 0.71</span>, וכולם קטנים מהמרחק לאשכול השני. אף נקודה לא עברה, ולכן האלגוריתם עוצר.</div>
+          <div class="reveal-step"><strong>SED:</strong> <span dir="ltr">(0.25 + 0.25 + 0.5 + 0.5) / 4 = 0.375</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 19–23. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה נכנס לבעיית האשכולות</td><td class="hide">N נקודות ומדד מרחק בין כל שתיים</td></tr>
+        <tr><td>מה יוצא ממנה</td><td class="hide">חלוקה של הנקודות ל-K אשכולות</td></tr>
+        <tr><td>שני העקרונות של חלוקה טובה</td><td class="hide">הומוגניות (קרוב בתוך האשכול) והפרדה (רחוק בין אשכולות)</td></tr>
+        <tr><td>צעד א בלולאה של Lloyd</td><td class="hide">משייכים כל נקודה למרכז הקרוב אליה</td></tr>
+        <tr><td>צעד ב</td><td class="hide">מחשבים לכל אשכול מרכז כובד (<span dir="ltr">centroid</span>) חדש</td></tr>
+        <tr><td>מתי עוצרים</td><td class="hide">כשמרכזי האשכולות מפסיקים להשתנות</td></tr>
+        <tr><td>הנוסחה של SED</td><td class="hide"><span dir="ltr">Σ d(v<sub>i</sub>, X)<sup>2</sup> / n</span></td></tr>
+        <tr><td>ה-SED כש-<span dir="ltr">K = N</span></td><td class="hide"><span dir="ltr">0</span>, כי כל נקודה היא אשכול משלה</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 16–23</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">נקודות על ישר: 1, 2, 3, 8, 9, 10. מריצים K-means עם K = 2, והמרכזים ההתחלתיים הם 1 ו-2. איפה יהיו המרכזים כשהאלגוריתם עוצר?</p>
