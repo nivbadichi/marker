@@ -32,6 +32,16 @@
 
   <section class="lesson-block">
     <h2>2. שלושה מדדי דמיון בין משתמשים</h2>
+    <aside class="think">
+      <p class="think-q">בדמיון קוסינוס בין שני משתמשים, דירוג שחסר נחשב 0. מה הבעיה בזה, ומה אפשר לעשות לפני שמחשבים?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>0 הוא כמו דירוג נמוך ("שלילי"), אף שהמשתמש פשוט לא דירג. הפתרון בבלוק 3: להחסיר מכל שורה את הממוצע שלה (<strong>מרכוז</strong>), כך ש-0 פירושו "ממוצע" וחוסר דירוג כבר לא נחשב שלילי.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>הווקטור <span dir="ltr">r<sub>x</sub></span> הוא וקטור הדירוגים של <span dir="ltr">x</span>. בדוגמה שבשקף יש חמישה פריטים, ודירוג בכוכבים:</p>
     <table>
       <thead><tr><th>וקטור</th><th>בכוכבים</th><th>כקבוצה</th><th>כנקודה</th></tr></thead>
@@ -230,8 +240,46 @@
     <p class="source-tag">מקור: <span dir="ltr">recommender-systems.pdf</span>, עמ׳ 29</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>10. תרגול מודרך: ניבוי ממוצע פשוט מול משוקלל</h2>
+    <div class="hints">
+      <p class="hints-q">לניבוי <span dir="ltr">r<sub>xi</sub></span> יש שני שכנים: <span dir="ltr">y<sub>1</sub></span> עם דמיון <span dir="ltr">0.5</span> שדירג 4, ו-<span dir="ltr">y<sub>2</sub></span> עם דמיון <span dir="ltr">0.25</span> שדירג 2. מה הניבוי בכל אחת משתי השיטות שבבלוק 4?</p>
+      <div class="hint">הממוצע הפשוט הוא <span dir="ltr">(1/k) · Σ r<sub>yi</sub></span>, כשכאן <span dir="ltr">k = 2</span>.</div>
+      <div class="hint">בממוצע המשוקלל המונה הוא <span dir="ltr">Σ s<sub>xy</sub> · r<sub>yi</sub></span>. חשבו אותו.</div>
+      <div class="hint">המכנה הוא <span dir="ltr">Σ s<sub>xy</sub></span>. לפי מי הניבוי המשוקלל קרוב יותר?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>ממוצע פשוט:</strong> <span dir="ltr">(4 + 2) / 2 = 3</span>.</div>
+          <div class="reveal-step"><strong>ממוצע משוקלל:</strong> מונה <span dir="ltr">0.5·4 + 0.25·2 = 2.5</span>, מכנה <span dir="ltr">0.5 + 0.25 = 0.75</span>, ולכן <span dir="ltr">2.5 / 0.75 ≈ 3.33</span>.</div>
+          <div class="reveal-step"><strong>ההבדל:</strong> הניבוי המשוקלל קרוב יותר ל-4, כי השכן שדומה יותר למשתמש x נותן משקל גדול יותר.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">recommender-systems.pdf</span>, עמ׳ 20. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>10. בדקו את עצמכם</h2>
+    <h2>11. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>החיסרון של דמיון ז׳קאר בין משתמשים</td><td class="hide">ערך הדירוג לא נכנס לחישוב</td></tr>
+        <tr><td>החיסרון של דמיון קוסינוס</td><td class="hide">דירוג חסר נחשב 0, כמו דירוג שלילי</td></tr>
+        <tr><td>התיקון</td><td class="hide">להחסיר מכל שורה את הממוצע שלה (מרכוז)</td></tr>
+        <tr><td>אחרי המרכוז, בדוגמה: <span dir="ltr">sim(A, B)</span> ו-<span dir="ltr">sim(A, C)</span></td><td class="hide"><span dir="ltr">0.092</span> ו-<span dir="ltr">−0.559</span></td></tr>
+        <tr><td>ניבוי משוקלל לפי דמיון</td><td class="hide"><span dir="ltr">Σ s<sub>xy</sub> · r<sub>yi</sub> / Σ s<sub>xy</sub></span></td></tr>
+        <tr><td>ב-Item-item מחפשים</td><td class="hide">פריטים דומים ל-<span dir="ltr">i</span> שהמשתמש <span dir="ltr">x</span> כבר דירג</td></tr>
+        <tr><td>הדירוג המנובא בדוגמה של משתמש 5 לסרט 1</td><td class="hide">כ-<span dir="ltr">2.6</span></td></tr>
+        <tr><td>בפועל מתקנים את הניבוי לפי</td><td class="hide">הערכת בסיס <span dir="ltr">b<sub>xi</sub> = μ + b<sub>x</sub> + b<sub>i</sub></span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">recommender-systems.pdf</span>, עמ׳ 17–27</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>12. בדקו את עצמכם</h2>
     <div class="quiz">
       <p class="quiz-q">שני משתמשים דירגו בדיוק את אותם שלושה סרטים. הראשונה נתנה 5, 5, 5 והשני 1, 1, 1. מה יגיד דמיון ז׳קאר?</p>
       <ul class="quiz-opts">

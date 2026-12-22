@@ -153,6 +153,16 @@
 
   <section class="lesson-block">
     <h2>6. הניתוח: מה b רצועות של r שורות נותנות</h2>
+    <aside class="think">
+      <p class="think-q">לזוג עמודות עם דמיון <span dir="ltr">t</span> ההסתברות לשוויון בכל שורה היא <span dir="ltr">t</span>. מה ההסתברות שהן זהות בכל <span dir="ltr">r</span> השורות של רצועה אחת? ומה ההסתברות שהזוג ייצא מועמד, בין <span dir="ltr">b</span> רצועות?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>ברצועה אחת: <span dir="ltr">t<sup>r</sup></span>. הזוג מועמד אם הוא זהה לפחות ברצועה אחת, ולכן מחשבים את ההפך: אף רצועה לא זהה היא <span dir="ltr">(1 − t<sup>r</sup>)<sup>b</sup></span>, ולפחות אחת זהה היא <span dir="ltr">1 − (1 − t<sup>r</sup>)<sup>b</sup></span>. זו הנוסחה שבבלוק הזה.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       על הציר האופקי שמים את הדמיון <span dir="ltr">t = sim(C<sub>1</sub>, C<sub>2</sub>)</span> של זוג, ועל הציר האנכי את ההסתברות שהזוג יחלוק דלי.
       השקפים בונים את התמונה בשלושה שלבים:
@@ -251,8 +261,46 @@
     <p class="source-tag">מקור: <span dir="ltr">finding-similar-items-1.pdf</span>, עמ׳ 43, 49–50</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>9. תרגול מודרך: חישוב לדמיון 0.5</h2>
+    <div class="hints">
+      <p class="hints-q">עם <span dir="ltr">b = 20</span> רצועות של <span dir="ltr">r = 5</span> שורות, מה ההסתברות שזוג עם דמיון <span dir="ltr">t = 0.5</span> ייצא מועמד?</p>
+      <div class="hint">ההסתברות שהזוג זהה ברצועה מסוימת אחת: <span dir="ltr">t<sup>r</sup> = 0.5<sup>5</sup></span>.</div>
+      <div class="hint">ההסתברות שהוא לא זהה באף אחת מ-20 הרצועות: <span dir="ltr">(1 − 0.03125)<sup>20</sup></span>.</div>
+      <div class="hint">ההסתברות שיצא מועמד היא ההפך מזה. השוו לטבלה בבלוק 7.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>רצועה אחת:</strong> <span dir="ltr">0.5<sup>5</sup> = 0.03125</span>.</div>
+          <div class="reveal-step"><strong>אף רצועה:</strong> <span dir="ltr">(1 − 0.03125)<sup>20</sup> ≈ 0.53</span>.</div>
+          <div class="reveal-step"><strong>מועמד:</strong> <span dir="ltr">1 − 0.53 ≈ 0.47</span>, וזה מתאים לשורה <span dir="ltr">.5</span> בטבלה של השקף (<span dir="ltr">.470</span>). שימו לב: זה בין <span dir="ltr">.186</span> (דמיון 0.4) ל-<span dir="ltr">.802</span> (דמיון 0.6), באמצע הקפיצה החדה.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">finding-similar-items-1.pdf</span>, עמ׳ 41–48. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>9. בדקו את עצמכם</h2>
+    <h2>10. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>זוג מועמד</td><td class="hide">זוג שנופל לאותו דלי ברצועה אחת לפחות</td></tr>
+        <tr><td>הסתברות שזוג זהה ברצועה אחת של <span dir="ltr">r</span> שורות</td><td class="hide"><span dir="ltr">t<sup>r</sup></span></td></tr>
+        <tr><td>הסתברות שזוג ייצא מועמד</td><td class="hide"><span dir="ltr">1 − (1 − t<sup>r</sup>)<sup>b</sup></span></td></tr>
+        <tr><td>הסף שהשיטה בונה, בקירוב</td><td class="hide"><span dir="ltr">(1/b)<sup>1/r</sup></span></td></tr>
+        <tr><td>שלילי שגוי</td><td class="hide">זוג דומה שהוחמץ: פוגע בתוצאות</td></tr>
+        <tr><td>חיובי שגוי</td><td class="hide">זוג לא דומה שיצא מועמד: עולה בזמן בדיקה</td></tr>
+        <tr><td>דמיון 0.8 עם <span dir="ltr">b = 20, r = 5</span></td><td class="hide"><span dir="ltr">.9996</span> מהזוגות נתפסים</td></tr>
+        <tr><td>דמיון 0.3 עם <span dir="ltr">b = 20, r = 5</span></td><td class="hide"><span dir="ltr">.047</span> מהזוגות יוצאים מועמדים</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">finding-similar-items-1.pdf</span>, עמ׳ 37–48</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">חתימה של 12 שורות מחולקת ל-<span dir="ltr">b = 4</span> רצועות של <span dir="ltr">r = 3</span> שורות. מה בערך ההסתברות שזוג עם דמיון <span dir="ltr">t = 0.5</span> ייצא מועמד?</p>

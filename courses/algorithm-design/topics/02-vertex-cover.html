@@ -88,6 +88,16 @@
 
   <section class="lesson-block">
     <h2>4. הרצה על הדוגמה</h2>
+    <aside class="think">
+      <p class="think-q">לפני שרואים את ההרצה: בכל סיבוב האלגוריתם בוחר צלע אחת ומוסיף לכיסוי את <strong>שני</strong> הקצוות שלה. אם הוא בחר 5 צלעות, כמה צמתים יהיו בכיסוי? ולמה לא פחות?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>בדיוק 10, כלומר <span dir="ltr">|C| = 2|A|</span>. בשורה 6 נמחקות כל הצלעות שנוגעות בשני הצמתים שנכנסו, ולכן אף צלע שנבחרת אחר כך לא נוגעת בצומת שכבר בכיסוי, וכל סיבוב מוסיף שני צמתים חדשים. זה בדיוק מה שמופיע בשלב 5 של ההוכחה בבלוק 5.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>המרצה מריצה את האלגוריתם על אותו גרף מעמ׳ 8. בכל שקף הצלע שנבחרה מודגשת, והצלעות שנמחקו מ-<span dir="ltr">E′</span> מסומנות בקו מנוקד:</p>
     <table>
       <thead><tr><th>סיבוב</th><th>הצלע שנבחרה (שורה 4)</th><th>צלעות שנמחקו (שורה 6)</th><th><span dir="ltr">C</span> אחרי הסיבוב</th><th><span dir="ltr">|C|</span></th></tr></thead>
@@ -151,8 +161,45 @@
     <p class="source-tag">מקור: <span dir="ltr">approximation-algorithms.pdf</span>, עמ׳ 13–14</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>6. תרגול מודרך: בוחרים צלע אחרת</h2>
+    <div class="hints">
+      <p class="hints-q">בגרף הריבוע <span dir="ltr">a–b, b–c, c–d, d–a</span> עם האלכסון <span dir="ltr">a–c</span>, בסיבוב הראשון נבחרת הצלע <span dir="ltr">(a, c)</span> (ולא <span dir="ltr">(a, b)</span> כמו בשאלה למעלה). מה יוחזר, ואיך זה ביחס לריצה שבחרה <span dir="ltr">(a, b)</span>?</p>
+      <div class="hint">מוסיפים ל-<span dir="ltr">C</span> את שני הקצוות של <span dir="ltr">(a, c)</span>. מה יש עכשיו ב-<span dir="ltr">C</span>?</div>
+      <div class="hint">עוברים על חמש הצלעות, ואת כל צלע שנוגעת ב-<span dir="ltr">a</span> או ב-<span dir="ltr">c</span> מוחקים מ-<span dir="ltr">E′</span> (שורה 6). אילו נשארו?</div>
+      <div class="hint">אם <span dir="ltr">E′</span> ריקה, מה אומרת שורה 3 על הסיבוב הבא?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>סיבוב 1:</strong> <span dir="ltr">C = {a, c}</span>. הצלעות <span dir="ltr">a–b, d–a, a–c</span> נוגעות ב-<span dir="ltr">a</span>, והצלעות <span dir="ltr">b–c, c–d</span> נוגעות ב-<span dir="ltr">c</span>. כל חמש הצלעות נמחקות.</div>
+          <div class="reveal-step"><strong>סוף:</strong> <span dir="ltr">E′</span> ריקה, ולכן האלגוריתם עוצר אחרי סיבוב אחד. הכיסוי <span dir="ltr">{a, c}</span> בגודל 2.</div>
+          <div class="reveal-step"><strong>ההשוואה:</strong> עם <span dir="ltr">(a, b)</span> ראשונה יצא כיסוי בגודל 4, ועם <span dir="ltr">(a, c)</span> ראשונה יצא בגודל 2. אותו גרף ואותו אלגוריתם, ורק הבחירה השרירותית בשורה 4 שונה. שניהם עומדים במשפט <span dir="ltr">|C| ≤ 2|C<sup>*</sup>|</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">approximation-algorithms.pdf</span>, עמ׳ 9–14. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>6. בדקו את עצמכם</h2>
+    <h2>7. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה נכנס ל-<span dir="ltr">C</span> בכל סיבוב</td><td class="hide">שני הקצוות של הצלע שנבחרה</td></tr>
+        <tr><td>הקשר בין <span dir="ltr">|C|</span> ל-<span dir="ltr">|A|</span></td><td class="hide"><span dir="ltr">|C| = 2|A|</span></td></tr>
+        <tr><td>החסם התחתון על האופטימום</td><td class="hide"><span dir="ltr">|C<sup>*</sup>| ≥ |A|</span></td></tr>
+        <tr><td>יחס הקירוב של האלגוריתם</td><td class="hide">2</td></tr>
+        <tr><td>זמן הריצה</td><td class="hide"><span dir="ltr">Θ(E)</span></td></tr>
+        <tr><td>בדוגמה של השקף: גודל הכיסוי של האלגוריתם מול האופטימום</td><td class="hide"><span dir="ltr">6</span> מול <span dir="ltr">3</span></td></tr>
+        <tr><td>מה קובע כיסוי שונה על אותו גרף</td><td class="hide">בחירה שרירותית של הצלע בשורה 4</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">approximation-algorithms.pdf</span>, עמ׳ 8–14</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">גרף על ארבעה צמתים: הריבוע <span dir="ltr">a–b, b–c, c–d, d–a</span> ועוד האלכסון <span dir="ltr">a–c</span>. איזו קבוצה היא כיסוי צמתים?</p>

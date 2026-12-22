@@ -138,6 +138,16 @@
 
   <section class="lesson-block">
     <h2>6. האלגוריתם BALANCE</h2>
+    <aside class="think">
+      <p class="think-q">החמדן נכשל בזרם <span dir="ltr">x x x x y y y y</span> כי הוא בחר שוב ושוב ב-<span dir="ltr">B</span> וגמר את התקציב שלו מוקדם. איזה כלל בחירה היה מונע את זה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לבחור את המפרסם שנשאר לו הכי הרבה תקציב לא מנוצל, ולא "מישהו". זה בדיוק <span dir="ltr">BALANCE</span>, והרעיון שמופיע כבר בבלוק 1: לא לשרוף תקציב מוקדם מדי, ולהעדיף את מי שנשאר לו הכי הרבה.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       האלגוריתם <span class="term" data-term="balance-algorithm">BALANCE</span> הוא של
       <span dir="ltr">Mehta, Saberi, Vazirani, Vazirani</span> (מסומן <span dir="ltr">MSVV</span>):
@@ -205,8 +215,46 @@
     <p class="source-tag">מקור: <span dir="ltr">advertising-web.pdf</span>, עמ׳ 28–29</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: הרצת BALANCE שאילתה אחר שאילתה</h2>
+    <div class="hints">
+      <p class="hints-q">הריצו את <span dir="ltr">BALANCE</span> על הזרם <span dir="ltr">x x x x y y y y</span>, כשלשני המפרסמים תקציב 4, <span dir="ltr">A</span> מציע רק על <span dir="ltr">x</span>, ו-<span dir="ltr">B</span> על <span dir="ltr">x</span> ועל <span dir="ltr">y</span>. בשוויון בוחרים ב-<span dir="ltr">A</span>. כמה הכנסה מתקבלת?</p>
+      <div class="hint">רשמו את היתרות לפני כל שאילתה. בשאילתה הראשונה: <span dir="ltr">A = 4</span> ו-<span dir="ltr">B = 4</span>, שוויון.</div>
+      <div class="hint">בכל שאילתה <span dir="ltr">x</span> בוחרים את מי שיתרתו גדולה יותר, ומורידים 1 מהיתרה שלו. בשוויון: <span dir="ltr">A</span>.</div>
+      <div class="hint">בשאילתות <span dir="ltr">y</span> רק <span dir="ltr">B</span> מציע, ולכן רק אם נשאר לו תקציב מציגים מודעה.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>שאילתות x:</strong> שוויון, <span dir="ltr">A</span> (יתרות 3, 4). אחר כך <span dir="ltr">B</span> (3, 3). שוויון, <span dir="ltr">A</span> (2, 3). אחר כך <span dir="ltr">B</span> (2, 2).</div>
+          <div class="reveal-step"><strong>שאילתות y:</strong> רק <span dir="ltr">B</span> מציע. <span dir="ltr">B</span> (2 → 1), ואז <span dir="ltr">B</span> (1 → 0). בשתי השאילתות <span dir="ltr">y</span> האחרונות התקציב של <span dir="ltr">B</span> נגמר ואין מודעה.</div>
+          <div class="reveal-step"><strong>סיכום:</strong> <span dir="ltr">A B A B B B _ _</span>, הכנסה 6 לעומת 8 באופטימום, יחס <span dir="ltr">3/4</span>. זה גם מה שהשקף מראה, ולעומת החמדן במקרה הגרוע (הכנסה 4) זה שיפור.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">advertising-web.pdf</span>, עמ׳ 24–27. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מדד הדירוג של AdWords</td><td class="hide"><span dir="ltr">Bid × CTR</span></td></tr>
+        <tr><td><span dir="ltr">CTR</span></td><td class="hide">מספר ההקלקות חלקי מספר החשיפות</td></tr>
+        <tr><td>היחס התחרותי של האלגוריתם החמדן</td><td class="hide"><span dir="ltr">1/2</span></td></tr>
+        <tr><td>כלל הבחירה של <span dir="ltr">BALANCE</span></td><td class="hide">המפרסם עם התקציב הלא-מנוצל הגדול ביותר, מבין אלה שהציעו</td></tr>
+        <tr><td>היחס התחרותי של <span dir="ltr">BALANCE</span> לשני מפרסמים</td><td class="hide"><span dir="ltr">3/4</span></td></tr>
+        <tr><td>הכנסת האופטימום בהוכחה (שני מפרסמים, תקציב <span dir="ltr">B</span>)</td><td class="hide"><span dir="ltr">2B</span></td></tr>
+        <tr><td>ההכנסה המינימלית של <span dir="ltr">BALANCE</span> בהוכחה</td><td class="hide"><span dir="ltr">3B/2</span></td></tr>
+        <tr><td>בזרם <span dir="ltr">x x x x y y y y</span>: הכנסת <span dir="ltr">BALANCE</span></td><td class="hide">6, מול 8 באופטימום</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">advertising-web.pdf</span>, עמ׳ 19–29</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">שלוש הצעות: <span dir="ltr">P</span> מציע <span dir="ltr">$2.00</span> עם <span dir="ltr">CTR</span> של <span dir="ltr">0.5%</span>, <span dir="ltr">Q</span> מציע <span dir="ltr">$0.60</span> עם <span dir="ltr">3%</span>, <span dir="ltr">R</span> מציע <span dir="ltr">$1.20</span> עם <span dir="ltr">1%</span>. מוצגת מודעה אחת. את מי לבחור?</p>

@@ -14,6 +14,16 @@
 
   <section class="lesson-block">
     <h2>1. הרעיון: להכפיל במקום להוסיף</h2>
+    <aside class="think">
+      <p class="think-q">הפרספטרון מוסיף או מחסר מהמשקלים בכל טעות. Winnow מכפיל אותם בגורם. מה היתרון של הכפלה, כשיש מאפיין לא מועיל?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>משקל שמוכפל בגורם קטן יורד מהר, ולכן משקלו של מאפיין לא מועיל יכול לקטון במהירות. בחיבור הירידה היא בצעדים קבועים. זה הרעיון שבבלוק 1.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       <a href="38-perceptron.html">הפרספטרון</a> מוסיף למשקלים או מחסר מהם. <span class="term" data-term="winnow">אלגוריתם <span dir="ltr">Winnow</span></span>
       דומה לו, ורק כלל העדכון שונה: הוא <strong>מכפיל</strong> כל משקל בגורם. כך משקלו של מאפיין לא מועיל יכול לקטון במהירות.
@@ -207,8 +217,46 @@ for every training example x(t):
     <p class="source-tag">מקור: <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 44–45</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: מומחים ועדכון אחרי טעות</h2>
+    <div class="hints">
+      <p class="hints-q">שלושה מומחים עם משקלים <span dir="ltr">1/3</span> כל אחד, <span dir="ltr">e<sup>η</sup> = 2</span>. בדוגמה <span dir="ltr">y = −1</span> והערכים <span dir="ltr">x = (+1, −1, −1)</span>, והאלגוריתם טעה. מה המשקלים החדשים?</p>
+      <div class="hint">לכל מאפיין השוו את <span dir="ltr">x<sub>i</sub></span> ל-<span dir="ltr">y</span>. אם הם שווים, המשקל מוכפל ב-<span dir="ltr">e<sup>η</sup></span>, אחרת ב-<span dir="ltr">e<sup>−η</sup></span>.</div>
+      <div class="hint">כאן <span dir="ltr">e<sup>η</sup> = 2</span> ו-<span dir="ltr">e<sup>−η</sup> = 1/2</span>. חשבו את שלושת המשקלים לפני הנרמול.</div>
+      <div class="hint">חלקו כל משקל בסכום <span dir="ltr">Z</span> כדי שהסכום יהיה 1.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>עדכון:</strong> <span dir="ltr">x<sub>1</sub> = +1 ≠ y</span>, ולכן <span dir="ltr">1/3 · 1/2 = 1/6</span>. <span dir="ltr">x<sub>2</sub> = −1 = y</span> ו-<span dir="ltr">x<sub>3</sub> = −1 = y</span>, ולכן <span dir="ltr">1/3 · 2 = 2/3</span> לכל אחד.</div>
+          <div class="reveal-step"><strong>נרמול:</strong> <span dir="ltr">Z = 1/6 + 2/3 + 2/3 = 3/2</span>. המשקלים החדשים: <span dir="ltr">(1/9, 4/9, 4/9)</span>, וסכומם 1.</div>
+          <div class="reveal-step"><strong>משמעות:</strong> המומחים שהסכימו עם התשובה הנכונה צברו משקל, והמומחה שטעה איבד.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 38–39. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>עדכון הפרספטרון</td><td class="hide">חיבורי: <span dir="ltr">w ← w + η y x</span></td></tr>
+        <tr><td>עדכון Winnow</td><td class="hide">כפלי: <span dir="ltr">w ← w · exp(η y x)</span></td></tr>
+        <tr><td>קידום (promote)</td><td class="hide">טעות של שלילי שגוי: מגדילים את <span dir="ltr">w<sub>i</sub></span></td></tr>
+        <tr><td>הורדה (demote)</td><td class="hide">טעות של חיובי שגוי: מקטינים את <span dir="ltr">w<sub>i</sub></span></td></tr>
+        <tr><td>התפקיד של <span dir="ltr">Z</span> בעדכון</td><td class="hide">מנרמל את המשקלים</td></tr>
+        <tr><td>איך Balanced Winnow מאפשר השפעה שלילית</td><td class="hide">מוסיף לכל מאפיין <span dir="ltr">x<sub>i</sub>′ = −x<sub>i</sub></span> ומפעיל Winnow על <span dir="ltr">2d</span> מאפיינים</td></tr>
+        <tr><td>מפריד עבה מעדכן גם כשהחיזוי נכון, אם</td><td class="hide">הדוגמה בתוך רצועת הביטחון <span dir="ltr">γ</span></td></tr>
+        <tr><td>כש-<span dir="ltr">x<sub>i</sub> ∈ {−1, +1}</span> מדובר ב</td><td class="hide">רוב משוקלל של "מומחים"</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 38–43</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מאפיין פעיל (<span dir="ltr">x<sub>i</sub> = 1</span>) עם משקל <span dir="ltr">1</span> עובר שלושה קידומים. מה משקלו בפרספטרון (<span dir="ltr">η = 1</span>) ובכלל ההכפלה של הסיכום?</p>

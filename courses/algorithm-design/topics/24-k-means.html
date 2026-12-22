@@ -65,6 +65,16 @@ until nothing moves</code></pre>
 
   <section class="lesson-block">
     <h2>4. איך בוחרים את k? שיטת המרפק</h2>
+    <aside class="think">
+      <p class="think-q">אם מגדילים את <span dir="ltr">k</span>, מה קורה למרחק הממוצע של נקודה ממרכז הכובד שלה? ועד איזה ערך כדאי להמשיך להגדיל?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>הממוצע יורד במהירות עד ה-<span dir="ltr">k</span> הנכון, ואחר כך משתנה מעט. כדאי לעצור במקום שבו העקומה "נשברת", כמו מרפק (<span dir="ltr">Elbow method</span>): מעבר לו אשכולות נוספים משפרים רק מעט.</p>
+        </div>
+      </div>
+    </aside>
+
 <p>מנסים ערכים שונים של <span dir="ltr">k</span>, ובודקים איך משתנה <strong>המרחק הממוצע למרכז הכובד</strong> כש-<span dir="ltr">k</span> גדל.
 הממוצע יורד במהירות עד ה-<span dir="ltr">k</span> הנכון, ואחר כך משתנה מעט. לזה קוראים <span class="term" data-term="elbow-method">שיטת המרפק</span> (<span dir="ltr">Elbow method</span>).</p>
 <figure class="pdf-figure">
@@ -111,8 +121,46 @@ until nothing moves</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 19–20</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>6. תרגול מודרך: אותן נקודות, מרכזים אחרים</h2>
+    <div class="hints">
+      <p class="hints-q">הנקודות 1, 2, 4, 9 על ישר, <span dir="ltr">k = 2</span>, והפעם מרכזי ההתחלה הם 1 ו-9 (בתרגול שבבלוק 5 הם היו 0 ו-10). מה קורה?</p>
+      <div class="hint">שייכו כל נקודה למרכז הקרוב אליה: חשבו את המרחק של 2 ושל 4 לכל אחד משני המרכזים.</div>
+      <div class="hint">עדכנו כל מרכז לממוצע הנקודות ששויכו אליו.</div>
+      <div class="hint">שייכו מחדש. האם נקודה עוברת אשכול? אם לא, האלגוריתם התכנס.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>שיוך:</strong> הנקודות 1, 2, 4 קרובות ל-1 (למשל 4 במרחק 3 מ-1 ו-5 מ-9), והנקודה 9 קרובה ל-9.</div>
+          <div class="reveal-step"><strong>עדכון:</strong> המרכזים החדשים הם <span dir="ltr">(1 + 2 + 4)/3 = 7/3 ≈ 2.33</span> ו-9.</div>
+          <div class="reveal-step"><strong>שיוך מחדש:</strong> הנקודה 4 במרחק כ-1.67 מ-<span dir="ltr">7/3</span> ובמרחק 5 מ-9, ולכן נשארת. אף נקודה לא עוברת, והאלגוריתם התכנס לאותם אשכולות ולאותם מרכזים כמו בתרגול עם 0 ו-10.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 19–23. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>6. בדקו את עצמכם</h2>
+    <h2>7. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>השלב החוזר הראשון</td><td class="hide">לשייך כל נקודה למרכז הכובד הקרוב אליה</td></tr>
+        <tr><td>השלב החוזר השני</td><td class="hide">לעדכן את מרכזי הכובד של <span dir="ltr">k</span> האשכולות</td></tr>
+        <tr><td>מתי עוצרים</td><td class="hide">בהתכנסות: נקודות לא עוברות אשכול, והמרכזים מתייצבים</td></tr>
+        <tr><td>איך מאתחלים, לפי הדוגמה בשקף</td><td class="hide">נקודה אחת באקראי, ועוד <span dir="ltr">k − 1</span> נקודות רחוקות ככל האפשר</td></tr>
+        <tr><td>איך בוחרים את <span dir="ltr">k</span></td><td class="hide">שיטת המרפק</td></tr>
+        <tr><td><span dir="ltr">k</span> קטן מדי: מה רואים</td><td class="hide">הרבה מרחקים ארוכים למרכז הכובד</td></tr>
+        <tr><td><span dir="ltr">k</span> גדול מדי: מה רואים</td><td class="hide">שיפור קטן בלבד במרחק הממוצע</td></tr>
+        <tr><td>הנקודות 1, 2, 4, 9 עם מרכזים 0 ו-10: המרכזים החדשים</td><td class="hide"><span dir="ltr">7/3</span> ו-9</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 19–27</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
 <div class="quiz">
 <p class="quiz-q">הנקודות 0, 2, 6, 7, 8 על ישר, <span dir="ltr">k = 2</span>, מרכזים התחלתיים 0 ו-2. אחרי שיוך ראשון ועדכון מרכזים, מה קורה לנקודה 2 בשיוך הבא?</p>
 <ul class="quiz-opts">

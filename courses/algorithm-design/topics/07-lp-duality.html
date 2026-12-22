@@ -94,6 +94,16 @@ subject to:  x1 − x2 + 3x3 ≥ 10
 
   <section class="lesson-block">
     <h2>4. התוכנית הדואלית: מחפשים את המכפילים הטובים ביותר</h2>
+    <aside class="think">
+      <p class="think-q">בבעיית מינימום, מה אפשר ללמוד על האופטימום מפתרון חוקי כלשהו של הפרימל? ומה מפתרון חוקי של הדואל?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>פתרון חוקי של הפרימל נותן <strong>חסם עליון</strong> על האופטימום, כי האופטימום הוא המינימום ולכן לא גדול מערכו (בדוגמה: <span dir="ltr">x = (2,1,3)</span> נותן 30). פתרון חוקי של הדואל נותן <strong>חסם תחתון</strong> (בדוגמה: <span dir="ltr">y = (1,1)</span> נותן 16). כשהשניים נפגשים, זה האופטימום.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       המכפיל של האילוץ הראשון נקרא <span dir="ltr">y<sub>1</sub></span>, והמכפיל של השני <span dir="ltr">y<sub>2</sub></span>. הרעיון מהבלוק הקודם, כשכותבים אותו כתוכנית ליניארית בעצמו, נראה כך:
     </p>
@@ -259,8 +269,46 @@ subject to:                             subject to:
     <p class="source-tag">מקור: <span dir="ltr">lp-approximation.pdf</span>, עמ׳ 12</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>9. תרגול מודרך: איזה מכפילים נתנו את החסם 10?</h2>
+    <div class="hints">
+      <p class="hints-q">בניסיון הראשון בבלוק 3 התקבל <span dir="ltr">x* ≥ 10</span> מהשוואת המקדמים לאילוץ הראשון בלבד. לאיזה פתרון של הדואל זה מתאים, והאם הוא חוקי?</p>
+      <div class="hint">בניסיון הראשון השתמשו רק באילוץ הראשון. איזה מכפיל קיבל כל אילוץ: <span dir="ltr">y<sub>1</sub></span> ו-<span dir="ltr">y<sub>2</sub></span>?</div>
+      <div class="hint">המכפילים הם <span dir="ltr">y = (1, 0)</span>. הציבו אותם בשלושת האילוצים של הדואל: <span dir="ltr">y<sub>1</sub> + 5y<sub>2</sub> ≤ 7</span>, <span dir="ltr">−y<sub>1</sub> + 2y<sub>2</sub> ≤ 1</span>, <span dir="ltr">3y<sub>1</sub> − y<sub>2</sub> ≤ 5</span>.</div>
+      <div class="hint">ואם הוא חוקי, מה ערך המטרה <span dir="ltr">10y<sub>1</sub> + 6y<sub>2</sub></span>?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>אילוצי הדואל:</strong> <span dir="ltr">1 + 0 = 1 ≤ 7</span>, <span dir="ltr">−1 + 0 = −1 ≤ 1</span>, <span dir="ltr">3 − 0 = 3 ≤ 5</span>. כולם מתקיימים, ולכן <span dir="ltr">y = (1, 0)</span> חוקי.</div>
+          <div class="reveal-step"><strong>ערך המטרה:</strong> <span dir="ltr">10·1 + 6·0 = 10</span>. זה בדיוק החסם התחתון מהניסיון הראשון.</div>
+          <div class="reveal-step"><strong>והחסם הטוב יותר:</strong> <span dir="ltr">y = (1, 1)</span> נתן 16, ו-<span dir="ltr">y = (2, 1)</span> נתן 26, שהוא האופטימום.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lp-approximation.pdf</span>, עמ׳ 2–9. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>9. בדקו את עצמכם</h2>
+    <h2>10. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>פרימל: סוג התוכנית</td><td class="hide">מינימום, אילוצים מהצורה <span dir="ltr">A·x ≥ b</span> ו-<span dir="ltr">x ≥ 0</span></td></tr>
+        <tr><td>דואל: סוג התוכנית</td><td class="hide">מקסימום, אילוצים מהצורה <span dir="ltr">≤</span>, ו-<span dir="ltr">y ≥ 0</span></td></tr>
+        <tr><td>כמה משתנים יש לדואל</td><td class="hide">אחד לכל אילוץ של הפרימל</td></tr>
+        <tr><td>פתרון חוקי של הדואל נותן</td><td class="hide">חסם תחתון על האופטימום של הפרימל</td></tr>
+        <tr><td>פתרון חוקי של הפרימל נותן</td><td class="hide">חסם עליון על האופטימום של הדואל</td></tr>
+        <tr><td>הדואל של הדואל</td><td class="hide">הפרימל עצמו</td></tr>
+        <tr><td>ערך הפתרון <span dir="ltr">x = (2,1,3)</span> בדוגמה</td><td class="hide">30, חסם עליון</td></tr>
+        <tr><td>הערך שבו החסמים נפגשים בדוגמה</td><td class="hide">26</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lp-approximation.pdf</span>, עמ׳ 1–9</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">התוכנית: <span dir="ltr">minimize 3x1 + 2x2</span> בתנאי <span dir="ltr">x1 + x2 ≥ 4</span>, <span dir="ltr">2x1 + 3x2 ≥ 6</span>, <span dir="ltr">x1, x2 ≥ 0</span>. איזה מהמכפילים הבאים לאילוצים נותן חסם תחתון <strong>תקף</strong>?</p>

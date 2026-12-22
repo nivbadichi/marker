@@ -749,6 +749,86 @@
     $all('.source-tag').forEach(function (s) { wrapInner(s); if (!$('.ic', s)) s.insertAdjacentHTML('afterbegin', icon('file')); });
   }
 
+  /* think first: <aside class="think"><p class="think-q">…</p><div class="reveal">…</div></aside> — a question to try before the explanation */
+  function initThink() {
+    $all('.think').forEach(function (t) {
+      if ($('.callout-label', t)) return;
+      t.insertBefore(el('p', 'callout-label', icon('note') + 'חשבו קודם'), t.firstChild);
+    });
+  }
+
+  /* hint ladder: <div class="hints"><p class="hints-q">…</p><div class="hint">…</div> … </div> — one hint at a time, never the answer */
+  function initHints() {
+    $all('.hints').forEach(function (box) {
+      if (box.__hints) return;
+      box.__hints = true;
+      var hs = $all('.hint', box), n = hs.length, shown = 0;
+      if (!n) return;
+      hs.forEach(function (h, i) {
+        h.hidden = true;
+        h.insertBefore(el('b', 'hint-n', 'רמז ' + (i + 1) + ': '), h.firstChild);
+      });
+      var btn = el('button', 'btn ghost hint-btn', icon('bulb') + '<span></span>');
+      btn.type = 'button';
+      var lab = $('span', btn);
+      function paint() {
+        lab.textContent = shown >= n ? 'אלו כל הרמזים' : (shown ? 'רמז נוסף' : 'צריכים רמז?') + ' (' + (shown + 1) + ' מתוך ' + n + ')';
+        btn.disabled = shown >= n;
+      }
+      btn.addEventListener('click', function () {
+        if (shown >= n) return;
+        hs[shown].hidden = false;
+        shown++;
+        paint();
+        if (shown < n) btn.focus({ preventScroll: true });
+      });
+      var last = hs[n - 1];
+      last.parentNode.insertBefore(btn, last.nextSibling);
+      paint();
+    });
+  }
+
+  /* summary table with hidden cells: <table class="cloze"> … <td class="hide">answer</td> — tap a cell to show it */
+  function initCloze() {
+    $all('table.cloze').forEach(function (t) {
+      if (t.__cloze) return;
+      t.__cloze = true;
+      var cells = $all('td.hide', t);
+      if (!cells.length) return;
+      cells.forEach(function (td) {
+        var b = el('button', 'cz', '<span class="cz-q" aria-hidden="true">?</span><span class="cz-a"></span>');
+        b.type = 'button';
+        b.setAttribute('aria-expanded', 'false');
+        b.setAttribute('aria-label', 'תא מוסתר. לחצו כדי לחשוף');
+        $('.cz-a', b).innerHTML = td.innerHTML;
+        td.innerHTML = '';
+        td.appendChild(b);
+        b.addEventListener('click', function () { flip(b); });
+      });
+      function flip(b, on) {
+        var open = on === undefined ? !b.classList.contains('on') : on;
+        b.classList.toggle('on', open);
+        b.setAttribute('aria-expanded', open ? 'true' : 'false');
+        b.setAttribute('aria-label', open ? 'תא שנחשף. לחצו כדי להסתיר' : 'תא מוסתר. לחצו כדי לחשוף');
+        paint();
+      }
+      var bar = el('div', 'cz-bar', '<span class="cz-count"></span><button type="button" class="btn ghost cz-all"></button>');
+      var cnt = $('.cz-count', bar), all = $('.cz-all', bar);
+      var wrap = t.closest('.table-wrap') || t;
+      wrap.parentNode.insertBefore(bar, wrap);
+      function paint() {
+        var bs = $all('.cz', t), on = bs.filter(function (b) { return b.classList.contains('on'); }).length;
+        cnt.textContent = 'תאים מוסתרים: ' + (bs.length - on) + ' מתוך ' + bs.length + '. נסו להשלים בראש ואז לחצו לבדיקה.';
+        all.textContent = on === bs.length ? 'להסתיר הכול' : 'לחשוף הכול';
+      }
+      all.addEventListener('click', function () {
+        var bs = $all('.cz', t), every = bs.every(function (b) { return b.classList.contains('on'); });
+        bs.forEach(function (b) { flip(b, !every); });
+      });
+      paint();
+    });
+  }
+
   function initReveals() {
     $all('.reveal').forEach(function (box) {
       var btn = $('.reveal-btn', box), bodyEl = $('.reveal-body', box);
@@ -1562,6 +1642,9 @@
     if (PAGE === 'resources') buildResources();
     initTables();
     initCallouts();
+    initThink();
+    initHints();
+    initCloze();
     initReveals();
     initQuizzes();
     initExams();

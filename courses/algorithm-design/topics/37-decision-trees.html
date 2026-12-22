@@ -145,6 +145,16 @@
 
   <section class="lesson-block">
     <h2>5. תכנון צומת בעץ</h2>
+    <aside class="think">
+      <p class="think-q">יש כמה מבחנים אפשריים לפיצול צומת. איך מחליטים איזה מהם לבחור, ולמה מחשבים ממוצע <strong>משוקלל</strong> של אי-הטוהר של שני הילדים ולא ממוצע רגיל?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>בוחרים את המבחן שבו הממוצע המשוקלל של אי-הטוהר של הילדים הוא הנמוך ביותר. המשקל של כל ילד יחסי למספר הדוגמאות בתת-העץ שלו, ולכן ילד עם מעט דוגמאות משפיע פחות על הציון מילד עם הרבה.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       המטרה: ליצור ילדים שהממוצע המשוקלל של אי-הטוהר שלהם קטן ככל האפשר. המשקל של כל ילד יחסי למספר הדוגמאות בתת-העץ שלו.
     </p>
@@ -238,8 +248,47 @@
     <p class="source-tag">מקור: <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 27–28</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: צומת מעורב</h2>
+    <div class="hints">
+      <p class="hints-q">צומת מכיל 6 מדינות: 3 מהן משחקות כדורגל ו-3 קריקט. חשבו את שלושת מדדי אי-הטוהר, והשוו לילד השמאלי של השורש מבלוק 4 (5 כדורגל ו-1 קריקט).</p>
+      <div class="hint">חלקי המחלקות הם <span dir="ltr">p = 1/2</span> ו-<span dir="ltr">1/2</span>. דיוק: <span dir="ltr">1 − max{p<sub>i</sub>}</span>.</div>
+      <div class="hint">ג׳יני: <span dir="ltr">1 − Σ p<sub>i</sub><sup>2</sup></span>.</div>
+      <div class="hint">אנטרופיה: <span dir="ltr">Σ p<sub>i</sub> log<sub>2</sub>(1/p<sub>i</sub>)</span>, כאשר <span dir="ltr">log<sub>2</sub> 2 = 1</span>.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>דיוק:</strong> <span dir="ltr">1 − 1/2 = 0.5</span>.</div>
+          <div class="reveal-step"><strong>ג׳יני:</strong> <span dir="ltr">1 − 1/4 − 1/4 = 0.5</span>.</div>
+          <div class="reveal-step"><strong>אנטרופיה:</strong> <span dir="ltr">(1/2)·1 + (1/2)·1 = 1</span>.</div>
+          <div class="reveal-step"><strong>ההשוואה:</strong> בילד השמאלי של השורש (5 כדורגל ו-1 קריקט) המדדים היו 0.167, 0.278 ו-0.650. כאן הצומת מעורב יותר, ולכן כל שלושת המדדים גבוהים יותר. צומת טהור נותן 0.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 18–21. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>צומת טהור</td><td class="hide">כל הדוגמאות בו באותה מחלקה, והוא הופך לעלה</td></tr>
+        <tr><td>דיוק (Accuracy)</td><td class="hide"><span dir="ltr">1 − max{p<sub>1</sub>, …, p<sub>n</sub>}</span></td></tr>
+        <tr><td>מדד ג׳יני</td><td class="hide"><span dir="ltr">1 − Σ p<sub>i</sub><sup>2</sup></span></td></tr>
+        <tr><td>אנטרופיה</td><td class="hide"><span dir="ltr">Σ p<sub>i</sub> log<sub>2</sub>(1/p<sub>i</sub>)</span></td></tr>
+        <tr><td>איך בוחרים מבחן</td><td class="hide">זה שממזער את הממוצע המשוקלל של אי-הטוהר של הילדים</td></tr>
+        <tr><td>המבחן בשורש בדוגמת המדינות</td><td class="hide">היבשת היא <span dir="ltr">SA</span> או <span dir="ltr">Eur</span></td></tr>
+        <tr><td>החתך הטוב ביותר לאוכלוסייה בילד השמאלי</td><td class="hide">בין 59 ל-65</td></tr>
+        <tr><td>הבעיה שהשקף מציין בעץ שמתאים את עצמו ל-12 הדוגמאות</td><td class="hide">התאמת יתר (overfitting)</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 14–28</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">לצומת מגיעות 8 דוגמאות: 6 ממחלקה א׳ ו-2 ממחלקה ב׳. מה מדד ג׳יני בו?</p>

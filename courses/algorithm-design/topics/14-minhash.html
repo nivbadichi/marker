@@ -94,6 +94,16 @@
 
   <section class="lesson-block">
     <h2>4. המשפט: ההסתברות לערך זהה שווה לדמיון ז׳קאר</h2>
+    <aside class="think">
+      <p class="think-q">בוחרים סדר אקראי של השורות, ולכל עמודה עוצרים ב-1 הראשון. שורה ששתי העמודות שלה 0 לא משנה כלום. מתי שתי העמודות יקבלו אותו ערך minhash?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>כשהשורה הראשונה, בסדר האקראי, שיש בה 1 לפחות באחת משתי העמודות, היא שורה שיש בה 1 ב<strong>שתיהן</strong> (סוג <span dir="ltr">X</span>). אם היא מסוג <span dir="ltr">Y</span> (1 באחת בלבד), עמודה אחת עוצרת שם והשנייה ממשיכה, והערכים שונים. זה הלב של ההוכחה שבבלוק 4.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>זה הלב של הפרק. המשפט בשקף:</p>
     <aside class="callout callout-key">
       <p>ההסתברות שפונקציית <span dir="ltr">minhash</span> של תמורה אקראית של השורות נותנת את אותו ערך לשתי קבוצות שווה לדמיון ז׳קאר שלהן: <span dir="ltr">Pr[h(S<sub>1</sub>) = h(S<sub>2</sub>)] = SIM(S<sub>1</sub>, S<sub>2</sub>)</span>.</p>
@@ -231,8 +241,46 @@
     <p class="source-tag">מקור: <span dir="ltr">finding-similar-items-1.pdf</span>, עמ׳ 21</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: ההסתברות לערך זהה</h2>
+    <div class="hints">
+      <p class="hints-q">במטריצה של בלוק 2, מה ההסתברות ש-<span dir="ltr">h(S<sub>2</sub>) = h(S<sub>4</sub>)</span> בתמורה אקראית?</p>
+      <div class="hint">סווגו כל שורה לפי שתי העמודות <span dir="ltr">S<sub>2</sub> = {c}</span> ו-<span dir="ltr">S<sub>4</sub> = {a, c, d}</span>: <span dir="ltr">X</span> (1 בשתיהן), <span dir="ltr">Y</span> (1 באחת), או <span dir="ltr">Z</span> (0 בשתיהן).</div>
+      <div class="hint">שורות מסוג <span dir="ltr">Z</span> לא משפיעות. ספרו רק את <span dir="ltr">x</span> (שורות <span dir="ltr">X</span>) ואת <span dir="ltr">y</span> (שורות <span dir="ltr">Y</span>).</div>
+      <div class="hint">לפי המשפט ההסתברות היא <span dir="ltr">x / (x + y)</span>. בדקו שהיא שווה לדמיון ז׳קאר <span dir="ltr">|S<sub>2</sub> ∩ S<sub>4</sub>| / |S<sub>2</sub> ∪ S<sub>4</sub>|</span>.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>סיווג:</strong> שורה <span dir="ltr">a</span>: 0 ו-1, סוג <span dir="ltr">Y</span>. <span dir="ltr">b</span>: 0 ו-0, סוג <span dir="ltr">Z</span>. <span dir="ltr">c</span>: 1 ו-1, סוג <span dir="ltr">X</span>. <span dir="ltr">d</span>: 0 ו-1, סוג <span dir="ltr">Y</span>. <span dir="ltr">e</span>: 0 ו-0, סוג <span dir="ltr">Z</span>.</div>
+          <div class="reveal-step"><strong>ספירה:</strong> <span dir="ltr">x = 1</span> ו-<span dir="ltr">y = 2</span>, ולכן ההסתברות היא <span dir="ltr">1 / (1 + 2) = 1/3</span>.</div>
+          <div class="reveal-step"><strong>בדיקה:</strong> החיתוך <span dir="ltr">{c}</span> בגודל 1, האיחוד <span dir="ltr">{a, c, d}</span> בגודל 3, ודמיון ז׳קאר <span dir="ltr">1/3</span>. ובתמורה <span dir="ltr">beadc</span> השורה הראשונה שאינה מסוג <span dir="ltr">Z</span> היא <span dir="ltr">a</span>, מסוג <span dir="ltr">Y</span>, ולכן שם הערכים שונים: <span dir="ltr">h(S<sub>2</sub>) = c</span> ו-<span dir="ltr">h(S<sub>4</sub>) = a</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">finding-similar-items-1.pdf</span>, עמ׳ 12–16. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>ערך ה-minhash של עמודה</td><td class="hide">השורה הראשונה, בסדר החדש, שיש בה 1</td></tr>
+        <tr><td><span dir="ltr">Pr[h(S<sub>1</sub>) = h(S<sub>2</sub>)]</span></td><td class="hide">דמיון ז׳קאר <span dir="ltr">SIM(S<sub>1</sub>, S<sub>2</sub>)</span></td></tr>
+        <tr><td>דמיון ז׳קאר במונחי שורות <span dir="ltr">X</span> ו-<span dir="ltr">Y</span></td><td class="hide"><span dir="ltr">x / (x + y)</span></td></tr>
+        <tr><td>חתימת minhash של קבוצה</td><td class="hide">הווקטור <span dir="ltr">[h<sub>1</sub>(S), …, h<sub>k</sub>(S)]</span></td></tr>
+        <tr><td>איך מעריכים דמיון מחתימות</td><td class="hide">שבר השורות בחתימה שבהן הערכים שווים</td></tr>
+        <tr><td>מספר התמורות שהשקף מציע</td><td class="hide"><span dir="ltr">k = 100</span></td></tr>
+        <tr><td>גודל חתימה של מסמך לפי השקף</td><td class="hide">כ-400 בתים</td></tr>
+        <tr><td>בדוגמה <span dir="ltr">beadc</span>: <span dir="ltr">h(S<sub>1</sub>)</span></td><td class="hide"><span dir="ltr">a</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">finding-similar-items-1.pdf</span>, עמ׳ 10–21</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">השורות הן <span dir="ltr">a, b, c, d, e</span>, ו-<span dir="ltr">A = {a, c}</span>, <span dir="ltr">B = {b, c, e}</span>. בונים חתימה משתי תמורות: הסדר <span dir="ltr">dcbae</span> והסדר <span dir="ltr">ebcad</span>. מה ההערכה של הדמיון מהחתימות, ומה הדמיון האמיתי?</p>
