@@ -34,6 +34,16 @@
 
   <section class="lesson-block">
     <h2>2. מפתח לכל כיוון ומונה לכל רשומה</h2>
+    <aside class="think">
+      <p class="think-q">המונה של כל רשומה לא נשלח ברשת, ובכל זאת המקבל צריך אותו. מי מחזיק אותו, ומה קורה כשתוקף שולח שוב רשומה ישנה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>כל צד מחזיק מונים משלו, שמתחילים ב-0 ועולים ב-1 בכל רשומה. המונה נכנס לחישוב ה-MAC של הרשומה, ולכן כשהרשומה הישנה מגיעה שוב, המונה אצל המקבל כבר התקדם והתג שלה כבר לא מתאים. כך המונה עוצר שידור חוזר.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       בשקף יש שני צדדים: הדפדפן (<span dir="ltr">b</span>, <span dir="ltr">browser</span>) והשרת (<span dir="ltr">s</span>, <span dir="ltr">server</span>).
       הם שולחים זה לזה רשומות <span dir="ltr">TLS</span>, וכל רשומה מתחילה בכותרת (<span dir="ltr">HDR</span>).
@@ -172,8 +182,47 @@ step 3:  check tag on [ ++ctr_b→s || header || data ]
     <p class="source-tag">מקור: <span dir="ltr">c4-crypto-4.pdf</span>, עמ׳ 52, 54; <span dir="ltr">sample-exam.docx</span>, שאלה 1; <span dir="ltr">question-list.docx</span>, שאלות 1, 31; <span dir="ltr">exam-2024-a.docx</span>, חלק ב׳</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>6. תרגול מודרך: שידור חוזר של הרשומה השנייה</h2>
+    <div class="hints">
+      <p class="hints-q">מושב חדש מתחיל, והדפדפן שולח לשרת שלוש רשומות. תוקף הקליט את הרשומה השנייה, ושולח אותה שוב לשרת אחרי שהשרת כבר קיבל את השלישית. איזה ערך מונה נכנס לתג של הרשומה השנייה כשהדפדפן חישב אותה? איזה ערך השרת מנסה כשהוא בודק את הרשומה החוזרת? ואיזו התראה תחזור?</p>
+      <div class="hint">המונה מתחיל ב-0 ועולה לפני חישוב התג (<span dir="ltr">++ctr</span>). מה הערך ברשומה הראשונה, ומה בשנייה?</div>
+      <div class="hint">גם לשרת יש מונה משלו שעולה ברשומה שהתקבלה. כמה רשומות הוא קיבל עד עכשיו, ומה הערך שהוא מעלה אותו אליו בבדיקת הרשומה החוזרת?</div>
+      <div class="hint">הרשומה החוזרת עצמה לא שונתה, ולכן הריפוד שלה תקין. איזה מבין שלושת שלבי הפענוח כן ייכשל, ואיזו התראה שייכת לו?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>מונה בדפדפן:</strong> הרשומה הראשונה נחתמת עם <span dir="ltr">ctr = 1</span>, השנייה עם <span dir="ltr">ctr = 2</span>. את 2 הדפדפן הכניס לתג של הרשומה השנייה.</div>
+          <div class="reveal-step"><strong>מונה בשרת:</strong> עד עכשיו התקבלו שלוש רשומות, ולכן המונה של השרת הוא 3. בבדיקת הרשומה החוזרת הוא מחשב עם <span dir="ltr">++ctr = 4</span>.</div>
+          <div class="reveal-step"><strong>פענוח:</strong> שלב 1 (פענוח CBC) ושלב 2 (פורמט הריפוד) עוברים, כי הרשומה לא שונתה. שלב 3 נכשל: התג חושב עם 2 והשרת בודק עם 4.</div>
+          <div class="reveal-step"><strong>התראה:</strong> השרת שולח <span dir="ltr">bad_record_mac</span>, כי התג לא תקין.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">c4-crypto-4.pdf</span>, עמ׳ 51–53. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>6. בדקו את עצמכם</h2>
+    <h2>7. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>המפתחות בכל צד</td><td class="hide"><span dir="ltr">k<sub>b→s</sub></span> ו-<span dir="ltr">k<sub>s→b</sub></span>, אחד לכל כיוון</td></tr>
+        <tr><td>כמה מונים בכל צד ובאיזה גודל</td><td class="hide">שניים, של 64 ביט</td></tr>
+        <tr><td>ערך המונה כשהמושב מתחיל</td><td class="hide">0</td></tr>
+        <tr><td>תפקיד המונה</td><td class="hide">הגנה מפני שידור חוזר</td></tr>
+        <tr><td>שלב 1 בהצפנה</td><td class="hide"><span dir="ltr">tag ← S(k<sub>mac</sub>, [++ctr || header || data])</span></td></tr>
+        <tr><td>סדר ארבעת שלבי ההצפנה</td><td class="hide">תג, ריפוד, הצפנת CBC עם IV אקראי חדש, כותרת</td></tr>
+        <tr><td>ההתראה כשהריפוד פגום</td><td class="hide"><span dir="ltr">decryption_failed</span></td></tr>
+        <tr><td>ההתראה כשהתג פגום</td><td class="hide"><span dir="ltr">bad_record_mac</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">c4-crypto-4.pdf</span>, עמ׳ 51–54</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">תוקף לוקח רשומה תקינה שהשרת שלח לדפדפן, ושולח אותה בחזרה אל השרת כאילו הדפדפן שלח אותה. מה ימנע מהשרת לקבל אותה?</p>

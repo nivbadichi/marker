@@ -27,6 +27,16 @@
 
   <section class="lesson-block">
     <h2>2. טבלת השכיחות של חולשות ווב</h2>
+    <aside class="think">
+      <p class="think-q">לפני הטבלה: הכותרת בשקף היא <span dir="ltr">OWASP TOP 10</span>. האם הטבלה שמתחתיה חייבת להיות רשימה של עשר קטגוריות בדיוק?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לא. בטבלה יש 13 שורות של אחוזים שמסתכמות ב-100%, והשקף לא אומר מה המקור שלה ומאיזו שנה. לכן זוכרים אותה כטבלת שכיחות של חולשות, ולא כרשימת ה-<span dir="ltr">Top 10</span>.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>השקף מציג את חלקו של כל סוג חולשה, באחוזים:</p>
     <table>
       <thead><tr><th>אחוז</th><th>החולשה</th></tr></thead>
@@ -72,8 +82,46 @@
     <p class="source-tag">מקור: <span dir="ltr">n4-network-4.pdf</span>, עמ׳ 81</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>4. תרגול מודרך: חישוב מהטבלה</h2>
+    <div class="hints">
+      <p class="hints-q">לפי טבלת השכיחות: (א) כמה אחוזים מכסות יחד שלוש חולשות היחידה, <span dir="ltr">XSS</span>, הזרקת <span dir="ltr">SQL</span> ו-<span dir="ltr">CSRF</span>? (ב) כמה אחוזים נשארים לכל שאר השורות? (ג) בכמה נקודות אחוז <span dir="ltr">XSS</span> גדולה מהזרקת <span dir="ltr">SQL</span>? בדקו את (ב) גם בחיבור ישיר של השורות הנותרות.</p>
+      <div class="hint">סמנו בטבלה את שלוש השורות של היחידה וקראו את האחוז של כל אחת.</div>
+      <div class="hint">סכום כל השורות הוא 100%. מה נשאר אחרי שמוציאים את שלוש השורות?</div>
+      <div class="hint">לבדיקה: חברו ידנית את שאר השורות, כולל שורת ״אחר״, ובדקו שהתוצאה זהה.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>א.</strong> <span dir="ltr">37 + 16 + 4 = 57</span>, כלומר 57%.</div>
+          <div class="reveal-step"><strong>ב.</strong> <span dir="ltr">100 − 57 = 43</span>, כלומר 43%.</div>
+          <div class="reveal-step"><strong>בדיקה:</strong> עשר השורות הנותרות הן <span dir="ltr">5 + 5 + 4 + 4 + 3 + 3 + 2 + 1 + 1 + 15 = 43</span>, זהה לתוצאה.</div>
+          <div class="reveal-step"><strong>ג.</strong> <span dir="ltr">37 − 16 = 21</span> נקודות אחוז.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">n4-network-4.pdf</span>, עמ׳ 80. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>4. בדקו את עצמכם</h2>
+    <h2>5. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>החלק של <span dir="ltr">XSS</span> בטבלה</td><td class="hide">37%</td></tr>
+        <tr><td>החלק של הזרקת <span dir="ltr">SQL</span></td><td class="hide">16%</td></tr>
+        <tr><td>החלק של <span dir="ltr">CSRF</span></td><td class="hide">4%</td></tr>
+        <tr><td>כמה שורות יש בטבלה ולכמה הן מסתכמות</td><td class="hide">13 שורות, 100%</td></tr>
+        <tr><td>החלק של <span dir="ltr">XSS</span> והזרקת <span dir="ltr">SQL</span> יחד</td><td class="hide">53%, יותר ממחצית הטבלה</td></tr>
+        <tr><td>מה הטבלה באמת</td><td class="hide">טבלת שכיחות של חולשות, לא רשימת ה-<span dir="ltr">OWASP Top 10</span></td></tr>
+        <tr><td>איפה מתרגלים חולשות ווב</td><td class="hide"><span dir="ltr">WebGoat</span> ו-<span dir="ltr">WebWolf</span> של <span dir="ltr">OWASP</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">n4-network-4.pdf</span>, עמ׳ 80–81</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מנהל פרויקט של אתר בנק קורא את טבלת השכיחות ואומר: "CSRF היא רק 4%, אז אפשר לוותר על ההגנה מפניה". מה הפגם בטיעון?</p>

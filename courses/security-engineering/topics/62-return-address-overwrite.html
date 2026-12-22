@@ -79,6 +79,16 @@
 
   <section class="lesson-block">
     <h2>4. מקריסה לשליטה: לקפוץ לפונקציה קיימת</h2>
+    <aside class="think">
+      <p class="think-q">תוקף א מקליד קלט ארוך שכולו ספרות, ותוקף ב מקליד קלט ארוך שבו המקום של כתובת החזרה מכיל כתובת של פונקציה קיימת בתוכנית. מה קורה בסוף הפונקציה אצל כל אחד מהם?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>אצל א כתובת החזרה היא זבל של קודי ספרות, המעבד קופץ לכתובת שאין בה קוד, ומערכת ההפעלה הורגת את התוכנית (קריסה). אצל ב המעבד קופץ לפונקציה האמיתית שהתוקף בחר, והיא רצה בלי שאף בדיקה אישרה אותה.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>השקף "איך" (<span dir="ltr">The How</span>) הופך את הקריסה לתקיפה:</p>
     <ul>
       <li>מביאים את המעבד למצב מוזר, על ידי הקלדת יותר מדי תווים.</li>
@@ -193,8 +203,47 @@
     <p class="source-tag">מקור: <span dir="ltr">s1-secure-coding.pdf</span>, עמ׳ 34</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: איזה חלק במסגרת נדרס</h2>
+    <div class="hints">
+      <p class="hints-q">בפונקציה <span dir="ltr">void get()</span> יש חוצץ <span dir="ltr">char name[24]</span>, והוא המשתנה המקומי היחיד. השתמשו בסידור של המסגרת מהפרק הקודם (החוצץ ב-<span dir="ltr">[EBP-24]</span>, ה-EBP הקודם ב-<span dir="ltr">[EBP]</span>, כתובת החזרה ב-<span dir="ltr">[EBP+4]</span>) ובהנחה שהמהדר לא השאיר מקום נוסף ליד החוצץ. קלט נכתב לחוצץ מהכתובת הנמוכה כלפי הגבוהה. (א) כמה בתים מפרידים בין תחילת החוצץ לבין הבית הראשון של כתובת החזרה? (ב) קלט ארוך מסדר את הבתים שלו ממספר 0. לאיזה חלק במסגרת נוחתים בתים מספר 20, 25 ו-30?</p>
+      <div class="hint">החוצץ מתחיל ב-<span dir="ltr">EBP-24</span>. כמה בתים צריך לעבור כדי להגיע ל-<span dir="ltr">EBP</span> עצמו? כמה גדול ה-EBP הקודם?</div>
+      <div class="hint">כתובת החזרה מתחילה ב-<span dir="ltr">EBP+4</span>. המרחק מ-<span dir="ltr">EBP-24</span> אליה הוא ההפרש בין שתי הכתובות.</div>
+      <div class="hint">בתים 0 עד 23 הם החוצץ. איפה מסתיים ה-EBP הקודם, ואיפה מתחילה כתובת החזרה? אחר כך מקמו כל אחד משלושת המספרים.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א) המרחק:</strong> <span dir="ltr">(EBP+4) − (EBP−24) = 28</span> בתים. אלה 24 בתי החוצץ ועוד 4 בתי ה-EBP הקודם.</div>
+          <div class="reveal-step"><strong>הפירוט:</strong> בתים 0 עד 23 הם החוצץ, בתים 24 עד 27 הם ה-EBP הקודם, ובתים 28 עד 31 הם כתובת החזרה (4 בתים).</div>
+          <div class="reveal-step"><strong>(ב):</strong> בית 20 בתוך החוצץ, ולכן אין בו גלישה. בית 25 נוחת ב-EBP הקודם. בית 30 נוחת בכתובת החזרה.</div>
+          <div class="reveal-step"><strong>מה לקחת מכאן:</strong> כדי להגיע לכתובת החזרה צריך ממלא באורך החוצץ ועוד ה-EBP הקודם. בפועל המרחק תלוי בקומפילציה, כמו שהפרק מזהיר, והחישוב כאן הוא במסגרת המפושטת של השקף.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">s1-secure-coding.pdf</span>, עמ׳ 26–31. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה גלישה ארוכה דורסת אחרי החוצץ</td><td class="hide">את ה-BP השמור ואחריו את כתובת החזרה</td></tr>
+        <tr><td>למה התוכנית קורסת</td><td class="hide">המעבד קופץ לכתובת בלי קוד, תקלת דף, ו-<span dir="ltr">segmentation fault</span></td></tr>
+        <tr><td>"מצב מוזר" (<span dir="ltr">weird state</span>)</td><td class="hide">המעבד מריץ קוד שהמתכנת לא התכוון שירוץ</td></tr>
+        <tr><td>"מצב שפוי" (<span dir="ltr">sane state</span>)</td><td class="hide">קוד אמיתי של התוכנית שהריצה לא הייתה אמורה להגיע אליו</td></tr>
+        <tr><td>הפונקציה בדוגמה של ההרצאה שהתוקף קופץ אליה</td><td class="hide"><span dir="ltr">showPasswords</span></td></tr>
+        <tr><td>לאן מצביעה כתובת החזרה בהרצה עצמית</td><td class="hide">לתוך החוצץ, שבו יושב הקוד שהוזרק</td></tr>
+        <tr><td>לאן מצביעה כתובת החזרה בחזרה ל-libc</td><td class="hide">לפונקציה בספרייה הסטנדרטית של C, כמו <span dir="ltr">system()</span></td></tr>
+        <tr><td>שנות תולעת מוריס וחזרה ל-libc בציר הזמן</td><td class="hide"><span dir="ltr">1988</span> ו-<span dir="ltr">1997</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">s1-secure-coding.pdf</span>, עמ׳ 27–35</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">ב-<span dir="ltr">readPIN</span> מקלידים PIN ארוך מאוד של ספרות, והתוכנית קורסת. באיזה רגע זה קורה?</p>

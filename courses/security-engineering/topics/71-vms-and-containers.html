@@ -94,6 +94,16 @@
 
   <section class="lesson-block">
     <h2>4. מכולות ו-Docker</h2>
+    <aside class="think">
+      <p class="think-q">מכונה וירטואלית צריכה מערכת הפעלה משלה. מה יש במכולה במקום זה, ועל מה יושבות כל המכולות שבמחשב אחד?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>במכולה יש רק את האפליקציה ואת הספריות והקבצים הבינאריים שלה, בלי מערכת הפעלה אורחת. כל המכולות יושבות על מערכת ההפעלה המארחת האחת.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       לפי השקף, <span class="term" data-term="docker"><span dir="ltr">Docker</span></span> הוא כלי וירטואליזציה ברמת מערכת ההפעלה,
       שמשתמש ב<span class="term" data-term="container">מכולות</span> (<span dir="ltr">Containers</span>) כדי להקל על יצירה, הפצה והרצה של אפליקציות.
@@ -154,8 +164,46 @@
     <p class="source-tag">מקור: <span dir="ltr">s2-system-2.pdf</span>, עמ׳ 42</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>6. תרגול מודרך: מי רץ מעל מה</h2>
+    <div class="hints">
+      <p class="hints-q">שלוש תצורות, מהחומרה כלפי מעלה. סווגו כל אחת (מכונות וירטואליות מסוג 1, מכונות וירטואליות מסוג 2, או מכולות), וספרו כמה מערכות הפעלה רצות בה כשיש שלוש אפליקציות. (א) חומרה, <span dir="ltr">Hypervisor</span>, שלוש מערכות הפעלה אורחות. (ב) חומרה, מערכת הפעלה מארחת, <span dir="ltr">Docker Engine</span>, שלוש אפליקציות עם הספריות שלהן. (ג) חומרה, מערכת הפעלה מארחת, <span dir="ltr">Hypervisor</span>, שלוש מערכות הפעלה אורחות.</p>
+      <div class="hint">מה יושב ישירות על החומרה? בסוג 1 זה ה-<span dir="ltr">Hypervisor</span>, ובסוג 2 מערכת הפעלה מארחת.</div>
+      <div class="hint">מכולה לא מקבלת מערכת הפעלה אורחת. מה נשאר לספור בה?</div>
+      <div class="hint">בסוג 2 סופרים גם את מערכת ההפעלה המארחת, לא רק את האורחות.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> מכונות וירטואליות מסוג 1 (<span dir="ltr">native, bare metal</span>): 3 מערכות הפעלה, האורחות. אין מערכת הפעלה מארחת.</div>
+          <div class="reveal-step"><strong>(ב)</strong> מכולות: מערכת הפעלה אחת, המארחת. אין מערכות הפעלה אורחות.</div>
+          <div class="reveal-step"><strong>(ג)</strong> מכונות וירטואליות מסוג 2 (<span dir="ltr">hosted</span>): 4 מערכות הפעלה, אחת מארחת ועוד שלוש אורחות.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">s2-system-2.pdf</span>, עמ׳ 37–40. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>6. בדקו את עצמכם</h2>
+    <h2>7. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מכונה וירטואלית: מה עובר וירטואליזציה</td><td class="hide">החומרה</td></tr>
+        <tr><td>מכולה: איפה הבידוד</td><td class="hide">ברמת מערכת ההפעלה, שכל המכולות חולקות</td></tr>
+        <tr><td><span dir="ltr">Hypervisor</span> סוג 1</td><td class="hide"><span dir="ltr">native (bare metal)</span>: יושב ישירות על החומרה</td></tr>
+        <tr><td><span dir="ltr">Hypervisor</span> סוג 2</td><td class="hide"><span dir="ltr">hosted</span>: יושב על מערכת הפעלה מארחת</td></tr>
+        <tr><td>מה יש במכולה</td><td class="hide">האפליקציה והספריות שלה, בלי מערכת הפעלה אורחת</td></tr>
+        <tr><td>מה יש בכל מכונה וירטואלית ומחסר במכולה</td><td class="hide">מערכת הפעלה אורחת</td></tr>
+        <tr><td>ממה מגיע הבידוד של מכולה</td><td class="hide">מתכונות של ליבת לינוקס</td></tr>
+        <tr><td>ב-KVM: אל מי פונות האפליקציות שבתוך המכונה</td><td class="hide">אל הליבה של האורח</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">s2-system-2.pdf</span>, עמ׳ 36–42</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">חברה רוצה להריץ על שרת לינוקס אחד גם אפליקציה רגילה וגם אפליקציה שדורשת מערכת הפעלה אחרת לגמרי, עם ליבה משלה. איזו מהגישות של הפרק מאפשרת את זה, ולמה?</p>

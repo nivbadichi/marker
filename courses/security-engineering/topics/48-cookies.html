@@ -66,6 +66,16 @@
 
   <section class="lesson-block">
     <h2>3. סוגי עוגיות</h2>
+    <aside class="think">
+      <p class="think-q">לפני הטבלה: שתי עוגיות, האחת נשלחת רק בחיבור <span dir="ltr">https</span> והשנייה אי אפשר לקרוא מסקריפט בדף. איזו מהן מגינה על העוגייה בדרך אל השרת, ואיזו מגינה עליה מקוד שרץ בדף?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>העוגייה שנשלחת רק ב-<span dir="ltr">https</span> (הדגל <span dir="ltr">Secure</span>) מגינה בדרך, כי היא תמיד מוצפנת בדרך מהלקוח לשרת. העוגייה שסקריפט לא יכול לקרוא (הדגל <span dir="ltr">HttpOnly</span>) מגינה מקוד שרץ בדף, כמו <span dir="ltr">JavaScript</span>.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>המצגת מונה את הסוגים הבאים:</p>
     <table>
       <thead><tr><th>הסוג</th><th>איפה ולכמה זמן</th><th>מה עוד כתוב בשקף</th></tr></thead>
@@ -211,8 +221,48 @@ Set-Cookie: reg_fb_gate=AzATY; max-age=300; Path=/; Domain=.foo.com; HttpOnly</c
     <p class="source-tag">מקור: <span dir="ltr">n4-network-4.pdf</span>, עמ׳ 40–41</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>6. תרגול מודרך: קוראים כותרת Set-Cookie</h2>
+    <div class="hints">
+      <p class="hints-q">השרת שולח את הכותרת:<pre><code>Set-Cookie: sid=Ab12; Domain=.shop.com; Path=/cart;
+            max-age=600; Secure; HttpOnly</code></pre>עונים על חמש שאלות:<br>א. האם העוגייה נשלחת בבקשה ל-<span dir="ltr">https://pay.shop.com/cart</span>?<br>ב. ובבקשה ל-<span dir="ltr">https://pay.shop.com/help</span>?<br>ג. ובבקשה ל-<span dir="ltr">http://pay.shop.com/cart</span>, בלי הצפנה?<br>ד. האם <span dir="ltr">alert(document.cookie)</span> בדף של האתר יציג את <span dir="ltr">sid</span>?<br>ה. האם זו עוגיית מושב?</p>
+      <div class="hint">פרקו את הכותרת לשדות: דומיין, נתיב, תוקף ושני דגלים. מה כל אחד מהם מצמצם?</div>
+      <div class="hint">בכל בקשה בדקו בנפרד שלושה דברים: האם הדומיין מתאים, האם הנתיב מתאים, והאם החיבור מוצפן.</div>
+      <div class="hint">לשאלה ה: מה אומר הפרק על עוגייה שלא נקבע לה תאריך תפוגה, ומה יש כאן במקום תאריך?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>א. נשלחת:</strong> הדומיין <span dir="ltr">.shop.com</span> כולל את <span dir="ltr">pay.shop.com</span>, הנתיב <span dir="ltr">/cart</span> מתאים והחיבור הוא <span dir="ltr">https</span>.</div>
+          <div class="reveal-step"><strong>ב. לא נשלחת:</strong> הנתיב <span dir="ltr">/help</span> אינו <span dir="ltr">/cart</span>.</div>
+          <div class="reveal-step"><strong>ג. לא נשלחת:</strong> בגלל <span dir="ltr">Secure</span> היא משמשת רק בחיבור <span dir="ltr">HTTPS</span>.</div>
+          <div class="reveal-step"><strong>ד. לא יציג:</strong> בגלל <span dir="ltr">HttpOnly</span> סקריפטים לא יכולים לגשת לעוגייה.</div>
+          <div class="reveal-step"><strong>ה. לא:</strong> עוגיית מושב היא עוגייה בלי תאריך תפוגה. כאן יש משך חיים, <span dir="ltr">max-age=600</span>, ולכן יש לה תוקף.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">n4-network-4.pdf</span>, עמ׳ 37–39, 48. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>6. בדקו את עצמכם</h2>
+    <h2>7. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>איפה נשמרת עוגיית מושב ועד מתי</td><td class="hide">בזיכרון, עד שהדפדפן נסגר</td></tr>
+        <tr><td>הכותרת שבה השרת קובע עוגייה</td><td class="hide"><span dir="ltr">Set-Cookie</span></td></tr>
+        <tr><td>הצורה שבה נשמר המידע בעוגייה</td><td class="hide">זוגות של <span dir="ltr">name=value</span></td></tr>
+        <tr><td>לאן הדפדפן מחזיר את העוגייה</td><td class="hide">לאותו דומיין ואותו נתיב</td></tr>
+        <tr><td>מה עושה הדגל <span dir="ltr">Secure</span></td><td class="hide">העוגייה תשמש רק בחיבור <span dir="ltr">HTTPS</span></td></tr>
+        <tr><td>מה עושה הדגל <span dir="ltr">HttpOnly</span></td><td class="hide">סקריפטים לא יכולים לגשת לעוגייה</td></tr>
+        <tr><td>עוגייה בלי תאריך תפוגה</td><td class="hide">עוגיית מושב, תקפה עד שהדפדפן נסגר</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">n4-network-4.pdf</span>, עמ׳ 32, 37–39, 48</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">בנק חושש משני דברים: (1) מאזין ברשת של בית קפה שיתפוס את עוגיית המושב אם היא תישלח בחיבור לא מוצפן; (2) סקריפט זדוני בדף שיקרא את העוגייה. איזה דגל עונה על איזה חשש?</p>

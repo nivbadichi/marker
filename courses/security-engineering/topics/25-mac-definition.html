@@ -43,6 +43,16 @@
 
   <section class="lesson-block">
     <h2>2. שלוש שיטות לחשב תג</h2>
+    <aside class="think">
+      <p class="think-q">אליס שולחת לבוב את <span dir="ltr">M</span> ואת <span dir="ltr">T = H(M)</span>, כששניהם עוברים באותו ערוץ שאיב שולטת בו. איב משנה את <span dir="ltr">M</span> ל-<span dir="ltr">M′</span>. מה היא עושה כדי שבוב יקבל את <span dir="ltr">M′</span> כהודעה תקינה? ומה צריך להוסיף לחישוב התג כדי לסגור את זה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>היא מחשבת בעצמה <span dir="ltr">T′ = H(M′)</span> ושולחת לבוב את <span dir="ltr">(M′, T′)</span>. בגיבוב אין מפתח, ולכן כל אחד, כולל איב, יכול לחשב את התג. כדי לעצור אותה צריך להכניס לחישוב התג מפתח סודי שמחזיקים רק אליס ובוב, וזה בדיוק מה ש-MAC עושה.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       לפי השקף, שיטות קריפטוגרפיות לאימות הודעה מחשבות <strong>תג</strong> <span dir="ltr">T</span> קצר באורך קבוע מתוך ההודעה <span dir="ltr">M</span>, ובחלק מהמקרים גם מתוך מפתח <span dir="ltr">K</span>.
       ההבדל בין השיטות הוא מי יכול לחשב את התג ומי יכול לבדוק אותו:
@@ -179,8 +189,47 @@ Bob   (has k):   V(k, m, tag) == 'yes' ?</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">c4-crypto-4.pdf</span>, עמ׳ 28</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: האם התוקף ניצח?</h2>
+    <div class="hints">
+      <p class="hints-q">מערכת משתמשת ב-MAC בטוח. התוקף ביקש תגים להודעות <span dir="ltr">m<sub>1</sub>, m<sub>2</sub>, m<sub>3</sub></span> וקיבל <span dir="ltr">t<sub>1</sub>, t<sub>2</sub>, t<sub>3</sub></span>. לכל אחד מארבעת הפלטים הבאים קבעו אם הוא נחשב זיוף קיומי: (א) הזוג <span dir="ltr">(m<sub>2</sub>, t<sub>2</sub>)</span>. (ב) זוג <span dir="ltr">(m<sub>2</sub>, t′)</span> עם <span dir="ltr">t′ ≠ t<sub>2</sub></span>, שהבדיקה <span dir="ltr">V</span> עונה עליו "כן". (ג) זוג <span dir="ltr">(m<sub>4</sub>, t<sub>4</sub>)</span> להודעה חדשה, שהבדיקה <span dir="ltr">V</span> עונה עליו "כן". (ד) זוג <span dir="ltr">(m<sub>4</sub>, t<sub>4</sub>)</span> להודעה חדשה, שהבדיקה <span dir="ltr">V</span> עונה עליו "לא".</p>
+      <div class="hint">בהגדרה הזוג <span dir="ltr">(m, t)</span> צריך להיות חדש, כלומר לא אחד מהזוגות <span dir="ltr">(m<sub>i</sub>, t<sub>i</sub>)</span> שהתוקף כבר קיבל.</div>
+      <div class="hint">התנאי השני: הבדיקה <span dir="ltr">V(k, m, t)</span> צריכה לענות "כן", אחרת אין זיוף.</div>
+      <div class="hint">שימו לב שהדרישה היא על הזוג <span dir="ltr">(m, t)</span> ולא רק על ההודעה <span dir="ltr">m</span>.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> לא. זה זוג ישן, שהתוקף קיבל מהמערכת.</div>
+          <div class="reveal-step"><strong>(ב)</strong> כן. הזוג חדש ותקף, אף שההודעה <span dir="ltr">m<sub>2</sub></span> כבר הופיעה. לכן MAC בטוח מבטיח שגם אחרי שהתוקף ראה <span dir="ltr">(m, t)</span>, הוא לא מסוגל לייצר <span dir="ltr">(m, t′)</span> עם <span dir="ltr">t′ ≠ t</span>.</div>
+          <div class="reveal-step"><strong>(ג)</strong> כן. זה בדיוק מה ש-MAC בטוח צריך למנוע: תג תקף להודעה חדשה.</div>
+          <div class="reveal-step"><strong>(ד)</strong> לא. הזוג חדש, אבל הבדיקה דוחה אותו, ולכן הוא לא מזייף כלום.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">c4-crypto-4.pdf</span>, עמ׳ 25, 27. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>MAC הוא זוג אלגוריתמים</td><td class="hide"><span dir="ltr">(S, V)</span></td></tr>
+        <tr><td>מה <span dir="ltr">S(k, m)</span> מחזיר</td><td class="hide">תג <span dir="ltr">t</span></td></tr>
+        <tr><td>מה <span dir="ltr">V(k, m, t)</span> מחזיר</td><td class="hide">"כן" או "לא"</td></tr>
+        <tr><td>למה <span dir="ltr">CRC</span> לא מספיק</td><td class="hide">התוקף משנה את ההודעה ומחשב את ה-CRC מחדש</td></tr>
+        <tr><td>כוח התוקף בהגדרת הביטחון</td><td class="hide">התקפת הודעה נבחרת: מקבל תגים להודעות שבחר</td></tr>
+        <tr><td>מטרת התוקף</td><td class="hide">זיוף קיומי: זוג חדש <span dir="ltr">(m, t)</span> שעובר את הבדיקה</td></tr>
+        <tr><td>מה עוד MAC בטוח מונע</td><td class="hide">גם תג אחר <span dir="ltr">t′</span> להודעה שכבר יש לה תג</td></tr>
+        <tr><td>ממה נגזר <span dir="ltr">k</span> בדוגמת קבצי המערכת</td><td class="hide">מהסיסמה של המשתמש</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">c4-crypto-4.pdf</span>, עמ׳ 25–28</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">חברת תוכנה רוצה שמיליוני משתמשים יוכלו לבדוק שעדכון שהורידו לא שונה, ושרק החברה תוכל לייצר תג תקף. מפתח מציע <span dir="ltr">MAC</span>, עם המפתח המשותף מוטמע בכל עותק של האפליקציה. מה הבעיה?</p>

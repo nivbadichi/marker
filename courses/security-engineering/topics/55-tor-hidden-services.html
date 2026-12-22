@@ -81,6 +81,16 @@
 
   <section class="lesson-block">
     <h2>4. אליס פונה: שלבים 3 ו-4</h2>
+    <aside class="think">
+      <p class="think-q">בשלב 4 אליס שולחת לבוב הודעה דרך נקודת היכרות. אילו ההודעה הייתה נשלחת בגלוי, מה הייתה נקודת ההיכרות לומדת? ולמה הצפנה במפתח הציבורי של בוב פותרת את זה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>הייתה לומדת איפה נקודת המפגש ומה הסוד החד-פעמי, כי אלה שני הדברים שיש בהודעה. כשההודעה מוצפנת ב-<span dir="ltr">PK</span>, רק בוב, שמחזיק את המפתח הפרטי, יכול לקרוא אותה, והנקודה רק מעבירה אותה הלאה.</p>
+        </div>
+      </div>
+    </aside>
+
     <p><strong>שלב 3:</strong> "<span dir="ltr">Alice hears that XYZ.onion exists, and she requests more info from the database. She also sets up a rendezvous point, though she could have done this before.</span>"</p>
     <p>
       אליס שמעה על <span dir="ltr">XYZ.onion</span>, ומבקשת מה-<span dir="ltr">DB</span> פרטים נוספים. מה שהיא מקבלת מופיע בבועת המחשבה שלה: <span dir="ltr">IP1-3</span> ו-<span dir="ltr">PK</span>.
@@ -191,8 +201,46 @@
     <p class="source-tag">מקור: <span dir="ltr">n3-network-3.pdf</span>, עמ׳ 10, 17; מועד א 2024, שאלה 2</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: לקוח שלישי פונה לאותו שירות</h2>
+    <div class="hints">
+      <p class="hints-q">בוב כבר סיים את שלבים 1 ו-2, ושירות <span dir="ltr">XYZ.onion</span> מפורסם ב-<span dir="ltr">DB</span>. עכשיו צ׳רלי, לקוח חדש, רוצה להגיע לאותו שירות. לפי שקף הסיכום עם החצים <span dir="ltr">A</span>–<span dir="ltr">F</span>: אילו חצים צ׳רלי יוצר בעצמו, איזה חץ נוסף נדרש מבוב כדי שהמפגש עם צ׳רלי יתחבר, ומה כל אחד מהם משתמש בו כדי שנקודת המפגש תזהה את הבקשה של צ׳רלי?</p>
+      <div class="hint">במקרא של השקף, מי נקרא <span dir="ltr">Tor Client</span> ומי <span dir="ltr">HS</span>? החצים <span dir="ltr">A</span> ו-<span dir="ltr">B</span> יוצאים מצד אחד, והחצים <span dir="ltr">C</span>, <span dir="ltr">D</span>, <span dir="ltr">E</span> מהצד השני.</div>
+      <div class="hint">החצים <span dir="ltr">A</span> ו-<span dir="ltr">B</span> הם שלבים 1 ו-2, הכנה של בוב שכבר נעשתה. צ׳רלי צריך מה-<span dir="ltr">DB</span> את נקודות ההיכרות ואת <span dir="ltr">PK</span>, נקודת מפגש משלו, ודרך להעביר הודעה לבוב. איזה חץ עושה כל אחד מאלה?</div>
+      <div class="hint">נקודת המפגש צריכה לדעת איזה מעגל של בוב שייך לאיזו בקשה. מה בתוך ההודעה של צ׳רלי משמש לזה, ובאיזה חץ בוב מציג אותו?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>החצים של צ׳רלי:</strong> <span dir="ltr">C</span> אל ה-<span dir="ltr">DB</span> לקבל את נקודות ההיכרות ואת <span dir="ltr">PK</span>; <span dir="ltr">E</span> אל נקודת מפגש משלו (<span dir="ltr">RP</span>); <span dir="ltr">D</span> אל אחת מנקודות ההיכרות, עם ההודעה שמוצפנת ב-<span dir="ltr">PK</span> ונושאת את <span dir="ltr">RP</span> ואת הסוד החד-פעמי (<span dir="ltr">cookie</span>).</div>
+          <div class="reveal-step"><strong>החץ של בוב:</strong> <span dir="ltr">F</span>. בוב פותח את ההודעה במפתח הפרטי שלו, בונה מעגל אל ה-<span dir="ltr">RP</span> של צ׳רלי ומציג שם את הסוד.</div>
+          <div class="reveal-step"><strong>הזיהוי:</strong> הסוד החד-פעמי הוא מה שמחבר את המעגל של בוב לבקשה של צ׳רלי. אליס וצ׳רלי בוחרים כל אחד סוד ונקודת מפגש משלו, ולכן שני המפגשים לא מתערבבים. החצים <span dir="ltr">A</span> ו-<span dir="ltr">B</span> לא חוזרים: הם ההכנה של בוב, ולא של הבקשה.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">n3-network-3.pdf</span>, עמ׳ 11–15. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>איך נראית הכתובת של שירות נסתר</td><td class="hide">שם שנגמר ב-<span dir="ltr">.onion</span></td></tr>
+        <tr><td>מה בוב מפרסם ב-<span dir="ltr">DB</span></td><td class="hide">נקודות היכרות (<span dir="ltr">IP1-3</span>) ומפתח ציבורי (<span dir="ltr">PK</span>)</td></tr>
+        <tr><td>מה לא מתפרסם</td><td class="hide">הכתובת של בוב</td></tr>
+        <tr><td>מה כתוב בהודעה של אליס בשלב 4</td><td class="hide">נקודת המפגש (<span dir="ltr">RP</span>) וסוד חד-פעמי (<span dir="ltr">cookie</span>)</td></tr>
+        <tr><td>במה ההודעה הזו מוצפנת</td><td class="hide"><span dir="ltr">PK</span>, המפתח הציבורי של בוב</td></tr>
+        <tr><td>מי מעביר את ההודעה לבוב</td><td class="hide">נקודת היכרות, דרך המעגל שבוב בנה בשלב 1</td></tr>
+        <tr><td>איפה אליס ובוב נפגשים</td><td class="hide">בנקודת המפגש, כל אחד דרך מעגל Tor משלו</td></tr>
+        <tr><td>מה מוכיח לנקודת המפגש שהמעגל של בוב שייך לבקשה</td><td class="hide">הסוד החד-פעמי (<span dir="ltr">cookie</span>)</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">n3-network-3.pdf</span>, עמ׳ 11–16</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">בוב רוצה לחסוך זמן, ומתחבר לנקודות ההיכרות שלו <strong>ישירות</strong>, בלי לבנות אליהן מעגלי Tor. מה משתנה?</p>

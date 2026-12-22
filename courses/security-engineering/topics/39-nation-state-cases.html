@@ -183,6 +183,16 @@
 
   <section class="lesson-block">
     <h2>6. פייסבוק 2021: איך חברה נעלמת מהאינטרנט</h2>
+    <aside class="think">
+      <p class="think-q">פייסבוק הפסיקה להכריז ב-<span dir="ltr">BGP</span> על הנתיבים לרשת שלה, והשרתים שלה נשארו מחוברים בכבלים. מה לדעתכם קרה למי שניסה להגיע אליהם?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>הם נעלמו מבחינת שאר העולם. נתבים בעולם "שכחו" איך מגיעים לכתובות של פייסבוק, וביניהן גם הכתובות של שרתי ה-<span dir="ltr">DNS</span> שלה, ולכן אף אחד לא הצליח לתרגם את השם לכתובת. ההסבר המלא בבלוק.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       המקרה האחרון הוא לא התקפה. ב-4 באוקטובר 2021 פייסבוק התנתקה בעצמה מהאינטרנט. השקף הראשון מציג שני צילומי מסך מהכלי
       <span dir="ltr">BGPlay</span>, שמצייר את הנתיבים שנתבים ברחבי העולם מכירים אל הרשת של פייסבוק (מסומנת <span dir="ltr">&lt;facebook&gt;</span>):
@@ -230,8 +240,47 @@
     <p class="source-tag">מקור: <span dir="ltr">n1-network.pdf</span>, עמ׳ 3, 57–65</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: מה אחרי החסימה</h2>
+    <div class="hints">
+      <p class="hints-q">ספק אינטרנט מפסיק לענות על שאלות <span dir="ltr">DNS</span> לגבי אתר מסוים. אזרחים עוברים לשרת <span dir="ltr">DNS</span> חלופי, שהכתובת שלו ידועה. הספק רוצה לחסום גם את זה. מה הוא עושה, ולמה הוא לא פשוט זורק את כל התעבורה אל הכתובת הזו?</p>
+      <div class="hint">מה עזר לאזרחים בטורקיה אחרי שהספקים הפסיקו לענות על <span dir="ltr">DNS</span>? ומה זה אומר על חסימה בשרתי ה-<span dir="ltr">DNS</span> של הספק?</div>
+      <div class="hint">כדי לחסום גם את הכתובת החלופית צריך להשפיע על הדרך שבה חבילות אליה מנותבות. איזה פרוטוקול קובע את הנתיב לכתובת?</div>
+      <div class="hint">חשבו מה קורה לשאר המשתמשים של השרת החלופי (לא האזרחים של המדינה) אם התעבורה אליו פשוט נזרקת.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>החסימה הראשונה:</strong> הספק לא עונה על שאלות <span dir="ltr">DNS</span>. קל לעקוף אותה על ידי מעבר לשרת <span dir="ltr">DNS</span> חלופי.</div>
+          <div class="reveal-step"><strong>הצעד הבא:</strong> הספק משנה את הניתוב ב-<span dir="ltr">BGP</span> כך שהתעבורה אל הכתובת של השרת החלופי מגיעה לכתובת אחרת שלו. השקף קורא לזה <span dir="ltr">BGP Hijacking</span>.</div>
+          <div class="reveal-step"><strong>למה לא לזרוק:</strong> זריקה (<span dir="ltr">Null routing</span>) הייתה שוברת את החיבור לכל המשתמשים של הכתובת הזו. הסטה לכתובת אחרת של הספק לא שוברת.</div>
+          <div class="reveal-step"><strong>איך רואים את זה:</strong> בפלט של הנתב יש נתיב אל כתובת השרת החלופי שמוביל לכתובת של הספק, בלי נתיב <span dir="ltr">AS</span>, ובמקום זה היינו מצפים לראות את הרשת מוכרזת בידי הבעלים שלה.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">n1-network.pdf</span>, עמ׳ 59–60. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>טוניסיה: מה הספק הזריק לדף הכניסה</td><td class="hide"><span dir="ltr">JavaScript</span>, בדף שהגיע ב-<span dir="ltr">HTTP</span></td></tr>
+        <tr><td>טורקיה, שלב ראשון</td><td class="hide">חסימת <span dir="ltr">DNS</span> אצל הספקים</td></tr>
+        <tr><td>טורקיה, שלב שני</td><td class="hide"><span dir="ltr">BGP Hijacking</span>: הסטת <span dir="ltr">8.8.8.8</span> אל <span dir="ltr">212.156.253.130</span></td></tr>
+        <tr><td>למה לא <span dir="ltr">Null routing</span></td><td class="hide">היה שובר את החיבור לכל המשתמשים של <span dir="ltr">8.8.8.8</span></td></tr>
+        <tr><td>קזחסטן 2019: מה חויבו להתקין</td><td class="hide">עוגן אמון (תעודת שורש של <span dir="ltr">Qaznet Trust Network</span>)</td></tr>
+        <tr><td>בלארוס 2020: מה הגיע אחרי הכיבוי</td><td class="hide"><span dir="ltr">Deep Packet Inspection</span>, שנקנה מ-<span dir="ltr">Sandvine</span> ב-2018</td></tr>
+        <tr><td>תאריך הבחירות בבלארוס</td><td class="hide">9 באוגוסט 2020</td></tr>
+        <tr><td>פייסבוק 2021: מה הופסק</td><td class="hide">הכרזת הנתיבים ב-<span dir="ltr">BGP</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">n1-network.pdf</span>, עמ׳ 57–65</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">בלוגר במדינה עם ספק לאומי, כמו בטוניסיה, מקפיד שכל הגלישה שלו לרשת החברתית תהיה ב-<span dir="ltr">HTTPS</span>, כולל הדף שבו הוא מקליד את הסיסמה. הוא לא התקין שום תעודת שורש נוספת. האם הספק יכול לגנוב את הסיסמה בשיטה של טוניסיה?</p>

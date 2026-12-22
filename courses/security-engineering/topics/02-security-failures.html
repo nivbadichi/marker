@@ -139,6 +139,16 @@
 
   <section class="lesson-block">
     <h2>6. דוגמאות 8–10: בדיקה אחת שחסרה</h2>
+    <aside class="think">
+      <p class="think-q">אתר של בנק בודק שם משתמש וסיסמה בדף הכניסה, ואז מעביר לדף פרטי החשבון. בכתובת של הדף יש מספר שקשור למספר החשבון. מה עוד צריך השרת לבדוק, ומה קורה אם הוא לא בודק?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>השרת צריך לבדוק שהמשתמש מחובר דווקא לחשבון הזה. בלי הבדיקה, מי שמחליף את המספר בכתובת מקבל את פרטי החשבון של אנשים אחרים. זה מה שקרה ב-Citigroup, בדוגמה 10.</p>
+        </div>
+      </div>
+    </aside>
+
     <h3>דוגמה 8: עקיפת חומת אש</h3>
     <ul>
       <li>תוקפים יכולים להתחבר לרשת אלחוטית לא מאובטחת שנמצאת מאחורי חומת האש.</li>
@@ -175,8 +185,46 @@
     <p class="source-tag">מקור: <span dir="ltr">intro.pdf</span>, עמ׳ 23–25</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: כמה זמן לוקח לבדוק את כל המפתחות</h2>
+    <div class="hints">
+      <p class="hints-q">בדוגמה 5 נאמר שאפשר להשיג כל מפתח <span dir="ltr">DES</span> של 56 ביט ביום אחד. אם המפתח היה באורך 64 ביט, ובהנחה שכוח החישוב של התוקף זהה, כמה פעמים יותר מפתחות היו, וכמה ימים היה לוקח להשיג כל מפתח?</p>
+      <div class="hint">בשקף מפתח של 56 ביט נותן <span dir="ltr">2<sup>56</sup></span> מפתחות. כמה מפתחות יש למפתח של 64 ביט?</div>
+      <div class="hint">ההפרש בין 64 ל-56 הוא 8 ביטים. כל ביט נוסף מכפיל את מספר המפתחות פי כמה?</div>
+      <div class="hint">הקצב של התוקף קבוע, ולכן הזמן גדל באותו יחס כמו מספר המפתחות. מתחילים מיום אחד.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>שלב 1:</strong> יש <span dir="ltr">2<sup>64</sup></span> מפתחות לעומת <span dir="ltr">2<sup>56</sup></span>. היחס הוא <span dir="ltr">2<sup>64</sup> / 2<sup>56</sup> = 2<sup>8</sup> = 256</span>.</div>
+          <div class="reveal-step"><strong>שלב 2:</strong> מפתח של 56 ביט לוקח יום אחד, ולכן מפתח של 64 ביט לוקח 256 ימים באותו קצב.</div>
+          <div class="reveal-step"><strong>הלקח:</strong> החישוב נכון רק כל עוד כוח החישוב של התוקף לא משתנה. זו בדיוק ההנחה שמתיישנת בדוגמה 5: מודל האיום כולל את כוח החישוב, והוא גדל עם הזמן.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">intro.pdf</span>, עמ׳ 19. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>המדיניות בפועל בדוגמה 1 (שרה פיילין)</td><td class="hide">אפשר להיכנס או עם הסיסמה או עם שאלות האבטחה</td></tr>
+        <tr><td>מה אפל דורשת לאיפוס סיסמה</td><td class="hide">כתובת לחיוב ו-4 הספרות האחרונות של כרטיס אשראי</td></tr>
+        <tr><td>מה אמזון מציגה מכרטיס האשראי</td><td class="hide">רק את 4 הספרות האחרונות</td></tr>
+        <tr><td>אורך מפתח <span dir="ltr">DES</span> ב-<span dir="ltr">Kerberos</span> של <span dir="ltr">MIT</span></td><td class="hide">56 ביט, כלומר <span dir="ltr">2<sup>56</sup></span> מפתחות</td></tr>
+        <tr><td>מה המערכת שכחה לעשות בדוגמה 7 (אנדרואיד)</td><td class="hide">לתת זרע (<span dir="ltr">seed</span>) ל-<span dir="ltr">PRNG</span></td></tr>
+        <tr><td>כמה רשויות תעודות נפרצו ב-2011</td><td class="hide">שתיים</td></tr>
+        <tr><td>מה יכול תוקף לעשות אם רשות תעודות נפרצת</td><td class="hide">ליירט חיבורי <span dir="ltr">SSL</span> עם תעודה "מזויפת" לכל שם שרת</td></tr>
+        <tr><td>מה חסר בשרת של <span dir="ltr">Citigroup</span></td><td class="hide">בדיקה שהמשתמש מחובר דווקא לחשבון הזה</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">intro.pdf</span>, עמ׳ 15–16, 19–20, 22, 25</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">בנק מחייב סיסמה של 20 תווים. מי ששכח אותה מתקשר למוקד, אומר שם ותאריך לידה, והנציג משנה את מספר הטלפון שאליו נשלח קוד האיפוס. מה קובע בפועל כמה החשבון מוגן?</p>

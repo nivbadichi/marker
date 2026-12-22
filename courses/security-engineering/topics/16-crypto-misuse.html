@@ -74,6 +74,16 @@ byte [] iv = {0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0};</code></pre>
 
   <section class="lesson-block">
     <h2>4. אחרי שנתיים וחמישה חודשים: IV "אקראי"</h2>
+    <aside class="think">
+      <p class="think-q">בגרסה הקודמת ה-IV היה קבוע. בגרסה הזו הוא נוצר מחדש בכל הצפנה. לפי מה שלמדתם על CBC, האם זה מספיק? מה עוד חייב להיות נכון לגבי ה-IV?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לא מספיק. ב-CBC ה-IV צריך להיות גם בלתי צפוי, ולא רק שונה מהודעה להודעה. אם התוקף יכול לחזות אותו, הוא יכול לבחור טקסט גלוי שבודק ניחוש, כמו במתקפה מהפרק על CBC. לכן העיגול סביב <span dir="ltr">new Random()</span> בשקף: ה-IV טוב רק כמו המחולל שיצר אותו.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>התיקון השני מייצר IV חדש לכל הצפנה. השקף מקיף שלוש שורות:</p>
 <pre><code>Random rnd = new Random();
 Cipher.getInstance("AES/CBC/PKCS7Padding", "BC");
@@ -182,8 +192,46 @@ key = hmac.doFinal();</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">c2-crypto-2.pdf</span>, עמ׳ 60</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: מזהים את הטעות ברשימה</h2>
+    <div class="hints">
+      <p class="hints-q">לכל אחד משלושה קטעי הקוד החדשים, קבעו לאיזו מבין חמש הטעויות בשקף 60 הוא שייך, ומה צריך לשנות. (א) <span dir="ltr">Cipher.getInstance("AES/CBC/PKCS7Padding")</span> עם <span dir="ltr">byte[] iv = {1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16};</span>. (ב) <span dir="ltr">new SecretKeySpec("mypassword123".getBytes(), "AES")</span>. (ג) <span dir="ltr">Cipher.getInstance("AES/ECB/PKCS7Padding", "BC")</span>.</p>
+      <div class="hint">בכל קטע חפשו את הערך שנכתב בקוד ולא משתנה בין הרצה להרצה.</div>
+      <div class="hint">השוו מול הרשימה: ECB, IV קבוע ב-CBC, מפתח קבוע בקוד, מעט איטרציות בגזירה מסיסמה, זריעה גרועה של מחולל.</div>
+      <div class="hint">לכל קטע שאלו מה הערך הנכון אמור להיות: בלתי צפוי, שונה בכל הצפנה, או לא כתוב בקוד.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> טעות 2, IV קבוע ב-CBC. הערכים שונים מאפסים, אבל ה-IV עדיין אותו ערך בכל הצפנה וידוע לכל מי שקורא את הקוד. אותה הודעה תיתן אותו טקסט מוצפן, וה-IV צפוי. התיקון: IV חדש בכל הצפנה, מבוסס מחולל שאי אפשר לחזות.</div>
+          <div class="reveal-step"><strong>(ב)</strong> טעות 3, מפתח הצפנה סימטרי שכתוב בתוך הקוד. כל מי שיש לו את הקוד יודע את המפתח. התיקון: לא לכתוב את המפתח בתוך הקוד.</div>
+          <div class="reveal-step"><strong>(ג)</strong> טעות 1, מצב ECB. בלוקים גלויים זהים נותנים בלוקים מוצפנים זהים, וזו בדיוק גרסת 2010 של מנהל הסיסמאות. התיקון: מעבר ל-CBC עם IV אקראי ובלתי צפוי, או למצב מונה.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">c2-crypto-2.pdf</span>, עמ׳ 54–60. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>אופן ההפעלה בגרסת 2010 של מנהל הסיסמאות</td><td class="hide">ECB</td></tr>
+        <tr><td>התיקון אחרי 6 ימים: מה ה-IV</td><td class="hide"><span dir="ltr">CBC</span> עם IV של 16 אפסים</td></tr>
+        <tr><td>התיקון אחרי שנתיים וחמישה חודשים: איך נוצר ה-IV</td><td class="hide"><span dir="ltr">new Random()</span> ו-<span dir="ltr">rnd.nextBytes(iv)</span></td></tr>
+        <tr><td>המפתח של ה-HMAC בגזירת המפתח מהסיסמה</td><td class="hide"><span dir="ltr">"notverysecretiv"</span>, מחרוזת קבועה בקוד</td></tr>
+        <tr><td>מה נמצא בדוגמאות שהתוצאות של "android crypto example" הראו</td><td class="hide">שורות עם <span dir="ltr">AES</span> או ECB</td></tr>
+        <tr><td>הטעות הראשונה והשנייה ברשימה</td><td class="hide">שימוש ב-ECB; IV קבוע ב-CBC</td></tr>
+        <tr><td>הטעות השלישית והרביעית ברשימה</td><td class="hide">מפתח הצפנה קבוע בקוד; מעט איטרציות בהצפנה מבוססת סיסמה</td></tr>
+        <tr><td>הטעות החמישית ברשימה</td><td class="hide">זריעה גרועה של מחולל מספרים אקראיים</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">c2-crypto-2.pdf</span>, עמ׳ 54–60</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">אפליקציה שומרת לכל משתמש קוד סודי של 4 ספרות, מוצפן ב-<span dir="ltr">AES/ECB/PKCS5Padding</span> עם מפתח אקראי חזק אחד, שנשמר היטב. מסד הנתונים המוצפן דלף. מה תוקף לומד בלי המפתח?</p>

@@ -153,6 +153,16 @@ print "&lt;/html&gt;"</code></pre>
 
   <section class="lesson-block">
     <h2>6. XSS משתקף: השרת מחזיר את מה ששלחת</h2>
+    <aside class="think">
+      <p class="think-q">לפני הקריאה: ב-XSS משתקף הקוד הזדוני לא נשמר בשרת. איך הוא בכל זאת מגיע לדפדפן של הקורבן, ומה התוקף צריך להשיג כדי שזה יקרה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>הקוד נמצא בכתובת של הבקשה, והשרת מחזיר אותו בתשובה. לכן התוקף צריך שהקורבן יפתח כתובת שהוא הכין, למשל קישור שנשלח בהודעת פישינג, או קישור שמוסתר מאחורי מקצר כתובות.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       בהדגמה בשקף יש אתר חיפוש (<span dir="ltr">bobazillion</span>). כשמחפשים מילה שאין לה תוצאות, השרת עונה "לא נמצאו תוצאות עבור..." ומדפיס בדף את מילת החיפוש.
       הכותרת של השקף אומרת את הבעיה: השרת מחזיר את קלט המשתמש <strong>בלי קידוד ובלי אימות</strong> (<span dir="ltr">without escaping or validation</span>).
@@ -206,8 +216,45 @@ chooseTab(self.location.hash.substr(1));</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">n4-network-4.pdf</span>, עמ׳ 57, 59</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: מזהים את סוג ה-XSS</h2>
+    <div class="hints">
+      <p class="hints-q">לכל מקרה כתבו איזה סוג של XSS הוא, איפה הקוד הזדוני נמצא, ומי נפגע:<br>א. בפורום תוקף כותב קוד בחתימה שלו, והאתר שומר את החתימה ומציג אותה בכל הודעה שהוא כותב.<br>ב. דף ״מצב הזמנה״ מדפיס לדף את מספר ההזמנה שבכתובת, והתוקף שולח לקורבן במייל קישור מוכן.<br>ג. השרת מחזיר תמיד אותו דף, וסקריפט בדף כותב ל-<span dir="ltr">innerHTML</span> את מה שכתוב בכתובת אחרי הסימן <span dir="ltr">#</span>.</p>
+      <div class="hint">שאלו קודם: האם הקוד הזדוני נשמר במסד הנתונים של האתר?</div>
+      <div class="hint">אם הוא לא נשמר, האם הוא עובר דרך השרת בתשובה, או שהשרת מחזיר אותו דף בכל מקרה?</div>
+      <div class="hint">לבסוף שאלו מי נפגע: כל מי שצופה בדף, או רק מי שפתח כתובת מסוימת?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>א. מאוחסן (Stored):</strong> הקוד שמור במסד הנתונים של האתר, והוא רץ אצל כל מי שצופה בדף, בלי שמישהו לחץ על קישור חשוד.</div>
+          <div class="reveal-step"><strong>ב. משתקף (Reflected):</strong> הקוד נמצא בכתובת, והשרת מחזיר אותו בתשובה בלי לשמור אותו. נפגע מי שלוחץ על הקישור המוכן.</div>
+          <div class="reveal-step"><strong>ג. מבוסס DOM (DOM-based):</strong> השרת מחזיר דף תקין, והבעיה בסקריפט של הדף שכותב נתון מהכתובת ל-<span dir="ltr">innerHTML</span>. השרת לא מעורב. כמו במשתקף, התוקף מעביר את ההתקפה בכתובת זדונית, ונפגע מי שפותח אותה.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">n4-network-4.pdf</span>, עמ׳ 54–59. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>XSS בשורה אחת</td><td class="hide">הרצת <span dir="ltr">JavaScript</span> זדוני בדפדפן של משתמש אחר</td></tr>
+        <tr><td>שלוש ההשלכות</td><td class="hide">גניבת עוגייה, רישום הקשות ופישינג</td></tr>
+        <tr><td>איפה הקוד ב-XSS מאוחסן</td><td class="hide">במסד הנתונים של האתר</td></tr>
+        <tr><td>איפה הקוד ב-XSS משתקף</td><td class="hide">בכתובת של הבקשה, והשרת מחזיר אותו</td></tr>
+        <tr><td>איפה ההזרקה ב-XSS מבוסס DOM</td><td class="hide">בצד הלקוח, והשרת לא מעורב</td></tr>
+        <tr><td>מה הבאג בקוד של האתר בתרשים</td><td class="hide">הוא מדפיס לדף נתון שהגיע ממשתמש, בלי לטפל בו</td></tr>
+        <tr><td>איך הסקריפט מגיע לעוגייה</td><td class="hide"><span dir="ltr">document.cookie</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">n4-network-4.pdf</span>, עמ׳ 52–54, 57–59</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">אפליקציית דואר בדפדפן מציגה בתיבת הדואר את שורת הנושא של כל מייל שהגיע, כמו שהיא, בלי לטפל בה. תוקף שולח מייל ששורת הנושא שלו היא סקריפט. מה זה?</p>

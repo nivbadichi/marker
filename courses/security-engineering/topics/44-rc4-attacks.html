@@ -127,6 +127,16 @@
 
   <section class="lesson-block">
     <h2>5. שחזור טקסט גלוי מההטיות</h2>
+    <aside class="think">
+      <p class="think-q">בהצפנה <span dir="ltr">C = P ⊕ Z</span>. אם במקום מסוים בזרם המפתח <span dir="ltr">Z</span> הוא 0, מה הערך של בית הטקסט המוצפן <span dir="ltr">C</span> באותו מקום?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p><span dir="ltr">C = P</span>: הבית המוצפן שווה לבית הגלוי. לכן, כשהערך 0 בזרם הוא נפוץ מהצפוי, הערך שחוזר הכי הרבה בטקסט המוצפן הוא כנראה הבית הגלוי עצמו. זה הרעיון בדוגמה של <span dir="ltr">Mantin–Shamir</span> בבלוק.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       לפי השקף, עם ההתפלגויות המוטות אפשר לבנות <strong>התקפת שחזור טקסט גלוי</strong> נגד TLS. התנאי:
       <strong>אותו טקסט גלוי צריך להיות מוצפן תחת הרבה מפתחות שונים</strong>.
@@ -245,8 +255,46 @@
     <p class="source-tag">מקור: <span dir="ltr">n2-network-2.pdf</span>, עמ׳ 45, 49, 51</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>9. תרגול מודרך: כמה הצפנות צריך</h2>
+    <div class="hints">
+      <p class="hints-q">תוקף אוסף את הבית במקום 2 מ-<span dir="ltr">65,536</span> הצפנות של אותה עוגייה, כל אחת במפתח <span dir="ltr">RC4</span> חדש. בזרם אחיד, בערך כמה פעמים בית ספציפי מופיע בכל מקום? ובערך כמה פעמים הבית המוצפן במקום 2 שווה לבית הגלוי עצמו, לפי ההטיה של <span dir="ltr">Mantin–Shamir</span>? ועוד שאלה: במפתח של 8 בתים, לאיזה ערך נוטה <span dir="ltr">Z8</span>?</p>
+      <div class="hint">בזרם אחיד כל ערך מופיע בהסתברות <span dir="ltr">1/256</span>. כפלו במספר ההצפנות.</div>
+      <div class="hint">הבית המוצפן שווה לבית הגלוי כש-<span dir="ltr">Z2 = 0</span>. מה ההסתברות לכך לפי <span dir="ltr">Mantin–Shamir</span>? כפלו במספר ההצפנות.</div>
+      <div class="hint">ההטיה שתלויה באורך המפתח היא <span dir="ltr">Pr[Zl = 256 − l]</span>, כש-<span dir="ltr">l</span> הוא אורך המפתח בבתים.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>בזרם אחיד:</strong> <span dir="ltr">65,536 / 256 = 256</span> הופעות לכל ערך.</div>
+          <div class="reveal-step"><strong>עם ההטיה:</strong> <span dir="ltr">Pr[Z2 = 0] ≈ 1/128</span>, ולכן <span dir="ltr">65,536 / 128 = 512</span> הצפנות שבהן הבית המוצפן שווה לבית הגלוי, פי שניים מהצפוי. ההפרש הזה הוא מה שמבדיל את הבית הנכון מהשאר.</div>
+          <div class="reveal-step"><strong>אורך מפתח 8:</strong> <span dir="ltr">l = 8</span>, ולכן <span dir="ltr">Z8</span> נוטה ל-<span dir="ltr">256 − 8 = 248</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">n2-network-2.pdf</span>, עמ׳ 39, 43–44. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>9. בדקו את עצמכם</h2>
+    <h2>10. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>למה עברו ל-<span dir="ltr">RC4</span></td><td class="hide"><span dir="ltr">BEAST</span> ו-<span dir="ltr">Lucky 13</span> פגעו ב-<span dir="ltr">CBC</span>; <span dir="ltr">RC4</span> מהיר בתוכנה ואין בו ריפוד</td></tr>
+        <tr><td>חלק חיבורי ה-<span dir="ltr">TLS</span> שהשתמשו ב-<span dir="ltr">RC4</span> ב-2013</td><td class="hide">כ-50%</td></tr>
+        <tr><td>ההטיה של <span dir="ltr">Mantin–Shamir</span></td><td class="hide"><span dir="ltr">Pr[Z2 = 0] ≈ 1/128</span></td></tr>
+        <tr><td>ההטיה שתלויה באורך המפתח <span dir="ltr">l</span></td><td class="hide"><span dir="ltr">Pr[Zl = 256 − l] ≥ 1/256 + 1/256<sup>2</sup></span></td></tr>
+        <tr><td>מה צריך להתקפה הראשונה</td><td class="hide">אותו טקסט גלוי מוצפן תחת הרבה מפתחות שונים</td></tr>
+        <tr><td>כמה חיבורים נדרשים להתקפה הראשונה</td><td class="hide"><span dir="ltr">2<sup>28</sup></span> עד <span dir="ltr">2<sup>32</sup></span></td></tr>
+        <tr><td>מה מבדיל את ההתקפה השנייה</td><td class="hide">הטיות של זוגות בתים לאורך כל הזרם, בלי חידוש מושב</td></tr>
+        <tr><td>מה <span dir="ltr">Microsoft</span> עשתה</td><td class="hide">כיבתה <span dir="ltr">RC4</span> כברירת מחדל ל-<span dir="ltr">TLS</span> ב-<span dir="ltr">Windows</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">n2-network-2.pdf</span>, עמ׳ 38–47</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">תוקף הקליט בקשת כניסה <strong>אחת</strong> שהוצפנה ב-<span dir="ltr">RC4</span>. הוא יודע שבזרם המפתח של <span dir="ltr">RC4</span> הבית השני הוא 0 בערך פי שניים יותר מהצפוי. האם הוא יכול לדעת מזה את הבית השני של הבקשה?</p>

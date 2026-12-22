@@ -32,6 +32,16 @@
 
   <section class="lesson-block">
     <h2>2. CBC מבוסס nonce</h2>
+    <aside class="think">
+      <p class="think-q">מונה הודעות (1, 2, 3, …) הוא nonce טוב במובן אחד: הוא לא חוזר. אבל אי אפשר להשתמש בו ישירות כ-IV ב-CBC. לפי מה שלמדתם בפרק הקודם, למה לא, ומה אפשר לעשות כדי להשתמש בו בכל זאת?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>מונה צפוי, וב-CBC IV שאפשר לנחש מראש שובר את הביטחון מול טקסט גלוי נבחר. הפתרון בשקף: מוסיפים מפתח שני <span dir="ltr">k<sub>1</sub></span> ומצפינים את ה-nonce, <span dir="ltr">IV = E(k<sub>1</sub>, nonce)</span>. מי שלא יודע את <span dir="ltr">k<sub>1</sub></span> לא יכול לחשב את ה-IV, גם אם הוא יודע את ה-nonce.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       לדוגמה, ה-nonce הוא מונה הודעות: 1, 2, 3 ... הוא ייחודי, אבל צפוי, ולכן אסור להשתמש בו ישירות כ-IV.
       הפתרון בשקף: משתמשים בשני מפתחות, <span dir="ltr">key = (k, k₁)</span>, ו<strong>מצפינים</strong> את ה-nonce במפתח הנוסף כדי לקבל את ה-IV:
@@ -218,8 +228,47 @@ ciphertext = IV, c[0], c[1], ..., c[L]</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">c2-crypto-2.pdf</span>, עמ׳ 35–51</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: ריפוד בבלוקים של 16 בתים</h2>
+    <div class="hints">
+      <p class="hints-q">לפי כלל הריפוד שבפרק, חשבו עבור שלוש הודעות באורכים 35, 32 ו-47 בתים: כמה בתים מרפדים, מה ערך כל בית מרופד, וכמה בלוקים יש בטקסט הגלוי אחרי הריפוד (בלי ה-IV).</p>
+      <div class="hint">חלקו את אורך ההודעה ב-16: כמה בלוקים מלאים יש, וכמה בתים נשארו בבלוק האחרון?</div>
+      <div class="hint">אם חסרים <span dir="ltr">n</span> בתים (<span dir="ltr">n > 0</span>), הריפוד הוא <span dir="ltr">n</span> בתים וערך כל אחד מהם <span dir="ltr">n</span>. כמה חסר בכל אחת משתי ההודעות הראשונה והשלישית?</div>
+      <div class="hint">ההודעה באורך 32 מתחלקת בדיוק. מה אומר הכלל על המקרה הזה?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>35 בתים:</strong> שני בלוקים מלאים ועוד 3 בתים בבלוק האחרון, ולכן חסרים 13. מרפדים 13 בתים וערך כל אחד מהם 13 (<span dir="ltr">0D</span>). בסך הכול 3 בלוקים.</div>
+          <div class="reveal-step"><strong>47 בתים:</strong> שני בלוקים מלאים ועוד 15 בתים, ולכן חסר בית אחד. מרפדים בית אחד שערכו 1 (<span dir="ltr">01</span>). בסך הכול 3 בלוקים.</div>
+          <div class="reveal-step"><strong>32 בתים:</strong> שני בלוקים מלאים ולא חסר כלום. לפי הכלל מוסיפים בלוק דמה שלם, ולכן יוצאים 3 בלוקים ולא 2.</div>
+          <div class="reveal-step"><strong>בפענוח:</strong> הבית האחרון אומר כמה בתים להסיר. בלי בלוק הדמה, הודעה שמסתיימת במקרה בבית <span dir="ltr">01</span> הייתה נראית כמו הודעה מרופדת.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">c2-crypto-2.pdf</span>, עמ׳ 48. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>ה-IV ב-CBC מבוסס nonce</td><td class="hide"><span dir="ltr">IV = E(k<sub>1</sub>, nonce)</span></td></tr>
+        <tr><td>המפתח ב-CBC מבוסס nonce</td><td class="hide"><span dir="ltr">(k, k<sub>1</sub>)</span>, שני מפתחות</td></tr>
+        <tr><td>כלל הריפוד כשחסרים <span dir="ltr">n</span> בתים</td><td class="hide"><span dir="ltr">n</span> בתים שערך כל אחד מהם <span dir="ltr">n</span></td></tr>
+        <tr><td>מה עושים כשההודעה מתחלקת בדיוק בבלוקים</td><td class="hide">מוסיפים בלוק דמה שלם</td></tr>
+        <tr><td>הצפנה במצב מונה עם IV אקראי</td><td class="hide"><span dir="ltr">c[i] = m[i] ⊕ F(k, IV + i)</span></td></tr>
+        <tr><td>היתרון של מצב מונה על CBC</td><td class="hide">אפשר להריץ במקביל</td></tr>
+        <tr><td>מבנה ה-IV במצב מונה מבוסס nonce</td><td class="hide"><span dir="ltr">nonce</span> של 64 ביט ו-<span dir="ltr">counter</span> של 64 ביט</td></tr>
+        <tr><td>מה GCM מוציא</td><td class="hide">טקסט מוצפן (מצב מונה) ותג אימות (Auth Tag)</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">c2-crypto-2.pdf</span>, עמ׳ 46–51</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מתכנת קורא ל-<span dir="ltr">AES_cbc_encrypt</span> ומעביר ב-<span dir="ltr">ivec</span> את מונה החבילות כמו שהוא: 1, 2, 3 … מה התוצאה?</p>

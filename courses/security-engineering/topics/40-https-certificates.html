@@ -100,6 +100,16 @@
 
   <section class="lesson-block">
     <h2>4. רשויות שורש: מאיפה מתחיל האמון</h2>
+    <aside class="think">
+      <p class="think-q">כדי לבדוק חתימה של רשות אישורים צריך את המפתח הציבורי שלה. איך הדפדפן יכול להשיג אותו בלי לסמוך על שום דבר שמגיע ברשת?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>המפתחות של רשויות השורש כבר שמורים בטבלה בתוך הדפדפן, והגיעו אליו יחד עם הדפדפן עצמו. לכן הוא לא צריך לקבל אותם מהרשת, שבה יושב האדם שבאמצע.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       כדי לבדוק חתימה צריך את המפתח הציבורי של מי שחתם. מאיפה הדפדפן מכיר אותו? התשובה בשקף: בתוך הדפדפן כבר שמורה טבלה של
       <span class="term" data-term="root-ca">רשויות אישורים שורש</span> (<span dir="ltr">Root Certificate Authorities</span>), ולכל אחת המפתח הציבורי שלה.
@@ -214,8 +224,47 @@
     <p class="source-tag">מקור: <span dir="ltr">n2-network-2.pdf</span>, עמ׳ 9; <span dir="ltr">n1-network.pdf</span>, עמ׳ 61</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: שרשרת חדשה</h2>
+    <div class="hints">
+      <p class="hints-q">בטבלה של הדפדפן יש את הרשות <span dir="ltr">Q</span>. <span dir="ltr">Q</span> חתמה על התעודה של <span dir="ltr">P</span>, <span dir="ltr">P</span> חתמה על התעודה של <span dir="ltr">T</span>, ו-<span dir="ltr">T</span> חתמה על התעודה של השרת <span dir="ltr">www.W.com</span>. השרת שולח את התעודה שלו ואת התעודות של <span dir="ltr">T</span> ושל <span dir="ltr">P</span>. כתבו באיזה סדר הדפדפן בודק את החתימות, באיזה מפתח משתמשים בכל בדיקה, ומה יקרה אם התעודה של <span dir="ltr">P</span> חתומה בידי רשות <span dir="ltr">R</span> שאינה בטבלה.</p>
+      <div class="hint">התעודה של <span dir="ltr">W</span> חתומה בידי <span dir="ltr">T</span>. את המפתח הציבורי של מי צריך כדי לבדוק אותה, ומאיפה לוקחים אותו?</div>
+      <div class="hint">וכך הלאה: כל חתימה נבדקת בעזרת המפתח שבתעודה שמעליה. מתי השרשרת נעצרת?</div>
+      <div class="hint">במקרה האחרון: האם יש בדפדפן מפתח של <span dir="ltr">R</span>? ומה קורה כשחוליה אחת לא מתאמתת?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>בדיקה 1:</strong> החתימה של <span dir="ltr">T</span> על התעודה של <span dir="ltr">W</span> נבדקת במפתח של <span dir="ltr">T</span>, שלקוח מהתעודה של <span dir="ltr">T</span>.</div>
+          <div class="reveal-step"><strong>בדיקה 2:</strong> החתימה של <span dir="ltr">P</span> על התעודה של <span dir="ltr">T</span> נבדקת במפתח של <span dir="ltr">P</span>, שלקוח מהתעודה של <span dir="ltr">P</span>.</div>
+          <div class="reveal-step"><strong>בדיקה 3:</strong> החתימה של <span dir="ltr">Q</span> על התעודה של <span dir="ltr">P</span> נבדקת במפתח של <span dir="ltr">Q</span>, שנמצא כבר בטבלה של הדפדפן. כאן השרשרת נעצרת, ואם שלוש החתימות נכונות התעודה של <span dir="ltr">W</span> מתקבלת.</div>
+          <div class="reveal-step"><strong>אם <span dir="ltr">R</span> חתמה על <span dir="ltr">P</span>:</strong> הדפדפן לא מחזיק מפתח של <span dir="ltr">R</span>, ולכן אין לו במה לבדוק את החתימה הזו, והשרשרת לא מגיעה לרשות שהוא סומך עליה. חוליה אחת שלא מתאמתת מפילה את כל השרשרת, והתעודה נדחית.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">n2-network-2.pdf</span>, עמ׳ 5–7. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>שלושת השדות בתעודה</td><td class="hide">שם השרת, שם <span dir="ltr">DNS</span> ומפתח ציבורי</td></tr>
+        <tr><td>מה הרשות החותמת מאשרת</td><td class="hide">הקשר בין שם השרת למפתח הציבורי</td></tr>
+        <tr><td>איפה שמורים המפתחות של רשויות השורש</td><td class="hide">בטבלה בתוך הדפדפן (בשקף: <span dir="ltr">Symantec</span> ו-<span dir="ltr">GoDaddy</span>)</td></tr>
+        <tr><td>בשרשרת <span dir="ltr">D→C→B→A</span>: מי שהדפדפן מכיר מראש</td><td class="hide"><span dir="ltr">D</span></td></tr>
+        <tr><td>אם חוליה אחת בשרשרת לא מתאמתת</td><td class="hide">כל השרשרת נופלת והתעודה נדחית</td></tr>
+        <tr><td>הסכנה ברשימה הארוכה של רשויות</td><td class="hide">אם אחת נפרצת, אפשר להנפיק תעודה מזויפת לכל שם שרת</td></tr>
+        <tr><td>הציטוט על אייקון המנעול בשקף</td><td class="hide"><span dir="ltr">The lock icon is the ONLY OK option</span></td></tr>
+        <tr><td>מה היה משותף בכל המחשבים ב-<span dir="ltr">Superfish</span></td><td class="hide">אותו מפתח פרטי של הרשות</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">n2-network-2.pdf</span>, עמ׳ 3, 5–9; <span dir="ltr">intro.pdf</span>, עמ׳ 20</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מלורי מעתיקה את התעודה האמיתית של בוב הבנק, משאירה את השם, את שם ה-DNS ואת החתימה של רשות האישורים, ומחליפה רק את המפתח הציבורי במפתח שלה. מה יעשה הדפדפן של אליס?</p>

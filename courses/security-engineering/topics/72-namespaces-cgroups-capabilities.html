@@ -89,6 +89,16 @@
 
   <section class="lesson-block">
     <h2>4. הדגמה: מרחב שמות חדש של תהליכים</h2>
+    <aside class="think">
+      <p class="think-q">מפעילים מעטפת במרחב שמות חדש של תהליכים ומריצים בה <span dir="ltr">top</span>. מה צפוי לקרות למספר התהליכים שרואים, ומה לסך הזיכרון שמוצג?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>מספר התהליכים קטן מאוד: רואים רק את המעטפת ואת מה שהיא הריצה. סך הזיכרון לא משתנה, כי מרחב שמות משנה רק <strong>מה רואים</strong>, ולא כמה אפשר לצרוך.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       בשקף מריצים את הפקודה <span dir="ltr">top</span>, שמציגה את התהליכים במחשב, פעמיים: פעם רגילה, ופעם בתוך מעטפת (<span dir="ltr">shell</span>) שהופעלה במרחב שמות חדש של תהליכים, עם <span dir="ltr">/proc</span> מעוגן מחדש.
     </p>
@@ -219,8 +229,47 @@ execv("/bin/bash", NULL);</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">s2-system-2.pdf</span>, עמ׳ 53–54</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: גבול זיכרון חדש</h2>
+    <div class="hints">
+      <p class="hints-q">קבוצת בקרה מוגדרת עם גבול של 128 מגה-בייט, באותה שיטה כמו בשקף (<span dir="ltr">128*1024*1024</span>). הכלי <span dir="ltr">stress</span> מבקש <span dir="ltr">130000000</span> בתים, ואחר כך <span dir="ltr">140000000</span> בתים. מה הגבול בבתים, ומה קורה בכל הרצה? ובנוסף, איזה רכיב (מרחבי שמות, קבוצות בקרה או יכולות) מתאים לכל משימה: (1) להסתיר מהתהליך את שאר התהליכים, (2) להגביל את הזיכרון שלו, (3) לתת לו הרשאה אחת של root ולא את כולן.</p>
+      <div class="hint">חשבו קודם <span dir="ltr">1024·1024</span>, ואז הכפילו ב-128.</div>
+      <div class="hint">השוו כל בקשה לגבול. מה עושה הליבה לתהליך שעובר אותו, לפי ההדגמה בשקף?</div>
+      <div class="hint">לכל משימה שאלו: האם היא על מה שרואים, על כמה צורכים, או על מה מותר לעשות?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>הגבול:</strong> <span dir="ltr">1024·1024 = 1,048,576</span>, ופי 128 זה <span dir="ltr">134,217,728</span> בתים.</div>
+          <div class="reveal-step"><strong>130,000,000:</strong> קטן מהגבול, ולכן הבקשה נכנסת בו והכלי רץ.</div>
+          <div class="reveal-step"><strong>140,000,000:</strong> גדול מהגבול, ולכן התהליך העובד מקבל אות 9 ונהרג, כמו בשקף ("<span dir="ltr">Memory cgroup out of memory: Kill process</span>").</div>
+          <div class="reveal-step"><strong>המשימות:</strong> (1) מרחבי שמות (מה רואים), (2) קבוצות בקרה (כמה צורכים), (3) יכולות (מה מותר לעשות).</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">s2-system-2.pdf</span>, עמ׳ 43–52. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מרחבי שמות: על איזו שאלה הם עונים</td><td class="hide">מה אפשר לראות</td></tr>
+        <tr><td>קבוצות בקרה: על איזו שאלה הן עונות</td><td class="hide">כמה אפשר לצרוך</td></tr>
+        <tr><td>יכולות: על איזו שאלה הן עונות</td><td class="hide">מה מותר לעשות</td></tr>
+        <tr><td>מאיזו ליבה לינוקס מפרק את root ליכולות</td><td class="hide">מליבה 2.2</td></tr>
+        <tr><td>מספר הבקרים בקבוצות בקרה</td><td class="hide">12</td></tr>
+        <tr><td>איפה הבקרים והקבוצות</td><td class="hide"><span dir="ltr">/sys/fs/cgroup/</span></td></tr>
+        <tr><td>64 מגה-בייט בבתים</td><td class="hide"><span dir="ltr">67,108,864</span></td></tr>
+        <tr><td>מספר התהליכים ב-<span dir="ltr">top</span>: מחשב רגיל מול מרחב שמות חדש</td><td class="hide">339 מול 2</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">s2-system-2.pdf</span>, עמ׳ 43–53</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">צריך להריץ שירות כך שלא יראה את התהליכים של שירותים אחרים על המחשב, וגם לא יוכל לצרוך יותר מגיגה-בייט אחד של זיכרון. מה צריך להפעיל?</p>

@@ -152,6 +152,16 @@
 
   <section class="lesson-block">
     <h2>5. רמת ביטחון: כמה ביטים צריך</h2>
+    <aside class="think">
+      <p class="think-q">ההתקפה הזולה ביותר על גיבוב עם פלט של <span dir="ltr">t</span> ביט היא מציאת התנגשות, ומחירה בערך <span dir="ltr">2<sup>t/2</sup></span>. רוצים שהתקפה כזו תעלה לפחות <span dir="ltr">2<sup>128</sup></span>. כמה ביטים צריכים להיות בפלט?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>256 ביט. צריך <span dir="ltr">t/2 = 128</span>, ולכן <span dir="ltr">t = 2 × 128 = 256</span>. זו הסיבה שאורך הגיבוב צריך להיות פי שניים מרמת הביטחון הרצויה.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       כדי להשוות בין שיטות, מודדים <span class="term" data-term="n-bit-security">ביטחון של n ביט</span> (<span dir="ltr">n-bit Security</span>):
       תוקף יצטרך בערך <span dir="ltr">2<sup>n</sup></span> זמן חישוב כדי שיהיה לו סיכוי טוב לשבור את השיטה.
@@ -209,8 +219,46 @@
     <p class="source-tag">מקור: <span dir="ltr">c4-crypto-4.pdf</span>, עמ׳ 7</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: פונקציית גיבוב עם פלט של 96 ביט</h2>
+    <div class="hints">
+      <p class="hints-q">מתכננים פונקציית גיבוב חדשה עם פלט של <span dir="ltr">t = 96</span> ביט. מה המחיר הגנרי של כל אחת משלוש ההתקפות (מקור, מקור שני, התנגשות)? באיזו רמת ביטחון (בביטים) היא עומדת בפועל? וכמה ביטים צריך בפלט כדי להגיע לביטחון של 128 ביט?</p>
+      <div class="hint">בטבלה של בלוק 4 לכל תכונה יש מחיר גנרי שתלוי ב-<span dir="ltr">t</span>. מה יוצא בכל שורה כשמציבים <span dir="ltr">t = 96</span>?</div>
+      <div class="hint">רמת הביטחון נקבעת לפי ההתקפה הזולה ביותר, כי תוקף יבחר בה.</div>
+      <div class="hint">כדי להגיע ל-128 ביט צריך שגם ההתקפה הזולה ביותר תעלה <span dir="ltr">2<sup>128</sup></span>. מה זה אומר על <span dir="ltr">t</span>?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>המחירים:</strong> מקור: <span dir="ltr">≈ 2<sup>96</sup></span>. מקור שני: <span dir="ltr">≈ 2<sup>96</sup></span>. התנגשות: <span dir="ltr">≈ 2<sup>96/2</sup> = 2<sup>48</sup></span>.</div>
+          <div class="reveal-step"><strong>רמת הביטחון:</strong> ההתקפה הזולה ביותר היא ההתנגשות, ולכן הפונקציה נותנת רק <span dir="ltr">48</span> ביט ביטחון, הרבה פחות מ-96.</div>
+          <div class="reveal-step"><strong>לביטחון של 128:</strong> צריך <span dir="ltr">t/2 = 128</span>, כלומר <span dir="ltr">t = 256</span> ביט. זה מתאים לשורה של <span dir="ltr">SHA-256</span> בטבלת המהירויות, שבה פלט של 256 ביט נותן זמן התקפה גנרי של <span dir="ltr">2<sup>128</sup></span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">c4-crypto-4.pdf</span>, עמ׳ 5, 13. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה <span dir="ltr">H</span> מקבלת ומחזירה</td><td class="hide">הודעה בכל אורך, ותג באורך קבוע <span dir="ltr">T = H(M)</span></td></tr>
+        <tr><td>מחיר גנרי: עמידות למקור</td><td class="hide"><span dir="ltr">≈ 2<sup>t</sup></span></td></tr>
+        <tr><td>מחיר גנרי: עמידות למקור שני</td><td class="hide"><span dir="ltr">≈ 2<sup>t</sup></span></td></tr>
+        <tr><td>מחיר גנרי: עמידות להתנגשויות</td><td class="hide"><span dir="ltr">≈ 2<sup>t/2</sup></span></td></tr>
+        <tr><td>איזו תכונה הכי קלה לתוקף</td><td class="hide">עמידות להתנגשויות</td></tr>
+        <tr><td>אורך הפלט לביטחון של 128 ביט</td><td class="hide">256 ביט</td></tr>
+        <tr><td>מחיר ההתקפה הגנרית על <span dir="ltr">SHA-256</span></td><td class="hide"><span dir="ltr">2<sup>128</sup></span></td></tr>
+        <tr><td>למה CRC לא מתאים נגד תוקף</td><td class="hide">תוכנן לגלות שגיאות מקריות, לא זדוניות</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">c4-crypto-4.pdf</span>, עמ׳ 3, 5, 13, 26</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">חברה שולחת לבוב עדכון תוכנה בערוץ שאיב שולטת בו, ואת הגיבוב שלו בערוץ מאובטח נפרד. איב רואה את העדכון האמיתי ורוצה להחליף אותו בקובץ זדוני שיעבור את הבדיקה של בוב. איזו תכונה של פונקציית הגיבוב עומדת בדרכה?</p>

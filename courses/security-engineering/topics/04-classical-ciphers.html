@@ -93,6 +93,16 @@ a → d,  b → e,  c → f,  …,  y → b,  z → c</code></pre>
 
   <section class="lesson-block">
     <h2>5. שבירה בניתוח תדירויות</h2>
+    <aside class="think">
+      <p class="think-q">בטקסט מוצפן ארוך בצופן החלפה, האות שמופיעה הכי הרבה היא <span dir="ltr">Q</span>. איזו אות תנחשו שהיא מייצגת בטקסט האנגלי המקורי, ולמה זה עובד בכלל?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>כנראה <span dir="ltr">E</span>, האות הנפוצה ביותר באנגלית (<span dir="ltr">12.7%</span>). זה עובד כי צופן החלפה מחליף כל אות תמיד באותה אות, ולכן התדירויות של השפה עוברות לטקסט המוצפן, רק בשם אחר.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       צופן החלפה מחליף כל אות תמיד באותה אות. לכן האות הכי נפוצה בטקסט הגלוי הופכת לאות הכי נפוצה בטקסט המוצפן, רק בשם אחר.
       השקף שואל מהי האות הנפוצה ביותר בטקסט אנגלי, והתשובה המסומנת היא <span dir="ltr">"E"</span>.
@@ -211,8 +221,48 @@ c = Z Z Z J U C L U D T U N W G C Q S</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">c1-crypto-1.pdf</span>, עמ׳ 13–15</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>9. תרגול מודרך: מצפינים בויז׳נר</h2>
+    <div class="hints">
+      <p class="hints-q">מצפינים את ההודעה <span dir="ltr">SAFE</span> בצופן ויז׳נר עם המפתח <span dir="ltr">KEY</span>, במספור של השקף (<span dir="ltr">A = 1, …, Z = 26</span>, חיבור מודולו 26). מה הטקסט המוצפן?</p>
+      <div class="hint">כתבו את המפתח מתחת להודעה שוב ושוב: <span dir="ltr">K E Y K</span>. לאות הרביעית חוזרים לתחילת המפתח.</div>
+      <div class="hint">ממספרים <span dir="ltr">A = 1</span> עד <span dir="ltr">Z = 26</span>, ומחברים אות מול אות. <span dir="ltr">K = 11</span>, <span dir="ltr">E = 5</span>, <span dir="ltr">Y = 25</span>.</div>
+      <div class="hint">כשהסכום עובר 26, מחסירים 26. הסכום 26 עצמו הוא <span dir="ltr">Z</span>.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>S + K:</strong> <span dir="ltr">19 + 11 = 30</span>, מחסירים 26 ומקבלים 4, כלומר <span dir="ltr">D</span>.</div>
+          <div class="reveal-step"><strong>A + E:</strong> <span dir="ltr">1 + 5 = 6</span>, כלומר <span dir="ltr">F</span>.</div>
+          <div class="reveal-step"><strong>F + Y:</strong> <span dir="ltr">6 + 25 = 31</span>, מחסירים 26 ומקבלים 5, כלומר <span dir="ltr">E</span>.</div>
+          <div class="reveal-step"><strong>E + K:</strong> <span dir="ltr">5 + 11 = 16</span>, כלומר <span dir="ltr">P</span>.</div>
+          <div class="reveal-step"><strong>התוצאה:</strong> הטקסט המוצפן הוא <span dir="ltr">DFEP</span>. שימו לב שהאותיות הראשונה והרביעית הוצפנו עם אותה אות מפתח, <span dir="ltr">K</span>, כלומר באותה הזזה: זה בדיוק מה שהופך כל עמודה לצופן קיסר אחד.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">c1-crypto-1.pdf</span>, עמ׳ 12. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>9. בדקו את עצמכם</h2>
+    <h2>10. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מספר המפתחות של צופן החלפה על 26 אותיות</td><td class="hide"><span dir="ltr">26! ≈ 2<sup>88</sup></span></td></tr>
+        <tr><td>ההזזה בצופן קיסר</td><td class="hide">3 מקומות</td></tr>
+        <tr><td>האות הנפוצה ביותר באנגלית ותדירותה</td><td class="hide"><span dir="ltr">e</span>, <span dir="ltr">12.7%</span></td></tr>
+        <tr><td>סוג ההתקפה בניתוח תדירויות</td><td class="hide">התקפה על טקסט מוצפן בלבד (<span dir="ltr">CT only</span>)</td></tr>
+        <tr><td>איך שוברים ויז׳נר עם מפתח באורך <span dir="ltr">n</span></td><td class="hide">חותכים את הטקסט ל-<span dir="ltr">n</span> עמודות, וכל עמודה היא צופן קיסר אחד</td></tr>
+        <tr><td>אורך המפתח <span dir="ltr">CRYPTO</span></td><td class="hide">6 אותיות</td></tr>
+        <tr><td>מספר המפתחות של האניגמה לפי השקף</td><td class="hide"><span dir="ltr">26<sup>4</sup> = 2<sup>18</sup></span>, ובפועל <span dir="ltr">2<sup>36</sup></span></td></tr>
+        <tr><td>מה משתנה במכונת רוטור אחרי כל אות</td><td class="hide">הרוטור מסתובב, וההחלפה משתנה</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">c1-crypto-1.pdf</span>, עמ׳ 7–14</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מישהו בונה צופן החלפה על אלפבית של 1,000 סימנים (מילים נפוצות במקום אותיות), כך שמרחב המפתחות הוא <span dir="ltr">1000!</span>, גדול בהרבה מ-<span dir="ltr">26!</span>. כל סימן עדיין מוחלף תמיד באותו סימן. האם הוא בטוח?</p>

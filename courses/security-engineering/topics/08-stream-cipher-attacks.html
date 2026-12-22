@@ -140,7 +140,17 @@ key for frame #2:  (2 || k)
   </section>
 
   <section class="lesson-block">
-    <h2>6. התקפה 2: אין שלמות (OTP ״גמיש״)</h2>
+    <h2>6. התקפה 2: אין שלמות
+    <aside class="think">
+      <p class="think-q">אליס שולחת <span dir="ltr">c = m ⊕ k</span>. תוקף שלא יודע את <span dir="ltr">k</span> מחליף את הטקסט המוצפן ב-<span dir="ltr">c ⊕ p</span>, כש-<span dir="ltr">p</span> ערך שהוא בחר. מה בוב יקבל אחרי הפענוח, והאם הוא יידע שמשהו השתנה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>בוב מפענח <span dir="ltr">(c ⊕ p) ⊕ k = m ⊕ p</span>. אין שום בדיקה שמגלה את השינוי, ולכן השינוי עובר להודעה בצורה צפויה. זה מה שהשקף קורא "אין שלמות".</p>
+        </div>
+      </div>
+    </aside>
+ (OTP ״גמיש״)</h2>
     <p>
       הכותרת בשקף: אין <span class="term" data-term="integrity">שלמות</span> (<span dir="ltr">no integrity</span>), ה-OTP הוא <span class="term" data-term="malleability">גמיש</span> (<span dir="ltr">malleable</span>).
       התוקף לא צריך לקרוא את ההודעה כדי לשנות אותה:
@@ -198,8 +208,46 @@ attacker XORs p:  (m ⊕ k) ⊕ p
     <p class="source-tag">מקור: <span dir="ltr">c1-crypto-1.pdf</span>, עמ׳ 44</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: שימוש כפול במפתח ושינוי הודעה</h2>
+    <div class="hints">
+      <p class="hints-q">אותו מפתח הצפין שתי הודעות באורך 8 ביטים: <span dir="ltr">C1 = 10110010</span> ו-<span dir="ltr">C2 = 01101011</span>. (א) מה מקבל מצותת מ-<span dir="ltr">C1 ⊕ C2</span>? (ב) ידוע ש-<span dir="ltr">m1 = 11100011</span>. מהי <span dir="ltr">m2</span>? (ג) תוקף רוצה שבוב יפענח את ההודעה הראשונה כ-<span dir="ltr">00000011</span> במקום <span dir="ltr">m1</span>. באיזה <span dir="ltr">p</span> עליו לעשות <span dir="ltr">XOR</span> עם <span dir="ltr">C1</span>?</p>
+      <div class="hint">הרצף <span dir="ltr">PRG(k)</span> מופיע בשני הטקסטים. מה קורה לו כשעושים <span dir="ltr">XOR</span> בין הטקסטים?</div>
+      <div class="hint">בחלק (ב) יש לכם <span dir="ltr">m1 ⊕ m2</span> ואת <span dir="ltr">m1</span>. עושים <span dir="ltr">XOR</span> עם <span dir="ltr">m1</span>, והוא מבטל את עצמו.</div>
+      <div class="hint">בחלק (ג) אחרי הפענוח מתקבל <span dir="ltr">m1 ⊕ p</span>. איזה <span dir="ltr">p</span> הופך את <span dir="ltr">m1</span> לערך הרצוי?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> <span dir="ltr">C1 ⊕ C2 = 11011001</span>. זה <span dir="ltr">m1 ⊕ m2</span>, בלי שהמצותת ידע את המפתח.</div>
+          <div class="reveal-step"><strong>(ב)</strong> <span dir="ltr">m2 = (m1 ⊕ m2) ⊕ m1 = 11011001 ⊕ 11100011 = 00111010</span>.</div>
+          <div class="reveal-step"><strong>(ג)</strong> <span dir="ltr">p = m1 ⊕ 00000011 = 11100011 ⊕ 00000011 = 11100000</span>. בדיקה: אחרי הפענוח מתקבל <span dir="ltr">m1 ⊕ p = 11100011 ⊕ 11100000 = 00000011</span>, ובוב לא רואה שום סימן לשינוי.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">c1-crypto-1.pdf</span>, עמ׳ 37, 42–43. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה מקבל מצותת משני טקסטים באותו רצף</td><td class="hide"><span dir="ltr">C1 ⊕ C2 = m1 ⊕ m2</span></td></tr>
+        <tr><td>אורך ה-<span dir="ltr">IV</span> ב-<span dir="ltr">WEP</span> ומתי הוא חוזר</td><td class="hide">24 ביט, אחרי <span dir="ltr">2<sup>24</sup> ≈ 16M</span> מסגרות</td></tr>
+        <tr><td>הקלט ל-<span dir="ltr">PRG</span> ב-<span dir="ltr">WEP</span></td><td class="hide"><span dir="ltr">IV ‖ k</span></td></tr>
+        <tr><td>המפתחות למסגרות 1 ו-2 ב-<span dir="ltr">WEP</span></td><td class="hide"><span dir="ltr">(1 ‖ k)</span> ו-<span dir="ltr">(2 ‖ k)</span>: מפתחות קשורים</td></tr>
+        <tr><td>מתי ההתקפה <span dir="ltr">FMS2001</span> משחזרת את <span dir="ltr">k</span></td><td class="hide">אחרי <span dir="ltr">10<sup>6</sup></span> מסגרות</td></tr>
+        <tr><td>מה קורה כששולחים <span dir="ltr">(m ⊕ k) ⊕ p</span> לפענוח</td><td class="hide"><span dir="ltr">m ⊕ p</span>: שינוי צפוי שלא מתגלה</td></tr>
+        <tr><td>מה צופן זרם לא מספק</td><td class="hide">שלמות (ה-<span dir="ltr">OTP</span> "גמיש", <span dir="ltr">malleable</span>)</td></tr>
+        <tr><td>הצפנת דיסק לפי שקף הסיכום</td><td class="hide">בדרך כלל לא משתמשים בצופן זרם</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">c1-crypto-1.pdf</span>, עמ׳ 37–44</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">שתי הודעות הוצפנו בצופן זרם עם אותו מפתח, <span dir="ltr">C1</span> ו-<span dir="ltr">C2</span>. ההודעה הראשונה, <span dir="ltr">m1</span>, היא הודעה שפורסמה אחר כך לכולם. מה מצותת שראה את <span dir="ltr">C1</span> ו-<span dir="ltr">C2</span> יכול לעשות?</p>

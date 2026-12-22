@@ -115,6 +115,16 @@ L_{i-1} = f_i(L_i) ⊕ R_i</code></pre>
 
   <section class="lesson-block">
     <h2>5. מעגל הפענוח: אותו מעגל, בסדר הפוך</h2>
+    <aside class="think">
+      <p class="think-q">הצפנה בנתה את התוצאה בסבבים <span dir="ltr">f<sub>1</sub>, f<sub>2</sub>, …, f<sub>d</sub></span>. כדי לפענח צריך לבטל קודם את הסבב האחרון. באיזה סדר יופעלו הפונקציות בפענוח, ומה צריך לדעת עליהן כדי לעשות את זה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>בסדר הפוך: קודם <span dir="ltr">f<sub>d</sub></span>, אחר כך <span dir="ltr">f<sub>d-1</sub></span>, וכך עד <span dir="ltr">f<sub>1</sub></span>. כל סבב מתבטל לפי הנוסחה מבלוק 4, <span dir="ltr">L<sub>i-1</sub> = f<sub>i</sub>(L<sub>i</sub>) ⊕ R<sub>i</sub></span>, ושם <span dir="ltr">f<sub>i</sub></span> רק מחושבת קדימה, אף פעם לא מהופכת. לכן לא צריך לדעת עליה שום דבר חוץ מזה שאפשר לחשב אותה.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       כשמחברים את כל הסבבים ההפוכים מקבלים את <strong>מעגל הפענוח</strong> (<span dir="ltr">Decryption circuit</span>):
       מתחילים מ-<span dir="ltr">(R<sub>d</sub>, L<sub>d</sub>)</span>, מפעילים <span dir="ltr">f<sub>d</sub></span>, אחר כך <span dir="ltr">f<sub>d-1</sub></span>, וכך עד <span dir="ltr">f<sub>1</sub></span>, ומגיעים חזרה ל-<span dir="ltr">(R<sub>0</sub>, L<sub>0</sub>)</span>.
@@ -189,8 +199,47 @@ f : K × {0,1}^n ⟶ {0,1}^n   a secure PRF
     <p class="source-tag">מקור: <span dir="ltr">c2-crypto-2.pdf</span>, עמ׳ 15 (וגם עמ׳ 40 לביטוי <span dir="ltr">"Let (E,D) be a PRP"</span>)</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: שני סבבים עם פונקציות שונות</h2>
+    <div class="hints">
+      <p class="hints-q">חצאים של 4 ביטים. <span dir="ltr">f<sub>1</sub>(x) = x AND 0101</span> ו-<span dir="ltr">f<sub>2</sub>(x) = x AND 1010</span> (שתיהן לא הפיכות). הקלט הוא <span dir="ltr">(L<sub>0</sub>, R<sub>0</sub>) = (1100, 0111)</span>. חשבו את הפלט <span dir="ltr">(L<sub>2</sub>, R<sub>2</sub>)</span> אחרי שני סבבים, ואז פענחו אותו חזרה לקלט.</p>
+      <div class="hint">בסבב 1: <span dir="ltr">L<sub>1</sub> = R<sub>0</sub></span>. חשבו את <span dir="ltr">f<sub>1</sub>(R<sub>0</sub>)</span> ועשו לו XOR עם <span dir="ltr">L<sub>0</sub></span>. זה <span dir="ltr">R<sub>1</sub></span>.</div>
+      <div class="hint">בסבב 2 החצי שנכנס לפונקציה הוא <span dir="ltr">R<sub>1</sub></span>, והחצי שעובר כמו שהוא הופך להיות <span dir="ltr">L<sub>2</sub></span>. מה עושים עם <span dir="ltr">L<sub>1</sub></span>?</div>
+      <div class="hint">בפענוח מתחילים מהסבב האחרון: <span dir="ltr">R<sub>1</sub> = L<sub>2</sub></span> בחינם, ואת <span dir="ltr">L<sub>1</sub></span> מחשבים מ-<span dir="ltr">f<sub>2</sub></span>. אחר כך אותו דבר עם <span dir="ltr">f<sub>1</sub></span>.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>סבב 1:</strong> <span dir="ltr">L<sub>1</sub> = R<sub>0</sub> = 0111</span>. <span dir="ltr">f<sub>1</sub>(0111) = 0111 AND 0101 = 0101</span>, ולכן <span dir="ltr">R<sub>1</sub> = 0101 ⊕ 1100 = 1001</span>.</div>
+          <div class="reveal-step"><strong>סבב 2:</strong> <span dir="ltr">L<sub>2</sub> = R<sub>1</sub> = 1001</span>. <span dir="ltr">f<sub>2</sub>(1001) = 1001 AND 1010 = 1000</span>, ולכן <span dir="ltr">R<sub>2</sub> = 1000 ⊕ L<sub>1</sub> = 1000 ⊕ 0111 = 1111</span>. הפלט: <span dir="ltr">(1001, 1111)</span>.</div>
+          <div class="reveal-step"><strong>פענוח סבב 2:</strong> <span dir="ltr">R<sub>1</sub> = L<sub>2</sub> = 1001</span>, ו-<span dir="ltr">L<sub>1</sub> = f<sub>2</sub>(L<sub>2</sub>) ⊕ R<sub>2</sub> = 1000 ⊕ 1111 = 0111</span>.</div>
+          <div class="reveal-step"><strong>פענוח סבב 1:</strong> <span dir="ltr">R<sub>0</sub> = L<sub>1</sub> = 0111</span>, ו-<span dir="ltr">L<sub>0</sub> = f<sub>1</sub>(L<sub>1</sub>) ⊕ R<sub>1</sub> = 0101 ⊕ 1001 = 1100</span>. מתקבל שוב <span dir="ltr">(1100, 0111)</span>, אף על פי ששתי הפונקציות לא הפיכות, והן הופעלו בסדר <span dir="ltr">f<sub>2</sub></span> ואחריה <span dir="ltr">f<sub>1</sub></span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">c2-crypto-2.pdf</span>, עמ׳ 11–14. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>החצי השמאלי החדש בסבב אחד</td><td class="hide"><span dir="ltr">L<sub>i</sub> = R<sub>i-1</sub></span></td></tr>
+        <tr><td>החצי הימני החדש בסבב אחד</td><td class="hide"><span dir="ltr">R<sub>i</sub> = f<sub>i</sub>(R<sub>i-1</sub>) ⊕ L<sub>i-1</sub></span></td></tr>
+        <tr><td>ההופכי של סבב: <span dir="ltr">L<sub>i-1</sub></span></td><td class="hide"><span dir="ltr">f<sub>i</sub>(L<sub>i</sub>) ⊕ R<sub>i</sub></span></td></tr>
+        <tr><td>מה צריך להיות נכון לגבי <span dir="ltr">f<sub>i</sub></span> כדי שהרשת תהיה הפיכה</td><td class="hide">כלום: היא יכולה להיות כל פונקציה</td></tr>
+        <tr><td>סדר הפונקציות במעגל הפענוח</td><td class="hide"><span dir="ltr">f<sub>d</sub>, …, f<sub>1</sub></span></td></tr>
+        <tr><td>גודל המפתח וגודל הבלוק של DES</td><td class="hide">56 ביטים ו-64 ביטים</td></tr>
+        <tr><td>מתי DES נשבר בחיפוש ממצה</td><td class="hide">ב-1997</td></tr>
+        <tr><td>לובי-רקוף: כמה סבבים וכמה מפתחות</td><td class="hide">3 סבבים, 3 מפתחות בלתי תלויים</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">c2-crypto-2.pdf</span>, עמ׳ 10–15</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">חצאים של 4 ביטים, <span dir="ltr">f<sub>1</sub>(x) = x AND 1100</span> (פונקציה לא הפיכה). אחרי סבב אחד התקבל <span dir="ltr">(L<sub>1</sub>, R<sub>1</sub>) = (1001, 0110)</span>. מה היה הקלט <span dir="ltr">(L<sub>0</sub>, R<sub>0</sub>)</span>?</p>

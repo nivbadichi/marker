@@ -59,6 +59,16 @@
 
   <section class="lesson-block">
     <h2>3. ECB בתמונה</h2>
+    <aside class="think">
+      <p class="think-q">מצפינים תמונה שיש בה אזור גדול בצבע אחד, למשל רקע אחיד, בעזרת AES במצב ECB. איך ייראה האזור הזה בתמונה המוצפנת, ולמה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>הוא ייראה כחזרה של אותו דבר. הרקע האחיד מורכב מבלוקים גלויים זהים, וב-ECB <span dir="ltr">m<sub>1</sub> = m<sub>2</sub> ⇒ c<sub>1</sub> = c<sub>2</sub></span>, ולכן גם הבלוקים המוצפנים זהים. כך צורות בתמונה נשארות מזוהות, כמו קווי המתאר בתמונת הדיוקן בשקף.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       השקף הבא מראה את הבעיה בעין (באדיבות <span dir="ltr">B. Preneel</span>). משמאל יש תמונת דיוקן בשחור-לבן, "טקסט גלוי לדוגמה"
       (<span dir="ltr">An example plaintext</span>). מימין אותה תמונה אחרי הצפנה ב-AES במצב ECB
@@ -145,8 +155,47 @@
     <p class="source-tag">מקור: <span dir="ltr">c2-crypto-2.pdf</span>, עמ׳ 35–37</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>6. תרגול מודרך: מונה דטרמיניסטי על בלוקים של 4 ביטים</h2>
+    <div class="hints">
+      <p class="hints-q">לצורך התרגיל, ה-PRF נותנת: <span dir="ltr">F(k,0) = 0110</span>, <span dir="ltr">F(k,1) = 1010</span>, <span dir="ltr">F(k,2) = 0011</span>, <span dir="ltr">F(k,3) = 1100</span>. הצפינו במצב מונה דטרמיניסטי את ההודעה <span dir="ltr">m = (1001, 0101, 1001, 0101)</span>. האם <span dir="ltr">c[0] = c[2]</span>? ואם מצפינים עם אותו מפתח הודעה שנייה שבלוקה הראשון <span dir="ltr">0011</span>, מה מקבלים מה-XOR של שני הבלוקים המוצפנים הראשונים?</p>
+      <div class="hint">בלוק <span dir="ltr">i</span> עובר XOR עם <span dir="ltr">F(k,i)</span>, כלומר עם ערך אחר לכל בלוק. חשבו את <span dir="ltr">c[0]</span> ואת <span dir="ltr">c[2]</span>.</div>
+      <div class="hint">שני הבלוקים הגלויים <span dir="ltr">m[0]</span> ו-<span dir="ltr">m[2]</span> שווים. השוו את שני הבלוקים המוצפנים, ושאלו מה היה קורה לו היו מוצפנים ב-ECB.</div>
+      <div class="hint">ההודעה השנייה משתמשת שוב ב-<span dir="ltr">F(k,0)</span>. חשבו את <span dir="ltr">c′[0]</span>, ואז את <span dir="ltr">c[0] ⊕ c′[0]</span>, והשוו ל-<span dir="ltr">m[0] ⊕ m′[0]</span>.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>ההצפנה:</strong> <span dir="ltr">c[0] = 1001 ⊕ 0110 = 1111</span>, <span dir="ltr">c[1] = 0101 ⊕ 1010 = 1111</span>, <span dir="ltr">c[2] = 1001 ⊕ 0011 = 1010</span>, <span dir="ltr">c[3] = 0101 ⊕ 1100 = 1001</span>.</div>
+          <div class="reveal-step"><strong>ההשוואה:</strong> <span dir="ltr">c[0] = 1111</span> ו-<span dir="ltr">c[2] = 1010</span> שונים, אף על פי ש-<span dir="ltr">m[0] = m[2]</span>. ב-ECB שני בלוקים גלויים זהים היו נותנים שני בלוקים מוצפנים זהים. כאן כל בלוק קיבל ערך מונה אחר.</div>
+          <div class="reveal-step"><strong>הודעה שנייה:</strong> <span dir="ltr">c′[0] = 0011 ⊕ 0110 = 0101</span>. אז <span dir="ltr">c[0] ⊕ c′[0] = 1111 ⊕ 0101 = 1010</span>, וגם <span dir="ltr">m[0] ⊕ m′[0] = 1001 ⊕ 0011 = 1010</span>. זרם המפתח התבטל, והתוקף רואה את ה-XOR של שתי ההודעות.</div>
+          <div class="reveal-step"><strong>המסקנה:</strong> זו הסיבה שמצב מונה דטרמיניסטי טוב רק להודעה אחת לכל מפתח, כמו שהפרק אומר.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">c2-crypto-2.pdf</span>, עמ׳ 35–37. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>6. בדקו את עצמכם</h2>
+    <h2>7. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>נוסחת ההצפנה ב-ECB</td><td class="hide"><span dir="ltr">c[i] = E(k, m[i])</span></td></tr>
+        <tr><td>הבעיה של ECB, כפי שהשקף כותב</td><td class="hide"><span dir="ltr">m<sub>1</sub> = m<sub>2</sub> ⇒ c<sub>1</sub> = c<sub>2</sub></span></td></tr>
+        <tr><td>נוסחת ההצפנה במצב מונה דטרמיניסטי</td><td class="hide"><span dir="ltr">c[i] = m[i] ⊕ F(k, i)</span></td></tr>
+        <tr><td>מה מוצפן במצב מונה</td><td class="hide">המונה <span dir="ltr">0, 1, …, L</span>, ולא ההודעה</td></tr>
+        <tr><td>איזה סוג צופן מתקבל במצב מונה</td><td class="hide">צופן זרם שנבנה מ-PRF</td></tr>
+        <tr><td>מאיפה מתחיל המונה, ומה זה גורר</td><td class="hide">תמיד מ-0, ולכן אותו מפתח נותן אותו זרם מפתח</td></tr>
+        <tr><td>כמה הודעות מצפין כל מפתח בחלק הזה</td><td class="hide">הודעה אחת (מפתח חד-פעמי)</td></tr>
+        <tr><td>דוגמאות ל-F בשקף</td><td class="hide">AES ו-3DES</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">c2-crypto-2.pdf</span>, עמ׳ 34–37</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">טופס מוצפן ב-<span dir="ltr">ECB</span> בנוי מארבעה בלוקים: שם, ואחריו שלוש תשובות ״כן״ או ״לא״, כל תשובה בבלוק משלה. תוקף רואה שהבלוק המוצפן השני זהה לרביעי ושונה מהשלישי. מה הוא יודע?</p>

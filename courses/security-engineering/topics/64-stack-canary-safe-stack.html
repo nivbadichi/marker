@@ -36,6 +36,16 @@
 
   <section class="lesson-block">
     <h2>2. הקנרית: ערך ידוע בין החוצץ לכתובת החזרה</h2>
+    <aside class="think">
+      <p class="think-q">גלישה כותבת ברצף, מהחוצץ והלאה, והקנרית יושבת בין החוצץ לכתובת החזרה. האם גלישה שדורסת את כתובת החזרה יכולה לא לגעת בקנרית? ומה צריך להשוות לפני החזרה כדי לדעת שזה קרה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לא. כדי להגיע לכתובת החזרה הכתיבה הרציפה חייבת לעבור קודם דרך הקנרית ולשנות אותה (אלא אם התוקף יודע את ערכה וכותב אותו בחזרה, כמו בבלוק 5). לפני החזרה משווים את הקנרית לערך המקורי שלה: אם הם שונים, זו גלישה.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>השקף מציג את הרעיון בחמש שורות:</p>
     <ol>
       <li>הרעיון הפשוט: שמים ערך ידוע (אקראי) בין החוצץ לבין כתובת החזרה השמורה.</li>
@@ -213,8 +223,47 @@
     <p class="source-tag">מקור: <span dir="ltr">s1-secure-coding.pdf</span>, עמ׳ 49, 54</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: קלט של 20 ספרות</h2>
+    <div class="hints">
+      <p class="hints-q">בפונקציה <span dir="ltr">readPIN()</span> מהשקף יש חוצץ של 16 תווים, ומיד אחריו הקנרית (ארבעה בתים, עם הערך המקורי <span dir="ltr">0x01002236</span>). המשתמש מקליד את עשרים הספרות <span dir="ltr">01234567890123456789</span>. מה ייכנס לקנרית, מה תחליט הבדיקה לפני ה-<span dir="ltr">return</span>, ומה היה קורה באותו קלט במחסנית בטוחה?</p>
+      <div class="hint">החוצץ תופס את 16 הספרות הראשונות. אילו ספרות נשארות, ולאן הן נכתבות? זכרו שהקנרית היא הדבר הראשון אחרי החוצץ.</div>
+      <div class="hint">בשקף, הספרות <span dir="ltr">0123</span> מופיעות כערך <span dir="ltr">0x33323130</span>, והספרות <span dir="ltr">4567</span> כ-<span dir="ltr">0x37363534</span>. מהדוגמאות האלה אפשר להבין איך ספרות הופכות לבתים: כל ספרה נכתבת כ-<span dir="ltr">0x3</span> ואחריה הספרה עצמה, וסדר הספרות בערך מתהפך.</div>
+      <div class="hint">משווים את הערך החדש בקנרית ל-<span dir="ltr">0x01002236</span>. מה אומרת הבדיקה כשהם שונים? ובמחסנית בטוחה, איזה אזור קיבל את הספרות העודפות?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>שלב 1:</strong> 16 הספרות הראשונות (<span dir="ltr">0123456789012345</span>) ממלאות את החוצץ. ארבע הספרות הבאות, <span dir="ltr">6789</span>, נכתבות על הקנרית.</div>
+          <div class="reveal-step"><strong>שלב 2:</strong> לפי כלל הקידוד מהשקף, <span dir="ltr">6789</span> הופך ל-<span dir="ltr">0x36 0x37 0x38 0x39</span>, ובגלל ההיפוך הערך בקנרית הוא <span dir="ltr">0x39383736</span>.</div>
+          <div class="reveal-step"><strong>שלב 3:</strong> <span dir="ltr">0x01002236 ≠ 0x39383736</span>, ולכן הבדיקה לפני ה-<span dir="ltr">return</span> מזהה גלישה והתוכנית יוצאת (<span dir="ltr">exit</span>) בלי לקפוץ לכתובת החזרה.</div>
+          <div class="reveal-step"><strong>במחסנית בטוחה:</strong> הספרות העודפות נכתבות במחסנית הלא בטוחה, ושם אין כתובת חזרה. התוכנית ממשיכה כרגיל, כמו בהדגמה שבה היא ענתה <span dir="ltr">Wrong PIN!</span> ומבקשת שוב.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">s1-secure-coding.pdf</span>, עמ׳ 45–47, 53–54. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>איפה יושבת הקנרית</td><td class="hide">בין החוצץ לכתובת החזרה</td></tr>
+        <tr><td>מתי בודקים אותה</td><td class="hide">רגע לפני ה-<span dir="ltr">return</span></td></tr>
+        <tr><td>מה קורה כשהערך השתנה</td><td class="hide">התוכנית נעצרת ("הורגים" אותה)</td></tr>
+        <tr><td>הדגל של <span dir="ltr">gcc</span></td><td class="hide"><span dir="ltr">-fstack-protector-all</span></td></tr>
+        <tr><td>אילו חוצצים מוגנים כברירת מחדל לפי השקף</td><td class="hide">רק חוצצים גדולים מ-8 בתים</td></tr>
+        <tr><td>מה שובר את הקנרית</td><td class="hide">דליפת ערכה, למשל באג <span dir="ltr">printf</span></td></tr>
+        <tr><td>הדגל של <span dir="ltr">clang</span> למחסנית בטוחה</td><td class="hide"><span dir="ltr">-fsanitize=safe-stack</span></td></tr>
+        <tr><td>מה יושב במחסנית הלא בטוחה</td><td class="hide">החוצצים והמשתנים המקומיים</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">s1-secure-coding.pdf</span>, עמ׳ 44–54</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מישהו מציע לשים את הקנרית <strong>אחרי</strong> כתובת החזרה, כך שגלישה תגיע קודם לכתובת החזרה ורק אחר כך לקנרית, "כדי שתשמור עליה מבחוץ". מה ייצא מזה?</p>

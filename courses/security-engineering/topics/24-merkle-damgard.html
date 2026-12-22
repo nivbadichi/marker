@@ -34,6 +34,16 @@
 
   <section class="lesson-block">
     <h2>2. הבנייה האיטרטיבית</h2>
+    <aside class="think">
+      <p class="think-q">ההודעה מחולקת לבלוקים <span dir="ltr">m[0], m[1], m[2]</span>, ובסוף צריך בלוק ריפוד <span dir="ltr">PB</span>. אם שלושת הבלוקים מלאים לגמרי ואין בבלוק האחרון מקום ל-<span dir="ltr">PB</span>, כמה פעמים תרוץ פונקציית הדחיסה <span dir="ltr">h</span>, ומה יהיה <span dir="ltr">H(m)</span>?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>ארבע פעמים. כשאין מקום ל-<span dir="ltr">PB</span> מוסיפים בלוק נוסף, ולכן <span dir="ltr">H<sub>1</sub> = h(IV, m[0])</span>, <span dir="ltr">H<sub>2</sub> = h(H<sub>1</sub>, m[1])</span>, <span dir="ltr">H<sub>3</sub> = h(H<sub>2</sub>, m[2])</span> ו-<span dir="ltr">H<sub>4</sub> = h(H<sub>3</sub>, PB)</span>. הגיבוב הוא <span dir="ltr">H(m) = H<sub>4</sub></span>.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       נתונה <span class="term" data-term="compression-function">פונקציית דחיסה</span> (<span dir="ltr">compression function</span>) <span dir="ltr">h: T × X → T</span>:
       היא מקבלת ערך באורך של תג ובלוק הודעה אחד, ומחזירה ערך באורך של תג. ממנה מקבלים <span dir="ltr">H: X<sup>≤L</sup> → T</span>, שמקבלת הודעה של עד <span dir="ltr">L</span> בלוקים.
@@ -157,8 +167,47 @@ H(m) = H_4</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">c4-crypto-4.pdf</span>, עמ׳ 19 (וגם עמ׳ 7, 13)</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>6. תרגול מודרך: מה משתנה כששנים בלוק אחד</h2>
+    <div class="hints">
+      <p class="hints-q">הודעה בת ארבעה בלוקים, כשהבלוק האחרון <span dir="ltr">m[3]</span> מכיל גם את <span dir="ltr">PB</span>, כמו בציור. משנים רק את <span dir="ltr">m[2]</span>. (א) אילו מהערכים <span dir="ltr">H<sub>1</sub>, H<sub>2</sub>, H<sub>3</sub>, H<sub>4</sub></span> משתנים? (ב) בעץ מרקל עם ארבעה בלוקי נתונים <span dir="ltr">L1…L4</span> משנים רק את <span dir="ltr">L3</span>. אילו משבעת הגיבובים שבעץ משתנים? (ג) מה משותף לשני המבנים ומה שונה?</p>
+      <div class="hint">בשרשרת כל ערך נקבע לפי הערך הקודם ולפי הבלוק הנוכחי. מאיזה ערך מתחילה ההשפעה של <span dir="ltr">m[2]</span>, ולאן היא ממשיכה?</div>
+      <div class="hint">בעץ הגיבוב של כל צומת נקבע רק לפי שני הצמתים שמתחתיו. עקבו אחרי <span dir="ltr">L3</span> כלפי מעלה עד הראש.</div>
+      <div class="hint">ספרו בכל מבנה כמה ערכים נשארו כשהיו, והשוו אם הערך האחרון (<span dir="ltr">H(m)</span> או <span dir="ltr">Top Hash</span>) משתנה.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>שרשרת:</strong> <span dir="ltr">H<sub>1</sub> = h(IV, m[0])</span> ו-<span dir="ltr">H<sub>2</sub> = h(H<sub>1</sub>, m[1])</span> מחושבים לפני <span dir="ltr">m[2]</span> ולכן לא משתנים. <span dir="ltr">H<sub>3</sub> = h(H<sub>2</sub>, m[2])</span> משתנה, ואחריו גם <span dir="ltr">H<sub>4</sub></span>, כי הוא תלוי ב-<span dir="ltr">H<sub>3</sub></span>. משתנים 2 מתוך 4, כולל הגיבוב <span dir="ltr">H(m) = H<sub>4</sub></span>.</div>
+          <div class="reveal-step"><strong>עץ:</strong> <span dir="ltr">Hash 1-0 = hash(L3)</span> משתנה, אחריו <span dir="ltr">Hash 1</span> (הוא מגבב את <span dir="ltr">Hash 1-0</span> ו-<span dir="ltr">Hash 1-1</span>) ואחריו <span dir="ltr">Top Hash</span>. הצמתים <span dir="ltr">Hash 0-0, Hash 0-1, Hash 1-1, Hash 0</span> נשארים. משתנים 3 מתוך 7.</div>
+          <div class="reveal-step"><strong>משותף:</strong> בשני המבנים הערך האחרון משתנה, ולכן שינוי בבלוק אחד מתגלה.</div>
+          <div class="reveal-step"><strong>שונה:</strong> בשרשרת כל ערך אחרי נקודת השינוי משתנה. בעץ משתנה רק המסלול מהבלוק עד הראש.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">c4-crypto-4.pdf</span>, עמ׳ 16, 18. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>6. בדקו את עצמכם</h2>
+    <h2>7. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>הערך ההתחלתי <span dir="ltr">H<sub>0</sub></span></td><td class="hide"><span dir="ltr">IV</span> קבוע, לא סודי ולא אקראי</td></tr>
+        <tr><td>צעד אחד בשרשרת</td><td class="hide"><span dir="ltr">H<sub>i+1</sub> = h(H<sub>i</sub>, m[i])</span></td></tr>
+        <tr><td>מה הגיבוב <span dir="ltr">H(m)</span></td><td class="hide">משתנה השרשור האחרון</td></tr>
+        <tr><td>מה בבלוק הריפוד <span dir="ltr">PB</span></td><td class="hide"><span dir="ltr">1000…0</span> ואורך ההודעה ב-64 ביט</td></tr>
+        <tr><td>המשפט של הבנייה</td><td class="hide"><span dir="ltr">h</span> עמידה להתנגשויות ⇒ <span dir="ltr">H</span> עמידה להתנגשויות</td></tr>
+        <tr><td>שלוש השכבות של <span dir="ltr">SHA-256</span></td><td class="hide"><span dir="ltr">Merkle-Damgård</span>, דחיסת <span dir="ltr">Davies-Meyer</span>, צופן <span dir="ltr">SHACAL-2</span></td></tr>
+        <tr><td>המצב בסבב של <span dir="ltr">SHA-1</span></td><td class="hide">חמש מילים של 32 ביט: <span dir="ltr">A, B, C, D, E</span></td></tr>
+        <tr><td>על מה תלוי <span dir="ltr">Top Hash</span> בעץ מרקל</td><td class="hide">על כל בלוקי הנתונים</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">c4-crypto-4.pdf</span>, עמ׳ 16–19</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">שתי הודעות באורך ארבעה בלוקים זהות בשלושת הבלוקים הראשונים, ושונות רק בבלוק האחרון. בבניית <span dir="ltr">Merkle-Damgård</span>, אילו משתני שרשור בהכרח שווים בשתי ההודעות?</p>

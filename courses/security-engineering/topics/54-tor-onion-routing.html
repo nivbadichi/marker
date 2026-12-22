@@ -159,6 +159,16 @@ Green links are encrypted, red links are in the clear.</code></pre>
 
   <section class="lesson-block">
     <h2>6. החבילה המקוננת: כל שכבה מגלה רק את הכתובת הבאה</h2>
+    <aside class="think">
+      <p class="think-q">לפני הטבלה: הצומת הראשון בנתיב מכיר את אליס, והצומת האחרון מכיר את בוב. האם יש משתתף במסלול שמכיר את שניהם? ולמה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לא. הצומת הראשון יודע מאיפה החבילה באה ולאן להעביר אותה, אבל השכבות הפנימיות סגורות בפניו, ולכן הוא לא רואה את בוב. הצומת האחרון מכיר את בוב אבל לא את אליס. זו הסיבה שהמסלול מסתיר מי מדבר עם מי.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       השקף הבא מצייר את החבילה עצמה כקופסאות זו בתוך זו:
     </p>
@@ -198,8 +208,47 @@ Green links are encrypted, red links are in the clear.</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">n3-network-3.pdf</span>, עמ׳ 7–9; מועד א 2024, שאלה 2</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: כמה שכבות על כל קישור</h2>
+    <div class="hints">
+      <p class="hints-q">אליס שולחת הודעה לבוב דרך שלושה צמתי <span dir="ltr">Tor</span>. לכל אחד מארבעת הקישורים (אליס לצומת 1, צומת 1 לצומת 2, צומת 2 לצומת 3, צומת 3 לבוב) כתבו כמה שכבות הצפנה עוטפות את ההודעה, ואם הקישור מוצפן או גלוי.</p>
+      <div class="hint">באיזה סדר הלקוח עוטף את השכבות, ומי מהצמתים מקלף ראשון?</div>
+      <div class="hint">כל צומת מקלף שכבה אחת בדיוק. כמה שכבות היו על ההודעה לפני כל צומת, וכמה אחריו?</div>
+      <div class="hint">בשקף של <span dir="ltr">EFF</span> יש קישורים מסומנים בירוק וקישור אחד מסומן באדום. איזה קישור זה, ומה זה אומר?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>אליס לצומת 1:</strong> שלוש שכבות (<span dir="ltr">k1</span> מבחוץ, אחריה <span dir="ltr">k2</span> ו-<span dir="ltr">k3</span>). הקישור מוצפן.</div>
+          <div class="reveal-step"><strong>צומת 1 לצומת 2:</strong> שתי שכבות, כי <span dir="ltr">k1</span> כבר קולפה. הקישור מוצפן.</div>
+          <div class="reveal-step"><strong>צומת 2 לצומת 3:</strong> שכבה אחת, <span dir="ltr">k3</span>. הקישור מוצפן.</div>
+          <div class="reveal-step"><strong>צומת 3 לבוב:</strong> אין שכבות. זה הקישור האדום, שעובר בגלוי (in the clear), כך שההודעה גלויה למי שמאזין לו.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">n3-network-3.pdf</span>, עמ׳ 6–9. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה מסתירה אנונימיות, בניגוד להצפנה רגילה</td><td class="hide">מי מדבר עם מי</td></tr>
+        <tr><td>מה פירוש השם <span dir="ltr">Tor</span></td><td class="hide"><span dir="ltr">The Onion Routing</span> (ניתוב בצל)</td></tr>
+        <tr><td>המפתחות שיש ללקוח</td><td class="hide">שלושתם: <span dir="ltr">k1</span>, <span dir="ltr">k2</span>, <span dir="ltr">k3</span></td></tr>
+        <tr><td>המפתחות שיש לכל צומת</td><td class="hide">מפתח אחד בלבד</td></tr>
+        <tr><td>סדר העטיפה של הלקוח</td><td class="hide">קודם <span dir="ltr">k3</span> (פנימית), אחר כך <span dir="ltr">k2</span>, ולבסוף <span dir="ltr">k1</span> (חיצונית)</td></tr>
+        <tr><td>כמה צמתים במסלול ואיך נבחר</td><td class="hide">שלושה, במסלול אקראי</td></tr>
+        <tr><td>איזה קישור לא מוצפן</td><td class="hide">האחרון, מהצומת השלישי לשרת</td></tr>
+        <tr><td>מה הצומת הראשון מכיר</td><td class="hide">את אליס, ולא את בוב</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">n3-network-3.pdf</span>, עמ׳ 6–9</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">אליס גולשת לבנק ב-<span dir="ltr">HTTPS</span> בלי Tor, ואומרת: "התעבורה מוצפנת, אז ספק האינטרנט לא יודע לאיזה אתר נכנסתי". האם היא צודקת?</p>

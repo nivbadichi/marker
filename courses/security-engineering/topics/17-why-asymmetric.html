@@ -35,6 +35,16 @@
 
   <section class="lesson-block">
     <h2>2. המגבלות של הצפנה סימטרית</h2>
+    <aside class="think">
+      <p class="think-q">בכל זוג משתמשים צריך מפתח סודי משלו. כמה מפתחות צריך כשיש 4 משתמשים? ובמערכת של 100 משתמשים? נסו לספור זוגות.</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>ל-4 משתמשים יש 6 זוגות, ולכן 6 מפתחות. ל-100 משתמשים יש <span dir="ltr">100 · 99 / 2 = 4950</span> זוגות, ולכן 4950 מפתחות. זו הנוסחה <span dir="ltr">n · (n−1) / 2</span> של השקף: המספר גדל בערך כמו ריבוע מספר המשתמשים.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>השקף מונה שתי בעיות גדולות.</p>
     <p>
       <strong>הבעיה הראשונה: הפצת מפתחות</strong> (<span class="term" data-term="key-distribution"><span dir="ltr">Key Distribution</span></span>).
@@ -166,8 +176,47 @@
     <p class="source-tag">מקור: <span dir="ltr">c3-crypto-3.pdf</span>, עמ׳ 5–6</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>6. תרגול מודרך: כמה מפתחות כשמצטרפים משתמשים</h2>
+    <div class="hints">
+      <p class="hints-q">ברשת סימטרית יש 12 משתמשים, ולכל זוג מפתח סודי משלו. מצטרפים אליה עוד 3 משתמשים. כמה מפתחות סודיים נוספים צריך ליצור? וכמה זוגות מפתחות אסימטריים נוספים נדרשים באותו מצב, אם לכל משתתף יש זוג אחד?</p>
+      <div class="hint">חשבו את מספר המפתחות לפני ההצטרפות לפי <span dir="ltr">n · (n−1) / 2</span>.</div>
+      <div class="hint">חשבו אותו דבר עבור 15 משתמשים. כמה מפתחות נוספו?</div>
+      <div class="hint">בדקו בדרך אחרת: כל מצטרף חדש צריך מפתח מול כל מי שכבר ברשת. ולאסימטרי: כמה זוגות מפתחות יש לכל משתתף?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>לפני:</strong> <span dir="ltr">12 · 11 / 2 = 66</span> מפתחות.</div>
+          <div class="reveal-step"><strong>אחרי:</strong> <span dir="ltr">15 · 14 / 2 = 105</span> מפתחות, כלומר <span dir="ltr">105 − 66 = 39</span> מפתחות חדשים.</div>
+          <div class="reveal-step"><strong>בדיקה:</strong> המצטרף הראשון צריך 12 מפתחות (מול כל הקיימים), השני 13 (מול 12 ומול הראשון החדש), והשלישי 14: <span dir="ltr">12 + 13 + 14 = 39</span>.</div>
+          <div class="reveal-step"><strong>אסימטרי:</strong> לכל משתתף זוג מפתחות אחד, ולכן שלושה מצטרפים מוסיפים 3 זוגות מפתחות בלבד.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">c3-crypto-3.pdf</span>, עמ׳ 2, 4. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>6. בדקו את עצמכם</h2>
+    <h2>7. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>כמה מפתחות סודיים צריך ל-<span dir="ltr">n</span> משתמשים בהצפנה סימטרית</td><td class="hide"><span dir="ltr">n · (n−1) / 2</span></td></tr>
+        <tr><td>כמה מפתחות ל-10 משתמשים</td><td class="hide">45</td></tr>
+        <tr><td>שתי המגבלות של סימטרית</td><td class="hide">הפצת מפתחות ויחסי אמון סימטריים</td></tr>
+        <tr><td>תכונה שהצפנה סימטרית לא תומכת בה</td><td class="hide">אי-התכחשות (non-repudiation)</td></tr>
+        <tr><td>שלוש הסכמות האסימטריות</td><td class="hide">החלפת מפתחות, הצפנה, חתימה</td></tr>
+        <tr><td>בהצפנה אסימטרית: מי מצפין ומי מפענח</td><td class="hide">כל אחד יכול להצפין; רק A יכול לפענח</td></tr>
+        <tr><td>בחתימה: מי חותם ומי בודק</td><td class="hide">רק A יכול לחתום; כל אחד יכול לבדוק</td></tr>
+        <tr><td>למה משמשת בעיקר הצפנה אסימטרית</td><td class="hide">לשליחת מפתח שיחה סימטרי (עטיפת מפתח)</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">c3-crypto-3.pdf</span>, עמ׳ 2–6</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">חשבו: ברשת של 100 משתמשים, אם כל זוג צריך מפתח סימטרי משלו, כמה מפתחות סודיים צריך? ואם לכל משתמש יש זוג מפתחות אסימטרי, כמה זוגות מפתחות צריך?</p>

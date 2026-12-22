@@ -52,6 +52,16 @@
 
   <section class="lesson-block">
     <h2>3. קבצים ותיקיות: rwx ובסיס 8</h2>
+    <aside class="think">
+      <p class="think-q">לכל קובץ יש שלושה סוגי ניגשים (בעלים, קבוצה, אחרים), ולכל אחד שלוש פעולות (קריאה, כתיבה, הרצה). כמה סיביות צריך כדי לתאר את כל ההרשאות של קובץ? ולמה נוח לכתוב אותן בבסיס 8?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>9 סיביות: 3 ניגשים כפול 3 פעולות. כל ספרה בבסיס 8 היא בדיוק 3 סיביות, ולכן ספרה אחת מתארת את ההרשאות של ניגש אחד, ושלוש ספרות מתארות את הקובץ כולו.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>לפי השקף, אלה הפעולות שאפשר לבצע:</p>
     <table>
       <thead><tr><th>על מה</th><th>פעולות</th></tr></thead>
@@ -222,8 +232,46 @@
     <p class="source-tag">מקור: <span dir="ltr">s2-system-2.pdf</span>, עמ׳ 17, 43</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: מפענחים הרשאות</h2>
+    <div class="hints">
+      <p class="hints-q">קובץ מסומן <span dir="ltr">rwxr-x---</span>. (א) מה הערך שלו בבסיס 8? (ב) קובץ אחר מסומן <span dir="ltr">640</span>: מה המחרוזת <span dir="ltr">rwx</span> שלו? (ג) תהליך של משתמש שנמצא בקבוצת הקובץ <span dir="ltr">640</span>, אבל אינו הבעלים ואינו root, רוצה לכתוב לקובץ. האם מותר?</p>
+      <div class="hint">חלקו את המחרוזת לשלוש קבוצות של שלוש: בעלים, קבוצה, כל השאר.</div>
+      <div class="hint">בכל שלשה, <span dir="ltr">r</span> שווה 4, <span dir="ltr">w</span> שווה 2, <span dir="ltr">x</span> שווה 1, ומקף שווה 0. מחברים את הערכים של מה שמופיע.</div>
+      <div class="hint">בסעיף (ג), לאיזו ספרה של <span dir="ltr">640</span> מתייחסים כשהתהליך חבר בקבוצה? והאם יש בה כתיבה?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> <span dir="ltr">rwx</span> = 4+2+1 = 7, <span dir="ltr">r-x</span> = 4+1 = 5, <span dir="ltr">---</span> = 0. התוצאה: <span dir="ltr">750</span>.</div>
+          <div class="reveal-step"><strong>(ב)</strong> 6 = 4+2 = <span dir="ltr">rw-</span>, 4 = <span dir="ltr">r--</span>, 0 = <span dir="ltr">---</span>. המחרוזת: <span dir="ltr">rw-r-----</span>.</div>
+          <div class="reveal-step"><strong>(ג)</strong> ספרת הקבוצה היא 4, כלומר <span dir="ltr">r--</span>: קריאה בלבד, בלי כתיבה. לכן אסור. רק לבעלים (הספרה 6) ול-root מותר לכתוב.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">s2-system-2.pdf</span>, עמ׳ 11–12. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>ה-<span dir="ltr">uid</span> של root</td><td class="hide">0</td></tr>
+        <tr><td>הערכים של <span dir="ltr">r, w, x</span> בבסיס 8</td><td class="hide">4, 2, 1</td></tr>
+        <tr><td><span dir="ltr">rw-r--r--</span> בבסיס 8</td><td class="hide"><span dir="ltr">644</span></td></tr>
+        <tr><td>מי רשאי לשנות הרשאות של קובץ</td><td class="hide">הבעלים (וגם root, שעוקף את רוב הבדיקות)</td></tr>
+        <tr><td>מה הרצה על תיקייה מאפשרת</td><td class="hide">חיפוש שם (<span dir="ltr">lookup</span>), לא הצגת רשימת הקבצים</td></tr>
+        <tr><td>מי רשאי לנפות תהליך או לשלוח לו אות</td><td class="hide">תהליך עם אותו UID (כמעט תמיד)</td></tr>
+        <tr><td>מי רשאי להאזין על פורט מתחת ל-1024</td><td class="hide">רק root</td></tr>
+        <tr><td>מתי נבדקת ההרשאה לקובץ</td><td class="hide">ברגע הפתיחה (<span dir="ltr">open</span>)</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">s2-system-2.pdf</span>, עמ׳ 10–17</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">ל-<span dir="ltr">bob</span> יש על התיקייה <span dir="ltr">/data</span> הרשאת הרצה (<span dir="ltr">x</span>) בלבד. בתוכה יש קובץ <span dir="ltr">report.txt</span> שמותר לכולם לקרוא, ו-<span dir="ltr">bob</span> יודע את שמו. מה הוא יכול לעשות?</p>

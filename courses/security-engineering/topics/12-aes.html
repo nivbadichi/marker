@@ -65,6 +65,16 @@
 
   <section class="lesson-block">
     <h2>4. המבנה של AES-128</h2>
+    <aside class="think">
+      <p class="think-q">בלוק של AES הוא 16 בתים, ומפתח הסבב הוא באותו גודל כמו המצב. יש XOR עם מפתח לפני הסבב הראשון ועוד אחד בסוף כל אחד מ-10 הסבבים. כמה בתים של מפתחות סבב צריך בסך הכול?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>11 מפתחות (אחד לפני הסבבים ועוד אחד לכל סבב), כל אחד 16 בתים: <span dir="ltr">11 × 16 = 176</span> בתים. לכן הרחבת המפתח מנפחת את המפתח מ-16 בתים ל-176.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>השקף מראה את <span dir="ltr">AES</span> עם מפתח של 128 ביטים:</p>
     <ul>
       <li><strong>המצב</strong>: הקלט מסודר כמטריצה של <span dir="ltr">4 × 4</span> בתים, כלומר 16 בתים = 128 ביטים.</li>
@@ -210,8 +220,47 @@
     <p class="source-tag">מקור: <span dir="ltr">c2-crypto-2.pdf</span>, עמ׳ 33</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>10. תרגול מודרך: ShiftRows על בתים חדשים</h2>
+    <div class="hints">
+      <p class="hints-q">לפי <span dir="ltr">b<sub>i,j</sub> = a<sub>i,(j+i) % 4</sub></span>, שורה 2 של המצב לפני השלב היא <span dir="ltr">11 22 33 44</span> ושורה 3 היא <span dir="ltr">0A 1B 2C 3D</span>. מה יהיו שתי השורות אחרי ShiftRows? ולאילו עמודות מגיעים ארבעת הבתים של עמודה 0 (אחד מכל שורה)?</p>
+      <div class="hint">שורה <span dir="ltr">i</span> מסתובבת שמאלה ב-<span dir="ltr">i</span> בתים. בשורה 3 מסובבים שלוש פעמים שמאלה.</div>
+      <div class="hint">כדי לחשב <span dir="ltr">b<sub>2,0</sub></span> מציבים: <span dir="ltr">b<sub>2,0</sub> = a<sub>2,(0+2)%4</sub> = a<sub>2,2</sub></span>. אותו דבר לשאר המקומות בשורה.</div>
+      <div class="hint">הבית <span dir="ltr">a<sub>i,0</sub></span> נכנס למקום <span dir="ltr">b<sub>i,j</sub></span> שעבורו <span dir="ltr">(j+i) % 4 = 0</span>. מצאו <span dir="ltr">j</span> לכל <span dir="ltr">i = 0, 1, 2, 3</span>.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>שורה 2:</strong> <span dir="ltr">b<sub>2,0</sub> = a<sub>2,2</sub> = 33</span>, <span dir="ltr">b<sub>2,1</sub> = a<sub>2,3</sub> = 44</span>, <span dir="ltr">b<sub>2,2</sub> = a<sub>2,0</sub> = 11</span>, <span dir="ltr">b<sub>2,3</sub> = a<sub>2,1</sub> = 22</span>. התוצאה: <span dir="ltr">33 44 11 22</span>.</div>
+          <div class="reveal-step"><strong>שורה 3:</strong> <span dir="ltr">b<sub>3,j</sub> = a<sub>3,(j+3)%4</sub></span>, ולכן <span dir="ltr">3D 0A 1B 2C</span>.</div>
+          <div class="reveal-step"><strong>עמודה 0:</strong> שורה 0 לא זזה ונשארת בעמודה 0. שורה 1 זזה בבית אחד: <span dir="ltr">(j+1)%4 = 0</span> נותן <span dir="ltr">j = 3</span>. בשורה 2 <span dir="ltr">j = 2</span>, ובשורה 3 <span dir="ltr">j = 1</span>.</div>
+          <div class="reveal-step"><strong>המסקנה:</strong> ארבעת הבתים של עמודה אחת מתפזרים לעמודות 0, 3, 2, 1, כלומר לארבע עמודות שונות. זה מה שמאפשר ל-MixColumns בסבב הבא לערבב אותם עם בתים מעמודות אחרות.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">c2-crypto-2.pdf</span>, עמ׳ 26, 30–33. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>10. בדקו את עצמכם</h2>
+    <h2>11. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>סוג הצופן של AES</td><td class="hide">רשת החלפה-תמורה, לא פייסטל</td></tr>
+        <tr><td>גודל הבלוק וגדלי המפתח האפשריים</td><td class="hide">בלוק 128 ביטים; מפתח 128, 192 או 256 ביטים</td></tr>
+        <tr><td>איך מסודר המצב</td><td class="hide">מטריצה של <span dir="ltr">4 × 4</span> בתים</td></tr>
+        <tr><td>מספר הסבבים ב-AES-128</td><td class="hide">10</td></tr>
+        <tr><td>ארבעת שלבי הסבב לפי הסדר</td><td class="hide">SubBytes, ShiftRows, MixColumns, AddRoundKey</td></tr>
+        <tr><td>מה חסר בסבב האחרון</td><td class="hide">MixColumns</td></tr>
+        <tr><td>גודל המפתח המורחב ב-AES-128</td><td class="hide">176 בתים</td></tr>
+        <tr><td>אחרי כמה סבבים בית אחד משפיע על כל 16 הבתים</td><td class="hide">אחרי שני סבבים</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">c2-crypto-2.pdf</span>, עמ׳ 23–33</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>12. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">סטודנט רוצה לפענח <span dir="ltr">AES</span> כמו שמפענחים <span dir="ltr">DES</span>: להריץ את אותם סבבים בדיוק, רק עם מפתחות הסבב בסדר הפוך. למה זה לא יעבוד?</p>

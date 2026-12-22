@@ -96,6 +96,16 @@
 
   <section class="lesson-block">
     <h2>4. חבילת ה-VPN: מה מוצפן ומה מאומת</h2>
+    <aside class="think">
+      <p class="think-q">בחבילת VPN החבילה המקורית כולה, כולל הכותרת שלה, מוצפנת. אם כך, איך הנתבים באינטרנט יודעים לאן לשלוח אותה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לחבילה יש כותרת חדשה (<span dir="ltr">New IP Header</span>) שאינה מוצפנת, והכתובות בה הן כתובות שני השערים. הנתבים באינטרנט קוראים רק אותה, ולכן הם מעבירים את החבילה משער לשער בלי לראות את הכתובות הפנימיות.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>השקף "<span dir="ltr">VPN PACKET</span>" מראה איך נראית החבילה העוטפת, מתחילתה לסופה:</p>
 <pre><code>New IP Header | ESP Header | IP Header | TCP/UDP | DATA | ESP Trailer | ESP Auth Trailer
                              \_______ Original IP Packet _______/</code></pre>
@@ -162,8 +172,47 @@
     <p class="source-tag">מקור: מועד א 2024, שאלה 2 ופתרונה; <span dir="ltr">n3-network-3.pdf</span>, עמ׳ 7–9, 20–21</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>6. תרגול מודרך: מה תג האימות תופס</h2>
+    <div class="hints">
+      <p class="hints-q">חבילת VPN עוברת באינטרנט, ומישהו בדרך משנה בה דבר אחד. לפי שני החצים בתחתית שקף <span dir="ltr">VPN PACKET</span>, עבור כל שינוי: האם תג האימות (<span dir="ltr">ESP Auth Trailer</span>) מכסה את החלק שהשתנה? (א) שינוי ב-<span dir="ltr">ESP Header</span>. (ב) שינוי בתוך ה-<span dir="ltr">DATA</span> המוצפן. (ג) שינוי ב-<span dir="ltr">New IP Header</span>.</p>
+      <div class="hint">מצאו את החץ "Signed by ESP Auth Trailer". מאיזה חלק הוא מתחיל, ובאיזה חלק הוא נגמר?</div>
+      <div class="hint">סמנו על הרצף <span dir="ltr">New IP Header | ESP Header | IP Header | TCP/UDP | DATA | ESP Trailer | ESP Auth Trailer</span> את כל החלקים שנמצאים בין שני קצות החץ.</div>
+      <div class="hint">עכשיו בדקו כל אחד משלושת השינויים: האם החלק שלו בתוך הטווח שסימנתם?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>הטווח המאומת:</strong> מה-<span dir="ltr">ESP Header</span> ועד ה-<span dir="ltr">ESP Trailer</span>, כלומר <span dir="ltr">ESP Header</span>, <span dir="ltr">IP Header</span>, <span dir="ltr">TCP/UDP</span>, <span dir="ltr">DATA</span> ו-<span dir="ltr">ESP Trailer</span>.</div>
+          <div class="reveal-step"><strong>(א) <span dir="ltr">ESP Header</span>:</strong> בתוך הטווח, ולכן מכוסה.</div>
+          <div class="reveal-step"><strong>(ב) <span dir="ltr">DATA</span>:</strong> גם הוא בתוך הטווח, ולכן מכוסה. האימות מכסה את מה שכבר מוצפן, והשער המקבל יכול לבדוק את התג לפני שהוא מפענח.</div>
+          <div class="reveal-step"><strong>(ג) <span dir="ltr">New IP Header</span>:</strong> מחוץ לטווח, ולכן התג לא מכסה אותו. זו הכותרת היחידה שגלויה לאינטרנט, והיא נושאת רק את כתובות השערים.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">n3-network-3.pdf</span>, עמ׳ 21. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>6. בדקו את עצמכם</h2>
+    <h2>7. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה VPN מחבר</td><td class="hide">רשתות פנימיות דרך האינטרנט, כאילו הן רשת אחת</td></tr>
+        <tr><td>מי הם שני קצות המנהרה</td><td class="hide">שני שערים (בציור: <span dir="ltr">A</span> ו-<span dir="ltr">B</span>)</td></tr>
+        <tr><td>הכתובות החיצוניות של המנהרה בציור</td><td class="hide"><span dir="ltr">192.0.2.6</span> ו-<span dir="ltr">192.0.2.129</span></td></tr>
+        <tr><td>כלל ההצפנה ליד שער <span dir="ltr">A</span></td><td class="hide"><span dir="ltr">encrypt to 10.1.0.0/24 from any</span></td></tr>
+        <tr><td>מה מוצפן בחבילת VPN</td><td class="hide">מה-<span dir="ltr">IP Header</span> המקורי ועד ה-<span dir="ltr">ESP Trailer</span></td></tr>
+        <tr><td>מה תג האימות מכסה</td><td class="hide">מה-<span dir="ltr">ESP Header</span> ועד ה-<span dir="ltr">ESP Trailer</span></td></tr>
+        <tr><td>מה גלוי לנתבים באינטרנט</td><td class="hide">ה-<span dir="ltr">New IP Header</span>, עם כתובות השערים</td></tr>
+        <tr><td>מי מפענח את החבילה ומוציא אותה לרשת הפנימית</td><td class="hide">השער בצד השני של המנהרה</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">n3-network-3.pdf</span>, עמ׳ 20–21</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">הארגון פותח סניף שלישי, עם הרשת <span dir="ltr">10.2.0.0/24</span> מאחורי שער חדש. בשער <span dir="ltr">A</span> נשאר רק הכלל <span dir="ltr">encrypt to 10.1.0.0/24 from any</span>. מה יקרה לחבילה מהמשרד הראשי אל <span dir="ltr">10.2.0.7</span>?</p>

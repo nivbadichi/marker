@@ -94,6 +94,16 @@
 
   <section class="lesson-block">
     <h2>4. הדליפה דרך כותרת Referer</h2>
+    <aside class="think">
+      <p class="think-q">לפני הדוגמה: אליס נכנסה לאתר שמעביר את מזהה המושב בתוך הכתובת, ולוחצת בו על קישור לאתר אחר. מה האתר השני מקבל על הדף שממנו הגיעה, ולמה זה בעיה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>הדפדפן שולח בבקשה את הכתובת הקודמת בכותרת <span dir="ltr">Referer</span>, כמו שהיא. אם בכתובת הקודמת יש מזהה מושב, האתר השני מקבל את המזהה, כלומר את המפתח לחשבון של אליס.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       בקשות <span dir="ltr">HTTP</span> שולחות בדרך כלל שדה <span class="term" data-term="referer-header"><span dir="ltr">Referer</span></span> עם הכתובת שממנה הגעתם.
       בדוגמה בשקף: לחיצה על קישור בדף <span dir="ltr">http://wetter.orf.at/steiermark</span> יוצרת בקשה ל-<span dir="ltr">news.orf.at</span>, ובבקשה יש
@@ -225,8 +235,50 @@ Referer: http://wetter.orf.at/steiermark/</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">n4-network-4.pdf</span>, עמ׳ 49–50</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: מה נשלח לאתר הבא</h2>
+    <div class="hints">
+      <p class="hints-q">אליס נמצאת בדף <span dir="ltr">https://mail.example/inbox.php?s=ab12</span> ולוחצת על קישור לדף <span dir="ltr">http://news.example/</span>. כתבו את שורת ה-<span dir="ltr">Referer</span> שבבקשה ל-<span dir="ltr">news.example</span>. אחר כך כתבו אותה שוב לאחר שהאתר עבר לשמור את המזהה בעוגייה, וציינו לאיזה אתר העוגייה נשלחת.</p>
+      <div class="hint">כותרת <span dir="ltr">Referer</span> מכילה את הכתובת הקודמת כמו שהיא. מהי הכתובת הקודמת כאן?</div>
+      <div class="hint">כשהמזהה עובר מהכתובת לעוגייה, מה נשאר בכתובת של הדף הקודם?</div>
+      <div class="hint">הדפדפן מחזיר עוגייה כשחוזרים לאותו דומיין ונתיב. האם <span dir="ltr">news.example</span> הוא אותו דומיין כמו <span dir="ltr">mail.example</span>?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>עם המזהה בכתובת:</strong>
+<pre><code>GET / HTTP/1.1
+Host: news.example
+Referer: https://mail.example/inbox.php?s=ab12</code></pre>האתר <span dir="ltr">news.example</span> קיבל את המזהה <span dir="ltr">ab12</span>, ומי שמחזיק בו נכנס לחשבון.</div>
+          <div class="reveal-step"><strong>עם עוגייה:</strong> הכתובת כבר לא מכילה את המזהה, ולכן השורה היא
+<pre><code>Referer: https://mail.example/inbox.php</code></pre></div>
+          <div class="reveal-step"><strong>לאן נשלחת העוגייה:</strong> רק בחזרה ל-<span dir="ltr">mail.example</span>, כי הדפדפן מחזיר עוגייה לאותו דומיין ונתיב. <span dir="ltr">news.example</span> לא מקבל אותה.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">n4-network-4.pdf</span>, עמ׳ 44–45, 48. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה אומר שה-HTTP הוא <span dir="ltr">stateless</span></td><td class="hide">כל בקשה נחשבת ללא קשר לקודמות, והשרת לא שומר מידע על המושב</td></tr>
+        <tr><td>מה יכול לזהות את המשתמש בין בקשות</td><td class="hide">מזהה מושב (<span dir="ltr">Session ID</span>)</td></tr>
+        <tr><td>דרישות ממזהה מושב</td><td class="hide">אקראי, ייחודי, ממרחב מפתחות גדול ולא צפוי</td></tr>
+        <tr><td>ארבע דרכים להעביר מזהה</td><td class="hide">כתובת, עוגייה, שדות נסתרים ואסימונים בכותרת</td></tr>
+        <tr><td>ארבע הדליפות בשכתוב כתובות</td><td class="hide">יומני שרת, היסטוריית דפדפן, העתקת כתובת וכותרת <span dir="ltr">Referer</span></td></tr>
+        <tr><td>איפה נמצא המזהה בשדות נסתרים</td><td class="hide">בגוף בקשת ה-<span dir="ltr">POST</span>, לא בכתובת</td></tr>
+        <tr><td>המחיר של שדות נסתרים</td><td class="hide">צריך להכניס את המזהה דינמית לכל טופס</td></tr>
+        <tr><td>עוגייה בלי <span dir="ltr">Expiration</span></td><td class="hide">עוגיית מושב, תקפה עד שהדפדפן נסגר</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">n4-network-4.pdf</span>, עמ׳ 42–46, 48</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">אתר נותן לכל משתמש <span class="term" data-term="session-id">מזהה מושב</span> שבנוי ממספר המשתמש ומשעת הכניסה בשניות. כל מזהה ייחודי. מה הבעיה?</p>

@@ -103,6 +103,16 @@
 
   <section class="lesson-block">
     <h2>5. לחיצת יד קצרה יותר ומוצפנת יותר</h2>
+    <aside class="think">
+      <p class="think-q">ב-<span dir="ltr">TLS 1.2</span> ההצפנה מתחילה רק ב-<span dir="ltr">ChangeCipherSpec</span>. האם תעודת השרת, שנשלחת לפני כן, עוברת מוצפנת?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לא. כל מה שנשלח לפני <span dir="ltr">ChangeCipherSpec</span>, כולל <span dir="ltr">Certificate</span>, עובר בגלוי. זו אחת הסיבות שב-<span dir="ltr">TLS 1.3</span> כל ההודעות אחרי <span dir="ltr">ServerHello</span> מוצפנות.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       כדי להבין מה השתפר, כדאי לחזור אל <span class="term" data-term="tls-handshake">לחיצת היד</span> (<span dir="ltr">Handshake</span>) של <span dir="ltr">TLS 1.2</span>, בתרחיש המלא:
     </p>
@@ -185,8 +195,47 @@
     <p class="source-tag">מקור: <span dir="ltr">n2-network-2.pdf</span>, עמ׳ 53</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: מה נשאר ב-TLS 1.3</h2>
+    <div class="hints">
+      <p class="hints-q">לשרת ישן יש ארבע אפשרויות: (1) <span dir="ltr">AES-CBC</span> עם <span dir="ltr">HMAC-SHA1</span>; (2) <span dir="ltr">RC4</span> עם <span dir="ltr">HMAC-MD5</span>; (3) <span dir="ltr">AES-GCM</span>; (4) דחיסה של הנתונים לפני ההצפנה. לפי המצגת, אילו מהן הוסרו ב-<span dir="ltr">TLS 1.3</span>, ומאיזו התקפה בפרקים הקודמים כל אחת הייתה שורש?</p>
+      <div class="hint">הרשימה של מה שהוסר ב-<span dir="ltr">TLS 1.3</span> כוללת: <span dir="ltr">SHA-1</span>, <span dir="ltr">MD5</span>, <span dir="ltr">DES</span>, <span dir="ltr">3DES</span>, <span dir="ltr">RC4</span>, <span dir="ltr">AES-CBC</span> ודחיסה.</div>
+      <div class="hint">שימו לב: <span dir="ltr">AES</span> עצמו לא הוסר. מה שהוסר הוא מצב ההפעלה <span dir="ltr">CBC</span> בשילוב <span dir="ltr">MAC-Encode-Encrypt</span>.</div>
+      <div class="hint">מה בא במקום <span dir="ltr">CBC</span> לפי המצגת, וכמה אלגוריתמים עושים סודיות ושלמות יחד באותה חבילה?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(1)</strong> הוסרה. <span dir="ltr">AES-CBC</span> היה שורש של אורקל ריפוד, של <span dir="ltr">Lucky 13</span> ושל <span dir="ltr">BEAST</span>, ו-<span dir="ltr">SHA-1</span> ברשימת ההסרה.</div>
+          <div class="reveal-step"><strong>(2)</strong> הוסרה. <span dir="ltr">RC4</span> היה שורש של ההטיות בזרם המפתח, ו-<span dir="ltr">MD5</span> ברשימת ההסרה.</div>
+          <div class="reveal-step"><strong>(3)</strong> נשארת. <span dir="ltr">AES-GCM</span> הוא הצפנה מאומתת: אלגוריתם אחד שנותן גם סודיות וגם שלמות, בלי ריפוד ובלי הסדר <span dir="ltr">MAC-Encode-Encrypt</span>.</div>
+          <div class="reveal-step"><strong>(4)</strong> הוסרה. הדחיסה הייתה שורש של <span dir="ltr">CRIME</span>, והשקף כותב זאת בסוגריים.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">n2-network-2.pdf</span>, עמ׳ 49–52. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">TLS 1.3</span>: התקן והשנה</td><td class="hide"><span dir="ltr">RFC 8446</span>, 2018</td></tr>
+        <tr><td>מה הוסר ב-<span dir="ltr">TLS 1.3</span></td><td class="hide"><span dir="ltr">SHA-1</span>, <span dir="ltr">MD5</span>, <span dir="ltr">DES</span>, <span dir="ltr">3DES</span>, <span dir="ltr">RC4</span>, <span dir="ltr">AES-CBC</span> ודחיסה</td></tr>
+        <tr><td>למה הוסרה הדחיסה</td><td class="hide"><span dir="ltr">CRIME</span></td></tr>
+        <tr><td>מהי הצפנה מאומתת (<span dir="ltr">AE</span>)</td><td class="hide">אלגוריתם אחד שנותן גם סודיות וגם שלמות</td></tr>
+        <tr><td>מה נוסף לפי השקף</td><td class="hide">צופני הזרם <span dir="ltr">Salsa20</span> ו-<span dir="ltr">ChaCha</span>, וה-<span dir="ltr">MAC</span> בשם <span dir="ltr">Poly1305</span></td></tr>
+        <tr><td>מה מוצפן בלחיצת היד של <span dir="ltr">TLS 1.3</span></td><td class="hide">כל ההודעות אחרי <span dir="ltr">ServerHello</span></td></tr>
+        <tr><td>מספר הסבבים בלחיצת היד</td><td class="hide">סבב אחד (<span dir="ltr">1-RTT</span>), ו-<span dir="ltr">0-RTT</span> עם מפתחות משותפים מראש</td></tr>
+        <tr><td>מה כתוב במצגת על <span dir="ltr">RC4</span></td><td class="hide"><span dir="ltr">pretty much dead</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">n2-network-2.pdf</span>, עמ׳ 49–52</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מנהל שרת נשאר ב-<span dir="ltr">TLS 1.2</span>, אבל מאפשר רק <span dir="ltr">AES-GCM</span>, מכבה את הדחיסה ולא מאפשר <span dir="ltr">RC4</span>. איזו מההתקפות שבטבלת הסיכום עדיין רלוונטית אליו?</p>

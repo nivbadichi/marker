@@ -106,6 +106,16 @@
 
   <section class="lesson-block">
     <h2>4. התמונה הגדולה: חמישה שלבים עד פייסבוק</h2>
+    <aside class="think">
+      <p class="think-q">לפני שרואים את חמשת השלבים: מחשב שהצטרף עכשיו לרשת אלחוטית רוצה להגיע לפייסבוק. אילו שלושה דברים הוא צריך לדעת או לקבל לפני שהוא יכול לבקש את הדף, ובאיזה סדר הגיוני להשיג אותם?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>קודם כתובת IP משלו (מ-<span dir="ltr">DHCP</span>), כי בלעדיה אי אפשר לדבר עם אף אחד. אחר כך את כתובת ה-MAC של הנתב (מ-<span dir="ltr">ARP</span>), כי כדי לשלוח חבילה החוצה צריך לשלוח אותה לנתב. ואז את כתובת ה-IP של פייסבוק (מ-<span dir="ltr">DNS</span>). רק אחרי זה אפשר לפתוח חיבור <span dir="ltr">TCP</span> ולבקש את הדף. כל שלב צריך את התוצאה של הקודם.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       השקף "<span dir="ltr">Big Picture</span>" מסדר את הגלישה לפייסבוק בחמישה שלבים. בכל שלב רשום איזה פרוטוקול רץ, ומעל איזה פרוטוקול:
     </p>
@@ -202,8 +212,47 @@ Broadcast                          ARP   Who has 10.27.152.1?  Tell 10.27.152.16
     <p class="source-tag">מקור: <span dir="ltr">n1-network.pdf</span>, עמ׳ 10</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: מה עובר דרך מלורי אחרי הרעלת ARP</h2>
+    <div class="hints">
+      <p class="hints-q">בהקלטה של הפרק, אחרי שלב ה-ARP, מלורי הרעילה את המחשב: בתשובת ה-ARP הוא קיבל את כתובת ה-MAC שלה במקום של הנתב <span dir="ltr">10.27.152.1</span>. כל השאר נכון. אילו שורות מההקלטה (שאילתת ה-DNS, לחיצת היד של TCP, בקשת ה-HTTP) המחשב שולח עכשיו אל מלורי? ומה היא יכולה לקרוא בכל אחת, ומה לא?</p>
+      <div class="hint">כדי לשלוח חבילה לכתובת שמחוץ לרשת המקומית, המחשב שולח אותה לכתובת ה-MAC של הנתב. מה עכשיו כתובת ה-MAC הזו?</div>
+      <div class="hint">עוברים על השורות שאחרי ה-ARP בהקלטה: למי נשלחת כל אחת, והאם היעד שלה בתוך הרשת המקומית?</div>
+      <div class="hint">לגבי התוכן: עד שלב ה-HTTPS הכול עבר גלוי, ובשלב ה-HTTPS נשארים רק הודעות לחיצת היד ו-<span dir="ltr">Application Data</span>. מה מתוך זה גלוי למלורי?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>לאן הולכות החבילות:</strong> כל חבילה ליעד שמחוץ לרשת המקומית נשלחת לכתובת ה-MAC ש"שייכת לנתב", וזו כתובת ה-MAC של מלורי. אלה שאילתת ה-DNS אל <span dir="ltr">129.27.142.23</span>, הודעות ה-<span dir="ltr">SYN</span> וה-<span dir="ltr">ACK</span> של לחיצת היד של TCP אל <span dir="ltr">66.220.158.32</span> ובקשת <span dir="ltr">GET / HTTP/1.1</span>.</div>
+          <div class="reveal-step"><strong>מה גלוי:</strong> שאילתת ה-DNS ובקשת ה-HTTP עוברות ב-HTTP רגיל וגלויות: מלורי רואה שהמחשב שואל על <span dir="ltr">www.facebook.com</span> ורואה את הבקשה לדף. בהמשך, בחיבור ה-HTTPS, אחרי לחיצת היד נשאר רק <span dir="ltr">Application Data</span>, כלומר מידע מוצפן שהיא לא קוראת.</div>
+          <div class="reveal-step"><strong>מה זה אומר:</strong> מלורי יושבת בין המחשב לבין היעד: היא האדם שבתווך. ברשת מקומית כזו היא יכולה לקרוא, לשנות, להוסיף או לזרוק חבילות, ולכן היא פוגעת גם בשלמות ולא רק בסודיות.</div>
+          <div class="reveal-step"><strong>מה לא עבר דרכה:</strong> שורות ה-DHCP ושאלת ה-ARP כבר היו מקומיות והסתיימו לפני ההרעלה.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">n1-network.pdf</span>, עמ׳ 5–10. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>שלוש המטרות של אבטחה</td><td class="hide">סודיות, שלמות, זמינות</td></tr>
+        <tr><td>ארבע היכולות במודל האיום</td><td class="hide">האזנה, הזרקת חבילות, אדם שבתווך, מניעת שירות</td></tr>
+        <tr><td>היכולת שפוגעת בזמינות</td><td class="hide">מניעת שירות (D.O.S)</td></tr>
+        <tr><td>ארבע שכבות מודל TCP/IP</td><td class="hide">אפליקציה, תעבורה, אינטרנט, קו</td></tr>
+        <tr><td>מעל מה רץ DHCP</td><td class="hide"><span dir="ltr">UDP</span> מעל <span dir="ltr">IP</span></td></tr>
+        <tr><td>מה מוצא ARP</td><td class="hide">את כתובת ה-MAC של הנתב</td></tr>
+        <tr><td>מה מוצא DNS</td><td class="hide">את כתובת ה-IP של <span dir="ltr">www.facebook.com</span></td></tr>
+        <tr><td>מה בא אחרי ה-DNS</td><td class="hide">חיבור <span dir="ltr">TCP</span>, ואז <span dir="ltr">HTTP(S)</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">n1-network.pdf</span>, עמ׳ 2–9</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">בבית קפה תוקף רק מקליט את כל התעבורה ולא שולח אף חבילה. משתמש נכנס לאתר ב-<span dir="ltr">HTTP</span> רגיל ומקליד סיסמה. באיזו מטרה של אבטחה התוקף כבר פגע?</p>

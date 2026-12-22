@@ -60,6 +60,16 @@
 
   <section class="lesson-block">
     <h2>3. הבאג: IV שאפשר לנחש מראש</h2>
+    <aside class="think">
+      <p class="think-q">ב-<span dir="ltr">SSL 3.0</span> וב-<span dir="ltr">TLS 1.0</span> ה-<span dir="ltr">IV</span> של רשומה הוא הבלוק המוצפן האחרון של הרשומה שלפניה. האם מאזין לרשת יודע מה יהיה ה-<span dir="ltr">IV</span> של ההודעה הבאה עוד לפני שהיא נשלחת?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>כן. הבלוק הזה כבר עבר ברשת, ולכן כל מי שמאזין רואה אותו. זה בדיוק מה שהופך את ה-<span dir="ltr">IV</span> לצפוי, ו-<span dir="ltr">CBC</span> עם <span dir="ltr">IV</span> שאפשר לנחש אינו בטוח מול טקסט גלוי נבחר.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       לפי שקף BEAST, המתקפה רלוונטית רק ל<span class="term" data-term="cipher-suite">ערכות הצפנה</span> במצב <span dir="ltr">CBC</span> ב-<span dir="ltr">SSL 3.0</span> וב-<span dir="ltr">TLS 1.0</span>,
       והיא מנצלת את זה שה-<span dir="ltr">IV</span> בהן <strong>לא אקראי</strong>.
@@ -202,8 +212,47 @@
     <p class="source-tag">מקור: <span dir="ltr">n2-network-2.pdf</span>, עמ׳ 20, 43</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: בדיקת ניחוש ב-BEAST</h2>
+    <div class="hints">
+      <p class="hints-q">כדי לחשב ביד, הבלוקים כאן הם של 4 ביט. בשיטה שבפרק, הבלוק הצהוב הוא <span dir="ltr">0110</span>, הבלוק הסגול הוא <span dir="ltr">1010</span>, והבלוק הכתום הסודי הוא <span dir="ltr">0011</span> (התוקף לא יודע אותו). התוקף בונה את הבלוק הירוק לפי <span dir="ltr">ירוק = סגול ⊕ צהוב ⊕ ניחוש</span> ומנסה קודם את הניחוש <span dir="ltr">0101</span> ואחר כך את <span dir="ltr">0011</span>. לאיזה ניחוש שני הבלוקים המוצפנים יהיו זהים?</p>
+      <div class="hint">חשבו את הבלוק הירוק לכל ניחוש: קודם <span dir="ltr">סגול ⊕ צהוב</span>, ואז <span dir="ltr">⊕ ניחוש</span>.</div>
+      <div class="hint">כשהבלוק הירוק מוצפן ב-<span dir="ltr">CBC</span>, הוא עובר קודם <span dir="ltr">XOR</span> עם הסגול. חשבו את מה שנכנס להצפנה, לכל ניחוש.</div>
+      <div class="hint">הבלוק הכתום האמיתי הוצפן כ-<span dir="ltr">E(k, צהוב ⊕ כתום)</span>. חשבו את <span dir="ltr">צהוב ⊕ כתום</span> והשוו לקלטים מהצעד הקודם: בלוקים מוצפנים שווים מגיעים מקלטים שווים.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>ירוק:</strong> <span dir="ltr">סגול ⊕ צהוב = 1010 ⊕ 0110 = 1100</span>. לניחוש <span dir="ltr">0101</span>: <span dir="ltr">1100 ⊕ 0101 = 1001</span>. לניחוש <span dir="ltr">0011</span>: <span dir="ltr">1100 ⊕ 0011 = 1111</span>.</div>
+          <div class="reveal-step"><strong>מה נכנס להצפנה:</strong> <span dir="ltr">ירוק ⊕ סגול</span>. לניחוש <span dir="ltr">0101</span>: <span dir="ltr">1001 ⊕ 1010 = 0011</span>. לניחוש <span dir="ltr">0011</span>: <span dir="ltr">1111 ⊕ 1010 = 0101</span>.</div>
+          <div class="reveal-step"><strong>הבלוק האמיתי:</strong> <span dir="ltr">צהוב ⊕ כתום = 0110 ⊕ 0011 = 0101</span>.</div>
+          <div class="reveal-step"><strong>המסקנה:</strong> הניחוש <span dir="ltr">0011</span> נותן קלט זהה (<span dir="ltr">0101</span>), ולכן שני הבלוקים המוצפנים יוצאים זהים, והתוקף רואה את זה ברשת: הערך שנוחש נכון. הניחוש <span dir="ltr">0101</span> נותן קלט אחר (<span dir="ltr">0011</span>), ולכן הבלוקים שונים.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">n2-network-2.pdf</span>, עמ׳ 17; <span dir="ltr">c2-crypto-2.pdf</span>, עמ׳ 43. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">BEAST</span> מנצלת</td><td class="hide"><span dir="ltr">IV</span> לא אקראי בערכות <span dir="ltr">CBC</span></td></tr>
+        <tr><td>ה-<span dir="ltr">IV</span> של רשומה <span dir="ltr">i</span> ב-<span dir="ltr">TLS 1.0</span></td><td class="hide">הבלוק המוצפן האחרון של רשומה <span dir="ltr">i−1</span></td></tr>
+        <tr><td>הבלוק הירוק ב-<span dir="ltr">BEAST</span></td><td class="hide"><span dir="ltr">סגול ⊕ צהוב ⊕ ניחוש</span></td></tr>
+        <tr><td>איך נראה ניחוש נכון</td><td class="hide">שני הבלוקים המוצפנים זהים</td></tr>
+        <tr><td>הגנה מ-<span dir="ltr">BEAST</span> בדפדפנים</td><td class="hide">פיצול רשומות (<span dir="ltr">record splitting</span>)</td></tr>
+        <tr><td><span dir="ltr">CRIME</span> מנצלת</td><td class="hide">דחיסה אופציונלית ב-<span dir="ltr">TLS</span></td></tr>
+        <tr><td>ההגנה מ-<span dir="ltr">CRIME</span></td><td class="hide">כיבוי הדחיסה</td></tr>
+        <tr><td>השנה שבה <span dir="ltr">BEAST</span> ו-<span dir="ltr">CRIME</span> הפכו למעשיות</td><td class="hide"><span dir="ltr">2011</span> ו-<span dir="ltr">2012</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">n2-network-2.pdf</span>, עמ׳ 17–20</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מתכנת מממש <span class="term" data-term="cbc">CBC</span>, ובמקום <span class="term" data-term="iv">IV</span> אקראי הוא משתמש במונה: להודעה הראשונה IV שערכו 0, לשנייה 1, לשלישית 2, וכן הלאה. ה-IV אף פעם לא חוזר. האם זה בטוח, לפי החומר?</p>

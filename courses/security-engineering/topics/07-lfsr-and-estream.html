@@ -115,6 +115,16 @@
 
   <section class="lesson-block">
     <h2>5. צופני זרם מודרניים: eStream ו-nonce</h2>
+    <aside class="think">
+      <p class="think-q">אפשר להצפין הרבה הודעות באותו מפתח <span dir="ltr">k</span>, אם אף רצף לא משמש פעמיים. מה צריך להוסיף לקלט של ה-PRG כדי שכל הודעה תקבל רצף אחר, בלי להחליף את המפתח?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>ערך נוסף <span dir="ltr">r</span> שנקרא <span dir="ltr">nonce</span>: ערך שלא חוזר על עצמו עבור מפתח נתון. אז <span dir="ltr">E(k, m ; r) = m ⊕ PRG(k ; r)</span>, והזוג <span dir="ltr">(k, r)</span> לא משמש יותר מפעם אחת.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>בצופני הזרם המודרניים ה-PRG מקבל שני קלטים ולא אחד:</p>
     <aside class="callout callout-key">
       <p><span dir="ltr">PRG: {0,1}<sup>s</sup> × R → {0,1}<sup>n</sup></span>, כאשר <span dir="ltr">{0,1}<sup>s</sup></span> הוא הזרע (המפתח) ו-<span dir="ltr">R</span> הוא מרחב ה-nonce. ההצפנה: <span dir="ltr">E(k, m ; r) = m ⊕ PRG(k ; r)</span>.</p>
@@ -190,8 +200,50 @@
     <p class="source-tag">מקור: <span dir="ltr">c1-crypto-1.pdf</span>, עמ׳ 35</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: צעדים באוגר הזזה</h2>
+    <div class="hints">
+      <p class="hints-q">אוגר <span dir="ltr">LFSR</span> קטן עם 4 תאים, ממוספרים 0 עד 3. בכל צעד: הביט שבתא 3 יוצא לפלט, ה-<span dir="ltr">XOR</span> של התאים 3 ו-2 נכנס לתא 0, ושאר התאים זזים מקום אחד (מתא <span dir="ltr">i</span> לתא <span dir="ltr">i+1</span>). הזרע, כשהתאים 0 עד 3 כתובים משמאל לימין, הוא <span dir="ltr">1001</span>. מה יוצא לפלט בשישה הצעדים הראשונים?</p>
+      <div class="hint">לפני כל צעד רשמו את מצב התאים. הפלט הוא תמיד הביט שבתא 3 באותו רגע.</div>
+      <div class="hint">את הביט החדש מחשבים לפני ההזזה, כ-<span dir="ltr">XOR</span> של תא 3 ותא 2. הוא נכנס לתא 0, והביטים שבתאים 0, 1, 2 זזים לתאים 1, 2, 3.</div>
+      <div class="hint">בצעד הראשון בתא 3 יש 1 ובתא 2 יש 0. ממשיכים כך עם המצב החדש.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>צעד 1:</strong> מצב <span dir="ltr">1001</span>, פלט 1, ביט חדש <span dir="ltr">1⊕0 = 1</span>, מצב חדש <span dir="ltr">1100</span>.</div>
+          <div class="reveal-step"><strong>צעד 2:</strong> מצב <span dir="ltr">1100</span>, פלט 0, ביט חדש <span dir="ltr">0⊕0 = 0</span>, מצב חדש <span dir="ltr">0110</span>.</div>
+          <div class="reveal-step"><strong>צעד 3:</strong> מצב <span dir="ltr">0110</span>, פלט 0, ביט חדש <span dir="ltr">0⊕1 = 1</span>, מצב חדש <span dir="ltr">1011</span>.</div>
+          <div class="reveal-step"><strong>צעד 4:</strong> מצב <span dir="ltr">1011</span>, פלט 1, ביט חדש <span dir="ltr">1⊕1 = 0</span>, מצב חדש <span dir="ltr">0101</span>.</div>
+          <div class="reveal-step"><strong>צעד 5:</strong> מצב <span dir="ltr">0101</span>, פלט 1, ביט חדש <span dir="ltr">1⊕0 = 1</span>, מצב חדש <span dir="ltr">1010</span>.</div>
+          <div class="reveal-step"><strong>צעד 6:</strong> מצב <span dir="ltr">1010</span>, פלט 0, ביט חדש <span dir="ltr">0⊕1 = 1</span>, מצב חדש <span dir="ltr">1101</span>.</div>
+          <div class="reveal-step"><strong>הפלט:</strong> <span dir="ltr">1 0 0 1 1 0</span>. אותו זרע ואותם תאים מחוברים תמיד נותנים אותו פלט, ולכן המקבל מחשב את אותו רצף.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">c1-crypto-1.pdf</span>, עמ׳ 29. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה הזרע של <span dir="ltr">LFSR</span></td><td class="hide">הערך ההתחלתי של התאים</td></tr>
+        <tr><td>גודל הזרע של <span dir="ltr">CSS</span></td><td class="hide">5 בתים, כלומר 40 ביט</td></tr>
+        <tr><td>גודל שני האוגרים של <span dir="ltr">CSS</span></td><td class="hide">17 ביט ו-25 ביט</td></tr>
+        <tr><td>זמן השבירה של <span dir="ltr">CSS</span> לפי השקף</td><td class="hide">בערך <span dir="ltr">2<sup>17</sup></span></td></tr>
+        <tr><td>מספר אוגרי <span dir="ltr">LFSR</span> ב-<span dir="ltr">DVD</span>, <span dir="ltr">GSM</span> ו-<span dir="ltr">Bluetooth</span></td><td class="hide">2, 3 ו-4</td></tr>
+        <tr><td>מהו <span dir="ltr">nonce</span></td><td class="hide">ערך שלא חוזר על עצמו עבור מפתח נתון</td></tr>
+        <tr><td>ההצפנה עם <span dir="ltr">nonce</span></td><td class="hide"><span dir="ltr">E(k, m ; r) = m ⊕ PRG(k ; r)</span></td></tr>
+        <tr><td>מפתח ו-<span dir="ltr">nonce</span> של <span dir="ltr">Salsa20</span></td><td class="hide">מפתח של 128 או 256 ביט, ו-<span dir="ltr">nonce</span> של 64 ביט</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">c1-crypto-1.pdf</span>, עמ׳ 29–30, 33–34</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">LFSR קטן עם 4 תאים <span dir="ltr">b1 b2 b3 b4</span>. בכל צעד: <span dir="ltr">b4</span> יוצא כפלט, המשוב הוא <span dir="ltr">b3 ⊕ b4</span>, כל התאים זזים מקום אחד לכיוון <span dir="ltr">b4</span>, והמשוב נכנס ל-<span dir="ltr">b1</span>. הזרע הוא <span dir="ltr">1011</span>. מה מצב האוגר אחרי שני צעדים?</p>

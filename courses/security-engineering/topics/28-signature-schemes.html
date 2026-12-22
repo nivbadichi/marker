@@ -44,6 +44,16 @@
 
   <section class="lesson-block">
     <h2>2. חתימת RSA</h2>
+    <aside class="think">
+      <p class="think-q">לפני הנוסחאות: ב-RSA חותמים עם <span dir="ltr">d</span> ובודקים עם <span dir="ltr">e</span>, ונתון ש-<span dir="ltr">e·d = 1 (mod φ(N))</span>. מה יוצא כשמעלים את <span dir="ltr">s = h<sup>d</sup></span> בחזקת <span dir="ltr">e</span>, ולמה זה מה שהבודק צריך?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>יוצא <span dir="ltr">h<sup>de</sup></span>, ומכיוון ש-<span dir="ltr">e·d = 1 (mod φ(N))</span> החזקה מחזירה בדיוק את <span dir="ltr">h</span> מודולו <span dir="ltr">N</span>. לכן הבודק משווה את <span dir="ltr">s<sup>e</sup></span> לגיבוב של ההודעה שהוא קיבל: רק מי שמכיר את <span dir="ltr">d</span> יכול לייצר <span dir="ltr">s</span> כזה, וכל מי שיש לו את <span dir="ltr">e</span> יכול לבדוק.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       <span class="term" data-term="rsa">RSA</span> כבר מוכר מהצפנה. בחתימה משתמשים באותם מפתחות, רק בכיוון ההפוך: חותמים עם <span dir="ltr">d</span> ובודקים עם <span dir="ltr">e</span>.
     </p>
@@ -177,8 +187,47 @@
     <p class="source-tag">מקור: <span dir="ltr">c4-crypto-4.pdf</span>, עמ׳ 42–44</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>6. תרגול מודרך: חתימת RSA במספרים קטנים</h2>
+    <div class="hints">
+      <p class="hints-q">המפתח הציבורי של אליס הוא <span dir="ltr">(N, e) = (33, 3)</span> והמפתח הפרטי שלה הוא <span dir="ltr">d = 7</span> (נתון ש-<span dir="ltr">e·d = 1 (mod φ(N))</span>). הגיבוב של הודעה, אחרי המיפוי למספר שלם, הוא <span dir="ltr">h = 5</span>. מהי החתימה <span dir="ltr">s</span>, ומה בוב מקבל כשהוא בודק אותה? ומה יקרה אם איב תשנה את ההודעה כך שהגיבוב שבוב מחשב הוא <span dir="ltr">h′ = 7</span> והחתימה נשארת?</p>
+      <div class="hint">איזה מפתח משמש לחתימה, ומה הנוסחה של <span dir="ltr">s</span>?</div>
+      <div class="hint">מחשבים את <span dir="ltr">5<sup>7</sup> mod 33</span> בצעדים קטנים, ומקטינים מודולו 33 אחרי כל כפל, כדי שהמספרים לא יגדלו.</div>
+      <div class="hint">בוב משתמש במפתח הציבורי: מה הוא מחשב מתוך <span dir="ltr">s</span>, ולמה הוא משווה את התוצאה?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>חתימה:</strong> חותמים עם <span dir="ltr">d</span>: <span dir="ltr">s = h<sup>d</sup> mod N = 5<sup>7</sup> mod 33</span>.</div>
+          <div class="reveal-step"><strong>חישוב:</strong> <span dir="ltr">5<sup>2</sup> = 25</span>. <span dir="ltr">5<sup>3</sup> = 125 = 3·33 + 26</span>, כלומר 26. <span dir="ltr">5<sup>6</sup> = 26<sup>2</sup> = 676 = 20·33 + 16</span>, כלומר 16. <span dir="ltr">5<sup>7</sup> = 16·5 = 80 = 2·33 + 14</span>, כלומר 14. לכן <span dir="ltr">s = 14</span>.</div>
+          <div class="reveal-step"><strong>אימות:</strong> בוב מחשב <span dir="ltr">s<sup>e</sup> mod N = 14<sup>3</sup> mod 33</span>. <span dir="ltr">14<sup>3</sup> = 2744 = 83·33 + 5</span>, כלומר 5. זה שווה ל-<span dir="ltr">h = 5</span>, והחתימה תקפה.</div>
+          <div class="reveal-step"><strong>הודעה ששונתה:</strong> עם <span dir="ltr">h′ = 7</span> בוב משווה את אותו <span dir="ltr">s<sup>e</sup> = 5</span> ל-7. הם שונים, והחתימה נדחית. החתימה קשורה לגיבוב של ההודעה שנחתמה.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">c4-crypto-4.pdf</span>, עמ׳ 42. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>6. בדקו את עצמכם</h2>
+    <h2>7. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>המפתח הפרטי ב-RSA</td><td class="hide"><span dir="ltr">sk = (N, d)</span></td></tr>
+        <tr><td>המפתח הציבורי ב-RSA</td><td class="hide"><span dir="ltr">pk = (N, e)</span></td></tr>
+        <tr><td>על מה חותמים בשלוש השיטות</td><td class="hide">על הגיבוב של ההודעה, לא על ההודעה עצמה</td></tr>
+        <tr><td>החתימה ב-RSA</td><td class="hide"><span dir="ltr">s = h<sup>d</sup> mod N</span></td></tr>
+        <tr><td>מה הבודק בודק ב-RSA</td><td class="hide"><span dir="ltr">s<sup>e</sup> = h (mod N)</span></td></tr>
+        <tr><td>למה האימות ב-RSA עובד</td><td class="hide"><span dir="ltr">e·d = 1 (mod φ(N))</span></td></tr>
+        <tr><td>המפתח הציבורי ב-DSA</td><td class="hide"><span dir="ltr">y = g<sup>x</sup></span></td></tr>
+        <tr><td>מה בודק הבודק ב-DSA</td><td class="hide"><span dir="ltr">g<sup>u1</sup> · y<sup>u2</sup> == r</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">c4-crypto-4.pdf</span>, עמ׳ 42–43</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">אליס חותמת ב-<span dir="ltr">DSA</span> פעמיים על אותה הודעה בדיוק, ובוב רואה שתי חתימות <span dir="ltr">(r, s)</span> שונות. מה המסקנה?</p>

@@ -68,6 +68,16 @@
 
   <section class="lesson-block">
     <h2>4. הפרוטוקול, צעד אחרי צעד</h2>
+    <aside class="think">
+      <p class="think-q">אליס שולחת לבוב את <span dir="ltr">α<sup>a</sup> mod p</span> ובוב שולח לה את <span dir="ltr">α<sup>b</sup> mod p</span>. כל אחד מהם מכיר רק את הסוד של עצמו ואת המספר שקיבל. איך שניהם מגיעים לאותו מספר? ומה איב, שרואה את שני המספרים, חסר לה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>כל אחד מעלה את המספר שקיבל בחזקת הסוד של עצמו: אליס מחשבת <span dir="ltr">(α<sup>b</sup>)<sup>a</sup></span> ובוב מחשב <span dir="ltr">(α<sup>a</sup>)<sup>b</sup></span>. שניהם שווים ל-<span dir="ltr">α<sup>a·b</sup></span>, כי סדר החזקות לא משנה. לאיב אין את <span dir="ltr">a</span> ואין את <span dir="ltr">b</span>, ולכן כדי לחשב את <span dir="ltr">α<sup>a·b</sup></span> היא צריכה למצוא אחד מהם מתוך המספר הגלוי, כלומר לפתור לוגריתם בדיד (בלוק 6).</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       <strong>פרמטרים ציבוריים</strong> (<span dir="ltr">public system parameters</span>): בוחרים ראשוני גדול <span dir="ltr">p</span>
       ו<span class="term" data-term="generator">יוצר</span> <span dir="ltr">α</span> של <span dir="ltr">ℤ<sub>p</sub><sup>*</sup></span>. כולם יודעים אותם, גם איב.
@@ -197,8 +207,47 @@ K_AB ≡ (α^b)^a (mod p)                        K_BA ≡ (α^a)^b (mod p)</code
     <p class="source-tag">מקור: <span dir="ltr">c3-crypto-3.pdf</span>, עמ׳ 21</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: סודות אחרים, אותו חשבון</h2>
+    <div class="hints">
+      <p class="hints-q">הפרמטרים הציבוריים הם <span dir="ltr">p = 11</span> ו-<span dir="ltr">α = 2</span>, אבל הפעם אליס בוחרת <span dir="ltr">a = 4</span> ובוב בוחר <span dir="ltr">b = 7</span>. מה כל אחד שולח, ואיזה מפתח משותף כל אחד מקבל? בדקו ששניהם מגיעים לאותו מספר.</p>
+      <div class="hint">כל צד שולח את <span dir="ltr">α</span> בחזקת הסוד שלו, מודולו <span dir="ltr">11</span>. חשבו את שני המספרים הנשלחים.</div>
+      <div class="hint">המפתח אצל כל צד הוא המספר שהוא <strong>קיבל</strong> בחזקת הסוד שלו. מחשבים בשלבים קטנים ומצמצמים מודולו <span dir="ltr">11</span> אחרי כל כפל.</div>
+      <div class="hint">לבדיקה צולבת: לפי הנכונות המפתח הוא <span dir="ltr">α<sup>a·b</sup></span>. מהפרק הקודם <span dir="ltr">2<sup>10</sup> ≡ 1 (mod 11)</span>, ולכן אפשר לצמצם את המעריך <span dir="ltr">a·b</span> מודולו <span dir="ltr">10</span>.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>מה נשלח:</strong> אליס שולחת <span dir="ltr">2<sup>4</sup> = 16 ≡ 5</span>. בוב שולח <span dir="ltr">2<sup>7</sup> = 128 ≡ 7</span>, כי <span dir="ltr">128 − 121 = 7</span>.</div>
+          <div class="reveal-step"><strong>המפתח אצל אליס:</strong> היא מעלה את <span dir="ltr">7</span> בחזקת <span dir="ltr">4</span>: <span dir="ltr">7<sup>2</sup> = 49 ≡ 5</span> ואז <span dir="ltr">5<sup>2</sup> = 25 ≡ 3</span>. לכן <span dir="ltr">K<sub>AB</sub> = 3</span>.</div>
+          <div class="reveal-step"><strong>המפתח אצל בוב:</strong> הוא מעלה את <span dir="ltr">5</span> בחזקת <span dir="ltr">7</span>: <span dir="ltr">5<sup>2</sup> ≡ 3</span>, <span dir="ltr">5<sup>4</sup> ≡ 9</span>, ולכן <span dir="ltr">5<sup>7</sup> = 5<sup>4</sup>·5<sup>2</sup>·5 ≡ 9·3·5 = 135 ≡ 3</span>. גם כאן <span dir="ltr">K<sub>BA</sub> = 3</span>.</div>
+          <div class="reveal-step"><strong>בדיקה:</strong> מעריך משותף <span dir="ltr">a·b = 28</span>, ו-<span dir="ltr">28 mod 10 = 8</span>, אז <span dir="ltr">2<sup>28</sup> ≡ 2<sup>8</sup> ≡ 3</span> לפי טבלת החזקות של 2. שני הצדדים קיבלו <span dir="ltr">3</span>, ואיב רואה רק את <span dir="ltr">5</span> ואת <span dir="ltr">7</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">c3-crypto-3.pdf</span>, עמ׳ 18–20. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>הפרמטרים הציבוריים</td><td class="hide">ראשוני גדול <span dir="ltr">p</span> ויוצר <span dir="ltr">α</span> של <span dir="ltr">ℤ<sub>p</sub><sup>*</sup></span></td></tr>
+        <tr><td>הטווח שממנו אליס בוחרת את <span dir="ltr">a</span></td><td class="hide"><span dir="ltr">{2, …, p−2}</span></td></tr>
+        <tr><td>מה אליס שולחת לבוב</td><td class="hide"><span dir="ltr">α<sup>a</sup> mod p</span></td></tr>
+        <tr><td>המפתח אצל אליס</td><td class="hide"><span dir="ltr">K<sub>AB</sub> ≡ (α<sup>b</sup>)<sup>a</sup> (mod p)</span></td></tr>
+        <tr><td>למה שני הצדדים מקבלים אותו מפתח</td><td class="hide">סדר החזקות לא משנה: <span dir="ltr">α<sup>a·b</sup></span></td></tr>
+        <tr><td>מה איב צריכה לפתור בפועל</td><td class="hide">למצוא את <span dir="ltr">a</span> מתוך <span dir="ltr">α<sup>a</sup></span> (לוגריתם בדיד)</td></tr>
+        <tr><td>אורך <span dir="ltr">p</span> לביטחון של 128 ביט</td><td class="hide">כ-3072 ביט</td></tr>
+        <tr><td>בדוגמה <span dir="ltr">p = 11, α = 2, a = 3, b = 5</span>: המפתח</td><td class="hide"><span dir="ltr">10</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">c3-crypto-3.pdf</span>, עמ׳ 18–20</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">חשבו: הפרמטרים הציבוריים הם <span dir="ltr">p = 13</span> ו-<span dir="ltr">α = 2</span> (יוצר של <span dir="ltr">ℤ<sub>13</sub><sup>*</sup></span>). אליס בוחרת <span dir="ltr">a = 4</span>, ובוב בוחר <span dir="ltr">b = 5</span>. מה המפתח המשותף?</p>

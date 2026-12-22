@@ -109,6 +109,16 @@ send:  IV , ciphertext</code></pre>
 
   <section class="lesson-block">
     <h2>5. CRC ליניארי: התקפה אקטיבית על WEP</h2>
+    <aside class="think">
+      <p class="think-q">בהודעת WEP יש את ההודעה ואחריה <span dir="ltr">CRC(m)</span>, והכול מוצפן. תוקף הופך ביטים בשדה של ההודעה בטקסט המוצפן, ולא נוגע בחלק של ה-CRC. מה יקרה בפענוח אצל המקבל?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>המקבל יחשב <span dir="ltr">CRC</span> של ההודעה ששונתה, והוא לא יתאים לחלק של ה-CRC שהגיע, כי הוא נשאר כמו שהיה ל-<span dir="ltr">CRC(m)</span>. השינוי יתגלה. כדי שהשינוי לא יתגלה, התוקף צריך לשנות גם את חלק ה-CRC, והליניאריות <span dir="ltr">CRC(m ⊕ p) = CRC(m) ⊕ F(p)</span> אומרת לו בדיוק במה.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>העובדה שבשקף: CRC הוא ליניארי. לכל <span dir="ltr">m</span> ולכל <span dir="ltr">p</span>:</p>
 <pre><code>CRC( m ⊕ p ) = CRC(m) ⊕ F(p)</code></pre>
     <p>
@@ -148,8 +158,47 @@ send:  IV , ciphertext</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">c4-crypto-4.pdf</span>, עמ׳ 26, 65; <span dir="ltr">question-list.docx</span>, שאלה 2</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>6. תרגול מודרך: משנים שדה בהודעת WEP</h2>
+    <div class="hints">
+      <p class="hints-q">בהודעת WEP מוצפנת יש שדה של פורט יעד שערכו 80. התוקף רוצה שבפענוח יהיה כתוב שם 110. איזה ערך <span dir="ltr">XX</span> הוא שם בתוך <span dir="ltr">p</span>? במה הוא עושה XOR בחלק של ה-CRC? ומה המקבל מפענח בשדה ובחלק ה-CRC?</p>
+      <div class="hint">בשקף של הדוגמה המקורית, <span dir="ltr">XX</span> הוא ה-XOR של הערך החדש עם הערך הישן. מה הערכים כאן?</div>
+      <div class="hint">מחשבים <span dir="ltr">80 ⊕ 110</span> (בבסיס 2: <span dir="ltr">80 = 01010000</span>, <span dir="ltr">110 = 01101110</span>). כל שאר המקומות ב-<span dir="ltr">p</span> הם אפסים.</div>
+      <div class="hint">בפענוח ה-XOR עם <span dir="ltr">p</span> עובר ישר דרך צופן הזרם. מה יוצא בשדה, ומה יוצא בחלק ה-CRC לפי הליניאריות?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>החישוב:</strong> <span dir="ltr">XX = 110 ⊕ 80 = 01101110 ⊕ 01010000 = 00111110 = 62</span>. המחרוזת <span dir="ltr">p</span> היא אפסים, חוץ מ-62 במקום של פורט היעד.</div>
+          <div class="reveal-step"><strong>מה מוסיפים לטקסט המוצפן:</strong> עושים XOR לטקסט המוצפן עם <span dir="ltr">p</span>, ולחלק של ה-CRC עם <span dir="ltr">F(p)</span>. את המפתח ואת ההודעה אין צורך לדעת.</div>
+          <div class="reveal-step"><strong>בשדה:</strong> בפענוח הערך הוא <span dir="ltr">80 ⊕ 62 = 110</span>.</div>
+          <div class="reveal-step"><strong>ב-CRC:</strong> החלק של ה-CRC יוצא <span dir="ltr">CRC(m) ⊕ F(p) = CRC(m ⊕ p)</span>, וזה בדיוק ה-CRC של ההודעה ששונתה. הוא תקין, אבל הפורט כבר 110: ההודעה השתנתה בלי שהמקבל יגלה.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">c4-crypto-4.pdf</span>, עמ׳ 64–65. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>6. בדקו את עצמכם</h2>
+    <h2>7. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>הלקח בשקף 62 לגבי הסדר</td><td class="hide">Encrypt-then-MAC</td></tr>
+        <tr><td>מה קורה ב-Encrypt-then-MAC לטקסט מוצפן לא תקין</td><td class="hide">ה-MAC נבדק ראשון והטקסט המוצפן נזרק</td></tr>
+        <tr><td>מה אומר השקף על MAC-then-CBC</td><td class="hide">מספק הצפנה מאומתת, אבל ה-padding oracle הורס אותה</td></tr>
+        <tr><td>מה מדליפה כותרת TLS</td><td class="hide">את אורך הרשומות</td></tr>
+        <tr><td>מה האורך חושף באתרי בריאות</td><td class="hide">באיזה עמוד המשתמש צופה</td></tr>
+        <tr><td>מסקנת השקף על דליפת האורך</td><td class="hide">אין פתרון קל</td></tr>
+        <tr><td>ההצפנה ב-WEP</td><td class="hide"><span dir="ltr">(m || CRC(m)) ⊕ PRG(IV || k)</span></td></tr>
+        <tr><td>הליניאריות של CRC</td><td class="hide"><span dir="ltr">CRC(m ⊕ p) = CRC(m) ⊕ F(p)</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">c4-crypto-4.pdf</span>, עמ׳ 62–65</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מתכנן מציע פרוטוקול חדש: מצפינים ב-CBC ומחשבים MAC על הטקסט המוצפן. אבל בצד המקבל הקוד קודם מפענח ובודק ריפוד, ורק אחר כך בודק את ה-MAC. האם יכול להיות כאן padding oracle?</p>

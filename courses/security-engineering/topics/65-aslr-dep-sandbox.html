@@ -74,6 +74,16 @@
 
   <section class="lesson-block">
     <h2>3. כמה ASLR שווה: שתי הנחות, מחיר נמוך</h2>
+    <aside class="think">
+      <p class="think-q">ASLR מסתיר מהתוקף איפה הדברים בזיכרון, ולכן הוא נשען על סוד. מה שני דברים שיכולים לחשוף את הסוד הזה? רמז: חשבו על מה שהפיל את הקנרית בפרק הקודם, ועל מה שקורה כשיש מעט מיקומים אפשריים.</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>הראשון: דליפה של כתובות, כמו שדליפה של ערך הקנרית שוברת אותה. השני: טווח ערבול קטן, שבו אפשר לנחש שוב ושוב עד שמוצאים את המיקום. אלה בדיוק שתי ההנחות של ASLR שהבלוק מפרט: אין דליפה, והטווח גדול מספיק.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       <span dir="ltr">ASLR</span> הוא רק אמצעי נגד <strong>הסתברותי</strong>, והוא נשען על שתי הנחות. כל אחת מהן היא גם הדרך של תוקף לעקוף אותו:
     </p>
@@ -248,8 +258,46 @@
     <p class="source-tag">מקור: <span dir="ltr">s1-secure-coding.pdf</span>, עמ׳ 65–67</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: איזו הגנה עוצרת איזו התקפה</h2>
+    <div class="hints">
+      <p class="hints-q">בכל אחד משלושת התרחישים, קבעו איזו הגנה מהפרק (ASLR, DEP או ארגז חול) היא העיקרית שעוצרת את התוקף, ולמה. (א) התוקף הכניס קוד משלו לחוצץ במחסנית, יודע בדיוק את כתובת החוצץ, ומפנה אליה את כתובת החזרה. (ב) התוקף כבר שולט בתוכנית, ורוצה ליצור קבצים במחשב ולהוציא מידע החוצה ברשת. (ג) התוקף רוצה לקפוץ לפונקציה קיימת בתוכנית 64 ביט. הכתובות לא דלפו, ואין לו מושג איפה היא.</p>
+      <div class="hint">בכל תרחיש שאלו: מה חסר לתוקף. לדעת <strong>איפה</strong>, להצליח <strong>להריץ</strong> את הקוד, או לעשות נזק <strong>אחרי</strong> שהוא כבר שולט?</div>
+      <div class="hint">בתרחיש (א) התוקף כבר יודע איפה. איזו הגנה לא תלויה בכך שהמיקום סודי, אלא בסוג האזור שאליו קופצים?</div>
+      <div class="hint">בתרחיש (ב) התוקף כבר בפנים. איזו הגנה מניחה שהפריצה קרתה, ובאילו דגלים מההדגמה היא חוסמת קבצים ורשת?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א) DEP.</strong> אזור החוצץ מסומן כלא-ניתן-להרצה, ולכן גם קפיצה מדויקת אליו לא מריצה את הקוד שהוכנס. ASLR לא עוזר כאן, כי הוא עוזר רק כשהתוקף לא יודע את הכתובת.</div>
+          <div class="reveal-step"><strong>(ב) ארגז חול.</strong> מערכת קבצים לקריאה בלבד (<span dir="ltr">--read-only=true</span>) ובלי רשת (<span dir="ltr">--net=none</span>): גם כשהתוכנית בשליטת התוקף, הוא לא יכול ליצור קבצים או להוציא מידע החוצה.</div>
+          <div class="reveal-step"><strong>(ג) ASLR.</strong> הכתובת משתנה בכל הרצה ובמרחב ענק (128 TB במערכות 64 ביט). בלי דליפה התוקף רק מנחש, וניחוש שגוי מקריס את התוכנית.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">s1-secure-coding.pdf</span>, עמ׳ 57, 59, 61, 65–67. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה <span dir="ltr">ASLR</span> עושה</td><td class="hide">מזיז באקראי את מיקומי חלקי התוכנית בכל הרצה</td></tr>
+        <tr><td>גודל מרחב הכתובות ב-64 ביט לפי השקף</td><td class="hide"><span dir="ltr">128 TB</span></td></tr>
+        <tr><td>שתי ההנחות של <span dir="ltr">ASLR</span></td><td class="hide">אין דליפת כתובות, וטווח הערבול גדול מספיק</td></tr>
+        <tr><td>מה <span dir="ltr">DEP</span> עושה</td><td class="hide">מסמן אזורי זיכרון כלא-ניתנים-להרצה</td></tr>
+        <tr><td>מה ארגז חול מגביל</td><td class="hide">את התוקף אחרי הניצול</td></tr>
+        <tr><td>הדגל למערכת קבצים לקריאה בלבד</td><td class="hide"><span dir="ltr">--read-only=true</span></td></tr>
+        <tr><td>הדגל לכיבוי הרשת</td><td class="hide"><span dir="ltr">--net=none</span></td></tr>
+        <tr><td>מה <span dir="ltr">--cap-drop=all</span> עושה</td><td class="hide">מוריד את כל ה-<span dir="ltr">capabilities</span> של root</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">s1-secure-coding.pdf</span>, עמ׳ 55–67</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">שרת 64 ביט רץ עם <span dir="ltr">ASLR</span>. בקוד שלו יש גם גלישת חוצץ וגם באג <span dir="ltr">printf</span> שמדפיס ערכים מהמחסנית. למה ייתכן ש-<span dir="ltr">ASLR</span> לא יעזור כאן?</p>

@@ -118,6 +118,16 @@ ciphertext = IV, c[0], c[1], c[2], c[3]</code></pre>
 
   <section class="lesson-block">
     <h2>5. אזהרה: IV שאפשר לנחש שובר את CBC</h2>
+    <aside class="think">
+      <p class="think-q">ב-CBC הבלוק הראשון נכנס לצופן כ-<span dir="ltr">IV ⊕ m[0]</span>. תוקף יודע מראש את ה-IV של ההודעה הבאה ויכול לבחור את <span dir="ltr">m[0]</span>. איזה <span dir="ltr">m[0]</span> יבחר כדי שהקלט לצופן יהיה ערך <span dir="ltr">X</span> שהוא בוחר?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p><span dir="ltr">m[0] = IV ⊕ X</span>. אז <span dir="ltr">IV ⊕ m[0] = IV ⊕ IV ⊕ X = X</span>, כי ה-IV מתבטל ב-XOR. כך התוקף מכניס לצופן בדיוק את הקלט שהוא רוצה, ובשקף הוא בוחר <span dir="ltr">X = IV<sub>1</sub></span> כדי לקבל שוב בלוק שכבר ראה.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       ה-IV ב-CBC חייב להיות אקראי. מה קורה אם התוקף יכול <strong>לנחש מראש</strong> את ה-IV של ההודעה הבאה?
       השקף קובע: CBC כזה אינו <span class="term" data-term="cpa-security">בטוח מול מתקפת טקסט גלוי נבחר</span>
@@ -201,8 +211,48 @@ ciphertext = IV, c[0], c[1], c[2], c[3]</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">c2-crypto-2.pdf</span>, עמ׳ 42–45</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: בניית הבלוק של התוקף</h2>
+    <div class="hints">
+      <p class="hints-q">בבלוקים של 4 ביטים: הבלוק המוצפן שקדם לבלוק הסודי (הצהוב) הוא <span dir="ltr">0011</span>, והבלוק המוצפן שישמש כ-IV של הבלוק שהתוקף שולט בו (הסגול) הוא <span dir="ltr">1010</span>. חשבו את הבלוק הירוק <span dir="ltr">purple ⊕ yellow ⊕ orange</span> עבור הניחוש <span dir="ltr">orange = 0101</span>. מה נכנס לצופן בבלוק הירוק? אם הסוד באמת <span dir="ltr">0101</span>, האם יוצא אותו בלוק מוצפן? ומה אם הסוד הוא <span dir="ltr">0111</span>?</p>
+      <div class="hint">בנו את הבלוק הירוק כך: <span dir="ltr">green = purple ⊕ yellow ⊕ orange</span>, עם <span dir="ltr">purple = 1010</span>, <span dir="ltr">yellow = 0011</span>, <span dir="ltr">orange = 0101</span>.</div>
+      <div class="hint">בבלוק הירוק מה שנכנס לצופן הוא הירוק אחרי XOR עם הבלוק המוצפן שקדם לו, כלומר הסגול. חשבו <span dir="ltr">purple ⊕ green</span>.</div>
+      <div class="hint">בבלוק הסודי נכנס <span dir="ltr">yellow ⊕ secret</span>. השוו אותו לקלט של הירוק, פעם עם <span dir="ltr">secret = 0101</span> ופעם עם <span dir="ltr">secret = 0111</span>.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>הבלוק הירוק:</strong> <span dir="ltr">1010 ⊕ 0011 = 1001</span>, ואז <span dir="ltr">1001 ⊕ 0101 = 1100</span>. לכן <span dir="ltr">green = 1100</span>.</div>
+          <div class="reveal-step"><strong>מה נכנס לצופן בירוק:</strong> <span dir="ltr">purple ⊕ green = 1010 ⊕ 1100 = 0110</span>. שימו לב שזה <span dir="ltr">yellow ⊕ orange = 0011 ⊕ 0101 = 0110</span>: הסגול התבטל.</div>
+          <div class="reveal-step"><strong>אם הסוד הוא 0101:</strong> <span dir="ltr">yellow ⊕ secret = 0011 ⊕ 0101 = 0110</span>, בדיוק אותו קלט, ולכן הצופן מוציא אותו בלוק מוצפן. הניחוש נכון.</div>
+          <div class="reveal-step"><strong>אם הסוד הוא 0111:</strong> <span dir="ltr">0011 ⊕ 0111 = 0100</span>, שונה מ-<span dir="ltr">0110</span>, ולכן הבלוקים המוצפנים שונים. הניחוש שגוי.</div>
+          <div class="reveal-step"><strong>המסקנה:</strong> ההשוואה של שני בלוקים מוצפנים מגלה אם הניחוש נכון. זה אפשרי רק כי התוקף מכיר את הסגול מראש, כלומר כי ה-IV צפוי.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">c2-crypto-2.pdf</span>, עמ׳ 43–45. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>הצפנת הבלוק הראשון ב-CBC</td><td class="hide"><span dir="ltr">c[0] = E(k, IV ⊕ m[0])</span></td></tr>
+        <tr><td>הצפנת בלוק <span dir="ltr">i</span> ב-CBC</td><td class="hide"><span dir="ltr">c[i] = E(k, c[i-1] ⊕ m[i])</span></td></tr>
+        <tr><td>פענוח בלוק <span dir="ltr">i</span> ב-CBC</td><td class="hide"><span dir="ltr">m[i] = D(k, c[i]) ⊕ c[i-1]</span></td></tr>
+        <tr><td>מה נשלח כטקסט מוצפן ב-CBC</td><td class="hide">ה-IV ואחריו כל הבלוקים המוצפנים</td></tr>
+        <tr><td>מה מגדיר nonce</td><td class="hide">ערך שמשתנה מהודעה להודעה, והזוג <span dir="ltr">(k, n)</span> לא משמש פעמיים</td></tr>
+        <tr><td>שתי דרכים לבחור nonce</td><td class="hide">מונה (counter) או ערך אקראי</td></tr>
+        <tr><td>מה לא מגן על CBC מול טקסט גלוי נבחר</td><td class="hide">IV שאפשר לנחש מראש</td></tr>
+        <tr><td>איך נקבע ה-IV של רשומה ב-SSL/TLS 1.0</td><td class="hide">הוא הבלוק המוצפן האחרון של הרשומה הקודמת</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">c2-crypto-2.pdf</span>, עמ׳ 39–45</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">חיישן מצפין חבילות, וה-<span dir="ltr">nonce</span> שלו הוא מונה חבילות ששמור בזיכרון. אחרי כל הפעלה מחדש המונה חוזר ל-0, והמפתח נשאר אותו מפתח. מה לא בסדר?</p>

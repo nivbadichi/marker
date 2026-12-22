@@ -55,6 +55,16 @@
 
   <section class="lesson-block">
     <h2>3. ההתקפה הגנרית</h2>
+    <aside class="think">
+      <p class="think-q">פונקציית גיבוב מוציאה 40 ביט. למצוא הודעה שמתאימה לתג נתון עולה בערך <span dir="ltr">2<sup>40</sup></span> ניסיונות. בערך כמה חישובי גיבוב מספיקים כדי למצוא התנגשות <strong>כלשהי</strong>, ולמה המספר הזה קטן כל כך?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>בערך <span dir="ltr">2<sup>20</sup></span>, כלומר קצת יותר ממיליון חישובים. כאן לא מחפשים התאמה ליעד אחד, אלא כל זוג שמתאים. כשמגבבים הרבה הודעות, מספר הזוגות גדל הרבה יותר מהר ממספר ההודעות, ולכן מספיק לבדוק בערך שורש של מספר התוצאות האפשריות: <span dir="ltr">√(2<sup>40</sup>) = 2<sup>20</sup></span>.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       <span class="term" data-term="generic-attack">התקפה גנרית</span> (<span dir="ltr">Generic attack</span>) היא התקפה שעובדת על <strong>כל</strong> פונקציית גיבוב, בלי לדעת שום דבר על המבנה הפנימי שלה.
       תהי <span dir="ltr">H: M → {0,1}<sup>n</sup></span>, עם <span dir="ltr">|M| &gt;&gt; 2<sup>n</sup></span>. האלגוריתם בשקף:
@@ -193,8 +203,47 @@
     <p class="source-tag">מקור: <span dir="ltr">c4-crypto-4.pdf</span>, עמ׳ 13; <span dir="ltr">sample-exam.docx</span>; <span dir="ltr">question-list.docx</span></p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: התנגשות בגיבוב של 64 ביט</h2>
+    <div class="hints">
+      <p class="hints-q">פונקציית גיבוב מוציאה <span dir="ltr">n = 64</span> ביט. לפי משפט יום ההולדת, כמה הודעות אקראיות מספיקות כדי שההסתברות להתנגשות תהיה לפחות חצי? כמה גיבובים צריך לשמור בזיכרון? ומה מחיר מציאת מקור לתג נתון?</p>
+      <div class="hint">לגיבוב של <span dir="ltr">n</span> ביט יש <span dir="ltr">B = 2<sup>n</sup></span> ערכים אפשריים. מה <span dir="ltr">B</span> כאן, ומה השורש שלו?</div>
+      <div class="hint">המשפט אומר: כש-<span dir="ltr">n = 1.2 × B<sup>1/2</sup></span> דגימות, ההסתברות לשני ערכים שווים היא לפחות חצי. הציבו את השורש שמצאתם.</div>
+      <div class="hint">את <span dir="ltr">2<sup>32</sup></span> אפשר לכתוב כ-4,294,967,296. כפלו ב-1.2. ובשביל הזיכרון, זכרו מה האלגוריתם הגנרי שומר.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>הערכים האפשריים:</strong> <span dir="ltr">B = 2<sup>64</sup></span>, ולכן <span dir="ltr">B<sup>1/2</sup> = 2<sup>32</sup> = 4,294,967,296</span>.</div>
+          <div class="reveal-step"><strong>מספר ההודעות:</strong> <span dir="ltr">1.2 × 2<sup>32</sup> ≈ 5,153,960,755</span>, כלומר בערך 5.15 מיליארד הודעות. בהוכחה <span dir="ltr">n<sup>2</sup>/2B = 1.44/2 = 0.72</span> בלי קשר ל-<span dir="ltr">B</span>, והחסם <span dir="ltr">1 − e<sup>−0.72</sup> ≈ 0.51</span> הוא יותר מחצי.</div>
+          <div class="reveal-step"><strong>זיכרון:</strong> האלגוריתם שומר את כל הגיבובים כדי לחפש שניים שווים, ולכן הזיכרון הוא <span dir="ltr">O(2<sup>32</sup>)</span>, בערך אותו סדר גודל.</div>
+          <div class="reveal-step"><strong>להשוואה:</strong> מציאת מקור לתג נתון עולה בערך <span dir="ltr">2<sup>64</sup></span>, ואילו התנגשות עולה בערך <span dir="ltr">2<sup>32</sup></span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">c4-crypto-4.pdf</span>, עמ׳ 9–10. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>זמן ההתקפה הגנרית על גיבוב של <span dir="ltr">n</span> ביט</td><td class="hide"><span dir="ltr">O(2<sup>n/2</sup>)</span></td></tr>
+        <tr><td>זיכרון ההתקפה הגנרית</td><td class="hide"><span dir="ltr">O(2<sup>n/2</sup>)</span>, כי שומרים את כל הגיבובים</td></tr>
+        <tr><td>כמה הודעות מגרילים בכל סבב</td><td class="hide"><span dir="ltr">2<sup>n/2</sup></span></td></tr>
+        <tr><td>מספר הסבבים הצפוי</td><td class="hide">בערך 2</td></tr>
+        <tr><td>מספר הערכים האפשריים <span dir="ltr">B</span> בגיבוב של <span dir="ltr">n</span> ביט</td><td class="hide"><span dir="ltr">2<sup>n</sup></span></td></tr>
+        <tr><td>משפט יום ההולדת</td><td class="hide">כש-<span dir="ltr">n = 1.2 · B<sup>1/2</sup></span> ההסתברות לשני ערכים שווים היא לפחות חצי</td></tr>
+        <tr><td>זמן ההתקפה הגנרית על <span dir="ltr">SHA-1</span> מול הטוב ביותר שידוע</td><td class="hide"><span dir="ltr">2<sup>80</sup></span> מול <span dir="ltr">2<sup>51</sup></span></td></tr>
+        <tr><td>איזו מסקנה נובעת מכך על ההתקפה הגנרית</td><td class="hide">היא רק חסם עליון למחיר; התקפה שמנצלת מבנה יכולה להיות זולה בהרבה</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">c4-crypto-4.pdf</span>, עמ׳ 9–10, 13</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מערכת נותנת לכל כרטיס מספר אקראי אחיד מתוך <span dir="ltr">B = 10<sup>8</sup></span> ערכים אפשריים. לפי המשפט בשקף, בערך כמה כרטיסים צריך להנפיק עד שהסיכוי ששני כרטיסים יקבלו אותו מספר יגיע לחצי?</p>

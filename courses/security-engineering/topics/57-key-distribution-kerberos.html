@@ -56,6 +56,16 @@
 
   <section class="lesson-block">
     <h2>2. מרכז הפצת מפתחות: כל אחד סומך על שרת אחד</h2>
+    <aside class="think">
+      <p class="think-q">ה-KDC שולח לאליס תשובה שמכילה גם "מעטפה" שמיועדת לבוב. האם אליס יכולה לקרוא את המעטפה? ואיך בוב יודע שהמעטפה הגיעה בכלל מה-KDC?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>אליס לא יכולה לקרוא אותה, כי היא מוצפנת במפתח של בוב (<span dir="ltr">K<sub>B-KDC</sub></span>) ורק הוא וה-KDC מכירים אותו. בוב יודע שהמעטפה מה-KDC מאותה סיבה: רק ה-KDC יכול היה להצפין במפתח של בוב.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       במקום מפתח עם כל אחד, כל משתמש מחזיק מפתח סודי אחד בלבד, משותף לו ול<span class="term" data-term="key-distribution-center">מרכז הפצת המפתחות</span>
       (<span dir="ltr">Key Distribution Center, KDC</span>). המפתח של אליס עם ה-KDC נקרא <span dir="ltr">K<sub>A-KDC</sub></span>, וזה של בוב <span dir="ltr">K<sub>B-KDC</sub></span>.
@@ -182,8 +192,47 @@
     <p class="source-tag">מקור: <span dir="ltr">n3-network-3.pdf</span>, עמ׳ 25, 40</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>5. תרגול מודרך: כמה מפתחות בחברה של 40</h2>
+    <div class="hints">
+      <p class="hints-q">בחברה יש 40 משתמשים. (א) כמה מפתחות סודיים צריך אם לכל זוג יש מפתח משלו? (ב) כמה מפתחות ארוכי טווח צריך אם משתמשים ב-KDC? (ג) משתמש מספר 41 מצטרף: כמה מפתחות חדשים נוצרים בכל אחת משתי השיטות?</p>
+      <div class="hint">בשיטה של מפתח לכל זוג, כל אחד מחזיק n − 1 מפתחות, וכל מפתח משותף לשניים. איך זה הופך לנוסחה לסך הכול?</div>
+      <div class="hint">ב-KDC כל משתמש מחזיק מפתח סודי אחד, משותף לו ול-KDC. כמה משתמשים יש, וכמה מפתחות זה?</div>
+      <div class="hint">משתמש חדש בשיטה הראשונה צריך מפתח עם כל מי שכבר במערכת. כמה אנשים כבר במערכת? ומה המשתמש החדש צריך לקבל ב-KDC?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א) מפתח לכל זוג:</strong> <span dir="ltr">n(n − 1)/2</span> עם <span dir="ltr">n = 40</span> נותן <span dir="ltr">40 · 39 / 2 = 780</span> מפתחות.</div>
+          <div class="reveal-step"><strong>(ב) KDC:</strong> מפתח אחד לכל משתמש, ולכן 40 מפתחות ארוכי טווח.</div>
+          <div class="reveal-step"><strong>(ג) משתמש 41:</strong> בשיטה הראשונה הוא צריך מפתח עם כל אחד מ-40 המשתמשים הקיימים, כלומר 40 מפתחות חדשים (בבדיקה: <span dir="ltr">41 · 40 / 2 = 820 = 780 + 40</span>). ב-KDC הוא מקבל מפתח אחד, עם ה-KDC.</div>
+          <div class="reveal-step"><strong>המסקנה:</strong> עם מפתח לכל זוג המספר גדל בערך כמו ריבוע מספר האנשים. עם KDC הוא גדל באחד לכל משתמש.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">n3-network-3.pdf</span>, עמ׳ 22–23. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>5. בדקו את עצמכם</h2>
+    <h2>6. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מספר המפתחות כש-<span dir="ltr">n</span> אנשים ולכל זוג מפתח</td><td class="hide"><span dir="ltr">n(n − 1)/2</span></td></tr>
+        <tr><td>המפתח של אליס עם ה-KDC</td><td class="hide"><span dir="ltr">K<sub>A-KDC</sub></span></td></tr>
+        <tr><td>מה ה-KDC שולח לאליס (שלב 2)</td><td class="hide"><span dir="ltr">K<sub>A-KDC</sub>(R1, K<sub>B-KDC</sub>(A, R1))</span></td></tr>
+        <tr><td>מה אליס מעבירה לבוב (שלב 3)</td><td class="hide"><span dir="ltr">K<sub>B-KDC</sub>(A, R1)</span></td></tr>
+        <tr><td>שני החלקים של ה-KDC בקרברוס</td><td class="hide">שרת אימות (<span dir="ltr">AS</span>) ושרת מנפיק הכרטיסים (<span dir="ltr">TGS</span>)</td></tr>
+        <tr><td>כמה פעמים פונים ל-<span dir="ltr">AS</span></td><td class="hide">פעם אחת לכל כניסה של המשתמש</td></tr>
+        <tr><td>כמה פעמים פונים ל-<span dir="ltr">TGS</span></td><td class="hide">פעם אחת לכל סוג שירות</td></tr>
+        <tr><td>כמה פעמים פונים לשרת שנותן את השירות</td><td class="hide">פעם אחת לכל שיחה עם השירות</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">n3-network-3.pdf</span>, עמ׳ 22–24</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">בארגון 10 עובדים, ולכל זוג יש מפתח סודי משלו (בלי KDC). מצטרפת עובדת חדשה. כמה מפתחות סודיים <strong>חדשים</strong> צריך לחלק בצורה בטוחה?</p>

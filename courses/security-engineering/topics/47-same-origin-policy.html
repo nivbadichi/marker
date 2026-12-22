@@ -194,6 +194,16 @@
 
   <section class="lesson-block">
     <h2>6. מה אסור ומה מותר כברירת מחדל</h2>
+    <aside class="think">
+      <p class="think-q">לפני הטבלה: דף של <span dir="ltr">evil.com</span> כולל תגית תמונה שמצביעה על תמונה בשרת של <span dir="ltr">bank.com</span>. האם הדפדפן יטען את התמונה? והאם סקריפט בדף של <span dir="ltr">evil.com</span> יוכל לגשת ישירות ל-DOM של דף הבנק שפתוח בלשונית אחרת?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>התמונה תיטען, כי טעינה של תמונה ממקור אחר מותרת. הגישה הישירה ל-DOM של הבנק אסורה. מותר להציג ולטעון ממקור אחר, ואסור לקרוא את התוכן שלו.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       SOP לא חוסמת כל קשר עם מקור אחר. היא מבחינה בין <strong>טעינה</strong> של משאב (מותר) לבין <strong>קריאה</strong> של התוכן של מקור אחר (אסור):
     </p>
@@ -283,8 +293,49 @@
     <p class="source-tag">מקור: <span dir="ltr">n4-network-4.pdf</span>, עמ׳ 24</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>9. תרגול מודרך: משווים מקורות</h2>
+    <div class="hints">
+      <p class="hints-q">הדף הנוכחי הוא <span dir="ltr">http://shop.example.org:8080/cart/view.html</span>. לכל כתובת בהמשך, כתבו אם דף שלה יכול לגשת ל-DOM של הדף הנוכחי (אותו מקור) ולמה:<br>א. <span dir="ltr">http://shop.example.org:8080/cart/pay.html</span><br>ב. <span dir="ltr">https://shop.example.org:8080/cart/view.html</span><br>ג. <span dir="ltr">http://shop.example.org/cart/view.html</span><br>ד. <span dir="ltr">http://www.shop.example.org:8080/cart/view.html</span><br>ה. <span dir="ltr">http://shop.example.org:8080/cart/view.html?item=7</span></p>
+      <div class="hint">כתבו את המקור של הדף הנוכחי כשלישייה: פרוטוקול, שרת ופורט.</div>
+      <div class="hint">לכל כתובת כתבו את השלישייה שלה, והתעלמו ממה שאחרי הפורט: נתיב ופרמטרים לא נחשבים.</div>
+      <div class="hint">שימו לב לשתי נקודות: שם השרת צריך להתאים בדיוק, והפורט הרגיל של <span dir="ltr">http</span> הוא <span dir="ltr">80</span>.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>המקור הנוכחי:</strong> <span dir="ltr">(http, shop.example.org, 8080)</span>.</div>
+          <div class="reveal-step"><strong>א. אותו מקור:</strong> אותה שלישייה, רק הנתיב שונה, והנתיב לא נחשב.</div>
+          <div class="reveal-step"><strong>ב. מקור אחר:</strong> הפרוטוקול <span dir="ltr">https</span> במקום <span dir="ltr">http</span>.</div>
+          <div class="reveal-step"><strong>ג. מקור אחר:</strong> כשאין פורט כתוב, הפורט הרגיל של <span dir="ltr">http</span> הוא <span dir="ltr">80</span>, שונה מ-<span dir="ltr">8080</span>.</div>
+          <div class="reveal-step"><strong>ד. מקור אחר:</strong> <span dir="ltr">www.shop.example.org</span> הוא שרת אחר. נדרשת התאמה מדויקת של השרת.</div>
+          <div class="reveal-step"><strong>ה. אותו מקור:</strong> הפרמטרים אחרי <span dir="ltr">?</span> לא נחשבים.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">n4-network-4.pdf</span>, עמ׳ 18. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>9. בדקו את עצמכם</h2>
+    <h2>10. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>המקור הוא</td><td class="hide"><span dir="ltr">(scheme, host, port)</span></td></tr>
+        <tr><td>האם נתיב ופרמטרים נחשבים</td><td class="hide">לא</td></tr>
+        <tr><td>תת-דומיין או דומיין ״הורה״</td><td class="hide">שרת אחר, כי נדרשת התאמה מדויקת</td></tr>
+        <tr><td>המדיניות בשורה אחת</td><td class="hide">סקריפט ניגש רק למשאבים מאותו מקור</td></tr>
+        <tr><td>מותר לטעון ממקור אחר</td><td class="hide"><span dir="ltr">&lt;img&gt;</span>, <span dir="ltr">&lt;script&gt;</span>, <span dir="ltr">&lt;iframe&gt;</span> והודעות <span dir="ltr">postMessage</span></td></tr>
+        <tr><td>אסור כברירת מחדל</td><td class="hide">גישה ישירה ל-DOM, לעוגיות ולחלון, ובקשות HTTP(S) ישירות למקור אחר</td></tr>
+        <tr><td>המקור של סקריפט שנטען מדומיין אחר</td><td class="hide">הדף שטען אותו, לא השרת שממנו הגיע</td></tr>
+        <tr><td>כלל ה-SOP של עוגיות</td><td class="hide"><span dir="ltr">([scheme], domain, path)</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">n4-network-4.pdf</span>, עמ׳ 18, 21–24</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">דף ב-<span dir="ltr">https://app.example.com:8443/home</span> מנסה לקרוא את ה-<span dir="ltr">DOM</span> של <span dir="ltr">https://app.example.com/home</span>. מה יקרה?</p>

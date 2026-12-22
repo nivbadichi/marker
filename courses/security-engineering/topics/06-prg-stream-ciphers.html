@@ -68,6 +68,16 @@
 
   <section class="lesson-block">
     <h2>4. צופן זרם: OTP עם מפתח פסאודו-אקראי</h2>
+    <aside class="think">
+      <p class="think-q">אליס ובוב מחזיקים רק את המפתח הקצר <span dir="ltr">k</span>, והרצף הארוך <span dir="ltr">G(k)</span> לא נשלח ביניהם. איך בוב מקבל בדיוק את אותו רצף שאליס השתמשה בו, ואיזו מילה בהגדרת ה-PRG מבטיחה את זה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>בוב מריץ את אותו <span dir="ltr">G</span> על אותו <span dir="ltr">k</span>. המילה היא "דטרמיניסטי": אותו זרע תמיד נותן אותו פלט. לכן <span dir="ltr">G(k) ⊕ G(k) = 0</span> ופענוח מחזיר את ההודעה.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>עכשיו המפתח <span dir="ltr">k</span> הוא הזרע הקצר, ובמקום להשתמש בו ישירות עושים XOR עם <span dir="ltr">G(k)</span>:</p>
     <ul>
       <li>הצפנה: <span dir="ltr">c := E(k, m) = m ⊕ G(k)</span></li>
@@ -172,8 +182,47 @@ endwhile</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">c1-crypto-1.pdf</span>, עמ׳ 28</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: מחולל קונגרואנטי לינארי</h2>
+    <div class="hints">
+      <p class="hints-q">מחולל לפי הנוסחה <span dir="ltr">r[i] ← a·r[i−1] + b mod p</span> עם <span dir="ltr">a = 4</span>, <span dir="ltr">b = 1</span>, <span dir="ltr">p = 9</span>. הפרמטרים ידועים לתוקף. התוקף רואה בפלט את הערך <span dir="ltr">r[i] = 5</span>. מהם שלושת הערכים הבאים, ומה זה אומר על המחולל?</p>
+      <div class="hint">מציבים את הערך האחרון שנראה בנוסחה: <span dir="ltr">4·5 + 1</span>.</div>
+      <div class="hint">את התוצאה מצמצמים מודולו 9, כלומר מחסירים 9 כמה פעמים שצריך. אחר כך חוזרים על אותו חישוב על הערך החדש.</div>
+      <div class="hint">שימו לב אילו קלטים נדרשו לכם בחישוב. האם צריך את הזרע <span dir="ltr">r[0]</span>?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>ערך 1:</strong> <span dir="ltr">4·5 + 1 = 21</span>, ו-<span dir="ltr">21 mod 9 = 3</span>.</div>
+          <div class="reveal-step"><strong>ערך 2:</strong> <span dir="ltr">4·3 + 1 = 13</span>, ו-<span dir="ltr">13 mod 9 = 4</span>.</div>
+          <div class="reveal-step"><strong>ערך 3:</strong> <span dir="ltr">4·4 + 1 = 17</span>, ו-<span dir="ltr">17 mod 9 = 8</span>. שלושת הערכים הם <span dir="ltr">3, 4, 8</span>.</div>
+          <div class="reveal-step"><strong>המשמעות:</strong> לא נזקקנו לזרע בכלל: ערך אחד שנראה בפלט מספיק כדי לחשב את כל ההמשך. זו הסיבה שהשקף כותב על מחולל כזה <span dir="ltr">do not use for crypto</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">c1-crypto-1.pdf</span>, עמ׳ 26. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>ההגדרה של <span dir="ltr">PRG</span></td><td class="hide"><span dir="ltr">G: {0,1}<sup>s</sup> → {0,1}<sup>n</sup></span> עם <span dir="ltr">n ≫ s</span></td></tr>
+        <tr><td>המילה המודגשת בהגדרה</td><td class="hide">דטרמיניסטי</td></tr>
+        <tr><td>הצפנה בצופן זרם</td><td class="hide"><span dir="ltr">c := E(k, m) = m ⊕ G(k)</span></td></tr>
+        <tr><td>פענוח בצופן זרם</td><td class="hide"><span dir="ltr">D(k, c) = c ⊕ G(k)</span></td></tr>
+        <tr><td>למה אין לצופן זרם סודיות מושלמת</td><td class="hide">המפתח קצר בהרבה מההודעה</td></tr>
+        <tr><td>הנוסחה של <span dir="ltr">random()</span> ב-<span dir="ltr">glibc</span></td><td class="hide"><span dir="ltr">r[i] ← (r[i−3] + r[i−31]) % 2<sup>32</sup></span></td></tr>
+        <tr><td>הזרע והמצב הפנימי של <span dir="ltr">RC4</span></td><td class="hide">זרע של 128 ביט, מצב פנימי של 2048 ביט</td></tr>
+        <tr><td>ההטיה הראשונה של <span dir="ltr">RC4</span></td><td class="hide"><span dir="ltr">Pr[2nd byte = 0] = 2/256</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">c1-crypto-1.pdf</span>, עמ׳ 24–28</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">צופן זרם משתמש ב-PRG טוב, אבל הזרע (המפתח) הוא רק 16 ביטים, והוא מצפין מסמך באנגלית. למה תוקף שרואה רק את הטקסט המוצפן ישבור אותו, כשמול OTP אותו תוקף לא מצליח?</p>

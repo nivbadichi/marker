@@ -143,6 +143,16 @@
 
   <section class="lesson-block">
     <h2>5. איפה הארגומנטים: EBP+8 ומעלה</h2>
+    <aside class="think">
+      <p class="think-q">בתוך פונקציה, <span dir="ltr">EBP</span> מצביע על ה-EBP הקודם. אחריו, בכתובת גבוהה יותר, יושבת כתובת החזרה, ואחריה הארגומנט הראשון. כל איבר במחסנית הוא 4 בתים. באיזה היסט מ-<span dir="ltr">EBP</span> נמצא הארגומנט הראשון?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>בהיסט 8. ה-EBP הקודם תופס 4 בתים, כתובת החזרה עוד 4 בתים, ורק אחריהם הארגומנט הראשון: <span dir="ltr">0 + 4 + 4 = 8</span>. הוא נגיש כ-<span dir="ltr">[EBP+8]</span>.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>כך נראית המחסנית בתוך הפונקציה, אחרי <span dir="ltr">push ebp</span> ו-<span dir="ltr">mov ebp,esp</span> (בשקף <span dir="ltr">EBP = 0012FF80</span>):</p>
     <table>
       <thead><tr><th>כתובת</th><th>תוכן</th><th>גישה דרך <span dir="ltr">EBP</span></th></tr></thead>
@@ -259,8 +269,47 @@
     <p class="source-tag">מקור: <span dir="ltr">s1-secure-coding.pdf</span>, עמ׳ 6, 14, 18, 20–26</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: מסגרת של פונקציה עם שלושה משתנים</h2>
+    <div class="hints">
+      <p class="hints-q">הפונקציה <span dir="ltr">f(int a, int b)</span> מגדירה שלושה משתנים מקומיים <span dir="ltr">int p, q, r</span>. אחרי <span dir="ltr">push ebp</span> ו-<span dir="ltr">mov ebp,esp</span> מתקבל <span dir="ltr">EBP = 0012FF40</span>. השתמשו בסידור של שקף המסגרת (משתנה ראשון ב-<span dir="ltr">EBP-4</span>, וכל איבר 4 בתים). (א) איזו פקודה מקצה את המשתנים, ומה ערך <span dir="ltr">ESP</span> אחריה? (ב) באיזו כתובת יושב כל אחד מ-<span dir="ltr">p</span>, <span dir="ltr">q</span> ו-<span dir="ltr">r</span>? (ג) באיזו כתובת יושבים ה-EBP הקודם, כתובת החזרה, <span dir="ltr">a</span> ו-<span dir="ltr">b</span>?</p>
+      <div class="hint">שלושה משתנים מסוג int, וכל אחד 4 בתים. כמה בתים צריך להוריד מ-ESP בפקודה אחת?</div>
+      <div class="hint">ה-EBP הקודם יושב בדיוק בכתובת של EBP. מה הכתובת שמעליה, הגבוהה ב-4, ומה בה? ואחריה הארגומנטים, שבהיסטים 8 ו-<span dir="ltr">0Ch</span>.</div>
+      <div class="hint">הכתובות בבסיס 16: <span dir="ltr">40h − 4 = 3Ch</span>, וכך הלאה. חשבו כל כתובת בנפרד מ-<span dir="ltr">0012FF40</span>.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א) הקצאה:</strong> <span dir="ltr">sub esp,12</span>, כי 3 · 4 = 12 (בבסיס 16: <span dir="ltr">0Ch</span>). <span dir="ltr">ESP</span> יורד מ-<span dir="ltr">0012FF40</span> ל-<span dir="ltr">0012FF34</span>.</div>
+          <div class="reveal-step"><strong>(ב) המשתנים:</strong> <span dir="ltr">p</span> ב-<span dir="ltr">[EBP-4]</span> = <span dir="ltr">0012FF3C</span>; <span dir="ltr">q</span> ב-<span dir="ltr">[EBP-8]</span> = <span dir="ltr">0012FF38</span>; <span dir="ltr">r</span> ב-<span dir="ltr">[EBP-12]</span> = <span dir="ltr">0012FF34</span>.</div>
+          <div class="reveal-step"><strong>(ג) מעל EBP:</strong> ה-EBP הקודם ב-<span dir="ltr">0012FF40</span>; כתובת החזרה ב-<span dir="ltr">0012FF44</span>; <span dir="ltr">a</span> ב-<span dir="ltr">[EBP+8]</span> = <span dir="ltr">0012FF48</span>; <span dir="ltr">b</span> ב-<span dir="ltr">[EBP+0Ch]</span> = <span dir="ltr">0012FF4C</span>.</div>
+          <div class="reveal-step"><strong>בדיקה:</strong> <span dir="ltr">r</span> יושב בדיוק בכתובת <span dir="ltr">ESP</span>, כלומר המשתנים תופסים את כל מה ש-<span dir="ltr">sub esp,12</span> הקצה.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">s1-secure-coding.pdf</span>, עמ׳ 20–26. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>למה מצביע <span dir="ltr">ESP</span></td><td class="hide">ל"אחרון" במחסנית, ראש המחסנית</td></tr>
+        <tr><td>התפקיד של <span dir="ltr">EBP</span></td><td class="hide">נקודת ייחוס קבועה של הפונקציה, שזוכרת את <span dir="ltr">ESP</span> המקורי</td></tr>
+        <tr><td>מה מחזיק <span dir="ltr">EIP</span></td><td class="hide">הכתובת של הפקודה שהמעבד מריץ</td></tr>
+        <tr><td>מה <span dir="ltr">PUSH</span> עושה ל-<span dir="ltr">ESP</span></td><td class="hide">מקטין ב-4 וכותב שם</td></tr>
+        <tr><td>מה <span dir="ltr">CALL</span> עושה</td><td class="hide">דוחפת את כתובת הפקודה הבאה ומציבה ב-<span dir="ltr">EIP</span> את כתובת הפונקציה</td></tr>
+        <tr><td>איפה הארגומנט הראשון</td><td class="hide"><span dir="ltr">[EBP+8]</span></td></tr>
+        <tr><td>איפה המשתנה המקומי הראשון</td><td class="hide"><span dir="ltr">[EBP-4]</span></td></tr>
+        <tr><td>איך מוקצים כל המשתנים המקומיים</td><td class="hide">בפקודה אחת, <span dir="ltr">sub esp</span> בגודל הכולל</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">s1-secure-coding.pdf</span>, עמ׳ 15–26</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">בתוך פונקציה עם <span dir="ltr">EBP</span> סטנדרטי מופיעה הפקודה <span dir="ltr">mov eax, [ebp+0Ch]</span>. מה היא קוראת?</p>

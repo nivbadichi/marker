@@ -63,6 +63,16 @@
 
   <section class="lesson-block">
     <h2>3. הורדת הרשאות בקוד אמיתי, ובסדר הנכון</h2>
+    <aside class="think">
+      <p class="think-q">תהליך שרץ כ-root צריך לרדת לזהות של משתמש רגיל, ויש לו שתי קריאות: <span dir="ltr">setuid(user)</span> ו-<span dir="ltr">setgid(group)</span>. לפי הכלל מהבלוק הקודם ("רק root רשאי לקרוא להן"), באיזה סדר כדאי לקרוא להן, ולמה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>קודם <span dir="ltr">setgid</span> ואחר כך <span dir="ltr">setuid</span>. אחרי <span dir="ltr">setuid</span> התהליך כבר אינו root, ולכן קריאה ל-<span dir="ltr">setgid</span> אחריה כבר לא מותרת ותיכשל.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       השקף הבא מראה קוד אמיתי, ממתזמן משימות, שמחליף את הזהות שלו לזו של בעל המשימה (<span dir="ltr">change cred to job owner</span>):
     </p>
@@ -201,8 +211,47 @@ if (chdir(job-&gt;cwd)  &lt; 0) { /* log error */ exit(errno); }</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">s2-system-2.pdf</span>, עמ׳ 23</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: באיזה מצב התהליך מגיע</h2>
+    <div class="hints">
+      <p class="hints-q">תהליך מתחיל כ-root (קבוצה 0), וצריך לרדת ל-<span dir="ltr">uid=2001</span> ול-<span dir="ltr">gid=300</span>. מה ה-uid וה-gid שלו בסוף כל אחד משלושת הרצפים, אם לא בודקים ערכי חזרה? (א) <span dir="ltr">setgid(300); setuid(2001);</span> (ב) <span dir="ltr">setuid(2001); setgid(300);</span> (ג) <span dir="ltr">setuid(2001);</span> בלבד.</p>
+      <div class="hint">בכל רצף עברו קריאה אחר קריאה, ושאלו מי מריץ אותה ברגע הזה: root או כבר משתמש רגיל.</div>
+      <div class="hint">מה הכלל על מי רשאי לקרוא ל-<span dir="ltr">setgid</span> ול-<span dir="ltr">setuid</span>? ומה קורה לקריאה של תהליך שאינו root?</div>
+      <div class="hint">קריאה שנכשלת לא משנה כלום. מה נשאר אז ב-gid?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> <span dir="ltr">setgid(300)</span> מצליחה כי התהליך עוד root, ואז <span dir="ltr">setuid(2001)</span> מצליחה. בסוף: <span dir="ltr">uid=2001</span>, <span dir="ltr">gid=300</span>.</div>
+          <div class="reveal-step"><strong>(ב)</strong> <span dir="ltr">setuid(2001)</span> מצליחה, ומכאן התהליך אינו root. <span dir="ltr">setgid(300)</span> נכשלת, ולכן ה-gid נשאר 0. בסוף: <span dir="ltr">uid=2001</span>, <span dir="ltr">gid=0</span>, כלומר משתמש רגיל עם הקבוצה של root.</div>
+          <div class="reveal-step"><strong>(ג)</strong> אף קריאה לא שינתה את הקבוצה, ולכן גם כאן: <span dir="ltr">uid=2001</span>, <span dir="ltr">gid=0</span>.</div>
+          <div class="reveal-step"><strong>המסקנה:</strong> רק הסדר <span dir="ltr">setgid</span> ואחריו <span dir="ltr">setuid</span> מוריד את שניהם. בקוד של השקף בודקים גם כל ערך חזרה ויוצאים מיד אם הקריאה נכשלה.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">s2-system-2.pdf</span>, עמ׳ 18–19. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מי רשאי לקרוא ל-<span dir="ltr">setuid</span> (בקירוב ראשון)</td><td class="hide">רק root</td></tr>
+        <tr><td>מול איזה קובץ <span dir="ltr">login</span> בודקת את הסיסמה</td><td class="hide"><span dir="ltr">/etc/shadow</span></td></tr>
+        <tr><td>מאיפה בא ה-UID של המשתמש</td><td class="hide"><span dir="ltr">/etc/passwd</span></td></tr>
+        <tr><td>מאיפה באות הקבוצות של המשתמש</td><td class="hide"><span dir="ltr">/etc/group</span></td></tr>
+        <tr><td>סדר הורדת ההרשאות</td><td class="hide"><span dir="ltr">setgid</span> קודם, <span dir="ltr">setuid</span> אחרון</td></tr>
+        <tr><td>תהליך שהופעל מקובץ setuid רץ בזהות של</td><td class="hide">בעל הקובץ</td></tr>
+        <tr><td>דוגמאות לקבצי setuid root</td><td class="hide"><span dir="ltr">su</span> ו-<span dir="ltr">sudo</span></td></tr>
+        <tr><td>מה <span dir="ltr">chroot</span> משנה</td><td class="hide">את המשמעות של <span dir="ltr">/</span> כשפותחים קבצים לפי נתיב</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">s2-system-2.pdf</span>, עמ׳ 18–23</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">המעטפת של <span dir="ltr">bob</span> (<span dir="ltr">UID 1000</span>) מריצה תוכנית שקוראת ל-<span dir="ltr">setuid(1001)</span>, כדי לעבור לזהות של עמית. מה יקרה?</p>

@@ -59,6 +59,16 @@
 
   <section class="lesson-block">
     <h2>3. מטרות ומתקפות: כל מטרה וההתקפה שמולה</h2>
+    <aside class="think">
+      <p class="think-q">אתר הציונים מפסיק לענות, כי תוקף שולח אליו כל כך הרבה בקשות שאף סטודנט לא מצליח להיכנס. איזו מטרת אבטחה נפגעה, ואיך קוראים להתקפה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>נפגעה הזמינות (Availability), וההתקפה נקראת מניעת שירות (<span dir="ltr">D.o.S</span>). בטבלה שבבלוק כל מטרה עומדת ליד ההתקפה שמנסה לשבור אותה, וכאן השירות לא שם כשצריך אותו.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       השקף מציג שש מטרות אבטחה, ולכל אחת את סוג ההתקפה שמנסה לשבור אותה. כך קל לזכור את המטרה: היא ההפך של ההתקפה.
     </p>
@@ -189,8 +199,48 @@
     <p class="source-tag">מקור: <span dir="ltr">intro.pdf</span>, עמ׳ 3–5</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: איזו מטרה נשברה</h2>
+    <div class="hints">
+      <p class="hints-q">במערכת רישום לקורסים תוקף מצליח בחמישה מקרים: (א) נכנס עם הסיסמה של מרצה ומתחזה אליו; (ב) שולח המוני בקשות עד שהאתר לא עונה; (ג) קורא את הציונים של סטודנט אחר; (ד) מבצע פעולת מנהל בלי שיש לו הרשאת מנהל; (ה) משנה ציון בקובץ. לכל מקרה: איזו מטרה נשברה, ואיך נקראת ההתקפה לפי הטבלה בבלוק 3?</p>
+      <div class="hint">בטבלה כל מטרה עומדת ליד התקפה אחת. שאלו על כל מקרה: איזו מטרה האתר לא עמד בה?</div>
+      <div class="hint">מקרים (א) ו-(ד) דומים אבל שונים: האחד עוסק בשאלה מי אתה, והשני בשאלה מה מותר לך לעשות. שאלו איזה מהם איזה.</div>
+      <div class="hint">מילות מפתח בתיאור: "לא עונה", "קורא", "משנה". כל אחת מהן מובילה לשורה אחרת בטבלה.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> התחזות (<span dir="ltr">masquerading</span>), מול אימות משתמש. התוקף נכנס בשם מישהו אחר.</div>
+          <div class="reveal-step"><strong>(ב)</strong> מניעת שירות (<span dir="ltr">D.o.S</span>), מול זמינות. האתר לא שם כשצריך אותו.</div>
+          <div class="reveal-step"><strong>(ג)</strong> חשיפה (<span dir="ltr">exposure</span>), מול סודיות. מי שלא מורשה רואה את המידע.</div>
+          <div class="reveal-step"><strong>(ד)</strong> העלאת הרשאות (<span dir="ltr">privilege elevation</span>), מול הפרדת הרשאות. חשבון רגיל עושה מה שמותר רק למנהל.</div>
+          <div class="reveal-step"><strong>(ה)</strong> שינויים (<span dir="ltr">modifications</span>), מול שלמות. המידע שונה.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">intro.pdf</span>, עמ׳ 8. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>ארבעת הרכיבים של דוח אבטחה</td><td class="hide">מטרות, מודל איום, מדיניות, פגיעויות וניצולן</td></tr>
+        <tr><td>השאלה שעונה עליה מודל האיום</td><td class="hide">ממי מגינים, ומה הפרופיל והיכולות של התוקף</td></tr>
+        <tr><td>השאלה שעונה עליה המדיניות</td><td class="hide">איזו מדיניות אוכפים כדי לענות על המטרות ועל היכולות של התוקף</td></tr>
+        <tr><td>ההתקפה מול מטרת הזמינות</td><td class="hide"><span dir="ltr">D.o.S</span> (מניעת שירות)</td></tr>
+        <tr><td>ההתקפה מול מטרת הסודיות</td><td class="hide"><span dir="ltr">exposure</span> (חשיפה)</td></tr>
+        <tr><td>ההתקפה מול מטרת אימות המשתמש</td><td class="hide"><span dir="ltr">masquerading</span> (התחזות)</td></tr>
+        <tr><td>פגיעות לפי <span dir="ltr">RFC 4949</span></td><td class="hide">פגם בתכנון, במימוש או בתפעול ובניהול, שאפשר לנצל כדי להפר את מדיניות האבטחה</td></tr>
+        <tr><td>המטרה בדוגמת קובץ הציונים</td><td class="hide"><span dir="ltr">only alice can read file F</span> (הפרדת הרשאות)</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">intro.pdf</span>, עמ׳ 6–10</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">צוות של בית חולים כותב: "מטרה: רק רופאים קוראים תיקים רפואיים. מדיניות: סיסמה ואימות דו-שלבי." ועוצר שם. יועץ אומר שאי אפשר עדיין לדעת אם המדיניות טובה. למה?</p>

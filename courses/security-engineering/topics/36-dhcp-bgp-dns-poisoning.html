@@ -67,6 +67,16 @@
 
   <section class="lesson-block">
     <h2>3. הרעלת BGP</h2>
+    <aside class="think">
+      <p class="think-q">נתבי האינטרנט בוחרים לאן להעביר חבילות לפי הכרזות שהם שומעים מנתבים אחרים. מה יקרה אם נתב של תוקף יכריז על קידומת שהיא לא שלו, ומה צריך לדעת כדי לתקן את זה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>התעבורה לכתובות של אותה קידומת תזרום אל התוקף, כי הנתבים מאמינים להכרזה. אפשר לחתום על ההכרזות (<span dir="ltr">SBGP</span>), אבל החתימה לבדה לא מספיקה: צריך לדעת מי מורשה להכריז על כל קידומת, אחרת התוקף יחתום בעצמו על הכרזה שקרית.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       האינטרנט מורכב מהרבה רשתות גדולות. הנתבים בגבולות שלהן משתמשים ב-<span dir="ltr">BGP</span> כדי להודיע אחד לשני "דרכי אפשר להגיע לטווח הכתובות הזה",
       טווח שנקרא קידומת (<span dir="ltr">prefix</span>). כל נתב בוחר לפי ההודעות האלה לאן להעביר חבילות.
@@ -222,8 +232,46 @@
     <p class="source-tag">מקור: <span dir="ltr">n1-network.pdf</span>, עמ׳ 10, 19, 29–36</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>9. תרגול מודרך: אילו שדות בתשובת DHCP שולטים במה</h2>
+    <div class="hints">
+      <p class="hints-q">מחשב חדש מצטרף לרשת. תוקף עונה לבקשת ה-DHCP שלו לפני השרת האמיתי, וכותב את עצמו רק בשדה של כתובת הנתב (<span dir="ltr">router address</span>), ומשאיר את שרת ה-DNS האמיתי. המשתמש מקליד בדפדפן ישירות את כתובת ה-IP של אתר, בלי שם. האם החבילות שלו עוברות דרך התוקף? ומה היה קורה אילו התוקף היה כותב את עצמו רק בשדה של שרת ה-DNS?</p>
+      <div class="hint">איזה שדה בתשובה קובע לאן נשלחות חבילות שיוצאות מהרשת?</div>
+      <div class="hint">הקלדת כתובת IP ישירות מדלגת על שלב אחד מהגלישה. איזה, ואיזה שדה בתשובה שייך לשלב הזה?</div>
+      <div class="hint">עכשיו הפכו את התרחיש: התוקף בשדה ה-DNS בלבד, והמשתמש מקליד כתובת IP.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>שדה הנתב:</strong> לפי הטבלה, כשהתוקף כותב את עצמו בשדה <span dir="ltr">router address</span>, כל חבילה שיוצאת מהרשת נשלחת אליו. החבילות של המשתמש יוצאות מהרשת גם כשהוא מקליד כתובת IP, ולכן הן עוברות דרך התוקף: הוא האדם שבתווך.</div>
+          <div class="reveal-step"><strong>מה דילגו עליו:</strong> הקלדת כתובת IP מדלגת על ה-DNS. התוקף לא צריך לשקר בשאלות שמות כדי לתפוס את התעבורה, כי הנתב המזויף מספיק.</div>
+          <div class="reveal-step"><strong>התרחיש ההפוך:</strong> אם התוקף היה כותב את עצמו רק בשדה <span dir="ltr">DNS server</span>, המשתמש שמקליד כתובת IP ישירות לא היה שואל אותו שום שאלה, וכל התעבורה שלו הייתה ממשיכה דרך הנתב האמיתי. התוקף היה משפיע רק על מי שגולש לפי שם.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">n1-network.pdf</span>, עמ׳ 6, 29. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>9. בדקו את עצמכם</h2>
+    <h2>10. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>איך הלקוח מבקש כתובת ב-DHCP</td><td class="hide">בבקשה ששודרה לכולם (broadcast)</td></tr>
+        <tr><td>האימות בתשובת DHCP</td><td class="hide">אין. יש מפרטים עם אימות, אבל לא נפוצים</td></tr>
+        <tr><td>שדות בתשובת DHCP</td><td class="hide">כתובת IP, כתובת הנתב, שרת DNS ורשימת דומיינים</td></tr>
+        <tr><td>למי תוקף יכול להתחזות ב-DHCP</td><td class="hide">לשרת ה-DHCP, מול לקוחות חדשים ברשת</td></tr>
+        <tr><td>מי יכול להכריז ב-BGP</td><td class="hide">כל נתב שמשתתף ב-BGP, על מסלול לקידומת</td></tr>
+        <tr><td>מה אפשר לתוקף שיש לו נתב ב-BGP</td><td class="hide">להכריז על כל קידומת או מסלול</td></tr>
+        <tr><td>התיקון שהמצגת מציעה ל-BGP</td><td class="hide"><span dir="ltr">SBGP</span>: חתימה קריפטוגרפית על הכרזות מסלול</td></tr>
+        <tr><td>מה צריך לדעת כדי ש-SBGP יעבוד</td><td class="hide">מי מורשה להכריז על כל קידומת</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">n1-network.pdf</span>, עמ׳ 29–30</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">תוקף מפעיל שרת <span dir="ltr">DHCP</span> מזויף ברשת של משרד. מחשב שעובד כבר שעות עם כתובת תקינה: האם הוא מושפע מיד?</p>

@@ -62,6 +62,16 @@
 
   <section class="lesson-block">
     <h2>3. הצפנה: מפתח אחר לכל עותק</h2>
+    <aside class="think">
+      <p class="think-q">לפני שקוראים: וירוס שמור בדיסק מוצפן, במפתח אחר בכל עותק. הוא עדיין צריך לרוץ. מה הוא חייב לעשות כדי לרוץ, ומה זה מחייב אותו לכלול?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>כדי לרוץ הוא חייב לפענח את עצמו, ולכן הוא חייב לכלול חתיכה קטנה של קוד גלוי שיודעת לפענח את השאר: ה-<span dir="ltr">packer</span>. זה החלק היחיד שנשאר גלוי, ולכן זה "עקב האכילס" שלו.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       איך משנים מבנה בלי לשנות פעולה? דרך אחת שהשקף נותן היא קריפטוגרפיה: לשמור את הווירוס <strong>בצורה מוצפנת</strong>,
       עם <strong>מפתח אחר לכל עותק</strong>.
@@ -198,8 +208,53 @@
     <p class="source-tag">מקור: <span dir="ltr">malware.pdf</span>, עמ׳ 33–41</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: עותקים מטמורפיים של אותה שורה</h2>
+    <div class="hints">
+      <p class="hints-q">בווירוס יש שורה שמוסיפה 1 למספר <span dir="ltr">n</span>. מנוע מטמורפי כותב אותה בעותק ה-<span dir="ltr">k</span> כ-<span dir="ltr">n = n + k - (k-1)</span>. כתבו את השורה בעותק ה-5 ובעותק ה-8, חשבו מה <span dir="ltr">n</span> אחרי כל אחת כשהוא מתחיל ב-10, והסיקו אם חתימה בזיכרון על הצורה תתפוס את שני העותקים.</p>
+      <div class="hint">מציבים את <span dir="ltr">k</span> בנוסחה. מה זה <span dir="ltr">k-1</span> כשהוא 5? וכשהוא 8?</div>
+      <div class="hint">מחשבים את השורה לכל עותק עם <span dir="ltr">n = 10</span>. מה יוצא בכל אחד?</div>
+      <div class="hint">השוו שני דברים בין העותקים: את הטקסט של השורה, ואת התוצאה שלה. איזה מהם משותף, ומה זה אומר על חתימה על הצורה לעומת חתימה על ההתנהגות?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>הצבה:</strong> בעותק ה-5 השורה היא <span dir="ltr">n = n + 5 - 4</span>, ובעותק ה-8 היא <span dir="ltr">n = n + 8 - 7</span>.</div>
+          <div class="reveal-step"><strong>חישוב עם הרצה אמיתית:</strong>
+<pre><code>n = 10
+for k in (1, 5, 8):
+    print(k, n + k - (k - 1))</code></pre>
+הפלט:
+<pre><code>1 11
+5 11
+8 11</code></pre></div>
+          <div class="reveal-step"><strong>ההשוואה:</strong> הטקסט של השורה שונה בכל עותק, אבל התוצאה זהה: 11. לכן חתימה על הצורה, בדיסק או בזיכרון, לא מוצאת דבר משותף, וזה בדיוק מה שהופך את הקוד למטמורפי. מה שנשאר משותף הוא ההתנהגות, ולכן האנטי-וירוס עבר לחתימות דינמיות, על רצף קריאות המערכת.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">malware.pdf</span>, עמ׳ 39–41. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>קוד פולימורפי: מה משתנה ומה נשאר</td><td class="hide">המבנה משתנה, הפעולה נשארת</td></tr>
+        <tr><td>איך השקף משיג מבנה שונה בכל עותק</td><td class="hide">הצפנה במפתח אחר לכל עותק</td></tr>
+        <tr><td>החלק הגלוי בווירוס מוצפן</td><td class="hide">ה-<span dir="ltr">packer</span> (<span dir="ltr">unpacker</span>) שמפענח את השאר</td></tr>
+        <tr><td>למה קשה לחתום על ה-<span dir="ltr">packer</span></td><td class="hide">קוד פענוח נפוץ, וחתימה עליו גוררת הרבה התראות שווא</td></tr>
+        <tr><td>תגובת האנטי-וירוס לווירוס מוצפן</td><td class="hide">חתימה על התהליך בזיכרון, אחרי הפענוח</td></tr>
+        <tr><td>קוד מטמורפי: מה משתנה ומה נשאר</td><td class="hide">הקוד נכתב מחדש ברמה הסמנטית, וההתנהגות נשארת</td></tr>
+        <tr><td>הנוסחה של השקף לעותק ה-<span dir="ltr">k</span></td><td class="hide"><span dir="ltr">n = n + k - (k-1)</span></td></tr>
+        <tr><td>על מה חותמת חתימה דינמית</td><td class="hide">על רצף קריאות המערכת של התוכנית</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">malware.pdf</span>, עמ׳ 33–41</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">אנטי-וירוס מוסיף חתימה על ה-packer של וירוס מוצפן, כלומר על קטע הפענוח הגלוי שלו. איזו בעיה צפויה?</p>

@@ -69,6 +69,16 @@
 
   <section class="lesson-block">
     <h2>3. רכזת מול מתג, והצפת MAC</h2>
+    <aside class="think">
+      <p class="think-q">במתג כל מסגרת נשלחת רק ליציאה של היעד. איב מדליקה מצב מתירני ברשת עם מתג, ולא רואה את התעבורה של השכנים. למה? ומה צריך לקרות למתג כדי שהמצב המתירני יתחיל לעבוד שוב?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>מצב מתירני רק מאפשר לכרטיס לקבל מסגרות שמגיעות אליו, ובמתג המסגרות של אחרים בכלל לא מגיעות ליציאה של איב. כדי שזה יעבוד, המתג צריך להתנהג כמו רכזת ולשלוח לכולם. את זה עושה הצפת <span dir="ltr">MAC</span>: מציפים אותו בכתובות MAC מזויפות עד שהזיכרון שלו נגמר.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       ברשת קווית המחשבים מחוברים לקופסה מרכזית. יש שני סוגים, והשקף "<span dir="ltr">Switch / Hub – Security</span>" משווה ביניהם:
     </p>
@@ -190,8 +200,47 @@
     <p class="source-tag">מקור: <span dir="ltr">n1-network.pdf</span>, עמ׳ 20</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: זיוף MAC ומתי הוא נגמר</h2>
+    <div class="hints">
+      <p class="hints-q">במתג יש שלוש יציאות בשימוש: המחשב A עם כתובת <span dir="ltr">AA</span> ביציאה 2, המחשב C ביציאה 3, והתוקף ביציאה 5. התוקף מזייף את כתובת ה-MAC <span dir="ltr">AA</span>. אחר כך C שולח מסגרת ל-<span dir="ltr">AA</span> (מסגרת 1). אחריה A שולח מסגרת חדשה משלו. אחר כך C שולח שוב ל-<span dir="ltr">AA</span> (מסגרת 2). לאיזו יציאה מגיעה כל אחת מהמסגרות של C?</p>
+      <div class="hint">המתג זוכר איזו כתובת MAC מחוברת לאיזו יציאה. מה הוא עדכן כשהתוקף שלח עם הכתובת <span dir="ltr">AA</span>?</div>
+      <div class="hint">לאן מגיעה מסגרת 1, לפי הטבלה בשלב הזה?</div>
+      <div class="hint">מה קורה לטבלה כש-A שולח מסגרת חדשה מיציאה 2, ולאן תגיע מסגרת 2?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>אחרי הזיוף:</strong> המתג מעדכן את הטבלה: הכתובת <span dir="ltr">AA</span> "יושבת" ביציאה 5.</div>
+          <div class="reveal-step"><strong>מסגרת 1:</strong> המתג שולח אותה ליציאה 5, כלומר לתוקף, ולא ל-A.</div>
+          <div class="reveal-step"><strong>A שולח מסגרת חדשה:</strong> המתג רואה את <span dir="ltr">AA</span> ביציאה 2 ומתקן את הטבלה בחזרה. הזיוף נגמר.</div>
+          <div class="reveal-step"><strong>מסגרת 2:</strong> מגיעה ליציאה 2, כלומר ל-A. לכן הזיוף מחזיק רק עד שהקורבן שולח מסגרת, וקורבן שרוב הזמן שקט נשאר "מזויף" זמן ארוך יותר.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">n1-network.pdf</span>, עמ׳ 16–17. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>איך הכרטיס מזוהה בשכבת הקו</td><td class="hide">לפי כתובת <span dir="ltr">MAC</span></td></tr>
+        <tr><td>מה עושה מצב מתירני</td><td class="hide">הכרטיס מעביר למחשב גם מסגרות שלא נשלחו אליו</td></tr>
+        <tr><td>מה רואה כל מחשב ברכזת</td><td class="hide">את כל התעבורה</td></tr>
+        <tr><td>מה המתג זוכר</td><td class="hide">איזו כתובת MAC מחוברת לאיזו יציאה</td></tr>
+        <tr><td>מה גורמת הצפת MAC</td><td class="hide">המתג משנה מצב ומתנהג כמו רכזת</td></tr>
+        <tr><td>עד מתי עובד זיוף MAC</td><td class="hide">עד שהקורבן שולח מסגרת חדשה</td></tr>
+        <tr><td>מה חסר ב-ARP</td><td class="hide">אימות: כל אחד יכול לשלוח תשובה</td></tr>
+        <tr><td>מה עושה הרעלת ARP</td><td class="hide">התוקף עונה בכתובת ה-MAC שלו בשם הנתב, ומלורי הופכת לאדם שבתווך</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">n1-network.pdf</span>, עמ׳ 16–19</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">במשרד החליפו את הרכזת במתג. איב, במצב מתירני, רואה עכשיו כמעט רק את התעבורה של עצמה. איזו פעולה תחזיר לה את ההאזנה בלי שתתחזה לאף מחשב?</p>

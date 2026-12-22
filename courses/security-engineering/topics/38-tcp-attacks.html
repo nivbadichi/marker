@@ -64,6 +64,16 @@
 
   <section class="lesson-block">
     <h2>3. לחיצת היד המשולשת</h2>
+    <aside class="think">
+      <p class="think-q">בהודעה השלישית של לחיצת היד הלקוח מחזיר את מספר הרצף של השרת, <span dir="ltr">SNs</span>. אם לקוח הצליח להחזיר אותו נכון, מה זה מוכיח על הלקוח?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>שהוא באמת קיבל את התשובה של השרת. מספר הרצף של השרת הוא מעין הוכחה שהלקוח ראה את מה שהשרת שלח לכתובת שלו, ובבלוק 4 רואים למה זה עוצר מי שמזייף כתובת: הוא לא רואה את התשובה.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       לפני שמעבירים נתונים ב-TCP, הלקוח <span dir="ltr">C</span> והשרת <span dir="ltr">S</span> מחליפים שלוש הודעות:
       <span class="term" data-term="three-way-handshake">לחיצת יד משולשת</span> (<span dir="ltr">3 way handshake</span>). כך היא מופיעה בשקף:
@@ -257,8 +267,46 @@ C: SRC=C, DST=S, data(SNc), ACK(SNs)</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">n1-network.pdf</span>, עמ׳ 53–56</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: סריקת פורטים</h2>
+    <div class="hints">
+      <p class="hints-q">בשרת פורטים <span dir="ltr">22</span> ו-<span dir="ltr">80</span> פתוחים, ופורט <span dir="ltr">25</span> סגור. תוקף מבצע על שלושת הפורטים סריקת SYN, ואחריה סריקת FIN. מה השרת עונה בכל אחד משישה הניסיונות, ומה התוקף שולח אחרי כל <span dir="ltr">SYN/ACK</span>?</p>
+      <div class="hint">בסריקת SYN התוקף שולח SYN. מה השרת עונה לפורט פתוח ומה לפורט סגור?</div>
+      <div class="hint">אחרי תשובה <span dir="ltr">SYN/ACK</span> הלקוח הרגיל היה שולח ACK. מה שולח התוקף במקום, ולמה הסריקה נקראת "חצי פתוחה"?</div>
+      <div class="hint">בסריקת FIN התגובות הפוכות בצורה מסוימת: על פורט אחד יש תשובה ועל השני שתיקה. איזה פורט עונה <span dir="ltr">RST</span>?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>סריקת SYN:</strong> <span dir="ltr">22</span> עונה <span dir="ltr">SYN/ACK</span> (פתוח), <span dir="ltr">25</span> עונה <span dir="ltr">RST</span> (סגור), <span dir="ltr">80</span> עונה <span dir="ltr">SYN/ACK</span> (פתוח). אחרי כל <span dir="ltr">SYN/ACK</span> התוקף שולח <span dir="ltr">RST</span> ולא <span dir="ltr">ACK</span>, ולכן הלחיצה לא מושלמת.</div>
+          <div class="reveal-step"><strong>סריקת FIN:</strong> <span dir="ltr">22</span> ו-<span dir="ltr">80</span> מתעלמים (שתיקה פירושה פתוח), ו-<span dir="ltr">25</span> עונה <span dir="ltr">RST</span> (סגור).</div>
+          <div class="reveal-step"><strong>המסקנה:</strong> שתי השיטות נותנות את אותה תמונה: <span dir="ltr">22</span> ו-<span dir="ltr">80</span> פתוחים, <span dir="ltr">25</span> סגור. הן נשענות על כך שהשרת מגיב אחרת לפורט פתוח ולפורט סגור.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">n1-network.pdf</span>, עמ׳ 50. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>סריקת SYN: מה השרת עונה לפורט פתוח</td><td class="hide"><span dir="ltr">SYN/ACK</span></td></tr>
+        <tr><td>סריקת SYN: מה השרת עונה לפורט סגור</td><td class="hide"><span dir="ltr">RST</span></td></tr>
+        <tr><td>סריקת FIN: מה השרת עושה בפורט פתוח</td><td class="hide">מתעלם</td></tr>
+        <tr><td>סריקת FIN: מה השרת עונה בפורט סגור</td><td class="hide"><span dir="ltr">RST</span></td></tr>
+        <tr><td>הצפת SYN נשענת על</td><td class="hide">הזיכרון שהשרת מקצה לכל חיבור חצי פתוח</td></tr>
+        <tr><td>שתי ההגנות מהצפת SYN לפי השקף</td><td class="hide">זריקת חיבורים חצי פתוחים לפי סדר הגעה (FIFO), ועוגיות SYN</td></tr>
+        <tr><td>מה תוקף מחוץ לנתיב לא יודע</td><td class="hide">את מספרי הרצף</td></tr>
+        <tr><td>איך Nmap מזהה מערכת הפעלה</td><td class="hide">לפי התגובה לחבילות לא שגרתיות</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">n1-network.pdf</span>, עמ׳ 50–56</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">שרת בוחר תמיד <span dir="ltr">SNs = 1000</span> בכל חיבור חדש. תוקף מחוץ לנתיב שולח <span dir="ltr">SYN</span> עם כתובת המקור של הלקוח <span dir="ltr">C</span>. מה זה משנה?</p>

@@ -119,6 +119,16 @@
 
   <section class="lesson-block">
     <h2>6. ההגנה: אסימון שהתוקף לא יכול לדעת</h2>
+    <aside class="think">
+      <p class="think-q">לפני הקריאה: בבקשה המזויפת הדפדפן מצרף את העוגייה של הקורבן לבד, ולכן הבנק לא יכול להבדיל בינה לבין בקשה אמיתית. מה צריך להיות בבקשה כדי שהבנק יצליח להבדיל?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>צריך משהו שהדפדפן לא מצרף לבד ושהתוקף לא יכול לדעת מראש, כמו ערך אקראי וייחודי ששייך לטופס האמיתי. זה בדיוק אסימון CSRF, כפי שמסביר הבלוק.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       הפתרון הוא להוסיף לבקשה הרגישה משהו שהדפדפן <strong>לא</strong> מצרף לבד, ושהתוקף לא יכול לנחש: <span class="term" data-term="csrf-token">אסימון CSRF</span> (<span dir="ltr">CSRF token</span>). השקף מציג שתי דרכים:
     </p>
@@ -178,8 +188,46 @@
     <p class="source-tag">מקור: <span dir="ltr">n4-network-4.pdf</span>, עמ׳ 52, 60, 73–76</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: מה השרת רואה</h2>
+    <div class="hints">
+      <p class="hints-q">דנה מחוברת ל-<span dir="ltr">shop.example</span>. הטופס האמיתי של האתר לשליחת כסף מכיל שדה נסתר <span dir="ltr">csrftoken=Q7x</span>. בדף של <span dir="ltr">evil.example</span> יש טופס נסתר שנשלח לבד אל <span dir="ltr">shop.example</span>. לכל אחד משני אתרים, (1) אתר שבודק רק את העוגייה ו-(2) אתר שדורש גם את האסימון, כתבו מה מגיע בבקשה המזויפת ומה האתר מחליט. ולמה התוקף לא יכול פשוט להעתיק את האסימון?</p>
+      <div class="hint">מה הדפדפן מצרף לבקשה בלי שמישהו ביקש? ומה הוא לא מצרף?</div>
+      <div class="hint">האם הדף של התוקף יכול לגרום לשליחת בקשה? האם הוא יכול לקרוא את הדף האמיתי שבו כתוב האסימון?</div>
+      <div class="hint">איזו מדיניות של הדפדפן קובעת מה דף של מקור אחד יכול לקרוא?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>בבקשה המזויפת:</strong> העוגייה של דנה מצורפת, כי הדפדפן מצרף אותה לכל בקשה ל-<span dir="ltr">shop.example</span>. השדה <span dir="ltr">csrftoken</span> חסר או שגוי, כי התוקף לא יודע אותו.</div>
+          <div class="reveal-step"><strong>אתר (1):</strong> רואה עוגייה תקפה, ולכן מבצע את ההעברה. הוא לא בודק שדנה עצמה ביקשה אותה.</div>
+          <div class="reveal-step"><strong>אתר (2):</strong> לא מוצא את האסימון הנכון, ולכן דוחה. התוקף לא יכול להעתיק אותו, כי בגלל מדיניות אותו מקור (<span dir="ltr">SOP</span>) הדף שלו יכול לגרום לשליחת בקשה אל <span dir="ltr">shop.example</span> אבל לא לקרוא את התשובה.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">n4-network-4.pdf</span>, עמ׳ 73, 75–76. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>CSRF בקצרה</td><td class="hide">הדפדפן שולח בקשה בשם המשתמש, עם העוגייה שלו</td></tr>
+        <tr><td>מה האתר לא מוודא</td><td class="hide">שהמשתמש עצמו הוא שביקש את הפעולה</td></tr>
+        <tr><td>מי שולח את הבקשה לבנק בתרשים</td><td class="hide">הקורבן עצמו, בלי לדעת</td></tr>
+        <tr><td>איפה רץ הקוד של התוקף ב-CSRF</td><td class="hide">באתר של התוקף, לא בתוך האתר המותקף</td></tr>
+        <tr><td>שתי שיטות ההגנה בשקף</td><td class="hide">אסימונים מסונכרנים, ואסימון מעוגייה לכותרת</td></tr>
+        <tr><td>מה מונע מהתוקף לקרוא את האסימון</td><td class="hide"><span dir="ltr">SOP</span></td></tr>
+        <tr><td>שתי שיטות לא אמינות</td><td class="hide">בדיקת <span dir="ltr">Referer</span> וקבלת <span dir="ltr">POST</span> בלבד</td></tr>
+        <tr><td>למה דף ״בטוח שברצונך?״ לא מספיק</td><td class="hide">כתובת ה״כן״ ידועה מראש, ואפשר לזייף אותה</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">n4-network-4.pdf</span>, עמ׳ 73–77</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">בפורום יש קישור "מחק את החשבון שלי". השרת מוחק את החשבון של מי שהעוגייה שלו מצורפת לבקשה, ולא בודק שום דבר נוסף. למה זה פגיע ל-CSRF?</p>

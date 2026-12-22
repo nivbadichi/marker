@@ -105,6 +105,16 @@
 
   <section class="lesson-block">
     <h2>5. הגברת DNS: השתקפות דרך שרתים פתוחים</h2>
+    <aside class="think">
+      <p class="think-q">תוקף שולח שאלת DNS לשרת DNS פתוח, ובשדה כתובת המקור הוא כותב את כתובת הקורבן. לאן תגיע התשובה, ומה רואה מנהל הרשת של הקורבן כשהוא בודק מאיפה מגיע השטף?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>התשובה נשלחת לכתובת שכתובה כמקור, כלומר אל הקורבן, ולא אל התוקף. מנהל הרשת של הקורבן יראה תשובות מגיעות משרתי DNS כשרים, שעונים על שאלות שהקורבן מעולם לא שאל. בגלל זה התוקף תוקף את הכתובת המזויפת ונשאר אנונימי.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       כאן המצגת כבר מסבירה במילים. <span class="term" data-term="dns-amplification">הגברת DNS</span> (<span dir="ltr">DNS amplification</span>), כמו מתקפות הגברה אחרות, היא סוג של
       <span class="term" data-term="reflection-attack">מתקפת השתקפות</span> (<span dir="ltr">reflection attack</span>):
@@ -153,8 +163,48 @@
     <p class="source-tag">מקור: <span dir="ltr">n1-network.pdf</span>, עמ׳ 28</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: חישוב הגברה עם monlist</h2>
+    <div class="hints">
+      <p class="hints-q">תוקף שולח לשרתי NTP פתוחים 150 בקשות <span dir="ltr">monlist</span> בשנייה, בכל אחת כתובת המקור היא של הקורבן. כל בקשה היא 40 בתים, וכל תשובה היא 30,000 בתים (נתונים של התרגיל). כמה בתים בשנייה מגיעים לקורבן? מה יחס ההגברה, ומי נראה לקורבן כשולח?</p>
+      <div class="hint">מי מקבל את התשובה, לפי כתובת המקור שבבקשה?</div>
+      <div class="hint">כמה תשובות מגיעות בשנייה, וכמה בתים בכל אחת? מכפילים.</div>
+      <div class="hint">יחס ההגברה הוא תשובה אחת לעומת בקשה אחת: מחלקים את גודל התשובה בגודל הבקשה.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>מי מקבל:</strong> כל תשובה נשלחת לכתובת שכתובה כמקור, כלומר לקורבן.</div>
+          <div class="reveal-step"><strong>הנתונים אצל הקורבן:</strong> <span dir="ltr">150 · 30,000 = 4,500,000</span> בתים בשנייה.</div>
+          <div class="reveal-step"><strong>מה התוקף שולח:</strong> <span dir="ltr">150 · 40 = 6,000</span> בתים בשנייה.</div>
+          <div class="reveal-step"><strong>יחס ההגברה:</strong> <span dir="ltr">30,000 / 40 = 750</span>. כל בקשה קטנה הופכת לתשובה גדולה פי 750.</div>
+          <div class="reveal-step"><strong>מי נראה כשולח:</strong> שרתי NTP פתוחים, שעונים על בקשות שהקורבן מעולם לא שלח. התוקף עצמו לא נראה לקורבן.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">n1-network.pdf</span>, עמ׳ 27–28. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה כותב התוקף בזיוף IP</td><td class="hide">כתובת מקור שאינה שלו</td></tr>
+        <tr><td>מה חסר לו בזיוף</td><td class="hide">התשובה לא חוזרת אליו</td></tr>
+        <tr><td>מה אומר השקף על חבילה אחת</td><td class="hide"><span dir="ltr">One packet is enough</span></td></tr>
+        <tr><td>סוג מתקפת הגברת DNS</td><td class="hide">מתקפת השתקפות (reflection)</td></tr>
+        <tr><td>למי שולחים את שאלת ה-DNS</td><td class="hide">לשרת DNS פתוח, עם כתובת הקורבן כמקור</td></tr>
+        <tr><td>מי מקבל את התשובות</td><td class="hide">הקורבן, בעל הכתובת המזויפת</td></tr>
+        <tr><td>מה מחזירה הפקודה <span dir="ltr">monlist</span></td><td class="hide">רשימה של 600 המחשבים האחרונים שהתחברו לשרת</td></tr>
+        <tr><td>מה נדרש להגברה</td><td class="hide">בקשה קטנה עם תשובה גדולה, ושרת שעונה לכל כתובת מקור</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">n1-network.pdf</span>, עמ׳ 22, 24, 27–28</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">תוקף מזייף את כתובת המקור בכל החבילות שהוא שולח. איזו מהמטרות הבאות הוא יכול להשיג כך?</p>

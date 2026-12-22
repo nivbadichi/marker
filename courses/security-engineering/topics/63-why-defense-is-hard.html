@@ -108,6 +108,16 @@
 
   <section class="lesson-block">
     <h2>5. אסטרטגיה 1: לנצל, לתקן, להרגיש בטוחים, לחזור</h2>
+    <aside class="think">
+      <p class="think-q">חוקר חיפש באג בתוכנה שמונה חודשים ומצא אחד, והוא תוקן. האם אפשר להסיק מזה שגם הבאג הבא ידרוש לפחות שמונה חודשים לחפש?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לא. ההנחה הזו מסומנת בשקף כשגויה. הבאג הבא יכול לחכות במקום אחר בקוד, כמו <span dir="ltr">printf(buffer)</span> שנשאר אחרי שתוקן <span dir="ltr">gets</span>, או לבוא ממודל תוקף חדש שעוד לא חשבו עליו.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       האסטרטגיה הנפוצה נקראת בשקף <span dir="ltr">Exploit. Fix. Feel Safe. Repeat</span>: מישהו מוצא באג, מתקנים אותו, וזהו. היא נראית פשוטה (וזולה), ולכן משתמשים בה הרבה.
     </p>
@@ -159,8 +169,47 @@
     <p class="source-tag">מקור: <span dir="ltr">s1-secure-coding.pdf</span>, עמ׳ 43, 61</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: איזו אסטרטגיה, ומי מנצח</h2>
+    <div class="hints">
+      <p class="hints-q">צוות מזהה 40 מקומות בקוד שבהם יש גלישה אפשרית, ומתקן 39 מהם. הוא גם שוקל שלוש פעולות: (א) להחליף <span dir="ltr">gets</span> ב-<span dir="ltr">fgets</span> בפונקציה אחת; (ב) להפעיל הגנה שמונעת ניצול של כל גלישות החוצץ מסוג מסוים (כמו קנרית מחסנית); (ג) לתקן את <span dir="ltr">printf(buffer)</span> אחרי שחוקר מצא אותו. לכל פעולה: אסטרטגיה 1 או 2? ולפי שקף "המגן בנחיתות": מי מנצח כשנשאר מקום אחד?</p>
+      <div class="hint">אסטרטגיה 1 נקראת בשקף <span dir="ltr">Exploit. Fix. Feel Safe. Repeat</span>. אסטרטגיה 2 מחסלת סוג שלם של באגים או מונעת את הניצול. לאיזו מהן מתאימה פעולה שנוגעת בבאג אחד?</div>
+      <div class="hint">בפעולה (ב), האם ההגנה מתקנת שורה מסוימת בקוד, או מנסה לעצור ניצול של סוג שלם של גלישות?</div>
+      <div class="hint">מה השקף אומר על מה שהתוקף צריך ועל מה שהמגן צריך? כמה מקומות נשארו פתוחים?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א) אסטרטגיה 1:</strong> תיקון של באג אחד, בפונקציה אחת. הקוד אולי נראה בטוח, אבל זה לא מוכיח שהוא בטוח.</div>
+          <div class="reveal-step"><strong>(ב) אסטרטגיה 2:</strong> ההגנה לא מתקנת את <span dir="ltr">gets</span> בקוד. היא מנסה למנוע ניצול של כל הגלישות מהסוג, והבאג יכול להישאר ועדיין לא להיות ניתן לניצול.</div>
+          <div class="reveal-step"><strong>(ג) אסטרטגיה 1:</strong> גם כאן מתקנים באג שכבר התגלה, ואז מרגישים בטוחים.</div>
+          <div class="reveal-step"><strong>מי מנצח:</strong> לפי השקף התוקף צריך למצוא פגיעות אחת, והמגן צריך להגן מפני כולן. נשאר מקום אחד פתוח מתוך 40, ולכן אם התוקף מוצא אותו, הוא מנצח. הקוד אחרי 39 תיקונים לא מוכח כבטוח.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">s1-secure-coding.pdf</span>, עמ׳ 38–43. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה השתנה בקוד המתוקן של <span dir="ltr">readPIN</span></td><td class="hide"><span dir="ltr">fgets(buffer, 16, stdin)</span> במקום <span dir="ltr">gets(buffer)</span></td></tr>
+        <tr><td>איזו שורה עדיין נשארת בקוד המתוקן</td><td class="hide"><span dir="ltr">printf(buffer)</span></td></tr>
+        <tr><td>למה אי אפשר להוכיח שקוד לא ניתן לניצול</td><td class="hide">זה תלוי במודל התוקף, וקשה לחשוב על מודלים שעוד לא התגלו</td></tr>
+        <tr><td>מה התוקף צריך כדי לנצח</td><td class="hide">למצוא פגיעות אחת</td></tr>
+        <tr><td>מה המגן צריך כדי לא להפסיד</td><td class="hide">להגן מפני כל ההתקפות האפשריות</td></tr>
+        <tr><td>אסטרטגיה 1 בשקף</td><td class="hide"><span dir="ltr">Exploit. Fix. Feel Safe. Repeat</span></td></tr>
+        <tr><td>אסטרטגיה 2 בשקף</td><td class="hide">לחסל סוג שלם של באגים, או למנוע את הניצול</td></tr>
+        <tr><td>הגנות שמנסות לעצור ניצול של סוג שלם של גלישות</td><td class="hide">קנרית מחסנית, מחסנית בטוחה, <span dir="ltr">ASLR</span>, <span dir="ltr">DEP</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">s1-secure-coding.pdf</span>, עמ׳ 37–43</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">צוות מצא השנה שלושה באגים בתוכנה, ולכל אחד מהם לקח חצי שנה להגיע. המנהל מסיק: "גם הבא ייקח לפחות חצי שנה, אז בחצי השנה הקרובה אנחנו בטוחים". מה הבעיה בהסקה?</p>

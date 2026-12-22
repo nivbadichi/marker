@@ -56,6 +56,16 @@
 
   <section class="lesson-block">
     <h2>3. ההתקפה: לנחש את התג בית אחרי בית</h2>
+    <aside class="think">
+      <p class="think-q">תג נכון באורך 4 בתים, ושרת שמשווה בית אחרי בית ועוצר באי-ההתאמה הראשונה. כמה ניסיונות לכל היותר צריך תוקף שמנחש כל בית לחוד, וכמה תגים אפשריים יש אם מנחשים את כל התג בבת אחת?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>בית אחד יכול לקבל 256 ערכים, ולכן כל בית דורש לכל היותר 256 ניסיונות: בסך הכול <span dir="ltr">4 · 256 = 1,024</span> ניסיונות (בלי לספור חזרות על כל מדידה). בניחוש של כל התג יחד יש <span dir="ltr">256<sup>4</sup> = 2<sup>32</sup></span> תגים אפשריים. הדליפה הופכת מכפלה לסכום: המאמץ גדל רק בצורה ליניארית באורך התג.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       המצב בשקף: לשרת יש מפתח סודי <span dir="ltr">k</span>. לתוקף יש הודעת מטרה <span dir="ltr">m</span> שהוא רוצה להעביר עם תג תקף. הוא שולח לשרת זוגות <span dir="ltr">(m, tag)</span>, ומקבל בחזרה "מקבל" או "דוחה" (<span dir="ltr">accept or reject</span>), ומודד את זמן התשובה.
     </p>
@@ -133,8 +143,48 @@
     <p class="source-tag">מקור: <span dir="ltr">c4-crypto-4.pdf</span>, עמ׳ 49</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>6. תרגול מודרך: עוקבים אחרי ההשוואה בזמן קבוע</h2>
+    <div class="hints">
+      <p class="hints-q">התג הנכון הוא שלושה בתים: <span dir="ltr">0x1A, 0x2B, 0x3C</span>. התג שהתקבל הוא <span dir="ltr">0x1A, 0x2F, 0x3C</span>. עברו על הלולאה של הגנה 1 (<span dir="ltr">result |= ord(x) ^ ord(y)</span>) וכתבו את הערך של <span dir="ltr">result</span> אחרי כל זוג. מה מוחזר, וכמה זוגות נבדקו? כמה זוגות הייתה בודקת ההשוואה הפגיעה (<span dir="ltr">==</span>) על אותם שני תגים?</p>
+      <div class="hint">מתחילים עם <span dir="ltr">result = 0</span>. מה נותן XOR של שני בתים שווים, ומה של שני בתים שונים?</div>
+      <div class="hint">כותבים טבלה של שלוש שורות: הזוג, ה-XOR שלו, והערך של <span dir="ltr">result</span> אחרי ה-OR. הלולאה לא עוצרת באמצע.</div>
+      <div class="hint">בסוף בודקים אם <span dir="ltr">result == 0</span>. את ההשוואה הפגיעה מדמיינים כך: היא עוצרת ברגע שהיא מוצאת בית שונה.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>זוג 1:</strong> <span dir="ltr">0x1A ^ 0x1A = 0x00</span>, ולכן <span dir="ltr">result = 0x00</span>.</div>
+          <div class="reveal-step"><strong>זוג 2:</strong> <span dir="ltr">0x2B ^ 0x2F = 0x04</span>, ולכן <span dir="ltr">result = 0x00 | 0x04 = 0x04</span>.</div>
+          <div class="reveal-step"><strong>זוג 3:</strong> <span dir="ltr">0x3C ^ 0x3C = 0x00</span>, ולכן <span dir="ltr">result = 0x04 | 0x00 = 0x04</span>. ה-OR "זוכר" שהיה הבדל.</div>
+          <div class="reveal-step"><strong>התוצאה:</strong> <span dir="ltr">result == 0</span> הוא שקר, ולכן מוחזר <span dir="ltr">False</span>. נבדקו כל 3 הזוגות, ולא משנה באיזה בית היה ההבדל.</div>
+          <div class="reveal-step"><strong>ההשוואה הפגיעה:</strong> הייתה בודקת רק 2 זוגות ועוצרת בשני, כי הוא הראשון ששונה. זמן הדחייה שלה מגלה שהבית הראשון נכון, וזו בדיוק הדליפה שהקוד בהגנה 1 סוגר.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">c4-crypto-4.pdf</span>, עמ׳ 46, 48. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>6. בדקו את עצמכם</h2>
+    <h2>7. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>הערוץ שדרכו דולף מידע</td><td class="hide">זמן הדחייה של הבדיקה</td></tr>
+        <tr><td>איך ממומש <span dir="ltr">==</span> בדוגמה</td><td class="hide">השוואה בית אחרי בית, שמחזירה false באי-ההתאמה הראשונה</td></tr>
+        <tr><td>מה זמן הדחייה מגלה</td><td class="hide">כמה בתים מתחילת התג נכונים</td></tr>
+        <tr><td>שלב 1 בהתקפה</td><td class="hide">לשלוח תג אקראי ולרשום את זמן הדחייה</td></tr>
+        <tr><td>מתי עוצרים בשלב 2</td><td class="hide">כשהבדיקה לוקחת קצת יותר זמן מאשר בשלב 1</td></tr>
+        <tr><td>הלולאה בהגנה 1</td><td class="hide"><span dir="ltr">result |= ord(x) ^ ord(y)</span> על כל הזוגות, ובסוף <span dir="ltr">result == 0</span></td></tr>
+        <tr><td>הבעיה בהגנה 1</td><td class="hide">קומפיילר שמבצע אופטימיזציות עלול להחזיר את היציאה המוקדמת</td></tr>
+        <tr><td>ההשוואה בהגנה 2</td><td class="hide"><span dir="ltr">HMAC(key, mac) == HMAC(key, sig_bytes)</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">c4-crypto-4.pdf</span>, עמ׳ 46–49</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">התג הנכון הוא 4 בתים, והשרת משתמש בהשוואה הפגיעה. התוקף שולח שלושה תגים: בתג א׳ שני הבתים הראשונים נכונים, בתג ב׳ רק הבית הראשון נכון, ובתג ג׳ אף בית לא נכון. מה סדר זמני הדחייה, מהקצר לארוך?</p>

@@ -42,6 +42,16 @@
 
   <section class="lesson-block">
     <h2>2. כתובת ציבורית אחת, כתובות פרטיות רבות</h2>
+    <aside class="think">
+      <p class="think-q">כל המחשבים שבפנים יוצאים לאינטרנט עם אותה כתובת ציבורית. כשתשובה חוזרת לכתובת הזו, מה יכול לעזור לקופסה לדעת לאיזה מחשב לשלוח אותה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>הפורט. הקופסה מחליפה לכל שיחה את הפורט במספר חדש ורושמת את ההחלפה בטבלה, וכשתשובה חוזרת היא מחפשת בטבלה את הפורט שהגיע. זה מה שמוסבר בבלוק 3: הפורט המתורגם הוא מה שמבדיל בין השיחות של המכשירים.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       השקף הבא מגדיל את הקופסה: מעליה שלט עם הכתובת <span dir="ltr">132.66.200.74</span>.
       זו <span class="term" data-term="public-ip-address">הכתובת הציבורית</span> של הקופסה, הכתובת היחידה שהאינטרנט מכיר.
@@ -188,8 +198,46 @@ DESTINATION IP: 164.67.228.152</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">n1-network.pdf</span>, עמ׳ 21, 39, 46</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: טבלה חדשה</h2>
+    <div class="hints">
+      <p class="hints-q">בקופסת NAT אחרת יש שלוש שורות: המחשב <span dir="ltr">10.5.0.2</span> יצא מפורט <span dir="ltr">3000</span> והפורט המתורגם שלו <span dir="ltr">4100</span>; המחשב <span dir="ltr">10.5.0.6</span> יצא גם הוא מפורט <span dir="ltr">3000</span> והפורט המתורגם שלו <span dir="ltr">4200</span>; המחשב <span dir="ltr">10.5.0.9</span> יצא מפורט <span dir="ltr">6100</span> והפורט המתורגם שלו <span dir="ltr">5300</span>. (א) איזו כתובת מקור ואיזה פורט רואה האינטרנט בחבילה שיצאה מ-<span dir="ltr">10.5.0.9</span>? (ב) לאן תעבור תשובה שהגיעה לכתובת הציבורית בפורט <span dir="ltr">4200</span>? (ג) מה יקרה לחבילה שהגיעה לפורט <span dir="ltr">3000</span>?</p>
+      <div class="hint">בחבילה שיוצאת, כתובת המקור היא תמיד הכתובת הציבורית של הקופסה. ואיזה פורט הקופסה שמה במקום הפורט המקורי?</div>
+      <div class="hint">בחבילה שמגיעה מבחוץ מחפשים את הפורט בעמודה "פורט מתורגם", לא בעמודה "פורט מקורי". שני מחשבים יצאו מאותו פורט מקורי, ולכן הוא לא יכול לזהות אותם.</div>
+      <div class="hint">אחרי שמצאתם שורה, לוקחים ממנה את הכתובת הפרטית ואת הפורט המקורי. ומה יש לקופסה להגיד על פורט שאין לו אף שורה?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> כתובת המקור היא הכתובת הציבורית של הקופסה, והפורט הוא <span dir="ltr">5300</span> (הפורט המתורגם בשורה של <span dir="ltr">10.5.0.9</span>). הכתובת הפרטית לא יוצאת החוצה.</div>
+          <div class="reveal-step"><strong>(ב)</strong> <span dir="ltr">4200</span> נמצא בעמודת הפורט המתורגם בשורה של <span dir="ltr">10.5.0.6</span>. התשובה עוברת ל-<span dir="ltr">10.5.0.6</span>, פורט <span dir="ltr">3000</span>.</div>
+          <div class="reveal-step"><strong>(ג)</strong> אין שורה שהפורט המתורגם שלה <span dir="ltr">3000</span>: שני המחשבים יצאו מהפורט הזה, אבל הפורט המתורגם שלהם הוא <span dir="ltr">4100</span> ו-<span dir="ltr">4200</span>. לחבילה אין מכשיר יעד, והיא נעצרת בקופסה.</div>
+          <div class="reveal-step"><strong>מה לקחת מכאן:</strong> הפורט המקורי יכול להיות זהה אצל כמה מחשבים. מה שמבדיל ביניהם כלפי חוץ הוא הפורט המתורגם.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">n1-network.pdf</span>, עמ׳ 42. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>כתובת המקור בחבילה שיוצאת מהקופסה</td><td class="hide">הכתובת הציבורית של הקופסה (<span dir="ltr">132.66.200.74</span> בשקף)</td></tr>
+        <tr><td>מה יש בכל שורה בטבלת התרגום</td><td class="hide">כתובת פרטית + פורט מקורי ↔ פורט מתורגם</td></tr>
+        <tr><td>מה מבדיל בין השיחות של המכשירים כלפי חוץ</td><td class="hide">הפורט המתורגם</td></tr>
+        <tr><td>הכתובות הפרטיות בשקף</td><td class="hide"><span dir="ltr">10.192.3.x</span></td></tr>
+        <tr><td>מה האינטרנט רואה מהרשת הפנימית</td><td class="hide">רק את הכתובת הציבורית של הקופסה</td></tr>
+        <tr><td>חבילה שמגיעה מבחוץ ואין לה שורה בטבלה</td><td class="hide">אין לה מכשיר יעד, והיא נעצרת בקופסה</td></tr>
+        <tr><td>כותרת שקף האבטחה</td><td class="hide"><span dir="ltr">NAT improves the security of the networks hiding behind it</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">n1-network.pdf</span>, עמ׳ 39–45</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">בקופסת NAT אחרת יש שתי שורות: <span dir="ltr">10.0.0.4</span> עם פורט מקורי <span dir="ltr">5000</span> ופורט מתורגם <span dir="ltr">2001</span>, ו-<span dir="ltr">10.0.0.7</span> עם פורט מקורי <span dir="ltr">5000</span> ופורט מתורגם <span dir="ltr">2002</span>. תשובה מגיעה לכתובת הציבורית בפורט <span dir="ltr">2002</span>. לאן היא עוברת?</p>

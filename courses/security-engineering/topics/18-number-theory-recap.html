@@ -115,6 +115,16 @@
 
   <section class="lesson-block">
     <h2>5. זרים, הפכיים ופונקציית אוילר</h2>
+    <aside class="think">
+      <p class="think-q">לפני שרואים את ההגדרה: ב-<span dir="ltr">ℤ<sub>10</sub></span> מצאו ביד אילו מספרים יש להם הפכי כפלי, כלומר יש <span dir="ltr">b</span> כך ש-<span dir="ltr">a · b ≡ 1 (mod 10)</span>. מה משותף למספרים שמצאתם?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>1 (הפכי 1), 3 (הפכי 7), 7 (הפכי 3) ו-9 (הפכי 9). אין הפכי ל-2, 4, 5, 6, 8. המשותף: כל מי שיש לו הפכי זר ל-10, כלומר אין לו עם 10 גורם ראשוני משותף. זו הגדרת "זרים" שבבלוק הבא, ומספרם הוא <span dir="ltr">φ(10) = (2−1)(5−1) = 4</span>.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>איזה איברים הפיכים? כאן נכנסות שלוש הגדרות מהשקף:</p>
     <ul>
       <li><strong>הגדרה:</strong> שני מספרים <span dir="ltr">a, b</span> הם <span class="term" data-term="co-prime">זרים</span> (<span dir="ltr">co-prime</span>) אם אין להם גורם ראשוני משותף.</li>
@@ -224,8 +234,47 @@
     <p class="source-tag">מקור: <span dir="ltr">c3-crypto-3.pdf</span>, עמ׳ 13–14</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: לוגריתם בדיד מודולו 13</h2>
+    <div class="hints">
+      <p class="hints-q">נתונים <span dir="ltr">p = 13</span>, <span dir="ltr">g = 2</span> ו-<span dir="ltr">y = 11</span>. מצאו את <span dir="ltr">x</span> כך ש-<span dir="ltr">2<sup>x</sup> ≡ 11 (mod 13)</span>, בשיטת הדוגמה בשקף (חזקה אחרי חזקה), ובדקו שהתוצאה נכונה.</p>
+      <div class="hint">התחילו מ-<span dir="ltr">2<sup>1</sup> = 2</span>. כל שורה היא הקודמת כפול 2, ואם יצא 13 או יותר מורידים 13.</div>
+      <div class="hint">המשיכו: <span dir="ltr">2<sup>4</sup> = 16 ≡ 3</span>, ואז <span dir="ltr">2<sup>5</sup> = 3 · 2</span>, וכן הלאה, עד שמגיעים ל-11.</div>
+      <div class="hint">מספר השורה שבה הופיע 11 הוא <span dir="ltr">x</span>. לבדיקה, חשבו <span dir="ltr">2<sup>x</sup></span> ישירות והורידו כפולות של 13.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>החזקות:</strong> <span dir="ltr">2, 4, 8, 3, 6, 12, 11, 9, 5, 10, 7, 1</span> עבור <span dir="ltr">x = 1, …, 12</span>.</div>
+          <div class="reveal-step"><strong>התוצאה:</strong> 11 מופיע בחזקה השביעית, ולכן <span dir="ltr">x = 7</span>. בדיקה: <span dir="ltr">2<sup>7</sup> = 128 = 9 · 13 + 11</span>, כלומר <span dir="ltr">128 ≡ 11 (mod 13)</span>.</div>
+          <div class="reveal-step"><strong>עוד פרט:</strong> שתים-עשרה החזקות נתנו את כל האיברים 1 עד 12 ו-1 הופיע רק בחזקה ה-12, שהיא <span dir="ltr">φ(13)</span>. לכן 2 הוא יוצר של <span dir="ltr">ℤ<sub>13</sub><sup>*</sup></span>, כמו שהיה ב-<span dir="ltr">ℤ<sub>11</sub><sup>*</sup></span>.</div>
+          <div class="reveal-step"><strong>למה זה קשה בגדול:</strong> כאן מספיקות 7 חזקות. עם <span dir="ltr">p</span> גדול אי אפשר לעבור על כל החזקות, וזו ההנחה שבשקף שהבעיה קשה.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">c3-crypto-3.pdf</span>, עמ׳ 12–13. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>הגדרת <span dir="ltr">ℤ<sub>n</sub></span></td><td class="hide"><span dir="ltr">{0, …, n−1}</span>, כל המחלקות מודולו <span dir="ltr">n</span></td></tr>
+        <tr><td>ההפכי של <span dir="ltr">a</span> בחבורה החיבורית</td><td class="hide"><span dir="ltr">−a</span>, כך ש-<span dir="ltr">a + (−a) = 0</span></td></tr>
+        <tr><td>מי נמצא ב-<span dir="ltr">ℤ<sub>n</sub><sup>*</sup></span></td><td class="hide">האיברים שיש להם הפכי כפלי</td></tr>
+        <tr><td>מתי ל-<span dir="ltr">a</span> יש הפכי מודולו <span dir="ltr">n</span></td><td class="hide">כש-<span dir="ltr">a</span> ו-<span dir="ltr">n</span> זרים</td></tr>
+        <tr><td>הערך של <span dir="ltr">φ(p)</span> ושל <span dir="ltr">φ(p · q)</span></td><td class="hide"><span dir="ltr">p − 1</span> ו-<span dir="ltr">(p − 1)(q − 1)</span></td></tr>
+        <tr><td>משפט אוילר</td><td class="hide"><span dir="ltr">a<sup>φ(n)</sup> ≡ 1 (mod n)</span> לכל <span dir="ltr">a</span> זר ל-<span dir="ltr">n</span></td></tr>
+        <tr><td>הבעיה שדיפי-הלמן נשען עליה, ומה צריך למצוא בה</td><td class="hide">הלוגריתם הבדיד: למצוא <span dir="ltr">x</span> כך ש-<span dir="ltr">g<sup>x</sup> ≡ y (mod p)</span></td></tr>
+        <tr><td>הבעיה ש-RSA נשען עליה, ומה צריך למצוא בה</td><td class="hide">פירוק לגורמים: למצוא את <span dir="ltr">p, q</span> מתוך <span dir="ltr">n = p · q</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">c3-crypto-3.pdf</span>, עמ׳ 7–14</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">לאיזה מהמספרים הבאים יש הפכי כפלי מודולו 12?</p>

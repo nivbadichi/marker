@@ -96,6 +96,16 @@
 
   <section class="lesson-block">
     <h2>4. גלישת משתנה: לעבור בדיקת סיסמה בלי הסיסמה</h2>
+    <aside class="think">
+      <p class="think-q">החוצץ <span dir="ltr">supplied_password</span> מחזיק 8 תווים, והמשתנה <span dir="ltr">auth</span> יושב מיד אחריו בזיכרון. משתמש מקליד 9 תווים. כמה מהם נכנסים לחוצץ, לאן נכתב התו התשיעי, ומה זה עושה לבדיקה <span dir="ltr">if (auth)</span>?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>שמונה נכנסים לחוצץ, והתשיעי נכתב לתא הבא, שהוא <span dir="ltr">auth</span>. בתא של <span dir="ltr">auth</span> יש עכשיו ערך שאינו 0, ולכן הבדיקה <span dir="ltr">if (auth)</span> עוברת בלי שהסיסמה נכונה.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>עכשיו הדוגמה המרכזית של הפרק. זה הקוד בשקף "גלישת משתנה" (<span dir="ltr">Variable overflow</span>):</p>
 <pre><code>boolean auth = false;
 char supplied_password[8];
@@ -159,8 +169,47 @@ if (auth)
     <p class="source-tag">מקור: <span dir="ltr">s1-secure-coding.pdf</span>, עמ׳ 11, 28</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>6. תרגול מודרך: מונים חוצץ אחר חוצץ</h2>
+    <div class="hints">
+      <p class="hints-q">שני מקרים חדשים. (א) מכינים <span dir="ltr">char buffer[12]</span> ומעתיקים אליו עם <span dir="ltr">strcpy</span> שם משתמש בן 30 תווים. כמה תאים נכתבים מחוץ לחוצץ, כולל <span dir="ltr">'\0'</span>? (ב) בקוד כמו בדוגמת הסיסמה החוצץ הוא <span dir="ltr">char supplied_password[10]</span>, והמשתנה <span dir="ltr">auth</span> יושב מיד אחריו. התו ה-N בקלט הוא הראשון שנוחת על <span dir="ltr">auth</span>. מהו N?</p>
+      <div class="hint">ב-(א), <span dir="ltr">strcpy</span> מעתיקה עד סוף מחרוזת המקור. כמה תאים היא כותבת בסך הכול, אם מחשבים גם את התו <span dir="ltr">'\0'</span>?</div>
+      <div class="hint">החוצץ מחזיק רק 12 תאים. כמה מתוך כל התאים שנכתבו כבר מחוץ לו?</div>
+      <div class="hint">ב-(ב), כמה תווים ממלאים את החוצץ עצמו? התו הבא אחריהם נוחת איפה?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א) כמה נכתב:</strong> 30 תווים ועוד <span dir="ltr">'\0'</span> הם 31 תאים.</div>
+          <div class="reveal-step"><strong>(א) כמה מחוץ לחוצץ:</strong> 31 − 12 = 19 תאים, כלומר 18 תווים ועוד <span dir="ltr">'\0'</span>. זה אותו חישוב כמו בשקף: 37 תווים לחוצץ של 20 נותנים 17 תווים ועוד <span dir="ltr">'\0'</span> מחוץ לחוצץ.</div>
+          <div class="reveal-step"><strong>(ב):</strong> 10 תווים ממלאים את החוצץ, ולכן N = 11. התו ה-11 נכתב לתא שאחרי החוצץ, שהוא <span dir="ltr">auth</span>. כשהוא לא 0, הבדיקה <span dir="ltr">if (auth)</span> עוברת, כמו בדוגמה עם שמונה האותיות <span dir="ltr">a</span> והתו <span dir="ltr">1</span>.</div>
+          <div class="reveal-step"><strong>הכלל:</strong> הקלט שנגמר לא עוצר את הכתיבה בסוף החוצץ. מה שעודף נכתב על מה שיושב אחריו.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">s1-secure-coding.pdf</span>, עמ׳ 4–10. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>6. בדקו את עצמכם</h2>
+    <h2>7. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מהו חוצץ</td><td class="hide">מערך בגודל קבוע</td></tr>
+        <tr><td>למה <span dir="ltr">gets</span> מסוכנת</td><td class="hide">אין לה גבול אורך, והיא מעתיקה את כל השורה</td></tr>
+        <tr><td>מה עוצר את הלולאה במימוש <span dir="ltr">strcpy</span> שבשקף</td><td class="hide">סוף מחרוזת המקור (<span dir="ltr">'\0'</span>), ולא גודל היעד</td></tr>
+        <tr><td>בשקף <span dir="ltr">strcpy</span>: מה נכנס לחוצץ של 20 מתוך שם של 37 תווים</td><td class="hide">20 תווים; 17 תווים ועוד <span dir="ltr">'\0'</span> נכתבים מחוצה לו</td></tr>
+        <tr><td>מהי גלישת משתנה</td><td class="hide">קלט עודף שדורס משתנה שכן ומשנה החלטה של התוכנית</td></tr>
+        <tr><td>הקלט בשקף שדורס את <span dir="ltr">auth</span></td><td class="hide">שמונה אותיות <span dir="ltr">a</span> ואחריהן התו <span dir="ltr">1</span></td></tr>
+        <tr><td>למה <span dir="ltr">if (auth)</span> עובר בדוגמה</td><td class="hide">בתא של <span dir="ltr">auth</span> יש ערך שאינו 0</td></tr>
+        <tr><td>מי קובע איפה כל משתנה יושב בזיכרון</td><td class="hide">הקומפילציה, והיא שונה בכל מחשב</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">s1-secure-coding.pdf</span>, עמ׳ 4–11</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">שלושה מתכנתים מציעים תיקון לקוד של <span dir="ltr">supplied_password</span> עם <span dir="ltr">gets</span>. איזה תיקון באמת סוגר את הבעיה?</p>

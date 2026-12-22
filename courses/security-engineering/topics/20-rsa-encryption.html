@@ -103,6 +103,16 @@ Decrypt:  M ≡ C^d  (mod n)</code></pre>
 
   <section class="lesson-block">
     <h2>4. למה הפענוח מחזיר את ההודעה</h2>
+    <aside class="think">
+      <p class="think-q">בהצפנה מחשבים <span dir="ltr">C ≡ M<sup>e</sup></span> ובפענוח <span dir="ltr">C<sup>d</sup></span>. התוצאה צריכה להיות <span dir="ltr">M</span> בחזרה. איזה קשר צריך להיות בין <span dir="ltr">e</span> ל-<span dir="ltr">d</span>, ואיזו עובדה מהפרק על חשבון מודולרי גורמת לחשבון לצאת נכון?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>צריך <span dir="ltr">e · d ≡ 1 (mod φ(n))</span>, כלומר <span dir="ltr">e · d = 1 + k · φ(n)</span> למספר שלם <span dir="ltr">k</span>. אז <span dir="ltr">M<sup>e·d</sup> = M · (M<sup>φ(n)</sup>)<sup>k</sup></span>, ולפי משפט אוילר <span dir="ltr">M<sup>φ(n)</sup> ≡ 1</span>, ולכן התוצאה היא <span dir="ltr">M</span>. משפט אוילר דורש ש-<span dir="ltr">M</span> ו-<span dir="ltr">n</span> יהיו זרים, וזה מה שהצעד הזה מכסה.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>בשקף שורת הפענוח כתובה כשרשרת אחת:</p>
 <pre><code>M ≡ C^d ≡ M^(e·d) ≡ M^(1 + k·φ(n)) ≡ M   (mod n)</code></pre>
     <p>כדאי לפרק אותה לצעדים, כי השקף מדלג על שניים מהם:</p>
@@ -251,8 +261,47 @@ Decrypt:  M ≡ C^d  (mod n)</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">c3-crypto-3.pdf</span>, עמ׳ 30</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>9. תרגול מודרך: RSA עם p = 5 ו-q = 11</h2>
+    <div class="hints">
+      <p class="hints-q">נתונים <span dir="ltr">p = 5</span>, <span dir="ltr">q = 11</span> והמעריך הציבורי <span dir="ltr">e = 3</span>. מצאו את <span dir="ltr">n</span>, את <span dir="ltr">φ(n)</span> ואת המעריך הפרטי <span dir="ltr">d</span>. אחר כך הצפינו את <span dir="ltr">M = 7</span> ופענחו את התוצאה בחזרה.</p>
+      <div class="hint">חשבו <span dir="ltr">n = p · q</span> ו-<span dir="ltr">φ(n) = (p − 1)(q − 1)</span>. בדקו ש-<span dir="ltr">e</span> זר ל-<span dir="ltr">φ(n)</span>.</div>
+      <div class="hint">את <span dir="ltr">d</span> מוצאים כך: עוברים על <span dir="ltr">1 + φ(n)</span>, <span dir="ltr">1 + 2·φ(n)</span>, <span dir="ltr">1 + 3·φ(n)</span> וכן הלאה, ועוצרים במספר הראשון שמתחלק ב-<span dir="ltr">e</span>. <span dir="ltr">d</span> הוא המנה.</div>
+      <div class="hint">להצפנה מחשבים <span dir="ltr">M<sup>e</sup></span> ומצמצמים מודולו <span dir="ltr">n</span>. בפענוח אפשר לבנות את <span dir="ltr">C<sup>d</sup></span> מחזקות של <span dir="ltr">2</span>: מעלים בריבוע שוב ושוב ומצמצמים מודולו <span dir="ltr">n</span> אחרי כל צעד.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>מפתחות:</strong> <span dir="ltr">n = 5 · 11 = 55</span>, <span dir="ltr">φ(n) = 4 · 10 = 40</span>. המעריך <span dir="ltr">3</span> זר ל-<span dir="ltr">40</span>. הרשימה: <span dir="ltr">1 + 40 = 41</span> לא מתחלק ב-3, <span dir="ltr">1 + 80 = 81 = 3 · 27</span> כן. לכן <span dir="ltr">d = 27</span>. בדיקה: <span dir="ltr">3 · 27 = 81 = 2 · 40 + 1 ≡ 1 (mod 40)</span>.</div>
+          <div class="reveal-step"><strong>הצפנה:</strong> <span dir="ltr">7<sup>3</sup> = 343</span> ו-<span dir="ltr">343 − 6·55 = 343 − 330 = 13</span>. לכן <span dir="ltr">C = 13</span>.</div>
+          <div class="reveal-step"><strong>פענוח:</strong> <span dir="ltr">13<sup>2</sup> = 169 ≡ 4</span>, <span dir="ltr">13<sup>4</sup> ≡ 16</span>, <span dir="ltr">13<sup>8</sup> ≡ 256 ≡ 36</span>, <span dir="ltr">13<sup>16</sup> ≡ 36<sup>2</sup> = 1296 ≡ 31</span>. מכיוון ש-<span dir="ltr">27 = 16 + 8 + 2 + 1</span>: <span dir="ltr">13<sup>27</sup> ≡ 31 · 36 · 4 · 13</span>. מצמצמים לאורך הדרך: <span dir="ltr">31·36 = 1116 ≡ 16</span>, <span dir="ltr">16·4 = 64 ≡ 9</span>, <span dir="ltr">9·13 = 117 ≡ 7</span>.</div>
+          <div class="reveal-step"><strong>בדיקה:</strong> יצא <span dir="ltr">M = 7</span>, ההודעה המקורית.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">c3-crypto-3.pdf</span>, עמ׳ 26–27. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>9. בדקו את עצמכם</h2>
+    <h2>10. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>המודולוס <span dir="ltr">n</span></td><td class="hide"><span dir="ltr">p · q</span></td></tr>
+        <tr><td>פונקציית אוילר <span dir="ltr">φ(n)</span></td><td class="hide"><span dir="ltr">(p − 1)(q − 1)</span></td></tr>
+        <tr><td>התנאי על המעריך הציבורי <span dir="ltr">e</span></td><td class="hide">זר ל-<span dir="ltr">φ(n)</span></td></tr>
+        <tr><td>המעריך הפרטי <span dir="ltr">d</span></td><td class="hide"><span dir="ltr">e<sup>−1</sup> mod φ(n)</span></td></tr>
+        <tr><td>הצפנה</td><td class="hide"><span dir="ltr">C ≡ M<sup>e</sup> (mod n)</span></td></tr>
+        <tr><td>פענוח</td><td class="hide"><span dir="ltr">M ≡ C<sup>d</sup> (mod n)</span></td></tr>
+        <tr><td>בדוגמה <span dir="ltr">p = 3, q = 11, e = 3</span>: המעריך הפרטי</td><td class="hide"><span dir="ltr">d = 7</span></td></tr>
+        <tr><td>מה צריך לעשות כדי לשבור את RSA</td><td class="hide">לפרק את <span dir="ltr">n</span> לגורמים <span dir="ltr">p</span> ו-<span dir="ltr">q</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">c3-crypto-3.pdf</span>, עמ׳ 26–28</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">חשבו: <span dir="ltr">p = 5</span>, <span dir="ltr">q = 13</span>, <span dir="ltr">e = 5</span>. מהו המעריך הפרטי <span dir="ltr">d</span>?</p>

@@ -39,6 +39,16 @@
 
   <section class="lesson-block">
     <h2>2. מה חתימה דיגיטלית מבטיחה</h2>
+    <aside class="think">
+      <p class="think-q">אליס ובוב מחזיקים אותו מפתח סודי. אליס שולחת לבוב הודעה עם הוכחה שחישבה בעזרת המפתח הזה, ואחר כך טוענת שלא היא יצרה אותה. למה שופט לא יוכל להכריע מי משניים יצר את ההוכחה? ומה צריך לשנות כדי שיוכל?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>כששני הצדדים מחזיקים את אותו מפתח, כל אחד מהם יכול היה לייצר את ההוכחה, ולכן היא לא מוכיחה מי יצר אותה. בחתימה דיגיטלית רק אליס מחזיקה את המפתח הפרטי, ולכן חתימה תקפה יכולה לצאת רק ממנה. זו תכונת אי-ההתכחשות.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       התרשים בשקף מראה את כל הדרך: אליס מכניסה את <span dir="ltr">M</span> לפונקציית החתימה עם המפתח הפרטי <span dir="ltr">K</span> ומקבלת <span dir="ltr">S</span>.
       הזוג <span dir="ltr">(M, S)</span> עובר בערוץ. בצד השני, כל מי שמחזיק את המפתח הציבורי <span dir="ltr">P</span> מכניס את <span dir="ltr">M</span> ואת <span dir="ltr">S</span> לפונקציית האימות ומקבל סימן "תקין".
@@ -194,8 +204,48 @@ Verify:  M ≟ S^e  (mod n)      S^e ≡ M^(d·e) ≡ M^(1 + k·φ(n)) ≡ M</co
     <p class="source-tag">מקור: <span dir="ltr">c3-crypto-3.pdf</span>, עמ׳ 38</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: זיוף בלי המפתח הפרטי</h2>
+    <div class="hints">
+      <p class="hints-q">המפתח הציבורי של אליס הוא <span dir="ltr">(e, n) = (3, 51)</span>, כי <span dir="ltr">n = 3 · 17</span>. תוקף שמכיר רק את המפתח הציבורי נתקל בחתימת RSA "של ספר", בלי גיבוב. הוא בוחר <span dir="ltr">S = 4</span>. מצאו הודעה <span dir="ltr">M</span> כך שהזוג <span dir="ltr">(M, S)</span> יעבור אימות, ובדקו שהאימות באמת מצליח.</p>
+      <div class="hint">המאמת מחשב <span dir="ltr">S<sup>e</sup></span> ובודק שיצא בדיוק <span dir="ltr">M</span>. איזה מהמספרים <span dir="ltr">M</span> ו-<span dir="ltr">S</span> התוקף בוחר קודם, ומה נשאר לו לחשב?</div>
+      <div class="hint">חשבו <span dir="ltr">S<sup>e</sup> mod n</span> עם הערכים הנתונים. הפעולה הזו משתמשת רק במפתח הציבורי.</div>
+      <div class="hint">אחרי שיש לכם <span dir="ltr">M</span>, הריצו את האימות כמו שהמאמת עושה אותו. ושאלה לחשיבה: האם התוקף שלט במה שיצא <span dir="ltr">M</span>?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>הבחירה:</strong> התוקף מתחיל מ-<span dir="ltr">S = 4</span> ולא מהודעה.</div>
+          <div class="reveal-step"><strong>חישוב ההודעה:</strong> <span dir="ltr">M ≡ S<sup>e</sup> = 4<sup>3</sup> = 64 ≡ 13 (mod 51)</span>, כי <span dir="ltr">64 − 51 = 13</span>.</div>
+          <div class="reveal-step"><strong>אימות:</strong> המאמת מחשב <span dir="ltr">S<sup>e</sup> = 4<sup>3</sup> ≡ 13</span> ומקבל בדיוק <span dir="ltr">M = 13</span>, ולכן הזוג <span dir="ltr">(13, 4)</span> תקף. המפתח הפרטי לא השתתף בחישוב.</div>
+          <div class="reveal-step"><strong>בדיקה מול המפתח הפרטי:</strong> כאן <span dir="ltr">φ(51) = 2 · 16 = 32</span> ו-<span dir="ltr">d = 11</span> (כי <span dir="ltr">3 · 11 = 33 = 32 + 1</span>). אליס, אילו חתמה על <span dir="ltr">13</span>, הייתה מקבלת <span dir="ltr">13<sup>11</sup></span>: <span dir="ltr">13<sup>2</sup> = 169 ≡ 16</span>, <span dir="ltr">13<sup>4</sup> ≡ 256 ≡ 1</span>, ולכן <span dir="ltr">13<sup>11</sup> = 13<sup>8</sup>·13<sup>2</sup>·13 ≡ 1·16·13 = 208 ≡ 4</span>. זו בדיוק החתימה שהתוקף "המציא".</div>
+          <div class="reveal-step"><strong>המסקנה:</strong> התוקף לא שלט ב-<span dir="ltr">M</span> (יצא <span dir="ltr">13</span>), אבל קיבל זוג תקף בלי <span dir="ltr">d</span>. לכן חותמים על <span dir="ltr">hash(M)</span> ולא על <span dir="ltr">M</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">c3-crypto-3.pdf</span>, עמ׳ 35–36. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>באיזה מפתח חותמים</td><td class="hide">במפתח הפרטי</td></tr>
+        <tr><td>באיזה מפתח מאמתים</td><td class="hide">במפתח הציבורי</td></tr>
+        <tr><td>חתימת RSA</td><td class="hide"><span dir="ltr">S ≡ M<sup>d</sup> (mod n)</span></td></tr>
+        <tr><td>אימות חתימת RSA</td><td class="hide">בודקים ש-<span dir="ltr">S<sup>e</sup> ≡ M (mod n)</span></td></tr>
+        <tr><td>מה חתימה דיגיטלית מבטיחה</td><td class="hide">אימות השולח, שלמות ההודעה ואי-התכחשות</td></tr>
+        <tr><td>מה חתימה לא נותנת</td><td class="hide">סודיות: <span dir="ltr">M</span> עוברת גלויה</td></tr>
+        <tr><td>למה חתימת RSA "של ספר" לא בטוחה</td><td class="hide">אפשר לבחור <span dir="ltr">S</span> ולחשב <span dir="ltr">M = S<sup>e</sup></span></td></tr>
+        <tr><td>מה חותמים עליו בפועל</td><td class="hide"><span dir="ltr">hash(M)</span>, ולא <span dir="ltr">M</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">c3-crypto-3.pdf</span>, עמ׳ 33–36</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">אליס ובוב חולקים מפתח סימטרי, ואליס מצרפת לחוזה הוכחה שחושבה בעזרת המפתח הזה. מאוחר יותר אליס מכחישה שחתמה, ובוב מציג לשופט את החוזה ואת ההוכחה. מה השופט יכול להסיק?</p>

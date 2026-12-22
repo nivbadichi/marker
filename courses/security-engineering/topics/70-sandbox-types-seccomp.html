@@ -118,6 +118,16 @@
 
   <section class="lesson-block">
     <h2>5. ביצוע מבוסס חוקים</h2>
+    <aside class="think">
+      <p class="think-q">תוכנית מקבלת רשימת חוקים. ברשימה אחת כתוב מה <strong>מותר</strong>, ובאחרת מה <strong>אסור</strong>. פעולה חדשה, שאף אחד לא חשב עליה, מתבצעת. מה קורה לה בכל אחת מהרשימות, ואיזו מתאימה יותר לעקרון ההרשאה המינימלית?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>ברשימה של מה שמותר (רשימה לבנה), פעולה שלא חשבו עליה נחסמת. ברשימה של מה שאסור (רשימה שחורה), היא מותרת. לכן הרשימה הלבנה מתאימה יותר לעקרון ההרשאה המינימלית.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       מה עושים כשהתוכנית <strong>כן</strong> כתובה בקוד מכונה, למשל שרת ב-<span dir="ltr">C</span>? אי אפשר לסמוך על השפה.
       במקום זה כותבים חוקים. לפי השקף, <span class="term" data-term="rule-based-execution">ביצוע מבוסס חוקים</span> (<span dir="ltr">Rule-based Execution</span>) עובד כך:
@@ -258,8 +268,47 @@ int main() {
     <p class="source-tag">מקור: <span dir="ltr">s2-system-2.pdf</span>, עמ׳ 34–35, 42</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>9. תרגול מודרך: מי שורד את המסנן</h2>
+    <div class="hints">
+      <p class="hints-q">תוכנית C כמו בשקף, אבל עם חוקים אחרים: ברירת המחדל <span dir="ltr">SCMP_ACT_KILL</span>, ומותרות רק <span dir="ltr">exit</span>, <span dir="ltr">exit_group</span> ו-<span dir="ltr">write</span> בתנאי שהארגומנט הראשון שווה 2 (<span dir="ltr">SCMP_A0(SCMP_CMP_EQ, 2)</span>). אחרי <span dir="ltr">seccomp_load</span> התוכנית מבצעת בסדר הזה: (1) כתיבה למתאר 2 (פלט שגיאות), (2) כתיבה למתאר 1 (פלט סטנדרטי), (3) כתיבה למתאר 2. מה קורה בכל שלב? ומה היה קורה אם בשלב 3 התוכנית הייתה קוראת עם <span dir="ltr">read</span>?</p>
+      <div class="hint">כל שלב הוא קריאת מערכת <span dir="ltr">write</span>. לפי החוקים, מתי <span dir="ltr">write</span> מותרת, ומה הפעולה על קריאה שאין לה חוק?</div>
+      <div class="hint">בשקף, הכתיבה ל-stdout (מתאר 1) עברה, והכתיבה ל-stderr (מתאר 2) הרגה את התהליך. כאן התנאי הפוך: מי יעבור ומי ייפול?</div>
+      <div class="hint">מה קורה לשלבים שבאים אחרי הקריאה שהרגה את התהליך? והאם <span dir="ltr">read</span> ברשימה הלבנה?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>שלב 1:</strong> <span dir="ltr">write</span> למתאר 2. הארגומנט הראשון שווה 2, ולכן החוק מתאים והקריאה מותרת.</div>
+          <div class="reveal-step"><strong>שלב 2:</strong> <span dir="ltr">write</span> למתאר 1. הארגומנט הראשון אינו 2, אין חוק שמתאים, ולכן חלה ברירת המחדל <span dir="ltr">KILL</span> והתהליך נהרג (כמו <span dir="ltr">invalid system call</span> בשקף).</div>
+          <div class="reveal-step"><strong>שלב 3:</strong> לא מתבצע אף פעם, כי התהליך כבר נהרג.</div>
+          <div class="reveal-step"><strong>עם <span dir="ltr">read</span>:</strong> <span dir="ltr">read</span> לא ברשימה הלבנה של התרגיל הזה, ולכן גם היא הייתה הורגת את התהליך.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">s2-system-2.pdf</span>, עמ׳ 29–33. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>9. בדקו את עצמכם</h2>
+    <h2>10. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>ארגז חול לפי השקף</td><td class="hide">סביבה מוגבלת לתוכנית</td></tr>
+        <tr><td>ארבעת הסוגים</td><td class="hide">ברמת השפה, מבוסס חוקים, מכולה, וירטואליזציה</td></tr>
+        <tr><td>שפות לדוגמה בארגז חול ברמת השפה</td><td class="hide"><span dir="ltr">JavaScript</span> ו-<span dir="ltr">WebAssembly</span></td></tr>
+        <tr><td>מי אוכף את ההגבלות ברמת השפה</td><td class="hide">המפרש או סביבת הריצה</td></tr>
+        <tr><td>מה <span dir="ltr">seccomp-bpf</span> מגביל</td><td class="hide">קריאות מערכת</td></tr>
+        <tr><td>ברירת המחדל בדוגמת seccomp</td><td class="hide"><span dir="ltr">SCMP_ACT_KILL</span></td></tr>
+        <tr><td>שלושת חלקי חוק ב-MAC</td><td class="hide">נושא, פעולה, אובייקט</td></tr>
+        <tr><td>מי יוצר את המדיניות ב-MAC</td><td class="hide">מנהל המערכת</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">s2-system-2.pdf</span>, עמ׳ 24–35</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">צריך להריץ תוכנית <span dir="ltr">C</span> מהודרת (קוד מכונה) שאיננה מהימנה, ואין אפשרות לכתוב אותה מחדש. איזה משני הסוגים שבפרק מתאים, ולמה?</p>

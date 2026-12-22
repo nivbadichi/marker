@@ -114,6 +114,16 @@
 
   <section class="lesson-block">
     <h2>4. הבעיה: שתי הבניות סדרתיות</h2>
+    <aside class="think">
+      <p class="think-q">ב-<span dir="ltr">ECBC</span> מבצעים <span dir="ltr">XOR</span> של הבלוק <span dir="ltr">m[1]</span> עם משהו לפני שמפעילים עליו את <span dir="ltr">F(k,·)</span>. עם מה, ומתי הערך הזה נודע? ומה זה אומר על שרת עם 16 ליבות שמקבל הודעה של מיליון בלוקים?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>עם הפלט של <span dir="ltr">F</span> מהצעד של <span dir="ltr">m[0]</span>. הערך הזה נודע רק אחרי שהצעד הקודם הסתיים, ולכן אי אפשר להתחיל את <span dir="ltr">m[1]</span> לפניו. כל צעד מחכה לקודם, והליבות הנוספות עומדות בלי עבודה. ב-<span dir="ltr">NMAC</span> זה קורה מאותה סיבה: הפלט של כל <span dir="ltr">F</span> הוא המפתח של הבאה.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       השקף שואל: "<span dir="ltr">ECBC and NMAC are sequential. Can we build a parallel MAC??</span>".
     </p>
@@ -232,8 +242,47 @@
     <p class="source-tag">מקור: <span dir="ltr">c4-crypto-4.pdf</span>, עמ׳ 29–34</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>9. תרגול מודרך: הקנס במשפט ה-PMAC</h2>
+    <div class="hints">
+      <p class="hints-q">תוקף שואל <span dir="ltr">q = 2<sup>20</sup></span> שאלות, וההודעות באורך <span dir="ltr">L = 2<sup>10</sup></span> בלוקים. חשבו את הקנס <span dir="ltr">2q<sup>2</sup>L<sup>2</sup> / |X|</span> בשני מקרים: בלוק של 128 ביט (<span dir="ltr">|X| = 2<sup>128</sup></span>) ובלוק של 64 ביט (<span dir="ltr">|X| = 2<sup>64</sup></span>). באיזה מהם התנאי <span dir="ltr">qL ≪ |X|<sup>1/2</sup></span> מתקיים?</p>
+      <div class="hint">כתבו הכול כחזקות של 2: מה <span dir="ltr">q<sup>2</sup></span>, מה <span dir="ltr">L<sup>2</sup></span>, ומה המונה <span dir="ltr">2 · q<sup>2</sup> · L<sup>2</sup></span>?</div>
+      <div class="hint">חלקו ב-<span dir="ltr">|X|</span>: בחזקות של 2 זה חיסור של מעריכים. השוו בין שני המקרים.</div>
+      <div class="hint">לבדיקת התנאי חשבו <span dir="ltr">qL</span> והשוו אותו לשורש של <span dir="ltr">|X|</span>, כלומר לחצי מהמעריך.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>המונה:</strong> <span dir="ltr">q<sup>2</sup> = 2<sup>40</sup></span>, <span dir="ltr">L<sup>2</sup> = 2<sup>20</sup></span>, ולכן <span dir="ltr">2q<sup>2</sup>L<sup>2</sup> = 2<sup>61</sup></span>.</div>
+          <div class="reveal-step"><strong>בלוק של 128 ביט:</strong> הקנס הוא <span dir="ltr">2<sup>61</sup> / 2<sup>128</sup> = 2<sup>−67</sup></span>. זה זניח לגמרי. התנאי: <span dir="ltr">qL = 2<sup>30</sup></span> מול <span dir="ltr">(2<sup>128</sup>)<sup>1/2</sup> = 2<sup>64</sup></span>, הרבה פחות, ולכן התנאי מתקיים.</div>
+          <div class="reveal-step"><strong>בלוק של 64 ביט:</strong> הקנס הוא <span dir="ltr">2<sup>61</sup> / 2<sup>64</sup> = 2<sup>−3</sup> = 1/8</span>. זה לא זניח. התנאי: <span dir="ltr">qL = 2<sup>30</sup></span> מול <span dir="ltr">(2<sup>64</sup>)<sup>1/2</sup> = 2<sup>32</sup></span>, פער של פי 4 בלבד, ולכן אין כאן "הרבה פחות".</div>
+          <div class="reveal-step"><strong>המסקנה:</strong> באותם <span dir="ltr">q</span> ו-<span dir="ltr">L</span>, מרחב בלוקים קטן הופך את הקנס מזניח לגדול. לכן צריך להחליף מפתח אחרי מספר מוגבל של הודעות.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">c4-crypto-4.pdf</span>, עמ׳ 32–33. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>9. בדקו את עצמכם</h2>
+    <h2>10. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה עובר בשרשרת ב-<span dir="ltr">ECBC</span></td><td class="hide">הפלט של <span dir="ltr">F</span>, ב-XOR עם הבלוק הבא</td></tr>
+        <tr><td>הצעד האחרון ב-<span dir="ltr">ECBC</span></td><td class="hide"><span dir="ltr">F(k<sub>1</sub>,·)</span> על סוף השרשרת</td></tr>
+        <tr><td>מה עובר בשרשרת ב-<span dir="ltr">NMAC</span></td><td class="hide">המפתח: הפלט של כל <span dir="ltr">F</span> הוא המפתח של הבאה</td></tr>
+        <tr><td>למה יש <span dir="ltr">fpad</span> ב-<span dir="ltr">NMAC</span></td><td class="hide"><span dir="ltr">t</span> באורך מפתח, וה-<span dir="ltr">F</span> האחרונה מצפה לבלוק</td></tr>
+        <tr><td>מה כל בלוק עושה ב-<span dir="ltr">PMAC</span> לפני <span dir="ltr">F</span></td><td class="hide">XOR עם <span dir="ltr">P(k, i)</span></td></tr>
+        <tr><td>איך <span dir="ltr">PMAC</span> משלב את הבלוקים</td><td class="hide">XOR של כולם, ואז <span dir="ltr">F(k<sub>1</sub>,·)</span></td></tr>
+        <tr><td>אילו בניות סדרתיות</td><td class="hide"><span dir="ltr">ECBC</span> ו-<span dir="ltr">NMAC</span></td></tr>
+        <tr><td>התנאי לביטחון של <span dir="ltr">PMAC</span></td><td class="hide"><span dir="ltr">qL ≪ |X|<sup>1/2</sup></span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">c4-crypto-4.pdf</span>, עמ׳ 29–33</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מוחקים מ-<span dir="ltr">PMAC</span> את <span dir="ltr">P(k, i)</span>, כך שכל בלוק נכנס ישר ל-<span dir="ltr">F(k<sub>1</sub>,·)</span>. תוקף מחזיק תג תקף להודעה של ארבעה בלוקים, ומחליף בה את המקומות של שני הבלוקים הראשונים. האם התג הישן מתאים להודעה החדשה?</p>

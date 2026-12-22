@@ -60,6 +60,16 @@
 
   <section class="lesson-block">
     <h2>3. הדוגמה: רשימת הקבצים בלי הווירוס</h2>
+    <aside class="think">
+      <p class="think-q">לפני שקוראים: וירוס יושב בקובץ <span dir="ltr">virus.exe</span> ומשנה את מה שהאנטי-וירוס מקבל כשהוא מבקש את רשימת הקבצים בתיקייה. האם הקובץ נמחק מהדיסק? ולמה האנטי-וירוס לא בודק אותו?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>הקובץ לא נמחק ונשאר בדיסק. מה שהשתנה הוא התשובה שהאנטי-וירוס מקבל: הרשימה שהוא מקבל לא כוללת את <span dir="ltr">virus.exe</span>. והוא בודק מול החתימות רק את הקבצים שברשימה, ולכן לא בודק את הקובץ הזה.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       השקף ממשיך: מה אם הווירוס משתמש בטכניקה דומה כדי לתפוס את האנטי-וירוס בכל פעם שהוא עומד לבדוק את הקובץ של הווירוס בדיסק?
       לדוגמה, הווירוס שמור בנתיב הזה:
@@ -165,8 +175,46 @@
     <p class="source-tag">מקור: <span dir="ltr">malware.pdf</span>, עמ׳ 43–46</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: מי רואה את הקובץ בכל תקיפה</h2>
+    <div class="hints">
+      <p class="hints-q">בתיקייה יש קובץ <span dir="ltr">evil.exe</span>. בתרחיש א׳ הווירוס הזריק את עצמו לתוך תוכנת האנטי-וירוס. בתרחיש ב׳ הווירוס הוא רוטקיט שפרץ לאלגוריתם התיקייה בליבה של מערכת ההפעלה. בכל תרחיש, מי רואה את <span dir="ltr">evil.exe</span>: (1) משתמש שלוחץ פעמיים על התיקייה, (2) האנטי-וירוס? ומה נשאר בדיסק?</p>
+      <div class="hint">בכל תרחיש שאלו: איפה שונתה התשובה? בתוך האנטי-וירוס, או בתוך מערכת ההפעלה?</div>
+      <div class="hint">מי שואל את מערכת ההפעלה בלחיצה כפולה על תיקייה? ומי שואל אותה בקריאה כמו <span dir="ltr">os.listdir</span>?</div>
+      <div class="hint">אם התשובה שונתה רק בתוך האנטי-וירוס, מה מקבל המשתמש? ואם היא שונתה בליבה, מה מקבלים כולם?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>תרחיש א׳ (הזרקה לאנטי-וירוס):</strong> הווירוס מרמה רק את האנטי-וירוס שהוא נכנס אליו, ולכן האנטי-וירוס לא רואה את <span dir="ltr">evil.exe</span>. המשתמש, שהממשק הגרפי שלו שואל את מערכת ההפעלה שלא שונתה, כן רואה אותו.</div>
+          <div class="reveal-step"><strong>תרחיש ב׳ (רוטקיט):</strong> האלגוריתם בליבה תמיד מדלג על הקובץ, וכולם שואלים את מערכת ההפעלה. לכן גם המשתמש וגם האנטי-וירוס מקבלים רשימה בלי <span dir="ltr">evil.exe</span>.</div>
+          <div class="reveal-step"><strong>בדיסק:</strong> בשני התרחישים הקובץ נשאר שם. מה שונה הוא מה שמספרים למי ששואל. כדי לעשות את זה הווירוס צריך הרשאות גבוהות מספיק, ובתרחיש ב׳ גם פגיעות שמעלה את ההרשאות שלו.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">malware.pdf</span>, עמ׳ 43–47. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>אנטי-וירוס בלשון השקף</td><td class="hide">תוכנה שסורקת קבצים או עוקבת אחרי תהליכים, ומשווה לחתימות</td></tr>
+        <tr><td>הדימוי להזרקה לתוך האנטי-וירוס</td><td class="hide">מנפה שגיאות (<span dir="ltr">debugger</span>)</td></tr>
+        <tr><td>מה נדרש בשתי ההתקפות</td><td class="hide">הרשאות גבוהות מספיק</td></tr>
+        <tr><td>מה הווירוס עושה לקריאה <span dir="ltr">os.listdir</span></td><td class="hide">מיירט ומחזיר רשימה בלי <span dir="ltr">'virus.exe'</span></td></tr>
+        <tr><td>מה רוטקיט משנה</td><td class="hide">את האלגוריתם ומבני הנתונים של מערכת ההפעלה</td></tr>
+        <tr><td>את מי רוטקיט מרמה</td><td class="hide">את כל מי ששואל את מערכת ההפעלה: הממשק הגרפי, האנטי-וירוס ואחרים</td></tr>
+        <tr><td>איפה נשאר קובץ הווירוס</td><td class="hide">בדיסק, בלי להופיע ברשימה</td></tr>
+        <tr><td>האנלוגיה של השקף לרוטקיט</td><td class="hide">פושעת שפורצת למערכת הרישומים של המשטרה ומוחקת את עצמה</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">malware.pdf</span>, עמ׳ 43–47</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">וירוס יירט רק את הקריאה של אנטי-וירוס X לרשימת הקבצים, ולא נגע במערכת ההפעלה. המשתמש פותח את התיקייה <span dir="ltr">system32</span> בלחיצה כפולה. האם יראה את <span dir="ltr">virus.exe</span>?</p>

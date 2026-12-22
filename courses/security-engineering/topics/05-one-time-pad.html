@@ -104,6 +104,16 @@
 
   <section class="lesson-block">
     <h2>4. הודעה וטקסט מוצפן מגלים את המפתח</h2>
+    <aside class="think">
+      <p class="think-q">ידוע ש-<span dir="ltr">c = k ⊕ m</span>, וש-<span dir="ltr">XOR</span> של ביט עם עצמו נותן 0. נתונים לכם <span dir="ltr">m</span> ו-<span dir="ltr">c</span>. איך תחשבו את <span dir="ltr">k</span>?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p><span dir="ltr">k = m ⊕ c</span>. כי <span dir="ltr">m ⊕ c = m ⊕ (k ⊕ m) = k</span>: ההודעה מבטלת את עצמה ונשאר המפתח.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>השאלה בשקף: נותנים לכם הודעה <span dir="ltr">m</span> ואת ההצפנה שלה ב-OTP, <span dir="ltr">c</span>. אפשר לחשב את המפתח?</p>
     <p>
       התשובה בשקף: כן, <span dir="ltr">k = m ⊕ c</span>.
@@ -177,8 +187,46 @@
     <p class="source-tag">מקור: <span dir="ltr">c1-crypto-1.pdf</span>, עמ׳ 20, 23–24</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: מצפינים ומגלים את המפתח</h2>
+    <div class="hints">
+      <p class="hints-q">ההודעה היא <span dir="ltr">m = 1001110</span> והמפתח הוא <span dir="ltr">k = 0111001</span>. (א) חשבו את הטקסט המוצפן <span dir="ltr">c</span>. (ב) תוקף מכיר רק את <span dir="ltr">m</span> ואת <span dir="ltr">c</span>. איך הוא יחשב את המפתח, ומה יקבל?</p>
+      <div class="hint">ב-<span dir="ltr">XOR</span> ביטים שווים נותנים 0 ושונים נותנים 1. התחילו מהעמודה הראשונה של <span dir="ltr">m</span> ו-<span dir="ltr">k</span>.</div>
+      <div class="hint">בחלק (ב) חפשו פעולה אחת על <span dir="ltr">m</span> ועל <span dir="ltr">c</span>, כמו בשקף שבו נותנים לכם הודעה והצפנה שלה.</div>
+      <div class="hint">אחרי שחישבתם, בדקו שמה שקיבלתם בחלק (ב) שווה למפתח שממנו התחלתם.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> <span dir="ltr">1001110 ⊕ 0111001 = 1110111</span>. ביט אחרי ביט: 1⊕0=1, 0⊕1=1, 0⊕1=1, 1⊕1=0, 1⊕0=1, 1⊕0=1, 0⊕1=1.</div>
+          <div class="reveal-step"><strong>(ב)</strong> <span dir="ltr">k = m ⊕ c = 1001110 ⊕ 1110111 = 0111001</span>. זה בדיוק המפתח שהתחלנו ממנו.</div>
+          <div class="reveal-step"><strong>המשמעות:</strong> מי שמכיר הודעה אחת ואת ההצפנה שלה מקבל את כל המפתח. לכן משתמשים במפתח של <span dir="ltr">OTP</span> פעם אחת בלבד.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">c1-crypto-1.pdf</span>, עמ׳ 17–19. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>המפתח של <span dir="ltr">OTP</span></td><td class="hide">מחרוזת ביטים אקראית, באורך ההודעה</td></tr>
+        <tr><td>הצפנה</td><td class="hide"><span dir="ltr">c := E(k, m) = k ⊕ m</span></td></tr>
+        <tr><td>פענוח</td><td class="hide"><span dir="ltr">D(k, c) = k ⊕ c</span></td></tr>
+        <tr><td>למה הפענוח מחזיר את <span dir="ltr">m</span></td><td class="hide"><span dir="ltr">k ⊕ k = 0</span> ו-<span dir="ltr">0 ⊕ m = m</span></td></tr>
+        <tr><td>חישוב המפתח מהודעה ומההצפנה שלה</td><td class="hide"><span dir="ltr">k = m ⊕ c</span></td></tr>
+        <tr><td>הלמה של שקף הסיכום</td><td class="hide">ל-<span dir="ltr">OTP</span> יש סודיות מושלמת: אין התקפה מטקסט מוצפן בלבד</td></tr>
+        <tr><td>החדשות הרעות בשקף הסיכום</td><td class="hide"><span dir="ltr">perfect-secrecy ⇒ key-len ≥ msg-len</span></td></tr>
+        <tr><td>מי הציג את <span dir="ltr">OTP</span> ובאיזו שנה</td><td class="hide">ורנם (<span dir="ltr">Vernam</span>), 1917</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">c1-crypto-1.pdf</span>, עמ׳ 17–20, 23</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">כל המיילים של אליס מוצפנים ב-OTP, בכל פעם עם מפתח חדש, וכולם מתחילים ב-"<span dir="ltr">Dear Bob,</span>". תוקף יודע את זה. מה הוא יכול ללמוד מטקסט מוצפן אחד?</p>

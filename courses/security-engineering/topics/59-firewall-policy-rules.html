@@ -62,6 +62,16 @@
 
   <section class="lesson-block">
     <h2>3. כמה כללים: איזה כלל קובע?</h2>
+    <aside class="think">
+      <p class="think-q">כלל <span dir="ltr">any / any / any → deny</span> מתאים לכל חבילה. מה היה קורה לטבלה אילו הכלל הזה היה עומד ראשון ולא אחרון?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>כל חבילה הייתה נתפסת בו ונזרקת, וכל הכללים שמתחתיו לא היו משנים כלום, כולל הכלל שמתיר גלישה לאתר. כלל כללי שעומד מוקדם מדי "בולע" את כל מה שאחריו.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>בשקף הבא לטבלה נוספו שני כללים:</p>
     <table>
       <thead><tr><th>#</th><th><span dir="ltr">Source IP</span></th><th><span dir="ltr">Destination IP</span></th><th><span dir="ltr">Service</span></th><th><span dir="ltr">Action</span></th></tr></thead>
@@ -177,8 +187,48 @@
     <p class="source-tag">מקור: <span dir="ltr">n3-network-3.pdf</span>, עמ׳ 39</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: ארבע חבילות על טבלת שלושת הכללים</h2>
+    <div class="hints">
+      <p class="hints-q">קוראים את הטבלה משקף "Best match" מלמעלה למטה: כלל 1: <span dir="ltr">any → our_website, TCP/80, allow</span>; כלל 2: <span dir="ltr">any → web-server, TCP/90, deny</span>; כלל 3: <span dir="ltr">any → any, any, deny</span>. כל חבילה מגיעה מהכתובת החיצונית <span dir="ltr">198.51.100.4</span> (כתובת לדוגמה, לא מהשקפים). מה יקרה לכל אחת מארבע החבילות: (א) אל <span dir="ltr">our_website</span> בפורט <span dir="ltr">TCP/80</span>; (ב) אל <span dir="ltr">web-server</span> בפורט <span dir="ltr">TCP/90</span>; (ג) אל <span dir="ltr">our_website</span> בפורט <span dir="ltr">TCP/90</span>; (ד) אל <span dir="ltr">web-server</span> בפורט <span dir="ltr">TCP/80</span>? ואחר כך: מה קורה לחבילה (א) אם כלל 3 עובר להיות הראשון?</p>
+      <div class="hint">כלל מתאים רק אם שלושת התנאים שלו מתאימים יחד: מקור, יעד ושירות. בחבילה (א), האם כלל 1 מתאים?</div>
+      <div class="hint">בחבילות (ג) ו-(ד) בדקו כלל אחרי כלל: איזה תנאי נכשל בכלל 1, ואיזה בכלל 2?</div>
+      <div class="hint">מה כלל 3 עושה לכל חבילה שהגיעה אליו? ובשאלה האחרונה, איזה כלל קובע כשהוא הראשון בטבלה?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א):</strong> כלל 1 מתאים בכל שלושת התנאים, ולכן עוברת (<span dir="ltr">allow</span>).</div>
+          <div class="reveal-step"><strong>(ב):</strong> כלל 1 לא מתאים (היעד שונה), כלל 2 מתאים בכל התנאים. נזרקת (<span dir="ltr">deny</span>).</div>
+          <div class="reveal-step"><strong>(ג):</strong> כלל 1: היעד מתאים אבל הפורט <span dir="ltr">90</span> לא. כלל 2: היעד לא מתאים. כלל 3 מתאים לכל חבילה. נזרקת, כי הכלל הכללי תופס מה שלא נתפס מעליו.</div>
+          <div class="reveal-step"><strong>(ד):</strong> כלל 1: היעד שונה. כלל 2: היעד מתאים אבל הפורט <span dir="ltr">80</span> לא. כלל 3 תופס. נזרקת.</div>
+          <div class="reveal-step"><strong>אחרי ההחלפה:</strong> עם כלל 3 ראשון, חבילה (א) נתפסת בו כבר בשורה הראשונה ונזרקת, למרות שהיא הייתה עוברת בכלל 1. הסדר קובע את התוצאה.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">n3-network-3.pdf</span>, עמ׳ 37, 39. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>על מה <span dir="ltr">ACL</span> מסתכלת בכל חבילה</td><td class="hide">כתובת מקור, כתובת יעד ופורט שירות</td></tr>
+        <tr><td>שלוש עמודות התנאי בטבלת המדיניות</td><td class="hide"><span dir="ltr">Source IP</span>, <span dir="ltr">Destination IP</span>, <span dir="ltr">Service</span></td></tr>
+        <tr><td>העמודה שאומרת מה לעשות</td><td class="hide"><span dir="ltr">Action</span>: <span dir="ltr">allow</span> או <span dir="ltr">deny</span></td></tr>
+        <tr><td>מה אומר הערך <span dir="ltr">any</span></td><td class="hide">כל ערך מתאים</td></tr>
+        <tr><td>כלל הניקוי</td><td class="hide"><span dir="ltr">any / any / any → deny</span>, בסוף הטבלה</td></tr>
+        <tr><td>מה בדיקת עומק של חבילות בודקת בנוסף</td><td class="hide">את הנתונים בשכבה 7, לא רק כתובות ופורטים</td></tr>
+        <tr><td>למה כלל נגד זיוף עומד ראשון</td><td class="hide">כדי לזרוק חבילה שהמקור שלה <span dir="ltr">10.*.*.*</span> לפני שכלל <span dir="ltr">allow</span> יעביר אותה</td></tr>
+        <tr><td>למה זו "רשימה לבנה"</td><td class="hide">מה שלא הותר במפורש נדחה</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">n3-network-3.pdf</span>, עמ׳ 35–39</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">במדיניות הרשימה הלבנה של שקף 39, מגיעה מבחוץ חבילה אל <span dir="ltr">our-web-site</span> בפורט 443. מה יקרה לה, ולמה?</p>

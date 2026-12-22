@@ -84,6 +84,16 @@
 
   <section class="lesson-block">
     <h2>4. מודל ההצפנה הסימטרית</h2>
+    <aside class="think">
+      <p class="think-q">אליס ובוב מצפינים בהצפנה סימטרית, ותוקף רואה את הטקסט המוצפן בערוץ. מה מהשלושה צריך להיות סוד: אלגוריתם ההצפנה <span dir="ltr">E</span>, אלגוריתם הפענוח <span dir="ltr">D</span> או המפתח <span dir="ltr">K</span>?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>רק המפתח <span dir="ltr">K</span>. האלגוריתמים <span dir="ltr">E</span> ו-<span dir="ltr">D</span> לא סודיים. לכן השאלה הגדולה של הצפנה סימטרית היא איך אליס ובוב משיגים מפתח משותף מלכתחילה.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       בהצפנה סימטרית לשני הצדדים יש <strong>אותו מפתח</strong> (<span dir="ltr">same key</span>). בשקף, אליס ובוב מחזיקים שניהם במפתח <span dir="ltr">K</span>:
     </p>
@@ -115,8 +125,46 @@
     <p class="source-tag">מקור: <span dir="ltr">c1-crypto-1.pdf</span>, עמ׳ 4–5, 23</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>5. תרגול מודרך: בודקים תנאי נכונות</h2>
+    <div class="hints">
+      <p class="hints-q">צופן על ספרות: <span dir="ltr">M = C = K = {0, …, 9}</span> ו-<span dir="ltr">E(k, m) = (m + k) mod 10</span>. מציעים שני אלגוריתמי פענוח: <span dir="ltr">D<sub>1</sub>(k, c) = (c − k) mod 10</span> ו-<span dir="ltr">D<sub>2</sub>(k, c) = (c + k) mod 10</span>. עבור <span dir="ltr">k = 7</span> ו-<span dir="ltr">m = 5</span>: חשבו את <span dir="ltr">c</span>, ובדקו איזה פענוח מקיים <span dir="ltr">D(k, E(k, m)) = m</span>.</p>
+      <div class="hint">חשבו קודם את <span dir="ltr">c = E(7, 5) = (5 + 7) mod 10</span>.</div>
+      <div class="hint">הציבו את <span dir="ltr">c</span> בכל אחד משני הפענוחים. אם בפענוח הראשון יוצא מספר שלילי, מוסיפים 10.</div>
+      <div class="hint">התנאי בשקף צריך להתקיים לכל <span dir="ltr">m</span> ולכל <span dir="ltr">k</span>. כמה דוגמאות מספיקות כדי להפיל פענוח, וכמה כדי להוכיח שהוא עובד?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>שלב 1:</strong> <span dir="ltr">c = (5 + 7) mod 10 = 12 mod 10 = 2</span>.</div>
+          <div class="reveal-step"><strong>שלב 2:</strong> <span dir="ltr">D<sub>1</sub>(7, 2) = (2 − 7) mod 10 = −5 mod 10 = 5</span>, וזה שווה ל-<span dir="ltr">m</span>. <span dir="ltr">D<sub>2</sub>(7, 2) = (2 + 7) mod 10 = 9</span>, וזה לא שווה ל-<span dir="ltr">m</span>.</div>
+          <div class="reveal-step"><strong>מסקנה:</strong> <span dir="ltr">D<sub>2</sub></span> נכשל, ודוגמה אחת מספיקה כדי להפיל אותו. כדי שהתנאי יתקיים ב-<span dir="ltr">D<sub>1</sub></span> לכל <span dir="ltr">m</span> ו-<span dir="ltr">k</span>, צריך הנמקה ולא דוגמה אחת: <span dir="ltr">(m + k) − k = m</span> מודולו 10. ושימו לב: גם צופן שעובר את התנאי עדיין לא בהכרח בטוח.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">c1-crypto-1.pdf</span>, עמ׳ 5, 23. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>5. בדקו את עצמכם</h2>
+    <h2>6. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מטרה: שני צדדים מגיעים למפתח סודי משותף</td><td class="hide">הקמת מפתח (<span dir="ltr">Key establishment</span>)</td></tr>
+        <tr><td>מטרה: אפשר לדעת מי שלח את ההודעה</td><td class="hide">אמינות / חתימה (<span dir="ltr">Reliability / signature</span>)</td></tr>
+        <tr><td>דוגמאות לענף הגיבוב בשקף</td><td class="hide"><span dir="ltr">MD, SHA1, SHA2/256</span> ו-<span dir="ltr">SHA3</span> (<span dir="ltr">sponge</span>)</td></tr>
+        <tr><td>דוגמאות לענף האסימטרי בשקף</td><td class="hide"><span dir="ltr">DH, ECCDH</span> ליצירת מפתח משותף, ו-<span dir="ltr">RSA, El-gamal</span> לזוג מפתחות</td></tr>
+        <tr><td>דוגמאות לצופן בלוקים</td><td class="hide"><span dir="ltr">AES, DES</span></td></tr>
+        <tr><td>דוגמאות לצופן זרם</td><td class="hide"><span dir="ltr">RC4, A5.1/2, salsa</span></td></tr>
+        <tr><td>מה הסוד היחיד בהצפנה סימטרית</td><td class="hide">המפתח <span dir="ltr">K</span></td></tr>
+        <tr><td>תנאי הנכונות של צופן</td><td class="hide"><span dir="ltr">D(k, E(k, m)) = m</span> לכל <span dir="ltr">m ∈ M</span> ו-<span dir="ltr">k ∈ K</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">c1-crypto-1.pdf</span>, עמ׳ 2–5, 23</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">עירייה מפרסמת הודעות בלוח פתוח לכולם. היא לא רוצה להסתיר אותן, אבל התושבים צריכים לדעת שהודעה באמת יצאה מראש העירייה ולא ממתחזה. איזו מטרה קריפטוגרפית מתאימה?</p>

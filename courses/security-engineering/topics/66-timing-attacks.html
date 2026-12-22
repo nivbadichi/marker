@@ -31,6 +31,16 @@
 
   <section class="lesson-block">
     <h2>2. ניחוש מקום אחרי מקום</h2>
+    <aside class="think">
+      <p class="think-q">סיסמה של חמש ספרות, ובכל מקום יש 10 ספרות אפשריות. אם התוקף יכול לדעת רק "כל הסיסמה נכונה או לא", כמה צירופים הוא עלול לנסות? ואם הוא יכול לדעת על כל מקום בנפרד אם הוא נכון? חשבו על המקרה הגרוע ביותר.</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>בניחוש שלם: <span dir="ltr">10<sup>5</sup> = 100,000</span> צירופים. מקום אחרי מקום: לכל מקום עד 10 ניסיונות, ובחמישה מקומות <span dir="ltr">5 · 10 = 50</span> ניסיונות לכל היותר. זה מה שהפירוק עושה: במקום להכפיל את האפשרויות, מחברים אותן.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       השקף "Enter Password" מציג חמש תיבות של סיסמה. בשלוש הראשונות כבר יש ספרות (<span dir="ltr">1 4 6</span>), ושתי האחרונות עדיין מוסתרות (<span dir="ltr">* *</span>).
       זו התמונה של מה שהתוקף מנסה להשיג: לגלות את הסיסמה <strong>תו אחרי תו</strong>, ולא את כולה ביחד.
@@ -113,8 +123,47 @@
     <p class="source-tag">מקור: <span dir="ltr">s1-secure-coding.pdf</span>, עמ׳ 70–71</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>5. תרגול מודרך: סופרים השוואות</h2>
+    <div class="hints">
+      <p class="hints-q">הסיסמה האמיתית היא <span dir="ltr">7352816409</span>. בכל אחד משלושת הניסיונות, כמה השוואות עושה <span dir="ltr">password_compare</span> של השקף (עם יציאה מוקדמת) עד שהיא חוזרת? (א) <span dir="ltr">9352816409</span> (ב) <span dir="ltr">7352100000</span> (ג) <span dir="ltr">7352816400</span>. ומה מספר ההשוואות בגרסה המתוקנת?</p>
+      <div class="hint">הפונקציה מסיימת ברגע שהתווים שונים. ספרו גם את ההשוואה שמצאה את ההבדל, כמו בבלוק 3: שלושה תווים נכונים והרביעי שגוי הם ארבע השוואות.</div>
+      <div class="hint">בכל ניסיון מצאו את המקום הראשון שבו הוא שונה מהסיסמה האמיתית, וספרו משמאל לימין עד אליו, כולל.</div>
+      <div class="hint">בגרסה המתוקנת, כמה סיבובים עושה הלולאה? האם המספר תלוי במקום הטעות הראשונה?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> <span dir="ltr">9</span> במקום <span dir="ltr">7</span> כבר בתו הראשון: השוואה אחת.</div>
+          <div class="reveal-step"><strong>(ב)</strong> ארבעת התווים הראשונים (<span dir="ltr">7352</span>) נכונים, והחמישי <span dir="ltr">1</span> במקום <span dir="ltr">8</span>: חמש השוואות.</div>
+          <div class="reveal-step"><strong>(ג)</strong> תשעת התווים הראשונים (<span dir="ltr">735281640</span>) נכונים, והעשירי <span dir="ltr">0</span> במקום <span dir="ltr">9</span>: עשר השוואות. זה אותו מספר כמו בסיסמה נכונה, אבל התשובה היא <span dir="ltr">false</span>. מי שמודד זמן רואה שכמעט כל התווים נכונים.</div>
+          <div class="reveal-step"><strong>הגרסה המתוקנת:</strong> הלולאה תמיד עושה עשרה סיבובים, בשלושת הניסיונות ובכל ניסיון אחר, ולכן הזמן כבר לא מגלה כמה תווים נכונים.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">s1-secure-coding.pdf</span>, עמ׳ 69–71. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>5. בדקו את עצמכם</h2>
+    <h2>6. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה התוקף מודד</td><td class="hide">את זמן התגובה</td></tr>
+        <tr><td>למה זה דולף</td><td class="hide">יציאה מוקדמת: זמן הריצה תלוי במספר התווים הנכונים</td></tr>
+        <tr><td>תו ראשון שגוי: כמה השוואות</td><td class="hide">אחת</td></tr>
+        <tr><td>שלושה תווים נכונים והרביעי שגוי: כמה השוואות</td><td class="hide">ארבע</td></tr>
+        <tr><td>כל עשרת התווים נכונים</td><td class="hide">עשר השוואות, ואז <span dir="ltr">true</span></td></tr>
+        <tr><td>מה ההתקפה מפרקת</td><td class="hide">ניחוש סיסמה שלמה לניחוש מקום אחרי מקום</td></tr>
+        <tr><td>איך מתקנים</td><td class="hide">זוכרים טעות ב-<span dir="ltr">auth</span> וממשיכים עד הסוף</td></tr>
+        <tr><td>סיבובי הלולאה בגרסה המתוקנת</td><td class="hide">תמיד 10</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">s1-secure-coding.pdf</span>, עמ׳ 68–71</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מתכנת "תיקן" את ההשוואה: הוא הוסיף משתנה <span dir="ltr">auth</span>, וכשתו שונה הוא כותב <span dir="ltr">auth = false; break;</span> (<span dir="ltr">break</span> יוצא מהלולאה). האם הדליפה נסגרה?</p>

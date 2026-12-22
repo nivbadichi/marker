@@ -150,6 +150,16 @@ WHERE date = '$DATE'</code></pre>
 
   <section class="lesson-block">
     <h2>6. ההגנה: שאילתה עם פרמטרים</h2>
+    <aside class="think">
+      <p class="think-q">לפני שקוראים: בשאילתה עם פרמטרים הטקסט נכתב מראש והערכים נשלחים אליו בנפרד. אם תוקף מקליד בשדה שם המשתמש גרש, תנאי שתמיד נכון וסימן הערה, מה לדעתכם יקרה לתווים האלה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>הם יהיו סתם תווים בתוך ערך. מבנה השאילתה כבר נקבע לפני שהקלט הגיע, והקלט נכנס רק למקום השמור לערך ונחשב תמיד נתון. השאילתה תחפש משתמש עם שם מוזר, ולא תמצא אותו בטבלה.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       השקף ״<span dir="ltr">mitigation</span>״ מציג את התיקון. במקום להדביק את הקלט לתוך הטקסט, השאילתה נכתבת מראש עם
       ״מקומות שמורים״ בשם <span dir="ltr">:param1</span> ו-<span dir="ltr">:param2</span>, והערכים נשלחים בנפרד:
@@ -180,8 +190,49 @@ WHERE username = :param1 AND password = :param2
     <p class="source-tag">מקור: <span dir="ltr">n4-network-4.pdf</span>, עמ׳ 10</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: סיסמה עם גרש</h2>
+    <div class="hints">
+      <p class="hints-q">משתמש בשם <span dir="ltr">Dan</span> מקליד כסיסמה את הטקסט <span dir="ltr">it's</span>, עם גרש באמצע (בטבלה הסיסמה של <span dir="ltr">Dan</span> היא <span dir="ltr">1234</span>). כתבו את טקסט השאילתה שהשרת בונה בהדבקה וסמנו איפה כל מחרוזת נסגרת. אחר כך כתבו איך נראה אותו מצב בשאילתה עם פרמטרים, ומה היא מחזירה.</p>
+      <div class="hint">מחליפים את <span dir="ltr">$USERNAME</span> ב-<span dir="ltr">Dan</span> ואת <span dir="ltr">$PASSWORD</span> ב-<span dir="ltr">it's</span>, ומשאירים את הגרשיים שסביבם כמו שהם. איזה טקסט יוצא?</div>
+      <div class="hint">עוברים על הגרשיים משמאל לימין: גרש פותח מחרוזת והגרש הבא סוגר אותה. איפה נסגרת המחרוזת של הסיסמה, ומה נשאר אחריה?</div>
+      <div class="hint">בשאילתה עם פרמטרים הטקסט של השאילתה לא משתנה בכלל. מה נכנס ל-<span dir="ltr">:param2</span>, ועם מה מושווה הערך הזה?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>בהדבקה:</strong>
+<pre><code>SELECT * FROM users
+WHERE username = 'Dan'
+AND password = 'it's'</code></pre></div>
+          <div class="reveal-step"><strong>איפה נסגרת המחרוזת:</strong> הגרש שבתוך הקלט סוגר את המחרוזת של הסיסמה אחרי <span dir="ltr">it</span>. הטקסט <span dir="ltr">s'</span> נשאר מחוץ למחרוזת ונקרא כחלק מהפקודה, ולכן השאילתה נשברת או משנה משמעות. אין כאן תוקף: משתמש תמים גרם לזה.</div>
+          <div class="reveal-step"><strong>עם פרמטרים:</strong> הטקסט נשאר <span dir="ltr">... password = :param2</span>, והערכים נשלחים בנפרד:
+<pre><code>{'param1': 'Dan', 'param2': "it's"}</code></pre>הגרש הוא תו רגיל בתוך הערך. השאילתה מחפשת שורה עם הסיסמה <span dir="ltr">it's</span>, ובטבלה הסיסמה היא <span dir="ltr">1234</span>, ולכן לא נמצאת שורה, בלי שהשאילתה נשברת.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">n4-network-4.pdf</span>, עמ׳ 5, 10. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>הדפוס הפגיע</td><td class="hide">שאילתה שנבנית בהדבקת מחרוזות מהקלט</td></tr>
+        <tr><td>מה עושה גרש בקלט</td><td class="hide">סוגר מוקדם את המחרוזת</td></tr>
+        <tr><td>התוצאה של השקף <span dir="ltr">privilege escalation</span></td><td class="hide">כניסה בלי סיסמה (עקיפת ההזדהות)</td></tr>
+        <tr><td>איך מגיעים לטבלה אחרת באתר האירועים</td><td class="hide"><span dir="ltr">UNION SELECT</span>, והתוצאה מוצגת בעמודה <span dir="ltr">event_name</span></td></tr>
+        <tr><td>מה נפגע ב-<span dir="ltr">DROP TABLE</span></td><td class="hide">הזמינות (מניעת שירות)</td></tr>
+        <tr><td>ההגנה</td><td class="hide">שאילתה עם פרמטרים: מבנה קבוע, ערכים נשלחים בנפרד</td></tr>
+        <tr><td>איך נראים המקומות השמורים בשקף</td><td class="hide"><span dir="ltr">:param1</span> ו-<span dir="ltr">:param2</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">n4-network-4.pdf</span>, עמ׳ 5–10</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">אתר בונה את השאילתה <span dir="ltr">SELECT * FROM orders WHERE order_id = $ID</span>, בלי גרשיים סביב <span dir="ltr">$ID</span>, כי מספר הזמנה הוא מספר. המתכנת אומר: ״אין גרשיים, אז אין מחרוזת שהתוקף יכול לסגור, ולכן אין הזרקה.״ האם הוא צודק?</p>

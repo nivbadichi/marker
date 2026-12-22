@@ -112,6 +112,16 @@ m[2] || pad = D(k, c[2]) ⊕ c[1]</code></pre>
 
   <section class="lesson-block">
     <h2>5. הצעד המרכזי: לנחש בית אחד ולשאול את האורקל</h2>
+    <aside class="think">
+      <p class="think-q">ב-CBC מתקיים <span dir="ltr">m[1] = D(k, c[1]) ⊕ c[0]</span>. התוקף עושה XOR לבית האחרון של <span dir="ltr">c[0]</span> בערך <span dir="ltr">X</span>. מה קורה לבית האחרון של <span dir="ltr">m[1]</span> אחרי הפענוח, ולמה התוקף לא צריך את המפתח בשביל זה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>הבית האחרון של <span dir="ltr">m[1]</span> עובר XOR באותו <span dir="ltr">X</span> בדיוק, כי <span dir="ltr">c[0]</span> נכנס ל-XOR האחרון של הפענוח ואת <span dir="ltr">c[0]</span> התוקף שולט בו לגמרי. התוקף לא צריך לחשב את <span dir="ltr">D(k, c[1])</span>: הוא רק משנה את <span dir="ltr">c[0]</span>, והשינוי עובר ישר לטקסט הגלוי. זה מה שמאפשר לו לכוון את הבית האחרון לערך <span dir="ltr">0x01</span> אם ניחש נכון.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>זה הלב של ההתקפה, כפי שהוא בשקפים.</p>
     <p>
       <strong>שלב 1:</strong> מסמנים ב-<span dir="ltr">g</span> ניחוש לבית האחרון של <span dir="ltr">m[1]</span>.
@@ -172,8 +182,46 @@ m[2] || pad = D(k, c[2]) ⊕ c[1]</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">c4-crypto-4.pdf</span>, עמ׳ 61; <span dir="ltr">question-list.docx</span>, שאלות 8, 30; <span dir="ltr">exam-2024-b.docx</span>, שאלה 1</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: ניחוש אחד ועוד ניחוש</h2>
+    <div class="hints">
+      <p class="hints-q">הבית האחרון של <span dir="ltr">m[1]</span> הוא <span dir="ltr">0x3C</span> (התוקף לא יודע זאת). הוא מנסה קודם <span dir="ltr">g = 0x41</span> ואחר כך <span dir="ltr">g = 0x3C</span>, ובכל פעם עושה XOR לבית האחרון של <span dir="ltr">c[0]</span> בערך <span dir="ltr">g ⊕ 0x01</span>. מה יוצא בבית האחרון של הטקסט הגלוי בכל ניסיון, ומה עונה האורקל? ואחרי שהתוקף גילה את <span dir="ltr">0x3C</span>: במה הוא עושה XOR לבית האחרון של <span dir="ltr">c[0]</span> כדי שבפענוח הבית האחרון יצא <span dir="ltr">0x02</span>?</p>
+      <div class="hint">הבית האחרון בפענוח הוא <span dir="ltr">last-byte ⊕ g ⊕ 0x01</span>. מציבים <span dir="ltr">last-byte = 0x3C</span>.</div>
+      <div class="hint">מחשבים את הניחוש הראשון, <span dir="ltr">g = 0x41</span>. האם יצא <span dir="ltr">0x01</span>, שהוא ריפוד תקין של בית אחד?</div>
+      <div class="hint">בחלק האחרון הבית האחרון צריך להיות <span dir="ltr">0x02</span>, והוא כבר שווה <span dir="ltr">0x3C</span> לפני השינוי. איזה ערך <span dir="ltr">X</span> מקיים <span dir="ltr">0x3C ⊕ X = 0x02</span>?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>g = 0x41:</strong> <span dir="ltr">0x3C ⊕ 0x41 ⊕ 0x01 = 0x7D ⊕ 0x01 = 0x7C</span>. זה לא <span dir="ltr">0x01</span>, ולכן הריפוד לא תקין והאורקל עונה שהריפוד פגום: הניחוש שגוי.</div>
+          <div class="reveal-step"><strong>g = 0x3C:</strong> <span dir="ltr">0x3C ⊕ 0x3C ⊕ 0x01 = 0x01</span>. זה ריפוד תקין של בית אחד, והאורקל עונה שהריפוד תקין: הניחוש נכון, והבית האחרון של <span dir="ltr">m[1]</span> הוא <span dir="ltr">0x3C</span>.</div>
+          <div class="reveal-step"><strong>לכוון ל-0x02:</strong> מחפשים <span dir="ltr">X</span> עם <span dir="ltr">0x3C ⊕ X = 0x02</span>, כלומר <span dir="ltr">X = 0x3C ⊕ 0x02 = 0x3E</span>. עושים XOR לבית האחרון של <span dir="ltr">c[0]</span> ב-<span dir="ltr">0x3E</span>. כדי לקבל ריפוד <span dir="ltr">02 02</span> צריך לכוון באותה צורה גם את הבית שלפניו, והוא הבית הבא שהתוקף לומד.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">c4-crypto-4.pdf</span>, עמ׳ 58–60. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה צריך כדי שיהיה padding oracle</td><td class="hide">שהתוקף יוכל להבחין בין שגיאת ריפוד לשגיאת MAC</td></tr>
+        <tr><td>מה התוקף לומד בכל שאלה</td><td class="hide">אם הבתים האחרונים של הטקסט הגלוי הם ריפוד תקין</td></tr>
+        <tr><td>סוג ההתקפה לפי המרצה</td><td class="hide">התקפת טקסט מוצפן נבחר (chosen ciphertext attack)</td></tr>
+        <tr><td>פענוח הבלוק השני ב-CBC</td><td class="hide"><span dir="ltr">m[1] = D(k, c[1]) ⊕ c[0]</span></td></tr>
+        <tr><td>מה משנים בשלב 1</td><td class="hide">הבית האחרון של <span dir="ltr">c[0]</span>, ב-XOR עם <span dir="ltr">g ⊕ 0x01</span></td></tr>
+        <tr><td>מה שולחים לאורקל</td><td class="hide"><span dir="ltr">(IV, c′[0], c[1])</span></td></tr>
+        <tr><td>כמה ניסיונות לבית אחד</td><td class="hide">עד 256, עם <span dir="ltr">g = 0, 1, …, 255</span></td></tr>
+        <tr><td>הריפוד שמשמש ללמוד את הבית הבא</td><td class="hide"><span dir="ltr">(02, 02)</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">c4-crypto-4.pdf</span>, עמ׳ 55–60</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">שרת "תוקן": בשני סוגי הכישלון הוא מחזיר עכשיו בדיוק אותה הודעת שגיאה. אבל הוא עדיין עוצר מיד כשהריפוד פגום, לפני שהוא מחשב את ה-MAC. האם לתוקף עדיין יש padding oracle?</p>

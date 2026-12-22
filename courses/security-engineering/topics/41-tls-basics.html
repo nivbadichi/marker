@@ -74,6 +74,16 @@
 
   <section class="lesson-block">
     <h2>3. שלושת השירותים של TLS</h2>
+    <aside class="think">
+      <p class="think-q">אפליקציה מצפינה את כל התקשורת שלה, אבל לא מוודאת עם מי היא מדברת. למה זה עדיין לא מספיק?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>כי ההצפנה יכולה להיות מול התוקף שבאמצע: הוא מחזיק מפתח שהלקוח חושב שהוא של השרת, קורא הכול ומצפין מחדש לשרת. לכן אימות הוא שירות נפרד מההצפנה, וזה הלקח של הפרק הקודם.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       לפי השקף, כל אפליקציה שרצה מעל <span dir="ltr">TLS</span> מקבלת שלושה שירותים בסיסיים. השקף מצייר את זה כמחסנית:
       <span dir="ltr">HTTPS</span>, <span dir="ltr">FTPS</span>, <span dir="ltr">SMTPS</span> ועוד, כולן מעל <span dir="ltr">TLS</span>, שמעל <span dir="ltr">TCP</span>, שמעל <span dir="ltr">IP</span>.
@@ -184,8 +194,48 @@
     <p class="source-tag">מקור: <span dir="ltr">n2-network-2.pdf</span>, עמ׳ 14, 16</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>6. תרגול מודרך: לחיצת יד עם תעודת לקוח</h2>
+    <div class="hints">
+      <p class="hints-q">שרת בארגון דורש תעודה גם מהלקוח. כתבו את ההודעות של לחיצת היד של <span dir="ltr">TLS 1.2</span> בכל אחד מארבעת הסבבים, וציינו אילו הודעות נוספות לעומת לחיצת היד הרגילה.</p>
+      <div class="hint">הסבב הראשון הוא של הלקוח בלבד. איזו הודעה פותחת את לחיצת היד?</div>
+      <div class="hint">בסבב השני עונה השרת עם חמש הודעות, והאחרונה היא <span dir="ltr">ServerHelloDone</span>. איזו מהן היא אופציונלית ומתי היא מופיעה?</div>
+      <div class="hint">בסבבים השלישי והרביעי כל צד מסיים ב-<span dir="ltr">ChangeCipherSpec</span> ואחריו <span dir="ltr">Finished</span>. אילו עוד הודעות אופציונליות הלקוח שולח בסבב השלישי?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>סבב 1 (לקוח):</strong> <span dir="ltr">ClientHello</span>.</div>
+          <div class="reveal-step"><strong>סבב 2 (שרת):</strong> <span dir="ltr">ServerHello, Certificate, ServerKeyExchange, CertificateRequest, ServerHelloDone</span>.</div>
+          <div class="reveal-step"><strong>סבב 3 (לקוח):</strong> <span dir="ltr">Certificate, ClientKeyExchange, CertificateVerify, ChangeCipherSpec, Finished</span>.</div>
+          <div class="reveal-step"><strong>סבב 4 (שרת):</strong> <span dir="ltr">ChangeCipherSpec, Finished</span>. רק אחר כך עוברים <span dir="ltr">Application Data</span>.</div>
+          <div class="reveal-step"><strong>מה נוסף:</strong> שלוש הודעות שבשקף באדום, כי הלקוח מציג תעודה: <span dir="ltr">CertificateRequest</span> מהשרת, ו-<span dir="ltr">Certificate</span> ו-<span dir="ltr">CertificateVerify</span> מהלקוח. סך הכול 13 הודעות במקום 10.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">n2-network-2.pdf</span>, עמ׳ 13. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>6. בדקו את עצמכם</h2>
+    <h2>7. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>על מה <span dir="ltr">TLS</span> רץ</td><td class="hide">מעל <span dir="ltr">TCP</span> (ב-<span dir="ltr">DTLS</span>: מעל <span dir="ltr">UDP</span>)</td></tr>
+        <tr><td>שלושת השירותים של <span dir="ltr">TLS</span></td><td class="hide">אימות, שלמות נתונים והצפנה</td></tr>
+        <tr><td>השנה של <span dir="ltr">SSL 2.0</span></td><td class="hide"><span dir="ltr">1995</span></td></tr>
+        <tr><td>השנים של <span dir="ltr">TLS 1.0</span>, <span dir="ltr">1.2</span> ו-<span dir="ltr">1.3</span></td><td class="hide"><span dir="ltr">1999</span>, <span dir="ltr">2008</span>, <span dir="ltr">2018</span></td></tr>
+        <tr><td>מתי <span dir="ltr">SSL 3.0</span> הוצא משימוש</td><td class="hide">יוני 2015 (<span dir="ltr">RFC 7568</span>)</td></tr>
+        <tr><td>כמה סבבים בלחיצת יד מלאה של <span dir="ltr">TLS 1.2</span></td><td class="hide">ארבעה</td></tr>
+        <tr><td>מתי מופיעות ההודעות האופציונליות</td><td class="hide">כשגם הלקוח מציג תעודה</td></tr>
+        <tr><td>ארבע המתקפות שההרצאה מסבירה לעומק</td><td class="hide"><span dir="ltr">BEAST</span>, <span dir="ltr">CRIME</span>, אורקל ריפוד ו-<span dir="ltr">Lucky 13</span>, והתקפות <span dir="ltr">RC4</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">n2-network-2.pdf</span>, עמ׳ 10–13, 15</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">אפליקציית שיחות וידאו שולחת את הקול מעל <span dir="ltr">UDP</span>, שבו חבילות יכולות ללכת לאיבוד או להגיע בסדר אחר. למה אי אפשר פשוט להריץ עליה <span dir="ltr">TLS</span> רגיל, והיה צריך גרסה מותאמת (<span class="term" data-term="dtls">DTLS</span>)?</p>

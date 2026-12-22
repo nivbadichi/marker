@@ -40,6 +40,16 @@
 
   <section class="lesson-block">
     <h2>2. איך TLS בונה רשומה: MAC, ריפוד, הצפנה</h2>
+    <aside class="think">
+      <p class="think-q">ב-<span dir="ltr">TLS</span> עד גרסה 1.2 קודם מחשבים <span dir="ltr">MAC</span>, אחר כך מרפדים, ורק בסוף מצפינים. אם הריפוד לא מכוסה בידי ה-<span dir="ltr">MAC</span>, מה השרת חייב לבדוק קודם?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>את הריפוד. רק אחרי שהסיר אותו הוא יודע איפה נגמר התוכן ואיפה מתחיל התג, ולכן הוא יכול לבדוק את ה-<span dir="ltr">MAC</span>. זה מה שיוצר בהמשך את הבדל הזמן בין ריפוד רע לריפוד טוב.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       השקף קורא לשיטה של <span dir="ltr">TLS</span> בשם <span class="term" data-term="mac-encode-encrypt"><span dir="ltr">MAC-Encode-Encrypt</span></span> (בקיצור <span dir="ltr">MEE</span>).
       הסדר הוא שלושה צעדים:
@@ -275,8 +285,46 @@
     <p class="source-tag">מקור: <span dir="ltr">n2-network-2.pdf</span>, עמ׳ 11, 28, 35; <span dir="ltr">sample-exam.docx</span>, פתרון שאלה 1</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>9. תרגול מודרך: אורקל ריפוד עם Δ חדש</h2>
+    <div class="hints">
+      <p class="hints-q">בבלוק מטרה <span dir="ltr">Ct</span> התוקף עושה <span dir="ltr">XOR</span> של בית אחד, <span dir="ltr">Δ</span>, לתוך הבית האחרון של <span dir="ltr">Ct-1</span>. הוא מנסה ערכי <span dir="ltr">Δ</span> עד שהאורקל אומר "ריפוד טוב" לראשונה, והערך הוא <span dir="ltr">0x4F</span>. הבית האחרון של <span dir="ltr">Ct-1</span> המקורי הוא <span dir="ltr">0x21</span>. מה הבית האחרון של <span dir="ltr">Pt</span> המקורי, ומה הבית האחרון של <span dir="ltr">dK(Ct)</span>? ובכמה ערכים של <span dir="ltr">Δ</span> ייאלץ התוקף לנסות לכל היותר?</p>
+      <div class="hint">אם האורקל אמר "ריפוד טוב", איזה ערך יש עכשיו בבית האחרון של <span dir="ltr">Pt</span> אחרי השינוי? (הדפוס התקין שהשקף מציין הוא "00".)</div>
+      <div class="hint">השינוי <span dir="ltr">Δ</span> ב-<span dir="ltr">Ct-1</span> "עובר" בדיוק לאותו בית ב-<span dir="ltr">Pt</span>: הבית החדש הוא <span dir="ltr">הבית המקורי ⊕ Δ</span>. מזה אפשר לחלץ את הבית המקורי.</div>
+      <div class="hint">לגבי <span dir="ltr">dK(Ct)</span> השתמשו בנוסחה <span dir="ltr">Pt = dK(Ct) ⊕ Ct-1</span> על הבית האחרון. ולגבי מספר הניסיונות: כמה ערכים יכול לקבל בית אחד?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>הבית האחרון של <span dir="ltr">Pt</span>:</strong> הבית החדש הוא <span dir="ltr">00</span>, כלומר <span dir="ltr">הבית המקורי ⊕ 0x4F = 00</span>, ולכן הבית המקורי של <span dir="ltr">Pt</span> שווה ל-<span dir="ltr">0x4F</span>, בדיוק ל-<span dir="ltr">Δ</span> שהתוקף בחר.</div>
+          <div class="reveal-step"><strong>הבית האחרון של <span dir="ltr">dK(Ct)</span>:</strong> <span dir="ltr">dK(Ct) = Pt ⊕ Ct-1 = 0x4F ⊕ 0x21 = 0x6E</span>.</div>
+          <div class="reveal-step"><strong>מספר הניסיונות:</strong> בית אחד יכול לקבל 256 ערכים, ולכן מספיק לנסות לכל היותר 256 ערכים של <span dir="ltr">Δ</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">n2-network-2.pdf</span>, עמ׳ 22–24. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>9. בדקו את עצמכם</h2>
+    <h2>10. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>שם השיטה של <span dir="ltr">TLS</span> לבניית רשומה</td><td class="hide"><span dir="ltr">MAC-Encode-Encrypt</span> (<span dir="ltr">MEE</span>)</td></tr>
+        <tr><td>מתי הזמן עד השגיאה ארוך יותר</td><td class="hide">כשהריפוד תקין, כי אז נבדק גם ה-<span dir="ltr">MAC</span></td></tr>
+        <tr><td>הנוסחה לפענוח <span dir="ltr">CBC</span></td><td class="hide"><span dir="ltr">Pt = dK(Ct) ⊕ Ct-1</span></td></tr>
+        <tr><td>התיקון בתקן <span dir="ltr">TLS 1.2</span></td><td class="hide">לחשב <span dir="ltr">MAC</span> תמיד, ובריפוד שגוי להניח ריפוד באורך אפס</td></tr>
+        <tr><td>מספר הפעלות הדחיסה כש-<span dir="ltr">L ≤ 55</span></td><td class="hide"><span dir="ltr">4</span></td></tr>
+        <tr><td>מספר הפעלות הדחיסה כש-<span dir="ltr">56 ≤ L ≤ 119</span></td><td class="hide"><span dir="ltr">5</span></td></tr>
+        <tr><td>המקרה המהיר ב-<span dir="ltr">Lucky 13</span></td><td class="hide">סוף <span dir="ltr">Pt</span> הוא <span dir="ltr">01 01</span> (או ריפוד תקין ארוך יותר)</td></tr>
+        <tr><td>הגרסאות ש-<span dir="ltr">Lucky 13</span> חלה עליהן</td><td class="hide"><span dir="ltr">SSL 3.0</span> עד <span dir="ltr">TLS 1.2</span>, וגם <span dir="ltr">DTLS</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">n2-network-2.pdf</span>, עמ׳ 21–35</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">אילו <span dir="ltr">TLS</span> היה מאמץ את הסדר <span dir="ltr">Pad-Encrypt-MAC</span>: מרפדים, מצפינים, ורק אז מחשבים <span dir="ltr">MAC</span> על הטקסט המוצפן. מה השרת היה עושה עם רשומה שתוקף שינה בה בית?</p>

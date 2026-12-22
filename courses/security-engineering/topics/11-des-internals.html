@@ -84,6 +84,16 @@
 
   <section class="lesson-block">
     <h2>4. איך קוראים טבלת S-box</h2>
+    <aside class="think">
+      <p class="think-q">כל S-box של DES מקבלת 6 ביטים ומחזירה 4 ביטים, והיא ממומשת כטבלת חיפוש. אם שני הביטים שבקצוות בוחרים שורה וארבעת האמצעיים בוחרים עמודה, כמה שורות וכמה עמודות יש בטבלה, וכמה תאים?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>4 שורות (כי שני ביטים נותנים <span dir="ltr">2<sup>2</sup> = 4</span>), 16 עמודות (ארבעה ביטים נותנים <span dir="ltr">2<sup>4</sup> = 16</span>) ו-64 תאים. זה בדיוק מספר הקלטים האפשריים של 6 ביטים, <span dir="ltr">2<sup>6</sup> = 64</span>, ובכל תא כתובים 4 ביטי הפלט. בטבלת S5 בשקף השורות הן 00 עד 11 והעמודות 0000 עד 1111.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       <span dir="ltr">S-box</span> היא פשוט טבלת חיפוש: 6 ביטים נכנסים, 4 ביטים יוצאים (<span dir="ltr">S<sub>i</sub>: {0,1}<sup>6</sup> ⟶ {0,1}<sup>4</sup></span>).
       השקף מראה את הטבלה המלאה של <span dir="ltr">S<sub>5</sub></span>. יש לה שתי כותרות:
@@ -188,8 +198,47 @@
     <p class="source-tag">מקור: <span dir="ltr">c2-crypto-2.pdf</span>, עמ׳ 3–5, 10</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: הלינאריות על קלטים חדשים</h2>
+    <div class="hints">
+      <p class="hints-q">ה-S-box הלינארי מהשקף הוא <span dir="ltr">S(x<sub>1</sub>…x<sub>6</sub>) = (x<sub>2</sub>⊕x<sub>3</sub>, x<sub>1</sub>⊕x<sub>4</sub>⊕x<sub>5</sub>, x<sub>1</sub>⊕x<sub>6</sub>, x<sub>2</sub>⊕x<sub>3</sub>⊕x<sub>6</sub>)</span>. חשבו <span dir="ltr">S(a)</span> ו-<span dir="ltr">S(b)</span> עבור <span dir="ltr">a = 110010</span> ו-<span dir="ltr">b = 011101</span>, ואז חשבו גם <span dir="ltr">S(a ⊕ b)</span>. מה מקבלים כשמשווים את <span dir="ltr">S(a) ⊕ S(b)</span> ל-<span dir="ltr">S(a ⊕ b)</span>?</p>
+      <div class="hint">כתבו את הביטים: <span dir="ltr">a = (1,1,0,0,1,0)</span>. הציבו אותם בארבע הנוסחאות, ביט פלט אחרי ביט פלט.</div>
+      <div class="hint">אותו דבר עבור <span dir="ltr">b</span>. אחר כך חשבו את <span dir="ltr">a ⊕ b</span> ביט אחרי ביט, ואת <span dir="ltr">S</span> של התוצאה.</div>
+      <div class="hint">חשבו <span dir="ltr">S(a) ⊕ S(b)</span> ביט אחרי ביט והשוו ל-<span dir="ltr">S(a ⊕ b)</span>. כל ביט פלט הוא XOR של ביטי קלט: מה קורה ל-XOR כשמחברים בו שני קלטים?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong><span dir="ltr">S(a)</span>:</strong> <span dir="ltr">x<sub>2</sub>⊕x<sub>3</sub> = 1⊕0 = 1</span>, <span dir="ltr">x<sub>1</sub>⊕x<sub>4</sub>⊕x<sub>5</sub> = 1⊕0⊕1 = 0</span>, <span dir="ltr">x<sub>1</sub>⊕x<sub>6</sub> = 1⊕0 = 1</span>, <span dir="ltr">x<sub>2</sub>⊕x<sub>3</sub>⊕x<sub>6</sub> = 1⊕0⊕0 = 1</span>. לכן <span dir="ltr">S(a) = 1011</span>.</div>
+          <div class="reveal-step"><strong><span dir="ltr">S(b)</span>:</strong> עם <span dir="ltr">b = (0,1,1,1,0,1)</span>: <span dir="ltr">1⊕1 = 0</span>, <span dir="ltr">0⊕1⊕0 = 1</span>, <span dir="ltr">0⊕1 = 1</span>, <span dir="ltr">1⊕1⊕1 = 1</span>. לכן <span dir="ltr">S(b) = 0111</span>.</div>
+          <div class="reveal-step"><strong><span dir="ltr">S(a ⊕ b)</span>:</strong> <span dir="ltr">a ⊕ b = 101111</span>. מקבלים <span dir="ltr">0⊕1 = 1</span>, <span dir="ltr">1⊕1⊕1 = 1</span>, <span dir="ltr">1⊕1 = 0</span>, <span dir="ltr">0⊕1⊕1 = 0</span>, כלומר <span dir="ltr">S(a ⊕ b) = 1100</span>.</div>
+          <div class="reveal-step"><strong>ההשוואה:</strong> <span dir="ltr">S(a) ⊕ S(b) = 1011 ⊕ 0111 = 1100</span>, וזה שווה ל-<span dir="ltr">S(a ⊕ b)</span>. כך נראית לינאריות, וזו בדיוק התכונה שבגללה ב-DES עם S-box לינארי אפשר לחשב הצפנה של <span dir="ltr">m<sub>1</sub> ⊕ m<sub>2</sub> ⊕ m<sub>3</sub></span> בלי המפתח.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">c2-crypto-2.pdf</span>, עמ׳ 19–20. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מספר סבבי הפייסטל ב-DES</td><td class="hide">16</td></tr>
+        <tr><td>גודל חצי בלוק (הקלט של <span dir="ltr">f<sub>i</sub></span>)</td><td class="hide">32 ביטים</td></tr>
+        <tr><td>גודל הקלט ל-S-boxes אחרי ההרחבה והמפתח</td><td class="hide">48 ביטים</td></tr>
+        <tr><td>כמה S-boxes, וכמה ביטים נכנסים ויוצאים מכל אחת</td><td class="hide">8, כל אחת 6 ביטים פנימה ו-4 החוצה</td></tr>
+        <tr><td>איך קוראים את הטבלה</td><td class="hide">הביטים החיצוניים בוחרים שורה, ארבעת האמצעיים בוחרים עמודה</td></tr>
+        <tr><td>סדר המפתחות בפענוח</td><td class="hide">בסדר הפוך</td></tr>
+        <tr><td>גודל המטריצה <span dir="ltr">B</span> אם ה-S-boxes לינאריות</td><td class="hide"><span dir="ltr">64 × 832</span> (כי <span dir="ltr">64 + 16 × 48 = 832</span>)</td></tr>
+        <tr><td>למה DES כבר לא מספיק</td><td class="hide">מפתח של 56 ביטים, נשבר בחיפוש ממצה ב-1997</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">c2-crypto-2.pdf</span>, עמ׳ 10, 16–20</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מתכנן מחליף את שמונה תיבות ה-<span dir="ltr">S-box</span> של <span dir="ltr">DES</span> בטבלאות אקראיות חדשות, שעדיין מקבלות 6 ביטים ומוציאות 4, ולא משנה שום דבר אחר. האם עדיין אפשר לפענח?</p>

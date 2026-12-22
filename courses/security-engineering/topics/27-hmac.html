@@ -58,6 +58,16 @@
 
   <section class="lesson-block">
     <h2>3. ניסיון 1: ‏S(k, m) = H(k ‖ m), ולמה הוא שבור</h2>
+    <aside class="think">
+      <p class="think-q">בגיבוב Merkle-Damgård הערך <span dir="ltr">H(k ‖ m)</span> הוא המצב האחרון של השרשרת, אחרי שעובדו <span dir="ltr">k</span>, <span dir="ltr">m</span> ובלוק הריפוד. איב רואה את <span dir="ltr">H(k ‖ m)</span> אבל לא יודעת את <span dir="ltr">k</span>. מה היא יכולה לעשות עם הערך הזה כדי לייצר תג להודעה ארוכה יותר?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>להמשיך את השרשרת מאותה נקודה: היא מכניסה את הערך ל-<span dir="ltr">h</span> יחד עם בלוקים חדשים <span dir="ltr">w</span>, ומקבלת <span dir="ltr">H(k ‖ m ‖ PB ‖ w)</span>. זה תג תקף להודעה החדשה <span dir="ltr">m ‖ PB ‖ w</span>, והיא לא נזקקה ל-<span dir="ltr">k</span>.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       נתונה <span dir="ltr">H: X<sup>≤L</sup> ⟶ T</span>, פונקציית גיבוב <span dir="ltr">Merkle-Damgård</span>
       <span class="term" data-term="collision-resistance">עמידה להתנגשויות</span> (<span dir="ltr">C.R.</span>).
@@ -146,8 +156,46 @@
     <p class="source-tag">מקור: <span dir="ltr">c4-crypto-4.pdf</span>, עמ׳ 39</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>6. תרגול מודרך: מה איב צריכה כדי לזייף HMAC</h2>
+    <div class="hints">
+      <p class="hints-q">איב רואה הודעה <span dir="ltr">m</span> ואת התג שלה <span dir="ltr">t = H(k⊕opad ‖ H(k⊕ipad ‖ m))</span>. היא רוצה תג תקף להודעה <span dir="ltr">m ‖ PB ‖ w</span>. (א) איזה ערך היא צריכה כדי לחשב את התג החדש לפי ההגדרה? (ב) האם <span dir="ltr">t</span> הוא הערך הזה? (ג) למה ההתקפה שהצליחה נגד <span dir="ltr">H(k ‖ m)</span> נכשלת כאן?</p>
+      <div class="hint">כתבו את התג של ההודעה החדשה לפי ההגדרה של HMAC. מה בדיוק נכנס לגיבוב החיצוני?</div>
+      <div class="hint">כדי לחשב את הגיבוב הפנימי של ההודעה החדשה צריך להמשיך את השרשרת הפנימית שעיבדה את <span dir="ltr">m</span>. באיזה ערך היא נמצאת בסופה, ומי רואה אותו?</div>
+      <div class="hint">השוו ל-<span dir="ltr">H(k ‖ m)</span>: שם התג עצמו היה המצב האחרון של השרשרת שעיבדה את ההודעה. איפה התג נמצא כאן ביחס לשרשרת הפנימית?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> התג החדש הוא <span dir="ltr">H(k⊕opad ‖ H(k⊕ipad ‖ m ‖ PB ‖ w))</span>. כדי לחשב את הגיבוב הפנימי היא צריכה את המצב האחרון של השרשרת הפנימית אחרי <span dir="ltr">k⊕ipad ‖ m ‖ PB</span>, כלומר את <span dir="ltr">H(k⊕ipad ‖ m)</span>.</div>
+          <div class="reveal-step"><strong>(ב)</strong> לא. <span dir="ltr">t</span> הוא הפלט של הגיבוב <strong>החיצוני</strong>. הערך <span dir="ltr">H(k⊕ipad ‖ m)</span> הוזן לגיבוב החיצוני יחד עם <span dir="ltr">k⊕opad</span>, ואיב לא רואה אותו. כדי לחשב את החיצוני היא גם צריכה את <span dir="ltr">k</span>.</div>
+          <div class="reveal-step"><strong>(ג)</strong> ב-<span dir="ltr">H(k ‖ m)</span> התג היה המצב האחרון של השרשרת שעיבדה את ההודעה, אז אפשר היה להמשיך אותה. ב-HMAC התג כבר לא המצב של השרשרת הפנימית: הפלט הפנימי עבר עוד גיבוב עם <span dir="ltr">k⊕opad</span> הסודי. לכן מי שרואה את התג לא יודע מאיפה להמשיך.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">c4-crypto-4.pdf</span>, עמ׳ 37–39. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>6. בדקו את עצמכם</h2>
+    <h2>7. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>הנוסחה של HMAC</td><td class="hide"><span dir="ltr">S(k,m) = H(k⊕opad ‖ H(k⊕ipad ‖ m))</span></td></tr>
+        <tr><td>הגיבוב הפנימי</td><td class="hide"><span dir="ltr">H(k⊕ipad ‖ m)</span></td></tr>
+        <tr><td>למה <span dir="ltr">H(k ‖ m)</span> שבור</td><td class="hide">התג הוא המצב האחרון של השרשרת, ואפשר להמשיך אותו בלי <span dir="ltr">k</span></td></tr>
+        <tr><td>התג שאפשר לייצר מתוך <span dir="ltr">H(k ‖ m)</span></td><td class="hide"><span dir="ltr">H(k ‖ m ‖ PB ‖ w)</span> לכל <span dir="ltr">w</span></td></tr>
+        <tr><td>מה ההבדל בין <span dir="ltr">ipad</span> ל-<span dir="ltr">opad</span></td><td class="hide">שני קבועים שונים</td></tr>
+        <tr><td>לאיזו בנייה HMAC דומה</td><td class="hide"><span dir="ltr">NMAC</span></td></tr>
+        <tr><td>ההבדל העיקרי מ-<span dir="ltr">NMAC</span></td><td class="hide">שני המפתחות <span dir="ltr">k<sub>1</sub>, k<sub>2</sub></span> תלויים זה בזה, כי באים מאותו <span dir="ltr">k</span></td></tr>
+        <tr><td>הפונקציה בדוגמת השקף</td><td class="hide"><span dir="ltr">SHA-256</span>, פלט של 256 ביט</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">c4-crypto-4.pdf</span>, עמ׳ 37–39</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">שרת מאשר בקשות לפי תג <span dir="ltr">t = H(k ‖ m)</span>, כש-<span dir="ltr">H</span> היא גיבוב <span dir="ltr">Merkle-Damgård</span>. תוקף ראה בקשה <span dir="ltr">m</span> אחת עם התג שלה. לאיזו בקשה חדשה הוא יכול לחשב תג תקף בלי <span dir="ltr">k</span>?</p>

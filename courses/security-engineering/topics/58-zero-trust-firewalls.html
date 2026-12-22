@@ -45,6 +45,16 @@
 
   <section class="lesson-block">
     <h2>2. אפס אמון: אל תסמוך, תמיד תבדוק</h2>
+    <aside class="think">
+      <p class="think-q">תוקף השתלט על מחשב של עובד, והמחשב הזה נמצא בתוך הרשת הפנימית. מה זה שווה לתוקף במודל שסומך על כל מי שבפנים, ומה משתנה במודל שבו אין אמון מובלע?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>במודל שסומך על מי שבפנים, התוקף כבר "מהימן" ואף אחד לא בודק אותו שוב. באפס אמון המיקום ברשת לא נותן אמון, ולכן גם הוא חייב לעבור בדיקה בכל בקשה, והרשת נחשבת פרוצה מראש.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       <span class="term" data-term="zero-trust">אפס אמון</span> (<span dir="ltr">Zero Trust</span>) הוא ארכיטקטורת אבטחה שמבוססת על עיקרון אחד:
       <strong>"אל תסמוך אף פעם, תמיד תבדוק"</strong> (<span dir="ltr">"Never trust, always verify."</span>).
@@ -206,8 +216,47 @@
     <p class="source-tag">מקור: <span dir="ltr">n3-network-3.pdf</span>, עמ׳ 2, 33–34, 40</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: שני משתמשים ושער יישום</h2>
+    <div class="hints">
+      <p class="hints-q">בארגון יש שער יישום, והמסנן בנתב מוגדר: לחסום את כל חיבורי Telnet חוץ מאלה שמגיעים משער היישום. שני משתמשים, דנה ורון, רוצים כל אחד חיבור Telnet למחשב חיצוני אחר. (א) כמה שיחות Telnet נוצרות בסך הכול, אם שניהם עובדים דרך השער? (ב) איזה מהן הן החיבורים שהמסנן מתיר החוצה? (ג) מה קורה אם רון מנסה לפתוח Telnet ישירות למחשב החיצוני, בלי השער?</p>
+      <div class="hint">לפי השקף, כל משתמש פותח קודם שיחה אחת. עם מי? ומה השער עושה אחר כך?</div>
+      <div class="hint">מי הצד שפותח את החיבור אל המחשב החיצוני בכל אחד מהמקרים? משם בא החיבור שהמסנן מתיר.</div>
+      <div class="hint">בניסיון הישיר, מי מקור החיבור? האם זה השער? מה אומר הכלל של המסנן?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א) ארבע שיחות:</strong> לכל משתמש שיחה אחת אל השער (<span dir="ltr">Host-to-gateway</span>) ושיחה אחת מהשער אל המחשב החיצוני שלו (<span dir="ltr">Gateway-to-remote host</span>). שני משתמשים, כלומר 2 · 2 = 4.</div>
+          <div class="reveal-step"><strong>(ב) שתי שיחות:</strong> שתי השיחות שמתחילות בשער, אחת לכל מחשב חיצוני. אלה החיבורים שהמסנן מתיר, כי הכלל חוסם הכול חוץ ממה שמגיע מהשער.</div>
+          <div class="reveal-step"><strong>(ג) נחסם:</strong> החיבור הישיר של רון לא מגיע מהשער, ולכן המסנן חוסם אותו. כך אי אפשר לעקוף את השער.</div>
+          <div class="reveal-step"><strong>מה מרוויחים:</strong> כל חיבור Telnet יוצא עובר דרך מקום אחד, השער, ושם אפשר לבדוק ולשלוט בו.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">n3-network-3.pdf</span>, עמ׳ 30. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>שתי שכבות ההגנה בשקף "הגנות פעילות"</td><td class="hide">גבול הרשת (<span dir="ltr">Perimeter</span>) וחלוקה פנימית (<span dir="ltr">Internal segmentation</span>)</td></tr>
+        <tr><td>העיקרון של אפס אמון</td><td class="hide"><span dir="ltr">Never trust, always verify</span></td></tr>
+        <tr><td>מה אפס אמון מניח על הרשת</td><td class="hide">שהיא כבר נפרצה</td></tr>
+        <tr><td>שלושת סוגי חומת האש</td><td class="hide">מסנן חבילות, מסנן עם מצב, שער יישום</td></tr>
+        <tr><td>מחשב מבוצר (<span dir="ltr">Bastion host</span>)</td><td class="hide">מחשב מוקשח שעומד בין הרשת הפנימית לרשת שלא סומכים עליה, ויכולות כלליות הוסרו ממנו</td></tr>
+        <tr><td>מתווך (<span dir="ltr">Proxy</span>)</td><td class="hide">מחשב אחד שפועל בשם מחשב אחר</td></tr>
+        <tr><td>השרתים שבתוך ה-<span dir="ltr">DMZ</span> בשקף הארגון</td><td class="hide"><span dir="ltr">Web</span>, <span dir="ltr">FTP</span> ו-<span dir="ltr">DNS</span></td></tr>
+        <tr><td>מה ה-<span dir="ltr">DMZ</span> ביחס לאינטרנט ולרשת הפנימית</td><td class="hide">רשת ביניים: לא חלק מזו שלא סומכים עליה, ולא חלק מזו שסומכים עליה</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">n3-network-3.pdf</span>, עמ׳ 2, 26–34</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">תוקף גנב מחשב נייד של עובד, שכבר מחובר לרשת הארגון. מה ההבדל במה שיקרה כשהוא ינסה לגשת לשרת הכספים, בין המודל המסורתי לאפס אמון?</p>
