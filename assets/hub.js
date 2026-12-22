@@ -95,7 +95,8 @@
     question: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17v.1',
     trophy: 'M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4',
     flame: 'M12 3c1 3.5 5 5.6 5 10.2a5 5 0 0 1-10 0c0-2.3 1.2-3.8 2.5-4.8.2 1.7 1 2.7 2.1 3.2C11 9 11.2 6 12 3z',
-    x: 'M6 6l12 12M18 6 6 18'
+    x: 'M6 6l12 12M18 6 6 18',
+    toc: 'M4 6h16M4 12h10M4 18h13'
   };
   function icon(name, cls) {
     return '<svg class="ic' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + ICONS[name] + '"/></svg>';
@@ -1000,7 +1001,8 @@
     nav.appendChild(ul);
     body.appendChild(nav);
     body.classList.add('has-tracker');
-    var links = $all('a', nav), ticking = false;
+    var sheet = pageMapSheet(ul);
+    var links = $all('a', nav).concat($all('a', sheet)), ticking = false;
     function spy() {
       ticking = false;
       var cur = heads[0].id;
@@ -1009,6 +1011,30 @@
     }
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
     spy();
+  }
+
+  /* the same list as a bottom sheet, for every screen too narrow for the side list */
+  function pageMapSheet(list) {
+    var fab = el('button', 'float-btn map-fab', icon('toc'));
+    fab.type = 'button';
+    fab.setAttribute('aria-label', 'בפרק הזה: קפיצה לכותרת');
+    fab.setAttribute('aria-expanded', 'false');
+    var sheet = el('div', 'page-sheet');
+    sheet.innerHTML = '<div class="ps-back"></div><div class="ps-panel" role="dialog" aria-label="בפרק הזה"><p class="ps-title">בפרק הזה</p></div>';
+    var panel = $('.ps-panel', sheet);
+    panel.appendChild(list.cloneNode(true));
+    function setOpen(on) {
+      sheet.classList.toggle('open', on);
+      fab.setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (on) { var a = $('a.active', panel); if (a && a.scrollIntoView) a.scrollIntoView({ block: 'center' }); }
+    }
+    fab.addEventListener('click', function () { setOpen(!sheet.classList.contains('open')); });
+    $('.ps-back', sheet).addEventListener('click', function () { setOpen(false); });
+    panel.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+    body.appendChild(sheet);
+    body.appendChild(fab);
+    return sheet;
   }
 
   /* =====================================================================
