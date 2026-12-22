@@ -62,6 +62,16 @@ animal.makesound();</code></pre>
 
   <section class="lesson-block">
     <h2>4. העיצוב החדש</h2>
+    <aside class="think">
+      <p class="think-q">ברווז מחזיק את התנהגות התעופה שלו בשדה מטיפוס ממשק, ולא מממש אותה בעצמו. איך אפשר לגרום לברווז מסוים לשנות את דרך התעופה שלו בזמן שהתוכנית רצה, בלי ליצור ברווז חדש?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>כי השדה הוא מטיפוס הממשק והברווז רק מאציל אליו, אפשר להציב בו אובייקט התנהגות אחר דרך מתודת כתיבה, כמו <span dir="ltr">setFlyBehavior</span>. מהקריאה הבאה הברווז יתנהג לפי האובייקט החדש.</p>
+        </div>
+      </div>
+    </aside>
+
     <figure class="pdf-figure">
       <img src="../figures/36-strategy/strategy.png" alt="Duck מחזיק FlyBehavior ו-QuackBehavior, ולכל ממשק כמה מימושים">
       <figcaption>עמ׳ 16</figcaption>
@@ -163,6 +173,51 @@ public class RubberDuck extends Duck {
         <li><button data-feedback="שתיהן נועדו לגמישות, אבל לבעיות שונות.">אין הבדל, רק השמות שונים</button></li>
       </ul>
     </div>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>6. תרגול מודרך: ברווז הפיתיון והרקטה</h2>
+    <div class="hints">
+      <p class="hints-q">מוסיפים ברווז פיתיון מעץ (<span dir="ltr">DecoyDuck</span>), שלא עף ולא משמיע קול, ודרך תעופה חדשה, <span dir="ltr">FlyRocketPowered</span>. כתבו את הבנאי של <span dir="ltr">DecoyDuck</span>. מה יקרה בקוד <span dir="ltr">d = new DecoyDuck(); d.performFly(); d.setFlyBehavior(new FlyRocketPowered()); d.performFly();</span> ואילו מחלקות קיימות צריך לשנות?</p>
+      <div class="hint">איך <span dir="ltr">RubberDuck</span> מגדיר את ההתנהגויות שלו בבנאי? אילו שני מימושים מהטבלה מתאימים לברווז שלא עף ולא משמיע קול?</div>
+      <div class="hint">ל-<span dir="ltr">performFly</span> קוראת ל-<span dir="ltr">flyBehavior.fly()</span>. מה נמצא בשדה אחרי הבנאי, ומה אחרי <span dir="ltr">setFlyBehavior</span>?</div>
+      <div class="hint">כדי להוסיף התנהגות חדשה, אילו קבצים נוגעים בהם?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>הבנאי:</strong><pre><code>public class DecoyDuck extends Duck {
+  public DecoyDuck() {
+    flyBehavior = new FlyNoWay();
+    quackBehavior = new MuteQuack();
+  }
+  public void display() { /* looks like a decoy duck */ }
+}</code></pre></div>
+          <div class="reveal-step"><strong>מה רץ:</strong> הקריאה הראשונה ל-<span dir="ltr">performFly()</span> מפעילה את <span dir="ltr">fly()</span> של <span dir="ltr">FlyNoWay</span>, שלא עושה דבר. אחרי <span dir="ltr">setFlyBehavior(new FlyRocketPowered())</span> הקריאה השנייה מפעילה את <span dir="ltr">fly()</span> של <span dir="ltr">FlyRocketPowered</span>.</div>
+          <div class="reveal-step"><strong>מה שונה:</strong> לא משנים אף מחלקה קיימת. מוסיפים מחלקה חדשה, <span dir="ltr">FlyRocketPowered</span>, שמממשת את <span dir="ltr">FlyBehavior</span>, ומחלקה חדשה, <span dir="ltr">DecoyDuck</span>. הרצה של הקוד עם גרסה מצומצמת של המחלקות מדפיסה לפי הסדר: לא עושה דבר, ואז תעופה של רקטה.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">design-patterns-4-strategy.pdf</span>, עמ׳ 5, 13–16. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>הבעיה בירושה בסימולציה</td><td class="hide">כל תת-מחלקה יורשת את <span dir="ltr">fly()</span>, ומי שלא עף חייב לדרוס אותה</td></tr>
+        <tr><td>העיקרון הראשון</td><td class="hide">לזהות את מה שמשתנה, להפריד אותו ממה שנשאר, ולכמוס אותו</td></tr>
+        <tr><td>העיקרון השני</td><td class="hide">לתכנת מול ממשק ולא מול מימוש</td></tr>
+        <tr><td>הממשקים ומימושי הקול</td><td class="hide"><span dir="ltr">QuackBehavior</span>: <span dir="ltr">Quack, Squeak, MuteQuack</span></td></tr>
+        <tr><td>מה <span dir="ltr">Duck</span> עושה בהתנהגויות</td><td class="hide">מאציל אותן לאובייקט שהוא מחזיק, ולא מממש בעצמו</td></tr>
+        <tr><td>איך מחליפים התנהגות בזמן ריצה</td><td class="hide"><span dir="ltr">setFlyBehavior</span> ו-<span dir="ltr">setQuackBehavior</span></td></tr>
+        <tr><td>העיקרון השלישי</td><td class="hide">להעדיף הרכבה על ירושה: <span dir="ltr">HAS-A</span> יכול להיות טוב מ-<span dir="ltr">IS-A</span></td></tr>
+        <tr><td>ההגדרה של Strategy</td><td class="hide">משפחה של אלגוריתמים, כמוסים וניתנים להחלפה</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">design-patterns-4-strategy.pdf</span>, עמ׳ 4–5, 9, 11, 13–18</p>
   </section>
 
 </main>

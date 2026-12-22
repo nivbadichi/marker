@@ -68,6 +68,16 @@
 
   <section class="lesson-block">
     <h2>5. רכיבים 4–6: הנתונים, העובדים ושרת ההסקה</h2>
+    <aside class="think">
+      <p class="think-q">רכיב 5 מכיל שני מאגרי עובדים, וכל אחד מהם מבודד. לפי העיקרון שהפרק הקודם הציג, מה לדעתכם הסיבה לבידוד של כל אחד מהם?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>מאגר הרצת הקוד מבודד בגלל אבטחה: הוא מריץ קוד לא מהימן, במכולות חד-פעמיות בלי רשת. המאגר השני, קליטת מסמכים ועבודה כבדה, מבודד כדי שפענוח <span dir="ltr">PDF</span> ויצירת <span dir="ltr">embeddings</span> לא יעכבו את הבקשות האינטראקטיביות של ה-<span dir="ltr">API</span>.</p>
+        </div>
+      </div>
+    </aside>
+
     <h3>רכיב 4: מאגר נתונים מאוחד (<span dir="ltr">PostgreSQL + pgvector</span>)</h3>
     <ul>
       <li><b><span dir="ltr">Single Source of Truth (PostgreSQL 16)</span></b>: מאחד את ישויות הקורס הרלציוניות, נקודות השמירה של ריצות <span dir="ltr">LangGraph</span> ויומני הביקורת, תחת טרנזקציות <span dir="ltr">ACID</span>.</li>
@@ -171,8 +181,46 @@
     <p class="source-tag">מקור: <span dir="ltr">sdlc.pdf</span>, עמ׳ 5–6; <span dir="ltr">syllabus.pdf</span>, עמ׳ 2; <span dir="ltr">example-architecture-alternative-01.pdf</span>, עמ׳ 1</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>10. תרגול מודרך: איך הפשרות עונות על שינוי</h2>
+    <div class="hints">
+      <p class="hints-q">הצוות רואה שמודול אחד בשרת היישום, <span dir="ltr">Course &amp; LMS Sync</span>, עמוס הרבה יותר משאר המודולים. לפי טבלת הפשרות של ההצעה: (א) אפשר להגדיל רק אותו? (ב) איזו חוזקה מצביעה על הדרך להמשיך? (ג) מה צריך לשמור עליו כדי שהדרך הזו תישאר פתוחה?</p>
+      <div class="hint">בטבלת הפשרות חפשו בצד המגבלות את השורה שמדברת על האופן שבו המודולים של <span dir="ltr">FastAPI</span> גדלים.</div>
+      <div class="hint">עכשיו חפשו בצד החוזקות את השורה שמדברת על העתיד של המודולים.</div>
+      <div class="hint">ואיזו מגבלה אחרת מדברת על מה שעלול לקרות לגבולות בין המודולים, ומה ההצעה דורשת כדי לפקח עליהם?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א) לא.</strong> <span dir="ltr">Coarse Core Scaling</span>: המודולים של <span dir="ltr">FastAPI</span> גדלים כיחידה אחת, ולכן אי אפשר להגדיל רק אחד מהם.</div>
+          <div class="reveal-step"><strong>(ב)</strong> <span dir="ltr">Evolutionary Path</span>: מודולים נקיים אפשר לחלץ לשירותים בהמשך, ולכן אפשר להוציא את המודול העמוס לשירות נפרד.</div>
+          <div class="reveal-step"><strong>(ג)</strong> <span dir="ltr">Boundary Erosion Risk</span>: הגבולות בין המודולים עלולים להישחק, ולכן נדרש פיקוח ב-<span dir="ltr">CI</span> עם <span dir="ltr">import-linter</span>. מודול שהגבולות שלו נשחקו כבר לא נקי לחילוץ.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">example-architecture-alternative-01.pdf</span>, עמ׳ 8, 20. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>10. בדקו את עצמכם</h2>
+    <h2>11. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>הטכנולוגיה של הפורטל</td><td class="hide"><span dir="ltr">React / Next.js</span></td></tr>
+        <tr><td>הטכנולוגיה של שרת היישום</td><td class="hide"><span dir="ltr">FastAPI</span></td></tr>
+        <tr><td>מסד הנתונים המאוחד</td><td class="hide"><span dir="ltr">PostgreSQL 16 + pgvector</span></td></tr>
+        <tr><td>מה <span dir="ltr">Redis</span> עושה בהצעה</td><td class="hide">תור משימות אסינכרוני ומטמון סמנטי של שאלות נפוצות</td></tr>
+        <tr><td>מה מגבילה מכולת הרצת הקוד</td><td class="hide"><span dir="ltr">--network none</span>, תקרות זיכרון ומעבד, וזמן קצוב של 10 שניות</td></tr>
+        <tr><td>מנוע ההסקה המקומי</td><td class="hide"><span dir="ltr">vLLM</span>, עם אפס נתונים שיוצאים החוצה</td></tr>
+        <tr><td>מגבלה ידועה של הליבה לגבי גדילה</td><td class="hide"><span dir="ltr">Coarse Core Scaling</span></td></tr>
+        <tr><td>המסקנה של ההצעה</td><td class="hide"><span dir="ltr">95%</span> מהבידוד המבוזר, ב-<span dir="ltr">30%</span> מהמורכבות התפעולית</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">example-architecture-alternative-01.pdf</span>, עמ׳ 8–9, 12–14, 20, 22</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>12. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">סטודנט שולח לבוט ב-<span dir="ltr">Discord</span>, בערוץ ציבורי, שאלה על הציון שלו. לפי חלופה 01, מה קורה?</p>

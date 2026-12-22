@@ -104,6 +104,16 @@ for (it.first(); !it.isDone(); it.next()) {
 
   <section class="lesson-block">
     <h2>4. <span dir="ltr">Singleton</span>: מופע אחד</h2>
+    <aside class="think">
+      <p class="think-q">איך אפשר להבטיח שלמחלקה יהיה רק מופע אחד, כך שקוד חיצוני לא יוכל ליצור מופע נוסף, ובכל זאת כל הלקוחות יגיעו אליו? ומי יוצר את המופע?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>הבנאי לא ציבורי, ולכן קוד חיצוני לא יכול ליצור מופע בעצמו. המחלקה מגדירה פעולה סטטית שמחזירה את המופע היחיד, והיא עצמה אחראית ליצור אותו, בקריאה הראשונה.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>הכוונה של <span class="term" data-term="singleton-pattern">תבנית הסינגלטון</span> (<span dir="ltr">Singleton</span>): להבטיח שלמחלקה יש <b>מופע אחד בלבד</b>, ולתת נקודת גישה גלובלית אליו. משתמשים בה:</p>
     <ul>
       <li>כשחייב להיות בדיוק מופע אחד, והלקוחות צריכים להגיע אליו מנקודת גישה ידועה.</li>
@@ -199,6 +209,47 @@ for (it.first(); !it.isDone(); it.next()) {
         <li><button data-correct="true" data-feedback="נכון. כאן צריך אובייקט נפרד לכל משתמש, כלומר מופעים רבים ובלתי תלויים.">עגלת קניות נפרדת לכל משתמש מחובר</button></li>
       </ul>
     </div>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>6. תרגול מודרך: מעבר על תיקייה חדשה</h2>
+    <div class="hints">
+      <p class="hints-q">בונים עץ בצורה של הדוגמה: <span dir="ltr">Directory docs = new Directory("docs", root);</span> ואז, לפי הסדר, הקובץ <span dir="ltr">a.txt</span> בתוך <span dir="ltr">docs</span>, התיקייה <span dir="ltr">sub</span> בתוך <span dir="ltr">docs</span>, הקובץ <span dir="ltr">b.txt</span> בתוך <span dir="ltr">sub</span>, ולבסוף הקובץ <span dir="ltr">c.txt</span> בתוך <span dir="ltr">docs</span>. מה ידפיס אותו קוד לקוח, אם הוא עובר עם איטרטור על <span dir="ltr">docs</span>?</p>
+      <div class="hint">על מה האיטרטור של תיקייה עובר: על הילדים הישירים שלה, או על כל העץ? ובאיזה סדר הם נמצאים ב-<span dir="ltr">_children</span>?</div>
+      <div class="hint">כשהאיטרטור מגיע ל-<span dir="ltr">sub</span>, האם הוא נכנס פנימה?</div>
+      <div class="hint">בפלט של הדוגמה, <span dir="ltr">/usr/adm</span> הוא קובץ ו-<span dir="ltr">/usr/foo/</span> היא תיקייה. מה ההבדל בכתיבת השם?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>מה האיטרטור רואה:</strong> רק את הילדים הישירים של <span dir="ltr">docs</span>, לפי סדר היצירה: <span dir="ltr">a.txt</span>, <span dir="ltr">sub</span>, <span dir="ltr">c.txt</span>. התיקייה <span dir="ltr">sub</span> היא איבר אחד, והקובץ <span dir="ltr">b.txt</span> שבתוכה לא מופיע.</div>
+          <div class="reveal-step"><strong>הפלט:</strong><pre><code>/docs/a.txt
+/docs/sub/
+/docs/c.txt</code></pre></div>
+          <div class="reveal-step"><strong>בדיקה:</strong> הרצה של הקוד של הדוגמה עם העץ החדש נותנת את הפלט שמופיע כאן. שם של תיקייה מסתיים ב-<span dir="ltr">/</span>, ושם של קובץ לא, כמו ב-<span dir="ltr">/usr/foo/</span> מול <span dir="ltr">/usr/adm</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">design-patterns-2-iterator-singleton.pdf</span>, עמ׳ 8–12. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>ארבע הפעולות של הממשק <span dir="ltr">Iterator</span></td><td class="hide"><span dir="ltr">first, next, isDone, current</span></td></tr>
+        <tr><td>מי יוצר את האיטרטור</td><td class="hide">האוסף עצמו: כל סוג רשימה יוצר את האיטרטור שמתאים לו</td></tr>
+        <tr><td>למה האיטרטור של <span dir="ltr">Directory</span> הוא מחלקה פנימית פרטית</td><td class="hide">כדי שלא יהיה נראה מחוץ למחלקה, ועדיין יגש לשדה הפרטי <span dir="ltr">_children</span></td></tr>
+        <tr><td>כמה מעברים פתוחים אפשר על אותו אוסף</td><td class="hide">כמה בו-זמנית</td></tr>
+        <tr><td>הכוונה של Singleton</td><td class="hide">מופע אחד בלבד, ונקודת גישה גלובלית אליו</td></tr>
+        <tr><td>איך הלקוח מקבל את המופע</td><td class="hide">דרך פעולה סטטית שמחזירה את המופע היחיד (<span dir="ltr">getInstance</span> בשקף)</td></tr>
+        <tr><td>מתי נוצר המופע</td><td class="hide">בקריאה הראשונה ל-<span dir="ltr">getInstance</span>, כשהשדה עדיין ריק</td></tr>
+        <tr><td>איך מתקינים מופע יחיד כשמורישים</td><td class="hide">להחליט ב-<span dir="ltr">getInstance</span>, לכתוב אותה מחדש בבן, או להחזיק מרשם</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">design-patterns-2-iterator-singleton.pdf</span>, עמ׳ 6–16</p>
   </section>
 
 </main>

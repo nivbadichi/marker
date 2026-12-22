@@ -65,6 +65,16 @@
 
   <section class="lesson-block">
     <h2>4. המציאות ההיברידית: <span class="term" data-term="water-scrum-fall" dir="ltr">Water-Scrum-Fall</span></h2>
+    <aside class="think">
+      <p class="think-q">ארגון גדול צריך גם תקציב וארכיטקטורה ראשונית ברמת ההנהלה, גם פיתוח שוטף בצוותים בספרינטים, וגם אישורי שחרור רגולטוריים. האם חייבים לבחור בו מודל אחד?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לא. לפי הפרק, ארגונים גדולים כמעט לא מיישמים מודל טהור אחד. הצורה הנפוצה היא <span dir="ltr">Water-Scrum-Fall</span>, בשלוש קומות: למעלה תכנון אסטרטגי ותקציב (מונחה תוכנית), באמצע פיתוח שוטף בספרינטים (זריז), ולמטה אינטגרציה, בדיקות רגולטוריות ואישורי שחרור (מונחה תוכנית).</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       לפי המסמך, ארגונים גדולים כמעט לא מיישמים מודל טהור אחד, אלא משלבים כמה. הצורה הנפוצה נקראת <span dir="ltr">Water-Scrum-Fall</span>, ויש בה שלוש קומות:
     </p>
@@ -174,6 +184,47 @@
         <li><button data-feedback="המטריצה לא מחייבת זריזות. היא מאזנת בין זריזות למשמעת.">תמיד גישה זריזה, כי היא החדשה יותר</button></li>
       </ul>
     </div>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>8. תרגול מודרך: חברה גדולה עם דרישות משתנות</h2>
+    <div class="hints">
+      <p class="hints-q">חברה מפתחת אפליקציית נסיעות עם 300 מפתחים בכמה מדינות. הדרישות מתגבשות ומשתנות תוך כדי, כשל גורם לאי-נוחות בלבד, ואין דרישות רגולציה. לאן כל אחד משלושה פרמטרים מושך (דרישות, קריטיות, רגולציה), ומה הפרק אומר על הפרמטר של גודל הצוות?</p>
+      <div class="hint">עברו על שלושת הפרמטרים אחד אחד, ובדקו בטבלה לאן כל אחד מושך במצב הזה.</div>
+      <div class="hint">מה המסמך אומר על גודל ופיזור: האם הוא קובע כיוון?</div>
+      <div class="hint">איך, לפי הפרק, ארגוני ענק מתמודדים עם הקושי הזה?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>דרישות:</strong> הן מתגבשות ומשתנות תוך כדי, ולכן הפרמטר מושך לזריזות.</div>
+          <div class="reveal-step"><strong>קריטיות:</strong> כשל גורם לאי-נוחות, ולכן גם הפרמטר הזה מושך לזריזות.</div>
+          <div class="reveal-step"><strong>רגולציה:</strong> אין דרישות חיצוניות לתיעוד ולעקיבות, ולכן גם הוא מושך לזריזות.</div>
+          <div class="reveal-step"><strong>גודל ופיזור:</strong> המסמך לא קובע כיוון לפרמטר הזה. הוא אומר רק שתיאום צוותים מרובים קשה בגישה הזריזה. ארגוני ענק עונים על כך במסגרות סנכרון בין צוותים כמו <span dir="ltr">SAFe</span> ו-<span dir="ltr">LeSS</span>.</div>
+          <div class="reveal-step"><strong>המסקנה:</strong> שלושה פרמטרים מושכים לזריזות. הכיוון הסביר הוא זריז, עם תיאום בין הצוותים בגלל הגודל. כמו תמיד, זה איזון ולא תשובה טהורה.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">process-models.pdf</span>, עמ׳ 2–3, 7, 10. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>הפרמטר שעוסק בחלק הדרישות שצפוי להשתנות בכל חודש</td><td class="hide">יציבות ובהירות הדרישות</td></tr>
+        <tr><td>הפרמטר שעוסק בנזק של כשל</td><td class="hide">קריטיות המערכת</td></tr>
+        <tr><td>דוגמאות לדרישות חיצוניות לתיעוד ועקיבות</td><td class="hide"><span dir="ltr">FDA</span> או תקני תעופה</td></tr>
+        <tr><td>הקומה העליונה ב-<span dir="ltr">Water-Scrum-Fall</span></td><td class="hide">תכנון אסטרטגי, תקציב ואפיון ארכיטקטוני ראשוני, מונחה תוכנית</td></tr>
+        <tr><td>הקומה האמצעית</td><td class="hide">פיתוח שוטף בספרינטים קצרים, זריז</td></tr>
+        <tr><td>הקומה התחתונה</td><td class="hide">אינטגרציה, בדיקות רגולטוריות ואישורי שחרור, מונחה תוכנית</td></tr>
+        <tr><td>מסגרות הסנכרון של ארגוני ענק</td><td class="hide"><span dir="ltr">SAFe</span>, <span dir="ltr">LeSS</span> ומודל <span dir="ltr">Squads/Tribes</span></td></tr>
+        <tr><td>מה מביע מודל האיזון של <span dir="ltr">Boehm &amp; Turner</span></td><td class="hide">איזון בין זריזות למשמעת, לא בחירה בין טוב לרע</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">process-models.pdf</span>, עמ׳ 7, 10</p>
   </section>
 
 </main>

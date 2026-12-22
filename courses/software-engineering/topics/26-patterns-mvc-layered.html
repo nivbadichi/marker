@@ -154,6 +154,16 @@
 
   <section class="lesson-block">
     <h2>7. ארכיטקטורת שכבות</h2>
+    <aside class="think">
+      <p class="think-q">לפני שקוראים: מערכת בנויה בשכבות, ומשנים את הממשק של שכבה אחת באמצע. אילו שכבות צריכות להשתנות בגלל זה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>רק השכבה הסמוכה. זה אחד היתרונות שההרצאה מונה לארכיטקטורת שכבות: כשהממשק של שכבה משתנה, רק השכבה הסמוכה מושפעת. התנאי הוא שכל שכבה מדברת רק עם השכבה שמתחתיה, ובבלוק הזה רואים גם מה קורה כשהתנאי הזה נשבר.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       <span class="term" data-term="layered-architecture">ארכיטקטורת שכבות</span> (<span dir="ltr">Layered architecture</span>) משמשת למדל את הממשקים בין תתי-מערכות.
       היא מארגנת את המערכת כקבוצה של שכבות (או "מכונות מופשטות", <span dir="ltr">abstract machines</span>), שכל אחת מהן מספקת סט של שירותים.
@@ -233,8 +243,48 @@
     <p class="source-tag">מקור: <span dir="ltr">sdlc.pdf</span>, עמ׳ 6; <span dir="ltr">syllabus.pdf</span>, עמ׳ 2</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>11. תרגול מודרך: שתי תצוגות על אותו מודל</h2>
+    <div class="hints">
+      <p class="hints-q">במערכת בנויה לפי <span dir="ltr">MVC</span> פתוחות שתי תצוגות של אותם נתונים. המשתמש משנה ערך בתצוגה הראשונה. לפי חמשת החיצים בתרשים, מי שולח מה ולמי, ומה סך כל החיצים עד ששתי התצוגות מעודכנות? אל תספרו את החץ "בחירת תצוגה".</p>
+      <div class="hint">התחילו מהתצוגה הראשונה: איזה חץ יוצא ממנה, ולאן הוא מגיע?</div>
+      <div class="hint">אחרי שהבקר מעדכן את המודל, מי מודיע על השינוי, ולכמה תצוגות?</div>
+      <div class="hint">כל תצוגה שקיבלה הודעה שואלת את המודל מה המצב החדש. ספרו לפי הסדר: אירוע, שינוי מצב, הודעות, שאילתות.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>1.</strong> התצוגה הראשונה שולחת לבקר <span dir="ltr">User events</span>. חץ אחד.</div>
+          <div class="reveal-step"><strong>2.</strong> הבקר ממפה את הפעולה לעדכון של המודל ושולח לו <span dir="ltr">State change</span>. חץ אחד.</div>
+          <div class="reveal-step"><strong>3.</strong> המודל מודיע לתצוגות על השינוי (<span dir="ltr">Change notification</span>). הוא לא יודע איך הנתונים מוצגים, ולכן ההודעה הולכת לשתי התצוגות. שני חיצים.</div>
+          <div class="reveal-step"><strong>4.</strong> כל תצוגה שואלת את המודל מה המצב החדש (<span dir="ltr">State query</span>). שני חיצים.</div>
+          <div class="reveal-step"><strong>סך הכול:</strong> 1 + 1 + 2 + 2 = 6 חיצים. כך שינוי שנעשה בייצוג אחד מופיע בכל הייצוגים.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 16–17. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>11. בדקו את עצמכם</h2>
+    <h2>12. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>שלושת הרכיבים של <span dir="ltr">MVC</span></td><td class="hide">מודל, תצוגה ובקר</td></tr>
+        <tr><td>מי מודיע לתצוגה שהמצב השתנה</td><td class="hide">המודל (<span dir="ltr">Change notification</span>)</td></tr>
+        <tr><td>שלושת הרכיבים של הלוח השחור</td><td class="hide">הלוח השחור, מקור ידע ורכיב שליטה</td></tr>
+        <tr><td>מתי משתמשים בלוח השחור</td><td class="hide">כשאין אסטרטגיית פתרון דטרמיניסטית ידועה</td></tr>
+        <tr><td>תחום שימוש אחד של הלוח השחור</td><td class="hide">זיהוי דיבור</td></tr>
+        <tr><td>מה קורה כשהממשק של שכבה משתנה</td><td class="hide">רק השכבה הסמוכה מושפעת</td></tr>
+        <tr><td>היתרון של שכבות לגבי החלפה</td><td class="hide">אפשר להחליף שכבה שלמה כל עוד הממשק נשמר</td></tr>
+        <tr><td>החסרונות של שכבות</td><td class="hide">קשה לשמור על הפרדה נקייה, והביצועים עלולים להיפגע</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 16–17, 19–21, 23–24</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>13. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מערכת לניהול מחסן מציגה את המלאי גם כטבלה, גם כגרף וגם כמפה של המדפים. עובד מעדכן כמות בטבלה. לפי <span dir="ltr">MVC</span>, מה קורה לגרף ולמפה?</p>

@@ -72,6 +72,16 @@
 
   <section class="lesson-block">
     <h2>5. ההבחנה החשובה: <span dir="ltr">CI</span>, <span dir="ltr">Continuous Delivery</span>, <span dir="ltr">Continuous Deployment</span></h2>
+    <aside class="think">
+      <p class="think-q">צוות שומר את התוכנה כל הזמן במצב שאפשר לפרוס, ובכל זאת התוכנה לא נפרסת לייצור אוטומטית. איך זה ייתכן, ומי מחליט מתי היא תיפרס?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>זו אספקה רציפה (<span dir="ltr">Continuous Delivery</span>): התוכנה בסביבת הכנה, אחרי שעברה את כל הבדיקות בצינור, וההחלטה מתי לפרוס לייצור נשארת אנושית, למשל לחיצת כפתור או אישור עסקי. כשאין שום התערבות אנושית וכל שינוי שעובר את השערים נפרס לבד, זו כבר פריסה רציפה (<span dir="ltr">Continuous Deployment</span>).</p>
+        </div>
+      </div>
+    </aside>
+
     <p>השקף קורא לזה <span dir="ltr">"Critical Engineering Distinction"</span>. שלושת המונחים נשמעים דומים, אבל כל אחד מהם הולך צעד אחד רחוק יותר:</p>
     <table>
       <thead><tr><th>השלב</th><th>מה קורה</th><th>איפה האדם</th></tr></thead>
@@ -254,6 +264,46 @@
         <li><button data-feedback="המסמך לא מציע לוותר על בדיקות. הוא מציע בדיקות שמתאימות לפלט הסתברותי.">שום דבר: אי אפשר לבדוק פלט הסתברותי</button></li>
       </ul>
     </div>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>11. תרגול מודרך: חישוב שיעור כישלון שינויים</h2>
+    <div class="hints">
+      <p class="hints-q">צוות פרס לייצור 60 פעמים בחודש, ו-12 מהפריסות גרמו לתקלה בשירות. זמן ההתאוששות הממוצע שלו אחרי תקלה הוא 3 שעות. מה שיעור כישלון השינויים, ומה זמן ההתאוששות, ביחס לרמה הגבוהה שהשקף מציג?</p>
+      <div class="hint">מבין ארבעת מדדי <span dir="ltr">DORA</span>, איזה מודד את אחוז הפריסות שגורמות לתקלה, ואיזה את הזמן עד שהשירות חוזר?</div>
+      <div class="hint">מחשבים את האחוז: כמה פריסות כושלות מתוך כמה פריסות סך הכול.</div>
+      <div class="hint">משווים את שני המספרים לרמה הגבוהה שבטבלה.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>המדדים:</strong> שיעור כישלון שינויים (<span dir="ltr">Change Failure Rate</span>) וזמן התאוששות (<span dir="ltr">Time to Restore</span>).</div>
+          <div class="reveal-step"><strong>החישוב:</strong> <span dir="ltr">12 / 60 = 0.2</span>, כלומר 20%.</div>
+          <div class="reveal-step"><strong>ההשוואה:</strong> הרמה הגבוהה של שיעור הכישלון היא 0% עד 15%, ולכן 20% מחוץ לה. הרמה הגבוהה של זמן ההתאוששות היא פחות משעה, ו-3 שעות רחוק ממנה.</div>
+          <div class="reveal-step"><strong>מה זה אומר:</strong> לפי השקף, ארגונים עתירי ביצועים משיגים גם מהירות וגם יציבות. צוות שפורס בתדירות גבוהה אבל מחוץ לטווחי היציבות עדיין לא שם.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">process-architecture.pdf</span>, עמ׳ 21. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>12. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>חמש האותיות של <span dir="ltr">CALMS</span></td><td class="hide">תרבות, אוטומציה, חשיבה רזה, מדידה, שיתוף</td></tr>
+        <tr><td>מה קורה באינטגרציה רציפה (<span dir="ltr">CI</span>)</td><td class="hide">ממזגים לענף הראשי לפחות פעם ביום, וכל <span dir="ltr">commit</span> מפעיל בנייה ובדיקות</td></tr>
+        <tr><td>מי מחליט מתי לפרוס באספקה רציפה</td><td class="hide">אדם: לחיצת כפתור או אישור עסקי</td></tr>
+        <tr><td>מה קורה בפריסה רציפה</td><td class="hide">כל שינוי שעובר את השערים האוטומטיים נפרס לייצור לבד</td></tr>
+        <tr><td>ארבעת מדדי <span dir="ltr">DORA</span></td><td class="hide">תדירות פריסה, זמן מחזור לשינוי, שיעור כישלון שינויים, זמן התאוששות</td></tr>
+        <tr><td>הרמה הגבוהה של שיעור כישלון שינויים</td><td class="hide">0% עד 15%</td></tr>
+        <tr><td>מה זה <span dir="ltr">IaC</span></td><td class="hide">תשתיות שמנוהלות בקבצי קוד, בניהול גרסאות ועם בדיקות וסקירות</td></tr>
+        <tr><td>לאן עובר צוואר הבקבוק כשיצירת הקוד זולה</td><td class="hide">לאפיון מדויק ולאימות</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">process-architecture.pdf</span>, עמ׳ 19–22; <span dir="ltr">process-models.pdf</span>, עמ׳ 8–10</p>
   </section>
 
 </main>

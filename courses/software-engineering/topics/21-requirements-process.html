@@ -138,6 +138,16 @@
 
   <section class="lesson-block">
     <h2>7. ניהול דרישות ושינויים בהן</h2>
+    <aside class="think">
+      <p class="think-q">באמצע הפיתוח הלקוח מבקש לשנות דרישה אחת. מה צריך להיות כבר בידי הצוות כדי שהוא יידע מה עוד ישתנה בעקבות השינוי?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>קישורים שנשמרו בין דרישות שתלויות זו בזו. לפי ההרצאה, הם מאפשרים להעריך את ההשפעה של שינוי. ובנוסף צריך לעקוב אחרי כל דרישה בנפרד ויש תהליך מסודר להגשת הצעות לשינוי.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       <span class="term" data-term="requirements-management">ניהול דרישות</span> (<span dir="ltr">Requirements management</span>)
       הוא, לפי ההרצאה, התהליך של ניהול דרישות שמשתנות, גם בזמן הנדסת הדרישות וגם בזמן פיתוח המערכת.
@@ -176,8 +186,46 @@
     <p class="source-tag">מקור: <span dir="ltr">lecture-03-requirements.pdf</span>, עמ׳ 23–32; <span dir="ltr">srs-template-2027.docx</span>; <span dir="ltr">syllabus.pdf</span>, עמ׳ 2–3</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>9. תרגול מודרך: מריצים את בדיקות האימות על שלוש דרישות</h2>
+    <div class="hints">
+      <p class="hints-q">במסמך של מערכת להזמנת חדרי לימוד כתובות שלוש דרישות: (א) "המערכת תהיה נעימה לשימוש". (ב) "הזמנה שלא אושרה תבוטל אוטומטית אחרי שעה". (ג) "הזמנה שלא אושרה תישאר בתוקף עד סוף היום". לאיזו בדיקה של ההרצאה נכשלת (א), ולאיזו נכשלות (ב) ו-(ג) יחד?</p>
+      <div class="hint">העבירו את הדרישות על חמש השאלות של בדיקות האימות, אחת אחת.</div>
+      <div class="hint">בדרישה (א): האם אפשר לבדוק אם היא מתקיימת? מה חסר בה?</div>
+      <div class="hint">בדרישות (ב) ו-(ג) קראו אותן יחד, על הזמנה אחת שלא אושרה: האם שתיהן יכולות להתקיים?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א):</strong> נכשלת בבדיקת <strong>אפשרות לבדוק</strong> (<span dir="ltr">Verifiability</span>). "נעימה" היא מילה בלי מדד, ואין דרך לבדוק אם הדרישה מתקיימת.</div>
+          <div class="reveal-step"><strong>(ב) ו-(ג):</strong> נכשלות בבדיקת <strong>עקביות</strong> (<span dir="ltr">Consistency</span>). הזמנה שלא אושרה אמורה להתבטל אחרי שעה לפי (ב), ולהישאר בתוקף עד סוף היום לפי (ג). שתי הדרישות סותרות זו את זו.</div>
+          <div class="reveal-step"><strong>המסקנה:</strong> בדיקות האימות הן שאלות על המסמך. אותה דרישה יכולה להיכשל בבדיקה אחת ולעבור בשאר, וסתירה נראית רק כשקוראים שתי דרישות יחד.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03-requirements.pdf</span>, עמ׳ 28–29. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>9. בדקו את עצמכם</h2>
+    <h2>10. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה זה אפיון דרישות (<span dir="ltr">Requirements specification</span>)</td><td class="hide">כתיבת דרישות המשתמש ודרישות המערכת לתוך מסמך דרישות</td></tr>
+        <tr><td>כמה דרישות מבטא כל משפט בשפה טבעית</td><td class="hide">דרישה אחת</td></tr>
+        <tr><td>למה לקוחות מהססים לקבל אפיון מתמטי כחוזה</td><td class="hide">הם לא מבינים אותו ולא יכולים לבדוק שהוא מייצג את מה שהם רוצים</td></tr>
+        <tr><td>מה מזהה מקרה שימוש (<span dir="ltr">Use case</span>)</td><td class="hide">את השחקנים באינטראקציה ואת האינטראקציה עצמה</td></tr>
+        <tr><td>מה מוסיף פירוט למקרי שימוש</td><td class="hide">דיאגרמות רצף (<span dir="ltr">Sequence diagrams</span>)</td></tr>
+        <tr><td>חמש בדיקות האימות</td><td class="hide">תקפות, עקביות, שלמות, ריאליות, אפשרות לבדוק</td></tr>
+        <tr><td>עלות תיקון טעות בדרישות אחרי המסירה</td><td class="hide">עד פי 100 מתיקון טעות במימוש</td></tr>
+        <tr><td>מי שמשלם על המערכת ומי שמשתמש בה</td><td class="hide">לרוב לא אותם אנשים</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03-requirements.pdf</span>, עמ׳ 23–31</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">צוות שבונה מערכת בקרה לרמזורי רכבת, יחד עם שני צוותים נוספים, מציע לוותר על מסמך דרישות ולעבוד רק עם סיפורי משתמש, "כמו שעושים בחנות אינטרנטית". מה ההרצאה אומרת על ההצעה?</p>

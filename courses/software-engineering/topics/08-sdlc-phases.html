@@ -112,6 +112,16 @@
 
   <section class="lesson-block">
     <h2>6. שלבים 3 ו-4: מימוש, ואז אימות ותיקוף</h2>
+    <aside class="think">
+      <p class="think-q">צוות בדק שהמערכת עושה בדיוק מה שכתוב במפרט. האם זה מספיק כדי לדעת שהמערכת טובה? אם לא, מה עוד אפשר לבדוק?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>זה לא מספיק. בדיקה מול המפרט היא אימות (<span dir="ltr">Verification</span>): האם המערכת נבנתה נכון. אבל צריך גם תיקוף (<span dir="ltr">Validation</span>): האם נבנתה המערכת הנכונה, כלומר האם היא פותרת את הבעיה האמיתית של המשתמש. מערכת יכולה לעבור את כל בדיקות האימות ועדיין להיכשל בתיקוף, אם המפרט לא תפס את הצורך האמיתי.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       <strong>שלב 3</strong> מתרגם את ה-LLD לקוד מקור. לפי המסמך, השלב כולל הקפדה על תקני קידוד ותבניות עיצוב, ניתוח סטטי של הקוד,
       בדיקות יחידה אוטומטיות שהמפתחים כותבים, וניהול תצורות (ניהול גרסאות ואסטרטגיות פיצול).
@@ -343,6 +353,46 @@
         <li><button data-feedback="מסמך ה-Validation עוסק בתכנון הבדיקות ובתוצאות שלהן, לא בחלוקת המערכת.">למסמך ה-<span dir="ltr">Validation</span></button></li>
       </ul>
     </div>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>13. תרגול מודרך: ארבעה סוגי פעולות בשלב 6</h2>
+    <div class="hints">
+      <p class="hints-q">צוות מתחזק מערכת ספרייה ועושה ארבע פעולות: (א) מתקן באג שהספרנים גילו בסביבת הייצור, (ב) מתאים את המערכת אחרי שהוחלפה חומרת השרתים, (ג) משכתב קוד של מודול ההשאלות כדי לטפל בחוב טכנולוגי, (ד) מעביר נתונים בצורה מבוקרת למערכת חדשה ומפסיק את השירותים של הישנה. לאיזה מארבעת סוגי הפעילות של שלב 6 שייכת כל פעולה?</p>
+      <div class="hint">קראו את הטבלה של שלב 6 ושאלו לגבי כל פעולה: מה משתנה, באג, הסביבה, הקוד עצמו או עצם קיומה של המערכת?</div>
+      <div class="hint">איזה סוג מגיב לשינוי שקרה מחוץ לתוכנה, בסביבת ההרצה?</div>
+      <div class="hint">איזה סוג שייך לסוף חיי המערכת, ואיזה מהארבעה מטפל בחוב טכנולוגי?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>פעולה א, תחזוקה מתקנת:</strong> מתקנים באגים ופגמים שהתגלו בסביבת הייצור.</div>
+          <div class="reveal-step"><strong>פעולה ב, תחזוקה מסתגלת:</strong> מתאימים את התוכנה לשינוי בסביבת ההרצה. בפרק חומרה מופיעה כאחת הדוגמאות לשינוי כזה.</div>
+          <div class="reveal-step"><strong>פעולה ג, תחזוקה משכללת:</strong> שכתוב קוד (<span dir="ltr">Refactoring</span>) כדי לטפל בחוב טכנולוגי (<span dir="ltr">Technical Debt</span>).</div>
+          <div class="reveal-step"><strong>פעולה ד, הוצאה משימוש:</strong> מעבירים נתונים בצורה מבוקרת, מפסיקים שירותים ומשחררים משאבים בלי לפגוע במערכות שתלויות במערכת.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">sdlc.pdf</span>, עמ׳ 9. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>14. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>במה עוסק שלב 0</td><td class="hide">חקירת מרחב הבעיה (<span dir="ltr">Problem Space</span>)</td></tr>
+        <tr><td>השאלה של אימות (<span dir="ltr">Verification</span>)</td><td class="hide"><span dir="ltr">"Did we build the system right?"</span></td></tr>
+        <tr><td>השאלה של תיקוף (<span dir="ltr">Validation</span>)</td><td class="hide"><span dir="ltr">"Did we build the right system?"</span></td></tr>
+        <tr><td>במה עוסק <span dir="ltr">HLD</span></td><td class="hide">חלוקת המערכת לרכיבים ואיך הם מתקשרים</td></tr>
+        <tr><td>במה עוסק <span dir="ltr">LLD</span></td><td class="hide">הבנייה הפנימית של כל רכיב, עד רמת הקוד</td></tr>
+        <tr><td>מה מניע את החלטות הארכיטקטורה</td><td class="hide">דרישות לא פונקציונליות</td></tr>
+        <tr><td>שלושת הצעדים בצינור של שלב 1</td><td class="hide">בעלי עניין, דרישות פונקציונליות לפי נקודות מבט, מאפייני איכות</td></tr>
+        <tr><td>ארבעת סוגי הפעילות בשלב 6</td><td class="hide">מתקנת, מסתגלת, משכללת, הוצאה משימוש</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">sdlc.pdf</span>, עמ׳ 2–9</p>
   </section>
 
 </main>

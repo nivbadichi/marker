@@ -31,6 +31,16 @@
 
   <section class="lesson-block">
     <h2>2. מה זו תוכנה: גנרית או בהזמנה</h2>
+    <aside class="think">
+      <p class="think-q">חברת הובלות מזמינה מחברה חיצונית מערכת שנכתבת לפי מסמך אפיון שהיא עצמה כתבה. זו תוכנה גנרית או בהזמנה? ומה כלול בהגדרה של &quot;תוכנה&quot; מעבר לתוכניות עצמן?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>זו תוכנה בהזמנה (<span dir="ltr">Bespoke</span>): היא מפותחת עבור לקוח יחיד לפי האפיון שלו. ובהגדרה של תוכנה נכללים גם התיעוד שנלווה לתוכניות, ולא רק הקוד.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       לפי ההרצאה, <span class="term" data-term="software">תוכנה</span> היא תוכניות מחשב <em>והתיעוד שנלווה אליהן</em>
       (<span dir="ltr">Computer programs and associated documentation</span>). התיעוד הוא חלק מההגדרה, לא תוספת.
@@ -164,8 +174,46 @@
     <p class="source-tag">מקור: <span dir="ltr">lecture-01-introduction.pdf</span>, עמ׳ 9–10</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: איזו מערכת זו</h2>
+    <div class="hints">
+      <p class="hints-q">שני מפתחים בונים מערכת להזמנת חדרי לימוד לאלפי סטודנטים, והיא תהיה מוצר שמשתמשים בו באמת. אחד מהם אומר: &quot;נעבוד כמו שעבדתי לבד על הכלי האישי שלי, זה הצליח&quot;. לפי הטבלה בשקף, איזה סוג מערכת זה, ומה השקף אומר על ההצעה?</p>
+      <div class="hint">עוברים על שלוש השורות בטבלה: מפתחים, משתמשים, שימוש. לכל שורה, באיזו עמודה (&quot;קלה&quot; או &quot;קשה&quot;) התיאור מתאים?</div>
+      <div class="hint">מה כתוב בשקף על ניסיון שנצבר במערכות מהסוג שהמפתח הכיר?</div>
+      <div class="hint">באנלוגיה של בניית גשר: האם עוברים עכשיו מנחל לנהר, או להפך?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>הטבלה:</strong> כמה מפתחים (שניים), הרבה משתמשים (אלפים), ומוצר שמשתמשים בו באמת. כל שלוש השורות מתאימות לעמודה של מערכת &quot;קשה&quot; (<span dir="ltr">hard</span>).</div>
+          <div class="reveal-step"><strong>ההצעה:</strong> לפי השקף, הניסיון עם מערכות &quot;קלות&quot; מטעה, וטכניקות של אדם אחד לא גדלות (<span dir="ltr">One person techniques do not scale up</span>).</div>
+          <div class="reveal-step"><strong>בגשר:</strong> המעבר הוא מגשר מעל נחל, עבודה של אדם אחד, לגשר מעל נהר גדול. ההצלחה בכלי האישי לא מוכיחה שהדרך תעבוד כאן, וצריך גישה שיטתית ומאורגנת.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01-introduction.pdf</span>, עמ׳ 9. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>ההגדרה של תוכנה</td><td class="hide">תוכניות מחשב והתיעוד שנלווה אליהן</td></tr>
+        <tr><td>תוכנה גנרית</td><td class="hide">נמכרת למגוון של לקוחות שונים</td></tr>
+        <tr><td>תוכנה בהזמנה</td><td class="hide">ללקוח יחיד, לפי האפיון שלו</td></tr>
+        <tr><td>שלושת הרכיבים שהנדסת תוכנה דורשת</td><td class="hide">זיהוי בעיה, מחשב, וסביבת משתמש</td></tr>
+        <tr><td>השנה שבה נטבע המונח הנדסת תוכנה</td><td class="hide"><span dir="ltr">1968</span></td></tr>
+        <tr><td>מה קרה לעלויות בזמן משבר התוכנה</td><td class="hide">עלויות החומרה ירדו, ועלויות התוכנה עלו</td></tr>
+        <tr><td>מה מבדיל מערכת &quot;קשה&quot; מ&quot;קלה&quot;</td><td class="hide">כמה מפתחים, כמה משתמשים, ומוצרים (לא שימוש ניסיוני בלבד)</td></tr>
+        <tr><td>למה הניסיון עם מערכות &quot;קלות&quot; מטעה</td><td class="hide">טכניקות של אדם אחד לא גדלות</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01-introduction.pdf</span>, עמ׳ 3–9</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">חברה מוכרת תוכנת הנהלת חשבונות לאלפי עסקים קטנים. בנוסף, היא בונה לבנק אחד מערכת לפי מסמך אפיון שהבנק כתב. איך מסווגים את שני המוצרים?</p>

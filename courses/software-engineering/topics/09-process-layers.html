@@ -27,6 +27,16 @@
 
   <section class="lesson-block">
     <h2>2. שלוש השכבות</h2>
+    <aside class="think">
+      <p class="think-q">ארגון עובד בספרינטים של שבועיים עם לוח משימות, ובנוסף המפתחים אחראים גם להפעלת השירות בייצור. האם הארגון בחר בשתי תשובות סותרות לאותה שאלה? ולמה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לא. כל אחד מהדברים עונה על שאלה אחרת. הספרינטים והלוח הם רמת הביצוע, מסגרת העבודה של הצוות (שכבה 2). האחריות המשותפת להפעלה בייצור היא פרדיגמה של תרבות ותפעול (שכבה 3). השכבות לא מתחרות זו בזו, ולפי השקף ארגון יכול לשלב מחזור חיים של מודל ה-<span dir="ltr">V</span> עם צוותי <span dir="ltr">Scrum</span> ועם צינורות <span dir="ltr">DevOps</span>.</p>
+        </div>
+      </div>
+    </aside>
+
     <table>
       <thead><tr><th>שכבה</th><th>מה היא קובעת</th><th>דוגמאות בשקף</th></tr></thead>
       <tbody>
@@ -300,6 +310,46 @@
         <li><button data-correct="true" data-feedback="נכון. לפי המסמך, אבני הדרך המחייבות מבטיחות שלמרות האיטרטיביות, הארכיטקטורה מתייצבת בזמן.">להבטיח שלמרות האיטרציות, הארכיטקטורה מתייצבת בזמן</button></li>
       </ul>
     </div>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>12. תרגול מודרך: עקומת העלות של Boehm על מספרים חדשים</h2>
+    <div class="hints">
+      <p class="hints-q">פגם בדרישות היה עולה 40 שעות עבודה לתקן אילו התגלה בשלב הדרישות. כמה שעות יעלה התיקון בכל אחד מארבעת השלבים של הטבלה, לפי היחסים בשקף? וכמה שעות נוספות משלמים אם הפגם מתגלה בייצור ולא בדרישות?</p>
+      <div class="hint">הטבלה נותנת עלות יחסית, ושלב הדרישות הוא נקודת הבסיס. כתבו את ארבע השורות עם המכפילים שלהן.</div>
+      <div class="hint">העלות בכל שלב היא העלות בשלב הדרישות כפול המכפיל של אותו שלב.</div>
+      <div class="hint">את ההפרש מחשבים בין העלות בייצור לעלות בדרישות.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>היחסים בשקף:</strong> דרישות <span dir="ltr">1×</span>, תכן מפורט <span dir="ltr">5×</span>, קוד ואינטגרציה <span dir="ltr">15×</span>, סביבת הייצור <span dir="ltr">100×</span>.</div>
+          <div class="reveal-step"><strong>העלות בכל שלב:</strong> <span dir="ltr">40 × 1 = 40</span> שעות בדרישות, <span dir="ltr">40 × 5 = 200</span> בתכן מפורט, <span dir="ltr">40 × 15 = 600</span> בקוד ואינטגרציה, <span dir="ltr">40 × 100 = 4000</span> בייצור.</div>
+          <div class="reveal-step"><strong>ההפרש:</strong> <span dir="ltr">4000 − 40 = 3960</span> שעות נוספות אם הפגם מתגלה בייצור.</div>
+          <div class="reveal-step"><strong>מה זה מלמד:</strong> לפי השקף, בגלל זה תחומים מפוקחים דורשים בדיקה קפדנית של הדרישות מראש, וצוותי ענן מודרניים משתמשים ב-<span dir="ltr">CI/CD</span> כדי לגלות פגמים מוקדם.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">process-architecture.pdf</span>, עמ׳ 10. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>13. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>שלוש השכבות</td><td class="hide">מחזור חיים, מסגרת ומתודולוגיה, פרדיגמה הנדסית</td></tr>
+        <tr><td>באיזו שכבה נמצא <span dir="ltr">Scrum</span></td><td class="hide">שכבה 2, מסגרת העבודה</td></tr>
+        <tr><td>באיזו שכבה נמצא <span dir="ltr">DevOps</span></td><td class="hide">שכבה 3, תרבות ותפעול</td></tr>
+        <tr><td>מה נבדק בבדיקות קבלה במודל ה-<span dir="ltr">V</span></td><td class="hide">מפרט הדרישות (<span dir="ltr">SRS</span>), כתיקוף</td></tr>
+        <tr><td>מול מה נבדקות בדיקות מערכת במודל ה-<span dir="ltr">V</span></td><td class="hide">הארכיטקטורה ובקרת הממשקים (<span dir="ltr">ICD</span>)</td></tr>
+        <tr><td>עלות התיקון בדרישות, בתכן, בקוד ובייצור</td><td class="hide"><span dir="ltr">1×, 5×, 15×, 100×</span></td></tr>
+        <tr><td>דוגמה לטעות קטגוריה</td><td class="hide">להתייחס ל-<span dir="ltr">DevOps</span> כאילו הוא מחליף את הנדסת הדרישות</td></tr>
+        <tr><td>מה <span dir="ltr">Royce</span> הציע מיד אחרי התרשים הסדרתי</td><td class="hide">לולאות משוב בין שלבים סמוכים ואב טיפוס מקדים</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">process-architecture.pdf</span>, עמ׳ 3–5, 9–10</p>
   </section>
 
 </main>

@@ -30,6 +30,16 @@
 
   <section class="lesson-block">
     <h2>2. טבלת הגזירה</h2>
+    <aside class="think">
+      <p class="think-q">בטבלה שתראו עכשיו מופיעות המילים <span dir="ltr">SHALL NOT</span> ו-<span dir="ltr">SHALL NEVER</span>. האם משפט כזה, שאוסר על המערכת לעשות משהו, יכול להיות דרישה פונקציונלית? ומה ההרצאה אומרת על זה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>כן. לפי ההרצאה, דרישה פונקציונלית מתארת שירותים, תגובות לקלטים והתנהגות במצבים מסוימים, והיא <strong>יכולה לקבוע גם מה המערכת לא צריכה לעשות</strong>. בדוגמה זה מופיע בקבוצות REQ-COD (לא להוציא קוד פתרון) ו-REQ-GRD (לא לייצא ציונים בלי חתימה).</p>
+        </div>
+      </div>
+    </aside>
+
     <p>השקף "מהמחלקות לדרישות" מציג ארבע קבוצות של דרישות. לכל קבוצה יש מקור, ומה שהדרישות בה קובעות:</p>
     <table>
       <thead><tr><th>המקור</th><th>קבוצת הדרישות</th><th>מה הדרישות קובעות</th></tr></thead>
@@ -122,8 +132,47 @@
     <p class="source-tag">מקור: <span dir="ltr">example-user-classes.pdf</span>, עמ׳ 18–20; <span dir="ltr">srs-template-2027.docx</span>; <span dir="ltr">syllabus.pdf</span>, עמ׳ 2–3; <span dir="ltr">sdlc.pdf</span>, עמ׳ 4</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>6. תרגול מודרך: עקיבות כשמחלקה יוצאת מהפרויקט</h2>
+    <div class="hints">
+      <p class="hints-q">הצוות מחליט שהסטודנט (UC-01) לא יהיה מחלקת משתמשים של הגרסה הראשונה. לפי טבלת הגזירה, אילו קבוצות דרישות צריך לבדוק מחדש, איזו קבוצה נשארת עם מקור אחר, ואילו קבוצות לא נוגעות בשינוי?</p>
+      <div class="hint">קראו את עמודת המקור בטבלה, ומצאו את השורות שבהן UC-01 מופיע.</div>
+      <div class="hint">בשורה אחת מופיעים כמה מקורות. מי עוד שם?</div>
+      <div class="hint">בשורות שאין בהן UC-01, האם יש קשר לשינוי?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>הקבוצות שנוגעות:</strong> REQ-COD, כי המקור היחיד שלה הוא UC-01, ו-REQ-GRD, כי UC-01 הוא אחד ממקורותיה.</div>
+          <div class="reveal-step"><strong>מי נשארת עם מקור:</strong> REQ-GRD, כי UC-03 (המתרגל) הוא גם מקור שלה. אבל גם היא צריכה בדיקה, כי אחד ממקורותיה השתנה.</div>
+          <div class="reveal-step"><strong>הקבוצות שלא נוגעות:</strong> REQ-TEN, שנגזרת מ-UC-02, ו-REQ-SEC / REQ-PRF, שנגזרות מ-UC-04 ומהתוקפים AA-01..02. אין בהן קשר ל-UC-01.</div>
+          <div class="reveal-step"><strong>למה זה עובד:</strong> כי לכל קבוצה יש מקור מזוהה. זו העקיבות, והיא הרעיון שההרצאה נותנת לקישורים בין דרישות כדי להעריך את ההשפעה של שינוי.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">example-user-classes.pdf</span>, עמ׳ 19–20; <span dir="ltr">lecture-03-requirements.pdf</span>, עמ׳ 30. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>6. בדקו את עצמכם</h2>
+    <h2>7. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה זו דרישת <span dir="ltr">SHALL</span></td><td class="hide">משפט שקובע מה המערכת חייבת לעשות או לא לעשות, באופן שאפשר לבדוק</td></tr>
+        <tr><td>המחלקה ש-<span dir="ltr">REQ-TEN</span> נגזרת ממנה</td><td class="hide"><span dir="ltr">UC-02</span>, המרצה</td></tr>
+        <tr><td>המחלקה ש-<span dir="ltr">REQ-COD</span> נגזרת ממנה</td><td class="hide"><span dir="ltr">UC-01</span>, הסטודנט</td></tr>
+        <tr><td>המחלקות ש-<span dir="ltr">REQ-GRD</span> נגזרת מהן</td><td class="hide"><span dir="ltr">UC-01</span> ו-<span dir="ltr">UC-03</span></td></tr>
+        <tr><td>המקורות של <span dir="ltr">REQ-SEC / REQ-PRF</span></td><td class="hide"><span dir="ltr">UC-04</span> והתוקפים <span dir="ltr">AA-01..02</span></td></tr>
+        <tr><td>איך מנסחים מה שאסור</td><td class="hide"><span dir="ltr">SHALL NOT</span> או <span dir="ltr">SHALL NEVER</span></td></tr>
+        <tr><td>כמה שכבות יש בתוכנית מקצה לקצה</td><td class="hide">ארבע</td></tr>
+        <tr><td>מה אומרת "הבטחת עקיבות"</td><td class="hide">כל קבוצת דרישות ממופה חזרה לבעלי העניין ולמחלקות המשתמשים</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">example-user-classes.pdf</span>, עמ׳ 18–20</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">בדרישות <span dir="ltr">REQ-COD</span> כתוב שהבוט <span dir="ltr">SHALL NOT</span> להוציא קוד פתרון. סטודנט טוען שזו לא דרישה פונקציונלית, כי היא לא מתארת שירות. מה עונה לו ההרצאה?</p>

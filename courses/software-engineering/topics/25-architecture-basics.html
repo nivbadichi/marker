@@ -129,6 +129,16 @@
 
   <section class="lesson-block">
     <h2>7. ארכיטקטורה ותכונות המערכת</h2>
+    <aside class="think">
+      <p class="think-q">לפני הטבלה: מערכת חייבת להמשיך לעבוד גם כשאחד הרכיבים שלה נכשל. מה הייתם מוסיפים למבנה שלה כדי שזה יקרה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>רכיבים כפולים ומנגנונים לסבילות לתקלות (<span dir="ltr">fault tolerance</span>). זו ההנחיה של ההרצאה לתכונה "זמינות". התכונה נקבעת כבר במבנה, ולכן ההחלטה היא ארכיטקטונית ולא פרט של קוד.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>השקף "<span dir="ltr">Architecture and system characteristics</span>" נותן לכל תכונה הנחיה ארכיטקטונית:</p>
     <table>
       <thead><tr><th>תכונה</th><th>ההנחיה בשקף</th></tr></thead>
@@ -188,8 +198,48 @@
     <p class="source-tag">מקור: <span dir="ltr">syllabus.pdf</span>, עמ׳ 2–3; <span dir="ltr">sdlc.pdf</span>, עמ׳ 5–6; <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 10</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>10. תרגול מודרך: מדרישות להנחיות</h2>
+    <div class="hints">
+      <p class="hints-q">צוות מתכנן מערכת לניהול רשומות, ויש לה ארבע דרישות: (א) המידע הרגיש ביותר חייב להיות מוגן במיוחד. (ב) נפילה של רכיב אחד לא אמורה לעצור את המערכת. (ג) מחליפים רכיבים לעיתים קרובות. (ד) הפעולות הקריטיות חייבות לרוץ מהר. לכל דרישה: לאיזו תכונה היא שייכת, ומה ההנחיה הארכיטקטונית? ואילו שתי דרישות מושכות לכיוונים הפוכים?</p>
+      <div class="hint">קודם נסחו לכל דרישה את שם התכונה מהטבלה בבלוק 7: ביצועים, אבטחה, בטיחות, זמינות או תחזוקתיות.</div>
+      <div class="hint">עכשיו קראו בטבלה את ההנחיה של כל תכונה שמצאתם, ורשמו אותה ליד הדרישה.</div>
+      <div class="hint">בדקו אילו שתי הנחיות מדברות על <b>גודל</b> הרכיבים, ומה כל אחת אומרת עליו.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א) אבטחה:</strong> ארכיטקטורת שכבות, עם הנכסים הקריטיים בשכבות הפנימיות.</div>
+          <div class="reveal-step"><strong>(ב) זמינות:</strong> רכיבים כפולים ומנגנונים לסבילות לתקלות.</div>
+          <div class="reveal-step"><strong>(ג) תחזוקתיות:</strong> רכיבים קטנים שאפשר להחליף (<span dir="ltr">fine-grain</span>).</div>
+          <div class="reveal-step"><strong>(ד) ביצועים:</strong> לרכז את הפעולות הקריטיות במקום אחד ולצמצם תקשורת, ולהשתמש ברכיבים גדולים.</div>
+          <div class="reveal-step"><strong>ההתנגשות:</strong> (ג) ו-(ד). תחזוקתיות מבקשת רכיבים קטנים, וביצועים מבקשים רכיבים גדולים. מערכת שצריכה את שתיהן חייבת להחליט מה חשוב יותר.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 12. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>10. בדקו את עצמכם</h2>
+    <h2>11. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>שלושת מרכיבי ה"שלד" של ארכיטקטורה</td><td class="hide">רכיבים, קשרים ותכונות</td></tr>
+        <tr><td>ארבע הסיבות לחשיבות הארכיטקטורה</td><td class="hide">תכונות איכות, ניהול סיכונים, תקשורת והכנה לעתיד</td></tr>
+        <tr><td>ארכיטקטורה בקטן מול בגדול</td><td class="hide">בקטן: תוכנית בודדת. בגדול: מערכות ארגוניות מורכבות ומבוזרות</td></tr>
+        <tr><td>הדרך הנפוצה ביותר לתעד ארכיטקטורה</td><td class="hide">דיאגרמת בלוקים פשוטה ולא פורמלית</td></tr>
+        <tr><td>ההנחיה לאבטחה</td><td class="hide">ארכיטקטורת שכבות, עם הנכסים הקריטיים בשכבות הפנימיות</td></tr>
+        <tr><td>ההנחיה לזמינות</td><td class="hide">רכיבים כפולים ומנגנונים לסבילות לתקלות</td></tr>
+        <tr><td>ההנחיה לתחזוקתיות</td><td class="hide">רכיבים קטנים שאפשר להחליף</td></tr>
+        <tr><td>על מה מחליטים בתיכון, ועל מה בארכיטקטורה</td><td class="hide">תיכון: אלגוריתמים, מבני נתונים ופרטים ברמה נמוכה. ארכיטקטורה: הצורה הכוללת של המערכת</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 2–8, 12–13</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>12. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">צוות מציג "ארכיטקטורה" שהיא רשימה של שישה רכיבים: אתר, שרת, בסיס נתונים, שירות דוא״ל, מודול דוחות ומודול הרשאות. לפי ההגדרה בהרצאה, מה חסר?</p>

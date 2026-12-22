@@ -143,6 +143,16 @@
 
   <section class="lesson-block">
     <h2>5. Ariane 5: מספר גדול מדי במשתנה קטן מדי</h2>
+    <aside class="think">
+      <p class="think-q">משתנה שלם של 16 סיביות יכול לייצג 65,535 ערכים אפשריים. בתחילת הטיסה התאוצה נמוכה והערך שממירים קטן. מתי אתם מצפים שההמרה תיכשל, ולמה בשניות הראשונות הכול נראה תקין?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>ההמרה תיכשל כשהמהירות תגדל והערך יעבור את 65 אלף. בהתחלה הערך קטן ומתאים למשתנה, ולכן ההמרה עובדת. זה אותו דפוס כמו בפטריוט: הבאג מחכה לתנאי שלא מופיע מוקדם.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       ב-4 ביוני 1996 שוגר טיל <span dir="ltr">Ariane 5</span> הראשון מגיאנה הצרפתית. אחרי 37 שניות הוא הסתובב 90 מעלות לכיוון הלא נכון.
       פחות משתי שניות אחר כך, בגובה 4 ק"מ, כוחות אווירודינמיים תלשו את המאיצים מהשלב הראשי. זה הפעיל את מנגנון ההשמדה העצמית, והטיל עלה בלהבות של מימן נוזלי.
@@ -192,8 +202,46 @@
     <p class="source-tag">מקור: <span dir="ltr">lecture-01-introduction.pdf</span>, עמ׳ 11–21</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: חמישה ימים של פעולה</h2>
+    <div class="hints">
+      <p class="hints-q">סוללת פטריוט פועלת ברצף חמישה ימים. כמה שגיאת זמן מצטברת, ובכמה היא גדולה מהשגיאה אחרי שעה אחת?</p>
+      <div class="hint">כמה שעות יש בחמישה ימים?</div>
+      <div class="hint">השקף נותן קצב שגיאה לכל שעת פעולה. איך מקבלים שגיאה כוללת מקצב ומספר שעות?</div>
+      <div class="hint">השגיאה אחרי שעה אחת היא הקצב עצמו. כמה פעמים הוא נכנס בשגיאה הכוללת?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>שעות:</strong> <span dir="ltr">5 × 24 = 120</span>.</div>
+          <div class="reveal-step"><strong>השגיאה:</strong> <span dir="ltr">0.003433 × 120 = 0.41196</span> שניות, בערך 0.41 שנייה.</div>
+          <div class="reveal-step"><strong>ההשוואה:</strong> אחרי שעה אחת השגיאה היא <span dir="ltr">0.003433</span> שניות, ולכן השגיאה אחרי חמישה ימים גדולה פי 120. זו הסיבה שבדיקה קצרה לא מגלה את הבאג.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01-introduction.pdf</span>, עמ׳ 16–18. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה ועדת החקירה של Therac-25 האשימה</td><td class="hide">ארכיטקטורת תוכנה שגויה ושיטות פיתוח גרועות</td></tr>
+        <tr><td>איך Therac-25 נבדק</td><td class="hide">רק במקרי הצלחה</td></tr>
+        <tr><td>Knight Capital: כמה הודעות דוא״ל הגיעו בסביבות 08:01</td><td class="hide"><span dir="ltr">97</span></td></tr>
+        <tr><td>Knight Capital: כמה שרתי ייצור, ובכמה לא הועלה העדכון</td><td class="hide">שמונה שרתים, ובאחד לא</td></tr>
+        <tr><td>Knight Capital: מה נגרם תוך 45 דקות</td><td class="hide">4 מיליון עסקאות, והפסד של 460 מיליון דולר</td></tr>
+        <tr><td>הפטריוט: קצב השגיאה</td><td class="hide"><span dir="ltr">0.003433</span> שניות לכל שעת פעולה</td></tr>
+        <tr><td>הפטריוט: איזה ערך אי אפשר לייצג בדיוק כשבר בינארי של 24 סיביות</td><td class="hide"><span dir="ltr">1/10</span></td></tr>
+        <tr><td>Ariane 5: מה קרה ל-<span dir="ltr">BH</span></td><td class="hide">ערך של 64 סיביות נדחס למשתנה שלם של 16 סיביות</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01-introduction.pdf</span>, עמ׳ 11–20</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">צוות בודק מכשיר חדש: מזין ערכים רגילים ומוודא שהתוצאה נכונה. כל הבדיקות עוברות. לפי מה שוועדת החקירה של Therac-25 מצאה, מה הבעיה בגישה?</p>

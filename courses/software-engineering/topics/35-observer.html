@@ -55,6 +55,16 @@
 
   <section class="lesson-block">
     <h2>3. דוגמה: תחנת מזג אוויר</h2>
+    <aside class="think">
+      <p class="think-q">לפני הקוד: אם <span dir="ltr">WeatherData</span> קוראת ישירות ל-<span dir="ltr">update</span> של כל אחת משלוש התצוגות, מה צריך לשנות כדי להוסיף תצוגה רביעית? ומה הבעיה בזה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>צריך לשנות את <span dir="ltr">WeatherData</span> עצמה ולהוסיף בה שורת עדכון. הבעיה היא שהקוד תלוי במימושים קונקרטיים. שלוש שורות העדכון הן האזור שמשתנה, ולכן כדאי לכמוס אותו.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>חיישני לחות, טמפרטורה ולחץ מחוברים לתחנה. האובייקט <span dir="ltr">WeatherData</span> מושך ממנה את הנתונים, ו-<span dir="ltr">measurementsChanged()</span> נקראת בכל שינוי. צריך לעדכן שלוש תצוגות (תנאים נוכחיים, סטטיסטיקה ותחזית פשוטה), והמערכת צריכה להיות ניתנת להרחבה.</p>
     <h3>ניסיון ראשון</h3>
 <pre><code>public void measurementsChanged() {
@@ -268,6 +278,46 @@ CanSupplier -> CanStorage           : add(cans)</code></pre>
         <li><button data-correct="true" data-feedback="נכון. 27 מעל המינימום, אין העברה ממחסן הירקות, ולכן אין סיבה לפנות לספק.">כלום: המטבח לא ירד מתחת למינימום, ולכן שום מחסן לא השתנה</button></li>
       </ul>
     </div>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>5. תרגול מודרך: מחסן הירקות</h2>
+    <div class="hints">
+      <p class="hints-q">במטבח של המסעדה יש 12 עגבניות, המינימום הוא 10 והסף העליון הוא 30. במחסן הירקות יש 120 עגבניות והמינימום 100, והספק משלים את המחסן עד 150. כמות הקופסאות במטבח מעל המינימום. הטבח צורך 5 עגבניות. כמה עגבניות עוברות מהמחסן למטבח, כמה נשארות במחסן, ומה קורה אחר כך?</p>
+      <div class="hint">אחרי הצריכה, כמה עגבניות נשארו במטבח, ומה זה אומר ביחס למינימום?</div>
+      <div class="hint">ב-<span dir="ltr">update</span>, <span dir="ltr">VegetablesStorage</span> מוסיפה עגבנייה אחת בכל סיבוב עד ש-<span dir="ltr">_vegAmount</span> מגיע ל-<span dir="ltr">VEG_MAX</span>. כמה עגבניות זה?</div>
+      <div class="hint">אחרי ההעברה, כמה נשארו במחסן, והאם זה מתחת למינימום שלו? מה עושה אז הצופה של המחסן?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>במטבח:</strong> <span dir="ltr">12 − 5 = 7</span>, מתחת למינימום 10. <span dir="ltr">consume()</span> קוראת ל-<span dir="ltr">notifyObservers()</span>, וכל הצופים מקבלים <span dir="ltr">update</span>.</div>
+          <div class="reveal-step"><strong>ההשלמה:</strong> <span dir="ltr">VegetablesStorage</span> מוסיפה למטבח עד 30, כלומר <span dir="ltr">30 − 7 = 23</span> עגבניות.</div>
+          <div class="reveal-step"><strong>במחסן:</strong> <span dir="ltr">120 − 23 = 97</span>, מתחת למינימום 100. לכן <span dir="ltr">VegetablesStorage</span> מודיעה ל-<span dir="ltr">VegSupplier</span>, והספק משלים את המחסן עד 150, כלומר <span dir="ltr">150 − 97 = 53</span> עגבניות.</div>
+          <div class="reveal-step"><strong>הקופסאות:</strong> גם <span dir="ltr">CanStorage</span> מקבל <span dir="ltr">update</span>, אבל כמות הקופסאות לא ירדה מתחת למינימום, ולכן הוא לא מוסיף כלום.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">design-patterns-3-observer.pdf</span>, עמ׳ 16–19, 21–24. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה Observer מגדירה</td><td class="hide">תלות של אחד לרבים: כשאובייקט משנה מצב, כל התלויים בו מקבלים הודעה ומתעדכנים</td></tr>
+        <tr><td>המודל שהתבנית בנויה עליו</td><td class="hide">פרסום והרשמה (<span dir="ltr">publish/subscribe</span>)</td></tr>
+        <tr><td>שלוש הפעולות של <span dir="ltr">Subject</span> בגרסת Java</td><td class="hide"><span dir="ltr">registerObserver, removeObserver, notifyObservers</span></td></tr>
+        <tr><td>הפעולה של <span dir="ltr">Observer</span></td><td class="hide"><span dir="ltr">update</span></td></tr>
+        <tr><td>מה הנושא יודע על צופה</td><td class="hide">רק שהוא מממש ממשק (צימוד רופף)</td></tr>
+        <tr><td>מה צריך כדי להוסיף צופה חדש</td><td class="hide">לממש את הממשק ולרשום אותו, בלי לשנות את הנושא</td></tr>
+        <tr><td>ההשלכה שמופיעה בתיאור התבנית</td><td class="hide">לא מעשי לבצע אופטימיזציות לשיפור ביצועי התצוגה</td></tr>
+        <tr><td>במסעדה: מחסן של משפחה</td><td class="hide">צופה של המטבח, וגם נושא של הספק שלו</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">design-patterns-3-observer.pdf</span>, עמ׳ 2, 4, 12–19, 21–24</p>
   </section>
 
 </main>

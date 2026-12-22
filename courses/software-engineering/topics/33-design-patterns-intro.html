@@ -27,6 +27,16 @@
 
   <section class="lesson-block">
     <h2>2. כימוס (<span dir="ltr">Encapsulation</span>)</h2>
+    <aside class="think">
+      <p class="think-q">במחלקה יש שדה &quot;מינון&quot; שאסור שיקבל ערך שלילי. איך מבטיחים את זה בלי שכל קוד שמשתמש במחלקה יצטרך לבדוק בעצמו? ומה קורה לקוד הזה אם בעתיד משנים את אופן שמירת המינון?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>מסתירים את השדה (<span dir="ltr">private</span>) ומאפשרים לכתוב אליו רק דרך מתודת כתיבה ציבורית, שיכולה לוודא שהערך מתאים. ואם משנים את המימוש בפנים, הקוד שמשתמש במחלקה לא נפגע, כי הוא ניגש רק למתודות הציבוריות.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>התכן מונחה העצמים נשען על שלושה עמודים: <span class="term" data-term="encapsulation">כימוס</span> (<span dir="ltr">Encapsulation</span>), <span class="term" data-term="inheritance">ירושה</span> (<span dir="ltr">Inheritance</span>) ו<span class="term" data-term="polymorphism">פולימורפיזם</span> (<span dir="ltr">Polymorphism</span>).</p>
     <p>כימוס פירושו להסתיר את הנתונים (שדות <span dir="ltr">private</span>) ולתת גישה אליהם דרך מתודות קריאה וכתיבה ציבוריות (<span dir="ltr">getters</span> ו-<span dir="ltr">setters</span>). מה מרוויחים:</p>
     <ul>
@@ -168,6 +178,46 @@ class Hippo extends Animal { ... }</code></pre>
         <li><button data-correct="true" data-feedback="נכון. Report מתוכנתת מול ממשק ומאצילה את העבודה, וכך אפשר להחליף שומר בלי לשנות אותה.">ב, כי היא תלויה בממשק ומאצילה את העבודה</button></li>
       </ul>
     </div>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>7. תרגול מודרך: תוכי וזאב</h2>
+    <div class="hints">
+      <p class="hints-q">בדוגמת החיות, <span dir="ltr">Animal</span> היא מחלקה ו-<span dir="ltr">Pet</span> הוא ממשק. מוסיפים תוכי (<span dir="ltr">Parrot</span>), שהוא גם חיה וגם חיית מחמד, וזאב (<span dir="ltr">Wolf</span>), שהוא חיה בלבד. איך מכריזים על שתי המחלקות החדשות?</p>
+      <div class="hint">מה כל אחד מהם &quot;הוא&quot;? מה מהדברים האלה מחלקה ומה ממשק?</div>
+      <div class="hint">איזו מילה בג׳אווה משמשת להרחבת מחלקה, ואיזו למימוש ממשק?</div>
+      <div class="hint">בדוגמה של <span dir="ltr">Cat</span> ו-<span dir="ltr">Dog</span>, איך נכתבה ההכרזה? והאם זאב צריך לממש משהו?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>התוכי</strong> הוא חיה (מחלקה, מרחיבים) וגם חיית מחמד (ממשק, מממשים). <strong>הזאב</strong> הוא חיה בלבד, ולכן רק מרחיב.</div>
+          <div class="reveal-step"><pre><code>class Parrot extends Animal implements Pet { ... }
+class Wolf extends Animal { ... }</code></pre></div>
+          <div class="reveal-step"><strong>למה זה עובד:</strong> לפי הגישה של ג׳אווה, מחלקה מרחיבה מחלקה אחת ויכולה לממש ממשקים. כך נמנעים מהשאלה איזו גרסה של מתודה לרשת מבין שני מקורות.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">design-patterns-1-intro.pdf</span>, עמ׳ 16–19. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>תבנית עיצוב</td><td class="hide">דרך לעשות שימוש חוזר בידע מופשט על בעיה ועל הפתרון שלה</td></tr>
+        <tr><td>שלושת עמודי התכן מונחה העצמים</td><td class="hide">כימוס, ירושה, פולימורפיזם</td></tr>
+        <tr><td>כימוס</td><td class="hide">שדות <span dir="ltr">private</span> וגישה אליהם דרך מתודות קריאה וכתיבה ציבוריות</td></tr>
+        <tr><td>מחלקה מופשטת</td><td class="hide">אי אפשר ליצור ממנה מופע, אפשר רק להרחיב אותה</td></tr>
+        <tr><td>הגישה של Java לירושה מרובה</td><td class="hide">ממשקים: מרחיבים מחלקה, ומממשים ממשקים</td></tr>
+        <tr><td>כמה תבניות מתאר ה-GoF</td><td class="hide"><span dir="ltr">23</span></td></tr>
+        <tr><td>שלוש קבוצות התבניות</td><td class="hide">יצירה (1–5), מבנה (6–12), התנהגות (13–23)</td></tr>
+        <tr><td>ארבעת מרכיבי התבנית</td><td class="hide">שם, תיאור הבעיה, תיאור הפתרון, השלכות</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">design-patterns-1-intro.pdf</span>, עמ׳ 3, 6–7, 14, 18, 21–23</p>
   </section>
 
 </main>

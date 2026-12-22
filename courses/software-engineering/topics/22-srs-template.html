@@ -63,6 +63,16 @@
 
   <section class="lesson-block">
     <h2>4. חמש הכותרות האחרונות: הדרישות</h2>
+    <aside class="think">
+      <p class="think-q">לפני הטבלה: איזו כותרת של התבנית צריכה לבוא לפני <span dir="ltr">Functional Requirements</span>, ולמה לא כדאי לכתוב דרישות פונקציונליות בלעדיה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p><span dir="ltr">Stakeholders and Scenarios</span>. בדוגמה של המרצה זיהוי בעלי העניין ומחלקות המשתמשים הוא תנאי מוקדם לכתיבת הדרישות הפונקציונליות, כי דרישה פונקציונלית שייכת למי שמשתמש במערכת או מושפע ממנה. גם מסמך שלבי הפיתוח פותח את אפיון הדרישות בזיהוי בעלי העניין.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>חמש הכותרות האחרונות הן הלב של המסמך. לכל אחת יש בסיס ברור בחומר:</p>
     <table>
       <thead><tr><th>כותרת בתבנית</th><th>מה יש עליה בקבצי הקורס</th><th>הפרק באתר</th></tr></thead>
@@ -125,8 +135,48 @@
     <p class="source-tag">מקור: <span dir="ltr">srs-template-2027.docx</span>; <span dir="ltr">syllabus.pdf</span>, עמ׳ 2–3; <span dir="ltr">project-guide.pdf</span>, עמ׳ 7; <span dir="ltr">example-user-classes.pdf</span>, עמ׳ 2; <span dir="ltr">lecture-03-requirements.pdf</span>, עמ׳ 16–18</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: מציבים משפטים בכותרות של התבנית</h2>
+    <div class="hints">
+      <p class="hints-q">צוות של מערכת להזמנת חדרי לימוד כתב ארבעה משפטים: (א) "המערכת תאפשר לסטודנט לבטל הזמנה". (ב) "אישור ההזמנה יוצג תוך 3 שניות". (ג) "מנהל הספרייה והסטודנטים הם בעלי העניין של המערכת". (ד) "הסטודנט הוא שחקן, והאינטראקציה שלו עם המערכת מתוארת בתרשים ובטבלה". באיזו כותרת של התבנית מתאים כל משפט?</p>
+      <div class="hint">חמש הכותרות האחרונות של התבנית הן: <span dir="ltr">Stakeholders and Scenarios</span>, <span dir="ltr">Functional Requirements</span>, <span dir="ltr">Non- Functional Requirements</span>, <span dir="ltr">Use Cases</span>, <span dir="ltr">System Flows</span>.</div>
+      <div class="hint">מה מבדיל דרישה פונקציונלית מדרישה לא פונקציונלית? בדקו אם במשפט יש שירות או אילוץ עם מדד.</div>
+      <div class="hint">לפי ההרצאה, מקרי שימוש מזהים שחקנים ואת האינטראקציה עצמה, ויש להם מודל גרפי ותיאור בטבלה. איזה משפט מתאר את זה?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(ג):</strong> <span dir="ltr">Stakeholders and Scenarios</span>. זה זיהוי של מי מושפע מהמערכת, והכותרת הזאת באה לפני הדרישות הפונקציונליות.</div>
+          <div class="reveal-step"><strong>(א):</strong> <span dir="ltr">Functional Requirements</span>. זה שירות שהמערכת נותנת: ביטול הזמנה.</div>
+          <div class="reveal-step"><strong>(ב):</strong> <span dir="ltr">Non- Functional Requirements</span>. זה אילוץ זמן עם מדד (3 שניות), והמדד הוא של מהירות לפי טבלת המדדים בהרצאה.</div>
+          <div class="reveal-step"><strong>(ד):</strong> <span dir="ltr">Use Cases</span>. מקרה שימוש מזהה שחקנים ואת האינטראקציה שלהם עם המערכת, ויש לו מודל גרפי ותיאור בטבלה.</div>
+          <div class="reveal-step"><strong>מה נשאר:</strong> שתי כותרות לא קיבלו משפט: <span dir="ltr">Problem Description and Motivation</span> ו-<span dir="ltr">System Flows</span>. אף קובץ של הקורס לא מסביר אותן, ולכן התרגיל לא מנסה למלא אותן.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">srs-template-2027.docx</span>; <span dir="ltr">lecture-03-requirements.pdf</span>, עמ׳ 6, 18, 26. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>כמה כותרות יש בתבנית של ה-<span dir="ltr">SRS</span></td><td class="hide">תשע</td></tr>
+        <tr><td>איזו כותרת באה לפני הדרישות הפונקציונליות</td><td class="hide"><span dir="ltr">Stakeholders and Scenarios</span></td></tr>
+        <tr><td>משקל מטלת ה-<span dir="ltr">SRS</span> בציון</td><td class="hide">10%</td></tr>
+        <tr><td>הציון המינימלי הנדרש בכל מטלה</td><td class="hide">60</td></tr>
+        <tr><td>מה שלב התכן מתרגם לתוכנית הנדסית</td><td class="hide">את מסמך ה-<span dir="ltr">SRS</span></td></tr>
+        <tr><td>שתי הכותרות ששום קובץ של הקורס לא מסביר</td><td class="hide"><span dir="ltr">Problem Description and Motivation</span> ו-<span dir="ltr">System Flows</span></td></tr>
+        <tr><td>מה אומרות הדרישות ומה אומר התכן, בעיקרון</td><td class="hide">הדרישות אומרות מה המערכת עושה, והתכן אומר איך</td></tr>
+        <tr><td>בדיקת האימות ששואלת אם אפשר לבדוק כל דרישה</td><td class="hide">אפשרות לבדוק (<span dir="ltr">Verifiability</span>)</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">srs-template-2027.docx</span>; <span dir="ltr">syllabus.pdf</span>, עמ׳ 2; <span dir="ltr">lecture-03-requirements.pdf</span>, עמ׳ 25, 29; <span dir="ltr">sdlc.pdf</span>, עמ׳ 3–5</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">צוות של מערכת לניהול חניות רוצה לכתוב: "המערכת תציג את מצב החניה תוך 2 שניות מרגע הבקשה". באיזו כותרת של התבנית המשפט הזה מתאים?</p>

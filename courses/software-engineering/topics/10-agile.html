@@ -66,6 +66,16 @@
 
   <section class="lesson-block">
     <h2>4. ארבעת הערכים</h2>
+    <aside class="think">
+      <p class="think-q">המניפסט הזריז מעדיף תוכנה עובדת על פני תיעוד מקיף. האם זה אומר שבפיתוח זריז לא כותבים תיעוד בכלל?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לא. לפי השקף, מה שבא אחרי &quot;על פני&quot; מסומן כ-<span dir="ltr">Secondary Value (Still Important)</span>: הוא חשוב פחות, אבל לא מבוטל. טעות נפוצה היא לקרוא את הערכים כ&quot;בלי תיעוד&quot; או &quot;בלי תוכנית&quot;.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       המניפסט מנסח ארבע העדפות <strong>יחסיות</strong>. לפי המסמך, יש הכרה בערך של מה שבעמודה "על פני", אבל העדפה ברורה למה שבעמודה "מעדיפים":
     </p>
@@ -263,6 +273,46 @@
         <li><button data-feedback="ארכיטקטורה מראש במידה עוסקת בגבולות יציבים בתחילת הדרך. היא לא עונה על השאלה איך לחלק משימות.">ארכיטקטורה מראש במידה</button></li>
       </ul>
     </div>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>12. תרגול מודרך: מי עושה מה בסוף ספרינט</h2>
+    <div class="hints">
+      <p class="hints-q">בסוף ספרינט קורים שלושה דברים: (א) הצוות מציג לבעלי העניין את התוצר העובד, (ב) הצוות מגלה שהפגישה היומית ארוכה מדי ומחליט לקצר אותה, (ג) בעל המוצר מסדר את הצבר לפי הערך העסקי לקראת הספרינט הבא. לאיזה צעד של התהליך שייך כל אחד, ואיזו משתי לולאות הבחינה (מוצר או תהליך) רלוונטית?</p>
+      <div class="hint">לפי השקף יש שתי לולאות בחינה נפרדות. מה כל אחת בוחנת?</div>
+      <div class="hint">מי מסדר את צבר המוצר, ולפי מה?</div>
+      <div class="hint">איזה צעד של ארבעת הצעדים מכיל גם את ההדגמה וגם את שיפור דרך העבודה?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>פעולה א:</strong> צעד 4, סקירה ורטרוספקטיבה: הדגמה של התוצר העובד לבעלי העניין. זו סקירת הספרינט, והיא בוחנת את המוצר.</div>
+          <div class="reveal-step"><strong>פעולה ב:</strong> צעד 4 גם כן: שיפור תהליך העבודה של הצוות הוא הרטרוספקטיבה, והיא בוחנת את התהליך.</div>
+          <div class="reveal-step"><strong>פעולה ג:</strong> צעד 1, צבר המוצר: בעל המוצר (<span dir="ltr">Product Owner</span>) מתעדף לפי הערך העסקי.</div>
+          <div class="reveal-step"><strong>הערה:</strong> פעולה ג היא תכנון לספרינט הבא ולא לולאת בחינה, ולכן היא מופיעה בצעד אחר.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">process-architecture.pdf</span>, עמ׳ 15–16. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>13. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>שלושת עמודי התווך של בקרה אמפירית</td><td class="hide">שקיפות, בחינה, הסתגלות</td></tr>
+        <tr><td>מה אומרת השקיפות</td><td class="hide">הגדרה משותפת של מה נחשב גמור (<span dir="ltr">Definition of Done</span>)</td></tr>
+        <tr><td>מה אומר השקף על הצד שאחרי &quot;על פני&quot; בערכי המניפסט</td><td class="hide"><span dir="ltr">Secondary Value (Still Important)</span></td></tr>
+        <tr><td>מה עושה אינקרמנטלי, ומה איטרטיבי</td><td class="hide">נדבך על גבי נדבך, מול שיפור ולטישה של מה שקיים</td></tr>
+        <tr><td>אורך ספרינט</td><td class="hide">שבוע עד ארבעה שבועות</td></tr>
+        <tr><td>אורך התכנון מחדש היומי</td><td class="hide">15 דקות</td></tr>
+        <tr><td>מה <span dir="ltr">Scrum</span> מגדיר ומה הוא משאיר פתוח</td><td class="hide">מעטפת ניהולית (תפקידים, אירועים, תוצרים), בלי פרקטיקות הנדסיות</td></tr>
+        <tr><td>איזה עקרונות מזניחים ב-<span dir="ltr">Dark Agile</span></td><td class="hide">עקרון 9 (מצוינות טכנית) ועקרון 5 (אוטונומיה)</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">process-models.pdf</span>, עמ׳ 6–7; <span dir="ltr">process-architecture.pdf</span>, עמ׳ 14–16</p>
   </section>
 
 </main>

@@ -79,6 +79,16 @@
 
   <section class="lesson-block">
     <h2>4. צינור ומסננים: הנתונים זורמים בשלבים</h2>
+    <aside class="think">
+      <p class="think-q">לפני שקוראים: רוצים להוסיף למערכת שבנויה כצינור ומסננים עוד שלב עיבוד. האם זה קל או קשה, ועל מה חייבים להסכים בין השלבים?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>קל: לפי ההרצאה, התפתחות של צינור ומסננים על ידי הוספת טרנספורמציות היא פשוטה. אבל חייבים להסכים על פורמט להעברת הנתונים בין הטרנספורמציות, וכל אחת צריכה לפענח את הקלט שלה ולהמיר את הפלט שלה לפורמט הזה. זו התקורה שהתבנית גובה.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       ב<span class="term" data-term="pipe-and-filter">צינור ומסננים</span> (<span dir="ltr">Pipe and filter</span>), טרנספורמציות פונקציונליות מעבדות את הקלט שלהן ומפיקות פלט. ההרצאה משווה את זה ל-<span dir="ltr">UNIX shell</span>.
       יש לגישה הזו גרסאות נפוצות רבות. כשהטרנספורמציות רצות אחת אחרי השנייה, זה מודל <b>אצווה סדרתי</b> (<span dir="ltr">batch sequential</span>), שבו משתמשים הרבה במערכות לעיבוד נתונים. לפי ההרצאה, הגישה <b>לא ממש מתאימה למערכות אינטראקטיביות</b>.
@@ -182,8 +192,46 @@
     <p class="source-tag">מקור: <span dir="ltr">sdlc.pdf</span>, עמ׳ 5–6; <span dir="ltr">syllabus.pdf</span>, עמ׳ 2</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>9. תרגול מודרך: כלי שמיני במאגר</h2>
+    <div class="hints">
+      <p class="hints-q">ל-<span dir="ltr">IDE</span> שבתרשים המאגר (מאגר הפרויקט ושבעה כלים) מוסיפים כלי שמיני. (א) כמה חיבורים הוא צריך? (ב) כמה מהכלים הקיימים צריך לשנות כדי שיעבדו איתו? (ג) מה קורה לשאר הכלים אם המאגר נופל?</p>
+      <div class="hint">בתרשים אין קו בין שני כלים. עם מי כן מחובר כל כלי?</div>
+      <div class="hint">מה כתוב ביתרונות של המאגר על הצורך של רכיב לדעת על רכיבים אחרים?</div>
+      <div class="hint">איזה חיסרון של המאגר קשור לשאלה (ג)? שימו לב איפה עובר כל המידע.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> חיבור אחד, אל המאגר. כל כלי מחובר רק אליו, ולכן שבעה חיבורים הופכים לשמונה.</div>
+          <div class="reveal-step"><strong>(ב)</strong> אפס. הרכיבים במאגר עצמאיים ולא צריכים לדעת על קיומם של רכיבים אחרים. מה שהכלי החדש יכתוב למאגר זמין לכל הכלים.</div>
+          <div class="reveal-step"><strong>(ג)</strong> המאגר הוא נקודת כשל יחידה, ולכן בעיה בו משפיעה על כל המערכת, כלומר על כל הכלים, כי הם עובדים רק דרכו.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 29–30. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>9. בדקו את עצמכם</h2>
+    <h2>10. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>איך הרכיבים מדברים זה עם זה במאגר</td><td class="hide">רק דרך המאגר, לא ישירות</td></tr>
+        <tr><td>החיסרון המרכזי של מאגר</td><td class="hide">נקודת כשל יחידה, וקשה לפזר אותו על כמה מחשבים</td></tr>
+        <tr><td>שלושת החלקים של שרת-לקוח</td><td class="hide">שרתים עצמאיים, לקוחות ורשת</td></tr>
+        <tr><td>מתי שרת-לקוח מתאים</td><td class="hide">כשניגשים לנתונים משותפים ממקומות רבים, או כשהעומס משתנה</td></tr>
+        <tr><td>החסרונות של שרת-לקוח</td><td class="hide">כל שירות הוא נקודת כשל, והביצועים תלויים גם ברשת</td></tr>
+        <tr><td>מה כל מסנן בצינור עושה</td><td class="hide">סוג אחד של טרנספורמציה</td></tr>
+        <tr><td>המחיר של צינור ומסננים</td><td class="hide">פורמט מוסכם להעברת נתונים, ותקורה של פענוח והמרה</td></tr>
+        <tr><td>ארבעת הרכיבים של אפיק האירועים</td><td class="hide">מקור אירועים, מאזין, ערוץ והאפיק עצמו</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04-architecture.pdf</span>, עמ׳ 29, 31–32, 34–35, 41</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">ב-<span dir="ltr">IDE</span> שבנוי סביב מאגר, הדיסק של המאגר נפגע והמאגר לא זמין. מה קורה לשבעת הכלים?</p>
