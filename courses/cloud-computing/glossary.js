@@ -112,5 +112,10 @@ window.COURSE_GLOSSARY = [
   {"slug":"multi-az","term":"Multi-AZ","he":"בסיס נתונים ב-RDS עם שרת המתנה באזור זמינות אחר, בהעתקה סינכרונית: כתיבה מאושרת רק אחרי שהמתנה קיבל אותה. נותן זמינות, לא קיבולת, ועולה בערך כפול.","category":"מצגות סטודנטים","module":"23-students-rds-vs-vultr"},
   {"slug":"read-replica","term":"Read Replica","he":"עותק קריאה: עותק אסינכרוני של בסיס הנתונים. האפליקציה כותבת לשרת הראשי וקוראת מהעותקים. נותן קיבולת קריאה, עם עיכוב קטן.","category":"מצגות סטודנטים","module":"23-students-rds-vs-vultr"},
   {"slug":"iops","term":"IOPS","he":"מדד למהירות הדיסק שקונים ב-EBS. לפי מצגת הסטודנטים, ב-gp3 קובעים את הגודל ואת ה-IOPS בנפרד, וב-io2 מזמינים מראש IOPS גבוה.","category":"מצגות סטודנטים","module":"23-students-rds-vs-vultr"},
-  {"slug":"kms","term":"KMS","he":"לפי מצגת הסטודנטים: מפתחות הצפנה שהלקוח מנהל ב-AWS, אחת הסיבות ש-RDS מתאים לארגונים מפוקחים.","category":"מצגות סטודנטים","module":"23-students-rds-vs-vultr"}
+  {"slug":"kms","term":"KMS","he":"לפי מצגת הסטודנטים: מפתחות הצפנה שהלקוח מנהל ב-AWS, אחת הסיבות ש-RDS מתאים לארגונים מפוקחים.","category":"מצגות סטודנטים","module":"23-students-rds-vs-vultr"},
+  {"slug":"keypair","term":"Keypair","he":"זוג מפתחות: מפתח ציבורי (בצד השרת) ומפתח פרטי (בצד המשתמש). לפי השקף, אף פעם לא משתמשים בזוג ברירת המחדל, ותמיד מגינים על המפתח הפרטי בביטוי סיסמה.","category":"אבטחה וזמינות","module":"24-information-security-keys"},
+  {"slug":"redundancy","term":"Redundancy","he":"הקצאה של כמה צמתים זהים, שכל אחד מהם יכול לאמץ את הלקוחות היתומים של צומת שנכשל.","category":"אבטחה וזמינות","module":"25-high-availability"},
+  {"slug":"active-passive","term":"Active/Passive","he":"אשכול שבו רק צומת אחד משרת בהתחלה, והאחריות עוברת לצומת הפסיבי כשהוא נכשל.","category":"אבטחה וזמינות","module":"25-high-availability"},
+  {"slug":"bastion-host","term":"Bastion Host","he":"שרת שנותן גישה לרשת פרטית מרשת חיצונית. כי הוא חשוף לעולם החיצון הוא משטח תקיפה, והוא ממוקם בצד הציבורי של אזור מפורז (DMZ).","category":"אבטחה וזמינות","module":"25-high-availability"},
+  {"slug":"secret-rotation","term":"Rotation","he":"החלפה קבועה של סוד (סיסמה או מפתח). לפי מצגת הסטודנטים, ב-AWS Secrets Manager היא אוטומטית, וב-Cloudflare Secrets Store ידנית בלבד.","category":"מצגות סטודנטים","module":"26-students-secrets-manager"}
 ];

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אבטחת מידע: זוג מפתחות והצפנה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="24-information-security-keys">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. למה זוג מפתחות: ההתחברות לשרת בענן</h2>
+    <aside class="think">
+      <p class="think-q">כדי להתחבר לשרת בענן אפשר להשתמש בסיסמה, או בזוג מפתחות. מה היתרון של זוג מפתחות, אם הצד אחד נשאר אצל המשתמש והשני בשרת?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לפי השקף זוג מפתחות מורכב ממפתח ציבורי (בצד השרת) ומפתח פרטי (בצד המשתמש), והמופעים משתמשים בקריפטוגרפיה של מפתח ציבורי כדי להצפין ולפענח את פרטי ההתחברות. כלומר המפתח שמונח בשרת אינו מה שפותח את הדלת: המפתח הפרטי נשאר אצל המשתמש.</p>
+        </div>
+      </div>
+    </aside>
+    <p>חלק אבטחת המידע של המפגש נפתח ב-<span dir="ltr">Security Essentials</span>. שלושה כללים עולים מהשקף:</p>
+    <ul>
+      <li>{{Keypair}} הוא <strong>מפתח ציבורי</strong> (בצד השרת) ו<strong>מפתח פרטי</strong> (בצד המשתמש).</li>
+      <li>אף פעם לא להשתמש ב-{{Keypair}} ברירת המחדל.</li>
+      <li>תמיד ליצור {{Keypair}} שמוגן ב-{{passphrase}}.</li>
+    </ul>
+    <aside class="callout callout-warn">
+      <p>שני הכללים הם הוראה של המרצה: לא משתמשים במפתחות של ברירת המחדל, ותמיד מגינים על המפתח הפרטי בביטוי סיסמה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L8</span>, דפים 30–32 (לפי מספור הצופה של דרייב). דף 30 ו-31 הם דפי כותרת ("Cloud Information Security")</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. קריפטוגרפיה של מפתח ציבורי</h2>
+    <p>השקף קורא לזה גם <span dir="ltr">asymmetrical cryptography</span>: מערכת שמשתמשת ב<strong>מפתח ציבורי כדי להצפין</strong> נתונים, והפענוח נעשה עם ה<strong>מפתח הפרטי התואם</strong>.</p>
+    <table>
+      <thead><tr><th>חלק</th><th>מה כתוב בשקף</th></tr></thead>
+      <tbody>
+        <tr><td>הצפנה</td><td>באמצעות המפתח הציבורי</td></tr>
+        <tr><td>פענוח</td><td>באמצעות המפתח הפרטי התואם</td></tr>
+        <tr><td>על מה מבוססים האלגוריתמים</td><td>מתמטיקה: פירוק לגורמים של מספרים שלמים (<span dir="ltr">Integer factorization</span>), לוגריתם בדיד (<span dir="ltr">Discrete logarithm</span>) ועקומים אליפטיים (<span dir="ltr">ECC</span>)</td></tr>
+        <tr><td>מחיר</td><td>דורשת כוח חישוב (<span dir="ltr">computational capacity</span>)</td></tr>
+        </tbody>
+    </table>
+    <p>בשקף שאחריו, <span dir="ltr">How does it work?</span>, מופיעים סיסמה (<span dir="ltr">shenkar</span>), מחרוזת כמו <span dir="ltr">d&amp;55h(!*q</span>, והשלבים <span dir="ltr">Encryption</span> ו-<span dir="ltr">Decryption</span> עם <span dir="ltr">Public Key Algorithm</span> ו-<span dir="ltr">Private Key</span>.</p>
+    <aside class="think">
+      <p class="think-q">מישהו מצפין הודעה עם המפתח הציבורי של השרת ושולח אותה ברשת פתוחה. מי יכול לפענח אותה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>רק מי שיש לו את המפתח הפרטי התואם. לפי השקף, פענוח נעשה עם המפתח הפרטי, וזה מה שנשאר בצד המשתמש.</p>
+        </div>
+      </div>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L8</span>, דפים 33–34 (לפי מספור הצופה של דרייב). הדף 34 מתואר לפי הטקסט שבו בלבד, לא לפי התרשים</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. ליצור זוג מפתחות בעצמך</h2>
+    <p>שקף התרגול מפרט את השלבים (הפקודות עצמן מופיעות כתמונה, ולכן אינן באתר):</p>
+    <ol>
+      <li>לוודא שנמצאים בתיקיית הבית.</li>
+      <li>ליצור זוג מפתחות בפקודה שבשקף, <strong>עם סיסמה חזקה</strong> (בשקף: {{*** USE STRONG PASSWORD ***}}).</li>
+      <li>להוסיף את הסיומת {{.pem}} לקובץ המפתח הפרטי.</li>
+      <li>התוצאה הסופית נראית כמו בתמונה שבשקף.</li>
+      <li>לבדוק את המפתח הפרטי בפקודה נוספת: התוצאה אמורה להתאים למפתח הציבורי.</li>
+    </ol>
+    <aside class="callout callout-note">
+      <p>הפקודות עצמן אינן בטקסט של הדף שנקרא, ולכן האתר לא ממציא אותן. לפקודות המדויקות יש לפתוח את השקף עצמו.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L8</span>, דפים 37 (לפי מספור הצופה של דרייב). הפקודות מופיעות רק כתמונה</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. אקראיות אמיתית: קיר הלבה</h2>
+    <p>אבטחת מפתחות נשענת על ערכים אקראיים. השקפים שואלים: האם מחשבים יכולים לייצר רצף אמיתי של ערכים אקראיים? ועונים בשלושה צעדים:</p>
+    <table>
+      <thead><tr><th>שלב</th><th>מה כתוב בשקף</th></tr></thead>
+      <tbody>
+        <tr><td>1. בעיית האקראיות</td><td>מחשבים הם דטרמיניסטיים; הם לא מסוגלים לייצר מספרים אקראיים באמת בכוחות עצמם.</td></tr>
+        <tr><td>2. קציר כאוס פיזי</td><td>מצלמות מצלמות קיר של מנורות לבה, והתנועה הבלתי צפויה של הנוזל הופכת לאנטרופיה דיגיטלית.</td></tr>
+        <tr><td>3. מפתחות הצפנה בלתי שבירים</td><td>אנטרופיה גבוהה מבטיחה שאי אפשר לנחש את המפתח או לפרוץ אותו בכוח.</td></tr>
+        </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>לפי השקף "Wall of Entropy" של <span dir="ltr">Cloudflare</span>: אנטרופיה גבוהה היא מה שעושה מפתחות הצפנה לבלתי ניתנים לניחוש.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L8</span>, דפים 38–40 (לפי מספור הצופה של דרייב)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. תרגול מודרך: מי מחזיק מה</h2>
+    <div class="hints">
+      <p class="hints-q">צוות יוצר זוג מפתחות לשרת חדש בענן. (א) איזה מפתח עולה לשרת ואיזה נשאר אצל המשתמש? (ב) מה קורה אם מישהו גונב את קובץ המפתח הפרטי, ויש עליו ביטוי סיסמה? (ג) איך מתחילים, לפי השלבים שבשקף?</p>
+      <div class="hint">(א) באיזה צד כתוב שהמפתח הציבורי?</div>
+      <div class="hint">(ב) מה הכלל על יצירת מפתח?</div>
+      <div class="hint">(ג) מה הצעד הראשון והשני ברשימה?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> המפתח הציבורי בצד השרת, והפרטי בצד המשתמש.</div>
+          <div class="reveal-step"><strong>(ב)</strong> הגנה לפי הכלל "תמיד ליצור <span dir="ltr">Keypair</span> שמוגן בביטוי סיסמה": הקובץ לבדו לא מספיק. זו מסקנה מהכלל בשקף ולא ניסוי.</div>
+          <div class="reveal-step"><strong>(ג)</strong> לעמוד בתיקיית הבית ולהפיק מפתחות עם סיסמה חזקה, ואז להוסיף <span dir="ltr">.pem</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L8</span>, דפים 32, 37 (לפי מספור הצופה של דרייב). התרגיל חדש; הכללים לפי השקפים</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה <span dir="ltr">Keypair</span></td><td class="hide">מפתח ציבורי (שרת) ומפתח פרטי (משתמש)</td></tr>
+        <tr><td>מי מצפין ומי מפענח</td><td class="hide">ציבורי מצפין; פרטי מפענח</td></tr>
+        <tr><td>שני כללי הבסיס</td><td class="hide">לא להשתמש ב-<span dir="ltr">Keypair</span> של ברירת המחדל, ולהגן עליו בביטוי סיסמה</td></tr>
+        <tr><td>שלוש הבעיות המתמטיות</td><td class="hide">פירוק לגורמים, לוגריתם בדיד, <span dir="ltr">ECC</span></td></tr>
+        <tr><td>מחיר ההצפנה הזו</td><td class="hide">כוח חישוב</td></tr>
+        <tr><td>סיומת הקובץ של המפתח הפרטי</td><td class="hide"><span dir="ltr">.pem</span></td></tr>
+        <tr><td>למה מצלמים מנורות לבה</td><td class="hide">כדי לקבל אנטרופיה אמיתית, כי מחשב לבדו דטרמיניסטי</td></tr>
+        <tr><td>מה אנטרופיה גבוהה נותנת</td><td class="hide">מפתחות שאי אפשר לנחש</td></tr>
+        </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L8</span>, דפים 32–40 (לפי מספור הצופה של דרייב)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. בדקו את עצמכם</h2>
+    <div class="quiz">
+      <p class="quiz-q">שרת בענן שומר את המפתח הציבורי של משתמש. פורץ מעתיק את המפתח הציבורי מהשרת. האם יכול להתחבר בשם המשתמש?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. לפי השקף המפתח הציבורי בצד השרת והפרטי בצד המשתמש, והפענוח נעשה עם הפרטי.">לא: ההתחברות דורשת את המפתח הפרטי, שנשאר אצל המשתמש</button></li>
+        <li><button data-feedback="המפתח הציבורי מצפין. הפענוח הוא במפתח הפרטי.">כן, כי המפתח הציבורי מפענח</button></li>
+        <li><button data-feedback="ברירת מחדל היא בדיוק מה שהמרצה אוסר, אבל גם אז המפתח הציבורי לבדו לא מפענח.">כן, אם השרת משתמש ב-<span dir="ltr">Keypair</span> של ברירת המחדל</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">למה השקף על מנורות הלבה מדגיש שמחשבים הם דטרמיניסטיים?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. אנטרופיה פיזית נותנת אי-ודאות שמחשב לבדו לא נותן.">כי רצף שמחשב מייצר בלי מקור חיצוני אינו אקראי באמת, ולכן קל יותר לנחש מפתח</button></li>
+        <li><button data-feedback="מחשבים מצפינים. הבעיה היא האקראיות של המפתח.">כי מחשבים לא יכולים להצפין</button></li>
+        <li><button data-feedback="הן מקור לאקראיות ולא מצפינות.">כי מנורות לבה מצפינות את הנתונים</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">איזה צעד ביצירת זוג המפתחות מקטין את הנזק אם קובץ המפתח הפרטי נגנב?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון, לפי הכלל &quot;תמיד ליצור Keypair שמוגן בביטוי סיסמה&quot;.">הגנה על המפתח בסיסמה חזקה</button></li>
+        <li><button data-feedback="הסיומת רק נותנת שם לקובץ.">הוספת הסיומת <span dir="ltr">.pem</span></button></li>
+        <li><button data-feedback="מיקום הקובץ אינו הגנה.">ליצור את המפתחות בתיקיית הבית</button></li>
+      </ul>
+    </div>
+    
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

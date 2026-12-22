@@ -80,6 +80,15 @@ window.COURSE = {
       ]
     },
     {
+      title: 'אבטחה וזמינות',
+      modules: [
+        { id: '24-information-security-keys', title: 'אבטחת מידע: זוג מפתחות והצפנה', short: 'זוג מפתחות',
+          desc: 'Keypair, קריפטוגרפיה של מפתח ציבורי, יצירת זוג מפתחות ואקראיות אמיתית', minutes: 20, sources: ['cloud-computing-2027-L8'] },
+        { id: '25-high-availability', title: 'זמינות גבוהה: צמתים, אשכולות ו-Bastion Host', short: 'זמינות גבוהה',
+          desc: 'חיסול נקודות כשל בודדות, צמתים ואשכולות, Active/Passive ו-Active/Active, Bastion Host ו-SSH Tunnel', minutes: 25, sources: ['cloud-computing-2027-L8'] }
+      ]
+    },
+    {
       title: 'מה חדש: מצגות הסטודנטים',
       modules: [
         { id: '14-students-object-storage', title: 'מצגת סטודנטים: Spaces, S3 ו-R2', short: 'מצגת: Spaces, S3, R2',
@@ -91,7 +100,9 @@ window.COURSE = {
         { id: '17-students-dynamodb-vs-kv', title: 'מצגת סטודנטים: DynamoDB מול Workers KV', short: 'מצגת: DynamoDB מול KV',
           desc: 'איפה שומרים מידע כשהקוד רץ בלי שרת קבוע: אזור אחד מול עותק ליד המשתמש', minutes: 15, sources: ['cloud-computing-2027-L4-L5-L6.pdf'] },
         { id: '23-students-rds-vs-vultr', title: 'מצגת סטודנטים: AWS RDS מול Vultr Managed Databases', short: 'מצגת: RDS מול Vultr',
-          desc: 'בסיסי נתונים מנוהלים: מי אחראי על מה, Multi-AZ מול עותקי קריאה, מחיר, אחסון, אבטחה ואיך בוחרים', minutes: 20, sources: ['cloud-computing-2027-L7'] }
+          desc: 'בסיסי נתונים מנוהלים: מי אחראי על מה, Multi-AZ מול עותקי קריאה, מחיר, אחסון, אבטחה ואיך בוחרים', minutes: 20, sources: ['cloud-computing-2027-L7'] },
+        { id: '26-students-secrets-manager', title: 'מצגת סטודנטים: AWS Secrets Manager מול Cloudflare Secrets Store', short: 'מצגת: Secrets Manager',
+          desc: 'איפה שומרים סיסמאות ומפתחות: כספת מרכזית, רוטציה אוטומטית מול ידנית, וגישה לפי מדיניות מול תפקידים', minutes: 15, sources: ['cloud-computing-2027-L8'] }
       ]
     },
     {
@@ -112,7 +123,7 @@ window.COURSE = {
       title: 'בהמשך הסמסטר',
       modules: [
         { soon: true, when: 'מפגש 4', title: 'אבטחת מידע',
-          desc: 'מודלים ותקנים של אבטחת מידע: GDPR ו-HIPAA, מודל ה-PKI ויישום Keypair, ה-Bastion Host, ניהול זהויות, הקשחת שרתים, מתקפות DDoS, והצפנה At Rest ו-On Transit. הנושא הוצג בכיתה, ובמפגש 7 גם יסודות אבטחת המידע, קריפטוגרפיה, הצפנה ופענוח (שקפים 21–46). השקפים האלה עוד לא נמצאים בחומרים של האתר, והפרק בהכנה.' },
+          desc: 'מודלים ותקנים של אבטחת מידע: GDPR ו-HIPAA, מודל ה-PKI, ניהול זהויות, הקשחת שרתים, מתקפות DDoS, והצפנה At Rest ו-On Transit. יסודות הקריפטוגרפיה וה-Keypair כבר בפרק על זוג מפתחות, והשאר בהכנה.' },
         { soon: true, when: 'מפגש 7', title: 'זמינות ושרידות',
           desc: 'High Availability, ממדי Scaling ושיטות Scaling, Load Balancing בשכבה 4 ובשכבה 7, וגישת ה-Multi AZ. מפגש 7 פתח את הנושא (תכנון, תיעוד ובנייה של ארכיטקטורת זמינות גבוהה), אבל השקפים שלו עוד לא נמצאים בחומרים של האתר, והפרק בהכנה. בינתיים, Multi-AZ מול עותקי קריאה מופיע במצגת הסטודנטים על RDS מול Vultr.' },
         { soon: true, when: 'מפגש 8', title: 'להריץ קוד בלי שרתים',

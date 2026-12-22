@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>זמינות גבוהה: צמתים, אשכולות ו-Bastion Host</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="25-high-availability">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. זמינות גבוהה: למה ובמה</h2>
+    <aside class="think">
+      <p class="think-q">כל רכיב בענן יכול ליפול, בדיוק כמו בחוות שרתים רגילה. אילו רכיבים בארכיטקטורה צריך לשכפל כדי שתקלה אחת לא תוריד את השירות?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לפי השקף, כל נקודה שבה כשל יפיל את השירות כולו היא <span dir="ltr">SPoF</span> (<span dir="ltr">Single Point Of Failure</span>), והמטרה היא לחסל אותן. לכן צריך לשכפל או לגבות כל רכיב כזה.</p>
+        </div>
+      </div>
+    </aside>
+    <p>לפי השקף: משאבים בענן נכשלים בדיוק כמו בכל חוות שרתים אחרת! <span dir="ltr">High Availability</span> היא תכנון ארכיטקטורה שמבוסס על <strong>חיסול נקודות כשל בודדות</strong> (<span class="term" data-term="spof"><span dir="ltr">SPoF</span></span>).</p>
+    <table>
+      <thead><tr><th>שיטה</th><th>מה כתוב בשקף</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">Compute Auto Scaling</span></td><td><span dir="ltr">Out</span>, <span dir="ltr">In</span>, <span dir="ltr">Up</span>, <span dir="ltr">Down</span></td></tr>
+        <tr><td><span dir="ltr">Automatic Failover</span></td><td>לכל הרכיבים</td></tr>
+        <tr><td><span dir="ltr">Multi AZ</span></td><td>הקצאה בכמה <span dir="ltr">Availability Zones</span></td></tr>
+        </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L8</span>, דפים 33–37 (לפי מספור הצופה של דרייב). דפים 34, 37 הם דפי כותרת</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. מילון: צומת, אשכול ותקלה</h2>
+    <table>
+      <thead><tr><th>מונח</th><th>הגדרה לפי השקף</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">Node</span></td><td>מופע בודד שמריץ פעולות שרת</td></tr>
+        <tr><td><span dir="ltr">Cluster</span></td><td>שני צמתים או יותר שפועלים בתיאום כדי לבצע משימות כחלק משירות גדול יותר. דורש מודעות הדדית!</td></tr>
+        <tr><td><span dir="ltr">Server Failure</span></td><td>חוסר יכולת של צומת שרת להגיב כראוי לבקשות לקוחות</td></tr>
+        <tr><td><span dir="ltr">Failover</span></td><td>הדרך שבה אשכול מנסה לטפל בלקוחות שנותרו "יתומים" אחרי כשל של צומת בודד, על ידי הפעלה או הפניה של צמתים אחרים</td></tr>
+        <tr><td><span dir="ltr">Redundancy</span></td><td>הקצאה של כמה צמתים זהים, שכל אחד מהם יכול לאמץ את הלקוחות היתומים של צומת שנכשל</td></tr>
+        </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L8</span>, דפים 38–39 (לפי מספור הצופה של דרייב)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. שני סוגי אשכולות: Active/Passive ו-Active/Active</h2>
+    <table>
+      <thead><tr><th></th><th>Active/Passive</th><th>Active/Active</th></tr></thead>
+      <tbody>
+        <tr><td>מי משרת</td><td>רק צומת אחד מוגדר בהתחלה לשרת בקשות, וממשיך לבד עד שנכשל</td><td>שני צמתים או יותר, מוגדרים זהה, כל אחד משרת לקוחות באופן עצמאי</td></tr>
+        <tr><td>כשצומת נכשל</td><td>האחריות ללקוחות הקיימים והחדשים עוברת (<span dir="ltr">failover</span>) לצומת הפסיבי</td><td>הלקוחות שלו מתחברים אוטומטית לכל אחד מהצמתים האחרים</td></tr>
+        </tbody>
+    </table>
+    <aside class="think">
+      <p class="think-q">באשכול Active/Passive הצומת הפסיבי לא משרת אף לקוח עד שהראשי נכשל. באשכול Active/Active כל הצמתים משרתים. מה ההבדל ביחס למה שקורה בכשל?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>ב-Active/Passive כל הלקוחות עוברים לצומת הפסיבי אחרי הכשל. ב-Active/Active הלקוחות מתפזרים בין הצמתים שנשארו. זו מסקנה מהמבנים בשקפים ולא נאמרת שם במפורש.</p>
+        </div>
+      </div>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L8</span>, דפים 40–41 (לפי מספור הצופה של דרייב). המסקנה בשאלת החשיבה היא מהמבנה בשקפים</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. אבטחה בסביבה של זמינות גבוהה: Bastion Host ו-SSH Tunnel</h2>
+    <p><span dir="ltr">Bastion Host</span> הוא שרת שמטרתו לתת גישה לרשת פרטית מרשת חיצונית. מכיוון שהוא חשוף לעולם החיצון, הוא עצמו <span dir="ltr">attack surface</span>, והוא ממוקם לרוב בצד הציבורי של אזור מפורז (<span dir="ltr">DMZ</span>).</p>
+    <p><span dir="ltr">SSH Tunnel</span> הוא שיטה להעברת נתוני רשת כלשהם דרך חיבור <span dir="ltr">SSH</span> מוצפן. כשעוברים בתוך המנהרה דרך <span dir="ltr">Bastion Host</span>, נקודת הקצה הרחוקה מיוצגת בצד הקרוב ב-<span dir="ltr">localhost</span>.</p>
+    <aside class="callout callout-key">
+      <p>אותו שרת שנותן גישה לרשת הפרטית הוא גם מקום חשוף. לכן אומרים עליו שהוא משטח תקיפה, והוא ממוקם בקצה הציבורי של ה-<span dir="ltr">DMZ</span>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L8</span>, דפים 42–46 (לפי מספור הצופה של דרייב). דפים 42, 44 ו-46 הם דפי כותרת או תרשימים</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. תרגול מודרך: לתכנן כדי שכשל לא יפיל</h2>
+    <div class="hints">
+      <p class="hints-q">שירות רץ על שרת אחד בלבד, ובשרת אחד נפל תהליך ואין שירות. (א) איך קוראים לשרת הזה בשקף? (ב) איזו שיטה מהרשימה תנסו קודם? (ג) איזה סוג אשכול מתאים אם רוצים שהצומת השני יהיה במצב המתנה?</p>
+      <div class="hint">(א) איזה מונח בשקף?</div>
+      <div class="hint">(ב) איזה אחד משלושת הפתרונות שבטבלה?</div>
+      <div class="hint">(ג) איזה צומת משרת ואיזה ממתין?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> <span dir="ltr">SPoF</span>: נקודת כשל בודדת.</div>
+          <div class="reveal-step"><strong>(ב)</strong> להקצות עוד צומת זהה (redundancy) ולהפעיל <span dir="ltr">Failover</span>, ולפרוס ב-<span dir="ltr">Multi AZ</span>.</div>
+          <div class="reveal-step"><strong>(ג)</strong> <span dir="ltr">Active/Passive</span>: אחד משרת, והשני לוקח את הלקוחות כשהראשון נכשל.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L8</span>, דפים 33–41 (לפי מספור הצופה של דרייב). התרגיל חדש; המונחים לפי השקפים</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה <span dir="ltr">SPoF</span></td><td class="hide">נקודה שכשל בה מפיל את השירות</td></tr>
+        <tr><td>שלוש השיטות לחיסול <span dir="ltr">SPoF</span></td><td class="hide"><span dir="ltr">Auto Scaling</span>, <span dir="ltr">Automatic Failover</span>, <span dir="ltr">Multi AZ</span></td></tr>
+        <tr><td>מה <span dir="ltr">Cluster</span> דורש</td><td class="hide">מודעות הדדית בין הצמתים</td></tr>
+        <tr><td>מה <span dir="ltr">Failover</span></td><td class="hide">העברת לקוחות יתומים לצומת אחר</td></tr>
+        <tr><td>מה <span dir="ltr">Redundancy</span></td><td class="hide">כמה צמתים זהים שכל אחד יכול לאמץ לקוחות</td></tr>
+        <tr><td><span dir="ltr">Active/Passive</span></td><td class="hide">צומת אחד משרת, השני ממתין</td></tr>
+        <tr><td><span dir="ltr">Active/Active</span></td><td class="hide">כמה צמתים משרתים במקביל</td></tr>
+        <tr><td>מה <span dir="ltr">Bastion Host</span></td><td class="hide">שרת שנותן גישה לרשת פרטית; חשוף, ולכן משטח תקיפה</td></tr>
+        </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L8</span>, דפים 33–46 (לפי מספור הצופה של דרייב)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. בדקו את עצמכם</h2>
+    <div class="quiz">
+      <p class="quiz-q">באשכול Active/Active אחד הצמתים נכשל. מה קורה ללקוחות שלו, לפי השקף?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון, זו ההגדרה של Active/Active.">הם מתחברים אוטומטית לאחד הצמתים האחרים</button></li>
+        <li><button data-feedback="זה הפוך מהמטרה: לפי השקף הם עוברים לצמתים האחרים.">הם נשארים מנותקים עד שהצומת חוזר</button></li>
+        <li><button data-feedback="זה תיאור של Active/Passive, וגם שם הצומת הפסיבי לוקח את האחריות.">השירות כולו נעצר, כי יש רק צומת פסיבי אחד</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">מדוע <span dir="ltr">Bastion Host</span> נחשב למשטח תקיפה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון, לפי השקף.">כי הוא חשוף לעולם החיצון, וממוקם בצד הציבורי של ה-<span dir="ltr">DMZ</span></button></li>
+        <li><button data-feedback="ה-{{SSH}} משמש להעברה מוצפנת. הסיכון נובע מהחשיפה לעולם החיצון.">כי הוא מריץ <span dir="ltr">SSH</span></button></li>
+        <li><button data-feedback="השקף לא אומר זאת. הסיבה היא חשיפה.">כי הוא תמיד מכיל סיסמאות</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">שרת אחד מריץ את כל השירות, ולכן כשהוא נכשל הכול נעצר. מה הבעיה בארכיטקטורה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. {{Redundancy}} ו-{{Failover}} הם התיקון.">יש <span dir="ltr">SPoF</span>: אין צומת זהה שיכול לאמץ את הלקוחות</button></li>
+        <li><button data-feedback="צומת בודד אינו {{Cluster}}, ואשכול דורש שני צמתים לפחות."><span dir="ltr">Cluster</span> כבר מופעל</button></li>
+        <li><button data-feedback="{{Bastion Host}} עוסק בגישה אל רשת פרטית ולא בכשל.">חסר <span dir="ltr">Bastion Host</span></button></li>
+      </ul>
+    </div>
+    
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>
