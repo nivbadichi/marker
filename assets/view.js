@@ -3,7 +3,7 @@
    tab. No service worker, so it works in every mobile browser. */
 (function () {
   'use strict';
-  var V = '?v=4';
+  var V = '?v=5';
   var key = null;
   try { key = sessionStorage.getItem('mk'); } catch (e) {}
   function home() { location.replace('index.html'); }

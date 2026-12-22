@@ -379,6 +379,7 @@
     var actions = el('div', 'actions');
     actions.appendChild(markDoneButton());
     if (nQuiz) actions.appendChild(el('span', 'quiz-tally'));
+    actions.appendChild(printTools());
     head.appendChild(actions);
     main.insertBefore(head, main.firstChild);
 
@@ -398,6 +399,38 @@
 
     initReadProgress();
     initHighlights(main);
+  }
+
+  /* PRINT — two buttons in the lesson header: the page with every solution and
+     right answer, or a clean practice sheet with room to write. The page is
+     changed only while the print dialog is open, then put back. */
+  function printTools() {
+    var box = el('span', 'print-tools');
+    [['הדפסה עם פתרונות', false], ['דף תרגול בלי פתרונות', true]].forEach(function (o) {
+      var b = el('button', 'btn ghost print-btn', icon('clipboard') + o[0]);
+      b.type = 'button';
+      b.addEventListener('click', function () { printPage(o[1]); });
+      box.appendChild(b);
+    });
+    return box;
+  }
+  function printPage(clean) {
+    var undo = [], root = document.documentElement, theme = root.getAttribute('data-theme'), done = false;
+    body.setAttribute('data-print', clean ? 'clean' : 'full');
+    if (!clean) $all('.reveal-body[hidden]').forEach(function (b) { b.removeAttribute('hidden'); undo.push(function () { b.setAttribute('hidden', ''); }); });
+    $all('details:not([open])').forEach(function (d) { d.open = true; undo.push(function () { d.open = false; }); });
+    if (theme) { root.removeAttribute('data-theme'); undo.push(function () { root.setAttribute('data-theme', theme); }); }
+    function after() {
+      if (done) return;
+      done = true;
+      body.removeAttribute('data-print');
+      undo.forEach(function (f) { f(); });
+      window.removeEventListener('afterprint', after);
+    }
+    window.addEventListener('afterprint', after);
+    var mq = window.matchMedia && matchMedia('print');
+    if (mq && mq.addEventListener) mq.addEventListener('change', function (e) { if (!e.matches) after(); });
+    setTimeout(function () { window.print(); }, 60);
   }
 
   /* section titles get a highlighter stroke the first time you reach them */
