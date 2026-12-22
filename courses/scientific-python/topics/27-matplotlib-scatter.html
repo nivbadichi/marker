@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>פיזור נקודות: plot מול scatter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="27-matplotlib-scatter">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. נקודות במקום קו</h2>
+    <aside class="think">
+      <p class="think-q">אם רוצים רק את הנקודות, בלי קו ביניהן: מה צריך לשנות בפקודת <span dir="ltr">plt.plot</span>?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לפי השקף מחרוזת הפורמט <span dir="ltr">"o"</span> מציירת עיגול בכל נקודה ובלי קו. כל סמל בסדרה הבאה הוא סוג אחר של סמן.</p>
+        </div>
+      </div>
+    </aside>
+    <pre><code>x = np.linspace(0, 10, 30)
+y = np.sin(x)
+plt.plot(x, y, 'o', color='navy')</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/27-matplotlib-scatter/plot-circles.png" alt="עיגולים כחולים כהים לאורך גל סינוס, בלי קו" loading="lazy">
+      <figcaption><span dir="ltr">"o"</span> מצייר עיגול בכל נקודה ובלי קו. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 38</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. סמנים ועיצוב שלהם</h2>
+    <pre><code>rng = np.random.RandomState(0)
+for marker in ['1','o','.',',','x','+','v','^','&lt;','&gt;','s','d','p']:
+    n1 = rng.rand(5)
+    n2 = rng.rand(5)
+    plt.plot(n1, n2, marker, label="marker='{0}'".format(marker))
+plt.legend(numpoints=3)
+plt.xlim(0, 1.8)</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/27-matplotlib-scatter/markers.png" alt="שלוש עשרה סדרות נקודות, כל אחת בסמן אחר, עם מקרא" loading="lazy">
+      <figcaption>סמנים שונים. <span dir="ltr">RandomState(0)</span> נותן אותם מספרים בכל הרצה, ו-<span dir="ltr">xlim</span> משאיר מקום למקרא. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <pre><code>plt.plot(x, y, '-p', color='gray',
+         markersize=15, linewidth=5,
+         markerfacecolor='red',
+         markeredgecolor='orange',
+         markeredgewidth=2)
+plt.ylim(-1.2, 1.2)</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/27-matplotlib-scatter/styled-markers.png" alt="קו אפור עבה עם מחומשים אדומים בעלי מסגרת כתומה" loading="lazy">
+      <figcaption><span dir="ltr">"-p"</span> הוא קו רציף עם סמנים בצורת מחומש, ולכל חלק יש הגדרה משלו. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 39–40</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. plot או scatter?</h2>
+    <table>
+      <thead><tr><th></th><th><span dir="ltr">plt.plot</span></th><th><span dir="ltr">plt.scatter</span></th></tr></thead>
+      <tbody>
+        <tr><td>מה הוא נותן</td><td>כל הנקודות נראות אותו דבר. מהיר, גם על נתונים גדולים</td><td>לכל נקודה אפשר גודל, צבע ושקיפות משלה</td></tr>
+        <tr><td>דוגמה</td><td><span dir="ltr">plt.plot(x, y, "o")</span></td><td><span dir="ltr">plt.scatter(x, y, c=..., s=...)</span></td></tr>
+        </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>אלפי נקודות זהות: <span dir="ltr">plot</span> מהיר יותר. עיצוב נפרד לכל נקודה: <span dir="ltr">scatter</span>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 41</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. scatter: צבע, גודל ושקיפות לכל נקודה</h2>
+    <pre><code>rng = np.random.RandomState(0)
+x = rng.randn(100)
+y = rng.randn(100)
+colors = rng.rand(100)
+sizes = 1000 * rng.rand(100)
+
+plt.scatter(x, y, c=colors, s=sizes, alpha=0.3, cmap='viridis')
+plt.colorbar()</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/27-matplotlib-scatter/scatter-color-size.png" alt="מאה עיגולים שקופים בגדלים ובצבעים שונים עם סרגל צבעים" loading="lazy">
+      <figcaption><span dir="ltr">c</span> קובע צבע לפי ערך, <span dir="ltr">s</span> גודל, <span dir="ltr">alpha</span> שקיפות. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <table>
+      <thead><tr><th>ארגומנט</th><th>מה הוא קובע</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">c</span></td><td>ערכי הצבע של הנקודות</td></tr>
+        <tr><td><span dir="ltr">s</span></td><td>גודל הנקודה, בנקודות בריבוע</td></tr>
+        <tr><td><span dir="ltr">alpha</span></td><td>שקיפות</td></tr>
+        <tr><td><span dir="ltr">cmap</span></td><td>מפת צבעים: ממפה את ערכי <span dir="ltr">c</span> לצבעים</td></tr>
+        </tbody>
+    </table>
+    <p><span dir="ltr">plt.colorbar()</span> מוסיפה סרגל שמראה איזה צבע מתאים לאיזה ערך.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 42–43</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. תרגול מודרך: לבחור את הכלי והארגומנטים</h2>
+    <div class="hints">
+      <p class="hints-q">נתונים שלושה מערכים באותו אורך: <span dir="ltr">x</span>, <span dir="ltr">y</span> ו-<span dir="ltr">w</span> (משקל). רוצים שהגודל של כל נקודה יהיה לפי <span dir="ltr">w</span>, והצבע לפי <span dir="ltr">y</span>, ושהנקודות יהיו חצי שקופות. (א) <span dir="ltr">plot</span> או <span dir="ltr">scatter</span>? (ב) מה הקריאה? (ג) מה יוסיף סרגל שמסביר את הצבעים?</p>
+      <div class="hint">(א) האם לכל נקודה מגיע עיצוב משלה?</div>
+      <div class="hint">(ב) איזה ארגומנט קובע גודל, איזה צבע, איזה שקיפות?</div>
+      <div class="hint">(ג) איזו פקודה מוסיפה את הסרגל?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> <span dir="ltr">scatter</span>, כי לכל נקודה עיצוב משלה.</div>
+          <div class="reveal-step"><strong>(ב)</strong> <span dir="ltr">plt.scatter(x, y, c=y, s=w, alpha=0.5)</span>. הערך <span dir="ltr">0.5</span> כאן רק דוגמה לחצי שקוף.</div>
+          <div class="reveal-step"><strong>(ג)</strong> <span dir="ltr">plt.colorbar()</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 41–43. התרגיל עצמו חדש, והמסקנות לפי הטבלה בשקפים</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>איך מקבלים עיגולים בלי קו</td><td class="hide"><span dir="ltr">plt.plot(x, y, "o")</span></td></tr>
+        <tr><td>מה <span dir="ltr">"-p"</span></td><td class="hide">קו רציף עם סמני מחומש</td></tr>
+        <tr><td>מתי <span dir="ltr">plot</span></td><td class="hide">אלפי נקודות זהות, כי הוא מהיר</td></tr>
+        <tr><td>מתי <span dir="ltr">scatter</span></td><td class="hide">כשלכל נקודה גודל, צבע או שקיפות משלה</td></tr>
+        <tr><td>מה <span dir="ltr">s</span> מודד</td><td class="hide">גודל הנקודה בנקודות בריבוע</td></tr>
+        <tr><td>מה <span dir="ltr">cmap</span> עושה</td><td class="hide">ממפה את ערכי <span dir="ltr">c</span> לצבעים</td></tr>
+        <tr><td>איזו פקודה מוסיפה סרגל צבעים</td><td class="hide"><span dir="ltr">plt.colorbar()</span></td></tr>
+        <tr><td>למה <span dir="ltr">RandomState(0)</span></td><td class="hide">אותם מספרים אקראיים בכל הרצה</td></tr>
+        </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 38–43</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. בדקו את עצמכם</h2>
+    <div class="quiz">
+      <p class="quiz-q">צריך לצייר 200,000 נקודות זהות, בלי עיצוב נפרד לכל אחת. איזו פקודה מתאימה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. זה בדיוק התפקיד של {{plot}} לפי ההרצאה."><span dir="ltr">plt.plot(x, y, "o")</span>, כי היא מהירה גם על נתונים גדולים</button></li>
+        <li><button data-feedback="{{scatter}} שווה את המחיר כשיש עיצוב נפרד לכל נקודה. בלי זה {{plot}} מהיר יותר."><span dir="ltr">plt.scatter</span>, כי הוא תמיד החלופה הטובה יותר</button></li>
+        <li><button data-feedback="{{legend}} מוסיפה מקרא ואינה מציירת נקודות."><span dir="ltr">plt.legend()</span></button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">בקריאה <span dir="ltr">plt.scatter(x, y, s=sizes, c=colors)</span> שני ערכים של <span dir="ltr">sizes</span> שונים מאוד. מה זה משנה בציור?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. {{s}} הוא גודל השטח של הסמן.">הנקודה עם <span dir="ltr">s</span> גדול תהיה גדולה יותר, והיא מצויירת בשטח שנמדד בנקודות בריבוע</button></li>
+        <li><button data-feedback="צבע נקבע על ידי {{c}} ו-{{cmap}}, ולא על ידי {{s}}.">הנקודה עם <span dir="ltr">s</span> גדול תהיה כהה יותר</button></li>
+        <li><button data-feedback="מספר הנקודות נקבע לפי אורך {{x}} ו-{{y}}."><span dir="ltr">s</span> קובע את מספר הנקודות</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">בקריאה <span dir="ltr">plt.scatter(x, y, c=colors, alpha=0.3)</span>, מה <span dir="ltr">alpha=0.3</span> עושה לנקודות שנערמות זו על זו?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. {{alpha}} קובע שקיפות, ולכן נקודות חופפות לא מסתירות לגמרי.">הן שקופות חלקית, כך שאפשר לראות את הנקודות שמתחתן</button></li>
+        <li><button data-feedback="הגודל נקבע על ידי {{s}}.">הוא מקטין אותן ל-0.3 מגודלן</button></li>
+        <li><button data-feedback="מפת הצבעים נקבעת על ידי {{cmap}}.">הוא משנה את מפת הצבעים</button></li>
+      </ul>
+    </div>
+    
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

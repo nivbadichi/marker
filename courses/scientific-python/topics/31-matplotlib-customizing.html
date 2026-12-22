@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>התאמה אישית: rc, rcParams וגיליונות סגנונות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="31-matplotlib-customizing">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. לעצב גרף אחד ביד: הרבה קוד בשביל היסטוגרמה אחת</h2>
+    <aside class="think">
+      <p class="think-q">רוצים שהיסטוגרמה אחת תיראה אחרת: רקע אפור, קווי רשת לבנים, בלי מסגרת. האם זה קוד קצר?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לפי השקף זה עובד, אבל זה הרבה קוד בשביל היסטוגרמה אחת. כך נולד הצורך בשינוי ברירות המחדל, בהמשך הפרק.</p>
+        </div>
+      </div>
+    </aside>
+    <pre><code>ax = plt.axes(facecolor='#E6E6E6')
+plt.grid(color='w', linestyle='solid', visible=True, lw=1)
+
+for spine in ax.spines.values():
+    spine.set_visible(False)
+
+ax.xaxis.tick_bottom()
+ax.yaxis.tick_left()
+ax.tick_params(colors='k', direction='out', length=4, width=2)
+for tick in ax.get_xticklabels():
+    tick.set_color('gray')
+for tick in ax.get_yticklabels():
+    tick.set_color('gray')
+
+ax.hist(x, edgecolor='r', color='#EEAA66')</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/31-matplotlib-customizing/by-hand.png" alt="היסטוגרמה כתומה על רקע אפור עם קווי רשת לבנים" loading="lazy">
+      <figcaption>התוצאה אחרי כל ההגדרות ביד. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 90</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. לשנות את ברירות המחדל לכל הגרפים: plt.rc</h2>
+    <pre><code>colors = mpl.cycler('color', ['EEAA66b1', '3388BBb1', '9988DDb1',
+                                  'EECC55b1', '88BB44b1', 'FFBBBBb1'])
+plt.rc('axes', facecolor='#E6E6E6', edgecolor='none',
+       axisbelow=True, grid=True, prop_cycle=colors)
+plt.rc('grid', color='w', linestyle='solid')
+plt.rc('xtick', direction='out', color='k')
+plt.rc('ytick', direction='out', color='k')
+plt.rc('patch', edgecolor='r')
+plt.rc('lines', linewidth=1)
+
+plt.hist(y, bins=50)
+plt.hist(x)</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/31-matplotlib-customizing/rc-hist.png" alt="שתי היסטוגרמות חופפות בצבעי המחזור החדש על רקע אפור" loading="lazy">
+      <figcaption>הגדרות שנקבעו פעם אחת חלות על כל גרף שבא אחריהן. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <aside class="callout callout-key">
+      <p><span dir="ltr">plt.rc</span> קובע ברירות מחדל פעם אחת ומשפיע על כל גרף שבא אחריו. שני התווים האחרונים בקוד הצבע ההקסה, <span dir="ltr">b1</span>, הם שקיפות.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 91</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. לשמור ולשחזר את ההגדרות</h2>
+    <pre><code>my_params = plt.rcParams.copy()
+plt.rcParams.update(plt.rcParamsDefault)
+hist_and_lines()                      # with the defaults
+plt.rcParams.update(my_params)
+hist_and_lines()                      # back to my settings</code></pre>
+    <p><span class="term" data-term="rcparams"><span dir="ltr">rcParams</span></span> הוא מילון של כל ההגדרות. כדאי להעתיק אותו לפני שמתנסים. הפונקציה <span dir="ltr">hist_and_lines()</span> מציירת היסטוגרמה ושלושה קווים זה לצד זה, עם <span dir="ltr">seed</span> 0.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 92</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. גיליונות סגנונות: with plt.style.context</h2>
+    <pre><code>with plt.style.context('fivethirtyeight'):
+    hist_and_lines()
+
+with plt.style.context('ggplot'):
+    hist_and_lines()
+
+with plt.style.context('dark_background'):
+    hist_and_lines()</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/31-matplotlib-customizing/fivethirtyeight.png" alt="היסטוגרמה וקווים בסגנון fivethirtyeight" loading="lazy">
+      <figcaption>אותה פונקציה ואותם נתונים בסגנון <span dir="ltr">fivethirtyeight</span>. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <figure class="pdf-figure">
+      <img src="../figures/31-matplotlib-customizing/ggplot.png" alt="אותו ציור בסגנון ggplot" loading="lazy">
+      <figcaption>בסגנון <span dir="ltr">ggplot</span>. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <p>אותה פונקציה ואותם נתונים: רק גיליון הסגנונות משתנה. <span dir="ltr">with</span> מגביל את הסגנון לגרפים שבתוך הבלוק, ואחריו חוזרים להגדרות הקודמות.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 93</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. תרגול מודרך: לבחור כלי עיצוב</h2>
+    <div class="hints">
+      <p class="hints-q">שלוש משימות: (א) לשנות צבע של גרף אחד בלבד, (ב) להחליף את כל הצבעים והרקע לכל הגרפים מעכשיו, (ג) להציג גרף אחד בסגנון <span dir="ltr">ggplot</span> ולחזור אחר כך להגדרות הקודמות. איזה כלי לכל משימה?</p>
+      <div class="hint">(א) מה מתאים לגרף בודד?</div>
+      <div class="hint">(ב) מה מגדיר ברירות מחדל?</div>
+      <div class="hint">(ג) איזה כלי מגביל סגנון לבלוק?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> ארגומנט של הגרף עצמו (כמו <span dir="ltr">color=</span>).</div>
+          <div class="reveal-step"><strong>(ב)</strong> <span dir="ltr">plt.rc(...)</span>, ואם רוצים שאפשר יהיה לחזור, קודם <span dir="ltr">my_params = plt.rcParams.copy()</span>.</div>
+          <div class="reveal-step"><strong>(ג)</strong> <span dir="ltr">with plt.style.context("ggplot"):</span>. אחרי הבלוק ההגדרות הקודמות חוזרות.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 90–93. התרגיל עצמו חדש, והכלים כפי שהם בשקפים</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה <span dir="ltr">plt.rc</span> עושה</td><td class="hide">קובע ברירות מחדל לכל הגרפים שאחריו</td></tr>
+        <tr><td>מה <span dir="ltr">rcParams</span></td><td class="hide">מילון של כל ההגדרות</td></tr>
+        <tr><td>איך שומרים את ההגדרות</td><td class="hide"><span dir="ltr">plt.rcParams.copy()</span></td></tr>
+        <tr><td>איך מחזירים את ברירות המחדל</td><td class="hide"><span dir="ltr">plt.rcParams.update(plt.rcParamsDefault)</span></td></tr>
+        <tr><td>מה שני התווים האחרונים ב-<span dir="ltr">EEAA66b1</span></td><td class="hide">שקיפות</td></tr>
+        <tr><td>איך מגבילים סגנון לבלוק</td><td class="hide"><span dir="ltr">with plt.style.context(...):</span></td></tr>
+        <tr><td>שלושה גיליונות מהשקף</td><td class="hide"><span dir="ltr">fivethirtyeight</span>, <span dir="ltr">ggplot</span>, <span dir="ltr">dark_background</span></td></tr>
+        </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 90–93</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. בדקו את עצמכם</h2>
+    <div class="quiz">
+      <p class="quiz-q">משתמש כתב <span dir="ltr">plt.rc("axes", facecolor="#E6E6E6")</span> לפני שורה של גרפים. מה קורה לגרף הבא?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. {{plt.rc}} משפיע על כל גרף שבא אחריו.">גם הוא מקבל רקע אפור, כי <span dir="ltr">rc</span> קובע ברירת מחדל</button></li>
+        <li><button data-feedback="{{rc}} משנה את ברירות המחדל לכל מה שבא אחריו.">רק הגרף הראשון מושפע</button></li>
+        <li><button data-feedback="{{rc}} קובע את ברירות המחדל מיד, ולא נקשר ל-{{show}}.">שום דבר, עד <span dir="ltr">plt.show()</span></button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">איך חוזרים להגדרות שהיו לפני ההתנסות?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. כך בנוי הקוד בשקף: העתקה, התנסות ושחזור.">לשמור <span dir="ltr">plt.rcParams.copy()</span> לפני כן, ואחר כך <span dir="ltr">plt.rcParams.update(my_params)</span></button></li>
+        <li><button data-feedback="הגדרות {{rc}} מחזיקות בין גרפים, ולכן צריך לשחזר אותן.">לסגור ולפתוח את הגרף</button></li>
+        <li><button data-feedback="{{show}} רק מציגה.">להריץ <span dir="ltr">plt.show()</span></button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">מה <span dir="ltr">with plt.style.context("dark_background"):</span> עושה לגרפים שמחוץ לבלוק?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. זה היתרון של {{with}}: אחרי הבלוק ההגדרות הקודמות חוזרות.">שום דבר: הסגנון חל רק בתוך הבלוק</button></li>
+        <li><button data-feedback="זה מה ש-{{plt.style.use}} עושה, ולא {{style.context}}.">כל הגרפים שאחרי כן נשארים כהים</button></li>
+        <li><button data-feedback="{{dark_background}} מופיע ברשימת הסגנונות בשקף.">שגיאה, כי <span dir="ltr">dark_background</span> אינו סגנון</button></li>
+      </ul>
+    </div>
+    
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

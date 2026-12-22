@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seaborn על נתונים אמיתיים: זמני מרתון</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="33-seaborn-marathon">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. דוגמה: זמני סיום של מרתון</h2>
+    <aside class="think">
+      <p class="think-q">נתון זמן ביניים (<span dir="ltr">split</span>) וזמן סיום (<span dir="ltr">final</span>) של כל רץ. אם רץ רץ בקצב קבוע לאורך כל המרתון, מה היחס בין זמן הסיום לזמן ב-split?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לפי השקף split הוא הזמן בנקודת החצי, ולכן בקצב קבוע זמן הסיום הוא פי 2 מה-split. הקו המקווקו בגרף שבהמשך מצייר את התנאי הזה.</p>
+        </div>
+      </div>
+    </aside>
+    <pre><code>data = pd.read_csv(gdrive_path + 'marathon-data.csv')
+data.head()</code></pre>
+    <pre><code>   age gender     split     final
+0   33      M  01:05:38  02:08:51
+1   32      M  01:06:26  02:09:28
+2   31      M  01:06:49  02:10:42
+3   38      M  01:06:16  02:13:45
+4   31      M  01:06:32  02:13:59</code></pre>
+    <pre><code>data.dtypes</code></pre>
+    <pre><code>age        int64
+gender    object
+split     object
+final     object
+dtype: object</code></pre>
+    <p>פלט <span dir="ltr">head()</span> ו-<span dir="ltr">dtypes</span> הוא כפי שנשמר במחברת. הזמנים נקראו כמחרוזות (טיפוס <span dir="ltr">object</span>). "<span dir="ltr">split</span>" הוא מונח של ריצה ומרוצים: הזמן שלוקח להשלים מרחק מסוים, ובשקף הוא הזמן בנקודת החצי.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 101. הפלט מתוך המחברת</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. מטקסט לזמן: timedelta ו-converters</h2>
+    <pre><code>import datetime
+
+def convert_time(s):
+    h, m, s = map(int, s.split(':'))
+    return datetime.timedelta(hours=h, minutes=m, seconds=s)
+
+data = pd.read_csv(gdrive_path + 'marathon-data.csv',
+                   converters={'split': convert_time, 'final': convert_time})
+data.dtypes</code></pre>
+    <pre><code>age                 int64
+gender             object
+split     timedelta64[ns]
+final     timedelta64[ns]
+dtype: object</code></pre>
+    <table>
+      <thead><tr><th>שלב</th><th>תוצאה לדוגמה</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">"01:05:38"</span></td><td>מחרוזת</td></tr>
+        <tr><td><span dir="ltr">.split(":")</span></td><td>רשימה של שלוש מחרוזות: <span dir="ltr">["01", "05", "38"]</span></td></tr>
+        <tr><td><span dir="ltr">map(int, ...)</span></td><td>המספרים <span dir="ltr">1, 5, 38</span>, והשמה ל-<span dir="ltr">h, m, s</span></td></tr>
+        <tr><td><span dir="ltr">timedelta(...)</span></td><td>משך זמן (<span dir="ltr">1:05:38</span>)</td></tr>
+        </tbody>
+    </table>
+    <p><span class="term" data-term="timedelta"><span dir="ltr">timedelta</span></span> הוא משך זמן שפייתון יודעת לחבר, לחסר ולהשוות. <span dir="ltr">converters=</span> מפעיל את הפונקציה על כל ערך בעמודות האלה בזמן הקריאה. הפלט של <span dir="ltr">dtypes</span> הוא כפי שנשמר במחברת.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 102–106. הפלט מתוך המחברת</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. זמנים בשניות</h2>
+    <pre><code>data['split_sec'] = data['split'].dt.total_seconds()
+data['final_sec'] = data['final'].dt.total_seconds()
+data.head()</code></pre>
+    <pre><code>   age gender           split           final  split_sec  final_sec
+0   33      M 0 days 01:05:38 0 days 02:08:51     3938.0     7731.0
+1   32      M 0 days 01:06:26 0 days 02:09:28     3986.0     7768.0
+2   31      M 0 days 01:06:49 0 days 02:10:42     4009.0     7842.0</code></pre>
+    <aside class="callout callout-warn">
+      <p>במחברת המקורית השורה היא <span dir="ltr">data["split"].astype(int) / 1E9</span>, שמניחה שהערך נשמר בננו-שניות. לפי השקף, ב-<span dir="ltr">pandas 3</span> הערך נשמר במיקרו-שניות, ולכן השורה הזו נשברת. הגרסה עם <span dir="ltr">.dt.total_seconds()</span> היא התיקון שהשקף נותן.</p>
+    </aside>
+    <p>בדיקה: 1 שעה, 5 דקות ו-38 שניות הם <span dir="ltr">3600 + 300 + 38 = 3938</span> שניות. את החישוב הזה הוסיף האתר, והוא מתאים לפלט.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 107. הפלט מתוך השקף והמחברת</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. האם רצים מאטים? הקו המקווקו וה-split fraction</h2>
+    <pre><code>with sns.axes_style('white'):
+    g = sns.jointplot(x='split_sec', y='final_sec', data=data, kind='scatter')
+    g.ax_joint.plot(np.linspace(4000, 16000), np.linspace(8000, 32000), ':k')</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/33-seaborn-marathon/split-joint.png" alt="תרשים פיזור של זמן הביניים מול זמן הסיום, וקו מקווקו של קצב קבוע" loading="lazy">
+      <figcaption>הקו המקווקו הוא קצב קבוע: זמן הסיום פי 2 מזמן הביניים. רוב הנקודות מעליו. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <p>הקו המקווקו מראה איפה היה רץ בקצב קבוע לגמרי (<span dir="ltr">final = 2 × split</span>). רוב הנקודות מעליו, כלומר רוב הרצים מאטים במחצית השנייה.</p>
+    <pre><code>data['split_frac'] = 1 - 2 * data['split_sec'] / data['final_sec']
+sns.displot(data['split_frac'], kde=False, bins=40)
+plt.axvline(0, color='k', linestyle='--')
+sum(data.split_frac &lt; 0)</code></pre>
+    <pre><code>251</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/33-seaborn-marathon/split-frac-hist.png" alt="היסטוגרמה של שבר החצי עם קו אנכי ב-0" loading="lazy">
+      <figcaption>כמעט כל הערכים מימין ל-0. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <p><span class="term" data-term="split-fraction"><span dir="ltr">split_frac</span></span> שלילי: המחצית השנייה מהירה יותר, או <span dir="ltr">negative split</span>. בשקף: רק 251 רצים מתוך <span dir="ltr">37,250</span> רצו כך. המחברת כותבת "כמעט 40,000 משתתפים ורק 250": זה העיגול שלה, והפלט האמיתי הוא 251. בשורה הראשונה, <span dir="ltr">1 - 2 * 3938 / 7731 ≈ -0.0188</span>, וזה מתאים ל-<span dir="ltr">-0.018756</span> בפלט.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 108–109. הפלט מתוך המחברת והשקף</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. PairGrid: מה קשור למה</h2>
+    <pre><code>g = sns.PairGrid(data, vars=['age', 'split_sec', 'final_sec', 'split_frac'],
+                 hue='gender', palette='RdBu_r')
+g.map(plt.scatter, alpha=0.3)
+g.add_legend()</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/33-seaborn-marathon/pairgrid.png" alt="מטריצת פיזור של גיל, זמן ביניים, זמן סיום ושבר החצי, צבע לפי מגדר" loading="lazy">
+      <figcaption>כל עמודה מול כל עמודה. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <p>השקפים קוראים שני פאנלים בשורה התחתונה (שם <span dir="ltr">y</span> הוא <span dir="ltr">split_frac</span>):</p>
+    <table>
+      <thead><tr><th>פאנל</th><th>מה רואים</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">x</span> הוא <span dir="ltr">age</span></td><td>ענן שטוח: מגיל העשרים ועד השבעים <span dir="ltr">split_frac</span> טיפוסי נשאר בין 0.13 ל-0.15</td></tr>
+        <tr><td><span dir="ltr">x</span> הוא <span dir="ltr">final_sec</span></td><td>ענן שנוטה למעלה. החמישון המהיר ביותר: בערך 0.05, כמעט פיצול שווה. החמישון האיטי ביותר: 0.18, מחצית שנייה איטית יותר</td></tr>
+        </tbody>
+    </table>
+    <p>כלומר <span dir="ltr">split_frac</span> כמעט לא קשור לגיל, אבל כן קשור לזמן הסיום: רצים מהירים נוטים לפיצול קרוב לשווה. המספרים 0.05 ו-0.18 הם חציונים לפי השקף.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 110–115</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. גברים ונשים, ופילוג לפי עשורי גיל</h2>
+    <pre><code>data.groupby('gender').count()['age']</code></pre>
+    <pre><code>gender
+M    24665
+W    12585
+Name: age, dtype: int64</code></pre>
+    <pre><code>sns.kdeplot(data=data, x='split_frac', hue='gender', fill=True)</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/33-seaborn-marathon/kde-gender.png" alt="שתי עקומות צפיפות של שבר החצי, אחת לכל מגדר" loading="lazy">
+      <figcaption>יותר גברים מנשים קרובים לפיצול שווה. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <p>המחברת מעירה: יש הרבה יותר גברים מנשים שרצים קרוב לפיצול שווה. בקוד המחברת <span dir="ltr">shade=True</span> כבר מיושן, ו-<span dir="ltr">fill=True</span> הוא התחליף.</p>
+    <pre><code>data['age_dec'] = data.age.map(lambda age: 10 * (age // 10))   # 37 // 10 = 3, so 37 becomes 30
+sns.violinplot(x='age_dec', y='split_frac', hue='gender', data=data,
+               split=True, inner='quartile', palette=['lightblue', 'lightpink'])</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/33-seaborn-marathon/violin-decade.png" alt="תרשימי כינור של שבר החצי לפי עשור גיל, חצי לגברים וחצי לנשים" loading="lazy">
+      <figcaption><span dir="ltr">split=True</span> מציג גברים ונשים כשני חצאי כינור. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <p><span dir="ltr">//</span> היא חלוקה שלמה: <span dir="ltr">37 // 10 = 3</span>, ולכן 37 הופך ל-30. בקוד <span dir="ltr">inner="quartile"</span> מסמן את הרבעונים בתוך הכינור.</p>
+    <pre><code>(data.age &gt; 80).sum()</code></pre>
+    <pre><code>np.int64(7)</code></pre>
+    <aside class="callout callout-warn">
+      <p>רק 7 רצים מעל גיל 80, ולכן הכינור של הגילאים האלה מבוסס על מעט נתונים ולא כדאי לסמוך עליו. תמיד לבדוק את גודל הקבוצה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 116–119. הפלט מתוך המחברת</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. תרגול מודרך: לחשב split fraction ביד</h2>
+    <div class="hints">
+      <p class="hints-q">רץ סיים מרתון בשעתיים ו-10 דקות (7800 שניות), וזמן הביניים שלו היה שעה ו-8 דקות (4080 שניות). (א) מה <span dir="ltr">split_frac</span> שלו? (ב) האם הוא רץ פיצול שלילי? (ג) מה היה זמן הביניים לו היה רץ בקצב קבוע?</p>
+      <div class="hint">(א) הציבו בנוסחה <span dir="ltr">1 - 2 * split / final</span>.</div>
+      <div class="hint">(ב) מה סימן התוצאה?</div>
+      <div class="hint">(ג) קצב קבוע אומר <span dir="ltr">final = 2 × split</span>.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> <span dir="ltr">1 - 2 * 4080 / 7800 = 1 - 1.0462 = -0.0462</span>.</div>
+          <div class="reveal-step"><strong>(ב)</strong> כן. התוצאה שלילית, כלומר המחצית השנייה מהירה יותר (זמן הביניים ארוך מחצי זמן הסיום).</div>
+          <div class="reveal-step"><strong>(ג)</strong> 3900 שניות, חצי מ-7800.<br>זו דוגמה חדשה לפי הנוסחה בשקף, ולא נתון מהקובץ.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 109. התרגיל עצמו חדש, והחישוב לפי הנוסחה בשקף</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה <span dir="ltr">split</span> בנתונים</td><td class="hide">הזמן בנקודת החצי</td></tr>
+        <tr><td>איך הופכים מחרוזת זמן ל-<span dir="ltr">timedelta</span></td><td class="hide"><span dir="ltr">split(":")</span>, <span dir="ltr">map(int, ...)</span> ו-<span dir="ltr">timedelta(...)</span></td></tr>
+        <tr><td>איך קוראים כבר בקריאת הקובץ</td><td class="hide"><span dir="ltr">converters=</span></td></tr>
+        <tr><td>איך מקבלים שניות</td><td class="hide"><span dir="ltr">.dt.total_seconds()</span></td></tr>
+        <tr><td>הנוסחה של שבר החצי</td><td class="hide"><span dir="ltr">1 - 2 * split_sec / final_sec</span></td></tr>
+        <tr><td>מה סימן שלילי אומר</td><td class="hide">המחצית השנייה מהירה יותר (<span dir="ltr">negative split</span>)</td></tr>
+        <tr><td>כמה רצים עם פיצול שלילי</td><td class="hide">251 מתוך 37,250</td></tr>
+        <tr><td>למה לא סומכים על הכינור של גיל 80</td><td class="hide">רק 7 רצים</td></tr>
+        </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 101–119</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
+    <div class="quiz">
+      <p class="quiz-q">רץ עם <span dir="ltr">split_frac = -0.05</span>. מה זה אומר עליו?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. ערך שלילי הוא פיצול שלילי: {{split}} ארוך מחצי זמן הסיום.">הוא רץ את המחצית השנייה מהר יותר מהראשונה</button></li>
+        <li><button data-feedback="קצב קבוע נותן {{split_frac}} שווה ל-0.">הוא רץ בקצב קבוע</button></li>
+        <li><button data-feedback="האטה נותנת {{split_frac}} חיובי. רוב הרצים כאלה בנתונים.">הוא האט במחצית השנייה</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">מה <span dir="ltr">.dt.total_seconds()</span> עושה על עמודת <span dir="ltr">timedelta</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. {{1:05:38}} הופך ל-{{3938.0}}.">מחזירה את המשך בשניות, כמספר עשרוני</button></li>
+        <li><button data-feedback="התוצאה מספרית, ולכן אפשר לצייר אותה ולחשב איתה.">מחזירה מחרוזת</button></li>
+        <li><button data-feedback="{{total_seconds}} לא ממיינת.">ממיינת את הזמנים</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">בכינור של גיל 80 הנשים נראות מצטיינות. מה הזהירות הנכונה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. זו הבדיקה בסוף המחברת: תמיד לבדוק את גודל הקבוצה.">יש שם רק 7 רצים מעל 80, ולכן הצורה לא אמינה</button></li>
+        <li><button data-feedback="שינוי סוג הגרף לא פותר את המחסור בנתונים.">צריך לעבור מ-<span dir="ltr">violinplot</span> ל-<span dir="ltr">boxplot</span></button></li>
+        <li><button data-feedback="{{bins}} שייך להיסטוגרמה, ולא לכינור, והבעיה היא כמות הנתונים.">צריך להגדיל את <span dir="ltr">bins</span></button></li>
+      </ul>
+    </div>
+    
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seaborn: צפיפות, pairplot, FacetGrid ותרשים קופסה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="32-seaborn-basics">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. Seaborn: מראה אחר בשורה אחת</h2>
+    <aside class="think">
+      <p class="think-q"><span dir="ltr">Matplotlib</span> רמת-נמוכה: צריך הרבה קוד להצגה סטטיסטית משוכללת. איך <span dir="ltr">Seaborn</span> מתחברת אליה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לפי המחברת, <span dir="ltr">Seaborn</span> נותנת ממשק נוח מעל <span dir="ltr">Matplotlib</span> ומשולבת היטב עם <span dir="ltr">DataFrame</span> של <span dir="ltr">pandas</span>.</p>
+        </div>
+      </div>
+    </aside>
+    <pre><code>rng = np.random.RandomState(0)
+x = np.linspace(0, 10, 500)
+y = np.cumsum(rng.randn(500, 6), 0)
+
+plt.plot(x, y)
+plt.legend('ABCDEF', ncol=2, loc='upper left')
+
+sns.set()   # set rcParams for matplotlib
+plt.plot(x, y)
+plt.legend('ABCDEF', ncol=2, loc='upper left')</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/32-seaborn-basics/walks.png" alt="שישה מסלולים אקראיים בסגנון Seaborn עם מקרא" loading="lazy">
+      <figcaption>אותו קוד אחרי <span dir="ltr">sns.set()</span>. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <p><span dir="ltr">np.cumsum</span> מחבר צעדים אקראיים לאורך ציר: כאן שישה מסלולי הליכה אקראיים. הקוד אותו קוד, והמראה מתחלף.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 94–95</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. היסטוגרמה מול צפיפות, ושניהם יחד</h2>
+    <pre><code>data = np.random.multivariate_normal([0, 0], [[5, 2], [2, 2]], size=2000)
+data = pd.DataFrame(data, columns=['x', 'y'])
+
+for col in 'xy':
+    plt.hist(data[col], alpha=0.5)
+
+for col in 'xy':
+    sns.kdeplot(data[col], fill=True)   # kernel density estimation
+
+sns.histplot(data['x'], kde=True)
+sns.histplot(data['y'], kde=True)</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/32-seaborn-basics/kde.png" alt="שתי עקומות צפיפות חלקות" loading="lazy">
+      <figcaption><span dir="ltr">kdeplot</span> מצייר עקומה חלקה במקום עמודות. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <p><span class="term" data-term="kde"><span dir="ltr">KDE</span></span> (<span dir="ltr">kernel density estimation</span>) מצייר עקומה חלקה במקום עמודות. <span dir="ltr">histplot(kde=True)</span> נותן את שניהם יחד. הנתונים כאן אקראיים, ולכן הצורה בפועל משתנה בין הרצות.</p>
+    <pre><code>with sns.axes_style('white'):
+    sns.jointplot(x='x', y='y', data=data, kind='hex')</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/32-seaborn-basics/jointplot-hex.png" alt="תרשים משותף: צפיפות משושים במרכז, היסטוגרמה לכל ציר בשוליים" loading="lazy">
+      <figcaption><span dir="ltr">jointplot</span> מציג את התצוגה הדו-ממדית במרכז ואת ההיסטוגרמה של כל עמודה בשוליים. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 96–97</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. pairplot: כל עמודה מול כל עמודה</h2>
+    <pre><code>iris = sns.load_dataset('iris')
+iris.head()</code></pre>
+    <pre><code>   sepal_length  sepal_width  petal_length  petal_width species
+0           5.1          3.5           1.4          0.2  setosa
+1           4.9          3.0           1.4          0.2  setosa
+2           4.7          3.2           1.3          0.2  setosa
+3           4.6          3.1           1.5          0.2  setosa
+4           5.0          3.6           1.4          0.2  setosa</code></pre>
+    <pre><code>sns.pairplot(iris, hue='species')</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/32-seaborn-basics/pairplot.png" alt="מטריצת תרשימי פיזור של מדידות הפרח, צבע לפי מין" loading="lazy">
+      <figcaption>כל עמודה מול כל עמודה. עם <span dir="ltr">hue</span> האלכסון מראה <span dir="ltr">KDE</span> לכל מין. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <p>נתוני הפרחים (<span dir="ltr">iris</span>) מכילים מדידות של עלי כותרת ועלי גביע בשלושה מינים. בפלט שבשקף כל חמש השורות הראשונות הן <span dir="ltr">setosa</span>. הפלט מתוך המחברת.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 98. הפלט מתוך המחברת</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. FacetGrid: גרף אחד לכל קבוצה</h2>
+    <pre><code>titanic = pd.read_csv(gdrive_path + 'titanic.csv', index_col='PassengerId')
+grid = sns.FacetGrid(titanic, row='Sex', col='Pclass', margin_titles=True)
+grid.map(plt.hist, 'Age', bins=np.linspace(0, 80, 15))</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/32-seaborn-basics/facetgrid.png" alt="שישה היסטוגרמות של גילאים: שורה לכל מין ועמודה לכל מחלקה" loading="lazy">
+      <figcaption>כל פאנל הוא הגילאים בקבוצה אחת. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <p>השורות מתחלקות לפי מין, והעמודות לפי מחלקת הכרטיס. כל פאנל הוא היסטוגרמה של הגילאים בקבוצה.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 99</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. תרשים קופסה: איך קוראים אותו</h2>
+    <pre><code>tips = sns.load_dataset('tips')
+tips.head()</code></pre>
+    <pre><code>   total_bill   tip     sex smoker  day    time  size
+0       16.99  1.01  Female     No  Sun  Dinner     2
+1       10.34  1.66    Male     No  Sun  Dinner     3
+2       21.01  3.50    Male     No  Sun  Dinner     3
+3       23.68  3.31    Male     No  Sun  Dinner     2
+4       24.59  3.61  Female     No  Sun  Dinner     4</code></pre>
+    <pre><code>with sns.axes_style(style='ticks'):
+    g = sns.catplot(x='day', y='total_bill', hue='sex', data=tips, kind='box')
+    g.set_axis_labels('Day', 'Total Bill')</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/32-seaborn-basics/boxplot.png" alt="תרשימי קופסה של סכום החשבון לפי יום ולפי מין" loading="lazy">
+      <figcaption>כל קופסה היא קבוצה: יום ומין. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <table>
+      <thead><tr><th>חלק</th><th>משמעות</th></tr></thead>
+      <tbody>
+        <tr><td>חציון (median)</td><td>הקו שבתוך הקופסה</td></tr>
+        <tr><td><span dir="ltr">Q1</span> ו-<span dir="ltr">Q3</span></td><td>קצות הקופסה: חצי מהערכים נמצאים בתוכה</td></tr>
+        <tr><td>שפמים (whiskers)</td><td>מגיעים לנקודה הרחוקה ביותר בטווח של 1.5 כפול גובה הקופסה</td></tr>
+        <tr><td>חריגים (outliers)</td><td>נקודות מחוץ לשפמים</td></tr>
+        </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 100. הטבלאות מתוך המחברת</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. תרגול מודרך: איזה גרף למה</h2>
+    <div class="hints">
+      <p class="hints-q">לכל משימה, איזה כלי של <span dir="ltr">Seaborn</span> מתאים? (א) להשוות את ההתפלגות של <span dir="ltr">total_bill</span> לפי יום. (ב) לראות כל מדידה מול כל מדידה במאגר עם ארבע עמודות מספריות. (ג) להציג היסטוגרמה נפרדת של <span dir="ltr">Age</span> לכל צירוף של <span dir="ltr">Sex</span> ו-<span dir="ltr">Pclass</span>.</p>
+      <div class="hint">(א) איזה גרף מציג חציון וטווח לכל קבוצה?</div>
+      <div class="hint">(ב) איזה גרף מציג כל זוג עמודות?</div>
+      <div class="hint">(ג) איזה גרף נותן פאנל לכל צירוף של שתי קטגוריות?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> <span dir="ltr">catplot(kind="box")</span>.</div>
+          <div class="reveal-step"><strong>(ב)</strong> <span dir="ltr">pairplot</span>.</div>
+          <div class="reveal-step"><strong>(ג)</strong> <span dir="ltr">FacetGrid</span> עם <span dir="ltr">row="Sex", col="Pclass"</span>, ואז <span dir="ltr">grid.map(plt.hist, "Age")</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 94–100. התרגיל עצמו חדש, והכלים כפי שהם בשקפים</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה <span dir="ltr">sns.set()</span> עושה</td><td class="hide">קובע את מראה <span dir="ltr">Seaborn</span> ב-<span dir="ltr">Matplotlib</span></td></tr>
+        <tr><td>מה <span dir="ltr">np.cumsum</span></td><td class="hide">צבירת סכום: שישה מסלולי הליכה אקראיים</td></tr>
+        <tr><td>מה <span dir="ltr">KDE</span></td><td class="hide">עקומה חלקה במקום עמודות</td></tr>
+        <tr><td>מה <span dir="ltr">jointplot</span></td><td class="hide">תצוגה דו-ממדית עם היסטוגרמה לכל ציר</td></tr>
+        <tr><td>מה <span dir="ltr">pairplot</span></td><td class="hide">כל עמודה מול כל עמודה</td></tr>
+        <tr><td>מה <span dir="ltr">FacetGrid</span></td><td class="hide">גרף נפרד לכל קבוצה</td></tr>
+        <tr><td>שפמי תרשים הקופסה מגיעים עד</td><td class="hide">הנקודה הרחוקה ביותר בטווח של 1.5 כפול גובה הקופסה</td></tr>
+        <tr><td>מה בתוך הקופסה</td><td class="hide">חצי מהערכים</td></tr>
+        </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 94–100</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
+    <div class="quiz">
+      <p class="quiz-q">גרף של התפלגות סכומי חשבונות לפי ארבעה ימים ושני מינים, בקבוצות. איזה גרף של <span dir="ltr">Seaborn</span> מתאים?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. כך בנוי הגרף בשקף: קופסה לכל יום ולכל מין."><span dir="ltr">catplot(kind="box")</span> עם <span dir="ltr">x="day"</span> ו-<span dir="ltr">hue="sex"</span></button></li>
+        <li><button data-feedback="{{pairplot}} מציג כל עמודה מול כל עמודה, ולא התפלגות לפי קבוצות."><span dir="ltr">pairplot</span></button></li>
+        <li><button data-feedback="{{set}} משנה מראה ולא מצייר."><span dir="ltr">sns.set()</span></button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">בתרשים קופסה יש נקודות בודדות מעל השפם העליון. מה הן?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון, לפי השקף.">חריגים: נקודות מחוץ לטווח של 1.5 כפול גובה הקופסה</button></li>
+        <li><button data-feedback="לפי השקף החציון הוא הקו שבתוך הקופסה, לא נקודה מעל השפם.">החציון</button></li>
+        <li><button data-feedback="{{Q3}} הוא הקצה העליון של הקופסה עצמה."><span dir="ltr">Q3</span></button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">למה הצורה של שני גרפי <span dir="ltr">histplot(kde=True)</span> על נתונים שנוצרו באקראי משתנה בין הרצות?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. הנתונים נוצרים בכל הרצה מחדש, ולכן הצורה משתנה מעט.">כי הנתונים נוצרו באקראי, והעקומה מתארת את הנתונים שנוצרו</button></li>
+        <li><button data-feedback="הרעש כבר בנתונים שנוצרו.">כי <span dir="ltr">Seaborn</span> מוסיפה רעש</button></li>
+        <li><button data-feedback="{{show}} רק מציגה. הסיבה היא שהנתונים עצמם נוצרים בכל הרצה מחדש.">כי <span dir="ltr">plt.show()</span> מערבבת את הנתונים בכל פעם</button></li>
+      </ul>
+    </div>
+    
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

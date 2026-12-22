@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>תלת-ממד וקווי מתאר</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="29-matplotlib-3d-contour">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. שלושה מספרים לכל נקודה: רשת x ו-y ופונקציה z</h2>
+    <aside class="think">
+      <p class="think-q">נתונים 50 ערכים של <span dir="ltr">x</span> ו-40 ערכים של <span dir="ltr">y</span>. כמה נקודות יש ברשת שמכילה כל צירוף של <span dir="ltr">x</span> ו-<span dir="ltr">y</span>, ומה צורת המטריצה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>2000 נקודות (50 כפול 40), ומטריצה בצורה <span dir="ltr">(40, 50)</span>: 40 שורות (ערכי <span dir="ltr">y</span>) ו-50 עמודות (ערכי <span dir="ltr">x</span>). זה מה שהפלט של המחברת מראה.</p>
+        </div>
+      </div>
+    </aside>
+    <pre><code>def f(x, y):
+    return np.sin(x) ** 10 + np.cos(10 + y * x) * np.cos(x)
+
+x = np.linspace(0, 5, 50)
+y = np.linspace(0, 5, 40)
+
+X, Y = np.meshgrid(x, y)   # create a 2-d matrix from each array
+Z = f(X, Y)
+
+print(X, X.shape)
+print(Y, Y.shape)
+print(Z, Z.shape)</code></pre>
+    <pre><code>[[0.         0.10204082 0.20408163 ... 4.79591837 4.89795918 5.        ]
+ ...
+ [0.         0.10204082 0.20408163 ... 4.79591837 4.89795918 5.        ]] (40, 50)
+[[0.         0.         0.         ... 0.         0.         0.        ]
+ ...
+ [5.         5.         5.         ... 5.         5.         5.        ]] (40, 50)
+[[-0.83907153 -0.83470697 -0.8216586  ...  0.8956708   0.68617261
+   0.41940746]
+ ...] (40, 50)</code></pre>
+    <p>הפלט מקוצר בנקודות, בדיוק כמו במחברת. כל השורות של <span dir="ltr">X</span> זהות (ערכי <span dir="ltr">x</span> משמאל לימין), ובכל שורה של <span dir="ltr">Y</span> כל הערכים שווים. <span dir="ltr">**</span> הוא העלאה בחזקה. <span class="term" data-term="meshgrid"><span dir="ltr">meshgrid</span></span> מייצר מכל מערך חד-ממדי מטריצה דו-ממדית שבה כל נקודה ברשת מופיעה פעם אחת.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 61–62. הפלט מתוך המחברת</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. משטח תלת-ממדי ומצלמה</h2>
+    <pre><code>from mpl_toolkits.mplot3d import Axes3D
+fig = plt.figure()
+ax = fig.add_subplot(111, projection='3d')
+surf = ax.plot_surface(X, Y, Z, linewidth=0, antialiased=False)
+plt.show()</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/29-matplotlib-3d-contour/surface.png" alt="משטח תלת-ממדי של הפונקציה f" loading="lazy">
+      <figcaption><span dir="ltr">plot_surface</span> על <span dir="ltr">X</span>, <span dir="ltr">Y</span> ו-<span dir="ltr">Z</span>. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <p><span dir="ltr">111</span> הוא גריד של שורה אחת ועמודה אחת, מיקום אחד: כמו <span dir="ltr">add_subplot(1, 1, 1)</span>. הספרה הראשונה היא מספר השורות, השנייה מספר העמודות, והשלישית המיקום של הציר בגריד.</p>
+    <pre><code>ax.view_init(45, 45)       # elevation, azimuth (degrees)
+ax.view_init(90, 270)      # looks straight down from above</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/29-matplotlib-3d-contour/surface-view.png" alt="אותו משטח, מזווית של 45 מעלות" loading="lazy">
+      <figcaption><span dir="ltr">view_init(45, 45)</span> מסובב את המצלמה. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <p><span dir="ltr">view_init(elevation, azimuth)</span>: זווית כלפי מעלה מהרצפה, ואז סיבוב. גובה <span dir="ltr">90</span> מסתכל ישר מלמעלה. <span dir="ltr">ax.scatter(X, Y, Z, c=Z, cmap="viridis")</span> הופך כל נקודת רשת לנקודה, וצובע לפי הגובה <span dir="ltr">Z</span>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 62–64</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. קווי מתאר: contour, contourf, imshow</h2>
+    <p>לפעמים נוח להציג נתונים תלת-ממדיים בשני ממדים. לכך יש שלוש פונקציות: <span dir="ltr">plt.contour</span>, <span dir="ltr">plt.contourf</span> ו-<span dir="ltr">plt.imshow</span>. <span dir="ltr">contour</span> מקבל רשת של ערכי <span dir="ltr">x</span>, רשת של ערכי <span dir="ltr">y</span> ורשת של ערכי <span dir="ltr">z</span>: <span dir="ltr">x</span> ו-<span dir="ltr">y</span> הם המיקום, ו-<span dir="ltr">z</span> מיוצג ברמות המתאר.</p>
+    <pre><code>plt.contour(X, Y, Z, colors='black')</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/29-matplotlib-3d-contour/contour.png" alt="קווי מתאר שחורים של הפונקציה, חלקם מקווקים" loading="lazy">
+      <figcaption>כל קו מחבר נקודות באותו גובה, כמו במפת טיולים. כשהצבע אחד, קווים מקווקים מייצגים ערכים שליליים. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <pre><code>plt.contour(X, Y, Z, 20, cmap='RdGy')
+plt.colorbar()
+
+plt.contourf(X, Y, Z, 20, cmap='RdGy')   # fills between the lines
+plt.colorbar()</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/29-matplotlib-3d-contour/contourf.png" alt="קווי מתאר ממולאים בצבע, עם סרגל צבעים" loading="lazy">
+      <figcaption><span dir="ltr">20</span> הוא מספר הרמות, ו-<span dir="ltr">contourf</span> ממלא את השטח בין הקווים. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <pre><code>plt.imshow(Z, extent=[0, 5, 0, 5], origin='lower', cmap='RdGy', aspect=1)
+plt.colorbar()
+plt.show()</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/29-matplotlib-3d-contour/imshow.png" alt="התמונה החלקה של Z עם סרגל צבעים" loading="lazy">
+      <figcaption><span dir="ltr">imshow</span> מציג את <span dir="ltr">Z</span> כפיקסלים ומשלים ביניהם. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <table>
+      <thead><tr><th>פקודה</th><th>מה היא נותנת</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">contour</span></td><td>קווי מתאר</td></tr>
+        <tr><td><span dir="ltr">contourf</span></td><td>אותם קווים, כשהשטח בין הקווים ממולא</td></tr>
+        <tr><td><span dir="ltr">imshow</span></td><td><span dir="ltr">Z</span> כפיקסלים. <span dir="ltr">extent</span> קובע את ערכי הצירים, ו-<span dir="ltr">origin="lower"</span> שם את שורה 0 למטה</td></tr>
+        </tbody>
+    </table>
+    <aside class="callout callout-note">
+      <p>המחברת כוללת גם דוגמת שריפות שמסומנת <span dir="ltr">[Skip]</span>. היא לא נכללת באתר.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 65–67</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. תרגול מודרך: לקרוא מצלמה ומתאר</h2>
+    <div class="hints">
+      <p class="hints-q">(א) <span dir="ltr">view_init(90, 270)</span> על משטח: מה רואים? (ב) מה נותן <span dir="ltr">plt.contour(X, Y, Z, 20, cmap="RdGy")</span> לעומת <span dir="ltr">plt.contour(X, Y, Z, colors="black")</span>? (ג) מה צורת <span dir="ltr">Z</span> אם <span dir="ltr">x</span> כולל 60 ערכים ו-<span dir="ltr">y</span> כולל 30?</p>
+      <div class="hint">(א) מה מציין הערך 90 בפרמטר הראשון?</div>
+      <div class="hint">(ב) כמה רמות וכמה צבעים?</div>
+      <div class="hint">(ג) מה בשורות ומה בעמודות, לפי הפלט <span dir="ltr">(40, 50)</span>?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> גובה 90 מסתכל ישר מלמעלה, ולכן רואים מפה דו-ממדית של המשטח.</div>
+          <div class="reveal-step"><strong>(ב)</strong> הראשון נותן 20 רמות בצבעים של מפת <span dir="ltr">RdGy</span> (ועם <span dir="ltr">colorbar</span> אפשר לקרוא את הערכים). השני נותן קווים שחורים, וקווים מקווקים לערכים שליליים.</div>
+          <div class="reveal-step"><strong>(ג)</strong> <span dir="ltr">(30, 60)</span>: שורות לפי <span dir="ltr">y</span> ועמודות לפי <span dir="ltr">x</span>, כמו <span dir="ltr">(40, 50)</span> במחברת, שבה <span dir="ltr">y</span> כולל 40 ו-<span dir="ltr">x</span> כולל 50. זו מסקנה מהמחברת ולא פלט מוצג.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 61–67. התרגיל עצמו חדש, והמסקנות לפי השקפים והפלט במחברת</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה <span dir="ltr">meshgrid</span> עושה</td><td class="hide">מייצר מכל מערך חד-ממדי מטריצה דו-ממדית של כל זוגות <span dir="ltr">x</span>,<span dir="ltr">y</span></td></tr>
+        <tr><td>צורת <span dir="ltr">Z</span> כש-<span dir="ltr">x</span> 50 ערכים ו-<span dir="ltr">y</span> 40</td><td class="hide"><span dir="ltr">(40, 50)</span></td></tr>
+        <tr><td>מה <span dir="ltr">111</span></td><td class="hide">שורה אחת, עמודה אחת, מיקום 1</td></tr>
+        <tr><td>מה <span dir="ltr">view_init(90, 270)</span></td><td class="hide">מסתכל ישר מלמעלה</td></tr>
+        <tr><td>מה <span dir="ltr">contour</span> מצייר</td><td class="hide">קווי גובה שווה</td></tr>
+        <tr><td>מה מוסיף <span dir="ltr">contourf</span></td><td class="hide">צבע בין הקווים</td></tr>
+        <tr><td>מה <span dir="ltr">extent</span> ב-<span dir="ltr">imshow</span></td><td class="hide">ערכי הצירים של התמונה</td></tr>
+        <tr><td>מה <span dir="ltr">origin="lower"</span></td><td class="hide">שורה 0 למטה</td></tr>
+        </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 61–67</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. בדקו את עצמכם</h2>
+    <div class="quiz">
+      <p class="quiz-q">בקוד <span dir="ltr">Z = f(X, Y)</span> כש-<span dir="ltr">X</span> ו-<span dir="ltr">Y</span> בצורה <span dir="ltr">(40, 50)</span>. מה צורת <span dir="ltr">Z</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. {{f}} מופעלת על כל זוג, ולכן {{Z}} באותה צורה כמו {{X}} ו-{{Y}}."><span dir="ltr">(40, 50)</span>: ערך אחד לכל נקודה ברשת</button></li>
+        <li><button data-feedback="{{Z}} הוא ערך לכל זוג {{(x, y)}}, ולא וקטור של {{x}} בלבד."><span dir="ltr">(50,)</span></button></li>
+        <li><button data-feedback="מספר הערכים 2000, אבל {{Z}} שומר על הצורה של הרשת, {{(40, 50)}}."><span dir="ltr">(2000,)</span></button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">איזה כלי מציג את אותם נתונים כשהרמות ממולאות בצבע, ולא רק קווים?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. ה-{{f}} מציין &quot;filled&quot;."><span dir="ltr">plt.contourf</span></button></li>
+        <li><button data-feedback="{{contour}} מצייר קווים בלבד, גם כשיש הרבה רמות."><span dir="ltr">plt.contour</span> עם <span dir="ltr">20</span></button></li>
+        <li><button data-feedback="{{view_init}} מזיז מצלמה בגרף תלת-ממדי."><span dir="ltr">view_init</span></button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">בקווי מתאר בצבע אחד (<span dir="ltr">colors="black"</span>) מופיעים קווים מקווקים. מה הם מציינים?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון, לפי השקף: כשצבע אחד בשימוש, קווים מקווקים הם ערכים שליליים.">ערכים שליליים</button></li>
+        <li><button data-feedback="השקף מקשר מקווקו לערכים שליליים, ולא לגובה גבוה.">הגבהים הגבוהים ביותר</button></li>
+        <li><button data-feedback="קו מקווקו מציין ערך שלילי, ולא היעדר נתונים.">אזורים בלי נתונים</button></li>
+      </ul>
+    </div>
+    
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

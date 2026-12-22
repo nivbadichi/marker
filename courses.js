@@ -36,7 +36,7 @@ window.STUDY_HUB = {
           desc: 'קריפטוגרפיה, תקיפות רשת ו-TLS, אבטחת אפליקציות ווב, קוד מאובטח, אבטחת מערכת ההפעלה ובידוד, ונוזקות, עם מבחני תרגול בשלוש רמות קושי.',
           chips: ['ד״ר ערן קאופמן', 'בהמשך הסמסטר: עוד נושא 1'] },
         { slug: 'scientific-python', title: 'תכנות מדעי בשפת פייתון', titleEn: 'Scientific Programming with Python',
-          mark: 'פ', color: 'mustard', chapters: 24,
+          mark: 'פ', color: 'mustard', chapters: 33,
           desc: 'מחזור החיים של הנתונים, יסודות פייתון, פונקציות, מחלקות וקבצים, מבני נתונים, חקר נתונים, ביטויים רגולריים, NumPy, ו-pandas עם groupby וטבלאות ציר.',
           chips: ['מירי נודלמן', 'בלי מבחן'] },
         { slug: 'cloud-computing', title: 'מחשוב ענן', titleEn: 'Cloud Computing',

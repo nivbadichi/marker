@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Matplotlib ו-pyplot: קווים, סגנונות ופאנלים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="25-matplotlib-pyplot">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. Matplotlib ו-pyplot: קנבס אחד, הרבה קווים</h2>
+    <aside class="think">
+      <p class="think-q">לפני שרואים קוד: אם מציירים שני קווים בזה אחר זה, בלי להגיד איפה, על איזה ציור הם נוחתים?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לפי ההרצאה, שני הקווים נוחתים על אותם צירים: pyplot הוא קנבס שכל קריאה ל-<span dir="ltr">plt.plot()</span> מציירת עליו. כך עובד הקוד שבהמשך הפרק.</p>
+        </div>
+      </div>
+    </aside>
+    <p><span dir="ltr">Matplotlib</span> היא ספריית ציור שנבנתה בהשראת <span dir="ltr">MATLAB</span>, והיא עובדת עם רשימות, מערכי <span dir="ltr">NumPy</span> ו-<span dir="ltr">pandas</span>. הממשק הפשוט שלה נקרא <span dir="ltr">pyplot</span>: קנבס ש-<span dir="ltr">plt.plot()</span>, <span dir="ltr">plt.title()</span> וחבריהן מציירים עליו. <span dir="ltr">Seaborn</span>, שהפרק על <span dir="ltr">seaborn</span> עוסק בה, בנויה מעל <span dir="ltr">Matplotlib</span>.</p>
+    <pre><code>import matplotlib as mpl
+import matplotlib.pyplot as plt
+import numpy as np, pandas as pd, seaborn as sns</code></pre>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 3–4</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. שני קווים על אותם צירים</h2>
+    <pre><code>x = np.linspace(0, 10, 100)
+y = np.linspace(0, 10, 10)
+print(y)
+plt.plot(x, np.sin(x))
+plt.plot(y, np.cos(y))
+plt.show()</code></pre>
+    <pre><code>[ 0.          1.11111111  2.22222222  3.33333333  4.44444444  5.55555556
+  6.66666667  7.77777778  8.88888889 10.        ]</code></pre>
+    <p>הפלט הוא הפלט השמור במחברת. <span dir="ltr">y</span> מכיל רק 10 נקודות, ולכן קו ה-<span dir="ltr">cos</span> שמצויר ממנו נראה משוני, בעוד ש-<span dir="ltr">sin</span> מצויר מ-100 נקודות.</p>
+    <figure class="pdf-figure">
+      <img src="../figures/25-matplotlib-pyplot/two-lines.png" alt="שני קווים על אותם צירים: סינוס חלק וקוסינוס משונן" loading="lazy">
+      <figcaption>שני הקווים על אותם צירים: ה-<span dir="ltr">cos</span> משונן כי יש לו רק 10 נקודות. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 5. הפלט מתוך המחברת</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. מחרוזת פורמט: צבע וסגנון קו במחרוזת קצרה אחת</h2>
+    <p>הארגומנט השלישי של <span dir="ltr">plt.plot()</span> הוא מחרוזת פורמט, שדוחסת צבע וסגנון קו לקוד קצר. <span dir="ltr">"-"</span> הוא קו רציף, <span dir="ltr">"--"</span> קו מקוקו.</p>
+    <table>
+      <thead><tr><th>מחרוזת</th><th>צבע</th><th>סגנון קו</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">"r-"</span></td><td>אדום (<span dir="ltr">r</span>)</td><td>רציף (<span dir="ltr">-</span>)</td></tr>
+        <tr><td><span dir="ltr">"k--"</span></td><td>שחור (<span dir="ltr">k</span>)</td><td>מקוקו (<span dir="ltr">--</span>)</td></tr>
+        </tbody>
+    </table>
+    <p>האותיות הן צבעים: <span dir="ltr">r g b c m y k w</span> (כש-<span dir="ltr">k</span> הוא שחור). הסמלים הם סגנונות קו: <span dir="ltr">-</span> <span dir="ltr">--</span> <span dir="ltr">-.</span> <span dir="ltr">:</span>. סגנון יכול להיות בן שני תווים, כמו ב-<span dir="ltr">"k--"</span>.</p>
+    <pre><code>plt.plot(x, np.sin(2*x), '-')
+plt.plot(x, np.cos(2*x), '--')</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/25-matplotlib-pyplot/line-styles.png" alt="סינוס כקו רציף וקוסינוס כקו מקוקו" loading="lazy">
+      <figcaption><span dir="ltr">"-"</span> מצייר קו רציף ו-<span dir="ltr">"--"</span> קו מקוקו. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 6–10</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. שמירה לקובץ</h2>
+    <pre><code>plt.plot(x, np.sin(x), 'r-')
+plt.plot(x, np.cos(x), 'k--')
+plt.savefig('sinus.png')
+
+from IPython.display import Image
+Image('sinus.png')</code></pre>
+    <p><span dir="ltr">savefig()</span> כותבת את התמונה למכונת ה-<span dir="ltr">Colab</span>, ו-<span dir="ltr">Image()</span> מציגה אותה שוב.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 11</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. שתי דרכים לחלק ציור לפאנלים</h2>
+    <table>
+      <thead><tr><th></th><th>מצבי (Stateful)</th><th>מונחה עצמים</th></tr></thead>
+      <tbody>
+        <tr><td>הרעיון</td><td><span dir="ltr">plt.subplot(rows, cols, n)</span> בוחרת את הפאנל הנוכחי, וה-<span dir="ltr">plt.plot()</span> הבא מצייר בו</td><td><span dir="ltr">fig, ax = plt.subplots(2)</span> מחזירה את הצירים כעצמים, וקוראים ישר ל-<span dir="ltr">ax[0].plot()</span></td></tr>
+        <tr><td>ספירה</td><td>פאנלים ממוספרים מ-1, משמאל לימין ומלמעלה למטה</td><td>אינדקס של <span dir="ltr">ax</span> מתחיל ב-0</td></tr>
+        </tbody>
+    </table>
+    <pre><code>plt.figure()                    # an empty figure
+plt.subplot(2, 1, 1)             # grid of 2 rows, 1 column; panel 1 is current
+plt.plot(x, np.sin(x))
+plt.subplot(2, 1, 2)             # same grid; panel 2 is current
+plt.plot(x, np.cos(x))</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/25-matplotlib-pyplot/subplot-two-panels.png" alt="שני פאנלים אחד מעל השני: סינוס למעלה וקוסינוס למטה" loading="lazy">
+      <figcaption>הקוד המצבי: פאנל 1 עם <span dir="ltr">sin</span> ופאנל 2 עם <span dir="ltr">cos</span>. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <pre><code>fig, ax = plt.subplots(2)
+ax[0].plot(x, np.sin(x))
+ax[1].plot(y, np.cos(y))</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/25-matplotlib-pyplot/subplots-oo.png" alt="אותה מבנה בסגנון מונחה עצמים: הפאנל התחתון משונן כי הוא מצויר מ-y" loading="lazy">
+      <figcaption>הקוד המונחה עצמים. <span dir="ltr">ax[1]</span> מצייר את <span dir="ltr">y</span> בן 10 הנקודות, ולכן הוא משונן. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <aside class="callout callout-note">
+      <p>שני הסגנונות מציירים אותו דבר. לפי ההרצאה תפגשו את שניהם ברשת, ולכן כדאי להכיר אותם.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 12–18</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. תרגול מודרך: מי מצייר איפה</h2>
+    <div class="hints">
+      <p class="hints-q">נתון הקוד <span dir="ltr">fig, ax = plt.subplots(3)</span>. (א) באיזה אינדקס ניגשים לפאנל השלישי? (ב) מה מצייר <span dir="ltr">plt.plot(x, np.sin(x), "b-.")</span>? (ג) בסגנון המצבי עם <span dir="ltr">plt.subplot(3, 1, 3)</span>, איזה פאנל נבחר?</p>
+      <div class="hint">(א) באיזה מספר מתחיל האינדקס של <span dir="ltr">ax</span>?</div>
+      <div class="hint">(ב) פרקו את המחרוזת לצבע ולסגנון קו, לפי האותיות והסמלים שבטבלה.</div>
+      <div class="hint">(ג) באיזה מספר מתחילה הספירה במצבי, ובאיזה סדר?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> <span dir="ltr">ax[2]</span>, כי האינדקס מתחיל ב-0: <span dir="ltr">ax[0]</span> ו-<span dir="ltr">ax[1]</span> באים קודם.</div>
+          <div class="reveal-step"><strong>(ב)</strong> <span dir="ltr">b</span> הוא כחול, ו-<span dir="ltr">-.</span> הוא סגנון קו (קו ונקודה לסירוגין). קו כחול בסגנון הזה.</div>
+          <div class="reveal-step"><strong>(ג)</strong> הפאנל השלישי מתוך שלוש שורות בעמודה אחת, כלומר התחתון. הספירה במצבי מתחילה ב-1.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 13–18. התרגיל עצמו חדש, והמסקנות לפי הכללים בשקפים</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה <span dir="ltr">pyplot</span></td><td class="hide">קנבס ש-<span dir="ltr">plt.plot()</span> ו-<span dir="ltr">plt.title()</span> מציירים עליו</td></tr>
+        <tr><td>מה <span dir="ltr">"r--"</span></td><td class="hide">אדום, מקוקו</td></tr>
+        <tr><td>האותיות של הצבעים</td><td class="hide"><span dir="ltr">r g b c m y k w</span></td></tr>
+        <tr><td>סגנונות הקו</td><td class="hide"><span dir="ltr">-</span> <span dir="ltr">--</span> <span dir="ltr">-.</span> <span dir="ltr">:</span></td></tr>
+        <tr><td>איפה מתחילה הספירה ב-<span dir="ltr">plt.subplot</span></td><td class="hide">ב-1, משמאל לימין ומלמעלה למטה</td></tr>
+        <tr><td>איפה מתחילה הספירה ב-<span dir="ltr">ax[...]</span></td><td class="hide">ב-0</td></tr>
+        <tr><td>מה שומרת <span dir="ltr">savefig()</span></td><td class="hide">את התמונה, למכונת ה-<span dir="ltr">Colab</span></td></tr>
+        <tr><td>למה ה-<span dir="ltr">cos</span> משונן</td><td class="hide">כי <span dir="ltr">y</span> כולל רק 10 נקודות</td></tr>
+        </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 3–18</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
+    <div class="quiz">
+      <p class="quiz-q">מישהו כותב <span dir="ltr">fig, ax = plt.subplots(2)</span> ואחר כך <span dir="ltr">ax[2].plot(x, y)</span>. מה יקרה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. שני פאנלים נותנים אינדקסים 0 ו-1, והאינדקס מתחיל ב-0 כמו בכל רצף בפייתון.">שגיאה, כי יש רק <span dir="ltr">ax[0]</span> ו-<span dir="ltr">ax[1]</span></button></li>
+        <li><button data-feedback="{{subplots(2)}} יוצר שני פאנלים בלבד. הספירה מ-1 שייכת ל-{{plt.subplot}}, לא ל-{{ax}}.">יצויר הפאנל השלישי</button></li>
+        <li><button data-feedback="האינדקס של {{ax}} מתחיל ב-0, ולכן הפאנל השני הוא {{ax[1]}}.">יצויר הפאנל השני, כי האינדקסים מתחילים ב-1</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">קו שמצויר מ-10 נקודות נראה משונן, וקו שמצויר מ-100 נקודות נראה חלק. מה הכלל?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. ה-{{cos}} של {{y}} בן 10 הנקודות משונן, וה-{{sin}} של {{x}} בן 100 הנקודות חלק."><span dir="ltr">Matplotlib</span> מחברת את הנקודות שניתנו, ולכן מעט נקודות נותנות קו משונן</button></li>
+        <li><button data-feedback="הצבע והסגנון לא משפיעים על מספר הנקודות שהקו נבנה מהן.">הסגנון <span dir="ltr">"-"</span> מחליק קווים רק כשהצבע כחול</button></li>
+        <li><button data-feedback="{{plt.show()}} רק מציגה את הציור."><span dir="ltr">plt.show()</span> מחליקה קווים אוטומטית</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">אחרי <span dir="ltr">plt.subplot(2, 1, 2)</span> קוראים ל-<span dir="ltr">plt.plot(x, y)</span>. איפה מצויר הקו?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. {{plt.plot()}} מצייר על הפאנל הנוכחי, ו-{{(2, 1, 2)}} הוא פאנל 2 בגריד של שתי שורות.">בפאנל התחתון, כי הוא הפאנל הנוכחי</button></li>
+        <li><button data-feedback="פאנל 1 הוא העליון. כאן נבחר פאנל 2.">בפאנל העליון</button></li>
+        <li><button data-feedback="{{plt.plot()}} מצייר רק על הפאנל הנוכחי.">בשני הפאנלים</button></li>
+      </ul>
+    </div>
+    
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

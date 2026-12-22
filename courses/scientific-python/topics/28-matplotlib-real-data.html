@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>נתונים אמיתיים: יהלומים וערי קליפורניה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="28-matplotlib-real-data">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. נתונים אמיתיים: יהלומים וערים בקליפורניה</h2>
+    <aside class="think">
+      <p class="think-q">בטבלה של כ-54 אלף יהלומים, אורך ורוחב אמורים להיות כמעט שווים ביהלום עגול. איך אפשר להשאיר רק יהלומים כאלה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לפי השקף משווים בין אורך לרוחב ושומרים רק שורות שבהן ההפרש קטן מ-0.1 מ"מ, וגם <span dir="ltr">x</span> גדול מ-1. שני התנאים מחוברים ב-<span dir="ltr">&</span>.</p>
+        </div>
+      </div>
+    </aside>
+    <p>שתי הדוגמאות בפרק הן קובץ היהלומים (<span dir="ltr">diamonds.csv</span>) וקובץ הערים של קליפורניה (<span dir="ltr">california_cities.csv</span>). כל פלט שמוצג כאן נלקח מהפלט השמור במחברת או מהשקפים.</p>
+    <pre><code>df = pd.read_csv(gdrive_path + 'diamonds.csv')
+print(df.head())</code></pre>
+    <pre><code>   #  carat      cut color clarity  depth  table  price     x     y     z
+0  1   0.23    Ideal     E     SI2   61.5   55.0    326  3.95  3.98  2.43
+1  2   0.21  Premium     E     SI1   59.8   61.0    326  3.89  3.84  2.31
+2  3   0.23     Good     E     VS1   56.9   65.0    327  4.05  4.07  2.31</code></pre>
+    <p>שלוש השורות הראשונות של הפלט, כפי שהן בשקף.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 44–45. הפלט מתוך השקף</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. סינון שורות עם שני תנאים</h2>
+    <pre><code>diamonds = df.loc[((df.y - df.x).abs() &lt; 0.1) &amp; (df.x &gt; 1)]</code></pre>
+    <table>
+      <thead><tr><th>חלק</th><th>מה הוא עושה</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">(df.y - df.x).abs() < 0.1</span></td><td>ההפרש בין אורך לרוחב, בערך מוחלט, קטן מ-0.1 מ"מ: היהלום כמעט עגול</td></tr>
+        <tr><td><span dir="ltr">df.x > 1</span></td><td>הרוחב גדול מ-1 מ"מ</td></tr>
+        <tr><td><span dir="ltr">&</span></td><td>שורה נשארת רק כשהשני תנאים True</td></tr>
+        <tr><td>הסוגריים</td><td>כל תנאי צריך סוגריים משלו</td></tr>
+        </tbody>
+    </table>
+    <p>כל תנאי מייצר <span dir="ltr">Series</span> של True ו-False. לפי השקף, אחרי הסינון נשארו <span dir="ltr">52015</span> יהלומים מתוך <span dir="ltr">53940</span>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 46–49</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. scatter על יהלומים: להקטין את הגודל, ולצבוע לפי קטגוריה</h2>
+    <pre><code>plt.scatter(diamonds.x, diamonds.carat, s=diamonds.price, alpha=0.3, cmap='jet')</code></pre>
+    <p>המחברת מציגה כאן אזהרה: <span dir="ltr">UserWarning: No data for colormapping provided via "c". Parameters "cmap" will be ignored</span>. <span class="term" data-term="colormap"><span dir="ltr">cmap</span></span> ממפה את ערכי <span dir="ltr">c</span>, ובלי <span dir="ltr">c</span> אין מה למפות. בנוסף <span dir="ltr">s=diamonds.price</span> נותן עיגולים ענקיים, כי המחירים מגיעים עד 18,000 והגודל נמדד בנקודות בריבוע, ולכן העיגולים מכסים הכול.</p>
+    <pre><code>plt.scatter(diamonds.x, diamonds.carat, s=diamonds.price/20, alpha=0.3)</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/28-matplotlib-real-data/diamonds-scatter.png" alt="פיזור של קראט מול רוחב; עיגולים שקופים בגודל לפי המחיר" loading="lazy">
+      <figcaption><span dir="ltr">price/20</span> שומר על סדר הגדלים אבל הופך אותם לקריאים. רוחב גדול יותר, יותר קראטים. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 50–51</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. סדר טבעי לקטגוריות: reindex ו-Categorical</h2>
+    <pre><code>cut_order = ['Fair', 'Good', 'Very Good', 'Premium', 'Ideal']
+diamonds.cut.value_counts().reindex(cut_order).plot.bar()
+
+diamonds.cut.unique()</code></pre>
+    <pre><code>['Ideal' 'Premium' 'Good' 'Very Good' 'Fair']</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/28-matplotlib-real-data/cut-bars.png" alt="עמודות של מספר היהלומים בכל איכות חיתוך, מ-Fair עד Ideal" loading="lazy">
+      <figcaption><span dir="ltr">value_counts()</span> ממיין לפי כמות, ו-<span dir="ltr">reindex()</span> מסדר את העמודות לפי איכות. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <p>הפלט של <span dir="ltr">print(diamonds.cut.unique())</span> הוא כפי שנשמר במחברת. <span dir="ltr">value_counts()</span> ממיין לפי כמות, ו-<span dir="ltr">reindex()</span> מסדר את העמודות בסדר האיכות.</p>
+    <pre><code>sorted_color = sorted(df.color.unique())
+color_cat = pd.Categorical(df.color, ordered=True, categories=sorted_color)
+color_cat.codes</code></pre>
+    <pre><code>['D', 'E', 'F', 'G', 'H', 'I', 'J']
+array([1, 1, 1, ..., 0, 4, 0], dtype=int8)</code></pre>
+    <p>צבע יהלום נע מ-D (הטוב ביותר) עד J. כטקסט, פייתון לא יודעת ש-D טוב יותר. <span dir="ltr">sorted()</span> נותנת A עד Z, שכאן הוא גם הסדר מהטוב לגרוע. <span dir="ltr">.codes</span> הופך כל קטגוריה למיקום שלה: <span dir="ltr">D</span> הופך ל-0 ו-<span dir="ltr">J</span> ל-6. כך הצבע הופך למספר, וקובע מפת צבעים.</p>
+    <pre><code>diamonds = df.copy()
+diamonds['color'] = color_cat
+diamonds = diamonds.loc[...]    # same filter
+plt.scatter(diamonds.x, diamonds.carat,
+            c=diamonds['color'].cat.codes,
+            s=diamonds.price/20, alpha=0.3, cmap='jet')
+plt.colorbar()</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/28-matplotlib-real-data/diamonds-color.png" alt="אותו פיזור כשהצבע של כל עיגול הוא צבע היהלום, עם סרגל צבעים" loading="lazy">
+      <figcaption>הצבע לפי <span dir="ltr">.cat.codes</span>. סוג העמודה השתנה מ-<span dir="ltr">object</span> ל-<span dir="ltr">category</span>, ולכן <span dir="ltr">.cat.codes</span> עובד. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 53–58</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. ערי קליפורניה: צבע לפי לוגריתם האוכלוסייה</h2>
+    <pre><code>cities = pd.read_csv(cities_path)
+lat, lon = cities['latd'], cities['longd']
+population, area = cities['population_total'], cities['area_land_km2'].values
+
+plt.scatter(lon, lat, label=None,
+            c=np.log10(population), cmap='viridis',
+            s=area, linewidth=0, alpha=0.5)
+plt.axis('equal')
+plt.xlabel('longitude')
+plt.ylabel('latitude')
+plt.colorbar(label='log$_{10}$(population)')
+plt.title('California Cities: Area and Population')</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/28-matplotlib-real-data/cities.png" alt="מפת פיזור של ערי קליפורניה: צבע לפי אוכלוסייה וגודל לפי שטח" loading="lazy">
+      <figcaption>קו הרוחב והאורך הם הצירים, השטח קובע גודל והאוכלוסייה צבע. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <p><span dir="ltr">log10</span> הופך 1,000 ל-3 ו-1,000,000 ל-6, כך שגם ערים קטנות וגם ענקיות נכנסות לאותה סקאלת צבע. הפלט השמור של <span dir="ltr">cities.head()</span> כולל, למשל, את <span dir="ltr">Adelanto</span> עם אוכלוסייה <span dir="ltr">31765</span> ושטח יבשתי <span dir="ltr">145.062</span> קמ"ר, ואת <span dir="ltr">Alameda</span> עם <span dir="ltr">75467</span> תושבים.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 59. הפלט מתוך המחברת</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. מקרא לגדלים: מציירים רשימות ריקות</h2>
+    <pre><code>plt.clim(3, 7)     # limit the color scale
+for ar in [100, 300, 500]:
+    plt.scatter([], [], c='k', alpha=0.3, s=ar,
+                label=str(ar) + ' km$^2$')
+plt.legend(scatterpoints=1, frameon=False,
+           labelspacing=1, title='City Area')</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/28-matplotlib-real-data/cities-legend.png" alt="אותה מפה עם מקרא של שלושה גדלי עיגול: 100, 300 ו-500 קמ&quot;ר" loading="lazy">
+      <figcaption>המקרא נבנה מעיגולים ריקים בשלושה גדלים. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <aside class="callout callout-key">
+      <p>מקרא מציג רק עצמים שמצויירים בפועל, ורק אם יש להם <span dir="ltr">label</span>. כדי להציג צורה שאינה בציור (כמו עיגול אפור בגודל מסוים), מציירים רשימות ריקות עם הגודל והתווית הרצויים.</p>
+    </aside>
+    <p><span dir="ltr">plt.clim(3, 7)</span> מגביל את סקאלת הצבע לטווח <span dir="ltr">log10</span> בין 3 ל-7 (לפי המחברת, הטווח לפני כן התחיל מ-0), כך שיש יותר וריאציה בצבעים.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 60</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. תרגול מודרך: למה המקרא ריק, ואיך מתקנים</h2>
+    <div class="hints">
+      <p class="hints-q">מישהו כתב <span dir="ltr">plt.scatter(lon, lat, s=area)</span> ואחרי זה <span dir="ltr">plt.legend()</span>, ומקבל מקרא ריק. הוא רוצה מקרא שמראה עיגולים בני 200 קמ"ר ו-400 קמ"ר. (א) למה המקרא ריק? (ב) איך מתקנים? (ג) איך אפשר לעצב את הצבע של עיגולי המקרא כך שלא יתחרו בצבעי המפה?</p>
+      <div class="hint">(א) מה המקרא מציג, לפי הכלל בשקף?</div>
+      <div class="hint">(ב) איזה קוד בשקף מייצר עצם עם גודל ותווית בלי נתונים?</div>
+      <div class="hint">(ג) איזה צבע ואיזה <span dir="ltr">alpha</span> נבחרו בשקף?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> למקרא אין תוויות: הוא מציג רק עצמים שיש להם <span dir="ltr">label</span>.</div>
+          <div class="reveal-step"><strong>(ב)</strong> <span dir="ltr">for ar in [200, 400]: plt.scatter([], [], c="k", alpha=0.3, s=ar, label=str(ar) + " km$^2$")</span>, ואחר כך <span dir="ltr">plt.legend()</span>.</div>
+          <div class="reveal-step"><strong>(ג)</strong> בשקף: <span dir="ltr">c="k"</span> (שחור) עם <span dir="ltr">alpha=0.3</span>, כך שהעיגולים אפורים ושקופים.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 60. התרגיל עצמו חדש, והקוד לפי המבנה בשקף</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>כמה יהלומים אחרי הסינון</td><td class="hide">52015 מתוך 53940</td></tr>
+        <tr><td>איזה אופרטור מחבר שני תנאים</td><td class="hide"><span dir="ltr">&</span>, וכל תנאי בסוגריים</td></tr>
+        <tr><td>למה <span dir="ltr">cmap</span> התעלם באזהרה</td><td class="hide">לא נשלח <span dir="ltr">c</span>, ולכן אין ערכים למפות</td></tr>
+        <tr><td>מה <span dir="ltr">reindex(cut_order)</span> עושה</td><td class="hide">מסדר את העמודות בסדר האיכות</td></tr>
+        <tr><td>מה <span dir="ltr">.codes</span> נותן</td><td class="hide">מיקום הקטגוריה: D הוא 0 ו-J הוא 6</td></tr>
+        <tr><td>למה <span dir="ltr">log10</span> על האוכלוסייה</td><td class="hide">1,000 הופך ל-3 ו-1,000,000 ל-6, כך שהסקאלה מתאימה לגדלים שונים מאוד</td></tr>
+        <tr><td>מה <span dir="ltr">clim(3, 7)</span> עושה</td><td class="hide">מגביל את סקאלת הצבע לטווח 3 עד 7</td></tr>
+        <tr><td>איך עושים מקרא לגדלים</td><td class="hide">מציירים <span dir="ltr">scatter([], [])</span> עם <span dir="ltr">s</span> ו-<span dir="ltr">label</span></td></tr>
+        </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 45–60</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
+    <div class="quiz">
+      <p class="quiz-q">קוד אחד כותב <span dir="ltr">plt.scatter(x, y, cmap="jet")</span> ללא <span dir="ltr">c</span>. מה יקרה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. זו האזהרה שהמחברת מציגה. מפת צבעים צריכה ערכי {{c}}.">אזהרה: <span dir="ltr">cmap</span> יתעלמו ממנו, כי אין <span dir="ltr">c</span> למפות</button></li>
+        <li><button data-feedback="בלי {{c}} אין ערכים שאפשר למפות לצבעים, ולכן {{cmap}} מתעלמים ממנו.">הנקודות ייצבעו בצבעי <span dir="ltr">jet</span></button></li>
+        <li><button data-feedback="זו אזהרה, והגרף כן מצויר.">שגיאה, ולא יצויר דבר</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">נתונים: ערים עם אוכלוסייה שנעה בין אלפים בודדים לכמה מיליונים. למה צובעים לפי <span dir="ltr">np.log10(population)</span> ולא לפי האוכלוסייה עצמה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. {{log10}} דוחס טווח רחב מאוד לטווח קטן, ובלעדיו כמעט כל הערים היו מקבלות צבע כהה כמעט זהה.">כך ערים קטנות וגדולות מקבלות צבעים שונים וניתנים להבחנה</button></li>
+        <li><button data-feedback="{{scatter}} מקבל כל מספר. הבעיה היא קריאות הצבעים.">כי <span dir="ltr">scatter</span> לא מקבל מספרים גדולים בכלל</button></li>
+        <li><button data-feedback="הלוגריתם אינו מעגל. 3 ו-6 מתקבלים רק כי 1,000 ו-1,000,000 הם חזקות של 10.">כי הלוגריתם הופך את המספרים לשלמים</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">צריך מקרא שמראה גודל של עיגול אחד בלבד שלא מופיע על המפה. מה הדרך?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. עצם ריק עם גודל ותווית נקלט במקרא.">לצייר <span dir="ltr">scatter([], [], s=..., label=...)</span> ואז <span dir="ltr">legend()</span></button></li>
+        <li><button data-feedback="המקרא נבנה מעצמים שמצויירים, ולכן צריך עצם.">לכתוב את הגודל ישר בתוך <span dir="ltr">legend()</span> בלי עצם</button></li>
+        <li><button data-feedback="{{colorbar}} מסביר צבעים, לא גדלים.">להשתמש ב-<span dir="ltr">plt.colorbar()</span> במקום</button></li>
+      </ul>
+    </div>
+    
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

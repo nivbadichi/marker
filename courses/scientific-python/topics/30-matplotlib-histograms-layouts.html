@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>היסטוגרמות ופריסת פאנלים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="30-matplotlib-histograms-layouts">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. היסטוגרמות: כמה ערכים בכל סל</h2>
+    <aside class="think">
+      <p class="think-q">היסטוגרמה בלי שום הגדרה: כמה עמודות יש לה כברירת מחדל?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לפי השקף, 10 סלים. <span dir="ltr">bins</span> משנה את המספר, ו-<span dir="ltr">histtype</span> את סגנון הציור.</p>
+        </div>
+      </div>
+    </aside>
+    <pre><code>hist_data = diamonds.x
+plt.hist(hist_data)                          # default: 10 bins
+plt.hist(hist_data, bins=30, alpha=0.5,
+         histtype='stepfilled', color='steelblue',
+         edgecolor='navy')</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/30-matplotlib-histograms-layouts/hist-styled.png" alt="היסטוגרמה של רוחב היהלומים עם 30 סלים" loading="lazy">
+      <figcaption>30 סלים, מילוי שקוף וקו מתאר. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <pre><code>kwargs = dict(histtype='stepfilled', alpha=0.3, bins=40)
+plt.hist(hist_data, **kwargs)
+plt.hist(diamonds.carat, **kwargs)
+plt.hist(diamonds.z, **kwargs)</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/30-matplotlib-histograms-layouts/hist-three.png" alt="שלוש היסטוגרמות שקופות זו על זו" loading="lazy">
+      <figcaption>אותן הגדרות שלוש פעמים. <span dir="ltr">**kwargs</span> פורס את המילון לארגומנטים עם שם, ו-<span dir="ltr">density=True</span> מנרמל. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 69–70</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. הצבת צירים ביד: add_axes</h2>
+    <pre><code>fig = plt.figure()
+ax1 = fig.add_axes([0.1, 0.5, 0.8, 0.4], xticklabels=[], ylim=(-1.2, 1.2))
+ax2 = fig.add_axes([0.1, 0.2, 0.9, 0.4], ylim=(-1.2, 1.2))   # messy
+ax2 = fig.add_axes([0.1, 0.1, 0.8, 0.4], ylim=(-1.2, 1.2))   # clean</code></pre>
+    <p><span dir="ltr">fig.add_axes([left, bottom, width, height])</span>, בשברים של הציור. <span dir="ltr">left = 0.1</span>: 10% מהקצה השמאלי. <span dir="ltr">bottom = 0.5</span>: חצי גובה מלמטה (למעלה זה גדול יותר, כמו בגרף). <span dir="ltr">width = 0.8</span> ו-<span dir="ltr">height = 0.4</span>: גודל תיבת הצירים, כך שהקצה העליון של <span dir="ltr">ax1</span> הוא <span dir="ltr">0.5 + 0.4 = 0.9</span>.</p>
+    <p>בגרסה המבולגנת <span dir="ltr">ax2</span> משתרע מ-0.2 עד 0.6 ולכן חופף ל-<span dir="ltr">ax1</span>, שמתחיל ב-0.5, והרוחב <span dir="ltr">0.9</span> בולט החוצה. בגרסה הנקייה, <span dir="ltr">[0.1, 0.1, 0.8, 0.4]</span>, שני הצירים אחד מעל השני בלי חפיפה.</p>
+    <figure class="pdf-figure">
+      <img src="../figures/30-matplotlib-histograms-layouts/add-axes.png" alt="שני צירים, אחד מעל השני, בלי חפיפה" loading="lazy">
+      <figcaption>הגרסה הנקייה: סינוס למעלה וקוסינוס למטה. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 71–75</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. גריד של פאנלים: subplot, subplots_adjust ו-sharex</h2>
+    <pre><code>for i in range(1, 7):
+    plt.subplot(2, 3, i)
+    plt.text(0.5, 0.5, str((2, 3, i)), fontsize=18, ha='center')
+
+fig = plt.figure()
+fig.subplots_adjust(hspace=0.4, wspace=0.4)   # room between panels</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/30-matplotlib-histograms-layouts/grid-2x3.png" alt="שישה פאנלים בשתי שורות ושלוש עמודות, ובכל אחד המספר שלו" loading="lazy">
+      <figcaption><span dir="ltr">plt.subplot(rows, cols, index)</span>: האינדקס מתחיל ב-1. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <table>
+      <thead><tr><th>אינדקס</th><th>מיקום</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>שמאל למעלה</td></tr>
+        <tr><td>3</td><td>סוף שורה 1</td></tr>
+        <tr><td>4</td><td>תחילת שורה 2</td></tr>
+        <tr><td>6</td><td>ימין למטה</td></tr>
+        </tbody>
+    </table>
+    <p>סופרים לאורך השורה קודם, ואז עוברים לשורה הבאה, כמו קריאת טקסט. <span dir="ltr">fig.subplots_adjust(hspace=0.4, wspace=0.4)</span> מוסיף רווח בין הפאנלים.</p>
+    <pre><code>fig, ax = plt.subplots(2, 3, sharex='col', sharey='row')
+for ind, axis in np.ndenumerate(ax):
+    print(ind)
+    axis.plot(x, np.sin((ind[0]+1)*x) + ind[1]*np.cos(x))
+plt.show()</code></pre>
+    <pre><code>(0, 0)
+(0, 1)
+(0, 2)
+(1, 0)
+(1, 1)
+(1, 2)</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/30-matplotlib-histograms-layouts/shared-axes.png" alt="שישה פאנלים עם צירים משותפים לפי עמודה ולפי שורה" loading="lazy">
+      <figcaption><span dir="ltr">sharex="col"</span>: אותו ציר x בכל עמודה. <span dir="ltr">sharey="row"</span>: אותו ציר y בכל שורה. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 76–83</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. GridSpec: גריד שאפשר לחתוך</h2>
+    <pre><code>grid = plt.GridSpec(2, 3, wspace=0.4, hspace=0.3)
+print(grid)
+plt.subplot(grid[0, 1:])    # row 0, columns 1 to the end
+plt.subplot(grid[1, :2])    # row 1, columns up to 2 (stops before 2)</code></pre>
+    <pre><code>GridSpec(2, 3)</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/30-matplotlib-histograms-layouts/gridspec-slices.png" alt="שני צירים: אחד רחב בשורה העליונה, ואחד רחב בשורה התחתונה" loading="lazy">
+      <figcaption><span dir="ltr">grid[0, 1:]</span> הוא שני תאים ברוחב, ו-<span dir="ltr">grid[1, :2]</span> שני התאים הראשונים בשורה התחתונה. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <p><span class="term" data-term="gridspec"><span dir="ltr">GridSpec</span></span> רק מתאר את הגריד, ולא מצויר דבר עד שקוראים ל-<span dir="ltr">subplot</span>. חיתוך הגריד עובד כמו חיתוך ב-<span dir="ltr">NumPy</span>: <span dir="ltr">:2</span> נעצר לפני 2.</p>
+    <pre><code>fig = plt.figure(figsize=(6, 6))
+grid = plt.GridSpec(4, 4, hspace=0.4, wspace=0.4)
+main_ax = fig.add_subplot(grid[:-1, 1:])
+y_hist = fig.add_subplot(grid[:-1, 0], xticklabels=[], sharey=main_ax)
+x_hist = fig.add_subplot(grid[-1, 1:], yticklabels=[], sharex=main_ax)
+
+main_ax.plot(diamonds.x, diamonds.carat, 'ok', markersize=3, alpha=0.2)
+x_hist.hist(diamonds.x, 40, histtype='stepfilled', orientation='vertical', color='gray')
+x_hist.invert_yaxis()
+y_hist.hist(diamonds.carat, 40, histtype='stepfilled', orientation='horizontal', color='gray')
+y_hist.invert_xaxis()</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/30-matplotlib-histograms-layouts/joint-layout.png" alt="תרשים פיזור מרכזי עם היסטוגרמה לכל ציר בשוליים" loading="lazy">
+      <figcaption><span dir="ltr">main_ax = grid[:-1, 1:]</span>, <span dir="ltr">y_hist = grid[:-1, 0]</span>, <span dir="ltr">x_hist = grid[-1, 1:]</span>. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 84–88</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. תרגול מודרך: לקרוא פריסה</h2>
+    <div class="hints">
+      <p class="hints-q">בקוד <span dir="ltr">grid = plt.GridSpec(2, 3)</span>. (א) אילו תאים מכסה <span dir="ltr">grid[:, 2]</span>? (ב) איך מבקשים ציר שמכסה את כל השורה העליונה? (ג) <span dir="ltr">plt.subplot(2, 3, 5)</span>: איזה תא?</p>
+      <div class="hint">(א) מה אומר <span dir="ltr">:</span> לבדו בחיתוך?</div>
+      <div class="hint">(ב) איזה חיתוך מתאים לשורה 0 לכל רוחבה?</div>
+      <div class="hint">(ג) סופרים לאורך השורה.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> שני תאים: <span dir="ltr">[0, 2]</span> ו-<span dir="ltr">[1, 2]</span>, כל העמודה השלישית. <span dir="ltr">:</span> בלבד לוקח את כל הטווח.</div>
+          <div class="reveal-step"><strong>(ב)</strong> <span dir="ltr">grid[0, :]</span>.</div>
+          <div class="reveal-step"><strong>(ג)</strong> אינדקס 5 הוא תא <span dir="ltr">[1, 1]</span>: האמצעי בשורה השנייה (4 הוא תחילת שורה 2, ו-5 אחריו).</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 76–88. התרגיל עצמו חדש, והמסקנות לפי הכללים בשקפים</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מספר הסלים כברירת מחדל</td><td class="hide">10</td></tr>
+        <tr><td>מה <span dir="ltr">**kwargs</span></td><td class="hide">פורס מילון לארגומנטים עם שם</td></tr>
+        <tr><td>מה ארבעת הערכים של <span dir="ltr">add_axes</span></td><td class="hide"><span dir="ltr">left, bottom, width, height</span>, בשברים של הציור</td></tr>
+        <tr><td>איפה מתחיל האינדקס ב-<span dir="ltr">plt.subplot</span></td><td class="hide">ב-1, שורה אחר שורה</td></tr>
+        <tr><td>מה <span dir="ltr">sharex="col"</span></td><td class="hide">אותו ציר x לכל עמודה</td></tr>
+        <tr><td>מה <span dir="ltr">GridSpec</span> עושה</td><td class="hide">מתאר גריד שאפשר לחתוך, בלי לצייר</td></tr>
+        <tr><td>מה <span dir="ltr">grid[0, 1:]</span></td><td class="hide">שורה 0, מעמודה 1 עד הסוף</td></tr>
+        <tr><td>מה <span dir="ltr">grid[1, :2]</span></td><td class="hide">שורה 1, העמודות 0 ו-1</td></tr>
+        </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 69–88</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. בדקו את עצמכם</h2>
+    <div class="quiz">
+      <p class="quiz-q"><span dir="ltr">fig.add_axes([0.1, 0.5, 0.8, 0.4])</span>: איפה נמצא הקצה העליון של הצירים?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. {{bottom + height = 0.5 + 0.4}}.">בגובה 0.9 מהציור</button></li>
+        <li><button data-feedback="0.5 הוא הקצה התחתון (המרחק מלמטה).">בגובה 0.5</button></li>
+        <li><button data-feedback="0.4 הוא הגובה של תיבת הצירים, לא המיקום שלה.">בגובה 0.4</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">מה <span dir="ltr">plt.subplot(grid[0, 1:])</span> יוצר כש-<span dir="ltr">grid</span> הוא <span dir="ltr">GridSpec(2, 3)</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. {{1:}} הוא העמודות 1 ו-2, שני תאים.">ציר אחד ברוחב שני תאים בשורה העליונה</button></li>
+        <li><button data-feedback="חיתוך אחד יוצר ציר אחד שמכסה את כל התאים שבחיתוך.">שני צירים נפרדים</button></li>
+        <li><button data-feedback="האינדקס הראשון, {{0}}, הוא השורה העליונה.">ציר בשורה התחתונה</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">מה המשמעות של <span dir="ltr">sharey="row"</span> בגריד של <span dir="ltr">subplots(2, 3)</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. {{sharex=&quot;col&quot;}} משתף את ציר x לאורך עמודה, ו-{{sharey=&quot;row&quot;}} את ציר y לאורך שורה.">לכל שורה ציר y משותף</button></li>
+        <li><button data-feedback="זה היה {{sharey=&quot;col&quot;}}.">לכל עמודה ציר y משותף</button></li>
+        <li><button data-feedback="לפי השקף {{&quot;row&quot;}} משתף ציר y בתוך כל שורה, ולא בין כל הצירים.">כל ששת הצירים חולקים ציר אחד</button></li>
+      </ul>
+    </div>
+    
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

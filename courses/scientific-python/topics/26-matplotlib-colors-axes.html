@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>צבעים, סגנונות, גבולות צירים ומקרא</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="26-matplotlib-colors-axes">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. סגנון, ציור וצירים: ההבדל בין Figure ל-Axes</h2>
+    <aside class="think">
+      <p class="think-q">בציור אחד אפשר לראות כמה גרפים זה לצד זה. איזה חלק מהציור הוא "הגרף עצמו", עם הצירים שלו, ואיזה חלק הוא "המסגרת" כולה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לפי ההרצאה, ה-<span dir="ltr">Figure</span> (<span dir="ltr">plt.figure</span>) הוא הציור כולו, וה-<span dir="ltr">Axes</span> (<span dir="ltr">plt.axes</span>) הוא גרף אחד עליו, עם ציר x וציר y משלו. ציור אחד יכול להכיל הרבה <span dir="ltr">Axes</span>.</p>
+        </div>
+      </div>
+    </aside>
+    <pre><code>plt.style.use('bmh')
+print(plt.style.available)</code></pre>
+    <p><span class="term" data-term="style-sheet"><span dir="ltr">plt.style.use()</span></span> בוחרת גיליון סגנונות לכל הגרפים שאחריה. הרשימה שבשקף כוללת, בין היתר, <span dir="ltr">Solarize_Light2</span>, <span dir="ltr">bmh</span>, <span dir="ltr">classic</span>, <span dir="ltr">dark_background</span>, <span dir="ltr">fast</span>, <span dir="ltr">fivethirtyeight</span>, <span dir="ltr">ggplot</span>, <span dir="ltr">grayscale</span>, <span dir="ltr">seaborn-v0_8</span> ו-<span dir="ltr">tableau-colorblind10</span>. המחברת מתחילה ב-<span dir="ltr">classic</span> ועוברת ל-<span dir="ltr">bmh</span> לכל הגרפים שאחר כך.</p>
+    <pre><code>fig = plt.figure()
+ax = plt.axes()
+ax.plot(x, np.sin(x))
+plt.show()</code></pre>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 20–21</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. שש דרכים לומר צבע</h2>
+    <pre><code>plt.plot(x, np.sin(x - 0), color='blue')        # name
+plt.plot(x, np.sin(x - 1), color='g')           # short code
+plt.plot(x, np.sin(x - 2), color='0.75')        # gray from 0 to 1
+plt.plot(x, np.sin(x - 3), color='#FFDD44')     # hex
+plt.plot(x, np.sin(x - 4), color=(1.0,0.2,0.3)) # RGB tuple, 0 to 1
+plt.plot(x, np.sin(x - 5), color='chartreuse')  # HTML color name</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/26-matplotlib-colors-axes/six-colors.png" alt="שישה קווי סינוס מוזזים, כל אחד בצבע אחר" loading="lazy">
+      <figcaption>שישה צבעים בשש הדרכים. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <table>
+      <thead><tr><th>דרך</th><th>דוגמה</th></tr></thead>
+      <tbody>
+        <tr><td>שם</td><td><span dir="ltr">"blue"</span></td></tr>
+        <tr><td>קוד קצר</td><td><span dir="ltr">"g"</span></td></tr>
+        <tr><td>גוון אפור מ-0 עד 1</td><td><span dir="ltr">"0.75"</span></td></tr>
+        <tr><td>הקסה</td><td><span dir="ltr">"#FFDD44"</span></td></tr>
+        <tr><td>שלשת <span dir="ltr">RGB</span> בין 0 ל-1</td><td><span dir="ltr">(1.0, 0.2, 0.3)</span></td></tr>
+        <tr><td>שם צבע של <span dir="ltr">HTML</span></td><td><span dir="ltr">"chartreuse"</span></td></tr>
+        </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 22</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. סגנונות קו: בשם, בקוד, או בקיצור</h2>
+    <pre><code>plt.plot(x, x + 0, linestyle='solid')
+plt.plot(x, x + 1, linestyle='dashed')
+plt.plot(x, x + 2, linestyle='dashdot')
+plt.plot(x, x + 3, linestyle='dotted')
+
+plt.plot(x, x + 4, linestyle='-')
+plt.plot(x, x + 5, linestyle='--')
+plt.plot(x, x + 6, linestyle='-.')
+plt.plot(x, x + 7, linestyle=':')
+
+# shorthand: color + style
+plt.plot(x, x + 0, '-g')
+plt.plot(x, x + 1, '--c')
+plt.plot(x, x + 2, '-.k')
+plt.plot(x, x + 3, ':r')</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/26-matplotlib-colors-axes/line-styles-names.png" alt="שמונה קווים ישרים מוזזים בארבעה סגנונות, בצבעי ברירת המחדל" loading="lazy">
+      <figcaption>אותם ארבעה סגנונות בשמות ובקודים. בלי צבע, <span dir="ltr">Matplotlib</span> עובר על צבעי ברירת המחדל. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <aside class="callout callout-note">
+      <p>הקיצור של צבע וסגנון תומך בכל סגנונות הקו, אבל רק ב-8 הצבעים הבסיסיים.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 23–24</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. גבולות הצירים: xlim, ylim ו-axis</h2>
+    <pre><code>plt.plot(x, np.sin(4*x))
+plt.xlim(-1, 11)
+plt.ylim(-1.5, 1.5)</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/26-matplotlib-colors-axes/xlim.png" alt="סינוס מהיר עם ציר x מ-{{-1}} עד 11, והגל נעצר ב-0 וב-10" loading="lazy">
+      <figcaption>הגל נעצר ב-0 וב-10. יחידה ריקה בכל צד. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <p><span dir="ltr">xlim(-1, 11)</span> הופך את ציר x לרץ מ-<span dir="ltr">-1</span> עד 11, אבל התוויות מראות רק 0 עד 10. הציר באמת מתחיל ב-<span dir="ltr">-1</span> ונגמר ב-11, ופשוט אין תווית לשני הקצוות האלה: <span dir="ltr">Matplotlib</span> מסמן כל 2 יחידות (0, 2, ... 10), ו-<span dir="ltr">-1</span> ו-11 לא נופלים על הצעד הזה. בציר y, הערכים <span dir="ltr">-1.5</span> ו-<span dir="ltr">1.5</span> נופלים על צעד של 0.5, ולכן שני הקצוות מקבלים תוויות.</p>
+    <aside class="think">
+      <p class="think-q">מה יקרה אם נותנים קודם את המספר הגדול: <span dir="ltr">plt.xlim(10, 0)</span> ו-<span dir="ltr">plt.ylim(1.2, -1.2)</span>?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לפי השקף נותנים את המספר הגדול קודם, והציר מתהפך: ציר x רץ מ-10 עד 0, וציר y יורד כלפי מטה. כאן 10 ו-0 נופלים על צעד של 2, ולכן שני הקצוות מקבלים תוויות.</p>
+        </div>
+      </div>
+    </aside>
+    <figure class="pdf-figure">
+      <img src="../figures/26-matplotlib-colors-axes/axes-reversed.png" alt="אותו סינוס כשציר x רץ מ-10 עד 0 וציר y הפוך" loading="lazy">
+      <figcaption>שני הצירים הפוכים. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <pre><code>plt.plot(x, np.sin(x))
+plt.axis('equal')</code></pre>
+    <p><span dir="ltr">plt.axis("equal")</span> נותן ליחידה אחת על ציר x אורך זהה ליחידה אחת על ציר y, ולכן הגל נראה שטוח. <span dir="ltr">plt.axis([xmin, xmax, ymin, ymax])</span> קובע את כל ארבעת הגבולות בקריאה אחת.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 25–33</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. הגדרות לכל פאנל, כותרת, תוויות ומקרא</h2>
+    <pre><code>fig, ax = plt.subplots(2)
+fig.subplots_adjust(hspace=0.9)
+ax[0].plot(x, np.sin(x))
+ax[1].plot(2*x, 2*np.cos(2*x))
+
+ax[0].set(xlim=(0, 10), ylim=(-1.5, 1.5),
+          xlabel='x', ylabel='sin(x)', title='Sinus Plot')
+ax[1].set(xlim=(0, 20), ylim=(-3, 3),
+          xlabel='x', ylabel='2cos(2x)', title='Cosinus Plot')</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/26-matplotlib-colors-axes/set-per-subplot.png" alt="שני פאנלים עם כותרות ותוויות ציר משלהם" loading="lazy">
+      <figcaption><span dir="ltr">ax.set()</span> קובעת הרבה הגדרות בבת אחת, ו-<span dir="ltr">hspace</span> מוסיף מקום בין השורות. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <pre><code>plt.plot(x, np.sin(x), '-g', label='sin(x)')
+plt.plot(x, np.cos(x), ':b', label='cos(x)')
+plt.axis('equal')
+plt.legend()</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/26-matplotlib-colors-axes/legend.png" alt="סינוס ירוק רציף וקוסינוס כחול מנוקד, עם מקרא" loading="lazy">
+      <figcaption><span dir="ltr">label=</span> נותן שם לכל קו, ו-<span dir="ltr">plt.legend()</span> אוספת את השמות לתיבה. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
+    </figure>
+    <aside class="callout callout-key">
+      <p>תמיד לתת שם לצירים. לפי ההרצאה, גרף בלי תוויות הוא חידה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 34–36</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. תרגול מודרך: לקרוא את גבולות הצירים</h2>
+    <div class="hints">
+      <p class="hints-q">הקוד: <span dir="ltr">plt.plot(x, np.sin(x))</span> עם <span dir="ltr">x</span> מ-0 עד 10, ואחריו <span dir="ltr">plt.xlim(-2, 12)</span> ו-<span dir="ltr">plt.ylim(2, -2)</span>. (א) באיזה כיוון רץ כל ציר? (ב) איפה הגל, ומה יש משני צדיו? (ג) איך מקבלים סקאלה שווה בשני הצירים?</p>
+      <div class="hint">(א) איזה מספר מופיע ראשון בכל זוג?</div>
+      <div class="hint">(ב) באיזה טווח <span dir="ltr">x</span> באמת קיים הגל?</div>
+      <div class="hint">(ג) איזו פקודה נותנת אותו אורך ליחידה בשני הצירים?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> ציר x רץ מ-<span dir="ltr">-2</span> עד 12 (המספר הקטן קודם), וציר y הפוך: מ-2 למטה עד <span dir="ltr">-2</span>, כי המספר הגדול ניתן קודם.</div>
+          <div class="reveal-step"><strong>(ב)</strong> הגל נשאר בין 0 ל-10. משני צדיו יש אזורים ריקים, כמו בדוגמת <span dir="ltr">xlim(-1, 11)</span>.</div>
+          <div class="reveal-step"><strong>(ג)</strong> <span dir="ltr">plt.axis("equal")</span>. אחריה הגל נראה שטוח.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 25–33. התרגיל עצמו חדש, והמסקנות לפי הכללים בשקפים</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">Figure</span> לעומת <span dir="ltr">Axes</span></td><td class="hide">הציור כולו; גרף אחד עם צירים משלו</td></tr>
+        <tr><td>איך נותנים צבע</td><td class="hide">שם, קוד קצר, אפור מ-0 עד 1, הקסה, שלשת <span dir="ltr">RGB</span>, שם של <span dir="ltr">HTML</span></td></tr>
+        <tr><td>שמות סגנונות הקו</td><td class="hide"><span dir="ltr">solid</span> <span dir="ltr">dashed</span> <span dir="ltr">dashdot</span> <span dir="ltr">dotted</span></td></tr>
+        <tr><td>מה הקיצור תומך בו</td><td class="hide">כל סגנונות הקו, אבל רק 8 צבעים בסיסיים</td></tr>
+        <tr><td>איך הופכים ציר</td><td class="hide">נותנים את המספר הגדול קודם: <span dir="ltr">xlim(10, 0)</span></td></tr>
+        <tr><td>למה ל-<span dir="ltr">xlim(-1, 11)</span> אין תוויות בקצוות</td><td class="hide">התוויות כל 2 יחידות, ו-<span dir="ltr">-1</span> ו-11 לא על הצעד</td></tr>
+        <tr><td>מה עושה <span dir="ltr">axis("equal")</span></td><td class="hide">יחידה זהה על שני הצירים</td></tr>
+        <tr><td>מה נותן <span dir="ltr">label=</span> ו-<span dir="ltr">plt.legend()</span></td><td class="hide">שם לכל קו ותיבת מקרא</td></tr>
+        </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-08-matplotlib.pdf</span>, עמ׳ 20–36</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
+    <div class="quiz">
+      <p class="quiz-q">מישהו מריץ <span dir="ltr">plt.xlim(0, 20)</span> על גל שמצויר מ-<span dir="ltr">x</span> בין 0 ל-10. מה רואים?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. הגבולות קובעים את החלון שרואים, לא את הנתונים. כמו בדוגמה של {{xlim(-1, 11)}}, אזור בלי נתונים נשאר ריק.">הגל תופס חצי ציר, ובחצי הימני אין כלום</button></li>
+        <li><button data-feedback="{{xlim}} לא מותח נתונים. הגל מסתיים ב-10.">הגל נמתח לכל הרוחב</button></li>
+        <li><button data-feedback="אין שגיאה: אפשר להציג טווח רחב מהנתונים.">שגיאה, כי יש נתונים רק עד 10</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">צריך שציר y ירד כלפי מטה, כך ש-<span dir="ltr">1.2</span> יהיה למטה ו-<span dir="ltr">-1.2</span> למעלה. איזו פקודה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. כשנותנים את הגדול קודם, הציר מתהפך."><span dir="ltr">plt.ylim(1.2, -1.2)</span></button></li>
+        <li><button data-feedback="זה הסדר הרגיל: הציר עולה כלפי מעלה."><span dir="ltr">plt.ylim(-1.2, 1.2)</span></button></li>
+        <li><button data-feedback="{{axis(&quot;equal&quot;)}} משווה את אורך היחידה בשני הצירים, ולא הופך ציר."><span dir="ltr">plt.axis("equal")</span></button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">בקוד כתוב <span dir="ltr">plt.plot(x, x + 2, "-.k")</span>. מה זה מצייר?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. {{k}} הוא שחור, ו-{{-.}} הוא {{dashdot}}.">קו שחור בסגנון קו ונקודה</button></li>
+        <li><button data-feedback="{{-.}} אינו {{-}}, ו-{{k}} הוא שחור ולא אפור.">קו רציף בצבע אפור</button></li>
+        <li><button data-feedback="הקיצור תומך בצבע וסגנון בכל סדר, ובשמונה הצבעים הבסיסיים.">שגיאה, כי הקיצור תומך רק בצבע ראשון</button></li>
+      </ul>
+    </div>
+    
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

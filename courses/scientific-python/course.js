@@ -7,7 +7,7 @@
    with no gaps:
      lecture-01 intro (data life cycle)   lecture-02 Python basics   lecture-03 functions & files
      lecture-04 data structures           lecture-05 exploring data  lecture-06 NumPy
-     lecture-07 pandas (the deck named 6-Pandas)
+     lecture-07 pandas (the deck named 6-Pandas)  lecture-08 Matplotlib + Seaborn (the 8-Matplotlib deck)
    Each deck's "Your turn" questions are kept as practice questions with the answer behind a reveal.
    The order comes from the decks themselves (e.g. the data-structures deck says unpacking was
    "already done with function returns").
@@ -111,6 +111,29 @@ window.COURSE = {
         { id: '24-pandas-corr-one-hot', title: 'מתאם, one-hot ותכונה חדשה: הסיפון', short: 'מתאם ו-one-hot',
           desc: 'corr על עמודות מספריות, get_dummies, מה הולך יחד עם ההישרדות, ואות הסיפון מתוך Cabin', minutes: 25, sources: ['lecture-07.pdf'] }
       ]
+    },
+    {
+      title: 'ויזואליזציה: Matplotlib ו-Seaborn',
+      modules: [
+        { id: '25-matplotlib-pyplot', title: 'Matplotlib ו-pyplot: קווים, סגנונות ופאנלים', short: 'pyplot וקווים',
+          desc: 'קנבס אחד, מחרוזות פורמט, שמירה לקובץ, ושתי דרכים לפאנלים: מצבית ומונחית עצמים', minutes: 25, sources: ['lecture-08-matplotlib.pdf', 'lecture-08-matplotlib.ipynb'] },
+        { id: '26-matplotlib-colors-axes', title: 'צבעים, סגנונות, גבולות צירים ומקרא', short: 'צבעים וצירים',
+          desc: 'גיליונות סגנונות, Figure מול Axes, שש דרכים לצבע, xlim ו-ylim, כותרות ומקרא', minutes: 30, sources: ['lecture-08-matplotlib.pdf', 'lecture-08-matplotlib.ipynb'] },
+        { id: '27-matplotlib-scatter', title: 'פיזור נקודות: plot מול scatter', short: 'scatter',
+          desc: 'סמנים, עיצוב סמנים, מתי plot ומתי scatter, וצבע וגודל ושקיפות לכל נקודה', minutes: 20, sources: ['lecture-08-matplotlib.pdf', 'lecture-08-matplotlib.ipynb'] },
+        { id: '28-matplotlib-real-data', title: 'נתונים אמיתיים: יהלומים וערי קליפורניה', short: 'יהלומים וערים',
+          desc: 'סינון שורות, scatter עם גודל וצבע, קטגוריות בסדר, לוגריתם אוכלוסייה ומקרא לגדלים', minutes: 35, sources: ['lecture-08-matplotlib.pdf', 'lecture-08-matplotlib.ipynb', 'diamonds.csv'] },
+        { id: '29-matplotlib-3d-contour', title: 'תלת-ממד וקווי מתאר', short: 'תלת-ממד ומתאר',
+          desc: 'meshgrid, משטח, זווית מצלמה, contour, contourf ו-imshow', minutes: 25, sources: ['lecture-08-matplotlib.pdf', 'lecture-08-matplotlib.ipynb'] },
+        { id: '30-matplotlib-histograms-layouts', title: 'היסטוגרמות ופריסת פאנלים', short: 'היסטוגרמות ופריסה',
+          desc: 'bins ו-histtype, add_axes, subplot ו-sharex, ו-GridSpec שאפשר לחתוך', minutes: 30, sources: ['lecture-08-matplotlib.pdf', 'lecture-08-matplotlib.ipynb'] },
+        { id: '31-matplotlib-customizing', title: 'התאמה אישית: rc, rcParams וגיליונות סגנונות', short: 'התאמה אישית',
+          desc: 'עיצוב ביד, plt.rc, שמירה ושחזור של rcParams, ו-plt.style.context', minutes: 20, sources: ['lecture-08-matplotlib.pdf', 'lecture-08-matplotlib.ipynb'] },
+        { id: '32-seaborn-basics', title: 'Seaborn: צפיפות, pairplot, FacetGrid ותרשים קופסה', short: 'Seaborn',
+          desc: 'sns.set, kdeplot ו-histplot, jointplot, pairplot, FacetGrid וקריאת תרשים קופסה', minutes: 30, sources: ['lecture-08-matplotlib.pdf', 'lecture-08-matplotlib.ipynb', 'titanic.csv'] },
+        { id: '33-seaborn-marathon', title: 'Seaborn על נתונים אמיתיים: זמני מרתון', short: 'זמני מרתון',
+          desc: 'timedelta ו-converters, שבר החצי, PairGrid, גברים מול נשים וכינור לפי עשורי גיל', minutes: 35, sources: ['lecture-08-matplotlib.pdf', 'lecture-08-matplotlib.ipynb'] }
+      ]
     }
   ],
 
@@ -122,7 +145,8 @@ window.COURSE = {
       { title: 'הרצאה 4: מבני נתונים', file: 'lecture-04.pdf', pages: 106 },
       { title: 'הרצאה 5: חקר נתונים', file: 'lecture-05.pdf', pages: 71 },
       { title: 'הרצאה 6: NumPy', file: 'lecture-06.pdf', pages: 90 },
-      { title: 'הרצאה 7: pandas, groupby וטבלאות ציר', file: 'lecture-07.pdf', pages: 128 }
+      { title: 'הרצאה 7: pandas, groupby וטבלאות ציר', file: 'lecture-07.pdf', pages: 128 },
+      { title: 'הרצאה 8: Matplotlib ו-Seaborn', file: 'lecture-08-matplotlib.pdf', pages: 121 }
     ] },
     { group: 'מחברות Colab', items: [
       { title: 'פונקציות, חריגות ומחלקות', file: 'notebook-functions.ipynb' },
@@ -130,7 +154,8 @@ window.COURSE = {
       { title: 'מבני נתונים', file: 'notebook-data-structures.ipynb' },
       { title: 'חקר נתונים: יהלומים, משקלי מוח ומשחקי וידאו', file: 'notebook-diamonds.ipynb' },
       { title: 'ביטויים רגולריים ותיקון קובץ קרח הים', file: 'notebook-regex.ipynb' },
-      { title: 'NumPy ונתוני קרח הים', file: 'notebook-numpy.ipynb' }
+      { title: 'NumPy ונתוני קרח הים', file: 'notebook-numpy.ipynb' },
+      { title: 'Matplotlib ו-Seaborn', file: 'lecture-08-matplotlib.ipynb' }
     ] },
     { group: 'קובצי נתונים למחברות', items: [
       { title: 'טקסט לדוגמה לקריאת קבצים', file: 'lorem.txt', note: 'בקוד המחברת: Lorem.txt' },
@@ -140,7 +165,8 @@ window.COURSE = {
       { title: 'משקל גוף ומוח של בעלי חיים', file: 'brain.csv' },
       { title: 'מכירות משחקי וידאו', file: 'vgsales.csv' },
       { title: 'קרח הים, הקובץ המקורי', file: 'sea-ice.csv' },
-      { title: 'קרח הים, אחרי התיקון', file: 'sea-ice-fixed.csv' }
+      { title: 'קרח הים, אחרי התיקון', file: 'sea-ice-fixed.csv' },
+      { title: 'הנוסעים בטיטניק', file: 'titanic.csv' }
     ] }
   ]
 };
