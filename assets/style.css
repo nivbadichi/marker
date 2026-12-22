@@ -1300,4 +1300,4 @@ td .cz:active { transform: scale(.97); }
   body[data-print="full"] td .cz-q { display: none; }
   body[data-print="clean"] .hint { display: none !important; }
 }
-.think [dir="ltr"], .hints [dir="ltr"], td .cz-a [dir="ltr"] { unicode-bidi: isolate; white-space: nowrap; }
+.think [dir="ltr"], .hints [dir="ltr"], td .cz-a [dir="ltr"] { unicode-bidi: isolate; overflow-wrap: anywhere; }
