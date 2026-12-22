@@ -243,6 +243,8 @@
     html += '<div class="nav-divider"></div>';
     html += '<a class="nav-special' + (PAGE === 'glossary' ? ' active' : '') + '" href="' + COURSE_BASE + 'glossary.html">' + icon('book') + 'מילון וכרטיסיות</a>';
     html += '<a class="nav-special' + (PAGE === 'resources' ? ' active' : '') + '" href="' + COURSE_BASE + 'resources.html">' + icon('folder') + 'חומרי הקורס</a>';
+    if (MODULES.length && CAN_LOAD) html += '<a class="nav-special" href="' + COURSE_BASE + 'index.html#review">' + icon('bulb') + 'חזרה לפי נושא</a>' +
+      '<a class="nav-special" href="' + COURSE_BASE + 'index.html#practice">' + icon('shuffle') + 'תרגול מעורב</a>';
     html += '<a class="nav-special" href="' + ROOT + 'index.html">' + icon('home') + 'כל הקורסים</a>';
 
     var aside = el('aside', 'sidebar', html);
@@ -553,7 +555,7 @@
       });
     }
 
-    h += '<p class="quick-links"><a class="nav-special inline" href="glossary.html">' + icon('cards') + 'מילון וכרטיסיות</a>' +
+    h += '<p class="quick-links">' + (MODULES.length && CAN_LOAD ? '<a class="nav-special inline" href="#review">' + icon('bulb') + 'חזרה לפי נושא</a><a class="nav-special inline" href="#practice">' + icon('shuffle') + 'תרגול מעורב</a>' : '') + '<a class="nav-special inline" href="glossary.html">' + icon('cards') + 'מילון וכרטיסיות</a>' +
          '<a class="nav-special inline" href="resources.html">' + icon('folder') + 'חומרי הקורס</a>' +
          '<a class="nav-special inline" href="' + ROOT + 'index.html">' + icon('home') + 'כל הקורסים</a></p>';
     h += '<footer class="page-footer">נבנה מתוך חומרי הקורס בלבד</footer>';
@@ -751,6 +753,8 @@
     $all('.reveal').forEach(function (box) {
       var btn = $('.reveal-btn', box), bodyEl = $('.reveal-body', box);
       if (!btn || !bodyEl) return;
+      if (btn.__bound) return;
+      btn.__bound = true;
       var showText = btn.textContent.trim() || 'הצגת הפתרון';
       var hideText = btn.getAttribute('data-hide') || 'הסתרת הפתרון';
       btn.setAttribute('aria-expanded', bodyEl.hasAttribute('hidden') ? 'false' : 'true');
@@ -915,13 +919,13 @@
   }
 
   /* glossary words: <span class="term" data-term="slug">…</span> */
-  function initTerms() {
-    var terms = $all('.term[data-term]');
+  function initTerms(root) {
+    var terms = $all('.term[data-term]', root).filter(function (n) { return !n.__tip; });
     if (!terms.length || !GLOSSARY.length) return;
     var bySlug = {};
     GLOSSARY.forEach(function (g) { if (g && g.slug) bySlug[String(g.slug).toLowerCase()] = g; });
-    var tip = el('div', 'term-tip'); tip.setAttribute('role', 'tooltip'); tip.id = 'term-tip';
-    body.appendChild(tip);
+    var tip = document.getElementById('term-tip');
+    if (!tip) { tip = el('div', 'term-tip'); tip.setAttribute('role', 'tooltip'); tip.id = 'term-tip'; body.appendChild(tip); }
     var hideTimer = null;
     function show(node, g) {
       clearTimeout(hideTimer);
@@ -944,6 +948,7 @@
     terms.forEach(function (node) {
       var g = bySlug[String(node.getAttribute('data-term')).toLowerCase()];
       if (!g) return;
+      node.__tip = true;
       node.tabIndex = 0;
       node.setAttribute('aria-describedby', 'term-tip');
       node.addEventListener('mouseenter', function () { show(node, g); });
@@ -1035,6 +1040,283 @@
     body.appendChild(sheet);
     body.appendChild(fab);
     return sheet;
+  }
+
+  /* =====================================================================
+     STUDY TOOLS — on the course map page, opened with #review or #practice.
+     Chapters are read from their own pages when needed (nothing is copied
+     into the course files), so a new chapter appears here by itself.
+       review    every key idea / exam point / warning / worked example of
+                 the chosen units, in one scroll
+       practice  10 random questions from the quizzes and practice exams,
+                 and a list of the questions you missed
+     Saved per course: studyhub:<id>:misses  (question ids)
+     ===================================================================== */
+  var CAN_LOAD = !!(VIEW && VIEW.read) || location.protocol !== 'file:';
+  var chapterCache = {};
+  function loadChapter(m) {
+    if (chapterCache[m.id]) return chapterCache[m.id];
+    var p = (VIEW && VIEW.read) ? VIEW.read('courses/' + COURSE.id + '/topics/' + m.id + '.html')
+      : fetch(moduleHref(m.id)).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); });
+    chapterCache[m.id] = p.then(function (t) { return new DOMParser().parseFromString(t, 'text/html'); });
+    chapterCache[m.id].catch(function () { delete chapterCache[m.id]; });
+    return chapterCache[m.id];
+  }
+  /* read chapters 5 at a time; onEach(m, doc|null) fires as each arrives; returns when all are in */
+  function loadMany(mods, onEach) {
+    return new Promise(function (resolve) {
+      var i = 0, active = 0, left = mods.length;
+      if (!left) { resolve(); return; }
+      function next() {
+        while (active < 5 && i < mods.length) {
+          (function (m) {
+            active++;
+            loadChapter(m).then(function (d) { return d; }, function () { return null; }).then(function (d) {
+              active--; left--; onEach(m, d);
+              if (!left) resolve(); else next();
+            });
+          })(mods[i++]);
+        }
+      }
+      next();
+    });
+  }
+  /* a copy of a piece of chapter, safe to show on another page */
+  function lift(node, m) {
+    var c = node.cloneNode(true);
+    $all('[id]', c).forEach(function (n) { n.removeAttribute('id'); });
+    $all('script, iframe, .viz-wrap, .video-embed', c).forEach(function (n) { n.remove(); });
+    $all('img', c).forEach(function (img) {
+      var src = img.getAttribute('src') || '';
+      if (VIEW || !src) { var f = img.closest('figure'); if (f) f.remove(); else img.remove(); return; }
+      img.src = new URL(src, moduleHref(m.id)).href;
+    });
+    return c;
+  }
+  function hashOf(s) { var h = 5381; s = String(s).replace(/\s+/g, ' ').trim(); for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+  function misses() { var a = store(KEY + 'misses'); return Array.isArray(a) ? a : []; }
+  function setMiss(id, on) {
+    var a = misses(), i = a.indexOf(id);
+    if (on && i === -1) a.push(id);
+    if (!on && i !== -1) a.splice(i, 1);
+    store(KEY + 'misses', a);
+  }
+
+  function studyHead(which) {
+    return '<header class="study-head"><h1>' + (which === 'review' ? 'חזרה לפי נושא' : 'תרגול מעורב') + '</h1>' +
+      '<div class="seg" role="group" aria-label="סוג החזרה">' +
+      '<button type="button" data-go="review" aria-pressed="' + (which === 'review') + '">' + icon('bulb') + 'חזרה</button>' +
+      '<button type="button" data-go="practice" aria-pressed="' + (which === 'practice') + '">' + icon('shuffle') + 'תרגול</button></div>' +
+      '<a class="study-back" href="#">' + icon('map') + 'למפת הקורס</a></header>';
+  }
+  function chips(list, current, attr) {
+    return list.map(function (c) {
+      return '<button type="button" class="filter-chip' + (c.id === current ? ' active' : '') + '" data-' + attr + '="' + esc(c.id) + '">' + c.label + '</button>';
+    }).join('');
+  }
+  function unitChips() {
+    var list = [{ id: 'all', label: 'כל הקורס' }];
+    (COURSE.units || []).forEach(function (u, ui) {
+      if (MODULES.some(function (m) { return m.unitIndex === ui; })) list.push({ id: String(ui), label: 'יחידה ' + (ui + 1) + ': ' + esc(u.title) });
+    });
+    return list;
+  }
+  function modulesFor(scope) {
+    if (scope === 'all') return MODULES.slice();
+    if (scope === 'done') { var d = readDone(); return MODULES.filter(function (m) { return d.indexOf(m.id) !== -1; }); }
+    if (scope === 'misses') return MODULES.slice();
+    return MODULES.filter(function (m) { return String(m.unitIndex) === scope; });
+  }
+  function bindStudyHead(main) {
+    $all('[data-go]', main).forEach(function (b) { b.addEventListener('click', function () { location.hash = b.getAttribute('data-go'); }); });
+    var back = $('.study-back', main);
+    if (back) back.addEventListener('click', function (e) { e.preventDefault(); history.pushState('', document.title, location.pathname + location.search); studyRoute(); });
+  }
+
+  /* ---------- review ---------- */
+  var KINDS = [
+    { id: 'key', label: 'רעיונות מרכזיים', ic: 'bulb', find: function (d) { return $all('.callout-key', d.body); } },
+    { id: 'exam', label: 'חשוב למבחן', ic: 'target', find: function (d) { return $all('.callout-exam', d.body); } },
+    { id: 'warn', label: 'שימו לב', ic: 'alert', find: function (d) { return $all('.callout-warn', d.body); } },
+    { id: 'example', label: 'דוגמאות פתורות', ic: 'clipboard', find: function (d) {
+      return $all('.lesson-block', d.body).filter(function (b) { return $('.reveal', b) && !$('.quiz, .exam', b); });
+    } }
+  ];
+  function buildReview(main) {
+    var kind = 'key', scope = 'all', token = 0;
+    document.title = 'חזרה לפי נושא | ' + COURSE.title;
+    main.innerHTML = '<div class="study">' + studyHead('review') +
+      '<p class="study-lede">בוחרים מה לאסוף ומאילו יחידות, וקוראים הכול ברצף. כל פרק מקושר לדף שלו.</p>' +
+      '<div class="study-filters" id="rv-kinds" role="group" aria-label="מה לאסוף">' + chips(KINDS.map(function (k) { return { id: k.id, label: k.label }; }), kind, 'kind') + '</div>' +
+      '<div class="study-filters" id="rv-units" role="group" aria-label="יחידה">' + chips(unitChips(), scope, 'scope') + '</div>' +
+      '<p class="study-status" id="rv-status" aria-live="polite"></p><div id="rv-out"></div></div>';
+    bindStudyHead(main);
+    var out = $('#rv-out', main), status = $('#rv-status', main);
+    function pick(box, attr, set) {
+      $all('.filter-chip', box).forEach(function (c) {
+        c.addEventListener('click', function () { $all('.filter-chip', box).forEach(function (x) { x.classList.remove('active'); }); c.classList.add('active'); set(c.getAttribute('data-' + attr)); render(); });
+      });
+    }
+    pick($('#rv-kinds', main), 'kind', function (v) { kind = v; });
+    pick($('#rv-units', main), 'scope', function (v) { scope = v; });
+    function render() {
+      var my = ++token, k = KINDS.filter(function (x) { return x.id === kind; })[0], mods = modulesFor(scope), found = 0, loaded = 0, failed = 0;
+      out.innerHTML = '';
+      var slots = {};
+      mods.forEach(function (m) { var s = el('section', 'rv-chapter ' + unitClass(m.unitIndex)); s.hidden = true; slots[m.id] = s; out.appendChild(s); });
+      function paint() {
+        status.textContent = loaded < mods.length ? 'טוען פרקים: ' + loaded + ' מתוך ' + mods.length + '…'
+          : (found ? 'נמצאו ' + found + ' ' + k.label + ' ב־' + plural(mods.length, 'פרק אחד', 'פרקים') + '.' : 'אין כאן ' + k.label + '.') + (failed ? ' ' + failed + ' פרקים לא נטענו.' : '');
+      }
+      paint();
+      loadMany(mods, function (m, doc) {
+        if (my !== token) return;
+        loaded++;
+        if (!doc) failed++;
+        else {
+          var items = k.find(doc);
+          if (items.length) {
+            found += items.length;
+            var s = slots[m.id];
+            s.innerHTML = '<h2 class="rv-head"><span class="rv-num">' + pad2(m.n) + '</span><a href="' + moduleHref(m.id) + '">' + esc(m.title) + '</a><small>' + plural(items.length, 'פריט אחד', 'פריטים') + '</small></h2>';
+            items.forEach(function (it) {
+              var box = el('div', 'rv-item');
+              var c = lift(it, m);
+              if (k.id === 'example') { var h2 = $('h2', c); if (h2) { box.appendChild(el('p', 'rv-item-title', h2.innerHTML)); h2.remove(); } var st = $('.source-tag', c); if (st) st.remove(); }
+              box.appendChild(c);
+              s.appendChild(box);
+            });
+            s.hidden = false;
+            initCallouts(); initReveals(); initTerms(s);
+          }
+        }
+        paint();
+      });
+    }
+    render();
+  }
+
+  /* ---------- mixed practice ---------- */
+  function questionsOf(doc, m) {
+    var qs = [];
+    $all('.quiz', doc.body).forEach(function (q) {
+      var qn = $('.quiz-q', q); if (!qn) return;
+      qs.push({ m: m, q: qn.innerHTML, opts: $all('.quiz-opts button', q).map(function (b) { return { h: b.innerHTML, ok: b.getAttribute('data-correct') === 'true', fb: b.getAttribute('data-feedback') || '' }; }) });
+    });
+    $all('.exam-q', doc.body).forEach(function (li) {
+      var t = $('.exam-q-title', li); if (!t) return;
+      var pre = [];
+      Array.prototype.forEach.call(li.children, function (c) { if (c.matches('ul, ol, .exam-q-feedback')) return; pre.push(c.outerHTML); });
+      qs.push({ m: m, q: pre.join(''), opts: $all('.exam-opts button', li).map(function (b) { return { h: b.innerHTML, ok: b.getAttribute('data-correct') === 'true', fb: b.getAttribute('data-feedback') || '' }; }) });
+    });
+    qs.forEach(function (x) { var d = document.createElement('div'); d.innerHTML = x.q; x.id = x.m.id + ':' + hashOf(d.textContent); });
+    return qs.filter(function (x) { return x.opts.length > 1 && x.opts.some(function (o) { return o.ok; }); });
+  }
+  var FIXED_ORDER = /כל התשובות|אף אחת|אף תשובה|שתי התשובות|שניהם|כולן|כל האפשרויות|התשובות\s+(א|ב|ג|ד)|סעיפים?\s+(א|ב|ג|ד)/;
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var PER_ROUND = 10;
+
+  function buildPractice(main) {
+    var scope = 'all';
+    document.title = 'תרגול מעורב | ' + COURSE.title;
+    function scopes() {
+      var l = unitChips(), nd = readDone().length, nm = misses().length;
+      l.splice(1, 0, { id: 'done', label: 'הפרקים שסיימתי (' + nd + ')' });
+      l.push({ id: 'misses', label: 'הטעויות שלי (' + nm + ')' });
+      return l;
+    }
+    function setup() {
+      main.innerHTML = '<div class="study">' + studyHead('practice') +
+        '<p class="study-lede">' + PER_ROUND + ' שאלות אקראיות מהחידונים ומבחני התרגול של הקורס. שאלה שטעיתם בה נשמרת ב"הטעויות שלי" עד שתענו עליה נכון.</p>' +
+        '<div class="study-filters" role="group" aria-label="מאיפה לשאול">' + chips(scopes(), scope, 'scope') + '</div>' +
+        '<p class="study-status" id="pr-status" aria-live="polite"></p>' +
+        '<button type="button" class="btn" id="pr-go">' + icon('play') + 'להתחיל</button></div>';
+      bindStudyHead(main);
+      var st = $('#pr-status', main);
+      $all('.filter-chip', main).forEach(function (c) {
+        c.addEventListener('click', function () { $all('.filter-chip', main).forEach(function (x) { x.classList.remove('active'); }); c.classList.add('active'); scope = c.getAttribute('data-scope'); st.textContent = ''; });
+      });
+      $('#pr-go', main).addEventListener('click', function () {
+        var mods = modulesFor(scope), all = [], btn = this;
+        if (!mods.length) { st.textContent = 'עוד לא סימנתם פרקים כהושלמו. בחרו יחידה או את כל הקורס.'; return; }
+        if (scope === 'misses' && !misses().length) { st.textContent = 'אין טעויות שמורות. תרגול קודם ייצור אותן.'; return; }
+        btn.disabled = true; st.textContent = 'טוען שאלות…';
+        loadMany(mods, function (m, d) { if (d) all = all.concat(questionsOf(d, m)); }).then(function () {
+          btn.disabled = false;
+          var pool = all;
+          if (scope === 'misses') { var ms = misses(); pool = all.filter(function (q) { return ms.indexOf(q.id) !== -1; }); }
+          if (!pool.length) { st.textContent = 'לא נמצאו שאלות.'; return; }
+          logStudyDay();
+          run(shuffle(pool).slice(0, scope === 'misses' ? 15 : PER_ROUND));
+        });
+      });
+    }
+    function run(qs) {
+      var i = 0, right = 0, wrong = [];
+      function show() {
+        var q = qs[i], opts = FIXED_ORDER.test(q.opts.map(function (o) { return o.h; }).join(' ')) ? q.opts : shuffle(q.opts);
+        main.innerHTML = '<div class="study">' + studyHead('practice') +
+          '<div class="pr-top"><span>שאלה <b>' + (i + 1) + '</b> מתוך ' + qs.length + '</span><div class="pr-bar"><i style="transform:scaleX(' + (i / qs.length) + ')"></i></div></div>' +
+          '<div class="quiz pr-card ' + unitClass(q.m.unitIndex) + '"><div class="quiz-q">' + q.q + '</div><ul class="quiz-opts">' +
+          opts.map(function (o) { return '<li><button type="button">' + o.h + '</button></li>'; }).join('') + '</ul>' +
+          '<div class="pr-after" hidden></div></div></div>';
+        bindStudyHead(main);
+        initTerms($('.pr-card', main));
+        var card = $('.pr-card', main), btns = $all('.quiz-opts button', card);
+        btns.forEach(function (b, bi) {
+          wrapInner(b);
+          b.addEventListener('click', function () {
+            if (card.classList.contains('answered')) return;
+            card.classList.add('answered');
+            var o = opts[bi], ok = o.ok;
+            btns.forEach(function (x, xi) { x.disabled = true; if (opts[xi].ok && xi !== bi) x.classList.add('reveal-correct'); });
+            b.classList.add(ok ? 'correct' : 'incorrect');
+            if (ok) right++; else wrong.push(q);
+            setMiss(q.id, !ok);
+            var fb = el('p', 'quiz-feedback ' + (ok ? 'ok-box' : 'bad-box'), (ok ? '<strong>נכון!</strong> ' : '<strong>לא מדויק.</strong> ') + esc(o.fb || (ok ? 'כל הכבוד.' : 'התשובה הנכונה מסומנת בירוק.')));
+            var after = $('.pr-after', card);
+            after.innerHTML = '';
+            after.appendChild(fb);
+            var row = el('div', 'pr-row', '<a class="pr-chap" href="' + moduleHref(q.m.id) + '">' + icon('book') + 'לפרק: ' + esc(q.m.short) + '</a>');
+            var nb = el('button', 'btn', (i + 1 < qs.length ? 'לשאלה הבאה' : 'לסיכום') + icon('prev'));
+            nb.type = 'button';
+            nb.addEventListener('click', function () { i++; if (i < qs.length) show(); else finish(); window.scrollTo(0, 0); });
+            row.appendChild(nb);
+            after.appendChild(row);
+            after.hidden = false;
+            nb.focus({ preventScroll: true });
+            nb.scrollIntoView({ block: 'nearest', behavior: REDUCED ? 'auto' : 'smooth' });
+          });
+        });
+      }
+      function finish() {
+        var pct = Math.round(right / qs.length * 100);
+        main.innerHTML = '<div class="study">' + studyHead('practice') +
+          '<div class="exam-result ' + (pct >= 60 ? 'ok-box' : 'bad-box') + '">' + ring(64) + '<div>ענית נכון על <strong>' + right + '</strong> מתוך ' + qs.length + '. ' +
+          (wrong.length ? 'השאלות שטעית בהן נשמרו ב"הטעויות שלי".' : 'סבב מושלם.') + '</div></div>' +
+          (wrong.length ? '<h2 class="pr-sub">כדאי לחזור על</h2><ul class="pr-missed">' + wrong.map(function (q) { return '<li><a href="' + moduleHref(q.m.id) + '">' + esc(q.m.short) + '</a></li>'; }).filter(function (v, k, a) { return a.indexOf(v) === k; }).join('') + '</ul>' : '') +
+          '<div class="pr-row"><button type="button" class="btn" id="pr-again">' + icon('shuffle') + 'סבב נוסף</button>' +
+          (misses().length ? '<button type="button" class="btn ghost" id="pr-miss">' + icon('flip') + 'הטעויות שלי (' + misses().length + ')</button>' : '') + '</div></div>';
+        bindStudyHead(main);
+        setRing(main, pct / 100, pct + '%');
+        $('#pr-again', main).addEventListener('click', function () { setup(); });
+        var pm = $('#pr-miss', main);
+        if (pm) pm.addEventListener('click', function () { scope = 'misses'; setup(); $('#pr-go', main).click(); });
+      }
+      show();
+    }
+    setup();
+  }
+
+  /* the map page shows the map, or one of the study tools when the address ends in #review / #practice */
+  function studyRoute() {
+    var main = $('main.content'), h = location.hash.replace('#', '');
+    window.scrollTo(0, 0);
+    if ((h === 'review' || h === 'practice') && MODULES.length && CAN_LOAD) {
+      body.classList.add('unit-1');
+      if (h === 'review') buildReview(main); else buildPractice(main);
+    } else { buildMap(); }
+    paintProgress();
   }
 
   /* =====================================================================
@@ -1275,7 +1557,7 @@
     body.classList.add('course');
     buildSidebar(PAGE === 'lesson' ? body.getAttribute('data-module') : null);
     if (PAGE === 'lesson') buildLesson();
-    if (PAGE === 'map') buildMap();
+    if (PAGE === 'map') { studyRoute(); window.addEventListener('hashchange', studyRoute); }
     if (PAGE === 'glossary') buildGlossary();
     if (PAGE === 'resources') buildResources();
     initTables();

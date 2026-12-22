@@ -3,7 +3,7 @@
    tab. No service worker, so it works in every mobile browser. */
 (function () {
   'use strict';
-  var V = '?v=5';
+  var V = '?v=6';
   var key = null;
   try { key = sessionStorage.getItem('mk'); } catch (e) {}
   function home() { location.replace('index.html'); }
@@ -49,7 +49,8 @@
     };
     var doc = new DOMParser().parseFromString(text(file), 'text/html');
     var course = /^courses\/[^/]+\//.exec(file);
-    window.MARKER_VIEW = { root: BASE, courseBase: course ? BASE + course[0] : '', url: route };
+    window.MARKER_VIEW = { root: BASE, courseBase: course ? BASE + course[0] : '', url: route,
+      read: function (p) { return files[p] ? Promise.resolve(text(p)) : Promise.reject(new Error('missing')); } };
     document.title = doc.title;
 
     var sheets = Array.prototype.map.call(doc.querySelectorAll('link[rel="stylesheet"]'), function (l) {
