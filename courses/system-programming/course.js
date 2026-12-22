@@ -6,6 +6,8 @@
    goes deeper into lecture 4's subject: kernel structures in RAM, a full trace of a copy program,
    lseek, dup2 and more file calls. Its chapters have ids 15-17 because 12-14 were already taken
    by the practice exams (ids never change once published).
+   Chapters 18-21 (2026-12-22) come from the two decks of the processes segment, ProcessCreation.pdf
+   (part 1) and Bash_TaskStruct.pdf (part 2), sent by the owner.
    The course is still running: topics not taught yet are chapters with soon: true
    (see CLAUDE.md, "A course that is still running"). They are listed in syllabus order
    without meeting numbers, because the lecture order does not follow the syllabus:
@@ -81,6 +83,19 @@ window.COURSE = {
       ]
     },
     {
+      title: 'תהליכים ויצירתם',
+      modules: [
+        { id: '18-command-to-bash', title: 'מהמסוף אל bash: מה קורה כשמקלידים פקודה', short: 'מהמסוף אל bash',
+          desc: 'סיום שורה ב-LF, פירוק הפקודה ל-argv, וכלל הנתיב המפורש מול builtins ו-PATH', minutes: 20, sources: ['process-creation.pdf'] },
+        { id: '19-fork-vs-sys-clone', title: 'fork() של glibc מול SYS_clone, ו-task_struct', short: 'fork() מול SYS_clone',
+          desc: 'העטיפה ב-glibc מול קריאת המערכת 56, kernel_clone(), ותהליך מול תהליכון לפי דגלי CLONE', minutes: 20, sources: ['process-creation.pdf'] },
+        { id: '20-bash-elf-and-mm-struct', title: 'קובץ ה-ELF של bash וה-mm_struct', short: 'ELF ו-mm_struct',
+          desc: 'מקטעי ELF64 בדיסק, task_struct של bash, mm_struct ועץ ה-VMA, והמיפוי מהקובץ לזיכרון', minutes: 30, sources: ['bash-task-struct.pdf'] },
+        { id: '21-kernel-clone-and-cow', title: 'kernel_clone: איך נוצר הבן, ומה זה Copy-On-Write', short: 'kernel_clone ו-COW',
+          desc: 'ששת צעדי היצירה, הקבצים הפתוחים של האב והבן, שני mm_struct על מסגרות משותפות, וכתיבה ראשונה', minutes: 30, sources: ['bash-task-struct.pdf'] }
+      ]
+    },
+    {
       title: 'מבחני תרגול',
       modules: [
         { id: '12-mock-exam-easy', title: 'מבחן תרגול: רמה קלה', short: 'מבחן תרגול: קל',
@@ -133,7 +148,9 @@ window.COURSE = {
       { title: 'הרצאה 2: מהתקנה על מחשב ריק ועד EXT4', file: 'lecture-02.pdf', pages: 14 },
       { title: 'הרצאה 3: התקנה, ארכיטקטורת EXT4 וחשבונות משתמשים', file: 'lecture-03.pdf', pages: 16 },
       { title: 'הרצאה 4: VFS, טבלאות ה-kernel וקריאות מערכת לקבצים', file: 'lecture-04.pdf', pages: 15 },
-      { title: 'הרצאה 5: קריאות מערכת לקבצים וארכיטקטורת ה-VFS, ומעקב אחרי my_cp_prog', file: 'lecture-05.pdf', pages: 22 }
+      { title: 'הרצאה 5: קריאות מערכת לקבצים וארכיטקטורת ה-VFS, ומעקב אחרי my_cp_prog', file: 'lecture-05.pdf', pages: 22 },
+      { title: 'תהליכים וקריאת המערכת clone, חלק 1: מפקודת משתמש לבקשת משימה', file: 'process-creation.pdf', pages: 8 },
+      { title: 'תהליכים וקריאת המערכת clone, חלק 2: ELF64, task_struct, mm_struct ו-kernel_clone()', file: 'bash-task-struct.pdf', pages: 18 }
     ] }
   ]
 };

@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>kernel_clone: איך נוצר הבן, ומה זה Copy-On-Write</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="21-kernel-clone-and-cow">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: יצירת בן מעתיקה מבנים, לא את הזיכרון</h2>
+    <p>הפרק עוקב אחרי <span class="term" data-term="kernel-clone"><span dir="ltr">kernel_clone()</span></span> ב-<span dir="ltr">Linux 6.14+</span> ברגע שה-<span dir="ltr">bash</span> (עם <span dir="ltr">PID 4120</span>) קורא ל-<span dir="ltr">fork()</span> ומקבל <span dir="ltr">SYS_clone</span>. תוצאת היצירה היא תהליך בן, שהשקף מכנה בשם העזר <span dir="ltr">bash_child</span>, עם <span dir="ltr">PID 4121</span>. השם הוא רק תווית של ההרצאה כדי להבדיל בין שני התהליכים: ה-<span dir="ltr">kernel</span> עצמו קורא לשניהם <span dir="ltr">"bash"</span>.</p>
+    <aside class="think">
+      <p class="think-q"><span dir="ltr">bash</span> משתמש בכ-1.45 MB של קובץ וגם בערימה ובמחסנית. כשהוא קורא ל-<span dir="ltr">fork()</span>, האם ה-<span dir="ltr">kernel</span> מעתיק את כל זה לבן?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לא. לפי השקף <span dir="ltr">kernel_clone()</span> <em>לא</em> מעתיק בפועל את הקובץ, ולא את מסגרות ה-<span dir="ltr">RAM</span> של הערימה והמחסנית. הוא משכפל רק מטא-נתונים (<span dir="ltr">task_struct</span>, <span dir="ltr">mm_struct</span>, <span dir="ltr">files_struct</span>, טבלאות דפים), ודוחה העתקה של דף פיזי עד שמישהו כותב אליו, בשיטת <span dir="ltr">Copy-On-Write</span>.</p>
+        </div>
+      </div>
+    </aside>
+    <aside class="callout callout-key">
+      <p><span dir="ltr">fork()</span> משכפל מבנים, לא נתונים. ההעתקה של דף מתבצעת רק ברגע הכתיבה הראשונה אליו.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">bash-task-struct.pdf</span>, עמ׳ 10</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. ששת הצעדים של kernel_clone() ו-copy_process()</h2>
+    <table>
+      <thead><tr><th>#</th><th>פונקציה</th><th>מה היא עושה</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><span dir="ltr">dup_task_struct()</span></td><td>מקצה <span dir="ltr">struct task_struct</span> חדש מה-<span dir="ltr">slab</span>, וגם מחסנית <span dir="ltr">kernel</span> חדשה בגודל 16 KB (<span dir="ltr">thread_info</span> ו-<span dir="ltr">pt_regs</span>)</td></tr>
+        <tr><td>2</td><td><span dir="ltr">copy_creds()</span></td><td>מגדיל את ספירת ההפניות של ה-<span dir="ltr">cred</span> (אותו <span dir="ltr">euid = 1000</span>), קובע <span dir="ltr">real_parent = bash (4120)</span> ומעתיק <span dir="ltr">comm = "bash"</span></td></tr>
+        <tr><td>3</td><td><span dir="ltr">alloc_pid()</span></td><td>נותן <span dir="ltr">pid = 4121</span>. כי <span dir="ltr">CLONE_THREAD = 0</span>, גם <span dir="ltr">tgid = 4121</span> (קבוצה חדשה)</td></tr>
+        <tr><td>4</td><td><span dir="ltr">copy_files()</span> / <span dir="ltr">copy_fs()</span></td><td>מקצה <span dir="ltr">files_struct</span> <em>חדש</em> ומעתיק את <span dir="ltr">fd[0..2]</span> אל אותו <span dir="ltr">struct file*</span> של <span dir="ltr">/dev/pts/3</span>; <span dir="ltr">f_count</span> עולה</td></tr>
+        <tr><td>5</td><td><span dir="ltr">copy_mm()</span></td><td>מקצה <span dir="ltr">mm_struct</span> חדש ו-<span dir="ltr">pgd</span> חדש (<span dir="ltr">CR3</span> חדש), משכפל את ה-<span dir="ltr">VMA</span> ומסמן טבלאות דפים שניתנות לכתיבה כ"לקריאה בלבד" בשביל <span dir="ltr">COW</span></td></tr>
+        <tr><td>6</td><td><span dir="ltr">wake_up_new_task()</span></td><td>מכניס את <span dir="ltr">bash_child</span> (4121) לתור הריצה של המתזמן <span dir="ltr">EEVDF</span>. האב מקבל 4121, והבן מקבל 0</td></tr>
+        </tbody>
+    </table>
+    <aside class="callout callout-note">
+      <p>בשקף הצעדים מסודרים בפריסה לא לפי הסדר, אבל המספרים שלהם הם אלה שבטבלה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">bash-task-struct.pdf</span>, עמ׳ 10</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. קבצים פתוחים: טבלה פרטית, struct file משותף</h2>
+    <p>השקף עוקב אחרי <span dir="ltr">stdin</span>, <span dir="ltr">stdout</span> ו-<span dir="ltr">stderr</span> (שלושתם מצביעים על <span dir="ltr">/dev/pts/3</span>):</p>
+    <table>
+      <thead><tr><th>מבנה</th><th>אב: <span dir="ltr">bash</span> (4120)</th><th>בן: <span dir="ltr">bash_child</span> (4121)</th><th>פרטי או משותף</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">task_struct->files</span></td><td><span dir="ltr">0xffff888102b84000</span></td><td><span dir="ltr">0xffff888102b84800</span></td><td><strong>פרטי</strong> (<span dir="ltr">CLONE_FILES = 0</span>)</td></tr>
+        <tr><td><span dir="ltr">fd[0]</span>, <span dir="ltr">fd[1]</span>, <span dir="ltr">fd[2]</span></td><td><span dir="ltr">0xffff888109c11200</span></td><td><span dir="ltr">0xffff888109c11200</span></td><td><strong>משותף</strong>: אותו <span dir="ltr">struct file*</span></td></tr>
+        <tr><td><span dir="ltr">f_count</span></td><td><span dir="ltr">3</span> (לפני <span dir="ltr">fork</span>)</td><td><span dir="ltr">6</span> (אחרי <span dir="ltr">fork</span>)</td><td><span dir="ltr">kernel</span> מגדיל פעם אחת לכל מצביע שהועתק</td></tr>
+        <tr><td><span dir="ltr">f_pos</span></td><td>אותו מיקום</td><td>אותו מיקום</td><td>משותף, גם <span dir="ltr">f_flags</span></td></tr>
+        </tbody>
+    </table>
+    <aside class="think">
+      <p class="think-q">האב סוגר את <span dir="ltr">fd 3</span> אחרי <span dir="ltr">fork()</span>. האם גם <span dir="ltr">fd 3</span> של הבן נסגר? ואם שניהם קוראים מאותו קובץ רגיל פתוח, כמה <span dir="ltr">f_pos</span> יש?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>ה-<span dir="ltr">fd 3</span> של הבן נשאר פתוח, כי טבלאות המתארים פרטיות. אבל <span dir="ltr">f_pos</span> אחד: הם חולקים אותו <span dir="ltr">struct file</span>, ולכן שניהם מקדמים את אותו היסט.</p>
+        </div>
+      </div>
+    </aside>
+    <p>הכלל מהפרק על <span dir="ltr">fork()</span> והקבצים הפתוחים חל גם כאן: <span dir="ltr">fork()</span> משכפל את טבלת ה-<span dir="ltr">FD</span> ולא את הרשומה בטבלת הקבצים הפתוחים. כאן הוא מופיע ברמת המצביעים.</p>
+    <p class="source-tag">מקור: <span dir="ltr">bash-task-struct.pdf</span>, עמ׳ 11</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. הבן לפני execve: bash_child (PID 4121)</h2>
+    <p>השקפים על הבן מציגים את ה-<span dir="ltr">task_struct</span> שלו מיד אחרי <span dir="ltr">kernel_clone()</span>, לפני ש-<span class="term" data-term="execve"><span dir="ltr">execve()</span></span> רץ:</p>
+    <table>
+      <thead><tr><th>שדה</th><th>אב: <span dir="ltr">bash</span></th><th>בן: <span dir="ltr">bash_child</span></th><th>קשר</th></tr></thead>
+      <tbody>
+        <tr><td>כתובת <span dir="ltr">task_struct</span></td><td><span dir="ltr">0xffff888103c00000</span></td><td><span dir="ltr">0xffff888103c04000</span></td><td>הקצאות <span dir="ltr">slab</span> נפרדות</td></tr>
+        <tr><td><span dir="ltr">pid</span> / <span dir="ltr">tgid</span></td><td><span dir="ltr">4120</span> / <span dir="ltr">4120</span></td><td><span dir="ltr">4121</span> / <span dir="ltr">4121</span></td><td><span dir="ltr">pid</span> ייחודי, וקבוצה חדשה</td></tr>
+        <tr><td><span dir="ltr">real_parent->pid</span></td><td><span dir="ltr">3890</span> (מסוף)</td><td><span dir="ltr">4120</span> (<span dir="ltr">bash</span>)</td><td>הבן מצביע לאב</td></tr>
+        <tr><td><span dir="ltr">comm[16]</span></td><td><span dir="ltr">"bash"</span></td><td><span dir="ltr">"bash"</span></td><td>זהה עד ש-<span dir="ltr">execve()</span> ירוץ</td></tr>
+        <tr><td><span dir="ltr">cred</span> (<span dir="ltr">uid</span> / <span dir="ltr">euid</span>)</td><td><span dir="ltr">1000</span> / <span dir="ltr">1000</span></td><td><span dir="ltr">1000</span> / <span dir="ltr">1000</span></td><td><span dir="ltr">cred</span> משותף ובלתי ניתן לשינוי</td></tr>
+        <tr><td>כתובת <span dir="ltr">mm_struct</span></td><td><span dir="ltr">0xffff888104a21000</span></td><td><span dir="ltr">0xffff888104a22800</span></td><td>מתארים נפרדים</td></tr>
+        <tr><td><span dir="ltr">pgd</span> (<span dir="ltr">CR3</span>)</td><td><span dir="ltr">0x105400000</span></td><td><span dir="ltr">0x106800000</span></td><td>טבלאות דפים עליונות נפרדות</td></tr>
+        <tr><td>כתובת <span dir="ltr">files_struct</span></td><td><span dir="ltr">0xffff888102b84000</span></td><td><span dir="ltr">0xffff888102b84800</span></td><td>טבלאות נפרדות, כש-<span dir="ltr">fd[0..2]</span> משותפים</td></tr>
+        <tr><td>ערך ההחזרה של <span dir="ltr">fork()</span></td><td><span dir="ltr">4121</span> (ה-<span dir="ltr">PID</span> של הבן)</td><td><span dir="ltr">0</span></td><td>חזרה כפולה ב-<span dir="ltr">RAX</span></td></tr>
+        </tbody>
+    </table>
+    <p>בבן, ה-<span dir="ltr">fs_struct</span> מועתק (שורש <span dir="ltr">/</span> ו-<span dir="ltr">pwd = /home/itzhak/SysProg</span>), כך ש-<span dir="ltr">execve()</span> יוכל לפתור את <span dir="ltr">"./sparse_copy"</span>. ב-<span dir="ltr">files_struct</span> שלו <span dir="ltr">count = 1</span> (פרטי), ו-<span dir="ltr">fd[3] = NULL</span>. ה-<span dir="ltr">start_code</span> וה-<span dir="ltr">start_stack</span> הם אותן כתובות וירטואליות כמו של האב (המחסנית <span dir="ltr">0x7ffc8b4f2000</span>).</p>
+    <aside class="callout callout-note">
+      <p>מנגנון הערך המוחזר: ה-<span dir="ltr">kernel</span> קובע <span dir="ltr">pt_regs->ax = 0</span> בתוך <span dir="ltr">copy_thread()</span> עבור הבן. כשהמתזמן מריץ את <span dir="ltr">bash</span>, <span dir="ltr">RAX</span> מחזיר 4121. כשהוא מריץ את הבן, <span dir="ltr">RAX</span> מחזיר 0, וכך הבן יודע שעליו לקרוא ל-<span dir="ltr">execve()</span>.</p>
+    </aside>
+    <aside class="callout callout-warn">
+      <p>כללי השם: <span dir="ltr">comm</span> של הבן נשאר <span dir="ltr">"bash"</span>, ויהפוך ל-<span dir="ltr">"sparse_copy"</span> רק אחרי ש-<span dir="ltr">execve()</span> יצליח.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">bash-task-struct.pdf</span>, עמ׳ 12–14</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. שני mm_struct, שני CR3, ומסגרות פיזיות משותפות</h2>
+    <p>אחרי <span dir="ltr">kernel_clone()</span> ולפני כל כתיבה, שני התהליכים ממפים את <em>אותן</em> מסגרות פיזיות, דרך שתי טבלאות דפים נפרדות:</p>
+    <table>
+      <thead><tr><th>מקטע</th><th>אב ובן ממפים אל</th><th>בעיית הכתיבה</th><th>ספירת הפניות</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">.text</span> <span dir="ltr">[r-xp]</span></td><td>מסגרת <span dir="ltr">A</span></td><td>אין (הרצה בלבד)</td><td>2, משותף <span dir="ltr">RX</span></td></tr>
+        <tr><td><span dir="ltr">.rodata</span> <span dir="ltr">[r--p]</span></td><td>מסגרת <span dir="ltr">B</span></td><td>אין (קריאה בלבד)</td><td>2, משותף <span dir="ltr">RO</span></td></tr>
+        <tr><td><span dir="ltr">.data</span> <span dir="ltr">[RO*]</span></td><td>מסגרת <span dir="ltr">C</span></td><td><span dir="ltr">COW</span>: סיבית הכתיבה ב-<span dir="ltr">PTE</span> נמחקה</td><td>2</td></tr>
+        <tr><td>ערימה <span dir="ltr">[RO*]</span></td><td>מסגרת <span dir="ltr">D</span></td><td><span dir="ltr">COW</span></td><td>2</td></tr>
+        <tr><td>מחסנית <span dir="ltr">[RO*]</span></td><td>מסגרת <span dir="ltr">E</span></td><td><span dir="ltr">COW</span></td><td>2</td></tr>
+        </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>בידוד מיידי: אף אחד מהתהליכים לא יכול לקלקל את הזיכרון של השני. טבלאות הדפים (<span dir="ltr">CR3</span>) נפרדות, ו-<span dir="ltr">PTE</span> שניתנים לכתיבה סומנו "לקריאה בלבד", ולכן כל כתיבה תיתפס בהפרעת דף.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">bash-task-struct.pdf</span>, עמ׳ 15</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. Copy-On-Write בפעולה: הכתיבה הראשונה למחסנית</h2>
+    <p><span dir="ltr">bash_child</span> דוחף כתובת חזרה או משתנה מקומי אל המחסנית (מסגרת <span dir="ltr">E</span>). השקף מפרק את מה שקורה ב-<span class="term" data-term="copy-on-write"><span dir="ltr">Copy-On-Write</span></span> לארבעה צעדים:</p>
+    <ol>
+      <li><strong>החומרה:</strong> ה-<span dir="ltr">CPU</span> בודק את ה-<span dir="ltr">PTE</span> של הבן למסגרת <span dir="ltr">E</span>. סיבית הכתיבה היא 0, ולכן מתרחשת שגיאת דף (<span dir="ltr">#PF</span>, וקטור 14).</li>
+      <li><strong>ה-<span dir="ltr">kernel</span>:</strong> <span dir="ltr">do_user_addr_fault()</span> ואחריה <span dir="ltr">do_wp_page()</span> (<span dir="ltr">mm/memory.c</span>). הוא בודק את דגלי ה-<span dir="ltr">VMA</span> (<span dir="ltr">VM_WRITE = 1</span>) מול ה-<span dir="ltr">PTE</span> (לקריאה בלבד), ומזהה שזה <span dir="ltr">COW fault</span>.</li>
+      <li><strong>הקצאה והעתקה:</strong> הוא מקצה מסגרת חדשה <span dir="ltr">E'</span> בגודל 4 KB, מעתיק אליה 4096 בתים מ-<span dir="ltr">E</span>, ומקטין את ספירת ההפניות של <span dir="ltr">E</span>.</li>
+      <li><strong>עדכון:</strong> ה-<span dir="ltr">PTE</span> של הבן מצביע ל-<span dir="ltr">E'</span> עם <span dir="ltr">R/W = 1</span>. <span dir="ltr">bash</span> (4120) ממשיך למפות את <span dir="ltr">E</span>, הבן ממפה מסגרת פרטית, וההוראה מבוצעת מחדש.</li>
+    </ol>
+    <aside class="think">
+      <p class="think-q">אחרי שהבן כתב למחסנית וקיבל את <span dir="ltr">E'</span>: מה ספירת ההפניות של <span dir="ltr">E</span>? ומה קורה למסגרות <span dir="ltr">A</span> עד <span dir="ltr">D</span>, שהבן לא כתב אליהן?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>ספירת <span dir="ltr">E</span> יורדת מ-2 ל-1, כי רק <span dir="ltr">bash</span> ממפה אותה עכשיו. מסגרות <span dir="ltr">A</span>–<span dir="ltr">D</span> נשארות משותפות עם ספירה 2: אף כתיבה לא קרתה אליהן, ולכן לא הועתקו.</p>
+        </div>
+      </div>
+    </aside>
+    <aside class="callout callout-key">
+      <p>הצירוף של <span dir="ltr">fork()</span> ו-<span dir="ltr">execve()</span>: בסיפור הבן קורא ל-<span dir="ltr">execve()</span> כמעט מיד אחרי <span dir="ltr">fork()</span>. בזכות <span dir="ltr">COW</span> מסגרות <span dir="ltr">A</span>, <span dir="ltr">B</span>, <span dir="ltr">C</span> ו-<span dir="ltr">D</span> לא מועתקות בכלל, ורק מסגרת מחסנית אחת או שתיים מתפצלות לפני ש-<span dir="ltr">execve()</span> משליך את כל ה-<span dir="ltr">mm_struct</span> הישן של הבן.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">bash-task-struct.pdf</span>, עמ׳ 16</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. השוואה ל-Windows 11, ומה בא אחרי</h2>
+    <table>
+      <thead><tr><th>מושג</th><th><span dir="ltr">Linux 6.14+</span></th><th><span dir="ltr">Windows 11 NT</span></th></tr></thead>
+      <tbody>
+        <tr><td>מתאר תהליך</td><td><span dir="ltr">struct task_struct</span> (אחיד לתהליכים ולתהליכונים)</td><td><span dir="ltr">EPROCESS</span> (מכל) ו-<span dir="ltr">ETHREAD</span> (ביצוע)</td></tr>
+        <tr><td>מתאר זיכרון וירטואלי</td><td><span dir="ltr">struct mm_struct</span> (עץ <span dir="ltr">Maple Tree</span>, <span dir="ltr">mm_mt</span>)</td><td><span dir="ltr">MMVAD</span>, עץ <span dir="ltr">AVL</span> מ-<span dir="ltr">EPROCESS->VadRoot</span></td></tr>
+        <tr><td>פורמט קובץ הרצה</td><td><span dir="ltr">ELF64</span> (<span dir="ltr">PT_LOAD</span>)</td><td><span dir="ltr">PE32+</span> (מקטעים)</td></tr>
+        <tr><td>מודל יצירת תהליך</td><td>שני שלבים: <span dir="ltr">fork()</span> (<span dir="ltr">SYS_clone</span>) ואז <span dir="ltr">execve()</span></td><td>שלב אחד: <span dir="ltr">NtCreateUserProcess()</span></td></tr>
+        <tr><td><span dir="ltr">COW</span> על דף משותף</td><td><span dir="ltr">do_wp_page()</span> על <span dir="ltr">#PF</span> וקטור 14</td><td><span dir="ltr">Prototype PTEs</span> ושגיאה על <span dir="ltr">PAGE_WRITECOPY</span></td></tr>
+        </tbody>
+    </table>
+    <p>שתי המערכות נשענות על טבלאות דפים של <span dir="ltr">x86-64</span> (<span dir="ltr">CR3</span> / <span dir="ltr">PML4</span>) ועל שגיאות <span dir="ltr">COW</span>. ההבדל המרכזי לפי השקף הוא ש-<span dir="ltr">Linux</span> מרכיב את היצירה מ-<span dir="ltr">fork()</span> ועוד <span dir="ltr">execve()</span>, ואילו <span dir="ltr">Windows</span> עושה הכול בקריאה אחת.</p>
+    <p>בשלב הבא בסיפור (<span dir="ltr">S03</span>), הבן קורא ל-<span dir="ltr">execve("./sparse_copy", argv, envp)</span> (<span dir="ltr">SYS_execve</span>, מספר 59): ה-<span dir="ltr">kernel</span> בודק הרשאות <span dir="ltr">ELF64</span>, מפרק את תמונת ה-<span dir="ltr">bash</span>, טוען את <span dir="ltr">sparse_copy</span>, מעדכן את <span dir="ltr">comm</span> ל-<span dir="ltr">"sparse_copy"</span> וקופץ ל-<span dir="ltr">_start()</span>. זה חומר של ההרצאה הבאה, ולא של פרק זה.</p>
+    <p class="source-tag">מקור: <span dir="ltr">bash-task-struct.pdf</span>, עמ׳ 17–18</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. תרגול מודרך: מה משתנה בספירות אחרי fork ואחרי כתיבה</h2>
+    <div class="hints">
+      <p class="hints-q">ל-<span dir="ltr">bash</span> (4120) שלושה מתארים פתוחים, <span dir="ltr">fd 0</span>, <span dir="ltr">fd 1</span> ו-<span dir="ltr">fd 2</span>, ושלושתם על אותו <span dir="ltr">struct file</span> של <span dir="ltr">/dev/pts/3</span>. (א) מה <span dir="ltr">f_count</span> שלו לפני ואחרי <span dir="ltr">fork()</span>? (ב) מסגרת הערימה <span dir="ltr">D</span> משותפת לאב ולבן. הבן קורא ל-<span dir="ltr">malloc</span> וכותב לערימה. כמה מסגרות פיזיות מוקצות ומה ספירת <span dir="ltr">D</span> אחרי כן? (ג) כמה בתים מועתקים בהתפצלות אחת של <span dir="ltr">COW</span>?</p>
+      <div class="hint">ב-(א) כל מצביע מתאר מחזיק הפניה לאותו <span dir="ltr">struct file</span>. כמה מצביעים היו קודם, וכמה יש אחרי שהטבלה הועתקה?</div>
+      <div class="hint">ב-(ב) השתמשו בארבעת צעדי ה-<span dir="ltr">COW</span>: מה נוצר, ומה הספירה של המקור יורדת אליה?</div>
+      <div class="hint">ב-(ג) מה גודל מסגרת בשקף?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> לפני: 3. אחרי: 6, כי כל אחד משלושת המצביעים שהועתקו מגדיל את הספירה ב-1 (<span dir="ltr">3 + 3 = 6</span>).</div>
+          <div class="reveal-step"><strong>(ב)</strong> מוקצית מסגרת חדשה אחת, <span dir="ltr">D'</span>, פרטית לבן, והספירה של <span dir="ltr">D</span> יורדת מ-2 ל-1 (רק האב ממפה אותה). זו דוגמה חדשה לפי אותה שיטה כמו של מחסנית <span dir="ltr">E</span> בשקף.</div>
+          <div class="reveal-step"><strong>(ג)</strong> 4096 בתים, מסגרת אחת של 4 KB. כתיבה נוספת לאותו דף בבן לא מעתיקה שוב, כי הדף כבר פרטי.</div>
+          <div class="reveal-step"><strong>מה לקחת מכאן:</strong> <span dir="ltr">fork()</span> עולה כמעט כלום בנתונים. המחיר משולם דף אחרי דף, רק במקומות שבהם הבן או האב באמת כותבים.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">bash-task-struct.pdf</span>, עמ׳ 11, 16. התרגיל עצמו חדש (הערימה במקום המחסנית), והחישוב לפי השיטה שבשקפים</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>אילו מבנים <span dir="ltr">kernel_clone()</span> משכפל</td><td class="hide"><span dir="ltr">task_struct</span>, <span dir="ltr">mm_struct</span>, <span dir="ltr">files_struct</span> וטבלאות דפים; לא נתוני <span dir="ltr">RAM</span></td></tr>
+        <tr><td>גודל מחסנית ה-<span dir="ltr">kernel</span> שמוקצית לבן</td><td class="hide">16 KB</td></tr>
+        <tr><td>איזה <span dir="ltr">pid</span>/<span dir="ltr">tgid</span> מקבל הבן</td><td class="hide"><span dir="ltr">4121</span> / <span dir="ltr">4121</span>, כי <span dir="ltr">CLONE_THREAD = 0</span></td></tr>
+        <tr><td>מה <span dir="ltr">comm</span> של הבן אחרי <span dir="ltr">fork()</span></td><td class="hide"><span dir="ltr">"bash"</span>, עד שאחרי <span dir="ltr">execve()</span> יהפוך ל-<span dir="ltr">"sparse_copy"</span></td></tr>
+        <tr><td>ערך ה-<span dir="ltr">f_count</span> של <span dir="ltr">/dev/pts/3</span></td><td class="hide">3 לפני <span dir="ltr">fork</span>, 6 אחרי</td></tr>
+        <tr><td>מה פרטי ומה משותף בקבצים</td><td class="hide"><span dir="ltr">files_struct</span> פרטי; <span dir="ltr">struct file</span> משותף (כולל <span dir="ltr">f_pos</span>)</td></tr>
+        <tr><td>איך <span dir="ltr">fork()</span> מחזיר שני ערכים</td><td class="hide"><span dir="ltr">pt_regs->ax = 0</span> לבן; <span dir="ltr">RAX</span> של האב מחזיר 4121</td></tr>
+        <tr><td>למה <span dir="ltr">PTE</span> של דף כתיב מסומן "לקריאה בלבד"</td><td class="hide">כדי שהכתיבה הראשונה תגרום ל-<span dir="ltr">#PF</span> (וקטור 14) ותפעיל <span dir="ltr">COW</span></td></tr>
+        <tr><td>מה קורה ב-<span dir="ltr">COW fault</span></td><td class="hide">הקצאת מסגרת חדשה, העתקת 4096 בתים, הפחתת ספירת המקור ועדכון ה-<span dir="ltr">PTE</span></td></tr>
+        <tr><td>הבדל מרכזי מ-<span dir="ltr">Windows</span></td><td class="hide"><span dir="ltr">fork()</span> + <span dir="ltr">execve()</span> לעומת <span dir="ltr">NtCreateUserProcess()</span> אחד</td></tr>
+        </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">bash-task-struct.pdf</span>, עמ׳ 10–17</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
+    <div class="quiz">
+      <p class="quiz-q">מיד אחרי <span dir="ltr">fork()</span> ולפני כל כתיבה: מה נכון לגבי הטבלאות של האב ושל הבן?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. כל תהליך מקבל {{mm_struct}} ו-{{pgd}} משלו, וה-{{PTE}} של שניהם מצביעים על אותן מסגרות {{A}}–{{E}}, עם ספירת הפניות 2."><span dir="ltr">mm_struct</span> ו-<span dir="ltr">CR3</span> נפרדים לכל תהליך, אבל המסגרות הפיזיות משותפות</button></li>
+        <li><button data-feedback="שיתוף {{mm_struct}} ({{CLONE_VM = 1}}) הוא מה שמבדיל תהליכון. ב-{{fork()}} {{CLONE_VM = 0}}, ולכן נוצר {{mm_struct}} חדש."><span dir="ltr">mm_struct</span> אחד משותף, כמו בתהליכון</button></li>
+        <li><button data-feedback="לפי השקף {{kernel_clone()}} לא מעתיק נתונים. הבידוד מושג דרך טבלאות דפים נפרדות ו-{{PTE}} לקריאה בלבד.">כל מסגרת הועתקה מיד, כדי שהבן יהיה מבודד</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">הבן (<span dir="ltr">bash_child</span>) קורא ל-<span dir="ltr">execve()</span> מיד אחרי <span dir="ltr">fork()</span>, אחרי שכתב רק למסגרת מחסנית אחת. כמה מסגרות <span dir="ltr">bash</span> הועתקו בפועל?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. {{A}}–{{D}} לא הועתקו בכלל, וה-{{mm_struct}} הישן של הבן מושלך על ידי {{execve()}}.">אחת או שתיים, מסגרות מחסנית בלבד</button></li>
+        <li><button data-feedback="{{COW}} בדיוק נועד להימנע מהעתקה כשאין כתיבה.">כולן, וה-<span dir="ltr">COW</span> רק מהיר יותר</button></li>
+        <li><button data-feedback="הכתיבה הראשונה גרמה ל-{{#PF}} והעתקה של מסגרת אחת, {{E}} ל-{{E&#x27;}}.">אף מסגרת, כי הכתיבה הראשונה כבר שינתה את ה-<span dir="ltr">PTE</span></button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">מה הערך ש-<span dir="ltr">fork()</span> מחזיר בתהליך הבן, ומי קובע אותו?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. הבן יודע לפי {{0}} שעליו לקרוא ל-{{execve()}}, והאב מקבל את ה-{{PID}} של הבן, 4121."><span dir="ltr">0</span>, ו-<span dir="ltr">pt_regs->ax</span> של הבן נקבע ב-<span dir="ltr">copy_thread()</span></button></li>
+        <li><button data-feedback="4121 הוא ה-{{PID}} של הבן, והאב הוא שמקבל אותו.">4121, כמו האב</button></li>
+        <li><button data-feedback="{{-1}} מציין כישלון, ובסיפור היצירה מצליחה."><span dir="ltr">-1</span>, כי <span dir="ltr">bash</span> לא יכול ליצור תהליך</button></li>
+      </ul>
+    </div>
+    
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

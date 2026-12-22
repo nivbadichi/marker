@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מהמסוף אל bash: מה קורה כשמקלידים פקודה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="18-command-to-bash">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הסיפור: מה קורה מרגע שמקלידים פקודה</h2>
+    <p>החלק הראשון של ההרצאה עוקב אחרי פקודה אחת, שהמשתמש <span dir="ltr">itzhak</span> מקליד בתיקייה <span dir="ltr">/home/itzhak/SysProg</span>:</p>
+    <pre><code>$ ./sparse_copy sparse_input_10mb.txt</code></pre>
+    <p>לפי השקף הראשון, ההרצאה מתארת את הדרך "מפקודת משתמש עד בקשה ליצירת <span dir="ltr">task</span> ב-<span dir="ltr">kernel</span>". היא חולקת אותה לחמישה מודולים: סביבת העבודה, קו הקלט של המסוף (<span class="term" data-term="tty"><span dir="ltr">TTY</span></span>), הפירוק ש-<span dir="ltr">bash</span> עושה לשורה, ההבדל בין <span dir="ltr">fork()</span> של <span dir="ltr">glibc</span> לבין קריאת המערכת <span dir="ltr">SYS_clone</span>, ושלוש נקודות המבט על מה שקרה. הפרק הזה עובר על שני המודולים הראשונים והשלישי. הפרק הבא ממשיך לשניים האחרונים.</p>
+    <aside class="callout callout-key">
+      <p>בקשה אחת של משתמש עוברת כמה שכבות עד שה-<span dir="ltr">kernel</span> יוצר משימה חדשה: המסוף מעביר בתים, <span dir="ltr">bash</span> מפרק אותם לארגומנטים ומחליט מה סוג הפקודה, ורק אז מתחילה יצירת התהליך.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">process-creation.pdf</span>, עמ׳ 1–2</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. סביבת העבודה: תיקייה נוכחית, נתיב יחסי והרשאת הרצה</h2>
+    <aside class="think">
+      <p class="think-q">הקובץ <span dir="ltr">sparse_copy</span> נמצא בתיקייה הנוכחית של <span dir="ltr">bash</span>, ואפשר לראות אותו ב-<span dir="ltr">ls</span>. מה בכל זאת חייב להתקיים בקובץ, כדי ש-<span dir="ltr">./sparse_copy</span> ירוץ?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לפי השקף הקובץ חייב להיות קובץ <span dir="ltr">ELF64</span> תקין, ובביטי ההרשאה שלו חייב להיות ביט הרצה (<span dir="ltr">x</span>) עבור המשתמש <span dir="ltr">itzhak</span>. עצם הימצאותו בתיקייה לא מספיק.</p>
+        </div>
+      </div>
+    </aside>
+    <p>השקף מראה את התיקייה כך:</p>
+    <pre><code>$ pwd
+/home/itzhak/SysProg
+$ ls -la
+   ...  2.1K  sparse_copy.c
+-rwxr-xr-x 1 itzhak itzhak  16K  sparse_copy
+-rw-r--r-- 1 itzhak itzhak  10.0M sparse_input_10mb.txt</code></pre>
+    <p>שלוש עובדות מהשקף:</p>
+    <ul>
+      <li>הקובץ <span dir="ltr">sparse_copy</span> מקומפל מ-<span dir="ltr">sparse_copy.c</span> ל-<span dir="ltr">ELF64</span>, ויש לו הרשאת הרצה (<span dir="ltr">-rwxr-xr-x</span>). הקובץ <span dir="ltr">sparse_input_10mb.txt</span> הוא קובץ טקסט, ללא הרשאת הרצה.</li>
+      <li>הנתיב היחסי <span dir="ltr">./sparse_copy</span> נפתר ביחס ל<strong>תיקייה הנוכחית</strong> (<span dir="ltr">cwd</span>) של תהליך <span dir="ltr">bash</span>.</li>
+      <li>מערכת הקבצים של <span dir="ltr">Linux</span> רגישה לאותיות: <span dir="ltr">/home/itzhak</span> ו-<span dir="ltr">/home/Itzhak</span> הם שני נתיבים שונים לגמרי.</li>
+    </ul>
+    <aside class="callout callout-note">
+      <p>השקף מזהיר מבלבול בין שני דברים שנקראים "זיכרון": <span dir="ltr">16 GB</span> של זיכרון פיזי (<span dir="ltr">RAM</span>, שבבי <span dir="ltr">DDR5</span>) מול זיכרון וירטואלי, מרחב הכתובות של כל תהליך, שממופה לזיכרון הפיזי בטבלאות דפים.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">process-creation.pdf</span>, עמ׳ 2</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. הקלדה והקלט למסוף: למה שורה נגמרת ב-LF ולא ב-CRLF</h2>
+    <p>המשתמש מקליד ולוחץ <span dir="ltr">Enter</span>. השקף מראה את המסלול של הלחיצה, בארבע תחנות:</p>
+    <ol>
+      <li><strong>המסוף:</strong> הלחיצה על <span dir="ltr">Enter</span> שולחת את התו <span dir="ltr">CR</span> (<span dir="ltr">0x0D</span>, <span dir="ltr">'\r'</span>).</li>
+      <li><strong>מנהל ה-<span dir="ltr">PTY</span> בגרעין:</strong> הצד העבדי של ההתקן <span dir="ltr">/dev/pts/N</span>.</li>
+      <li><strong>תרגום:</strong> שכבת ה-<span dir="ltr">Line Discipline</span> בשם <span class="term" data-term="n-tty"><span dir="ltr">n_tty</span></span> ממירה את <span dir="ltr">0x0D</span> לתו <span dir="ltr">LF</span> יחיד (<span dir="ltr">0x0A</span>, <span dir="ltr">'\n'</span>), כל עוד הדגל <span dir="ltr">icrnl</span> של <span dir="ltr">termios</span> דולק.</li>
+      <li><strong><span dir="ltr">bash</span> במרחב המשתמש:</strong> קורא מ-<span dir="ltr">STDIN_FILENO</span> (המתאר <span dir="ltr">0</span>), בקריאת <span dir="ltr">read()</span> רגילה או דרך <span dir="ltr">GNU Readline</span>.</li>
+    </ol>
+    <aside class="think">
+      <p class="think-q">מה הבית האחרון שיהיה במאגר ש-<span dir="ltr">bash</span> קורא מ-<span dir="ltr">STDIN_FILENO</span> אחרי שהמשתמש הקליד את הפקודה ולחץ <span dir="ltr">Enter</span>: <span dir="ltr">0x0D</span>, <span dir="ltr">0x0A</span>, או שניהם?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>בית אחד בלבד: <span dir="ltr">0x0A</span> (<span dir="ltr">LF</span>). ה-<span dir="ltr">n_tty</span> המיר את ה-<span dir="ltr">0x0D</span> שהמסוף שלח, ולכן לא נשאר <span dir="ltr">CR</span> לפני ה-<span dir="ltr">LF</span>.</p>
+        </div>
+      </div>
+    </aside>
+    <table>
+      <thead><tr><th>מערכת</th><th>בתים לסוף שורה</th><th>תו בשפת C</th><th>מי אחראי</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">Linux</span> / <span dir="ltr">POSIX</span> (קנוני)</td><td><span dir="ltr">0x0A</span> בלבד, בית אחד</td><td><span dir="ltr">'\n'</span></td><td><span dir="ltr">n_tty</span> מתרגם <span dir="ltr">CR</span> ל-<span dir="ltr">LF</span> דרך <span dir="ltr">icrnl</span></td></tr>
+        <tr><td><span dir="ltr">Windows</span> (מסוף וקבצים)</td><td><span dir="ltr">0x0D 0x0A</span>, שני בתים</td><td><span dir="ltr">"\r\n"</span></td><td>מוסכמה היסטורית מ-<span dir="ltr">CP/M</span> ו-<span dir="ltr">MS-DOS</span>, ששמורה בקלט/פלט הטקסט של <span dir="ltr">Win32</span></td></tr>
+        </tbody>
+    </table>
+    <p>מאגר הפקודה ש-<span dir="ltr">bash</span> מקבל הוא אפוא <span dir="ltr">"./sparse_copy sparse_input_10mb.txt\n"</span>, והבית האחרון הוא <span dir="ltr">0x0A</span>. ב-<span dir="ltr">bash</span> אינטראקטיבי, <span dir="ltr">GNU Readline</span> מעביר את המסוף למצב לא-קנוני, כדי לטפל בכל לחיצת מקש בנפרד (חיצים, היסטוריה, <span dir="ltr">Tab</span>).</p>
+    <aside class="callout callout-warn">
+      <p>אזהרת השקף: מי שמניח <span dir="ltr">CRLF</span> ב-<span dir="ltr">Linux</span> יקבל שגיאות עדינות בניתוח הקלט. אחרי <span dir="ltr">read(0, buf, n)</span> המאגר מסתיים בבית <span dir="ltr">0x0A</span> אחד, לא בשניים.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">process-creation.pdf</span>, עמ׳ 3</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. bash מפרק את השורה: טוקנים ו-argv</h2>
+    <p>אחרי שהשורה הגיעה, <span dir="ltr">bash</span> עושה ניתוח לקסיקלי. הוא מפרק את המחרוזת לפי תווי מטא ו-<span dir="ltr">IFS</span> (<span dir="ltr">Internal Field Separator</span>: רווח, טאב ומעבר שורה), מבצע הרחבות (expansions) והסרת מירכאות, ומקבל טוקנים. לפקודה של הסיפור יש שניים:</p>
+    <ul>
+      <li>טוקן 0 הופך ל-<span dir="ltr">argv[0] = "./sparse_copy"</span></li>
+      <li>טוקן 1 הופך ל-<span dir="ltr">argv[1] = "sparse_input_10mb.txt"</span></li>
+      <li>אחריהם תא זקיף: <span dir="ltr">argv[2] = NULL</span></li>
+    </ul>
+    <p>וזה וקטור הארגומנטים שיועבר ל-<span dir="ltr">execve()</span>:</p>
+    <pre><code>int argc = 2;
+char *argv[] = {
+    "./sparse_copy",
+    "sparse_input_10mb.txt",
+    NULL
+};</code></pre>
+    <aside class="callout callout-key">
+      <p><span dir="ltr">argc</span> סופר את הטוקנים, בלי ה-<span dir="ltr">NULL</span>. הוקטור <span dir="ltr">argv</span> תמיד מסתיים ב-<span dir="ltr">NULL</span>, ולכן יש בו <span dir="ltr">argc + 1</span> תאים.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">process-creation.pdf</span>, עמ׳ 4</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. סוג הפקודה: Builtin, חיפוש ב-PATH או נתיב מפורש</h2>
+    <aside class="think">
+      <p class="think-q">הפקודות <span dir="ltr">cd</span>, <span dir="ltr">ls</span> ו-<span dir="ltr">./sparse_copy</span>: איזו מהן <span dir="ltr">bash</span> מריץ בתוך התהליך של עצמו, ואיזו הוא מחפש בתיקיות של <span dir="ltr">$PATH</span>?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p><span dir="ltr">cd</span> רץ בתוך <span dir="ltr">bash</span> עצמו (builtin). <span dir="ltr">ls</span> לא מכיל <span dir="ltr">/</span>, ולכן <span dir="ltr">bash</span> בודק קודם builtins ו-aliases ואז מחפש ב-<span dir="ltr">$PATH</span>. <span dir="ltr">./sparse_copy</span> מכיל <span dir="ltr">/</span>, ולכן <span dir="ltr">bash</span> מדלג על שני השלבים ופותר את הנתיב ישירות.</p>
+        </div>
+      </div>
+    </aside>
+    <table>
+      <thead><tr><th>צורת הפקודה</th><th>מכילה <span dir="ltr">/</span>?</th><th>מה <span dir="ltr">bash</span> עושה</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">cd</span> / <span dir="ltr">export</span> / <span dir="ltr">exit</span></td><td>לא</td><td>רצות כ-builtin בתוך <span dir="ltr">bash</span> עצמו (משנות <span dir="ltr">cwd</span> או סביבה)</td></tr>
+        <tr><td><span dir="ltr">ls</span> / <span dir="ltr">grep</span> / <span dir="ltr">echo</span></td><td>לא</td><td>בודק builtins ו-aliases קודם, ואז מחפש בתיקיות <span dir="ltr">$PATH</span></td></tr>
+        <tr><td><span dir="ltr">./sparse_copy</span></td><td>כן (נתיב מפורש)</td><td><strong>מדלג</strong> על builtins ועל <span dir="ltr">$PATH</span>, ופותר את הנתיב ישירות</td></tr>
+        </tbody>
+    </table>
+    <p>למה <span dir="ltr">cd</span> חייבת להיות builtin? כי תהליך בן מקבל <em>עותק</em> של התיקייה הנוכחית ושל הסביבה של האב. אם <span dir="ltr">cd</span> הייתה רצה בתהליך בן, השינוי היה נעלם עם סיום הבן, ו-<span dir="ltr">bash</span> עצמו היה נשאר באותה תיקייה.</p>
+    <aside class="callout callout-warn">
+      <p>תיקון של טעות נפוצה, מהשקף: פקודה חיצונית אינה "פקודה ש-<span dir="ltr">bash</span> לא יכול להריץ בעצמו". הפקודות <span dir="ltr">echo</span>, <span dir="ltr">pwd</span> ו-<span dir="ltr">kill</span> קיימות גם כ-builtin וגם כקבצים בינאריים. מכיוון ש-<span dir="ltr">./sparse_copy</span> מכיל <span dir="ltr">/</span>, <span dir="ltr">bash</span> מדלג על טבלת ה-builtins ועל <span dir="ltr">$PATH</span> בכל מקרה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">process-creation.pdf</span>, עמ׳ 4</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. תרגול מודרך: איך bash מתייחס לכל שורה</h2>
+    <div class="hints">
+      <p class="hints-q">שלוש שורות מוקלדות ב-<span dir="ltr">bash</span>: א. <span dir="ltr">cd /tmp</span> ב. <span dir="ltr">grep x f.txt</span> ג. <span dir="ltr">/usr/bin/ls -l</span>. לכל אחת קבעו: האם <span dir="ltr">bash</span> מריץ אותה בעצמו, או מחפש אותה ב-<span dir="ltr">$PATH</span>, או פותר נתיב ישירות? כמה טוקנים יש בשורה ב, ומה <span dir="ltr">argv</span> שלה?</p>
+      <div class="hint">הסתכלו על הטוקן הראשון בכל שורה. האם יש בו התו <span dir="ltr">/</span>?</div>
+      <div class="hint">בשורה א הטוקן הראשון הוא <span dir="ltr">cd</span>. מה השקף אומר על <span dir="ltr">cd</span>, ולמה היא חייבת להיות כזו?</div>
+      <div class="hint">בשורה ב ספרו את הטוקנים לפי רווחים, והוסיפו תא זקיף בסוף ה-<span dir="ltr">argv</span>.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>א.</strong> <span dir="ltr">cd</span> היא builtin: <span dir="ltr">bash</span> מריץ אותה בתוך עצמו, כי רק כך התיקייה הנוכחית שלו משתנה.</div>
+          <div class="reveal-step"><strong>ב.</strong> <span dir="ltr">grep</span> לא מכיל <span dir="ltr">/</span>: <span dir="ltr">bash</span> בודק builtins ו-aliases, ואז מחפש ב-<span dir="ltr">$PATH</span>. שלושה טוקנים: <span dir="ltr">argv = {"grep", "x", "f.txt", NULL</span>} ו-<span dir="ltr">argc = 3</span>.</div>
+          <div class="reveal-step"><strong>ג.</strong> הטוקן הראשון <span dir="ltr">/usr/bin/ls</span> מכיל <span dir="ltr">/</span>, ולכן גם כאן <span dir="ltr">bash</span> מדלג על builtins ועל <span dir="ltr">$PATH</span> ופותר את הנתיב ישירות. שני טוקנים, <span dir="ltr">argc = 2</span>.</div>
+          <div class="reveal-step"><strong>מה לקחת מכאן:</strong> הכלל הוא על התו <span dir="ltr">/</span> בטוקן הראשון, לא על השאלה אם הפקודה "מובנית" או "חיצונית".</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">process-creation.pdf</span>, עמ׳ 3–4. התרגיל עצמו חדש, והחישוב לפי הכללים שבשקפים</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה מגיע מהמסוף כשלוחצים <span dir="ltr">Enter</span></td><td class="hide"><span dir="ltr">CR</span> (<span dir="ltr">0x0D</span>)</td></tr>
+        <tr><td>מי ממיר אותו, ובאיזה דגל</td><td class="hide">שכבת <span dir="ltr">n_tty</span>, דרך <span dir="ltr">icrnl</span> של <span dir="ltr">termios</span></td></tr>
+        <tr><td>הבית האחרון במאגר הקלט של <span dir="ltr">bash</span></td><td class="hide"><span dir="ltr">0x0A</span> (<span dir="ltr">LF</span>), בית אחד</td></tr>
+        <tr><td>מה <span dir="ltr">bash</span> מפרק לפיו את השורה</td><td class="hide">תווי מטא ו-<span dir="ltr">IFS</span>: רווח, טאב ומעבר שורה</td></tr>
+        <tr><td>הטוקנים של הפקודה בסיפור</td><td class="hide"><span dir="ltr">./sparse_copy</span> ו-<span dir="ltr">sparse_input_10mb.txt</span>, ובסוף <span dir="ltr">NULL</span></td></tr>
+        <tr><td>הערך של <span dir="ltr">argc</span> בסיפור</td><td class="hide"><span dir="ltr">2</span></td></tr>
+        <tr><td>מה <span dir="ltr">/</span> בפקודה גורם</td><td class="hide">מדלג על builtins ועל <span dir="ltr">$PATH</span></td></tr>
+        <tr><td>למה <span dir="ltr">cd</span> חייבת להיות builtin</td><td class="hide">לתהליך בן יש עותק של <span dir="ltr">cwd</span>, ושינוי בו לא משפיע על האב</td></tr>
+        </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">process-creation.pdf</span>, עמ׳ 3–4, 8</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
+    <div class="quiz">
+      <p class="quiz-q">מתכנת מניח ש-<span dir="ltr">read()</span> על <span dir="ltr">STDIN_FILENO</span> יחזיר שורה שנגמרת בשני בתים, <span dir="ltr">0x0D 0x0A</span>, כמו בקבצי טקסט של <span dir="ltr">Windows</span>, והוא מסיר שני תווים מסוף השורה. מה יקרה בפועל כשהמשתמש מקליד בחלון מסוף רגיל של <span dir="ltr">Linux</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. {{n_tty}} המיר את {{CR}} ל-{{LF}} יחיד, ולכן הבית האחרון הוא {{0x0A}} ואין {{0x0D}} לפניו. הסרת שני תווים מוחקת גם תו אמיתי.">יוסר התו האחרון של הפקודה עצמה, כי בסוף השורה יש בית אחד בלבד</button></li>
+        <li><button data-feedback="הכיוון הפוך: במסלול הקלט {{n_tty}} ממיר {{CR}} ל-{{LF}} דרך {{icrnl}}, והוא לא מוסיף {{CR}}.">לא יקרה כלום, כי <span dir="ltr">n_tty</span> מוסיף <span dir="ltr">0x0D</span> לפני כל <span dir="ltr">LF</span></button></li>
+        <li><button data-feedback="{{bash}} לא יודע מה הניחה התוכנית האחרת. הבעיה היא בקוד שמסיר שני תווים: הוא יקלקל את הקלט שהוא מקבל."><span dir="ltr">bash</span> יסרב להריץ את הפקודה</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">המשתמש מקליד <span dir="ltr">echo hi</span>, והמשתמש השני מקליד <span dir="ltr">./echo hi</span> (ויש בתיקייה קובץ הרצה בשם <span dir="ltr">echo</span>). איזה משפט נכון לפי כללי <span dir="ltr">bash</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הפקודה השנייה מכילה {{/}}. לפי השקף {{bash}} מדלג על builtins וגם על {{$PATH}}.">בשתי הפקודות <span dir="ltr">bash</span> מריץ את <span dir="ltr">echo</span> שב-builtins</button></li>
+        <li><button data-correct="true" data-feedback="נכון. {{echo}} בלי {{/}} נבדק קודם בטבלת ה-builtins. {{./echo}} מכיל {{/}}, ולכן {{bash}} פותר את הנתיב ישירות, ביחס לתיקייה הנוכחית.">הפקודה הראשונה תריץ builtin, והשנייה את הקובץ שבתיקייה הנוכחית</button></li>
+        <li><button data-feedback="הפקודה השנייה כוללת {{/}}, ולכן אין חיפוש ב-{{$PATH}}. והראשונה נבדקת קודם מול builtins.">בשתי הפקודות <span dir="ltr">bash</span> מחפש ב-<span dir="ltr">$PATH</span></button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">מה הערך של <span dir="ltr">argc</span> עבור הפקודה <span dir="ltr">./sparse_copy a b</span>, ומה נמצא בתא האחרון של <span dir="ltr">argv</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. שלושה טוקנים (הפקודה ושני ארגומנטים), ואחריהם תא זקיף {{NULL}} במקום {{argv[3]}}."><span dir="ltr">argc = 3</span>, והתא <span dir="ltr">argv[3]</span> הוא <span dir="ltr">NULL</span></button></li>
+        <li><button data-feedback="{{argc}} לא סופר את ה-{{NULL}}. יש שלושה טוקנים."><span dir="ltr">argc = 4</span>, והתא <span dir="ltr">argv[3]</span> הוא <span dir="ltr">NULL</span></button></li>
+        <li><button data-feedback="{{argv[0]}} הוא שם הפקודה, והוא נספר ב-{{argc}}. בסיפור של השקף שני הטוקנים נותנים {{argc = 2}}."><span dir="ltr">argc = 2</span>, כי <span dir="ltr">argv[0]</span> לא נספר</button></li>
+      </ul>
+    </div>
+    
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

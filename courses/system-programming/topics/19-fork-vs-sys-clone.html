@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>fork() של glibc מול SYS_clone, ו-task_struct</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="19-fork-vs-sys-clone">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: fork() של glibc הוא לא קריאת המערכת</h2>
+    <p>אחרי ש-<span dir="ltr">bash</span> החליט שצריך תהליך חדש להרצת <span dir="ltr">./sparse_copy</span>, הוא קורא ל-<span class="term" data-term="fork"><span dir="ltr">fork()</span></span>. השקף של הפרק הזה מזהיר: אל תבלבלו בין <strong>פונקציה בספריית C</strong> לבין <strong>קריאת המערכת</strong> שמאחוריה. בשקף השכבות נקראות "אפס הפשטות דולפות": רואים בדיוק מה <span dir="ltr">bash</span> מפעיל ב-<span dir="ltr">Linux 6.14+</span> על <span dir="ltr">x86-64</span>.</p>
+    <aside class="think">
+      <p class="think-q">כשתוכנית קוראת ל-<span dir="ltr">fork()</span>, האם ה-<span dir="ltr">kernel</span> מקבל קריאת מערכת בשם <span dir="ltr">fork</span>?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לא בהכרח. ב-<span dir="ltr">x86-64</span> ה-<span dir="ltr">glibc</span> המודרני לא פונה לקריאה <span dir="ltr">SYS_fork</span> (מספר 57) בכלל. הפונקציה <span dir="ltr">fork()</span> היא עטיפה, והיא מפעילה את קריאת המערכת <span dir="ltr">SYS_clone</span> (מספר 56).</p>
+        </div>
+      </div>
+    </aside>
+    <aside class="callout callout-key">
+      <p><span dir="ltr">fork()</span> הוא ממשק <span dir="ltr">POSIX</span> בספרייה. <span dir="ltr">SYS_clone</span> (56) היא מה שחוצה את הגבול מ-<span dir="ltr">Ring 3</span> ל-<span dir="ltr">Ring 0</span>. ב-<span dir="ltr">kernel</span>, כל הדרכים ליצור משימה מתנקזות לפונקציה אחת: <span dir="ltr">kernel_clone()</span>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">process-creation.pdf</span>, עמ׳ 5</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. ארבע שכבות מ-fork() ועד kernel_clone()</h2>
+    <table>
+      <thead><tr><th>שכבה</th><th>סמל</th><th>מה בפועל</th><th>דגלים</th></tr></thead>
+      <tbody>
+        <tr><td>התוכנית (<span dir="ltr">bash</span>)</td><td><span dir="ltr">fork()</span></td><td>קריאה לפונקציית C ב-<span dir="ltr">glibc</span></td><td>ממשק <span dir="ltr">POSIX</span> שמבקש תהליך בן חדש</td></tr>
+        <tr><td>עטיפת <span dir="ltr">glibc</span> (ב-<span dir="ltr">x86-64</span>)</td><td><span dir="ltr">__libc_fork()</span></td><td>מפעילה את <span dir="ltr">SYS_clone</span> (56), או <span dir="ltr">clone3()</span> בגרסאות חדשות</td><td><span dir="ltr">CLONE_CHILD_CLEARTID | CLONE_CHILD_SETTID | SIGCHLD</span>, ולא <span dir="ltr">SYS_fork 57</span> הישן</td></tr>
+        <tr><td>קריאת מערכת ישנה</td><td><span dir="ltr">SYS_fork</span> (57)</td><td>נשארה לתאימות ABI בלבד</td><td><span dir="ltr">glibc</span> המודרני לא מפעיל אותה בשביל <span dir="ltr">fork()</span></td></tr>
+        <tr><td><span dir="ltr">Linux 6.14+</span></td><td><span dir="ltr">kernel_clone()</span></td><td>נקודת הכניסה הפנימית המאוחדת</td><td><span dir="ltr">SYS_fork</span>, <span dir="ltr">SYS_vfork</span>, <span dir="ltr">SYS_clone</span> ו-<span dir="ltr">SYS_clone3</span> כולן מתנקזות אליה</td></tr>
+        </tbody>
+    </table>
+    <p>כך נראה המסלול בקוד, לפי השקף:</p>
+    <pre><code>// במרחב המשתמש (קוד C של bash)
+pid_t pid = fork();
+
+// בתוך glibc (x86-64, Linux 6.14+)
+syscall(SYS_clone, CLONE_CHILD_SETTID | CLONE_CHILD_CLEARTID | SIGCHLD, 0, ...);
+
+// בתוך ה-kernel (kernel/fork.c)
+SYSCALL_DEFINE5(clone, ...) { return kernel_clone(&amp;args); } // מקצה struct task_struct</code></pre>
+    <aside class="callout callout-warn">
+      <p>כלל הזהב של השקף: לא מבלבלים בין עטיפה בספריית C (<span dir="ltr">glibc fork()</span>) לבין קריאת המערכת שמאחוריה (<span dir="ltr">SYS_clone</span> / 56). כדי לראות מה באמת חוצה את הגבול, מריצים <span dir="ltr">strace -f bash -c './sparse_copy ...'</span>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">process-creation.pdf</span>, עמ׳ 5</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. מה ה-kernel מקצה: struct task_struct</h2>
+    <p>הפונקציה <span class="term" data-term="kernel-clone"><span dir="ltr">kernel_clone()</span></span> מקצה <span dir="ltr">struct task_struct</span> חדש: מבנה אחד שמייצג <em>משימה</em> שה-<span dir="ltr">kernel</span> יכול לתזמן. השקף מפרט שישה שדות שחשובים ליצירת בן:</p>
+    <table>
+      <thead><tr><th>שדה ב-<span dir="ltr">task_struct</span></th><th>תפקידו ביצירה</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">pid_t pid</span></td><td>מזהה המשימה הייחודי ב-<span dir="ltr">kernel</span> (בעולם המשתמש נקרא <span dir="ltr">TID</span>)</td></tr>
+        <tr><td><span dir="ltr">pid_t tgid</span></td><td>מזהה קבוצת התהליכונים: זה ה-<span dir="ltr">PID</span> ש-<span dir="ltr">bash</span> רואה וש-<span dir="ltr">getpid()</span> מחזיר</td></tr>
+        <tr><td><span dir="ltr">struct mm_struct *mm</span></td><td>מתאר מרחב הכתובות הווירטואלי (עץ ה-<span dir="ltr">VMA</span> וטבלאות הדפים). ב-<span dir="ltr">fork()</span> הוא משוכפל בשיטת <span dir="ltr">COW</span></td></tr>
+        <tr><td><span dir="ltr">struct files_struct *files</span></td><td>טבלת מתארי הקבצים הפתוחים (<span dir="ltr">fd 0, 1, 2...</span>). מועתקת, כך שהבן יחלוק את הקבצים הפתוחים</td></tr>
+        <tr><td><span dir="ltr">struct fs_struct *fs</span></td><td>מידע על מערכת הקבצים, כולל התיקייה הנוכחית</td></tr>
+        <tr><td><span dir="ltr">struct signal_struct *signal</span></td><td>מטפלי סיגנלים ומסכות של סיגנלים ממתינים</td></tr>
+        </tbody>
+    </table>
+    <aside class="callout callout-note">
+      <p><span dir="ltr">COW</span> (<span dir="ltr">Copy-On-Write</span>) מוסבר בפרק על <span dir="ltr">kernel_clone()</span>. כאן מספיק לדעת שהעתקת מרחב הכתובות נדחית עד שמישהו כותב.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">process-creation.pdf</span>, עמ׳ 6</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. תהליך מול תהליכון: אותו מבנה, דגלים שונים</h2>
+    <aside class="think">
+      <p class="think-q">ב-<span dir="ltr">Linux</span> יש <span dir="ltr">task_struct</span> אחד לתהליך ועוד <span dir="ltr">task_struct</span> אחר לכל תהליכון בתוכו? או שיש מבנה אחד לשניהם?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>מבנה אחד לשניהם. ה-<span dir="ltr">kernel</span> רואה כל תהליך וכל תהליכון כ"משימה" (<span dir="ltr">task</span>) אחידה. מה שמבדיל ביניהם הוא רק אילו משאבים משותפים, וזה נקבע בדגלי <span dir="ltr">CLONE_*</span>.</p>
+        </div>
+      </div>
+    </aside>
+    <table>
+      <thead><tr><th>משאב</th><th>תהליך (<span dir="ltr">fork()</span>)</th><th>תהליכון (<span dir="ltr">pthread</span>)</th></tr></thead>
+      <tbody>
+        <tr><td>מרחב כתובות</td><td>פרטי (<span dir="ltr">COW</span>), <span dir="ltr">CLONE_VM = 0</span></td><td>משותף, <span dir="ltr">CLONE_VM = 1</span></td></tr>
+        <tr><td>טבלת <span dir="ltr">FD</span></td><td>טבלה מועתקת, <span dir="ltr">CLONE_FILES = 0</span></td><td>טבלה משותפת, <span dir="ltr">CLONE_FILES = 1</span></td></tr>
+        <tr><td>מטפלי סיגנלים</td><td>מועתקים, <span dir="ltr">CLONE_SIGHAND = 0</span></td><td>משותפים, <span dir="ltr">CLONE_SIGHAND = 1</span></td></tr>
+        <tr><td>קבוצת תהליכונים</td><td><span dir="ltr">TGID</span> חדש, <span dir="ltr">CLONE_THREAD = 0</span></td><td>אותו <span dir="ltr">TGID</span>, <span dir="ltr">CLONE_THREAD = 1</span></td></tr>
+        <tr><td>סיגנל יציאה</td><td><span dir="ltr">SIGCHLD</span> לאב</td><td>אין (מצטרפים עם join)</td></tr>
+        </tbody>
+    </table>
+    <p>השקף משווה גם ל-<span dir="ltr">Windows 11</span>: שם יש הפרדה בין מכל תהליך (<span dir="ltr">EPROCESS</span>, <span dir="ltr">MMVAD</span>) לבין תהליכון שמבצע (<span dir="ltr">ETHREAD</span>, <span dir="ltr">TEB</span>). ב-<span dir="ltr">Linux</span> שניהם <span dir="ltr">struct task_struct</span>, וההבדל הוא רק בסיביות הדגלים שמועברים ל-<span dir="ltr">kernel_clone()</span>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">process-creation.pdf</span>, עמ׳ 6</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. שלוש נקודות מבט על אותה פקודה</h2>
+    <p>הפקודה <span dir="ltr">./sparse_copy sparse_input_10mb.txt</span> נראית אחרת בשלוש רמות הפשטה. השקף דורש להחזיק את שלושתן בראש בו-זמנית:</p>
+    <table>
+      <thead><tr><th></th><th>מבט המשתמש</th><th>מבט התהליך (<span dir="ltr">bash</span>, <span dir="ltr">Ring 3</span>)</th><th>מבט ה-<span dir="ltr">kernel</span> (גרסה <span dir="ltr">6.14+</span>, <span dir="ltr">Ring 0</span>)</th></tr></thead>
+      <tbody>
+        <tr><td>מה נראה לו</td><td>"אני מריץ תוכנית על קובץ של 10 MB"</td><td>"פקודה עם <span dir="ltr">/</span>: אני צריך ליצור <em>תהליך</em> חדש, לא תהליכון"</td><td>"התקבלה <span dir="ltr">SYS_clone</span> (56): <span dir="ltr">kernel_clone()</span> יוצר משימה חדשה"</td></tr>
+        <tr><td>המנגנון</td><td>הנחיה, הפלט, והחזרה לפרומפט</td><td>קורא ל-<span dir="ltr">fork()</span> ומבקש מרחב כתובות מבודד; האב מקבל את ה-<span dir="ltr">PID</span> של הבן, והבן מקבל <span dir="ltr">0</span></td><td>מקצה <span dir="ltr">task_struct</span>, נותן <span dir="ltr">pid</span> ו-<span dir="ltr">tgid</span> חדשים, משכפל את <span dir="ltr">mm_struct</span> בשיטת <span dir="ltr">COW</span></td></tr>
+        <tr><td>רמת הפשטה</td><td>הגבוהה ביותר, בלי <span dir="ltr">PID</span>, <span dir="ltr">TGID</span>, <span dir="ltr">SYS_clone</span> או <span dir="ltr">COW</span></td><td>ממשק <span dir="ltr">POSIX</span> וספריית C, מבחין בין תהליך לתהליכון</td><td>הנמוכה ביותר, מאחדת תהליכים ותהליכונים למשימות</td></tr>
+        </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>מתכנת מערכות צריך את שלושתן: כוונת המשתמש, חוזה התהליך ב-<span dir="ltr">POSIX</span> במרחב המשתמש, והמימוש של <span dir="ltr">task_struct</span> האחיד ב-<span dir="ltr">Ring 0</span>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">process-creation.pdf</span>, עמ׳ 7</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. תרגול מודרך: תהליך או תהליכון לפי הדגלים</h2>
+    <div class="hints">
+      <p class="hints-q">משימה חדשה נוצרת, והדגלים שמועברים ל-<span dir="ltr">kernel_clone()</span> הם: <span dir="ltr">CLONE_VM = 1</span>, <span dir="ltr">CLONE_FILES = 1</span>, <span dir="ltr">CLONE_SIGHAND = 1</span>, <span dir="ltr">CLONE_THREAD = 1</span>. (א) האם נוצר תהליך או תהליכון? (ב) מה יהיה ה-<span dir="ltr">tgid</span> שלה ביחס ליוצר? (ג) מי יקבל <span dir="ltr">SIGCHLD</span> בסיומה? (ד) מה <span dir="ltr">strace</span> יציג עבור <span dir="ltr">fork()</span> ב-<span dir="ltr">glibc</span> מודרני: <span dir="ltr">fork</span> או <span dir="ltr">clone</span>?</p>
+      <div class="hint">הסתכלו בטבלה בשורת <span dir="ltr">CLONE_THREAD</span>. מה משמעות הערך 1?</div>
+      <div class="hint">ב-(ג) בדקו בשורת "סיגנל יציאה" מה קורה כשהדגלים מורים על תהליכון.</div>
+      <div class="hint">ב-(ד) חפשו מה <span dir="ltr">__libc_fork()</span> מפעיל על <span dir="ltr">x86-64</span>.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> תהליכון: כל ארבעת הדגלים של השיתוף דולקים, כלומר מרחב כתובות, <span dir="ltr">FD</span> וסיגנלים משותפים.</div>
+          <div class="reveal-step"><strong>(ב)</strong> אותו <span dir="ltr">tgid</span> כמו של היוצר (<span dir="ltr">CLONE_THREAD = 1</span>). רק ה-<span dir="ltr">pid</span> שלה חדש.</div>
+          <div class="reveal-step"><strong>(ג)</strong> אף אחד: בתהליכון אין סיגנל יציאה, והוא מצטרף ב-<span dir="ltr">join</span>. <span dir="ltr">SIGCHLD</span> נשלח לאב רק ביציאה של תהליך שנוצר עם <span dir="ltr">fork()</span>.</div>
+          <div class="reveal-step"><strong>(ד)</strong> <span dir="ltr">clone</span> (או <span dir="ltr">clone3</span> בגרסאות חדשות), עם <span dir="ltr">CLONE_CHILD_CLEARTID | CLONE_CHILD_SETTID | SIGCHLD</span>. קריאת <span dir="ltr">SYS_fork</span> (57) לא תופיע.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">process-creation.pdf</span>, עמ׳ 5–6. התרגיל עצמו חדש, והתשובות לפי הטבלאות שבשקפים</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה <span dir="ltr">fork()</span> של <span dir="ltr">glibc</span> מפעיל בפועל</td><td class="hide"><span dir="ltr">SYS_clone</span> (56), או <span dir="ltr">clone3()</span> בגרסאות חדשות</td></tr>
+        <tr><td>מה מצב <span dir="ltr">SYS_fork</span> (57)</td><td class="hide">קיימת לתאימות <span dir="ltr">ABI</span> בלבד, ו-<span dir="ltr">glibc</span> המודרני לא מפעיל אותה</td></tr>
+        <tr><td>הדגלים של <span dir="ltr">fork()</span></td><td class="hide"><span dir="ltr">CLONE_CHILD_CLEARTID | CLONE_CHILD_SETTID | SIGCHLD</span></td></tr>
+        <tr><td>לאן מתנקזות <span dir="ltr">fork</span>, <span dir="ltr">vfork</span>, <span dir="ltr">clone</span> ו-<span dir="ltr">clone3</span></td><td class="hide"><span dir="ltr">kernel_clone()</span></td></tr>
+        <tr><td>איך רואים מה באמת נקרא</td><td class="hide"><span dir="ltr">strace -f bash -c './sparse_copy ...'</span></td></tr>
+        <tr><td>שדה ה-<span dir="ltr">pid</span> לעומת <span dir="ltr">tgid</span></td><td class="hide"><span dir="ltr">pid</span>: מזהה המשימה. <span dir="ltr">tgid</span>: מזהה קבוצת התהליכונים, מה ש-<span dir="ltr">getpid()</span> מחזיר</td></tr>
+        <tr><td>מה ההבדל בין תהליך לתהליכון ב-<span dir="ltr">Linux</span></td><td class="hide">דגלי <span dir="ltr">CLONE_*</span> שמורים אילו משאבים משותפים; המבנה הוא <span dir="ltr">task_struct</span> בשני המקרים</td></tr>
+        <tr><td>מה <span dir="ltr">fork()</span> מחזיר לאב ולבן</td><td class="hide">לאב: ה-<span dir="ltr">PID</span> של הבן. לבן: <span dir="ltr">0</span></td></tr>
+        </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">process-creation.pdf</span>, עמ׳ 5–8</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
+    <div class="quiz">
+      <p class="quiz-q">מתכנת מריץ <span dir="ltr">strace -f</span> על תוכנית שקוראת ל-<span dir="ltr">fork()</span> ב-<span dir="ltr">glibc</span> מודרני על <span dir="ltr">x86-64</span>, ומחפש בפלט את השורה <span dir="ltr">fork(</span>. למה הוא לא ימצא אותה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. השקף קובע: העטיפה {{__libc_fork()}} מבצעת {{SYS_clone}} (56) עם דגלים, ולא את קריאת המערכת הישנה.">כי <span dir="ltr">glibc</span> מפעיל את <span dir="ltr">SYS_clone</span>, ו-<span dir="ltr">SYS_fork</span> (57) לא מופעלת בשביל <span dir="ltr">fork()</span></button></li>
+        <li><button data-feedback="עם הדגל {{-f}} {{strace}} עוקב גם אחרי תהליכים בנים. הבעיה אחרת: הקריאה שמופיעה היא {{clone}}.">כי <span dir="ltr">strace</span> לא מציג קריאות מערכת של תהליכים בנים</button></li>
+        <li><button data-feedback="יצירת משימה חדשה היא שירות של ה-{{kernel}}. {{fork()}} פונה אליו דרך קריאת מערכת, אבל לא זו שנושאת את שמו.">כי <span dir="ltr">fork()</span> רץ כולו במרחב המשתמש ולא פונה ל-<span dir="ltr">kernel</span></button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">תהליכון חדש (<span dir="ltr">pthread</span>) ותהליך בן (<span dir="ltr">fork()</span>) נוצרים מאותה משימה. מה נכון לגבי טבלת ה-<span dir="ltr">FD</span> והמרחב הווירטואלי?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון, וזה נקבע ב-{{CLONE_VM}} וב-{{CLONE_FILES}}: ערך 1 בתהליכון, ערך 0 בתהליך בן.">בתהליכון שניהם משותפים, ובתהליך בן הם פרטיים (טבלת <span dir="ltr">FD</span> מועתקת, מרחב הכתובות בשיטת <span dir="ltr">COW</span>)</button></li>
+        <li><button data-feedback="משותף רק בתהליכון. {{fork()}} נותן לבן טבלת {{FD}} מועתקת ומרחב כתובות מועתק ב-{{COW}}.">בשניהם הטבלה והמרחב משותפים</button></li>
+        <li><button data-feedback="הכיוון הפוך: תהליכון הוא מי שחולק, ולכן {{CLONE_VM = 1}} ו-{{CLONE_FILES = 1}}.">בתהליכון הם פרטיים, ובתהליך בן משותפים</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">לתהליך (<span dir="ltr">bash</span>) יש <span dir="ltr">pid = 4120</span> ו-<span dir="ltr">tgid = 4120</span>. הוא יוצר בן עם <span dir="ltr">fork()</span> ואחר כך תהליכון עם <span dir="ltr">pthread_create</span>. איזה זוג <span dir="ltr">pid</span>/<span dir="ltr">tgid</span> מתאים לתהליכון, אם הוא נוצר בתוך הבן (<span dir="ltr">pid = 4121</span>)?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. {{CLONE_THREAD = 1}} משאיר את ה-{{tgid}} של היוצר (4121), ורק ה-{{pid}} חדש. {{getpid()}} בתהליכון יחזיר 4121."><span dir="ltr">tgid = 4121</span> וגם <span dir="ltr">pid</span> חדש, כי הוא באותה קבוצה כמו הבן</button></li>
+        <li><button data-feedback="התהליכון נוצר בתוך הבן, לא בתוך {{bash}}. ה-{{tgid}} שלו הוא זה של היוצר, 4121."><span dir="ltr">tgid = 4120</span>, כי הוא נולד מ-<span dir="ltr">bash</span></button></li>
+        <li><button data-feedback="{{tgid}} חדש רק כש-{{CLONE_THREAD = 0}}, כלומר בתהליך חדש. תהליכון נשאר באותה קבוצה.">גם <span dir="ltr">pid</span> וגם <span dir="ltr">tgid</span> חדשים</button></li>
+      </ul>
+    </div>
+    
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קובץ ה-ELF של bash וה-mm_struct</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="20-bash-elf-and-mm-struct">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: שלוש שכבות לאותה תוכנית</h2>
+    <p>החלק השני של ההרצאה עוצר לפני הרגע שבו <span dir="ltr">bash</span> קורא ל-<span dir="ltr">fork()</span>, ובודק מה בדיוק קיים: הקובץ של <span dir="ltr">bash</span> בדיסק, ה-<span dir="ltr">task_struct</span> שלו ב-<span dir="ltr">kernel</span>, ו-<span class="term" data-term="mm-struct"><span dir="ltr">mm_struct</span></span> שמתאר את הזיכרון שלו. כל הדוגמאות עוקבות אחרי התהליך <span dir="ltr">bash</span> עם <span dir="ltr">PID 4120</span> שהמשתמש <span dir="ltr">itzhak</span> מריץ.</p>
+    <table>
+      <thead><tr><th>שכבה</th><th>איפה</th><th>מה זה</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">ELF64</span></td><td>בדיסק (<span dir="ltr">NVMe SSD</span>)</td><td>תוכנית מקומפלת, תוכנית "מתה": שרטוט סטטי</td></tr>
+        <tr><td><span dir="ltr">mm_struct</span></td><td>ב-<span dir="ltr">kernel</span> (<span dir="ltr">Ring 0</span>)</td><td>טבלת מטא-נתונים שמתארת כל טווח כתובות והרשאותיו</td></tr>
+        <tr><td>תמונת הזיכרון</td><td>מרחב המשתמש (<span dir="ltr">Ring 3</span>)</td><td>הדפים החיים שהמעבד ניגש אליהם, ונטענים בעצלתיים בכל <span dir="ltr">#PF</span></td></tr>
+        </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>קובץ <span dir="ltr">ELF64</span> הוא רק שרטוט. רק כש-<span dir="ltr">execve()</span> רץ, ה-<span dir="ltr">kernel</span> ממפה את המקטעים שלו לזיכרון וירטואלי.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">bash-task-struct.pdf</span>, עמ׳ 1, 8</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. הקובץ בדיסק: /usr/bin/bash בפורמט ELF64</h2>
+    <aside class="think">
+      <p class="think-q"><span dir="ltr">/bin/bash</span> הוא קישור סמלי ל-<span dir="ltr">/usr/bin/bash</span>. אם מריצים <span dir="ltr">ls -la</span> על שניהם, איזה מהם יראה גודל של כמעט 1.45 MB, ואיזה יראה גודל של 13 בתים?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p><span dir="ltr">/usr/bin/bash</span> הוא הקובץ האמיתי (<span dir="ltr">1446024</span> בתים, כ-1.45 MB). <span dir="ltr">/bin/bash</span> הוא קישור סמלי: בשורה שלו האות <span dir="ltr">l</span> בהרשאות והחץ <span dir="ltr">-&gt;</span> שמצביע על <span dir="ltr">/usr/bin/bash</span>, ומספר 13 בשורה שלו שייך לקישור עצמו ולא לקובץ שבסוף הדרך.</p>
+        </div>
+      </div>
+    </aside>
+    <pre><code>$ which bash
+/usr/bin/bash
+$ ls -la /bin/bash /usr/bin/bash
+lrwxrwxrwx 1 root root      13 /bin/bash -&gt; /usr/bin/bash
+-rwxr-xr-x 1 root root 1446024 /usr/bin/bash
+$ file /usr/bin/bash
+ELF 64-bit LSB pie executable, x86-64, dynamically linked,
+interpreter /lib64/ld-linux-x86-64.so.2</code></pre>
+    <p>בהפצות מודרניות חל <span dir="ltr">UsrMerge</span>: <span dir="ltr">/bin</span> הוא קישור סמלי אל <span dir="ltr">/usr/bin</span>. בדיסק הקובץ הוא סתם קובץ <span class="term" data-term="elf64"><span dir="ltr">ELF64</span></span> של כ-1.45 MB, וה-<span dir="ltr">kernel</span> ימפה את מקטעי ה-<span dir="ltr">PT_LOAD</span> שלו לזיכרון רק כש-<span dir="ltr">execve()</span> ירוץ.</p>
+    <table>
+      <thead><tr><th>מקטע <span dir="ltr">ELF64</span></th><th>כותרת התוכנית</th><th>מה בו ומה תפקידו בזמן ריצה</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">.text</span></td><td><span dir="ltr">PT_LOAD (R-X)</span></td><td>הוראות מכונה של <span dir="ltr">bash</span> ב-<span dir="ltr">x86-64</span>: המפענח, ה-builtins, <span dir="ltr">main</span></td></tr>
+        <tr><td><span dir="ltr">.rodata</span></td><td><span dir="ltr">PT_LOAD (R--)</span></td><td>מחרוזות קבועות, הודעות שגיאה, תבניות של הפרומפט</td></tr>
+        <tr><td><span dir="ltr">.data</span></td><td><span dir="ltr">PT_LOAD (RW-)</span></td><td>משתנים גלובליים וסטטיים עם ערך התחלתי (למשל דגלי מצב של ה-shell)</td></tr>
+        <tr><td><span dir="ltr">.bss</span></td><td><span dir="ltr">PT_LOAD (RW-)</span></td><td>משתנים גלובליים בלי ערך התחלתי (<span dir="ltr">SHT_NOBITS</span>): אפס בתים בדיסק, מתאפסים בזיכרון לפי דרישה</td></tr>
+        <tr><td><span dir="ltr">.plt</span> / <span dir="ltr">.got</span></td><td><span dir="ltr">PT_DYNAMIC</span></td><td>קטעי קישור דינמיים ל-<span dir="ltr">libc.so.6</span>, <span dir="ltr">libtinfo.so.6</span> וכדומה</td></tr>
+        <tr><td><span dir="ltr">.interp</span></td><td><span dir="ltr">PT_INTERP</span></td><td>הנתיב <span dir="ltr">/lib64/ld-linux-x86-64.so.2</span>, הטוען הדינמי</td></tr>
+        </tbody>
+    </table>
+    <table>
+      <thead><tr><th>שדה בכותרת <span dir="ltr">ELF64</span></th><th>ערך</th><th>תפקיד בטוען (<span dir="ltr">binfmt_elf</span>)</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">e_ident[0..3]</span></td><td><span dir="ltr">0x7F</span> <span dir="ltr">'E'</span> <span dir="ltr">'L'</span> <span dir="ltr">'F'</span></td><td>בתי הקסם שמזהים קובץ <span dir="ltr">ELF</span></td></tr>
+        <tr><td><span dir="ltr">e_machine</span></td><td><span dir="ltr">EM_X86_64</span> (<span dir="ltr">0x3E</span>)</td><td>תואם למעבד <span dir="ltr">Intel Core i9</span></td></tr>
+        <tr><td><span dir="ltr">e_type</span></td><td><span dir="ltr">ET_DYN</span> (<span dir="ltr">PIE</span>)</td><td>תומך בהזזת כתובות אקראית (<span dir="ltr">ASLR</span>)</td></tr>
+        <tr><td><span dir="ltr">e_entry</span></td><td>היסט של <span dir="ltr">_start()</span></td><td>נקודת הכניסה בתוך מקטע ה-<span dir="ltr">.text</span></td></tr>
+        </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">bash-task-struct.pdf</span>, עמ׳ 2</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. ה-task_struct של bash (PID 4120)</h2>
+    <p>לפי השקף, ה-<span dir="ltr">task_struct</span> של <span dir="ltr">bash</span> מקשר בין זהות, זיכרון וירטואלי (<span dir="ltr">mm</span>), מערכת קבצים (<span dir="ltr">fs</span>) וקבצים פתוחים (<span dir="ltr">files</span>). הערכים בשקף:</p>
+    <table>
+      <thead><tr><th>שדה</th><th>ערך עבור <span dir="ltr">bash</span></th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">pid</span> / <span dir="ltr">tgid</span></td><td><span dir="ltr">4120</span> / <span dir="ltr">4120</span></td></tr>
+        <tr><td><span dir="ltr">state</span></td><td><span dir="ltr">TASK_RUNNING</span></td></tr>
+        <tr><td><span dir="ltr">comm[16]</span></td><td><span dir="ltr">"bash"</span></td></tr>
+        <tr><td><span dir="ltr">real_parent->pid</span></td><td><span dir="ltr">3890</span> (המסוף)</td></tr>
+        <tr><td><span dir="ltr">cred</span></td><td><span dir="ltr">uid=1000, euid=1000, egid=1000</span> (<span dir="ltr">itzhak</span>)</td></tr>
+        <tr><td><span dir="ltr">mm</span></td><td><span dir="ltr">0xffff888104a21000</span>, עם <span dir="ltr">pgd = 0x105400000</span></td></tr>
+        <tr><td><span dir="ltr">fs</span></td><td>שורש <span dir="ltr">/</span> ותיקיית עבודה <span dir="ltr">/home/itzhak/SysProg</span>, על <span dir="ltr">/dev/nvme0n1p3</span> (<span dir="ltr">EXT4</span>)</td></tr>
+        <tr><td><span dir="ltr">files</span></td><td><span dir="ltr">0xffff888102b84000</span>, עם <span dir="ltr">count = 1</span></td></tr>
+        </tbody>
+    </table>
+    <p>טבלת הקבצים הפתוחים (<span dir="ltr">files_struct</span> ו-<span dir="ltr">fdtable</span>) נראית כך:</p>
+    <table>
+      <thead><tr><th>שדה</th><th>ערך</th><th>משמעות</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">files->count</span></td><td><span dir="ltr">1</span></td><td>רק <span dir="ltr">bash</span> מחזיק את ה-<span dir="ltr">files_struct</span> הזה</td></tr>
+        <tr><td><span dir="ltr">fdt->max_fds</span></td><td><span dir="ltr">64</span> (ברירת מחדל)</td><td>מערך מהיר של 64 מתארים; מתרחב עד <span dir="ltr">RLIMIT_NOFILE</span></td></tr>
+        <tr><td><span dir="ltr">fd[0]</span>, <span dir="ltr">fd[1]</span>, <span dir="ltr">fd[2]</span></td><td>אותו <span dir="ltr">struct file*</span> של <span dir="ltr">/dev/pts/3</span></td><td><span dir="ltr">stdin</span>, <span dir="ltr">stdout</span>, <span dir="ltr">stderr</span>, עם <span dir="ltr">f_count = 3</span></td></tr>
+        <tr><td><span dir="ltr">fd[3]</span>, <span dir="ltr">fd[4]</span></td><td><span dir="ltr">NULL</span></td><td>הפנוי הנמוך ביותר הוא 3, וה-<span dir="ltr">open()</span> הבא יקבל אותו</td></tr>
+        </tbody>
+    </table>
+    <aside class="callout callout-note">
+      <p>השקפים האלה הם גרסה מתוקנת של שקפים קודמים: נוסף להם השדה <span dir="ltr">mm</span>, והשם ב-<span dir="ltr">comm</span> הוא <span dir="ltr">"bash"</span>. הערכים בהם נשארים עקביים עד סוף ההרצאה, ולכן אפשר לעקוב אחריהם בפרק הבא.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">bash-task-struct.pdf</span>, עמ׳ 4–5</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. mm_struct: מה שמתאר את הזיכרון של התהליך</h2>
+    <aside class="think">
+      <p class="think-q">בספרי לימוד ישנים כתוב ש-<span dir="ltr">mm_struct</span> שומר את טווחי הזיכרון (<span dir="ltr">VMA</span>) ברשימה מקושרת ועץ אדום-שחור. מה השקף אומר על <span dir="ltr">Linux 6.14+</span>?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>שהמבנים האלה הוחלפו, מאז גרסה 6.1, בעץ <span dir="ltr">Maple Tree</span> ללא נעילות ונוח למטמון: <span dir="ltr">struct maple_tree mm_mt</span>.</p>
+        </div>
+      </div>
+    </aside>
+    <table>
+      <thead><tr><th>שדה ב-<span dir="ltr">mm_struct</span></th><th>ערך עבור <span dir="ltr">bash</span></th><th>תפקיד</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">struct maple_tree mm_mt</span></td><td>שורש לטווחי <span dir="ltr">VMA</span></td><td>שומר את כל צמתי <span dir="ltr">vm_area_struct</span></td></tr>
+        <tr><td><span dir="ltr">pgd_t *pgd</span></td><td><span dir="ltr">0xffff888105400000</span></td><td>ספריית טבלאות הדפים הראשית (<span dir="ltr">PML4</span>); הכתובת הפיזית <span dir="ltr">0x105400000</span> נטענת ל-<span dir="ltr">CR3</span></td></tr>
+        <tr><td><span dir="ltr">mm_users</span></td><td><span dir="ltr">1</span> (תהליך יחיד)</td><td>כמה משימות במרחב המשתמש חולקות את המבנה: גדל בתהליכונים, לא ב-<span dir="ltr">fork()</span></td></tr>
+        <tr><td><span dir="ltr">mm_count</span></td><td><span dir="ltr">1</span></td><td>ספירת ההפניות של ה-<span dir="ltr">kernel</span></td></tr>
+        <tr><td><span dir="ltr">start_code</span> / <span dir="ltr">end_code</span></td><td><span dir="ltr">0x55a1c0000000</span> ועוד <span dir="ltr">0x120000</span></td><td>טווח קוד המכונה (<span dir="ltr">.text</span>, <span dir="ltr">r-xp</span>)</td></tr>
+        <tr><td><span dir="ltr">start_brk</span> / <span dir="ltr">brk</span></td><td><span dir="ltr">0x55a1c0400000</span> ועוד <span dir="ltr">0x021000</span></td><td>תחילת הערימה וסופה הנוכחי; משתנה עם <span dir="ltr">brk()</span> ו-<span dir="ltr">sbrk()</span></td></tr>
+        <tr><td><span dir="ltr">start_stack</span></td><td><span dir="ltr">0x7ffc8b4f2000</span></td><td>ראש המחסנית הראשונית: <span dir="ltr">argv[]</span>, <span dir="ltr">envp[]</span>, <span dir="ltr">auxv[]</span>; גדלה כלפי מטה</td></tr>
+        </tbody>
+    </table>
+    <p>כל זה מנהל מרחב כתובות משתמש של 128 TB ב-<span dir="ltr">x86-64</span>.</p>
+    <aside class="callout callout-note">
+      <p>לטווח <span dir="ltr">.data</span> השקפים נותנים שני ערכי כתובת שונים, בטבלת השדות ובטבלת המיפוי שבפרק הבא. הפרק לא נשען על הכתובת המדויקת שלו.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">bash-task-struct.pdf</span>, עמ׳ 7</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. התאמה בין ELF, mm_struct ותמונת הזיכרון</h2>
+    <p>השקף "התאמה תלת-כיוונית" מראה איך כל מקטע שב-<span dir="ltr">ELF64</span> הופך לרשומת <span class="term" data-term="vma"><span dir="ltr">VMA</span></span> ב-<span dir="ltr">mm_mt</span> ולטווח כתובות חי:</p>
+    <table>
+      <thead><tr><th>מקור ב-<span dir="ltr">ELF64</span></th><th>טווח וירטואלי</th><th>הרשאות</th><th>מקור התוכן</th><th>קשר ל-<span dir="ltr">mm_struct</span></th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">.text</span> (<span dir="ltr">PT_LOAD #1</span>)</td><td><span dir="ltr">0x55a1c0000000</span>–<span dir="ltr">0x55a1c0120000</span></td><td><span dir="ltr">r-xp</span></td><td>הקובץ <span dir="ltr">/usr/bin/bash</span></td><td><span dir="ltr">start_code..end_code</span> (מגובה בקובץ, משותף לקריאה בלבד בין מופעי <span dir="ltr">bash</span>)</td></tr>
+        <tr><td><span dir="ltr">.rodata</span> (<span dir="ltr">PT_LOAD #2</span>)</td><td><span dir="ltr">0x55a1c0120000</span>–<span dir="ltr">0x55a1c0140000</span></td><td><span dir="ltr">r--p</span></td><td>הקובץ <span dir="ltr">/usr/bin/bash</span></td><td>לקריאה בלבד</td></tr>
+        <tr><td><span dir="ltr">.data</span> (<span dir="ltr">PT_LOAD #3</span>)</td><td><span dir="ltr">0x55a1c0140000</span>–<span dir="ltr">0x55a1c014c000</span></td><td><span dir="ltr">rw-p</span></td><td>הקובץ <span dir="ltr">/usr/bin/bash</span></td><td><span dir="ltr">start_data..end_data</span> (פרטי, <span dir="ltr">COW</span>)</td></tr>
+        <tr><td><span dir="ltr">.bss</span> (<span dir="ltr">SHT_NOBITS</span>)</td><td><span dir="ltr">0x55a1c014c000</span>–<span dir="ltr">0x55a1c0155000</span></td><td><span dir="ltr">rw-p</span></td><td>אנונימי (מתאפס)</td><td>אפס בתים בדיסק; מתאפס בזיכרון לפי דרישה</td></tr>
+        <tr><td>(לא ב-<span dir="ltr">ELF</span>) ערימה</td><td><span dir="ltr">0x55a1c0400000</span>–<span dir="ltr">0x55a1c0421000</span></td><td><span dir="ltr">rw-p</span></td><td>אנונימי (מתאפס)</td><td><span dir="ltr">start_brk..brk</span> (<span dir="ltr">malloc</span> של <span dir="ltr">glibc</span>)</td></tr>
+        <tr><td><span dir="ltr">libc.so.6</span> (דינמי)</td><td><span dir="ltr">0x7f3a10000000</span>–<span dir="ltr">0x7f3a101c0000</span></td><td><span dir="ltr">r-xp</span> / <span dir="ltr">rw-p</span></td><td>הספרייה <span dir="ltr">libc</span></td><td>ממופה על ידי <span dir="ltr">ld-linux-x86-64.so.2</span></td></tr>
+        <tr><td>(לא ב-<span dir="ltr">ELF</span>) מחסנית</td><td><span dir="ltr">0x7ffc8b4d0000</span>–<span dir="ltr">0x7ffc8b4f2000</span></td><td><span dir="ltr">rw-p</span></td><td>אנונימי (מתאפס)</td><td><span dir="ltr">start_stack</span> (<span dir="ltr">argv[]</span>, <span dir="ltr">envp[]</span>, מסגרות)</td></tr>
+        </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>שלוש שכבות שונות: <span dir="ltr">ELF64</span> הוא השרטוט הסטטי ב-<span dir="ltr">SSD</span>. <span dir="ltr">mm_struct</span> הוא טבלת המטא-נתונים של ה-<span dir="ltr">kernel</span>. תמונת הזיכרון היא הדפים החיים, והם נטענים בעצלתיים כשמתרחשת שגיאת דף (<span dir="ltr">#PF</span>).</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">bash-task-struct.pdf</span>, עמ׳ 8</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. תרגול מודרך: מה בקובץ ומה נוצר רק בזיכרון</h2>
+    <div class="hints">
+      <p class="hints-q">בהסתמך על הטבלה של "התאמה תלת-כיוונית": (א) אילו משלושת הטווחים, <span dir="ltr">.bss</span>, הערימה והמחסנית, מגובים בקובץ <span dir="ltr">/usr/bin/bash</span>? (ב) מה גודל <span dir="ltr">.bss</span> בדיסק? (ג) שני משתמשים מריצים כל אחד <span dir="ltr">bash</span>. איזה טווח אפשר לחלוק בין שני המופעים בלי העתקה, ולמה? (ד) מה <span dir="ltr">mm_users</span> של תהליך בודד, ומה הוא סופר?</p>
+      <div class="hint">חפשו בעמודת "מקור התוכן": מה כתוב לצד כל אחד משלושת הטווחים?</div>
+      <div class="hint">ב-(ג) חפשו את הטווח שהוא <span dir="ltr">r-xp</span> ומגובה בקובץ. מה אפשר לעשות עם דפים שאינם משתנים?</div>
+      <div class="hint">ב-(ד) קראו את התפקיד של <span dir="ltr">mm_users</span> בטבלת שדות <span dir="ltr">mm_struct</span>.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> אף אחד מהשלושה: <span dir="ltr">.bss</span>, הערימה והמחסנית הם כולם "אנונימיים (מתאפסים)", בלי גיבוי בקובץ.</div>
+          <div class="reveal-step"><strong>(ב)</strong> אפס בתים: ה-<span dir="ltr">.bss</span> מסומן <span dir="ltr">SHT_NOBITS</span>, והוא נוצר מאפסים בזיכרון לפי דרישה.</div>
+          <div class="reveal-step"><strong>(ג)</strong> מקטע ה-<span dir="ltr">.text</span> (<span dir="ltr">r-xp</span>, מגובה בקובץ): הדפים שלו לא משתנים, ולפי השקף הוא "משותף לקריאה בלבד בין מופעי <span dir="ltr">bash</span>".</div>
+          <div class="reveal-step"><strong>(ד)</strong> <span dir="ltr">mm_users = 1</span> כשיש משימה אחת. הוא סופר משימות שחולקות את <span dir="ltr">mm_struct</span> (גדל בתהליכונים), ולא גדל ב-<span dir="ltr">fork()</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">bash-task-struct.pdf</span>, עמ׳ 7–8. התרגיל עצמו חדש, והתשובות לפי הטבלאות שבשקפים</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>איפה הקובץ של <span dir="ltr">bash</span> ומה <span dir="ltr">/bin</span></td><td class="hide"><span dir="ltr">/usr/bin/bash</span>; <span dir="ltr">/bin</span> הוא קישור סמלי ל-<span dir="ltr">/usr/bin</span> (<span dir="ltr">UsrMerge</span>)</td></tr>
+        <tr><td>סוג הקובץ לפי <span dir="ltr">file</span></td><td class="hide"><span dir="ltr">ELF 64-bit LSB pie executable, x86-64</span></td></tr>
+        <tr><td>מה <span dir="ltr">ET_DYN</span> מאפשר</td><td class="hide">הזזת כתובות אקראית (<span dir="ltr">ASLR</span>), כי הקובץ <span dir="ltr">PIE</span></td></tr>
+        <tr><td>גודל <span dir="ltr">.bss</span> בדיסק</td><td class="hide">אפס בתים (<span dir="ltr">SHT_NOBITS</span>)</td></tr>
+        <tr><td>הרשאות מקטע <span dir="ltr">.text</span></td><td class="hide"><span dir="ltr">R-X</span> (<span dir="ltr">r-xp</span>)</td></tr>
+        <tr><td><span dir="ltr">pid</span> / <span dir="ltr">tgid</span> של <span dir="ltr">bash</span></td><td class="hide"><span dir="ltr">4120</span> / <span dir="ltr">4120</span></td></tr>
+        <tr><td>איפה ה-<span dir="ltr">VMA</span> שמורים ב-<span dir="ltr">Linux 6.14+</span></td><td class="hide">בעץ <span dir="ltr">Maple Tree</span> (<span dir="ltr">mm_mt</span>), במקום רשימה ועץ אדום-שחור</td></tr>
+        <tr><td>מה <span dir="ltr">CR3</span> מקבל</td><td class="hide">הכתובת הפיזית של ה-<span dir="ltr">pgd</span> (<span dir="ltr">0x105400000</span>)</td></tr>
+        <tr><td>מה גדל ב-<span dir="ltr">mm_users</span></td><td class="hide">תהליכונים; לא <span dir="ltr">fork()</span></td></tr>
+        </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">bash-task-struct.pdf</span>, עמ׳ 2, 4–5, 7–8</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
+    <div class="quiz">
+      <p class="quiz-q">בטבלת המיפוי מופיעים הטווחים: <span dir="ltr">.text</span>, <span dir="ltr">.rodata</span>, <span dir="ltr">.data</span>, <span dir="ltr">.bss</span>, ערימה ומחסנית. מי מהם לא יימצא כמקטע בקובץ ה-<span dir="ltr">ELF</span> של <span dir="ltr">bash</span>, ומי כן אבל בלי בתים בדיסק?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. השקף מסמן את הערימה והמחסנית &quot;לא ב-{{ELF}}&quot;, ואת {{.bss}} כ-{{SHT_NOBITS}}: מקטע שקיים בכותרות אבל נוצר מאפסים.">הערימה והמחסנית לא ב-<span dir="ltr">ELF</span> בכלל; <span dir="ltr">.bss</span> ב-<span dir="ltr">ELF</span> אבל בלי בתים בדיסק</button></li>
+        <li><button data-feedback="שניהם מקטעי {{PT_LOAD}} של הקובץ ({{PT_LOAD #2}} ו-{{PT_LOAD #3}})."><span dir="ltr">.rodata</span> ו-<span dir="ltr">.data</span> לא ב-<span dir="ltr">ELF</span></button></li>
+        <li><button data-feedback="גם הערימה אנונימית (&quot;לא ב-{{ELF}}&quot;): היא נבנית בזמן ריצה על ידי {{malloc}} ו-{{brk()}}.">רק המחסנית לא ב-<span dir="ltr">ELF</span>; הערימה מגובה בקובץ</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">תהליך <span dir="ltr">bash</span> יוצר תהליכון נוסף, ללא <span dir="ltr">fork()</span>. מה ההשפעה על <span dir="ltr">mm_users</span> ועל <span dir="ltr">mm_count</span> לפי ההגדרות בשקף?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. השקף: {{mm_users}} גדל בתהליכונים. אצל {{fork()}} נוצר {{mm_struct}} חדש, ולכן {{mm_users}} של המקורי נשאר."><span dir="ltr">mm_users</span> יעלה, כי התהליכון חולק את אותו <span dir="ltr">mm_struct</span></button></li>
+        <li><button data-feedback="מרחב כתובות חדש נוצר ב-{{fork()}}, לא ביצירת תהליכון."><span dir="ltr">mm_users</span> יישאר 1 ו-<span dir="ltr">mm_struct</span> חדש ייווצר לתהליכון</button></li>
+        <li><button data-feedback="תהליכון חולק את ה-{{mm_struct}} של התהליך ({{CLONE_VM = 1}}), ולכן הספירה של המשימות שמשתמשות בו עולה.">לא ישתנה דבר, כי תהליכון לא קשור ל-<span dir="ltr">mm_struct</span></button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">מה <span dir="ltr">bash</span> רואה ב-<span dir="ltr">fd[3]</span> של ה-<span dir="ltr">fdtable</span> שלו לפני שפתח קבצים נוספים, ומה יקרה ב-<span dir="ltr">open()</span> הבא?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. {{fd[0..2]}} תפוסים בידי {{/dev/pts/3}}, והפנוי הנמוך ביותר הוא 3."><span dir="ltr">NULL</span>; ה-<span dir="ltr">open()</span> הבא יקבל את <span dir="ltr">fd 3</span></button></li>
+        <li><button data-feedback="רק {{fd[0]}}, {{fd[1]}} ו-{{fd[2]}} מצביעים על {{/dev/pts/3}}."><span dir="ltr">struct file*</span> של <span dir="ltr">/dev/pts/3</span>; ה-<span dir="ltr">open()</span> הבא יקבל <span dir="ltr">fd 4</span></button></li>
+        <li><button data-feedback="ה-{{open()}} מקצה תמיד את המתאר הפנוי הנמוך ביותר, כאן 3. 64 הוא רק הגודל של המערך המהיר."><span dir="ltr">NULL</span>; ה-<span dir="ltr">open()</span> הבא יקבל <span dir="ltr">fd 64</span></button></li>
+      </ul>
+    </div>
+    
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>
