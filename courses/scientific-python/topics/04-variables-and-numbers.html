@@ -96,6 +96,16 @@ print(type(nminutes))   # &lt;class 'int'&gt;</code></pre>
 
   <section class="lesson-block">
     <h2>5. שלוש דרכים לחלק</h2>
+    <aside class="think">
+      <p class="think-q">לפני שרואים את האופרטורים: סרטון נמשך 130 דקות. אילו שני חישובים נותנים לכם את מספר השעות השלמות ואת הדקות שנשארו, ומה התוצאות?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p><span dir="ltr">130 // 60</span> נותן 2, שעות שלמות. <span dir="ltr">130 % 60</span> נותן 10, הדקות שנשארו. בדיקה: <span dir="ltr">2 * 60 + 10 = 130</span>. החלוקה <span dir="ltr">130 / 60</span> נותנת מספר אחד עם נקודה עשרונית, ולא מפרידה בין שעות לדקות.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>השאלה בשקף: 415 דקות, כמה שעות זה?</p>
     <table>
       <thead><tr><th>אופרטור</th><th>שם</th><th>הקוד</th><th>התוצאה</th></tr></thead>
@@ -156,8 +166,59 @@ str(44.12)   # '44.12'</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 19</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: עוקבים אחרי הקוד</h2>
+    <div class="hints">
+      <p class="hints-q">מה מדפיסות ארבע שורות ה-print בקוד הבא?</p>
+      <pre><code>total = 475
+h = total // 60
+m = total % 60
+x = total / 60
+y = int(x)
+print(h, m)
+print(x)
+print(y == h)
+print(type(x), type(h))</code></pre>
+      <div class="hint">מתחילים מ-<span dir="ltr">total = 475</span>. חשבו קודם את <span dir="ltr">475 // 60</span> ואת <span dir="ltr">475 % 60</span>.</div>
+      <div class="hint">האופרטור <span dir="ltr">/</span> תמיד מחזיר <span dir="ltr">float</span>. לכן <span dir="ltr">x</span> הוא <span dir="ltr">float</span> וגם <span dir="ltr">h</span> ו-<span dir="ltr">m</span> הם <span dir="ltr">int</span>.</div>
+      <div class="hint">הפונקציה <span dir="ltr">int()</span> חותכת את החלק העשרוני ולא מעגלת. מה קורה לשורה <span dir="ltr">y == h</span>?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>שורה 1:</strong> <span dir="ltr">475 // 60</span> הוא 7 ו-<span dir="ltr">475 % 60</span> הוא 55, ולכן מודפס <span dir="ltr">7 55</span>.</div>
+          <div class="reveal-step"><strong>שורה 2:</strong> <span dir="ltr">475 / 60</span> הוא <span dir="ltr">7.916666666666667</span>.</div>
+          <div class="reveal-step"><strong>שורה 3:</strong> <span dir="ltr">int(7.916666666666667)</span> חותך ל-7, וזה שווה ל-<span dir="ltr">h</span>, ולכן <span dir="ltr">True</span>.</div>
+          <div class="reveal-step"><strong>שורה 4:</strong> <span dir="ltr">&lt;class 'float'&gt; &lt;class 'int'&gt;</span>.</div>          <pre><code>7 55
+7.916666666666667
+True
+&lt;class 'float'&gt; &lt;class 'int'&gt;</code></pre>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 15–18. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה קורה ב-<span dir="ltr">b++</span></td><td class="hide"><span dir="ltr">SyntaxError</span>, והדרך בפייתון היא <span dir="ltr">b += 1</span></td></tr>
+        <tr><td>מתי פייתון בודקת טיפוסים</td><td class="hide">בזמן ריצה (טיפוסיות דינמית)</td></tr>
+        <tr><td>השמות <span dir="ltr">age</span> ו-<span dir="ltr">Age</span></td><td class="hide">שני משתנים שונים</td></tr>
+        <tr><td>הטיפוס של <span dir="ltr">415.</span> ושל <span dir="ltr">415</span></td><td class="hide"><span dir="ltr">float</span> ו-<span dir="ltr">int</span></td></tr>
+        <tr><td>מה תמיד מחזיר <span dir="ltr">/</span></td><td class="hide"><span dir="ltr">float</span>, גם כששני המספרים שלמים</td></tr>
+        <tr><td>התוצאות של <span dir="ltr">415 // 60</span> ושל <span dir="ltr">415 % 60</span></td><td class="hide"><span dir="ltr">6</span> ו-<span dir="ltr">55</span></td></tr>
+        <tr><td>מה נותן <span dir="ltr">int(6.9)</span></td><td class="hide"><span dir="ltr">6</span>: חותך ולא מעגל</td></tr>
+        <tr><td>מה משווים עם <span dir="ltr">==</span> ומה בודק <span dir="ltr">is</span></td><td class="hide"><span dir="ltr">==</span> משווה ערכים, <span dir="ltr">is</span> בודק זהות ושמור ל-<span dir="ltr">None</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 2–19</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">סרט נמשך 250 דקות. מה מדפיס <span dir="ltr">print(250 // 60, 250 % 60)</span>?</p>

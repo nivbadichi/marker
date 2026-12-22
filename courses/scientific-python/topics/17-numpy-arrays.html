@@ -43,6 +43,16 @@ repr(arr1)         # array([1, 2, 3, 4, 5])</code></pre>
 
   <section class="lesson-block">
     <h2>2. ממדים: ndim ו-ndmin</h2>
+    <aside class="think">
+      <p class="think-q">לפני שרואים את <span dir="ltr">ndmin</span>: מה יהיה ה-<span dir="ltr">shape</span> של <span dir="ltr">np.array([[1, 2], [3, 4], [5, 6]], ndmin=4)</span>, אם ל-<span dir="ltr">np.array([[1, 2], [3, 4], [5, 6]])</span> לבדו יש <span dir="ltr">shape</span> של <span dir="ltr">(3, 2)</span>?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p><span dir="ltr">(1, 1, 3, 2)</span>. <span dir="ltr">ndmin=4</span> דורש לפחות ארבעה ממדים, ולמערך יש שניים, ולכן מתווספים שני ממדים בגודל 1, והם באים <strong>מבחוץ</strong>, משמאל. הנתונים נשארים שלוש שורות של שני איברים, רק עטופים בעוד שתי שכבות.</p>
+        </div>
+      </div>
+    </aside>
+
 <pre><code>arr0 = np.array(17)                              # arr0.ndim -&gt; 0
 arr1 = np.array([1, 2, 3, 4, 5])                 # arr1.ndim -&gt; 1
 arr2 = np.array([[1, 2, 3], [4, 5, 6]])          # arr2.ndim -&gt; 2
@@ -179,8 +189,47 @@ n_array[1] = np.array([7, 8, 9, 10])
     <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>, עמ׳ 39–43</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: ארבעה אינדקסים על מערך חדש</h2>
+    <div class="hints">
+      <p class="hints-q">ל-<span dir="ltr">b = np.array([[2, 4, 6, 8], [1, 3, 5, 7]])</span> יש שתי שורות וארבע עמודות. מה מחזיר כל אחד מהאינדקסים, וכמה ממדים יש לתוצאה? <br><span dir="ltr">b[1, -1]</span> · <span dir="ltr">b[:, 2]</span> · <span dir="ltr">b[0, 1:3]</span> · <span dir="ltr">b[:, 1:2]</span></p>
+      <div class="hint">לכל אינדקס ספרו כמה <strong>מספרים</strong> יש בו וכמה <strong>חיתוכים</strong>. מספר מוריד ממד, וחיתוך שומר אותו. המערך הוא דו-ממדי.</div>
+      <div class="hint">ב-<span dir="ltr">b[:, 2]</span> כל השורות נבחרות בחיתוך, ועמודה 2 במספר. מהו האיבר בעמודה 2 בכל אחת משתי השורות?</div>
+      <div class="hint">ב-<span dir="ltr">b[:, 1:2]</span> שני החיתוכים שומרים שני ממדים. כך כתוב גם <span dir="ltr">arr2[0:3, 1:2]</span> בפרק: עמודה אחת, אבל עדיין בצורת מטריצה.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong><span dir="ltr">b[1, -1]</span> → <span dir="ltr">7</span>.</strong> שורה 1 היא <span dir="ltr">[1 3 5 7]</span>, והאיבר האחרון בה הוא 7. שני מספרים: 0 ממדים.</div>
+          <div class="reveal-step"><strong><span dir="ltr">b[:, 2]</span> → <span dir="ltr">[6 5]</span>.</strong> עמודה 2 בשורה 0 היא 6, ובשורה 1 היא 5. מספר אחד וחיתוך אחד: ממד 1.</div>
+          <div class="reveal-step"><strong><span dir="ltr">b[0, 1:3]</span> → <span dir="ltr">[4 6]</span>.</strong> שורה 0 היא <span dir="ltr">[2 4 6 8]</span>, והעמודות 1 ו-2 בה הן 4 ו-6 (הסוף, 3, לא נכלל). ממד 1.</div>
+          <div class="reveal-step"><strong><span dir="ltr">b[:, 1:2]</span> → <span dir="ltr">[[4] [3]]</span>.</strong> עמודה 1 משתי השורות, ו-<span dir="ltr">shape</span> של <span dir="ltr">(2, 1)</span>. שני חיתוכים: ממד 2.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>, עמ׳ 21, 27–31. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מספר הממדים של <span dir="ltr">np.array(17)</span></td><td class="hide">0</td></tr>
+        <tr><td>מספר הממדים של רשימה של רשימות</td><td class="hide">2</td></tr>
+        <tr><td>מה <span dir="ltr">ndmin</span> מוסיף</td><td class="hide">ממדים בגודל 1, מבחוץ</td></tr>
+        <tr><td>ה-<span dir="ltr">shape</span> של <span dir="ltr">np.array(arr3, ndmin=5)</span></td><td class="hide"><span dir="ltr">(1, 1, 2, 2, 3)</span></td></tr>
+        <tr><td>מה מחזיר <span dir="ltr">arr2[0:3, 1:2]</span></td><td class="hide">עמודה 1 בלבד, עדיין דו-ממדית: <span dir="ltr">[[2] [5]]</span></td></tr>
+        <tr><td>מה עושה מספר באינדקס, ומה עושה חיתוך</td><td class="hide">מספר מוריד את הממד, חיתוך שומר אותו</td></tr>
+        <tr><td>למה <span dir="ltr">arr3[-1, 1, 0]</span> מהיר מ-<span dir="ltr">arr3[-1][1][0]</span></td><td class="hide">כל זוג סוגריים נפרד בונה מערך חדש בדרך</td></tr>
+        <tr><td>מה קורה כששמים מחרוזת, או שורה באורך אחר, במערך של מספרים שלמים</td><td class="hide"><span dir="ltr">ValueError</span>: הטיפוס והצורה לא משתנים</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>, עמ׳ 6–10, 21, 27–32, 42–43</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
     <p>בשאלות 1 עד 4: <span dir="ltr">m = np.array([[10, 20, 30, 40], [50, 60, 70, 80], [90, 100, 110, 120]])</span>, שלוש שורות וארבע עמודות.</p>
 
     <div class="quiz">

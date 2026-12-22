@@ -70,6 +70,16 @@ diamonds.describe()</code></pre>
 
   <section class="lesson-block">
     <h2>4. המחיר מוטה ימינה, ולוג מתקן</h2>
+    <aside class="think">
+      <p class="think-q">יהלום אחד עולה מ-400$ ל-800$, ויהלום אחר מ-4,000$ ל-8,000$. איזה צעד גדול יותר על ציר ליניארי, ואיזה על ציר לוג?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>על ציר ליניארי הצעד השני גדול פי 10 (הפרש של 4,000 מול 400). על ציר לוג שני הצעדים שווים, כי בשניהם המחיר מוכפל פי 2: בסקאלת לוג מרחק שווה הוא יחס שווה.</p>
+        </div>
+      </div>
+    </aside>
+
 <pre><code>sns.histplot(diamonds.price, bins=100, kde=True)</code></pre>
     <figure class="pdf-figure">
       <img src="../figures/15-diamonds/price-hist.png" alt="היסטוגרמה של מחירי היהלומים: עמודות גבוהות מאוד מתחת ל-2,000 דולר וזנב ארוך שיורד עד כ-18,000" loading="lazy">
@@ -251,8 +261,51 @@ print(color_order)               # ['D', 'E', 'F', 'G', 'H', 'I', 'J']</code></p
     <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 44–46</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>11. תרגול מודרך: מי נשאר אחרי הסינון</h2>
+    <div class="hints">
+      <p class="hints-q">חמישה יהלומים, וליד כל אחד הזוג <span dir="ltr">(x, y)</span> במ״מ: <span dir="ltr">A (5.0, 5.05)</span>, <span dir="ltr">B (6.1, 6.3)</span>, <span dir="ltr">C (0.0, 0.0)</span>, <span dir="ltr">D (4.4, 4.43)</span>, <span dir="ltr">E (1.0, 1.02)</span>. על הנתונים מפעילים את הסינון של הפרק:</p>
+<pre><code>diamonds.loc[((diamonds.y-diamonds.x).abs()&lt;0.1) &amp; (diamonds.x&gt;1)]</code></pre>
+      <p class="hints-q">אילו מהחמישה נשארים? ולכל יהלום שנופל: איזה תנאי הפיל אותו?</p>
+      <div class="hint">חשבו לכל יהלום את ההפרש <span dir="ltr">|y − x|</span> ובדקו אם הוא קטן מ-0.1.</div>
+      <div class="hint">התנאי השני הוא <span dir="ltr">x &gt; 1</span> ממש. בדקו אותו בנפרד לכל יהלום.</div>
+      <div class="hint"><span dir="ltr">&amp;</span> דורש ששני התנאים יתקיימו יחד. יהלום נשאר רק אם עבר את שניהם.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>A:</strong> הפרש <span dir="ltr">0.05</span> ו-<span dir="ltr">x = 5.0 &gt; 1</span>. עבר את שניהם, נשאר.</div>
+          <div class="reveal-step"><strong>B:</strong> הפרש <span dir="ltr">0.2</span>, לא קטן מ-0.1: יהלום לא עגול, נופל על התנאי הראשון.</div>
+          <div class="reveal-step"><strong>C:</strong> הפרש <span dir="ltr">0</span> עובר, אבל <span dir="ltr">x = 0.0</span> לא גדול מ-1: גודל בלתי אפשרי, נופל על התנאי השני.</div>
+          <div class="reveal-step"><strong>D:</strong> הפרש <span dir="ltr">0.03</span> ו-<span dir="ltr">x = 4.4 &gt; 1</span>, נשאר.</div>
+          <div class="reveal-step"><strong>E:</strong> הפרש <span dir="ltr">0.02</span> עובר, אבל <span dir="ltr">x = 1.0</span> לא גדול ממש מ-1, ולכן נופל על התנאי השני.</div>
+          <div class="reveal-step"><strong>סיכום:</strong> נשארים <span dir="ltr">A</span> ו-<span dir="ltr">D</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 31–33. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>11. בדקו את עצמכם</h2>
+    <h2>12. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מספר היהלומים במאגר</td><td class="hide"><span dir="ltr">53,940</span>, ב-10 עמודות</td></tr>
+        <tr><td>מחיר ממוצע מול מחיר חציוני</td><td class="hide"><span dir="ltr">3,933</span> מול <span dir="ltr">2,401</span>: ממוצע גבוה בהרבה מהחציון הוא סימן לזנב ארוך</td></tr>
+        <tr><td>מה עושה <span dir="ltr">np.log</span> להיסטוגרמת המחיר</td><td class="hide">מושך את הזנב פנימה, והצורה קרובה לפעמון</td></tr>
+        <tr><td>כמה שורות נשארות אחרי הסינון של <span dir="ltr">x</span> ו-<span dir="ltr">y</span></td><td class="hide"><span dir="ltr">52,015</span> (הוסרו <span dir="ltr">1,925</span>)</td></tr>
+        <tr><td>למה עמודה אחת בהיסטוגרמה של הקראט גבוהה מ-2,604</td><td class="hide">היא מקבצת כמה משקלים: עם <span dir="ltr">bins=100</span> רוחבה 0.048 קראט, והיא כוללת את 0.30 עד 0.34</td></tr>
+        <tr><td>המתאם של <span dir="ltr">carat</span> עם המחיר</td><td class="hide"><span dir="ltr">0.92</span></td></tr>
+        <tr><td>למה ל-<span dir="ltr">Ideal</span> החציון הנמוך ביותר במחיר</td><td class="hide">יהלומי <span dir="ltr">Ideal</span> קטנים יותר, והגודל הוא שמניע את המחיר</td></tr>
+        <tr><td>מה עושה <span dir="ltr">reindex(cut_order)</span></td><td class="hide">מסדר את הספירות לפי הרשימה שנכתבה ידנית</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 23, 25, 28, 33, 37, 41, 43</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>13. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מציירים את היסטוגרמת המשקלים עם <span dir="ltr">bins=20</span> במקום 100. מה יקרה לעמודה הגבוהה ביותר, לעומת 8,792?</p>

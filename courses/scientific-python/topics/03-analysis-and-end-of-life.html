@@ -80,6 +80,16 @@
 
   <section class="lesson-block">
     <h2>5. זהירות, נתונים מטעים: הפרדוקס של סימפסון</h2>
+    <aside class="think">
+      <p class="think-q">לפני שרואים את הטבלאות: בסך הכול גברים מתקבלים יותר מנשים, ובכל בית ספר בנפרד נשים מתקבלות יותר. מה חייב להיות נכון לגבי איפה כל קבוצה הגישה מועמדות?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>הקבוצות הגישו בחלוקה שונה בין בתי הספר. הנשים הגישו בעיקר לבית הספר שבו שיעור הקבלה נמוך לכולם, והגברים בעיקר לבית הספר שבו שיעור הקבלה גבוה. סיכום של כל הנתונים יחד מסתיר את המשתנה הזה, וזה <span class="term" data-term="simpsons-paradox">הפרדוקס של סימפסון</span>.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>השקף מציג מועמדים לשני בתי ספר. קודם כל המועמדים יחד:</p>
     <table>
       <thead><tr><th>כל המועמדים</th><th>התקבלו</th><th>לא התקבלו</th><th>סה״כ</th><th>שיעור קבלה</th></tr></thead>
@@ -149,8 +159,47 @@
     <p class="source-tag">מקור: <span dir="ltr">lecture-01.pdf</span>, עמ׳ 67–70</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: שני בתי ספר וקבוצות חדשות</h2>
+    <div class="hints">
+      <p class="hints-q">בשני בתי ספר נרשמו מועמדים מקבוצה <span dir="ltr">X</span> ומקבוצה <span dir="ltr">Y</span>. בבית הספר הקשה: <span dir="ltr">X</span> קיבלו 3 מתוך 10, ו-<span dir="ltr">Y</span> קיבלו 18 מתוך 50. בבית הספר הקל: <span dir="ltr">X</span> קיבלו 40 מתוך 50, ו-<span dir="ltr">Y</span> קיבלו 9 מתוך 10. מי מתקבל יותר בכל בית ספר, ומי מתקבל יותר בסך הכול?</p>
+      <div class="hint">חשבו את שיעור הקבלה של כל קבוצה בכל בית ספר, ושימו לב שחלק מהמכנים קטנים (10) וחלק גדולים (50).</div>
+      <div class="hint">עכשיו חברו, לכל קבוצה, את המתקבלים משני בתי הספר ואת המועמדים משני בתי הספר, וחלקו.</div>
+      <div class="hint">אם התוצאה בסך הכול הפוכה מהתוצאה בכל בית ספר, בדקו לאן כל קבוצה הגישה בעיקר.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>בית הספר הקשה:</strong> <span dir="ltr">X</span>: <span dir="ltr">3/10 = 30%</span>. <span dir="ltr">Y</span>: <span dir="ltr">18/50 = 36%</span>. <span dir="ltr">Y</span> מתקבלים יותר.</div>
+          <div class="reveal-step"><strong>בית הספר הקל:</strong> <span dir="ltr">X</span>: <span dir="ltr">40/50 = 80%</span>. <span dir="ltr">Y</span>: <span dir="ltr">9/10 = 90%</span>. גם כאן <span dir="ltr">Y</span> מתקבלים יותר.</div>
+          <div class="reveal-step"><strong>בסך הכול:</strong> <span dir="ltr">X</span>: <span dir="ltr">(3 + 40) / (10 + 50) = 43/60 ≈ 72%</span>. <span dir="ltr">Y</span>: <span dir="ltr">(18 + 9) / (50 + 10) = 27/60 = 45%</span>. בסך הכול <span dir="ltr">X</span> מתקבלים יותר.</div>
+          <div class="reveal-step"><strong>למה:</strong> 50 מתוך 60 מועמדי <span dir="ltr">X</span> הגישו לבית הספר הקל, ו-50 מתוך 60 מועמדי <span dir="ltr">Y</span> הגישו לבית הספר הקשה. אותה תופעה כמו בפרק: הפער נובע מאיפה כל קבוצה הגישה.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01.pdf</span>, עמ׳ 61–63. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>כמה סוגים וכמה תכונות יש במאגר האיריס</td><td class="hide">3 סוגי פרחים (מחלקות) ו-4 תכונות</td></tr>
+        <tr><td>מה משפיע על צורת ההיסטוגרמה</td><td class="hide">מספר העמודות (<span dir="ltr">bins</span>)</td></tr>
+        <tr><td>מה מציג תרשים קופסה</td><td class="hide">אחוזונים: <span dir="ltr">10, 25, 50, 75, 90</span></td></tr>
+        <tr><td>תכונת המחלקה בסיווג בינארי של פרסומת</td><td class="hide"><span dir="ltr">{clicked, passed}</span></td></tr>
+        <tr><td>מה שונה בקיבוץ לעומת סיווג</td><td class="hide">אין תכונת מחלקה, והקבוצות נמצאות לפי דמיון</td></tr>
+        <tr><td>אחסון קר, לפי השקף</td><td class="hide">איטי, זול, נפתח לעתים רחוקות</td></tr>
+        <tr><td>שלוש סיבות להשמדה</td><td class="hide">עלות, סיכון וחוק (למשל <span dir="ltr">GDPR</span>)</td></tr>
+        <tr><td>הסיבה העיקרית לפייתון, לפי השקף</td><td class="hide">החבילות</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01.pdf</span>, עמ׳ 49–68</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">שני סטודנטים מציירים היסטוגרמה של אותה עמודת ציונים. אחד רואה "גבעה" חלקה אחת, והשני רואה הרבה קפיצות. איך זה ייתכן?</p>

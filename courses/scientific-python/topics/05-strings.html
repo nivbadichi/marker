@@ -73,6 +73,16 @@ str1                           # 'It was the worst of times.'</code></pre>
 
   <section class="lesson-block">
     <h2>4. אינדקס: קופסה אחת בכל פעם</h2>
+    <aside class="think">
+      <p class="think-q">לפני שרואים את הטבלה: <span dir="ltr">word = "Python!"</span> היא מחרוזת באורך 7. מה יחזיר <span dir="ltr">word[7]</span>, ולמה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>שגיאה, <span dir="ltr">IndexError</span>. הספירה מתחילה ב-0, ולכן שבעה תווים יושבים בקופסאות 0 עד 6, והקופסה 7 לא קיימת. התו האחרון הוא <span dir="ltr">word[6]</span> או <span dir="ltr">word[-1]</span>.</p>
+        </div>
+      </div>
+    </aside>
+
 <pre><code>word = "Python!"
 #  P   y   t   h   o   n   !
 #  0   1   2   3   4   5   6
@@ -192,8 +202,55 @@ data[0:-1:4]   # 'SniraniPo'</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 50–56</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: חיתוך על מחרוזת חדשה</h2>
+    <div class="hints">
+      <p class="hints-q">נתון <span dir="ltr">s = "Data Science"</span>. מה מחזירים <span dir="ltr">s[5:9]</span>, <span dir="ltr">s[-4:]</span> ו-<span dir="ltr">s[0:12:3]</span>?</p>
+      <pre><code>s = "Data Science"
+print(len(s))
+print(s[5:9])
+print(s[-4:])
+print(s[0:12:3])</code></pre>
+      <div class="hint">קודם ממספרים את הקופסאות. אות ראשונה היא 0, ורווח נחשב תו. מהו <span dir="ltr">len(s)</span>, ובאיזו קופסה יושבת האות <span dir="ltr">S</span>?</div>
+      <div class="hint">בחיתוך <span dir="ltr">[start:stop]</span> הקופסה <span dir="ltr">stop</span> לא נכללת. כמה תווים יש ב-<span dir="ltr">s[5:9]</span>, ומאיזו קופסה עד איזו?</div>
+      <div class="hint">ב-<span dir="ltr">s[-4:]</span> סופרים ארבע קופסאות מהסוף ורצים עד הסוף. ב-<span dir="ltr">s[0:12:3]</span> המספר השלישי הוא הצעד: אילו קופסאות נבחרות?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>הספירה:</strong> <span dir="ltr">D=0, a=1, t=2, a=3</span>, רווח <span dir="ltr">=4</span>, <span dir="ltr">S=5, c=6, i=7, e=8, n=9, c=10, e=11</span>. האורך הוא 12.</div>
+          <div class="reveal-step"><strong><span dir="ltr">s[5:9]</span>:</strong> קופסאות 5, 6, 7 ו-8, ו-9 נשארת בחוץ: <span dir="ltr">'Scie'</span>.</div>
+          <div class="reveal-step"><strong><span dir="ltr">s[-4:]</span>:</strong> מקופסה 8 עד הסוף: <span dir="ltr">'ence'</span>.</div>
+          <div class="reveal-step"><strong><span dir="ltr">s[0:12:3]</span>:</strong> קופסאות 0, 3, 6 ו-9: <span dir="ltr">'Dacn'</span>.</div>          <pre><code>12
+Scie
+ence
+Dacn</code></pre>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 25–42. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>באיזה מספר מתחילה הספירה של הקופסאות</td><td class="hide">0</td></tr>
+        <tr><td>מה נותן <span dir="ltr">word[-1]</span> על <span dir="ltr">"Python!"</span></td><td class="hide"><span dir="ltr">'!'</span>: הקופסה האחרונה</td></tr>
+        <tr><td>מה נותן <span dir="ltr">word[1:4]</span></td><td class="hide"><span dir="ltr">'yth'</span>: הקופסה <span dir="ltr">stop</span> לא נכללת</td></tr>
+        <tr><td>הדרך להפוך מחרוזת</td><td class="hide"><span dir="ltr">word[::-1]</span> נותן <span dir="ltr">'!nohtyP'</span></td></tr>
+        <tr><td>מה קורה ל-<span dir="ltr">str1</span> אחרי <span dir="ltr">str1.replace('worst','best')</span></td><td class="hide">לא משתנה: מוחזרת מחרוזת חדשה, כי מחרוזת היא <span dir="ltr">immutable</span></td></tr>
+        <tr><td>מה קורה ב-<span dir="ltr">"55" + 44.12</span></td><td class="hide"><span dir="ltr">TypeError</span>, ותיקון: <span dir="ltr">"55" + str(44.12)</span></td></tr>
+        <tr><td>מה נותן <span dir="ltr">"Hi" * 3</span></td><td class="hide"><span dir="ltr">'HiHiHi'</span></td></tr>
+        <tr><td>מה נותן <span dir="ltr">"{0:.3f}".format(12345.6789)</span></td><td class="hide"><span dir="ltr">12345.679</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 20–56</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">ידוע ש-<span dir="ltr">w = "notebook"</span>. מה מחזיר <span dir="ltr">w[2:5]</span>?</p>

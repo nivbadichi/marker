@@ -83,6 +83,16 @@ strToBool("fa") is None   # True</code></pre>
 
   <section class="lesson-block">
     <h2>4. להחזיר כמה ערכים: טאפל, או פריקה לשמות</h2>
+    <aside class="think">
+      <p class="think-q">לפני שקוראים: פונקציה <span dir="ltr">pair(a, b)</span> מסיימת ב-<span dir="ltr">return a*b, a+b</span>. מה יקרה בשורה <span dir="ltr">x, y, z = pair(2, 3)</span>, ולמה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>תיזרק שגיאה מסוג <span dir="ltr">ValueError</span>. הפונקציה מחזירה שני ערכים בטאפל אחד (<span dir="ltr">(6, 5)</span>), ואי אפשר לפרוק שני ערכים לשלושה שמות. כמו בפרק: מספר השמות חייב להתאים למספר הערכים.</p>
+        </div>
+      </div>
+    </aside>
+
 <pre><code>def calculate(a,b):
     c1= a+b
     c2= a-b
@@ -205,8 +215,60 @@ help(polynomial)</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 22</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>9. תרגול מודרך: ברירת מחדל, שמות וטאפל</h2>
+    <div class="hints">
+      <p class="hints-q">נתונה הפונקציה הבאה. מה מדפיסות ארבע הקריאות?</p>
+      <pre><code>def stats(a, b, scale=1):
+    s = (a + b) * scale
+    d = a - b
+    return s, d
+
+print(stats(10, 4))
+print(stats(10, 4, 2))
+print(stats(scale=3, b=1, a=5))
+x, y = stats(7, 7)
+print(x, y)</code></pre>
+      <div class="hint">בקריאה הראשונה לא נמסר <span dir="ltr">scale</span>. מה הערך שלו, ומה הפונקציה מחזירה בטאפל?</div>
+      <div class="hint">בקריאה השלישית כל הארגומנטים נמסרים בשמות, והסדר לא משנה. מהו <span dir="ltr">a</span>, מהו <span dir="ltr">b</span> ומהו <span dir="ltr">scale</span>?</div>
+      <div class="hint">בקריאה האחרונה הטאפל נפרק לשני שמות, <span dir="ltr">x</span> ו-<span dir="ltr">y</span>. איזה ערך נכנס לכל אחד?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong><span dir="ltr">stats(10, 4)</span>:</strong> <span dir="ltr">scale = 1</span>, <span dir="ltr">s = 14</span>, <span dir="ltr">d = 6</span>. מודפס <span dir="ltr">(14, 6)</span>.</div>
+          <div class="reveal-step"><strong><span dir="ltr">stats(10, 4, 2)</span>:</strong> <span dir="ltr">s = 14 * 2 = 28</span>, <span dir="ltr">d = 6</span>. מודפס <span dir="ltr">(28, 6)</span>.</div>
+          <div class="reveal-step"><strong><span dir="ltr">stats(scale=3, b=1, a=5)</span>:</strong> <span dir="ltr">a = 5, b = 1, scale = 3</span>, <span dir="ltr">s = 6 * 3 = 18</span>, <span dir="ltr">d = 4</span>. מודפס <span dir="ltr">(18, 4)</span>.</div>
+          <div class="reveal-step"><strong>הפריקה:</strong> <span dir="ltr">stats(7, 7)</span> מחזירה <span dir="ltr">(14, 0)</span>, ולכן <span dir="ltr">x = 14</span> ו-<span dir="ltr">y = 0</span>. מודפס <span dir="ltr">14 0</span>.</div>          <pre><code>(14, 6)
+(28, 6)
+(18, 4)
+14 0</code></pre>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 7–11. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>9. בדקו את עצמכם</h2>
+    <h2>10. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה פותח הגדרת פונקציה</td><td class="hide"><span dir="ltr">def</span> ושם הפונקציה</td></tr>
+        <tr><td>מה קורה ב-<span dir="ltr">return</span> הראשון שרץ</td><td class="hide">הפונקציה מסתיימת מיד</td></tr>
+        <tr><td>מה מחזירה פונקציה שאף תנאי בה לא התקיים</td><td class="hide"><span dir="ltr">None</span> (אם הגיעה ל-<span dir="ltr">return None</span>)</td></tr>
+        <tr><td>איך בודקים <span dir="ltr">None</span></td><td class="hide"><span dir="ltr">is None</span></td></tr>
+        <tr><td>באיזה מבנה נוסעים כמה ערכים מוחזרים</td><td class="hide">טאפל, ובפריקה מספר השמות חייב להתאים</td></tr>
+        <tr><td>איפה באים פרמטרים עם ברירת מחדל</td><td class="hide">אחרונים</td></tr>
+        <tr><td>מה מחזיר <span dir="ltr">calculate(b=2, a=4)</span></td><td class="hide"><span dir="ltr">(6, 2, 8, 2.0)</span></td></tr>
+        <tr><td>מה נקרא <span dir="ltr">docstring</span></td><td class="hide">המחרוזת במירכאות משולשות מתחת ל-<span dir="ltr">def</span>, שמודפסת על ידי <span dir="ltr">help()</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 2–11, 22</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מה מדפיס הקוד?</p>

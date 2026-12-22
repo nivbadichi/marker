@@ -119,6 +119,16 @@ v.length()           # 18.0</code></pre>
 
   <section class="lesson-block">
     <h2>5. הצד השמאלי מחליט</h2>
+    <aside class="think">
+      <p class="think-q">אם <span dir="ltr">+</span> קורא ל-<span dir="ltr">__add__</span> של האובייקט שמשמאל, מה לדעתכם יקרה ב-<span dir="ltr">5 + v1</span>, כש-<span dir="ltr">v1</span> הוא <span dir="ltr">Vector</span>? ולמה זה שונה מ-<span dir="ltr">v1 + 5</span>?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>התוצאה היא <span dir="ltr">TypeError</span>. ב-<span dir="ltr">5 + v1</span> האובייקט משמאל הוא <span dir="ltr">int</span>, ופייתון מבקשת ממנו לחבר, ול-<span dir="ltr">int</span> אין מושג מה זה <span dir="ltr">Vector</span>. ב-<span dir="ltr">v1 + 5</span> האובייקט משמאל הוא ה-<span dir="ltr">Vector</span>, ולו יש <span dir="ltr">__add__</span>.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>ה-<span dir="ltr">__add__</span> של המחברת מטפל בשלושה מקרים: <span dir="ltr">Vector</span>, מספר, וכל דבר אחר (מחבר כמחרוזת).</p>
 <pre><code>def VectorAdd(self,other):
     res = Vector()
@@ -200,8 +210,57 @@ next(iterator)               # StopIteration</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 38–43; <span dir="ltr">notebook-functions.ipynb</span></p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: מי רואה איזה n</h2>
+    <div class="hints">
+      <p class="hints-q">למחלקה <span dir="ltr">Box</span> יש משתנה <span dir="ltr">n</span>. הקוד בונה אובייקטים ומשנה ערכים בשני מקומות שונים.</p>
+<pre><code>class Box:
+    n = 1
+
+a = Box()
+b = Box()
+b.n = 7
+Box.n = 3
+c = Box()
+print(a.n, b.n, c.n)</code></pre>
+      <p class="hints-q">מה מדפיס הקוד?</p>
+      <div class="hint">אחרי <span dir="ltr">b.n = 7</span>: לאיזה אובייקט יש <span dir="ltr">n</span> משלו, ומי עדיין קורא את <span dir="ltr">n</span> מהמחלקה?</div>
+      <div class="hint">השורה <span dir="ltr">Box.n = 3</span> משנה את המחלקה. מי מהאובייקטים רואה את השינוי, ומי לא?</div>
+      <div class="hint"><span dir="ltr">c</span> נבנה רק אחרי השינוי במחלקה. האם יש לו <span dir="ltr">n</span> משלו?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>אחרי הבנייה:</strong> <span dir="ltr">a</span> ו-<span dir="ltr">b</span> נבנים בלי <span dir="ltr">n</span> משלהם. <span dir="ltr">b.n = 7</span> נותנת ל-<span dir="ltr">b</span> משתנה <span dir="ltr">n</span> משלו, ו-<span dir="ltr">a</span> עדיין קורא מהמחלקה.</div>
+          <div class="reveal-step"><strong>שינוי המחלקה:</strong> <span dir="ltr">Box.n = 3</span> מגיעה ל-<span dir="ltr">a</span> (אין לו <span dir="ltr">n</span> משלו) אבל לא ל-<span dir="ltr">b</span> (יש לו <span dir="ltr">7</span> משלו).</div>
+          <div class="reveal-step"><strong>האובייקט החדש:</strong> <span dir="ltr">c</span> נבנה אחרי השינוי, אין לו <span dir="ltr">n</span> משלו, ולכן הוא קורא <span dir="ltr">3</span> מהמחלקה.</div>
+          <div class="reveal-step"><strong>הפלט:</strong> <span dir="ltr">3 7 3</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 24–28. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה עושה <span dir="ltr">Dummy()</span></td><td class="hide">בונה אובייקט חדש לפי התבנית</td></tr>
+        <tr><td>מה זה <span dir="ltr">self</span></td><td class="hide">האובייקט עצמו, ופייתון מעבירה אותו למתודה בשבילכם</td></tr>
+        <tr><td>אחרי <span dir="ltr">d1.x = 100</span>: מה קורה לשינויים ב-<span dir="ltr">Dummy.x</span></td><td class="hide">הם כבר לא מגיעים ל-<span dir="ltr">d1</span>, כי יש לו <span dir="ltr">x</span> משלו</td></tr>
+        <tr><td>לאיזו מתודה פייתון קוראת ב-<span dir="ltr">print(v)</span></td><td class="hide"><span dir="ltr">v.__str__()</span></td></tr>
+        <tr><td>ה-<span dir="ltr">__add__</span> של איזה אובייקט נקרא ב-<span dir="ltr">a + b</span></td><td class="hide">של האובייקט שמשמאל, כלומר <span dir="ltr">a</span></td></tr>
+        <tr><td><span dir="ltr">5 + v1</span></td><td class="hide"><span dir="ltr">TypeError: unsupported operand</span></td></tr>
+        <tr><td><span dir="ltr">v[8]</span> עם ה-<span dir="ltr">__getitem__</span> של המחברת</td><td class="hide"><span dir="ltr">None</span>, בלי שגיאה</td></tr>
+        <tr><td>מה קורה ב-<span dir="ltr">next(iterator)</span> אחרי הערך האחרון</td><td class="hide"><span dir="ltr">StopIteration</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 24–43</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מה מדפיס הקוד?</p>

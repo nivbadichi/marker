@@ -104,6 +104,16 @@ titanic.head()</code></pre>
 
   <section class="lesson-block">
     <h2>4. pd.cut: מספרים לתוך תאים</h2>
+    <aside class="think">
+      <p class="think-q">נוסעת בת 18 בדיוק ונוסע בן 19 בדיוק עוברים דרך <span dir="ltr">pd.cut(titanic['Age'], [0, 18, 80])</span>. באיזה תא כל אחד מהם נופל, ולמה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>בת ה-18 נופלת ב-<span dir="ltr">(0, 18]</span>, ובן ה-19 ב-<span dir="ltr">(18, 80]</span>. הסוגריים העגולים בצד שמאל אומרים שהגבול התחתון לא נכלל, והמרובע בצד ימין אומר שהגבול העליון כלול: התא הראשון הוא "יותר מ-0, עד 18 כולל".</p>
+        </div>
+      </div>
+    </aside>
+
 <pre><code>age = pd.cut(titanic['Age'], [0, 18, 80])</code></pre>
     <ul>
       <li><span dir="ltr">cut</span> שם כל מספר בתוך <span class="term" data-term="bins">תא</span>. <span dir="ltr">(0, 18]</span> פירושו יותר מ-0, עד 18 <strong>כולל</strong>. התא השני הוא <span dir="ltr">(18, 80]</span>.</li>
@@ -176,8 +186,47 @@ titanic.head()</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 114</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: pivot_table על שמונה שורות</h2>
+    <div class="hints">
+      <p class="hints-q">בטבלה שמונה נוסעים, בסדר <span dir="ltr">Sex, Pclass, Survived</span>: <span dir="ltr">female, 1, 1</span> · <span dir="ltr">female, 1, 1</span> · <span dir="ltr">female, 3, 0</span> · <span dir="ltr">female, 3, 1</span> · <span dir="ltr">male, 1, 0</span> · <span dir="ltr">male, 3, 0</span> · <span dir="ltr">male, 3, 0</span> · <span dir="ltr">male, 3, 1</span>. מה מחזיר <span dir="ltr">pivot_table('Survived', index='Sex', columns='Pclass', margins=True)</span>?</p>
+      <div class="hint">ברירת המחדל של <span dir="ltr">pivot_table</span> היא ממוצע, והממוצע של עמודה של 0 ו-1 הוא החלק של ה-1.</div>
+      <div class="hint">מלאו קודם את ארבעת התאים. לכל זוג <span dir="ltr">(Sex, Pclass)</span> רשמו אילו שורות שייכות לו, וחשבו את הממוצע שלהן.</div>
+      <div class="hint"><span dir="ltr">margins=True</span> מוסיף שורה ועמודה <span dir="ltr">All</span>: הסיכום לאורך כל כיוון. חשבו אותו על כל השורות של אותה שורה או עמודה בטבלה.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>ארבעת התאים:</strong> <span dir="ltr">(female, 1)</span> הם 1 ו-1, ממוצע 1.0. <span dir="ltr">(female, 3)</span> הם 0 ו-1, ממוצע 0.5. <span dir="ltr">(male, 1)</span> הוא 0, ממוצע 0.0. <span dir="ltr">(male, 3)</span> הם 0, 0, 1, ממוצע 1/3, כלומר 0.333.</div>
+          <div class="reveal-step"><strong>עמודת <span dir="ltr">All</span>:</strong> <span dir="ltr">female</span> הוא 3 מתוך 4, כלומר 0.75. <span dir="ltr">male</span> הוא 1 מתוך 4, כלומר 0.25.</div>
+          <div class="reveal-step"><strong>שורת <span dir="ltr">All</span>:</strong> מחלקה 1 היא 2 מתוך 3, כלומר 0.667. מחלקה 3 היא 2 מתוך 5, כלומר 0.4. ובפינה, כל שמונת הנוסעים: 4 מתוך 8, כלומר 0.5.</div>
+          <div class="reveal-step"><strong>הטבלה:</strong> עמודות <span dir="ltr">1, 3, All</span>. <span dir="ltr">female</span>: 1.0, 0.5, 0.75. <span dir="ltr">male</span>: 0.0, 0.333, 0.25. <span dir="ltr">All</span>: 0.667, 0.4, 0.5.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 103, 106–107. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה הממוצע של עמודה של 0 ו-1</td><td class="hide">החלק של ה-1 (למשל 0.742 הוא 74%)</td></tr>
+        <tr><td>הסיכום שברירת המחדל של <span dir="ltr">pivot_table</span> עושה</td><td class="hide">ממוצע</td></tr>
+        <tr><td>מה קובעים <span dir="ltr">index=</span> ו-<span dir="ltr">columns=</span></td><td class="hide">את השורות ואת העמודות של הטבלה</td></tr>
+        <tr><td>מה מוסיף <span dir="ltr">margins=True</span></td><td class="hide">שורה ועמודה בשם <span dir="ltr">All</span></td></tr>
+        <tr><td>מה אומר התא <span dir="ltr">(0, 18]</span></td><td class="hide">יותר מ-0, עד 18 כולל</td></tr>
+        <tr><td>במה <span dir="ltr">pd.qcut</span> שונה מ-<span dir="ltr">pd.cut</span></td><td class="hide">ב-<span dir="ltr">qcut</span> בכל תא אותו מספר שורות; ב-<span dir="ltr">cut</span> הגבולות נבחרים ביד</td></tr>
+        <tr><td>מה אומר <span dir="ltr">NaN</span> בתא של טבלת ציר</td><td class="hide">אין אף נוסע בקבוצה הזו, ולכן אין ממוצע</td></tr>
+        <tr><td>מה מקבל <span dir="ltr">aggfunc</span> כשצריך סיכום אחר לכל עמודה</td><td class="hide">מילון: שם עמודה, ושם הסיכום כמחרוזת, כמו <span dir="ltr">'sum'</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 103, 106–114</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">בקבוצה של חמישה נוסעים, <span dir="ltr">Survived</span> הוא <span dir="ltr">1, 0, 0, 1, 1</span>. מה הממוצע, ומה הוא אומר?</p>

@@ -57,6 +57,16 @@ sea_ice[sea_ice.index &gt; '1980'].head(4)
 
   <section class="lesson-block">
     <h2>3. groupby: לפצל, להפעיל, לחבר</h2>
+    <aside class="think">
+      <p class="think-q">בטבלה יש שלוש שורות: <span dir="ltr">north</span> עם <span dir="ltr">Extent</span> של 10, <span dir="ltr">south</span> עם 6, ושוב <span dir="ltr">north</span> עם 20. מה יחזיר <span dir="ltr">groupby('hemisphere')['Extent'].mean()</span>?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p><span dir="ltr">Series</span> אחת עם שתי שורות: <span dir="ltr">north</span> הוא 15 (הממוצע של 10 ו-20), ו-<span dir="ltr">south</span> הוא 6. קודם נוצרת קבוצה לכל חצי כדור, אחר כך נלקחת בה העמודה <span dir="ltr">Extent</span> ומחושב הממוצע, ובסוף נשארת שורה אחת לכל קבוצה.</p>
+        </div>
+      </div>
+    </aside>
+
 <pre><code>sea_ice.groupby('hemisphere')['Extent'].mean()</code></pre>
     <p>
       <span class="term" data-term="groupby"><span dir="ltr">groupby</span></span> עובד בשלושה צעדים. הנה הם על ארבע שורות אמיתיות מהקובץ:
@@ -211,8 +221,46 @@ south       1      4.896593
     <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 98–100</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>9. תרגול מודרך: שני מפתחות ו-unstack</h2>
+    <div class="hints">
+      <p class="hints-q">בטבלה שש שורות, בסדר <span dir="ltr">hemisphere, month, Extent</span>: <span dir="ltr">north, 1, 14.0</span> · <span dir="ltr">north, 1, 16.0</span> · <span dir="ltr">north, 2, 12.0</span> · <span dir="ltr">south, 1, 4.0</span> · <span dir="ltr">south, 2, 6.0</span> · <span dir="ltr">south, 2, 10.0</span>. מה מחזיר <span dir="ltr">groupby(['hemisphere', 'month'])['Extent'].mean()</span>, ואיך נראית הטבלה אחרי <span dir="ltr">.unstack(level=0)</span>?</p>
+      <div class="hint">כל צירוף שונה של <span dir="ltr">hemisphere</span> ו-<span dir="ltr">month</span> הוא קבוצה אחת. כמה צירופים שונים יש בטבלה?</div>
+      <div class="hint">בכל קבוצה מחשבים את הממוצע של <span dir="ltr">Extent</span>, קבוצה אחרי קבוצה. שני מפתחות יוצרים אינדקס בשתי רמות.</div>
+      <div class="hint"><span dir="ltr">unstack(level=0)</span> מעביר את הרמה החיצונית, <span dir="ltr">hemisphere</span>, לתוך העמודות. מה נשאר בשורות?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>ארבע קבוצות</strong>, ולכן ארבע שורות באינדקס של <span dir="ltr">(hemisphere, month)</span>.</div>
+          <div class="reveal-step"><strong>הממוצעים:</strong> <span dir="ltr">(north, 1)</span> הוא 15.0, <span dir="ltr">(north, 2)</span> הוא 12.0, <span dir="ltr">(south, 1)</span> הוא 4.0, ו-<span dir="ltr">(south, 2)</span> הוא 8.0 (הממוצע של 6 ו-10).</div>
+          <div class="reveal-step"><strong>אחרי <span dir="ltr">unstack(level=0)</span>:</strong> שתי שורות (החודשים 1 ו-2) ושתי עמודות (<span dir="ltr">north</span> ו-<span dir="ltr">south</span>): חודש 1 הוא 15.0 ו-4.0, וחודש 2 הוא 12.0 ו-8.0. אותם ארבעה מספרים, בצורה רחבה.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 84–87, 94–99. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>9. בדקו את עצמכם</h2>
+    <h2>10. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה עושה <span dir="ltr">index_col='Date'</span></td><td class="hide">הופך את עמודת התאריך לתוויות של השורות</td></tr>
+        <tr><td>מה עושה <span dir="ltr">pd.to_datetime(sea_ice.index)</span></td><td class="hide">הופך את הטקסט ל-<span dir="ltr">DatetimeIndex</span>, תאריכים אמיתיים</td></tr>
+        <tr><td>שלושת הצעדים של <span dir="ltr">groupby</span></td><td class="hide"><span dir="ltr">split</span>, <span dir="ltr">apply</span>, <span dir="ltr">combine</span></td></tr>
+        <tr><td>למה בוחרים עמודה לפני <span dir="ltr">.mean()</span></td><td class="hide">עמודת <span dir="ltr">Dataset</span> היא טקסט, ולטקסט אין ממוצע (<span dir="ltr">TypeError</span>)</td></tr>
+        <tr><td>מה נותנת לולאה על <span dir="ltr">groupby</span></td><td class="hide">זוגות <span dir="ltr">(name, group)</span>, וה-<span dir="ltr">group</span> הוא <span dir="ltr">DataFrame</span></td></tr>
+        <tr><td>מה אומר <span dir="ltr">'ME'</span> ומה <span dir="ltr">'YE'</span> ב-<span dir="ltr">resample</span></td><td class="hide">סוף חודש, סוף שנה</td></tr>
+        <tr><td>מה נותן <span dir="ltr">groupby</span> עם שני מפתחות</td><td class="hide"><span dir="ltr">MultiIndex</span> בשתי רמות</td></tr>
+        <tr><td>מה עושה <span dir="ltr">unstack(level=0)</span></td><td class="hide">מעביר את הרמה החיצונית לעמודות: מטבלה ארוכה לרחבה</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 80–82, 84–99</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">בטבלה שלוש שורות: <span dir="ltr">city=A, temp=2</span>; <span dir="ltr">city=A, temp=4</span>; <span dir="ltr">city=B, temp=10</span>. מה נותן <span dir="ltr">df.groupby('city')['temp'].mean()</span>?</p>

@@ -47,6 +47,16 @@
 
   <section class="lesson-block">
     <h2>3. משאלה לנתונים</h2>
+    <aside class="think">
+      <p class="think-q">לפני שקוראים: לשאלה "האם סטודנטים שמגישים מוקדם מקבלים ציונים טובים יותר?" ידועים זמן ההגשה של כל סטודנט והציון שלו. האם זה מספיק כדי לדעת מי הגיש מוקדם, ואם לא, מה חסר?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לא מספיק. חסר <strong>המועד האחרון</strong>. "מוקדם" הוא נתון מעובד שמחשבים מהפרש בין שני נתונים גולמיים, כלומר <span dir="ltr">Early = deadline - submission time</span>. אותה שעת הגשה יכולה להיות מוקדמת למטלה אחת ומאוחרת למטלה אחרת.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>כשהשאלה ידועה, שואלים אילו נתונים עונים עליה. לשאלת ההגשות צריך שלושה:</p>
     <ul>
       <li>זמן ההגשה (<span dir="ltr">Submission time</span>)</li>
@@ -130,8 +140,46 @@
     <p class="source-tag">מקור: <span dir="ltr">lecture-01.pdf</span>, עמ׳ 32–33 (לפי <span dir="ltr">Narayanan &amp; Shmatikov, IEEE Symposium on Security and Privacy, 2008</span>, כפי שמצוין בשקף)</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: לתאר או לחזות</h2>
+    <div class="hints">
+      <p class="hints-q">מאגר של מנויי חדר כושר מאפשר שלוש שאלות: (א) בני כמה המנויים? (ב) כמה כניסות יהיו למנוי חדש בחודש הבא? (ג) באילו ימים מגיעים הכי הרבה מנויים? לכל שאלה: האם זה תיאור או חיזוי, ולפי איזו שאלה מהשקפים?</p>
+      <div class="hint">תיאור מסכם את מה שכבר קיים בנתונים. חיזוי מעריך ערך שעוד לא ידוע. עבור כל שאלה בדקו: האם התשובה כבר נמצאת במאגר, ורק צריך לספור אותה?</div>
+      <div class="hint">שאלה (א) דומה לשאלה "בני כמה השחקנים?" שבשקף. מה עושים שם, ומה זה אומר על סוג השאלה?</div>
+      <div class="hint">בשאלה (ב) מדובר בחודש שעוד לא קרה. איזו שאלה בשקפים עוסקת בערך שעוד לא קיים, ומה עושים כדי לענות עליה?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א) תיאור.</strong> סופרים את המנויים לפי גיל, בדיוק כמו "בני כמה השחקנים?".</div>
+          <div class="reveal-step"><strong>(ב) חיזוי.</strong> הערך עוד לא קיים. לומדים ממנויים קודמים ומעריכים את הבא, כמו "כמה ירוויח סרט חדש?".</div>
+          <div class="reveal-step"><strong>(ג) תיאור.</strong> סופרים כניסות לפי יום ומקבצים. הכול כבר קיים בנתונים, כמו קיבוץ מקומות הצילום לפי ז׳אנר.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01.pdf</span>, עמ׳ 20–25. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>איך מחשבים "מוקדם" בדוגמת ההגשות</td><td class="hide"><span dir="ltr">Early = deadline - submission time</span></td></tr>
+        <tr><td>סדר ששת השלבים</td><td class="hide">Plan, Capture, Manage, Analyze, Archive, Destroy</td></tr>
+        <tr><td>דוגמה לנתון גולמי ולנתון מעובד</td><td class="hide">גולמי: מספר צפיות. מעובד: מעורבות</td></tr>
+        <tr><td>הכלי שרושם כל הגשה בדוגמת ההגשות</td><td class="hide"><span dir="ltr">Moodle</span> (עוקב)</td></tr>
+        <tr><td>"כמה ירוויח סרט חדש?" היא שאלה של</td><td class="hide">חיזוי</td></tr>
+        <tr><td>"בני כמה השחקנים?" היא שאלה של</td><td class="hide">תיאור</td></tr>
+        <tr><td>מה הספיק כדי לזהות 99% מהאנשים בפרס נטפליקס</td><td class="hide">כ-8 דירוגים עם תאריכים משוערים</td></tr>
+        <tr><td>למה הסרת השמות לא הפכה את הנתונים לאנונימיים</td><td class="hide">שילוב עם מקור אחר (<span dir="ltr">IMDb</span>) חשף מי עומד מאחורי כל מזהה</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01.pdf</span>, עמ׳ 9–33</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">חנות מקוונת רוצה לדעת אם לקוחות שקונים בלילה מחזירים יותר מוצרים. איזה צעד שייך לשלב <span dir="ltr">Manage</span>?</p>

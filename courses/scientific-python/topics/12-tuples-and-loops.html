@@ -114,6 +114,16 @@ for i,char in enumerate("171337984230423"):
 
   <section class="lesson-block">
     <h2>6. range: לספור בלי רשימה</h2>
+    <aside class="think">
+      <p class="think-q">הפרק אומר ש-<span dir="ltr">range</span> עובד בדיוק כמו חיתוך: ההתחלה נכללת והסוף לא. לפי זה, מה ידפיס <span dir="ltr">for i in range(2, 5): print(i)</span>? האם 5 יופיע?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>יודפסו <span dir="ltr">2</span>, <span dir="ltr">3</span> ו-<span dir="ltr">4</span>. ההתחלה נכללת והסוף לא, ולכן <span dir="ltr">5</span> לא מופיע.</p>
+        </div>
+      </div>
+    </aside>
+
     <table>
       <thead><tr><th>הקוד</th><th>מה מודפס</th><th>הכלל</th></tr></thead>
       <tbody>
@@ -172,8 +182,56 @@ squaresComp = [num**2 for num in numbers]
     <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 64–68</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>9. תרגול מודרך: לולאה שנשברת</h2>
+    <div class="hints">
+      <p class="hints-q">הקוד עובר על האינדקסים של רשימה, מכפיל איברים, ויש בו <span dir="ltr">break</span> ו-<span dir="ltr">else</span>.</p>
+<pre><code>nums = [3, 8, 1, 9, 4]
+for i in range(len(nums)):
+    if nums[i] &gt; 8:
+        break
+    nums[i] = nums[i] * 2
+else:
+    print("done")
+print(nums)</code></pre>
+      <p class="hints-q">מה מודפס בסך הכול?</p>
+      <div class="hint">בכל סיבוב <span dir="ltr">i</span> הוא אינדקס ו-<span dir="ltr">nums[i]</span> הוא האיבר באותו מקום. עברו סיבוב אחרי סיבוב וכתבו מה קורה לכל איבר.</div>
+      <div class="hint">התנאי הוא <span dir="ltr">nums[i] &gt; 8</span> ממש. האם 8 עונה עליו? ובאיזה אינדקס נמצא האיבר הראשון שכן עונה עליו?</div>
+      <div class="hint">ה-<span dir="ltr">else</span> של לולאה רץ רק כשהלולאה נגמרת בלי <span dir="ltr">break</span>. האם הלולאה כאן נגמרה בלי <span dir="ltr">break</span>?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>סיבובים 0 עד 2:</strong> <span dir="ltr">3</span> הופך ל-<span dir="ltr">6</span>. <span dir="ltr">8</span> לא גדול מ-8, ולכן גם הוא מוכפל ל-<span dir="ltr">16</span>. <span dir="ltr">1</span> הופך ל-<span dir="ltr">2</span>.</div>
+          <div class="reveal-step"><strong>סיבוב 3:</strong> <span dir="ltr">nums[3]</span> הוא <span dir="ltr">9</span>, גדול מ-8, ולכן <span dir="ltr">break</span>. האיברים <span dir="ltr">9</span> ו-<span dir="ltr">4</span> לא נגעו.</div>
+          <div class="reveal-step"><strong>ה-else:</strong> הלולאה נשברה, ולכן ה-<span dir="ltr">else</span> מדולג ו-<span dir="ltr">done</span> לא מודפס.</div>
+          <div class="reveal-step"><strong>הפלט:</strong> רק השורה האחרונה: <span dir="ltr">[6, 16, 2, 9, 4]</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 50, 60–63. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>9. בדקו את עצמכם</h2>
+    <h2>10. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">mixedTuple[0] = 18</span></td><td class="hide"><span dir="ltr">TypeError</span>: אי אפשר לשנות טאפל</td></tr>
+        <tr><td>מה אורז כמה ערכים לטאפל אחד</td><td class="hide">פסיקים; הסוגריים העגולים לא חובה</td></tr>
+        <tr><td><span dir="ltr">name, credits = courseDetails</span> כשיש בו ארבעה ערכים</td><td class="hide"><span dir="ltr">ValueError: too many values to unpack</span></td></tr>
+        <tr><td><span dir="ltr">a,b,c = [1,2,3]</span></td><td class="hide">עובד: אפשר לפרק גם רשימה וגם מחרוזת</td></tr>
+        <tr><td>מתי ה-<span dir="ltr">else</span> של לולאת <span dir="ltr">for</span> רץ</td><td class="hide">כשהלולאה נגמרת, ומדולג אם היא נגמרה ב-<span dir="ltr">break</span></td></tr>
+        <tr><td><span dir="ltr">range(0,10,2)</span></td><td class="hide"><span dir="ltr">0 2 4 6 8</span></td></tr>
+        <tr><td><span dir="ltr">enumerate()</span> מוסר בכל סיבוב</td><td class="hide">גם את האינדקס וגם את האיבר</td></tr>
+        <tr><td><span dir="ltr">for v in veggies: v = v.upper()</span></td><td class="hide">לא משנה את הרשימה; כדי לכתוב בחזרה עוברים על האינדקסים</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 42, 45–48, 50, 58, 61, 63</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מה הטיפוס של <span dir="ltr">q</span> אחרי <span dir="ltr">q = 10, 20</span>?</p>

@@ -94,6 +94,16 @@ set8.remove(7)       # KeyError: 7</code></pre>
 
   <section class="lesson-block">
     <h2>5. מילון: זוגות של מפתח וערך</h2>
+    <aside class="think">
+      <p class="think-q">כותבים מילון עם אותו מפתח פעמיים: <span dir="ltr">{1: "a", 2: "b", 1: "c"}</span>. כמה זוגות יהיו בו, ומה יהיה הערך של המפתח 1?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>שני זוגות. המפתחות ייחודיים, ולכן כשהמפתח <span dir="ltr">1</span> מופיע שוב, הערך החדש <span dir="ltr">"c"</span> מחליף את הישן. אין שגיאה.</p>
+        </div>
+      </div>
+    </aside>
+
 <pre><code>ascii_codes = {"a":97, "b":98, "c":99, "d":100, "A":65, "B":66, "C":67, "D":68}
 dict(e=101, f=102, E=69, F=71)   # {'e': 101, 'f': 102, 'E': 69, 'F': 71}</code></pre>
     <p>כל מפתח ממופה לערך. המפתחות ייחודיים; הערכים יכולים להיות כל דבר.</p>
@@ -184,8 +194,54 @@ for k,v in reverse_ascii.items():
     <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 100–104</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>9. תרגול מודרך: מה נשאר במילון</h2>
+    <div class="hints">
+      <p class="hints-q">הקוד בונה מילון עם מפתח שחוזר, מוסיף זוג, מוחק זוג, ואז קורא ממנו.</p>
+<pre><code>d = {"a": 1, "b": 2, "a": 3}
+d["c"] = 4
+d.pop("b")
+print(d.get("b"), d.get("a"), len(d))
+for k, v in d.items():
+    print(k, v)</code></pre>
+      <p class="hints-q">מה מודפס בסך הכול (שלוש שורות)?</p>
+      <div class="hint">כתבו את המילון אחרי השורה הראשונה: כמה מפתחות יש בו, ומה הערך של <span dir="ltr">"a"</span>?</div>
+      <div class="hint">השמה למפתח חדש מוסיפה זוג. <span dir="ltr">pop("b")</span> מוחקת זוג ומחזירה את הערך שלו. איך נראה המילון אחרי שתי השורות?</div>
+      <div class="hint"><span dir="ltr">get</span> של מפתח שנמחק מחזיר מה? ובאיזה סדר <span dir="ltr">items()</span> מוסר את הזוגות?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>השורה הראשונה:</strong> <span dir="ltr">"a"</span> מופיע פעמיים והערך <span dir="ltr">3</span> מחליף את <span dir="ltr">1</span>, ולכן <span dir="ltr">{"a": 3, "b": 2}</span>.</div>
+          <div class="reveal-step"><strong>ההשמה וה-pop:</strong> <span dir="ltr">{"a": 3, "b": 2, "c": 4}</span> ואז <span dir="ltr">{"a": 3, "c": 4}</span>.</div>
+          <div class="reveal-step"><strong>ה-print הראשון:</strong> <span dir="ltr">get("b")</span> מחזיר <span dir="ltr">None</span> (המפתח נמחק), <span dir="ltr">get("a")</span> מחזיר <span dir="ltr">3</span>, ו-<span dir="ltr">len(d)</span> הוא <span dir="ltr">2</span>: <span dir="ltr">None 3 2</span>.</div>
+          <div class="reveal-step"><strong>הלולאה:</strong> <span dir="ltr">items()</span> מוסר זוגות בסדר שבו נוספו: <span dir="ltr">a 3</span> ואז <span dir="ltr">c 4</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 89–90, 93, 96–97, 102–104. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>9. בדקו את עצמכם</h2>
+    <h2>10. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">set((1,2,2,3,3,3,"asd"))</span></td><td class="hide"><span dir="ltr">{1, 2, 3, 'asd'}</span></td></tr>
+        <tr><td><span dir="ltr">{}</span> ריק</td><td class="hide">מילון; קבוצה ריקה מודפסת כ-<span dir="ltr">set()</span></td></tr>
+        <tr><td><span dir="ltr">add</span> מול <span dir="ltr">update</span></td><td class="hide">איבר אחד מול כל האיברים של האוסף</td></tr>
+        <tr><td><span dir="ltr">union()</span></td><td class="hide">קבוצה חדשה, והמקורית לא משתנה</td></tr>
+        <tr><td><span dir="ltr">discard(7)</span> מול <span dir="ltr">remove(7)</span> כש-7 לא בקבוצה</td><td class="hide">לא קורה כלום מול <span dir="ltr">KeyError</span></td></tr>
+        <tr><td><span dir="ltr">ascii_codes["G"]</span> מול <span dir="ltr">ascii_codes.get("G")</span> כש-"G" חסר</td><td class="hide"><span dir="ltr">KeyError</span> מול <span dir="ltr">None</span></td></tr>
+        <tr><td>מה יכול להיות מפתח במילון</td><td class="hide">ערך <span dir="ltr">hashable</span>: מספרים, מחרוזות וטאפלים. רשימה לא</td></tr>
+        <tr><td><span dir="ltr">for k in d</span> נותנת</td><td class="hide">את המפתחות</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 71–72, 75–78, 84, 87–88, 92–93, 100</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מה מחזיר <span dir="ltr">len(set("banana"))</span>?</p>

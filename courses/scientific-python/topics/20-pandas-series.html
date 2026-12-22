@@ -100,6 +100,16 @@ indexed_series[1:4]</code></pre>
 
   <section class="lesson-block">
     <h2>5. מספר אחד בסוגריים הוא תווית</h2>
+    <aside class="think">
+      <p class="think-q">ל-<span dir="ltr">s = pd.Series([5, 6, 7, 8, 9], index=list("pqrst"))</span>. מה יקרה ב-<span dir="ltr">s[2]</span>? ומה מחזיר <span dir="ltr">s.iloc[2]</span>?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p><span dir="ltr">s[2]</span> נכשל עם <span dir="ltr">KeyError: 2</span>: מפתח <strong>אחד</strong> בסוגריים הוא תמיד תווית, ואין תווית 2 (התוויות הן <span dir="ltr">p</span> עד <span dir="ltr">t</span>). <span dir="ltr">s.iloc[2]</span> עובד, כי <span dir="ltr">iloc</span> בוחר לפי מיקום, ובמיקום 2 יושב <span dir="ltr">7</span>.</p>
+        </div>
+      </div>
+    </aside>
+
 <pre><code>indexed_series[1]
 # KeyError: 1</code></pre>
     <p>
@@ -229,8 +239,48 @@ ascii_series.loc['a':'f']      # now 6 rows: a b c d e f</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 34–39</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>10. תרגול מודרך: תוויות מספריות שונות מהמיקומים</h2>
+    <div class="hints">
+      <p class="hints-q"><span dir="ltr">s = pd.Series([1.5, 2.5, 3.5, 4.5, 5.5], index=[10, 20, 30, 40, 50])</span>. מה מחזירה כל שורה? <br><span dir="ltr">s[20]</span> · <span dir="ltr">s.loc[20:40]</span> · <span dir="ltr">s.iloc[1:3]</span> · <span dir="ltr">s[1:3]</span> · <span dir="ltr">s.loc[1]</span></p>
+      <div class="hint">התוויות הן 10 עד 50, והמיקומים הם 0 עד 4. מפתח אחד בסוגריים הוא תווית, וחיתוך בסוגריים הולך לפי מיקום.</div>
+      <div class="hint"><span dir="ltr">loc</span> בוחר לפי תווית וכולל את סוף החיתוך. <span dir="ltr">iloc</span> בוחר לפי מיקום ולא כולל אותו.</div>
+      <div class="hint">לכל שורה כתבו קודם: האם היא עובדת לפי תווית או לפי מיקום, ורק אחר כך את הערכים. בדקו גם אם התווית שמבקשים קיימת.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong><span dir="ltr">s[20]</span> → <span dir="ltr">2.5</span>.</strong> מפתח אחד: התווית 20.</div>
+          <div class="reveal-step"><strong><span dir="ltr">s.loc[20:40]</span> → <span dir="ltr">2.5, 3.5, 4.5</span></strong> (התוויות 20, 30, 40). תווית הסוף נכללת.</div>
+          <div class="reveal-step"><strong><span dir="ltr">s.iloc[1:3]</span> → <span dir="ltr">2.5, 3.5</span></strong> (המיקומים 1 ו-2, כלומר התוויות 20 ו-30). המיקום 3 לא נכלל.</div>
+          <div class="reveal-step"><strong><span dir="ltr">s[1:3]</span></strong> נותן בדיוק את אותה תוצאה כמו <span dir="ltr">iloc[1:3]</span>: חיתוך בסוגריים הולך לפי מיקום, גם כשהתוויות הן מספרים.</div>
+          <div class="reveal-step"><strong><span dir="ltr">s.loc[1]</span></strong> נכשל עם <span dir="ltr">KeyError: 1</span>: אין תווית 1.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 16–29. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>10. בדקו את עצמכם</h2>
+    <h2>11. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה יש ב-<span dir="ltr">Series</span></td><td class="hide">ערכים, ולכל ערך תווית באינדקס</td></tr>
+        <tr><td>מה מחזיק <span dir="ltr">.values</span> ומה <span dir="ltr">.index</span></td><td class="hide"><span dir="ltr">.values</span> את הנתונים כמערך, <span dir="ltr">.index</span> את התוויות</td></tr>
+        <tr><td>חיתוך לפי תוויות, <span dir="ltr">['c':'h']</span></td><td class="hide">כולל את תווית הסוף</td></tr>
+        <tr><td>חיתוך לפי מספרים, <span dir="ltr">[2:7]</span></td><td class="hide">סופר מיקומים ולא כולל את הסוף</td></tr>
+        <tr><td>מה אומר מפתח אחד בסוגריים מאז <span dir="ltr">pandas 3.0</span></td><td class="hide">תווית, תמיד</td></tr>
+        <tr><td>במה <span dir="ltr">loc</span> שונה מ-<span dir="ltr">iloc</span></td><td class="hide"><span dir="ltr">loc</span> לפי תווית, <span dir="ltr">iloc</span> לפי מיקום</td></tr>
+        <tr><td>מה עושה <span dir="ltr">loc</span> עם תווית חדשה</td><td class="hide">מוסיף שורה בסוף</td></tr>
+        <tr><td>מה עושה <span dir="ltr">pd.concat</span> על שתי <span dir="ltr">Series</span></td><td class="hide">מדביק את השנייה מתחת לראשונה</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 4–9, 12, 16, 25, 36–39</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>12. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">ל-<span dir="ltr">s = pd.Series([10, 20, 30, 40], index=['w', 'x', 'y', 'z'])</span>. מה מחזיר <span dir="ltr">s['x':'z']</span>?</p>

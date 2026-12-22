@@ -27,6 +27,16 @@
 
   <section class="lesson-block">
     <h2>2. הצורה של try</h2>
+    <aside class="think">
+      <p class="think-q">לפני שרואים את הטבלה: אם הקוד בתוך <span dir="ltr">try</span> רץ עד הסוף בלי שום שגיאה, אילו מבין <span dir="ltr">except</span>, <span dir="ltr">else</span> ו-<span dir="ltr">finally</span> ירוצו?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p><span dir="ltr">else</span> ו-<span dir="ltr">finally</span> ירוצו, ו-<span dir="ltr">except</span> לא. <span dir="ltr">except</span> רץ רק אם <span dir="ltr">try</span> נכשל, <span dir="ltr">else</span> רץ רק אם שום דבר לא נכשל, ו-<span dir="ltr">finally</span> רץ תמיד.</p>
+        </div>
+      </div>
+    </aside>
+
 <pre><code>try:
     risky_code
 except IndexError:
@@ -121,8 +131,59 @@ Exception
     <p class="source-tag">מקור: <span dir="ltr">notebook-functions.ipynb</span> (התאים של <span dir="ltr">castNumber</span> ו-<span dir="ltr">polynomial</span>)</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>6. תרגול מודרך: try על מחרוזת חדשה</h2>
+    <div class="hints">
+      <p class="hints-q">מה מדפיסות שתי הריצות של הקוד הבא: קודם כמו שהוא, ואחר כך אחרי שמחליפים את השורה <span dir="ltr">print(x[10])</span> ב-<span dir="ltr">print(x[3])</span>?</p>
+      <pre><code>x = "Python"
+try:
+    print(x[10])
+except IndexError:
+    print("no such box")
+else:
+    print(x)
+finally:
+    print(len(x))</code></pre>
+      <div class="hint">מהו אורך המחרוזת <span dir="ltr">"Python"</span>? ואילו קופסאות קיימות בה?</div>
+      <div class="hint">בריצה הראשונה: האם <span dir="ltr">x[10]</span> קיים? אם נזרקת שגיאה, מה קורה לשאר ה-<span dir="ltr">try</span>, ואיזה בלוק רץ במקומו?</div>
+      <div class="hint">בריצה השנייה לא נזרקת שגיאה. אילו בלוקים רצים, ובאיזה סדר?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>ריצה ראשונה:</strong> אין קופסה 10 במחרוזת באורך 6. נזרקת <span dir="ltr">IndexError</span>, ה-<span dir="ltr">try</span> נעצר, ו-<span dir="ltr">except</span> מדפיס <span dir="ltr">no such box</span>. ה-<span dir="ltr">else</span> מדולג, ו-<span dir="ltr">finally</span> מדפיס <span dir="ltr">6</span>.</div>
+          <div class="reveal-step"><strong>ריצה שנייה:</strong> <span dir="ltr">x[3]</span> הוא <span dir="ltr">h</span>, ומודפס. אין שגיאה, ולכן <span dir="ltr">except</span> מדולג, <span dir="ltr">else</span> מדפיס <span dir="ltr">Python</span>, ו-<span dir="ltr">finally</span> מדפיס <span dir="ltr">6</span>.</div>          <pre><code>no such box
+6
+
+h
+Python
+6</code></pre>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 13–21. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>6. בדקו את עצמכם</h2>
+    <h2>7. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מתי רץ <span dir="ltr">except</span></td><td class="hide">רק אם <span dir="ltr">try</span> נכשל</td></tr>
+        <tr><td>מתי רץ <span dir="ltr">else</span></td><td class="hide">רק אם שום דבר לא נכשל</td></tr>
+        <tr><td>מתי רץ <span dir="ltr">finally</span></td><td class="hide">תמיד</td></tr>
+        <tr><td>מה תופס <span dir="ltr">except</span> בלי סוג שגיאה</td><td class="hide">כל שגיאה אחרת</td></tr>
+        <tr><td>מה מודפס עבור <span dir="ltr">x = "Exception"</span> כש-<span dir="ltr">try</span> מדפיס <span dir="ltr">x[100]</span></td><td class="hide"><span dir="ltr">&lt;class 'IndexError'&gt;</span> ואחריו <span dir="ltr">9</span></td></tr>
+        <tr><td>מה מודפס כש-<span dir="ltr">try</span> מדפיס <span dir="ltr">x[2]</span></td><td class="hide"><span dir="ltr">c</span>, <span dir="ltr">Exception</span>, <span dir="ltr">9</span></td></tr>
+        <tr><td>מה מחזירה <span dir="ltr">castNumber("4.4")</span></td><td class="hide"><span dir="ltr">4.4</span></td></tr>
+        <tr><td>מה מחזירות <span dir="ltr">castNumber("5e5")</span> ו-<span dir="ltr">castNumber("seven")</span></td><td class="hide"><span dir="ltr">500000</span> ו-<span dir="ltr">None</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 12–21; <span dir="ltr">notebook-functions.ipynb</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מה מדפיס הקוד?</p>

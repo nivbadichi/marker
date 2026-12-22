@@ -69,6 +69,16 @@ print(df.columns)   # Index(['ascii', 'unicode'])</code></pre>
 
   <section class="lesson-block">
     <h2>4. מסכה בוליאנית: לבחור שורות לפי תנאי</h2>
+    <aside class="think">
+      <p class="think-q">בטבלה <span dir="ltr">df</span> של הפרק, עמודת <span dir="ltr">unicode</span> היא 41 עד 49 באותיות הגדולות <span dir="ltr">A</span> עד <span dir="ltr">I</span>, ו-61 עד 69 באותיות הקטנות <span dir="ltr">a</span> עד <span dir="ltr">i</span>. אילו שורות יחזיר <span dir="ltr">df[df.unicode &gt;= 65]</span>?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>חמש שורות: <span dir="ltr">e, f, g, h, i</span>. התנאי הופך כל שורה ל-<span dir="ltr">True</span> או ל-<span dir="ltr">False</span>, והסוגריים משאירים רק את ה-<span dir="ltr">True</span>. האותיות הגדולות מסתיימות ב-49, ובאותיות הקטנות הערך 65 הוא של <span dir="ltr">e</span> (<span dir="ltr">a</span> היא 61), ומשם עד <span dir="ltr">i</span> (69).</p>
+        </div>
+      </div>
+    </aside>
+
 <pre><code>df.ascii &gt; 70
 # A False, B False, ... F False, G True, H True, I True, a True, ... i True
 type(df.ascii &gt; 70)     # pandas.Series
@@ -185,8 +195,46 @@ df.loc['a':'c', 'ascii']</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 68–78</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>9. תרגול מודרך: ציונים בטבלה קטנה</h2>
+    <div class="hints">
+      <p class="hints-q"><span dir="ltr">scores = pd.DataFrame({"math": [80, 55, 90, 70], "art": [60, 85, 75, 50]}, index=["dan", "eli", "gal", "hila"])</span>. מה מחזירה כל שורה? <br>א. <span dir="ltr">scores[scores.math &gt; 65]</span> <br>ב. <span dir="ltr">scores.loc["eli":"gal", "art"]</span> <br>ג. <span dir="ltr">scores.iloc[1:3, 0]</span></p>
+      <div class="hint">בכל שורה החליטו קודם: בחירה לפי תנאי, לפי תווית (<span dir="ltr">loc</span>) או לפי מיקום (<span dir="ltr">iloc</span>)?</div>
+      <div class="hint">ב-א בנו קודם את המסכה: ערך <span dir="ltr">True</span> או <span dir="ltr">False</span> לכל אחת מארבע השורות, לפי עמודת <span dir="ltr">math</span> בלבד.</div>
+      <div class="hint">ב-ב וב-ג המפתח הראשון בוחר שורות והשני בוחר עמודה. סוף החיתוך ב-<span dir="ltr">loc</span> כלול, וב-<span dir="ltr">iloc</span> לא. ב-ג המספר 0 הוא מיקום של עמודה.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>א.</strong> המסכה היא <span dir="ltr">True, False, True, True</span> (עבור 80, 55, 90, 70). נשארות השורות <span dir="ltr">dan, gal, hila</span>, עם שתי העמודות: <span dir="ltr">math</span> 80, 90, 70 ו-<span dir="ltr">art</span> 60, 75, 50.</div>
+          <div class="reveal-step"><strong>ב.</strong> התוויות <span dir="ltr">eli</span> עד <span dir="ltr">gal</span>, וגם <span dir="ltr">gal</span> כלולה, בעמודה <span dir="ltr">art</span>: <span dir="ltr">eli 85, gal 75</span>.</div>
+          <div class="reveal-step"><strong>ג.</strong> המיקומים 1 ו-2 הם <span dir="ltr">eli</span> ו-<span dir="ltr">gal</span> (המיקום 3 לא נכלל), והעמודה במיקום 0 היא <span dir="ltr">math</span>: <span dir="ltr">eli 55, gal 90</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 49–53, 68–78. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>9. בדקו את עצמכם</h2>
+    <h2>10. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה מחזיר <span dir="ltr">df['ascii']</span></td><td class="hide">עמודה, כ-<span dir="ltr">Series</span> עם אותו אינדקס</td></tr>
+        <tr><td>מה קורה ב-<span dir="ltr">df['A']</span> כש-<span dir="ltr">A</span> היא תווית של שורה</td><td class="hide"><span dir="ltr">KeyError</span>: שם אחד בסוגריים הוא תמיד עמודה</td></tr>
+        <tr><td>מה בוחר חיתוך בתוך סוגריים, <span dir="ltr">df['A':'a']</span></td><td class="hide">שורות, לפי תווית וכולל את הסוף</td></tr>
+        <tr><td>מה נקראת <span dir="ltr">df.ascii > 70</span> ומה האינדקס שלה</td><td class="hide">מסכה בוליאנית, <span dir="ltr">Series</span> עם אותו אינדקס כמו <span dir="ltr">df</span></td></tr>
+        <tr><td>מה עושה <span dir="ltr">df.T</span></td><td class="hide">הופך שורות לעמודות ועמודות לשורות</td></tr>
+        <tr><td>כמה שורות מחזיר <span dir="ltr">df.head(2)</span></td><td class="hide">שתיים, הראשונות</td></tr>
+        <tr><td>איך משנים תא ב-<span dir="ltr">df</span> באמת</td><td class="hide"><span dir="ltr">df.loc[row, column] = value</span>, בצעד אחד</td></tr>
+        <tr><td>מה אומר <span dir="ltr">axis=1</span> ב-<span dir="ltr">drop</span></td><td class="hide">להוריד עמודה בשם הזה</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 44–67, 68–78</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">איזו מהשורות מחזירה את השורות B, C ו-D של <span dir="ltr">df</span>?</p>

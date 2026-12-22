@@ -79,6 +79,16 @@ nestedList = [l1,l2,l3]     # [[], [], [1, 2, 3]]
 
   <section class="lesson-block">
     <h2>4. שני שמות, רשימה אחת</h2>
+    <aside class="think">
+      <p class="think-q">בקוד <span dir="ltr">a = [1, 2, 3]</span>, אחר כך <span dir="ltr">b = a</span>, ואחר כך <span dir="ltr">b[0] = 9</span>. מה יהיה <span dir="ltr">a</span>, ולמה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p><span dir="ltr">[9, 2, 3]</span>. השורה <span dir="ltr">b = a</span> לא יצרה רשימה חדשה: היא נתנה לאותה רשימה שם שני. שינוי דרך <span dir="ltr">b</span> נראה גם דרך <span dir="ltr">a</span>.</p>
+        </div>
+      </div>
+    </aside>
+
 <pre><code>mutable = ["one", 2, 3.0]
 mutable[0] = "ONE"        # ['ONE', 2, 3.0]
 mutable2 = mutable        # no new list
@@ -207,8 +217,53 @@ codes.sort(True, len)     # TypeError</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 36–40</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>9. תרגול מודרך: לעקוב אחרי הרשימה</h2>
+    <div class="hints">
+      <p class="hints-q">הרשימה <span dir="ltr">nums</span> עוברת חמש פעולות.</p>
+<pre><code>nums = [4, 8, 15]
+nums.append([16, 23])
+nums.extend("42")
+nums.insert(1, 0)
+x = nums.pop(2)</code></pre>
+      <p class="hints-q">מה האורך של <span dir="ltr">nums</span> בסוף, ומה הערך של <span dir="ltr">x</span>?</p>
+      <div class="hint">ל-<span dir="ltr">append</span> ול-<span dir="ltr">extend</span> יש מספרי איברים שונים. כמה איברים נוספו בכל אחת (המחרוזת <span dir="ltr">"42"</span> היא אוסף של תווים)?</div>
+      <div class="hint"><span dir="ltr">insert(1, 0)</span> מוסיפה את 0 באינדקס 1, וכל מה שאחריו זז. כתבו את הרשימה המלאה אחרי השורה הזו.</div>
+      <div class="hint"><span dir="ltr">pop(2)</span> מוציאה את האיבר שיושב במקום 2, לא את הערך 2. מי יושב שם ברשימה שכתבתם?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>append:</strong> הרשימה <span dir="ltr">[16, 23]</span> נכנסת כאיבר אחד: <span dir="ltr">[4, 8, 15, [16, 23]]</span>, ארבעה איברים.</div>
+          <div class="reveal-step"><strong>extend:</strong> המחרוזת <span dir="ltr">"42"</span> מוסיפה את <span dir="ltr">'4'</span> ו-<span dir="ltr">'2'</span> כשני איברים: <span dir="ltr">[4, 8, 15, [16, 23], '4', '2']</span>, שישה איברים.</div>
+          <div class="reveal-step"><strong>insert:</strong> <span dir="ltr">[4, 0, 8, 15, [16, 23], '4', '2']</span>, שבעה איברים.</div>
+          <div class="reveal-step"><strong>pop(2):</strong> באינדקס 2 יושב 8, והוא מוצא ומוחזר: <span dir="ltr">x = 8</span>. נשארת <span dir="ltr">[4, 0, 15, [16, 23], '4', '2']</span>, ולכן האורך הוא <span dir="ltr">6</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 23–26, 31–32. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>9. בדקו את עצמכם</h2>
+    <h2>10. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">mixedList[3:4]</span></td><td class="hide"><span dir="ltr">[34]</span>: חיתוך תמיד מחזיר רשימה</td></tr>
+        <tr><td><span dir="ltr">mixedList[-1][0]</span></td><td class="hide"><span dir="ltr">'Alice'</span></td></tr>
+        <tr><td><span dir="ltr">mutable2 = mutable</span></td><td class="hide">אותה רשימה, שם נוסף</td></tr>
+        <tr><td><span dir="ltr">list2 = list(list1)</span></td><td class="hide">רשימה חדשה ונפרדת</td></tr>
+        <tr><td><span dir="ltr">["Bob","Alice"] in mixedList</span></td><td class="hide"><span dir="ltr">False</span>: לרשימה יש סדר</td></tr>
+        <tr><td><span dir="ltr">append</span> מול <span dir="ltr">extend</span></td><td class="hide">איבר אחד מול כל האיברים של מה שקיבל</td></tr>
+        <tr><td><span dir="ltr">pop(3)</span> מול <span dir="ltr">remove(3)</span></td><td class="hide">מוציא את מה שיושב במקום 3 מול מוציא את הערך 3</td></tr>
+        <tr><td>מה מחזירה <span dir="ltr">sort()</span></td><td class="hide"><span dir="ltr">None</span>, והיא משנה את הרשימה עצמה</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 7, 11, 17–20, 25–26, 32–36</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מה מדפיס הקוד?</p>

@@ -27,6 +27,16 @@
 
   <section class="lesson-block">
     <h2>2. טיפוס אחד לכולם</h2>
+    <aside class="think">
+      <p class="think-q">לפני שרואים את הדוגמאות: מה יוצא מ-<span dir="ltr">np.array([4, True, 0.5])</span>? האם יש שגיאה, ואם לא, מה ה-<span dir="ltr">dtype</span> ומה הערכים?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>אין שגיאה. הטיפוס האחד שמחזיק את שלושת הערכים הוא <span dir="ltr">float</span>, ולכן המערך הוא <span dir="ltr">[4. 1. 0.5]</span>: ה-4 הופך ל-<span dir="ltr">4.</span> כי יש לידו שבר, ו-<span dir="ltr">True</span> הופך ל-1, כמו ב-<span dir="ltr">np.array([1, 2, True])</span> שבשקף.</p>
+        </div>
+      </div>
+    </aside>
+
 <pre><code>np.array([1, 2.2, 3.3])    # array([1. , 2.2, 3.3])
 np.array([1, 2, "a"])      # array(['1', '2', 'a'], dtype='&lt;U21')
 np.array([1, 2, True])     # array([1, 2, 1])
@@ -147,8 +157,47 @@ matrix          # row 2 is now [ 7  8 17]</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>, עמ׳ 54–55; <span dir="ltr">notebook-numpy.ipynb</span></p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: reshape, מקום באיבר ומבט</h2>
+    <div class="hints">
+      <p class="hints-q"><span dir="ltr">d = np.arange(20)</span> ואחריו <span dir="ltr">e = d.reshape(4, -1)</span>. מה ה-<span dir="ltr">shape</span> של <span dir="ltr">e</span>? מה יקרה ב-<span dir="ltr">d.reshape(3, -1)</span>? ואם מריצים <span dir="ltr">e[2, 1] = -1</span>, איזה איבר של <span dir="ltr">d</span> ישתנה?</p>
+      <div class="hint">מכפלת כל המספרים ב-<span dir="ltr">shape</span> חייבת להיות 20, וה-<span dir="ltr">-1</span> מקבל את מה שנשאר. בדקו אם 20 מתחלק במה שידוע.</div>
+      <div class="hint"><span dir="ltr">reshape</span> ממלא שורה אחר שורה. כמה איברים יש בכל שורה של <span dir="ltr">e</span>, וכמה איברים יושבים לפני תחילת שורה 2?</div>
+      <div class="hint"><span dir="ltr">e</span> לא העתק של <span dir="ltr">d</span>: הוא מבט על אותו בלוק זיכרון.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong><span dir="ltr">e.shape</span> → <span dir="ltr">(4, 5)</span>.</strong> <span dir="ltr">20 / 4 = 5</span>, ולכן ארבע שורות של חמישה איברים.</div>
+          <div class="reveal-step"><strong><span dir="ltr">d.reshape(3, -1)</span></strong> נכשל עם <span dir="ltr">ValueError</span>: 20 לא מתחלק ל-3 שורות שוות, כמו ש-12 לא התחלק ל-5.</div>
+          <div class="reveal-step"><strong><span dir="ltr">e[2, 1] = -1</span>:</strong> שורות 0 ו-1 מכילות עשרה איברים (<span dir="ltr">0</span> עד <span dir="ltr">9</span>), ולכן שורה 2 מתחילה באיבר <span dir="ltr">10</span>, ועמודה 1 בה היא האיבר <span dir="ltr">11</span>.</div>
+          <div class="reveal-step"><strong>התוצאה:</strong> <span dir="ltr">e</span> הוא מבט, ולכן השינוי נראה גם ב-<span dir="ltr">d</span>: <span dir="ltr">d[11]</span> הוא עכשיו <span dir="ltr">-1</span> במקום 11, וכל שאר האיברים לא השתנו.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>, עמ׳ 49–55. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>ה-<span dir="ltr">dtype</span> של <span dir="ltr">np.array([1, 2.2, 3.3])</span></td><td class="hide">עשרוני (float): ה-1 הופך ל-<span dir="ltr">1.</span></td></tr>
+        <tr><td>מה קורה ל-<span dir="ltr">1, 2</span> ב-<span dir="ltr">np.array([1, 2, "a"])</span></td><td class="hide">הופכים למחרוזות, בשקט (<span dir="ltr">dtype='&lt;U21'</span>)</td></tr>
+        <tr><td>מתי ה-<span dir="ltr">dtype</span> יוצא <span dir="ltr">object</span></td><td class="hide">כשאין טיפוס מספרי שמתאים, למשל עם <span dir="ltr">print</span></td></tr>
+        <tr><td>מה קורה לשורות באורכים שונים</td><td class="hide"><span dir="ltr">ValueError</span> (inhomogeneous), אלא אם כותבים <span dir="ltr">dtype=object</span></td></tr>
+        <tr><td>מה אומר הקוד <span dir="ltr">'i8'</span></td><td class="hide">מספר שלם של 8 בתים</td></tr>
+        <tr><td>ה-<span dir="ltr">shape</span> של <span dir="ltr">arr3</span></td><td class="hide"><span dir="ltr">(2, 2, 3)</span></td></tr>
+        <tr><td>איך מחשבים את מספר האיברים מתוך <span dir="ltr">shape</span></td><td class="hide">מכפלת כל המספרים ב-<span dir="ltr">shape</span></td></tr>
+        <tr><td>מה אומר <span dir="ltr">-1</span> ב-<span dir="ltr">reshape</span></td><td class="hide">NumPy מחשבת לבד את האורך של הממד הזה</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-06.pdf</span>, עמ׳ 45–48, 52–55</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מה יוצא מ-<span dir="ltr">np.array([7, 2.5, False])</span>?</p>

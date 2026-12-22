@@ -31,6 +31,16 @@
 
   <section class="lesson-block">
     <h2>2. סקאלה ליניארית: אותו צעד, אחוז שונה</h2>
+    <aside class="think">
+      <p class="think-q">על סקאלה ליניארית צעד מ-4 ל-5 הוא עלייה של 25%. ועל סקאלת לוג בבסיס 10, שבה כל צעד מכפיל את המספר ב-10: בכמה אחוזים עולה המספר בכל צעד?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>ב-<span dir="ltr">900%</span>. כפל ב-10 הוא מעבר מ-10 ל-100: נוספו 90, וזה פי 9 מהמספר שהתחלנו ממנו. ועל סקאלת לוג זה אותו אחוז בכל צעד, בניגוד לסקאלה ליניארית שבה האחוז קטן ככל שהמספר גדל.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       על סקאלה ליניארית כל צעד מוסיף אותה כמות: 1, 2, 3, 4, 5. כל צעד הוא <span dir="ltr">+1</span>.
       אבל באחוזים הצעדים לא שווים:
@@ -172,8 +182,47 @@ sns.jointplot(x='log Body', y='log Brain', kind='scatter', data=brain)</code></p
     <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 51–55; <span dir="ltr">notebook-diamonds.ipynb</span></p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: איפה זה על ציר הלוג</h2>
+    <div class="hints">
+      <p class="hints-q">על ציר לוג בבסיס 10, באילו מקומות יעמדו <span dir="ltr">1,000,000</span> ו-<span dir="ltr">0.001</span>, וכמה צעדים (וכמה כפלים ב-10) מפרידים ביניהם?</p>
+      <div class="hint">לוג עונה על השאלה: כמה פעמים מכפילים את הבסיס כדי להגיע למספר. כמה פעמים מכפילים 10 בעצמו כדי להגיע ל-1,000,000?</div>
+      <div class="hint">ערך קטן מ-1 עומד לפני 1: חלוקה ב-10 במקום כפל. כמה פעמים מחלקים את 1 ב-10 כדי להגיע ל-0.001?</div>
+      <div class="hint">המרחק בין שני מקומות על הציר הוא מספר הצעדים, וכל צעד הוא כפל ב-10. כמה צעדים יש בין שני המקומות שמצאתם?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>הערך הגדול:</strong> <span dir="ltr">1,000,000 = 10 × 10 × 10 × 10 × 10 × 10</span>, שישה כפלים, ולכן הוא במקום <span dir="ltr">6</span>.</div>
+          <div class="reveal-step"><strong>הערך הקטן:</strong> <span dir="ltr">0.001</span> הוא התוצאה של שלוש חלוקות של 1 ב-10 (<span dir="ltr">0.1</span>, <span dir="ltr">0.01</span>, <span dir="ltr">0.001</span>), ולכן הוא במקום <span dir="ltr">-3</span>.</div>
+          <div class="reveal-step"><strong>המרחק:</strong> בין <span dir="ltr">-3</span> ל-<span dir="ltr">6</span> יש <span dir="ltr">9</span> צעדים, ובכל צעד מכפילים ב-10. כלומר <span dir="ltr">1,000,000</span> גדול מ-<span dir="ltr">0.001</span> בתשעה כפלים רצופים ב-10.</div>
+          <div class="reveal-step"><strong>בדיקה:</strong> <span dir="ltr">np.log10(1000000)</span> הוא <span dir="ltr">6.0</span> ו-<span dir="ltr">np.log10(0.001)</span> הוא <span dir="ltr">-3.0</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 10, 12–13, 17. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>בסקאלה ליניארית, מרחק שווה הוא</td><td class="hide">הפרש שווה</td></tr>
+        <tr><td>בסקאלת לוג, מרחק שווה הוא</td><td class="hide">יחס שווה</td></tr>
+        <tr><td>כל צעד בלוג בבסיס 2</td><td class="hide">כפל ב-2, כלומר <span dir="ltr">+100%</span></td></tr>
+        <tr><td>כל צעד בלוג בבסיס 10</td><td class="hide">כפל ב-10, כלומר <span dir="ltr">+900%</span></td></tr>
+        <tr><td>לוג בבסיס 10 של 1000</td><td class="hide"><span dir="ltr">3</span></td></tr>
+        <tr><td>הלוג של 1</td><td class="hide"><span dir="ltr">0</span>: בלי להכפיל בכלל</td></tr>
+        <tr><td><span dir="ltr">np.log(0)</span></td><td class="hide"><span dir="ltr">-inf</span>, עם אזהרה</td></tr>
+        <tr><td>המתאם בין משקל הגוף למשקל המוח: לפני לוג על שני הצירים ואחריו</td><td class="hide"><span dir="ltr">-0.02</span> ואחרי הלוג <span dir="ltr">0.71</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 8–12, 17, 53–55</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מה מחזיר <span dir="ltr">np.log10(100000)</span>?</p>

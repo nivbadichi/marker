@@ -48,6 +48,16 @@ corr = numeric_data.corr()</code></pre>
 
   <section class="lesson-block">
     <h2>3. one-hot: עמודה לכל קטגוריה</h2>
+    <aside class="think">
+      <p class="think-q">בעמודה <span dir="ltr">Embarked</span> של ארבעה נוסעים יש, לפי הסדר, <span dir="ltr">S, C, S, Q</span>. כמה עמודות ייצור <span dir="ltr">pd.get_dummies</span>, ומה יהיה בשורה של הנוסע השלישי?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>שלוש עמודות, אחת לכל קטגוריה שמופיעה: <span dir="ltr">C</span>, <span dir="ltr">Q</span> ו-<span dir="ltr">S</span>. הנוסע השלישי עלה ב-<span dir="ltr">S</span>, ולכן בשורה שלו <span dir="ltr">True</span> בעמודה <span dir="ltr">S</span> ו-<span dir="ltr">False</span> בשתיים האחרות. כל שורה מקבלת <span dir="ltr">True</span> בקטגוריה שלה ו-<span dir="ltr">False</span> בכל השאר.</p>
+        </div>
+      </div>
+    </aside>
+
 <pre><code>pd.get_dummies(titanic['Sex'])
 #              female   male
 # PassengerId
@@ -143,8 +153,47 @@ titanic_oh = pd.concat([titanic_oh,
     <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 127</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: סיפון מתוך מספר תא</h2>
+    <div class="hints">
+      <p class="hints-q"><span dir="ltr">cabin = pd.Series(["B22", np.nan, "C7", "B5", np.nan, "E1"], index=[1, 2, 3, 4, 5, 6])</span>. מה מחזיר כל צעד? <br><span dir="ltr">cabin.dropna()</span> · <span dir="ltr">cabin.dropna().str[0]</span> · <span dir="ltr">np.unique(cabin.dropna().str[0])</span> <br>ואחר כך, על <span dir="ltr">deck = cabin.dropna().str[0]</span>: כמה עמודות וכמה שורות ב-<span dir="ltr">pd.get_dummies(deck, prefix='D')</span>, ומה בשורה של הנוסע 4?</p>
+      <div class="hint"><span dir="ltr">dropna()</span> מוריד את הערכים החסרים, והערכים שנשארים שומרים על התוויות המקוריות שלהם.</div>
+      <div class="hint"><span dir="ltr">.str[0]</span> לוקח את התו הראשון של כל ערך שנשאר: זו אות הסיפון.</div>
+      <div class="hint"><span dir="ltr">np.unique</span> נותן כל ערך פעם אחת. <span dir="ltr">get_dummies</span> נותן עמודה אחת לכל ערך כזה, ו-<span dir="ltr">prefix</span> נכנס לשם העמודה לפני האות.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong><span dir="ltr">dropna()</span>:</strong> ארבעה ערכים בתוויות 1, 3, 4, 6: <span dir="ltr">B22, C7, B5, E1</span>. התוויות 2 ו-5 נעלמו.</div>
+          <div class="reveal-step"><strong><span dir="ltr">.str[0]</span>:</strong> <span dir="ltr">1 B, 3 C, 4 B, 6 E</span>.</div>
+          <div class="reveal-step"><strong><span dir="ltr">np.unique</span>:</strong> <span dir="ltr">['B' 'C' 'E']</span>, שלושה סיפונים.</div>
+          <div class="reveal-step"><strong><span dir="ltr">get_dummies</span>:</strong> שלוש עמודות, <span dir="ltr">D_B</span>, <span dir="ltr">D_C</span>, <span dir="ltr">D_E</span>, וארבע שורות (רק הנוסעים שיש להם סיפון). הנוסע 4 הוא סיפון <span dir="ltr">B</span>, ולכן בשורה שלו <span dir="ltr">D_B</span> הוא <span dir="ltr">True</span> ושתי העמודות האחרות <span dir="ltr">False</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 117–118, 122–126. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>למה <span dir="ltr">titanic.corr()</span> נכשל</td><td class="hide">יש עמודת טקסט, <span dir="ltr">Sex</span>, ו-<span dir="ltr">corr</span> צריך מספרים</td></tr>
+        <tr><td>מה עושה <span dir="ltr">select_dtypes(include=['number'])</span></td><td class="hide">משאיר רק את העמודות המספריות</td></tr>
+        <tr><td>באיזה אחד הקשר הכי חזק עם <span dir="ltr">Survived</span> לפני ה-one-hot</td><td class="hide"><span dir="ltr">Pclass</span>, <span dir="ltr">-0.34</span></td></tr>
+        <tr><td>מה עושה one-hot</td><td class="hide">עמודה לכל קטגוריה, <span dir="ltr">True</span> בקטגוריה של השורה ו-<span dir="ltr">False</span> בשאר</td></tr>
+        <tr><td>איך <span dir="ltr">corr()</span> סופר <span dir="ltr">True</span> ו-<span dir="ltr">False</span></td><td class="hide">כ-1 וכ-0</td></tr>
+        <tr><td>מה עושה <span dir="ltr">concat</span> עם <span dir="ltr">axis=1</span> ובלעדיו</td><td class="hide">מוסיף עמודות; בלעדיו מדביק שורות מתחת</td></tr>
+        <tr><td>למה <span dir="ltr">female</span> ו-<span dir="ltr">male</span> הם <span dir="ltr">+0.54</span> ו-<span dir="ltr">-0.54</span></td><td class="hide">כל נוסע הוא אחד מהשניים, והעמודות מחזיקות אותו מידע</td></tr>
+        <tr><td>מה עושה <span dir="ltr">.str[0]</span> על <span dir="ltr">Cabin</span> ומה נותן <span dir="ltr">prefix='D'</span></td><td class="hide">התו הראשון, אות הסיפון; ושמות עמודות <span dir="ltr">D_A</span>, <span dir="ltr">D_B</span> וכן הלאה</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 115–121, 124–126</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">נוסע עלה בנמל <span dir="ltr">Q</span>. איך תיראה השורה שלו ב-<span dir="ltr">pd.get_dummies(titanic['Embarked'])</span>?</p>

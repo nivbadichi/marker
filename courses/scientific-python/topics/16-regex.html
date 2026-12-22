@@ -49,6 +49,16 @@
 
   <section class="lesson-block">
     <h2>3. Regex בפייתון: findall, sub, search</h2>
+    <aside class="think">
+      <p class="think-q">בטקסט <span dir="ltr">'Call 054-2361188 or 052-1263400 today'</span> מוחקים את שני המספרים עם <span dir="ltr">re.sub(r'\d{3}-\d{7}', '', text)</span>. כלומר כל התאמה מוחלפת במחרוזת ריקה. איך תיראה המחרוזת שמתקבלת?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>שני המספרים נעלמים, והרווחים שהיו סביבם נשארים: <span dir="ltr">'Call  or  today'</span> (שני רווחים בכל מקום שבו היה מספר).</p>
+        </div>
+      </div>
+    </aside>
+
 <pre><code>import re
 text = 'Call 054-2361188 or 052-1263400 today'
 
@@ -182,8 +192,52 @@ pDate = "(\d{8})[-_]"
     <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 67–69</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: קבוצה והחלפה</h2>
+    <div class="hints">
+      <p class="hints-q">הקוד מחפש בטקסט קצר תבנית עם קבוצה, ואז מחליף ספרות.</p>
+<pre><code>import re
+text = "item-17 and item-203"
+for m in re.finditer(r'item-(\d+)', text):
+    print(m.group(1), m.start(), m.end())
+print(re.sub(r'\d+', '#', text, 1))</code></pre>
+      <p class="hints-q">מה מודפס בסך הכול (שלוש שורות)?</p>
+      <div class="hint">בתבנית <span dir="ltr">item-(\d+)</span> הסוגריים הם קבוצה 1, ו-<span dir="ltr">\d+</span> תופס ספרות ברצף. מה תופסת הקבוצה בכל התאמה?</div>
+      <div class="hint"><span dir="ltr">start()</span> נותן את המקום שבו ההתאמה מתחילה, ו-<span dir="ltr">end()</span> את המקום שאחרי התו האחרון שלה. ספרו אינדקסים מ-0 ב-<span dir="ltr">"item-17 and item-203"</span>.</div>
+      <div class="hint">המספר <span dir="ltr">1</span> ב-<span dir="ltr">re.sub</span> מגביל את ההחלפה להתאמה הראשונה בלבד. איזו התאמה היא, ומה בא במקומה?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>ההתאמה הראשונה:</strong> <span dir="ltr">item-17</span> מתחילה במקום 0 ובאורך 7 תווים, ולכן <span dir="ltr">end()</span> הוא 7, והקבוצה היא <span dir="ltr">17</span>. השורה: <span dir="ltr">17 0 7</span>.</div>
+          <div class="reveal-step"><strong>ההתאמה השנייה:</strong> <span dir="ltr">item-203</span> באה אחרי <span dir="ltr">"item-17 and "</span> (12 תווים), ולכן <span dir="ltr">start()</span> הוא 12, <span dir="ltr">end()</span> הוא 20, והקבוצה היא <span dir="ltr">203</span>. השורה: <span dir="ltr">203 12 20</span>.</div>
+          <div class="reveal-step"><strong>ה-sub:</strong> החלפה אחת בלבד: הרצף הראשון של ספרות, <span dir="ltr">17</span>, הופך ל-<span dir="ltr">#</span>, והשורה היא <span dir="ltr">item-# and item-203</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 64, 66; <span dir="ltr">notebook-regex.ipynb</span>. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">[0-9]</span></td><td class="hide">אותו דבר כמו <span dir="ltr">\d</span>: ספרה אחת</td></tr>
+        <tr><td><span dir="ltr">{3}</span> בתבנית</td><td class="hide">בדיוק 3 פעמים, של מה שבא לפניו</td></tr>
+        <tr><td><span dir="ltr">re.findall</span></td><td class="hide">רשימה של כל ההתאמות</td></tr>
+        <tr><td><span dir="ltr">re.search</span></td><td class="hide">ההתאמה הראשונה בלבד; <span dir="ltr">None</span> אם אין</td></tr>
+        <tr><td><span dir="ltr">r</span> לפני המרכאות</td><td class="hide">מחרוזת גולמית: פייתון לא נוגעת בלוכסנים ההפוכים</td></tr>
+        <tr><td><span dir="ltr">&lt;a.*&gt;</span> מול <span dir="ltr">&lt;a.*?&gt;</span></td><td class="hide">חמדן, עד ה-<span dir="ltr">&gt;</span> האחרון בשורה, מול עוצר ב-<span dir="ltr">&gt;</span> הראשון</td></tr>
+        <tr><td><span dir="ltr">group(0)</span> מול <span dir="ltr">group(1)</span></td><td class="hide">כל ההתאמה מול הקבוצה הראשונה (בסוגריים)</td></tr>
+        <tr><td><span dir="ltr">\2</span> בתוך תבנית</td><td class="hide">הפניה לאחור: אותו טקסט שקבוצה 2 כבר תפסה</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 64, 66; <span dir="ltr">notebook-regex.ipynb</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מה יחזיר <span dir="ltr">re.findall(r'\d{3}-\d{7}', 'Office: 03-5551234, mobile 054-1234567')</span>?</p>

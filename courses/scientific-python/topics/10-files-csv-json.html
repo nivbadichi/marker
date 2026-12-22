@@ -75,6 +75,16 @@ open(gdrive_path + "lorem.txt")   # FileNotFoundError</code></pre>
 
   <section class="lesson-block">
     <h2>4. מצבי כתיבה, אחד אחד</h2>
+    <aside class="think">
+      <p class="think-q">כותבים לקובץ שנפתח ב-<span dir="ltr">"w+"</span>, ומיד אחר כך קוראים ממנו עם <span dir="ltr">read()</span>, בלי <span dir="ltr">seek(0)</span>. מה תקבלו, ולמה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>מחרוזת ריקה, <span dir="ltr">''</span>. אחרי הכתיבה הסמן עומד בסוף הקובץ, וקריאה תמיד מתחילה מהסמן, ולכן אין מה לקרוא. כדי לקרוא את מה שכתבתם, מחזירים את הסמן להתחלה עם <span dir="ltr">seek(0)</span>.</p>
+        </div>
+      </div>
+    </aside>
+
 <pre><code>wFile = open("python.txt","w")
 wFile.write("Scientific programming with Python\n")
 print(wFile.read())   # UnsupportedOperation: not readable</code></pre>
@@ -196,8 +206,55 @@ with open("halflife_data.json", "w") as file:
     <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 67–72; <span dir="ltr">notebook-files.ipynb</span></p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: מה מחזירה כל קריאה</h2>
+    <div class="hints">
+      <p class="hints-q">הקוד כותב קובץ קצר, מחזיר את הסמן להתחלה, ואז קורא ממנו ארבע פעמים (כל קריאה מוצגת כביטוי, והתוצאה שלה היא מה ששואלים).</p>
+<pre><code>with open("notes.txt","w+") as f:
+    f.write("ab\ncd\nef\n")
+    f.seek(0)
+    f.read(2)
+    f.readline()
+    f.read()
+    f.read()</code></pre>
+      <p class="hints-q">מה מחזירה כל אחת מארבע הקריאות, לפי הסדר?</p>
+      <div class="hint">אחרי <span dir="ltr">seek(0)</span> הסמן בהתחלה. <span dir="ltr">read(2)</span> לוקחת שני תווים וזזה קדימה. איפה הסמן עכשיו?</div>
+      <div class="hint"><span dir="ltr">readline()</span> קוראת מהסמן ועד סוף השורה, כולל <span dir="ltr">\n</span>. כמה נשאר בשורה הראשונה אחרי שני התווים?</div>
+      <div class="hint"><span dir="ltr">read()</span> בלי מספר קוראת מהסמן עד הסוף. ומה נשאר לקרוא אחרי שהיא סיימה?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>הקריאה הראשונה:</strong> <span dir="ltr">read(2)</span> מחזירה <span dir="ltr">'ab'</span>. הסמן אחרי שני התווים.</div>
+          <div class="reveal-step"><strong>השנייה:</strong> <span dir="ltr">readline()</span> מחזירה <span dir="ltr">'\n'</span>: שני התווים הראשונים כבר נקראו, ונשארה בשורה רק ירידת השורה.</div>
+          <div class="reveal-step"><strong>השלישית:</strong> <span dir="ltr">read()</span> מחזירה <span dir="ltr">'cd\nef\n'</span>: כל מה שנשאר, שתי השורות האחרונות.</div>
+          <div class="reveal-step"><strong>הרביעית:</strong> <span dir="ltr">read()</span> מחזירה <span dir="ltr">''</span>, כי הסמן כבר בסוף.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 48–54. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מצב <span dir="ltr">"w"</span></td><td class="hide">כתיבה, ומוחק את הקובץ קודם</td></tr>
+        <tr><td>מצב <span dir="ltr">"a"</span></td><td class="hide">הוספה לסוף הקובץ, בלי למחוק</td></tr>
+        <tr><td>מצב לקריאה בינארית, למשל של תמונות</td><td class="hide"><span dir="ltr">"rb"</span></td></tr>
+        <tr><td>מה מחזירה <span dir="ltr">read()</span> שנייה ברצף</td><td class="hide"><span dir="ltr">''</span>, כי הסמן כבר בסוף</td></tr>
+        <tr><td>מה עושה <span dir="ltr">seek(0)</span></td><td class="hide">מחזירה את הסמן להתחלה</td></tr>
+        <tr><td>מה נותן <span dir="ltr">csv.reader</span> לכל שורה</td><td class="hide">רשימה של מחרוזות, גם בשביל המספרים</td></tr>
+        <tr><td>מה נותן <span dir="ltr">csv.DictReader</span> לכל שורה</td><td class="hide">מילון, ושורת הכותרת היא המפתחות</td></tr>
+        <tr><td>מה משנה <span dir="ltr">indent=4</span> ב-<span dir="ltr">json.dump</span></td><td class="hide">רק את מראה הקובץ, לא את התוכן</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 46, 49–50, 63–65, 72</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">בקובץ <span dir="ltr">notes.txt</span> כתוב <span dir="ltr">Hello world</span> ואחריו עוד שורות. מה יחזירו שלוש הקריאות?</p>

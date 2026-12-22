@@ -79,6 +79,16 @@ else:
 
   <section class="lesson-block">
     <h2>4. while חוזר עד שהבדיקה נכשלת</h2>
+    <aside class="think">
+      <p class="think-q">לפני שרואים את הטבלה: <span dir="ltr">i = 1</span> ואז <span dir="ltr">while(i < 4): i += 1</span>. מה הערך של <span dir="ltr">i</span> אחרי שהלולאה נגמרת, ולמה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>4. הלולאה ממשיכה כל עוד הבדיקה <span dir="ltr">i < 4</span> נכונה. כש-<span dir="ltr">i</span> הופך ל-4 הבדיקה <span dir="ltr">4 < 4</span> היא <span dir="ltr">False</span>, והלולאה נעצרת. אותו דבר קרה בטבלה: <span dir="ltr">i</span> הגיע ל-11, ו-<span dir="ltr">11 < 11</span> נכשל.</p>
+        </div>
+      </div>
+    </aside>
+
 <pre><code>i = 1
 prod = 1
 while(i &lt; 11):
@@ -125,8 +135,56 @@ print(i)</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 67</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>6. תרגול מודרך: עוקבים אחרי לולאה עם break</h2>
+    <div class="hints">
+      <p class="hints-q">מה מדפיס הקוד הבא, ואיך הוא נגמר: בגלל הבדיקה, או בגלל <span dir="ltr">break</span>?</p>
+      <pre><code>i = 1
+total = 0
+while(i &lt; 8):
+    total += i
+    if total &gt;= 10:
+        break
+    i += 1
+else:
+    print("done")
+print(total, i)</code></pre>
+      <div class="hint">בנו טבלה של <span dir="ltr">i</span> ו-<span dir="ltr">total</span>, כמו בפרק. אחרי הסיבוב הראשון <span dir="ltr">total</span> הוא 1. מה הערכים בסיבובים הבאים?</div>
+      <div class="hint">ב-<span dir="ltr">if total >= 10</span> בודקים את <span dir="ltr">total</span> אחרי שנוספה אליו <span dir="ltr">i</span>, ולפני <span dir="ltr">i += 1</span>. באיזה סיבוב <span dir="ltr">total</span> מגיע ל-10 לפחות?</div>
+      <div class="hint">מה קורה ל-<span dir="ltr">else</span> של הלולאה כשיוצאים ממנה עם <span dir="ltr">break</span>?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>הסיבובים:</strong> <span dir="ltr">i=1, total=1</span>; <span dir="ltr">i=2, total=3</span>; <span dir="ltr">i=3, total=6</span>; <span dir="ltr">i=4, total=10</span>.</div>
+          <div class="reveal-step"><strong>ב-<span dir="ltr">i=4</span>:</strong> <span dir="ltr">total = 10</span> ולכן <span dir="ltr">10 &gt;= 10</span> נכון, ו-<span dir="ltr">break</span> יוצא מיד, לפני <span dir="ltr">i += 1</span>.</div>
+          <div class="reveal-step"><strong>ה-<span dir="ltr">else</span>:</strong> מדולג, ולכן <span dir="ltr">done</span> לא מודפס. מודפס רק <span dir="ltr">10 4</span>.</div>          <pre><code>10 4</code></pre>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 64–67. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>6. בדקו את עצמכם</h2>
+    <h2>7. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה מסמן איפה בלוק מתחיל ונגמר בפייתון</td><td class="hide">הזחה (4 רווחים לכל רמה)</td></tr>
+        <tr><td>באיזה תו נגמרת כל שורת <span dir="ltr">if</span>, <span dir="ltr">elif</span>, <span dir="ltr">else</span> ו-<span dir="ltr">while</span></td><td class="hide">נקודתיים (<span dir="ltr">:</span>)</td></tr>
+        <tr><td>כמה בלוקים רצים בשרשרת <span dir="ltr">if / elif / else</span></td><td class="hide">לכל היותר אחד: הראשון שהתנאי שלו נכון</td></tr>
+        <tr><td>מתי נבדק <span dir="ltr">elif</span></td><td class="hide">רק אם כל מה שמעליו נכשל</td></tr>
+        <tr><td>מה מודפס כש-<span dir="ltr">num = 0.62</span> בדוגמה של השקף</td><td class="hide"><span dir="ltr">good</span></td></tr>
+        <tr><td>מתי רץ ה-<span dir="ltr">else</span> של <span dir="ltr">while</span></td><td class="hide">כשהבדיקה הפכה ל-<span dir="ltr">False</span> מעצמה</td></tr>
+        <tr><td>התוצאה של לולאת המכפלה על 1 עד 10</td><td class="hide"><span dir="ltr">3,628,800</span></td></tr>
+        <tr><td>מה קורה ל-<span dir="ltr">else</span> כשיוצאים עם <span dir="ltr">break</span></td><td class="hide">מדולג</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 57–67</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">בקוד של השקף (good / great / poor / awful), מה יודפס כש-<span dir="ltr">num</span> הוא בדיוק <span dir="ltr">0.5</span>?</p>

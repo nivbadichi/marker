@@ -40,6 +40,16 @@
 
   <section class="lesson-block">
     <h2>3. נרמול לטווח 0 עד 1</h2>
+    <aside class="think">
+      <p class="think-q">לפני שרואים את הנוסחה: עמודה שמנרמלים לטווח 0 עד 1. מה יקרה לערך שהוא בדיוק המינימום של העמודה, ומה לערך שהוא בדיוק המקסימום?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>המינימום הופך ל-0 והמקסימום ל-1. בנוסחה <span dir="ltr">x = (x - min) / (max - min)</span>, כש-<span dir="ltr">x = min</span> המונה הוא 0, וכש-<span dir="ltr">x = max</span> המונה שווה למכנה, ולכן התוצאה 1. כל שאר הערכים נופלים ביניהם.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       בשקף שתי תכונות: כמה שעות לפני המועד הוגשה המטלה, והציון. השעות נעות בין 2 ל-70, והציונים בין 75 ל-92.
       אם משווים אותן כמו שהן, התכונה עם המספרים הגדולים "מנצחת" רק בגלל היחידות שלה. <span class="term" data-term="min-max-scaling">הנרמול</span> מביא את שתיהן לאותו טווח:
@@ -84,8 +94,47 @@
   </section>
 
 
+    <section class="lesson-block">
+    <h2>5. תרגול מודרך: מנרמלים עמודה חדשה</h2>
+    <div class="hints">
+      <p class="hints-q">בעמודה "שעות מוקדם" יש הערכים 8, 20, 50 ו-98. מה הערך המנורמל של 20 ושל 50? עגלו לשתי ספרות אחרי הנקודה, כמו בטבלה בפרק.</p>
+      <div class="hint">קודם מוצאים את המינימום ואת המקסימום של העמודה. מה הם כאן?</div>
+      <div class="hint">המונה הוא הערך פחות המינימום. חשבו אותו לכל אחד משני הערכים.</div>
+      <div class="hint">המכנה הוא הטווח, מקסימום פחות מינימום, והוא זהה לשני הערכים. אחרי החלוקה עגלו לשתי ספרות.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>המינימום והמקסימום:</strong> 8 ו-98, ולכן הטווח <span dir="ltr">98 - 8 = 90</span>.</div>
+          <div class="reveal-step"><strong>הערך 20:</strong> <span dir="ltr">(20 - 8) / 90 = 12 / 90 ≈ 0.13</span>.</div>
+          <div class="reveal-step"><strong>הערך 50:</strong> <span dir="ltr">(50 - 8) / 90 = 42 / 90 ≈ 0.47</span>.</div>
+          <div class="reveal-step">בדיקה: 8 הופך ל-0.00 ו-98 ל-1.00, והערכים 20 ו-50 נמצאים ביניהם לפי המרחק היחסי שלהם מהמינימום.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01.pdf</span>, עמ׳ 41. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>5. בדקו את עצמכם</h2>
+    <h2>6. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>נוסחת הנרמול</td><td class="hide"><span dir="ltr">x = (x - min) / (max - min)</span></td></tr>
+        <tr><td>הערך המנורמל של המינימום והמקסימום</td><td class="hide">0 ו-1</td></tr>
+        <tr><td>מה עושים לעמודה שכמעט כולה ריקה</td><td class="hide">מורידים אותה</td></tr>
+        <tr><td>רוחב ואורך של חדר</td><td class="hide">ממזגים לעמודה אחת של שטח</td></tr>
+        <tr><td>זמן הגשה <span dir="ltr">2026-10-25 23:58</span></td><td class="hide">מפצלים ליום ולשעה</td></tr>
+        <tr><td>ערך של 900 שעות לפני המועד</td><td class="hide">בודקים אם זו טעות הקלדה או אמת, ורק אז מוחקים</td></tr>
+        <tr><td>מספר שנספר, מספרים שלמים בלבד</td><td class="hide">מספרי בדיד</td></tr>
+        <tr><td>תוויות עם סדר טבעי, אבל המרווחים לא נמדדים</td><td class="hide">קטגורי סדור</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01.pdf</span>, עמ׳ 37–48</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מנרמלים לטווח 0 עד 1 עמודה של זמני ריצה: הערכים 10, 25 ו-40 דקות. מה הערך החדש של 25?</p>
