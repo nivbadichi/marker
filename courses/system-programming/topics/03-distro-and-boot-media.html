@@ -31,6 +31,16 @@
 
   <section class="lesson-block">
     <h2>2. המחשב של המרצה: מה יש בו כשהוא יוצא מהמפעל</h2>
+    <aside class="think">
+      <p class="think-q">מחשב חדש, ה-SSD שלו ריק לגמרי וגם אין בו מערכת הפעלה. למה את הדיסק-און-קי להתקנה לא מכינים עליו, ואיפה כן?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>מחשב ריק לא יכול להכין לעצמו מדיית התקנה, כי אין בו מערכת הפעלה שתריץ את הכלים. מכינים אותה על מחשב שני, ואז מאתחלים ממנה את המחשב הריק. הקוד היחיד שקיים בו בהדלקה הוא קושחת ה-UEFI, כמו שהטבלה שמתחת מראה.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>שלושה רכיבים מרכזיים, ועוד שבב קטן אחד על לוח האם שחשוב מאוד בהמשך:</p>
     <table>
       <thead><tr><th>רכיב</th><th>מה כתוב עליו בשקפים</th><th>למה זה חשוב לסיפור</th></tr></thead>
@@ -183,8 +193,48 @@ dd if=image.iso of=/dev/sdb bs=4M      # lecture-04</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 4</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: שכבה ומצב לכל רכיב</h2>
+    <div class="hints">
+      <p class="hints-q">לפי שכבות הפצת Linux של המרצה, לכל אחד מחמשת הרכיבים קבעו באיזו שכבה הוא נמצא ובאיזה מצב הוא רץ: <span dir="ltr">apt</span>, <span dir="ltr">mkfs.ext4</span>, <span dir="ltr">libc.so.6</span>, <span dir="ltr">nvme.ko</span>, <span dir="ltr">grubx64.efi</span>.</p>
+      <div class="hint">חמש השכבות מלמעלה למטה: תוכנת התקנה וסביבת עבודה, כלי מערכת ושירותי רקע, הספרייה הסטנדרטית של C, ה-kernel ודיסק ה-RAM, מנהל האתחול. לאיזו שכבה שייך מנהל החבילות?</div>
+      <div class="hint">רק שכבה אחת רצה במצב גרעין. איזו, ומה יש בה חוץ מ-vmlinuz?</div>
+      <div class="hint">אחד מהרכיבים רץ לפני שה-kernel בכלל התחיל. לאיזו שכבה הוא שייך, ומה לכן אי אפשר לומר על המצב שלו בשקף?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong><span dir="ltr">apt</span>:</strong> מנהל חבילות, בשכבה העליונה (תוכנת התקנה וסביבת עבודה). מצב משתמש (Ring 3).</div>
+          <div class="reveal-step"><strong><span dir="ltr">mkfs.ext4</span>:</strong> בשכבת כלי המערכת (util-linux). מצב משתמש (Ring 3).</div>
+          <div class="reveal-step"><strong><span dir="ltr">libc.so.6</span>:</strong> בשכבת הספרייה הסטנדרטית של C (glibc). מצב משתמש (Ring 3).</div>
+          <div class="reveal-step"><strong><span dir="ltr">nvme.ko</span>:</strong> מודול נטען (מנהל התקן), בשכבת ה-kernel. זו השכבה היחידה במצב גרעין (Ring 0).</div>
+          <div class="reveal-step"><strong><span dir="ltr">grubx64.efi</span>:</strong> בשכבת מנהל האתחול וקובצי ה-EFI. הוא רץ לפני שה-kernel רץ, ובשקף לא מסומן לו מצב.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 3, 5. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>הקוד היחיד שרץ בהדלקה הראשונה</td><td class="hide">קושחת UEFI שבשבב <span dir="ltr">SPI Flash</span></td></tr>
+        <tr><td>המצב של ה-SSD כשיוצא מהמפעל</td><td class="hide"><span dir="ltr">RAW / UNPARTITIONED</span></td></tr>
+        <tr><td>ארבעת הצעדים להכנת הדיסק-און-קי</td><td class="hide">הורדת ISO, אימות, צריבה ברמת בלוק, אתחול ממנו</td></tr>
+        <tr><td>איך מאמתים את הקובץ</td><td class="hide">תקציר <span dir="ltr">SHA-256</span> (שלמות) וחתימת <span dir="ltr">GPG</span> (אמינות המקור)</td></tr>
+        <tr><td>פקודת הצריבה</td><td class="hide"><span dir="ltr">dd if=image.iso of=/dev/sdb bs=4M</span></td></tr>
+        <tr><td>למה <span dir="ltr">cp</span> לא מתאים לצריבה</td><td class="hide">ה-ISO נשמר כקובץ בתוך מערכת קבצים, וב-<span dir="ltr">LBA 0</span> נשארת הטבלה הישנה</td></tr>
+        <tr><td>השכבה היחידה שרצה במצב גרעין</td><td class="hide">ה-kernel עם המודולים שלו</td></tr>
+        <tr><td>למה מקמפלים את <span dir="ltr">glibc</span> מול כותרות ה-kernel</td><td class="hide">כדי שמספרי קריאות המערכת יתאימו לטבלה של ה-kernel</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 2–5</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">המרצה מציע: "אחבר את הדיסק-און-קי למחשב החדש ואריץ עליו <span dir="ltr">dd</span> כדי לצרוב את ה-<span dir="ltr">ISO</span>." למה זה לא יעבוד?</p>

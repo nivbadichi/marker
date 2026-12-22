@@ -70,6 +70,16 @@
 
   <section class="lesson-block">
     <h2>3. המסלול של open() צעד אחר צעד</h2>
+    <aside class="think">
+      <p class="think-q">התוכנית קוראת ל-<span dir="ltr">open()</span>, ובסוף ההוראה <span dir="ltr">SYSCALL</span> מעבירה את המעבד ל-<span dir="ltr">Ring 0</span>. איך ה-<span dir="ltr">kernel</span> יודע איזה שירות התבקש: לפתוח קובץ, לקרוא או לכתוב?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>מספר קריאת המערכת מונח לפני ההוראה באוגר <span dir="ltr">%rax</span>. בשקף נמצא שם <span dir="ltr">__NR_openat</span>, ומהמספר ה-<span dir="ltr">kernel</span> יודע איזה שירות התבקש.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>בשקף, התוכנית של המרצה מריצה שורה אחת:</p>
 <pre><code>fd = open("data.txt", O_RDWR);</code></pre>
     <p>והנה מה שקורה מהרגע הזה, מלמעלה למטה:</p>
@@ -151,8 +161,49 @@
     <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 4</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>6. תרגול מודרך: ארבע פתיחות ועוד סגירה</h2>
+    <div class="hints">
+      <p class="hints-q">תהליך שרק 0, 1 ו-2 פתוחים בו מריץ ברצף: (1) <span dir="ltr">open("/boot/efi/a", O_RDWR)</span> שמצליחה; (2) <span dir="ltr">open("/proc/b", O_RDWR)</span> שנכשלת; (3) <span dir="ltr">open("/home/itzhak/c", O_RDWR)</span> שמצליחה; (4) <span dir="ltr">close(3)</span>; (5) <span dir="ltr">open("/sys/d", O_RDWR)</span> שמצליחה. לאיזה מנהל התקן מגיעה כל פתיחה, ומה כל קריאה מחזירה?</p>
+      <div class="hint">פתחו את טבלת מנהלי ההתקן בבלוק 5. לכל נתיב חפשו את הקידומת שמתאימה לו: <span dir="ltr">/boot/efi</span>, <span dir="ltr">/proc</span>, <span dir="ltr">/sys</span> או שאר העץ תחת <span dir="ltr">/</span>.</div>
+      <div class="hint">מה חוזר מפתיחה שנכשלת, לפי בלוק 4? האם יש לה מספר של מתאר?</div>
+      <div class="hint">בהצלחה <span dir="ltr">open</span> מחזירה את המתאר הפנוי הנמוך ביותר. אחרי <span dir="ltr">close(3)</span>, איזה מספר הכי נמוך שפנוי כשמגיעה הפתיחה האחרונה?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(1)</strong> מנהל ההתקן <span dir="ltr">FAT32</span> (הקידומת <span dir="ltr">/boot/efi</span>). מחזירה <span dir="ltr">3</span>, הפנוי הנמוך ביותר אחרי 0, 1 ו-2.</div>
+          <div class="reveal-step"><strong>(2)</strong> <span dir="ltr">procfs / sysfs</span> (שנמצאות בזיכרון, לא על דיסק). הפתיחה נכשלת, ולכן מחזירה <span dir="ltr">-1</span> יחד עם <span dir="ltr">errno</span>, ולא מספר של מתאר.</div>
+          <div class="reveal-step"><strong>(3)</strong> מנהל ההתקן <span dir="ltr">EXT4</span> (שאר העץ, תחת <span dir="ltr">/</span>). מחזירה <span dir="ltr">4</span>, כי 3 עדיין תפוס.</div>
+          <div class="reveal-step"><strong>(4)</strong> <span dir="ltr">close(3)</span> מחזירה <span dir="ltr">0</span> ומשחררת את המקום ב-<span dir="ltr">fd 3</span>.</div>
+          <div class="reveal-step"><strong>(5)</strong> <span dir="ltr">procfs / sysfs</span> שוב (הקידומת <span dir="ltr">/sys</span>). מחזירה <span dir="ltr">3</span>, המספר הפנוי הנמוך ביותר, ולא 5.</div>
+          <div class="reveal-step"><strong>מה לקחת מכאן:</strong> בכל חמש הקריאות התוכנית משתמשת באותו ממשק, <span dir="ltr">open</span>, וה-<span dir="ltr">VFS</span> הוא שבוחר מנהל התקן לפי הנתיב. המספר שחוזר תלוי רק במה שפנוי בטבלה.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 3, 4, 11. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>6. בדקו את עצמכם</h2>
+    <h2>7. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>באיזו טבעת רצות התוכנית וה-<span dir="ltr">glibc</span></td><td class="hide"><span dir="ltr">Ring 3</span>, מצב משתמש</td></tr>
+        <tr><td>איזו הוראה מעבירה ל-<span dir="ltr">Ring 0</span></td><td class="hide"><span dir="ltr">SYSCALL</span> של <span dir="ltr">x86_64</span></td></tr>
+        <tr><td>איפה מונח מספר קריאת המערכת</td><td class="hide">באוגר <span dir="ltr">%rax</span></td></tr>
+        <tr><td>מה הערך ב-<span dir="ltr">%rax</span> בדוגמת <span dir="ltr">open</span> בשקף</td><td class="hide"><span dir="ltr">__NR_openat</span></td></tr>
+        <tr><td>השרשרת ב-<span dir="ltr">Ring 0</span></td><td class="hide"><span dir="ltr">VFS → EXT4 Driver → Block Layer → NVMe</span></td></tr>
+        <tr><td>מה חוזר בכישלון</td><td class="hide"><span dir="ltr">-1</span> יחד עם <span dir="ltr">errno</span></td></tr>
+        <tr><td>מי משרת את <span dir="ltr">/proc</span> ואת <span dir="ltr">/sys</span></td><td class="hide"><span dir="ltr">procfs / sysfs</span>, והן נמצאות בזיכרון</td></tr>
+        <tr><td>חמש הקריאות של הממשק האחיד</td><td class="hide"><span dir="ltr">open, read, write, lseek, close</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 3, 4, 11</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">במסלול של <span dir="ltr">fd = open("data.txt", O_RDWR);</span> יש שלושה רגעים: (א) העטיפה של <span dir="ltr">glibc</span> שמה את מספר הקריאה ב-<span dir="ltr">%rax</span>; (ב) ה-<span dir="ltr">VFS</span> מעביר את הבקשה למנהל ההתקן של <span dir="ltr">EXT4</span>; (ג) התוכנית בודקת אם <span dir="ltr">fd</span> שווה ל-<span dir="ltr">-1</span>. איזה מהם רץ ב-<span dir="ltr">Ring 0</span>?</p>

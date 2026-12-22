@@ -137,6 +137,16 @@
 
   <section class="lesson-block">
     <h2>5. צעד 3: read(3, buf, 40)</h2>
+    <aside class="think">
+      <p class="think-q">הקובץ <span dir="ltr">log.txt</span> בגודל 100 בתים, והתוכנית קוראת ממנו 40 בתים. אחרי הקריאה המספר 40 נשמר באחת משלוש הקומות. באיזו, ומה לא משתנה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>בקומה השנייה, ברשומה של הקובץ הפתוח: <span dir="ltr">f_pos</span> עובר מ-0 ל-40. ה-<span dir="ltr">fd</span> נשאר 3, ו-<span dir="ltr">i_size</span> נשאר 100, כי קריאה לא משנה את גודל הקובץ.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>עכשיו התוכנית מבקשת 40 בתים:</p>
 <pre><code>read(3, buf, 40)</code></pre>
     <table>
@@ -256,8 +266,49 @@
     <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 8–9, 11</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>9. תרגול מודרך: ארבע קריאות ברצף</h2>
+    <div class="hints">
+      <p class="hints-q">הקובץ <span dir="ltr">data.bin</span> בגודל 70 בתים (<span dir="ltr">i_size = 70</span>). תהליך שרק 0, 1 ו-2 פתוחים בו מריץ <span dir="ltr">fd = open("data.bin", O_RDWR)</span>, אחר כך <span dir="ltr">read(fd, buf, 30)</span> ארבע פעמים ברצף (המאגר גדול מספיק), ואז <span dir="ltr">close(fd)</span>. מה <span dir="ltr">fd</span>, מה כל <span dir="ltr">read</span> מחזירה, מה <span dir="ltr">f_pos</span> אחריה, ומה קורה ב-<span dir="ltr">close</span>?</p>
+      <div class="hint">מה המתאר הפנוי הנמוך ביותר, ומה <span dir="ltr">f_pos</span> מיד אחרי ה-<span dir="ltr">open</span>?</div>
+      <div class="hint">כל <span dir="ltr">read</span> מעתיקה עד <span dir="ltr">count</span> בתים החל מ-<span dir="ltr">f_pos</span>. כמה בתים נשארו לפני כל קריאה, כלומר <span dir="ltr">i_size</span> פחות <span dir="ltr">f_pos</span>?</div>
+      <div class="hint">ב-<span dir="ltr">close</span>: מה קורה ל-<span dir="ltr">f_count</span>, לשורה בטבלת ה-FD ולרשומה, ומה נשאר במטמונים?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>אחרי <span dir="ltr">open</span>:</strong> <span dir="ltr">fd = 3</span>, ו-<span dir="ltr">f_pos = 0</span>.</div>
+          <div class="reveal-step"><strong>קריאה 1:</strong> נשארו 70 בתים, מחזירה <span dir="ltr">30</span>, <span dir="ltr">f_pos = 30</span>.</div>
+          <div class="reveal-step"><strong>קריאה 2:</strong> נשארו 40, מחזירה <span dir="ltr">30</span>, <span dir="ltr">f_pos = 60</span>.</div>
+          <div class="reveal-step"><strong>קריאה 3:</strong> נשארו רק 10, ולכן מחזירה <span dir="ltr">10</span> (פחות ממה שהתבקש), <span dir="ltr">f_pos = 70</span>.</div>
+          <div class="reveal-step"><strong>קריאה 4:</strong> <span dir="ltr">f_pos</span> כבר 70 והקובץ בגודל 70, אין מה לקרוא. מחזירה <span dir="ltr">0</span>, כלומר <span dir="ltr">EOF</span>, ו-<span dir="ltr">f_pos</span> נשאר 70.</div>
+          <div class="reveal-step"><strong>close:</strong> מחזירה <span dir="ltr">0</span>. <span dir="ltr">fd 3</span> חוזר ל-<span dir="ltr">NULL</span>, <span dir="ltr">f_count</span> יורד מ-1 ל-0 והרשומה משוחררת. ה-<span dir="ltr">inode</span> ומטמון הדפים נשארים בזיכרון, ו-<span dir="ltr">i_size</span> נשאר 70 לאורך כל הרצף.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 7–11. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>9. בדקו את עצמכם</h2>
+    <h2>10. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>איפה יושבת טבלת ה-FD של תהליך</td><td class="hide">בתוך <span dir="ltr">task_struct</span>, בשדה <span dir="ltr">files</span></td></tr>
+        <tr><td>איזו קומה פרטית לתהליך</td><td class="hide">רק הראשונה, טבלת ה-FD. שתי האחרות משותפות לכל המערכת</td></tr>
+        <tr><td>איפה שמור <span dir="ltr">f_pos</span></td><td class="hide">ברשומה בטבלת הקבצים הפתוחים (<span dir="ltr">struct file</span>), לא ב-<span dir="ltr">fd</span></td></tr>
+        <tr><td>איפה שמור <span dir="ltr">i_size</span></td><td class="hide"><span dir="ltr">struct inode</span> במטמון ה-<span dir="ltr">inodes</span></td></tr>
+        <tr><td>מה סופר <span dir="ltr">f_count</span></td><td class="hide">כמה מתארים מצביעים על הרשומה</td></tr>
+        <tr><td>מה <span dir="ltr">open</span> מחזירה</td><td class="hide">את ה-<span dir="ltr">fd</span> הפנוי הנמוך ביותר (<span dir="ltr">≥ 0</span>)</td></tr>
+        <tr><td>מה אומר <span dir="ltr">read</span> שמחזירה 0</td><td class="hide">סוף הקובץ (<span dir="ltr">EOF</span>)</td></tr>
+        <tr><td>מה נשאר בזיכרון אחרי <span dir="ltr">close</span></td><td class="hide"><span dir="ltr">inode</span> ומטמון הדפים. הרשומה משתחררת רק כש-<span dir="ltr">f_count</span> מגיע ל-0</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 5–11</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">תהליך חדש (רק 0, 1, 2 פתוחים) מריץ: <span dir="ltr">open("a.txt")</span>, <span dir="ltr">open("b.txt")</span>, <span dir="ltr">close(3)</span>, <span dir="ltr">open("c.txt")</span>. איזה <span dir="ltr">fd</span> מקבל <span dir="ltr">c.txt</span>?</p>

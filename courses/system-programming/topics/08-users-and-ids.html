@@ -120,6 +120,16 @@ itzhak:x:1000:1000:Itzhak,,,:/home/itzhak:/bin/bash</code></pre>
 
   <section class="lesson-block">
     <h2>5. טווחי ה-UID: מי מקבל איזה מספר</h2>
+    <aside class="think">
+      <p class="think-q">שירות הרשת של המערכת, <span dir="ltr">www-data</span>, נפרץ. בלי לדעת את המספר המדויק שלו: באיזה טווח של UID הוא נמצא, ומה הקרנל ימנע מהתוקף?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>בטווח <span dir="ltr">1 – 999</span>, חשבונות המערכת. הם נועדו לבודד שירותי רקע, כך ששירות שנפרץ לא יכול לשנות את <span dir="ltr">/home/itzhak</span>. הקרנל בודק הרשאות לפי המספר, והמספר של <span dir="ltr">www-data</span> אינו 0 ואינו 1000.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>המספרים לא מחולקים באקראי. השקף מחלק אותם לשלושה טווחים:</p>
     <table>
       <thead><tr><th dir="ltr">UID</th><th>מי</th><th>מה השקף אומר</th></tr></thead>
@@ -178,8 +188,47 @@ itzhak:x:1000:1000:Itzhak,,,:/home/itzhak:/bin/bash</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 13; <span dir="ltr">lecture-03.pdf</span>, עמ׳ 11, 15–16</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: חשבון חדש</h2>
+    <div class="hints">
+      <p class="hints-q">בהתקנה נוסף חשבון חדש, והשורה שלו ב-<span dir="ltr">/etc/passwd</span> היא <span dir="ltr">dana:x:1001:1001:Dana:/home/dana:/bin/bash</span>. (א) מה ה-UID, ה-GID, תיקיית הבית והמעטפת? (ב) באיזה טווח המספר, ומה סוג החשבון? (ג) דנה מריצה <span dir="ltr">cat /etc/shadow</span> ואחר כך <span dir="ltr">sudo cat /etc/shadow</span>. מה קורה בכל פעם ולמה? (ד) מה ייכתב ב-<span dir="ltr">i_uid</span> של קובץ שדנה יוצרת בלי <span dir="ltr">sudo</span>?</p>
+      <div class="hint">השדות מופרדים בנקודתיים. חפשו בטבלת השדות שבבלוק 3 את השדות 3, 4, 6 ו-7.</div>
+      <div class="hint">השוו את המספר לשלושת הטווחים בבלוק 5. ושאלו: באיזה UID רץ התהליך של דנה, ומה מצב ההרשאות של <span dir="ltr">/etc/shadow</span>?</div>
+      <div class="hint">ב-<span dir="ltr">sudo</span> הפקודה רצה זמנית בתור UID אחר. מה קורה לבדיקות ה-<span dir="ltr">rwx</span> אצל משתמש כזה? והקובץ החדש מקבל בעלים לפי התהליך שיוצר אותו.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> <span dir="ltr">UID 1001</span>, <span dir="ltr">GID 1001</span>, תיקיית הבית <span dir="ltr">/home/dana</span> והמעטפת <span dir="ltr">/bin/bash</span> (שדות 3, 4, 6 ו-7).</div>
+          <div class="reveal-step"><strong>(ב)</strong> 1001 הוא <span dir="ltr">≥ 1000</span>, ולכן משתמשת אנושית רגילה, מוגבלת בבדיקות ה-DAC של הקרנל. המשתמש הראשון בטווח הוא המרצה, <span dir="ltr">UID 1000</span>.</div>
+          <div class="reveal-step"><strong>(ג)</strong> בלי <span dir="ltr">sudo</span> התהליך רץ בתור 1001, והקובץ במצב <span dir="ltr">0640</span>, root בלבד, ולכן הקרנל מסרב. עם <span dir="ltr">sudo</span> הפקודה רצה זמנית בתור <span dir="ltr">UID 0</span>, root עוקף את בדיקות ה-<span dir="ltr">rwx</span>, והקריאה מצליחה.</div>
+          <div class="reveal-step"><strong>(ד)</strong> <span dir="ltr">1001</span>, המספר של התהליך שיצר את הקובץ. ב-inode נשמר מספר ולא השם <span dir="ltr">dana</span>. אילו הקובץ נוצר דרך <span dir="ltr">sudo</span>, היה נשמר שם <span dir="ltr">0</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 13; <span dir="ltr">lecture-03.pdf</span>, עמ׳ 16. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה הקרנל משתמש בו במקום שמות</td><td class="hide">מספרים שלמים של 32 ביט: UID ו-GID</td></tr>
+        <tr><td>ה-UID של root</td><td class="hide"><span dir="ltr">0</span></td></tr>
+        <tr><td>הטווח של חשבונות המערכת</td><td class="hide"><span dir="ltr">1 – 999</span></td></tr>
+        <tr><td>מאיזה UID מתחילים משתמשים אנושיים רגילים</td><td class="hide"><span dir="ltr">1000</span></td></tr>
+        <tr><td>מצב ההרשאות של <span dir="ltr">/etc/passwd</span></td><td class="hide"><span dir="ltr">0644</span>, כל אחד יכול לקרוא</td></tr>
+        <tr><td>מצב ההרשאות של <span dir="ltr">/etc/shadow</span></td><td class="hide"><span dir="ltr">0640</span>, root בלבד</td></tr>
+        <tr><td>מה שמור ב-<span dir="ltr">/etc/shadow</span> במקום סיסמה</td><td class="hide">גיבוב קריפטוגרפי עם מלח (<span dir="ltr">yescrypt</span> או <span dir="ltr">SHA-512</span>)</td></tr>
+        <tr><td>מה עושה <span dir="ltr">sudo</span></td><td class="hide">מריץ פקודה אחת זמנית בתור <span dir="ltr">UID 0</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 13; <span dir="ltr">lecture-03.pdf</span>, עמ׳ 16</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">המרצה משנה ב-<span dir="ltr">/etc/passwd</span> את שם המשתמש שלו מ-<span dir="ltr">itzhak</span> ל-<span dir="ltr">izzy</span>, וה-UID נשאר 1000. מה קורה לבעלות על הקבצים הישנים שלו?</p>

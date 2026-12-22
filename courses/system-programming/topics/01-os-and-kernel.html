@@ -162,6 +162,16 @@
 
   <section class="lesson-block">
     <h2>8. השוואה: הגרעין מול מערכת ההפעלה</h2>
+    <aside class="think">
+      <p class="think-q">לפני הטבלה: קוד הגרעין רץ במצב גרעין, וקוד שאר מערכת ההפעלה (ספריות, כלי שירות, ממשקי משתמש) רץ במצב משתמש. מה זה אומר על מרחב הריצה של הגרעין לבדו, ועל מרחב הריצה של מערכת ההפעלה כולה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>מרחב הריצה של הגרעין הוא <span dir="ltr">Kernel Space</span> בלבד. מערכת ההפעלה כוללת גם את הגרעין וגם את שאר הרכיבים שרצים במצב משתמש, ולכן מרחב הריצה שלה הוא <span dir="ltr">Kernel Space + User Space</span>. זו השורה הראשונה בטבלה שמתחת.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>המרצה מזקק את ההבדל לחמישה קריטריונים:</p>
     <table>
       <thead><tr><th>קריטריון</th><th>הגרעין</th><th>מערכת ההפעלה</th></tr></thead>
@@ -215,8 +225,48 @@
     <p class="source-tag">מקור: <span dir="ltr">lecture-01.pdf</span>, עמ׳ 18–20</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>10. תרגול מודרך: מי רץ באיזה מצב</h2>
+    <div class="hints">
+      <p class="hints-q">מקלידים ב-bash את הפקודה <span dir="ltr">cp a.txt b.txt</span>. התוכנית <span dir="ltr">cp</span> קוראת לפונקציות של <span dir="ltr">glibc</span>, וכדי לפתוח את <span dir="ltr">a.txt</span> היא מבקשת קריאת מערכת. עבור כל אחד מארבעת הרכיבים: <span dir="ltr">bash</span>, <span dir="ltr">cp</span>, <span dir="ltr">glibc</span> והקוד של הגרעין שמטפל בקריאת המערכת, קבעו באיזה מצב מעבד הוא רץ, ואם הוא חלק מהגרעין, ממערכת ההפעלה או משניהם.</p>
+      <div class="hint">מה המבחן ההנדסי שהמרצה נותן כדי לדעת מה שייך לגרעין?</div>
+      <div class="hint">בטבלת הרכיבים של מערכת ההפעלה (בלוק 3) מופיעים shells, ספריות מערכת וכלי שירות כמו <span dir="ltr">cp</span>. האם הם הגרעין, או רק חלק ממערכת ההפעלה?</div>
+      <div class="hint">איך תוכנית שרצה במצב משתמש מקבלת שירות שרק הגרעין יכול לתת, כמו פתיחת קובץ?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong><span dir="ltr">bash</span>:</strong> מעטפת (shell), רכיב של מערכת ההפעלה. רץ במצב משתמש, ולכן הוא לא הגרעין.</div>
+          <div class="reveal-step"><strong><span dir="ltr">cp</span>:</strong> כלי שירות (תוכנית מערכת), רכיב של מערכת ההפעלה. רץ במצב משתמש, ולכן הוא לא הגרעין.</div>
+          <div class="reveal-step"><strong><span dir="ltr">glibc</span>:</strong> ספריית המערכת של לינוקס, רכיב של מערכת ההפעלה. רצה במצב משתמש, ולכן היא לא הגרעין.</div>
+          <div class="reveal-step"><strong>קוד הגרעין שמטפל בקריאת המערכת:</strong> רץ במצב גרעין, והוא חלק מהגרעין ומערכת ההפעלה גם יחד. התוכנית שלכם לא יכולה לעשות את העבודה הזו בעצמה: היא מבקשת אותה בקריאת מערכת, והגרעין מבצע אותה מול החומרה.</div>
+          <div class="reveal-step"><strong>הוראות:</strong> <span dir="ltr">cp</span> יכולה לבצע רק הוראות לא מיוחסות כמו <span dir="ltr">ADD</span>, והגרעין יכול לבצע גם מיוחסות כמו <span dir="ltr">HALT</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01.pdf</span>, עמ׳ 7–8, 18. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>10. בדקו את עצמכם</h2>
+    <h2>11. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>ההבחנה ההנדסית לגרעין</td><td class="hide">הקוד שרץ כשהמעבד במצב kernel</td></tr>
+        <tr><td>באיזה מצב רצה <span dir="ltr">glibc</span></td><td class="hide">מצב משתמש (user mode)</td></tr>
+        <tr><td>שני השמות לרמת ההרשאות הגבוהה ביותר</td><td class="hide"><span dir="ltr">Kernel Mode</span> ו-<span dir="ltr">Ring 0</span></td></tr>
+        <tr><td>שתי המשמעויות של "מכונה מורחבת"</td><td class="hide">מכונה פרטית לכל תהליך, ומכונה נוחה ופשוטה מהחומרה</td></tr>
+        <tr><td>שלושת התפקידים הנגזרים של הגרעין</td><td class="hide">מנהל משאבים, ספק שירותים בקריאות מערכת, שותף באבטחה</td></tr>
+        <tr><td>מרחב הריצה של הגרעין ושל מערכת ההפעלה</td><td class="hide"><span dir="ltr">Kernel Space</span> בלבד מול <span dir="ltr">Kernel Space + User Space</span></td></tr>
+        <tr><td>דוגמה להוראה מיוחסת</td><td class="hide"><span dir="ltr">HALT</span></td></tr>
+        <tr><td>דוגמה להוראה לא מיוחסת</td><td class="hide"><span dir="ltr">ADD</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-01.pdf</span>, עמ׳ 8, 10–14, 16, 18</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>12. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">סטודנט טוען: "<span dir="ltr">glibc</span> היא חלק ממערכת ההפעלה, ולכן הקוד שלה רץ במצב גרעין." מה הפגם בטיעון?</p>

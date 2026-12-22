@@ -88,6 +88,16 @@
 
   <section class="lesson-block">
     <h2>5. שלב 3: ה-kernel ו-initramfs, ולמה צריך את שניהם</h2>
+    <aside class="think">
+      <p class="think-q">ה-kernel נטען קטן ולא כולל כל מנהל התקן של אחסון. כדי לקרוא קבצים מה-SSD הוא צריך את מנהל ההתקן של ה-SSD, אבל מנהלי ההתקנים החסרים הם בעצמם קבצים. מי יכול להביא אותם לזיכרון לפני שה-kernel מתחיל, ואיך?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>מי שכבר רץ ויכול לטעון קבצים ל-RAM: מנהל האתחול GRUB. הוא טוען ל-RAM, יחד עם ה-kernel, גם ארכיון בשם <span dir="ltr">initramfs</span> שבו מנהלי ההתקנים. כך יש ל-kernel מיד מערכת קבצים בזיכרון, והוא לא צריך שום מנהל התקן כדי לקרוא אותה.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       <span dir="ltr">GRUB</span> טוען לתוך ה-<span dir="ltr">RAM</span> שני קבצים: ה-<span dir="ltr">kernel</span> הדחוס <span class="term" data-term="vmlinuz"><span dir="ltr">vmlinuz</span></span> ואת <span class="term" data-term="initramfs"><span dir="ltr">initramfs.img</span></span>.
       הוא מעביר ל-<span dir="ltr">kernel</span> פרמטרים בשורת הפקודה (<span dir="ltr">cmdline args</span>), וקופץ לנקודת הכניסה שלו. ברגע הזה המעבד עובר ל<span class="term" data-term="long-mode">מצב 64 ביט</span> (<span dir="ltr">64-bit Long Mode</span>).
@@ -163,8 +173,49 @@
     <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 6; <span dir="ltr">lecture-03.pdf</span>, עמ׳ 2, 5</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: סדר האירועים באתחול</h2>
+    <div class="hints">
+      <p class="hints-q">שישה אירועים מופיעים כאן בסדר אקראי: (א) <span dir="ltr">pivot_root</span> עובר למערכת החיה; (ב) GRUB טוען את <span dir="ltr">vmlinuz</span> ואת <span dir="ltr">initramfs.img</span> ל-RAM; (ג) <span dir="ltr">POST</span>; (ד) <span dir="ltr">/init</span> טוען את <span dir="ltr">nvme.ko</span>; (ה) המתקין מופעל; (ו) UEFI טוענת את <span dir="ltr">grubx64.efi</span> מה-ESP. סדרו אותם, וכתבו לכל אחד מי מריץ אותו ובאיזה משלבי השרשרת הוא (לפי הרצאה 3).</p>
+      <div class="hint">שלב 1 הוא הקושחה. מה היא עושה מיד בהדלקה, ורק אחר כך מה היא טוענת?</div>
+      <div class="hint">מי שטוען את ה-kernel הוא מנהל האתחול, ולא הקושחה. איזה אירוע מקדים אותו, ובאיזה שלב מתואר אירוע הטעינה שהקושחה עושה?</div>
+      <div class="hint">אחרי שה-kernel רץ, הוא מריץ את התהליך הראשון. ומה צריך לקרות לפני שהמערכת עוברת למערכת החיה ולפני שהמתקין מתחיל?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>1. (ג) <span dir="ltr">POST</span>:</strong> מריצה אותו קושחת ה-UEFI, שלב 1.</div>
+          <div class="reveal-step"><strong>2. (ו) טעינת <span dir="ltr">grubx64.efi</span> מה-ESP:</strong> מבצעת UEFI. לפי הרצאה 3 זה מתואר בתחילת שלב 2, והמעבר הוא מ-UEFI ל-GRUB.</div>
+          <div class="reveal-step"><strong>3. (ב) טעינת <span dir="ltr">vmlinuz</span> ו-<span dir="ltr">initramfs.img</span>:</strong> מבצע GRUB, שלב 3.</div>
+          <div class="reveal-step"><strong>4. (ד) <span dir="ltr">/init</span> טוען את <span dir="ltr">nvme.ko</span>:</strong> התהליך הראשון (PID 1) שה-kernel מריץ, שלב 4.</div>
+          <div class="reveal-step"><strong>5. (א) <span dir="ltr">pivot_root</span>:</strong> עוברים למערכת החיה (SquashFS ו-OverlayFS), שלב 4.</div>
+          <div class="reveal-step"><strong>6. (ה) המתקין מופעל:</strong> תהליך שרץ ב-Ring 3, שלב 4. הסדר: ג, ו, ב, ד, א, ה.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 5. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מי רץ ראשון בהדלקה</td><td class="hide">קושחת UEFI, מוקטור האיפוס של המעבד</td></tr>
+        <tr><td>מה UEFI יודעת לקרוא בעצמה</td><td class="hide"><span dir="ltr">GPT</span> ו-<span dir="ltr">FAT32</span></td></tr>
+        <tr><td>מה UEFI טוענת מה-ESP</td><td class="hide"><span dir="ltr">grubx64.efi</span>, מנהל האתחול GRUB2</td></tr>
+        <tr><td>מה GRUB טוען ל-RAM</td><td class="hide"><span dir="ltr">vmlinuz</span> ו-<span dir="ltr">initramfs.img</span></td></tr>
+        <tr><td>למה צריך <span dir="ltr">initramfs</span></td><td class="hide">מנהל ההתקן של האחסון הוא קובץ, ואי אפשר לקרוא קבצים בלעדיו</td></tr>
+        <tr><td>התהליך הראשון שה-kernel מריץ</td><td class="hide"><span dir="ltr">/init</span> (PID 1)</td></tr>
+        <tr><td>הקריאה שטוענת את <span dir="ltr">nvme.ko</span></td><td class="hide"><span dir="ltr">finit_module()</span></td></tr>
+        <tr><td>מה עושה <span dir="ltr">pivot_root()</span></td><td class="hide">עוברת למערכת הקבצים של ה-ISO החי: SquashFS לקריאה ו-OverlayFS לכתיבה ב-RAM</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 2, 5</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">סטודנט שואל: "למה צריך שרשרת? שהמעבד פשוט יתחיל להריץ את ה-<span dir="ltr">kernel</span> ישר כשמדליקים." מה התשובה?</p>

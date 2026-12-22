@@ -66,6 +66,16 @@
 
   <section class="lesson-block">
     <h2>3. למה בכלל צריך חוצץ: מעבר ל-Ring 0 עולה ביוקר</h2>
+    <aside class="think">
+      <p class="think-q">תוכנית כותבת דרך <span dir="ltr">FILE*</span> את השורה <span dir="ltr">"hello\n"</span>. פעם הפלט הולך למסוף, ופעם לקובץ רגיל על הדיסק. באיזה מקרה ה-<span dir="ltr">kernel</span> מקבל את הבתים מיד, ולמה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>במסוף: <span dir="ltr">\n</span> מרוקן את החוצץ, כך שהמשתמש רואה כל שורה מיד. בקובץ רגיל <span dir="ltr">\n</span> לא מרוקן, והבתים מחכים בחוצץ עד שהוא מלא, עד <span dir="ltr">fflush()</span> או עד <span dir="ltr">fclose()</span>.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       <a href="09-syscall-path-and-vfs.html">בפרק על מסלול הקריאה</a> הוסבר מה קורה בכל קריאת מערכת: הוראת <span dir="ltr">SYSCALL</span>, מעבר מ-<span dir="ltr">Ring 3</span> ל-<span dir="ltr">Ring 0</span>,
       ומשם <span dir="ltr">VFS</span> ← <span dir="ltr">EXT4</span> ← שכבת הבלוקים. השקף קורא למעברים האלה "יקרים" (<span dir="ltr">expensive Ring 0 transitions</span>).
@@ -237,8 +247,46 @@ Entry #71: f_count = 2</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 9–11, 14</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>9. תרגול מודרך: ספירת מעברים עם fflush</h2>
+    <div class="hints">
+      <p class="hints-q">תוכנית כותבת לקובץ רגיל (לא מסוף) דרך <span dir="ltr">FILE*</span>, תו אחד בכל פעם, והחוצץ בגודל 4KB (4096 בתים). (א) היא כותבת 10000 תווים ואז קוראת ל-<span dir="ltr">fclose()</span>. כמה מעברים ל-<span dir="ltr">Ring 0</span> יש בשביל הכתיבה? (ב) בגרסה אחרת היא כותבת 10500 תווים ומריצה <span dir="ltr">fflush()</span> אחרי כל 1000 תווים, ובסוף <span dir="ltr">fclose()</span>. כמה מעברים עכשיו?</p>
+      <div class="hint">ספרו רק את הרגעים שבהם החוצץ מתרוקן. הפלט הוא קובץ ולא מסוף, אז איזה רגע ריקון לא נספר כאן?</div>
+      <div class="hint">ב-(א): כמה פעמים 10000 תווים ממלאים חוצץ של 4096 בתים, וכמה תווים נשארים בו כש-<span dir="ltr">fclose()</span> מגיעה?</div>
+      <div class="hint">ב-(ב): האם החוצץ בכלל מגיע להתמלא כשמרוקנים אותו כל 1000 תווים? כמה ריקונים יזמה התוכנית, וכמה תווים נשארו ל-<span dir="ltr">fclose()</span>?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> <span dir="ltr">10000 = 4096 + 4096 + 1808</span>. החוצץ מתמלא פעמיים ומתרוקן פעמיים, ו-<span dir="ltr">fclose()</span> מרוקן את 1808 הנותרים. סך הכול <strong>3 מעברים</strong>, במקום 10000 עם <span dir="ltr">int fd</span>.</div>
+          <div class="reveal-step"><strong>(ב)</strong> אחרי כל 1000 תווים <span dir="ltr">fflush()</span> מרוקן, והחוצץ לא מגיע ל-4096 בכלל. 10 קבוצות של 1000 תווים הן <strong>10 ריקונים</strong>, ו-<span dir="ltr">fclose()</span> מרוקן את 500 הנותרים: סך הכול <strong>11 מעברים</strong>.</div>
+          <div class="reveal-step"><strong>מה לקחת מכאן:</strong> כל <span dir="ltr">fflush()</span> הוא ריקון, ולכן מעבר ל-<span dir="ltr">Ring 0</span>. גם ב-(ב) נחסכו כמעט כל המעברים (11 במקום 10500), אבל נדרשו יותר מעברים מאשר ב-(א), שבה התוכנית לא ריקנה בעצמה.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 11–12. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>9. בדקו את עצמכם</h2>
+    <h2>10. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה <span dir="ltr">FILE*</span> עוטף</td><td class="hide"><span dir="ltr">int fd</span>, ומוסיף לפניו חוצץ במרחב המשתמש</td></tr>
+        <tr><td>גודל החוצץ לפי השקף</td><td class="hide"><span dir="ltr">4KB/8KB</span></td></tr>
+        <tr><td>ארבעת רגעי הריקון</td><td class="hide">החוצץ מלא, <span dir="ltr">fflush()</span>, <span dir="ltr">fclose()</span>, או <span dir="ltr">\n</span> כשהפלט הוא מסוף</td></tr>
+        <tr><td>מתי עובדים ישירות עם <span dir="ltr">int fd</span></td><td class="hide">התקנים, צינורות, שקעים, ו-<span dir="ltr">O_APPEND</span> אטומי</td></tr>
+        <tr><td>מה <span dir="ltr">fork()</span> משכפל</td><td class="hide">את טבלת ה-FD, לא את הרשומה בטבלת הקבצים הפתוחים</td></tr>
+        <tr><td>ערך <span dir="ltr">f_count</span> של הרשומה המשותפת אחרי <span dir="ltr">fork()</span></td><td class="hide"><span dir="ltr">2</span></td></tr>
+        <tr><td>מה האב והבן חולקים</td><td class="hide"><span dir="ltr">f_pos</span> ו-<span dir="ltr">f_flags</span></td></tr>
+        <tr><td>מה קורה כשהאב סוגר את <span dir="ltr">fd 3</span></td><td class="hide"><span dir="ltr">f_count</span> יורד מ-2 ל-1, וה-<span dir="ltr">fd 3</span> של הבן נשאר פתוח</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 12, 14</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">תוכנית כותבת דרך <span dir="ltr">FILE*</span> לקובץ רגיל (לא מסוף), עם חוצץ של <span dir="ltr">4KB</span> (4096 בתים): קודם 3000 בתים, אחר כך עוד 2000, ואז <span dir="ltr">fclose()</span>. לפי כללי הריקון שבשקף, כמה פעמים החוצץ יתרוקן ל-<span dir="ltr">kernel</span>?</p>

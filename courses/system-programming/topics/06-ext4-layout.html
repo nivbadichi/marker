@@ -65,6 +65,16 @@
 
   <section class="lesson-block">
     <h2>3. מה יש בתוך קבוצת בלוקים אחת</h2>
+    <aside class="think">
+      <p class="think-q">בקבוצת בלוקים יש 32,768 בלוקים, ובלוק מחזיק 4,096 בתים. אם מפת הביטים של הבלוקים שומרת ביט אחד לכל בלוק בקבוצה, כמה ביטים היא צריכה, ומה גודלה בבלוקים?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>32,768 ביטים, כלומר בלוק אחד: בלוק של 4,096 בתים מחזיק 4,096 × 8 = 32,768 ביטים, בדיוק ביט לכל בלוק בקבוצה. כך כתוב בטבלה שמתחת: מפת הביטים של הבלוקים תופסת בלוק אחד.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>כל קבוצה בנויה מאותם שישה חלקים, באותו סדר:</p>
     <table>
       <thead><tr><th>חלק</th><th>גודל</th><th>מה הוא שומר</th></tr></thead>
@@ -230,8 +240,47 @@
     <p class="source-tag">מקור: הכללים מ-<span dir="ltr">lecture-03.pdf</span>, עמ׳ 10; פתרון מוצע</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: קובץ של 20,000 בתים</h2>
+    <div class="hints">
+      <p class="hints-q">קובץ גודלו 20,000 בתים. ה-inode שלו מצביע על שני extents: (בלוק לוגי 0, אורך 3, בלוק פיזי 3000) ו-(בלוק לוגי 3, אורך 2, בלוק פיזי 6500). כמה בלוקי נתונים הקובץ תופס, כמה בתים בהם נשארים ריקים, באיזה בלוק בדיסק נמצא הבלוק הלוגי 4, וכמה בתים תופסים שני ה-extents?</p>
+      <div class="hint">יחידת ההקצאה היא בלוק שלם של 4,096 בתים. כמה בלוקים שלמים צריך כדי להכיל 20,000 בתים?</div>
+      <div class="hint">כל extent אומר: מאיזה בלוק לוגי מתחילים, כמה בלוקים ברצף, ומאיזה בלוק פיזי. באיזה extent נמצא הבלוק הלוגי 4?</div>
+      <div class="hint">extent הוא רשומה בגודל קבוע. מה גודלה, וכמה רשומות יש כאן?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>בלוקים:</strong> 4 בלוקים מחזיקים 16,384 בתים, וזה לא מספיק. 5 בלוקים מחזיקים 20,480 בתים. לכן 5 בלוקים, וזה מתאים ל-3 + 2 מהאורכים של שני ה-extents.</div>
+          <div class="reveal-step"><strong>בתים ריקים:</strong> 20,480 − 20,000 = 480 בתים בבלוק האחרון.</div>
+          <div class="reveal-step"><strong>הבלוק הלוגי 4:</strong> הוא נמצא ב-extent השני, שמתחיל בבלוק לוגי 3. ההפרש הוא 4 − 3 = 1, ולכן הבלוק הפיזי הוא 6500 + 1 = 6501.</div>
+          <div class="reveal-step"><strong>גודל ה-extents:</strong> כל extent הוא 12 בתים, ושניים הם 24 בתים. אין מצביע נפרד לכל בלוק.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 10. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>בלוק לוגי</td><td class="hide"><span dir="ltr">4,096</span> בתים = 8 סקטורים של 512 בתים</td></tr>
+        <tr><td>קבוצת בלוקים</td><td class="hide"><span dir="ltr">32,768</span> בלוקים = 128MB</td></tr>
+        <tr><td>ששת החלקים בקבוצה</td><td class="hide">סופר-בלוק, מתארי קבוצות, מפת ביטים של בלוקים, מפת ביטים של inodes, טבלת inodes, בלוקי נתונים</td></tr>
+        <tr><td>גודל inode ומאיפה מתחיל המספור</td><td class="hide">256 בתים, ומספור מ-1</td></tr>
+        <tr><td>מה שאין ב-inode</td><td class="hide">שם הקובץ (הוא שמור בבלוק הנתונים של התיקייה)</td></tr>
+        <tr><td>inodes שמורים 2, 8, 11</td><td class="hide">תיקיית השורש, יומן <span dir="ltr">jbd2</span>, <span dir="ltr">/lost+found</span></td></tr>
+        <tr><td>גודל extent ומה הוא מתאר</td><td class="hide">12 בתים; רצף של בלוקים צמודים</td></tr>
+        <tr><td>מה תופס אפס בלוקי נתונים</td><td class="hide">קובץ ריק וקישור סמלי מהיר (יעד של עד 60 בתים)</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 8–10</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">המרצה משנה את השם של <span dir="ltr">notes.txt</span> ל-<span dir="ltr">todo.txt</span> באותה תיקייה. מה צריך להשתנות בדיסק?</p>

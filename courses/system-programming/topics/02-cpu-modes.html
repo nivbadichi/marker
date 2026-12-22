@@ -78,6 +78,16 @@
 
   <section class="lesson-block">
     <h2>4. מה ה-CU עושה בשלב הפענוח</h2>
+    <aside class="think">
+      <p class="think-q">תהליך במצב משתמש מנסה לבצע הוראה מיוחסת, והתוצאה (בבלוק הקודם) היא exception. כשה-CU מפענחת הוראה, אילו שני דברים היא צריכה לדעת כדי להחליט אם להעביר אותה לביצוע?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>את סוג ההוראה (מיוחסת או לא), שהיא יודעת מה-opcode, ואת מצב הליבה (גרעין או משתמש). הוראה לא מיוחסת עוברת לביצוע בשני המצבים, והוראה מיוחסת עוברת רק במצב גרעין. הטבלה שמתחת מראה את זה.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       בשלב ה-<span dir="ltr">ID</span> (<span dir="ltr">Instruction Decode</span>), ה-CU מפענחת את ה-<span class="term" data-term="opcode"><span dir="ltr">opcode</span></span> של ההוראה, ולכן יודעת אם זו הוראה מיוחסת או לא.
       ההחלטה אם לעבור לשלב הבא, <span dir="ltr">IE</span> (<span dir="ltr">Instruction Execute</span>), תלויה בשני דברים: סוג ההוראה ומצב הליבה.
@@ -225,8 +235,48 @@
     <p class="source-tag">מקור: <span dir="ltr">cpu-modes.pdf</span>, עמ׳ 19–20</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>10. תרגול מודרך: ביט הגרעין לאורך ריצה</h2>
+    <div class="hints">
+      <p class="hints-q">תהליך מבצע לפי הסדר: (1) <span dir="ltr">ADD</span>; (2) קריאת מערכת, ובתוכה קוד הגרעין משנה את ה-interrupt priority level; (3) חזרה מהקריאה; (4) <span dir="ltr">ADD</span> נוסף; (5) התהליך מנסה לבצע <span dir="ltr">HALT</span>. לפי המוסכמה של עמ׳ 14 (1 = מצב kernel), מה ערך ביט הגרעין בכל שלב, מה ה-CU עושה, ומה קורה לתהליך בסוף?</p>
+      <div class="hint">התהליך מתחיל במצב משתמש. מה ערך הביט שמייצג מצב משתמש, ומה קורה לו ב-trap וב-return?</div>
+      <div class="hint">לכל הוראה שואלים שני דברים: האם היא מיוחסת, ובאיזה מצב הליבה. שינוי ה-interrupt priority level הוא הוראה מיוחסת. האם היא תעבור לביצוע בשלב 2?</div>
+      <div class="hint">בשלב 5 הליבה כבר חזרה למצב משתמש. מה מגדיר <span dir="ltr">HALT</span> ומה זה גורר?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>שלב 1:</strong> הביט 0 (משתמש). <span dir="ltr">ADD</span> לא מיוחסת, ולכן עוברת לביצוע (IE).</div>
+          <div class="reveal-step"><strong>שלב 2:</strong> אחרי ה-trap הביט 1 (גרעין). שינוי ה-interrupt priority level מיוחס, אבל הליבה במצב גרעין, ולכן ההוראה עוברת לביצוע.</div>
+          <div class="reveal-step"><strong>שלב 3:</strong> אחרי ה-return הביט חוזר ל-0.</div>
+          <div class="reveal-step"><strong>שלב 4:</strong> הביט 0. <span dir="ltr">ADD</span> לא מיוחסת ועוברת לביצוע.</div>
+          <div class="reveal-step"><strong>שלב 5:</strong> הביט 0, ו-<span dir="ltr">HALT</span> מיוחסת. ה-CU מייצרת exception, והגרעין מסיים את ריצת התהליך. הביט התהפך פעמיים בלבד, ב-trap וב-return.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">cpu-modes.pdf</span>, עמ׳ 7, 9–10, 14. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>10. בדקו את עצמכם</h2>
+    <h2>11. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מי קובע איזו הוראה מיוחסת</td><td class="hide">מתכנני ה-CPU, כחלק מה-ISA</td></tr>
+        <tr><td>מה ה-CU מפענחת בשלב ה-ID</td><td class="hide"><span dir="ltr">opcode</span> של ההוראה</td></tr>
+        <tr><td>הוראה מיוחסת במצב משתמש</td><td class="hide">ה-CU מייצרת exception, והגרעין מסיים את התהליך</td></tr>
+        <tr><td>הוראה לא מיוחסת</td><td class="hide">עוברת ל-IE בשני המצבים</td></tr>
+        <tr><td>איפה נשמר המצב של הליבה</td><td class="hide">בביט הגרעין (kernel bit) באוגר ה-<span dir="ltr">PSW</span></td></tr>
+        <tr><td>ערך ביט הגרעין לפי עמ׳ 14</td><td class="hide">1 = מצב kernel, 0 = מצב user</td></tr>
+        <tr><td>דוגמאות להוראות מיוחסות</td><td class="hide">אפשור וחסימת פסיקות, שינוי interrupt priority level, <span dir="ltr">HALT</span></td></tr>
+        <tr><td>המעבר ממצב משתמש לגרעין ובחזרה</td><td class="hide"><span dir="ltr">trap</span> פנימה ו-<span dir="ltr">return</span> בחזרה</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">cpu-modes.pdf</span>, עמ׳ 2, 4–7, 9–10, 14</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>12. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">תהליך במצב משתמש מבצע לפי הסדר: (1) <span dir="ltr">ADD</span>; (2) קריאת מערכת, שבמהלכה קוד הגרעין חוסם פסיקות ומאפשר אותן שוב; (3) אחרי החזרה מהקריאה, התהליך עצמו מנסה לחסום פסיקות. באיזה שלב נוצר <span dir="ltr">exception</span>?</p>

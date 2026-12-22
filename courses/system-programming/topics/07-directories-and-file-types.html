@@ -59,6 +59,16 @@
 
   <section class="lesson-block">
     <h2>3. מ-inode 2 אל בלוק 9216</h2>
+    <aside class="think">
+      <p class="think-q">ל-inode של תיקיית השורש אין שם ואין בתוכו תוכן של התיקייה. איזה שדה בתוך ה-inode מצביע אל הבלוק שמחזיק את הטבלה של שם ← מספר inode, ומה הוא אומר?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>ה-extent, ששמור בתוך <span dir="ltr">i_block[0..14]</span> של ה-inode. הוא אומר שבלוק לוגי 0 של התיקייה, באורך בלוק אחד, נמצא בבלוק פיזי 9216, בדיוק כמו ה-extent של כל קובץ אחר.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       איך ה-inode של השורש מוביל לבלוק הנתונים שלו? דרך ה-extent ששמור בתוכו. זה התוכן של <span dir="ltr">inode 2</span> כפי שהוא בשקף:
     </p>
@@ -281,8 +291,47 @@ i_block[0..14] (Extent Header + Leaf):
     <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 12; <span dir="ltr">lecture-03.pdf</span>, עמ׳ 9, 11</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>9. תרגול מודרך: טבלת רשומות חדשה</h2>
+    <div class="hints">
+      <p class="hints-q">בלוק של תיקייה בגודל 4,096 בתים מכיל לפי הסדר את הרשומות <span dir="ltr">"."</span>, <span dir="ltr">".."</span>, <span dir="ltr">"bin"</span>, <span dir="ltr">"docs"</span>, <span dir="ltr">"projects"</span> ואחרונה <span dir="ltr">"tmp"</span>. מה ה-<span dir="ltr">rec_len</span> של כל רשומה? ומה ישתנה בטבלה אם הקרנל מוחק את <span dir="ltr">"docs"</span>?</p>
+      <div class="hint">כל רשומה מתחילה בכותרת של כמה בתים, ואחריה השם. מה הכלל לגודל חלק השם?</div>
+      <div class="hint">הרשומה האחרונה לא נעצרת אחרי השם שלה. כמה בתים היא צריכה לכסות?</div>
+      <div class="hint">כדי למחוק רשומה בלי להזיז בתים, הקרנל משנה את ה-<span dir="ltr">rec_len</span> של רשומה אחת. של איזו, ולאיזה ערך?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>הרשומות הקצרות:</strong> כותרת של 8 בתים, והשם מרופד לגבול של 4 בתים. <span dir="ltr">"."</span> ו-<span dir="ltr">".."</span> ו-<span dir="ltr">"bin"</span> ו-<span dir="ltr">"docs"</span>: 8 + 4 = 12 בתים כל אחת.</div>
+          <div class="reveal-step"><strong><span dir="ltr">"projects"</span>:</strong> שמונה תווים כבר על גבול של 4, ולכן אין ריפוד: 8 + 8 = 16 בתים.</div>
+          <div class="reveal-step"><strong><span dir="ltr">"tmp"</span>:</strong> הרשומה האחרונה מכסה את שאר הבלוק. ארבע הרשומות של 12 בתים הן 48, ועם 16 הן 64. לכן ה-<span dir="ltr">rec_len</span> שלה 4,096 − 64 = 4,032.</div>
+          <div class="reveal-step"><strong>מחיקת <span dir="ltr">"docs"</span>:</strong> מוסיפים את ה-<span dir="ltr">rec_len</span> שלה (12) ל-<span dir="ltr">rec_len</span> של הרשומה שלפניה, <span dir="ltr">"bin"</span>, שהופך ל-12 + 12 = 24. שאר הרשומות נשארות במקומן, והסכום עדיין 4,096.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 12–13. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>9. בדקו את עצמכם</h2>
+    <h2>10. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מספר ה-inode של תיקיית השורש</td><td class="hide"><span dir="ltr">2</span> (<span dir="ltr">EXT4_ROOT_INO</span>)</td></tr>
+        <tr><td>מה היא תיקייה</td><td class="hide">קובץ מיוחד שתוכנו טבלה של שם ← מספר inode</td></tr>
+        <tr><td>הבלוק של תיקיית השורש בדוגמה</td><td class="hide"><span dir="ltr">9216</span></td></tr>
+        <tr><td>לאן מצביעה הרשומה <span dir="ltr">".."</span> בשורש</td><td class="hide">על inode 2, כי / הוא הקצה העליון של העץ</td></tr>
+        <tr><td>איך מוחקים רשומה בתיקייה</td><td class="hide">מוסיפים את ה-<span dir="ltr">rec_len</span> שלה ל-<span dir="ltr">rec_len</span> של הרשומה שלפניה</td></tr>
+        <tr><td>שבע אותיות סוגי הקבצים</td><td class="hide"><span dir="ltr">- d l b c p s</span></td></tr>
+        <tr><td>ההרשאות של <span dir="ltr">/tmp</span></td><td class="hide"><span dir="ltr">1777</span>, עם sticky bit</td></tr>
+        <tr><td>איפה נשמר היומן ומי מנהל אותו</td><td class="hide">ב-inode 8, בניהול <span dir="ltr">jbd2</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 9, 11–13, 15</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">הקרנל מחפש את <span dir="ltr">/usr/include/stdio.h</span>. כמה בלוקי נתונים של תיקיות הוא צריך לקרוא עד שהוא יודע מה מספר ה-inode של <span dir="ltr">stdio.h</span>?</p>

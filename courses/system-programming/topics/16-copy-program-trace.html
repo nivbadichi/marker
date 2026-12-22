@@ -263,6 +263,16 @@ int main(void) {
 
   <section class="lesson-block">
     <h2>8. צעד 4: write(4, buf, 64) מחזירה 64, ועדיין לא כותבת לדיסק</h2>
+    <aside class="think">
+      <p class="think-q">אחרי ש-<span dir="ltr">write(4, buf, 64)</span> חזרה עם 64, האם 64 הבתים כבר נמצאים על ה-<span dir="ltr">SSD</span>? ואם לא, איפה הם?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>עדיין לא. הם נמצאים בדף במטמון הדפים של הקובץ החדש, מסומן <span dir="ltr">PG_dirty</span>, וייכתבו לדיסק ב-<span dir="ltr">writeback</span> או ב-<span dir="ltr">fsync()</span>.</p>
+        </div>
+      </div>
+    </aside>
+
 <pre><code>write(4, buf, 64);</code></pre>
     <p>
       הכתיבה נכנסת למטמון הדפים של הקובץ <em>החדש</em>, <span dir="ltr">#655423</span>, ולא לדיסק:
@@ -422,8 +432,48 @@ return 0;</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 12–19</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>13. תרגול מודרך: קובץ של 120 בתים וחוצץ של 50</h2>
+    <div class="hints">
+      <p class="hints-q">אותה <span dir="ltr">my_cp_prog</span>, אבל <span dir="ltr">BUF_SIZE</span> הוא 50 וקובץ המקור בגודל 120 בתים. כל תוכן המקור נמצא בבלוק אחד של <span dir="ltr">4KB</span>, והוא עדיין לא במטמון הדפים. הקבצים נפתחים כמו בפרק: <span dir="ltr">fd_src = 3</span> ו-<span dir="ltr">fd_dst = 4</span>. מה כל <span dir="ltr">read</span> מחזירה, מה ה-<span dir="ltr">f_pos</span> של המקור וה-<span dir="ltr">f_pos</span> וה-<span dir="ltr">i_size</span> של היעד אחרי כל סבב, אילו קריאות פונות ל-<span dir="ltr">SSD</span>, וכמה קריאות מערכת מבצעת התוכנית בסך הכול (<span dir="ltr">open</span>, <span dir="ltr">read</span>, <span dir="ltr">write</span> ו-<span dir="ltr">close</span>)?</p>
+      <div class="hint">חלקו 120 ב-50: כמה סבבים מקבלים נתונים, כמה בתים נשארים בסבב האחרון, ומתי מגיעה קריאה שמחזירה 0?</div>
+      <div class="hint">כל <span dir="ltr">write</span> מקבלת את <span dir="ltr">bytes_read</span>. עקבו אחרי <span dir="ltr">f_pos</span> ואחרי <span dir="ltr">i_size</span> של היעד: מה ערכם בסוף?</div>
+      <div class="hint">איזו קריאה היא החטאה במטמון הדפים ואיזו פגיעה? ואחר כך ספרו את כל הקריאות מכל סוג.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>סבב 1:</strong> <span dir="ltr">read</span> מחזירה 50, <span dir="ltr">f_pos</span> של המקור 50. זו החטאה במטמון הדפים: בלוק של 4,096 בתים עולה מה-<span dir="ltr">SSD</span>. ה-<span dir="ltr">write</span> כותבת 50, ו-<span dir="ltr">f_pos</span> וגם <span dir="ltr">i_size</span> של היעד: 50.</div>
+          <div class="reveal-step"><strong>סבב 2:</strong> <span dir="ltr">read</span> מחזירה 50, <span dir="ltr">f_pos</span> של המקור 100. פגיעה, בלי <span dir="ltr">SSD</span>. <span dir="ltr">write</span> כותבת 50, והיעד: 100.</div>
+          <div class="reveal-step"><strong>סבב 3:</strong> נשארו <span dir="ltr">120 − 100 = 20</span>, ולכן <span dir="ltr">read</span> מחזירה 20 (קריאה קצרה), <span dir="ltr">f_pos</span> של המקור 120. פגיעה. <span dir="ltr">write(fd_dst, buf, 20)</span>, והיעד: 120.</div>
+          <div class="reveal-step"><strong>סבב 4:</strong> <span dir="ltr">f_pos = 120 >= i_size = 120</span>, ולכן <span dir="ltr">read</span> מחזירה 0 (<span dir="ltr">EOF</span>), בלי גישה לדיסק, והלולאה נגמרת.</div>
+          <div class="reveal-step"><strong>ספירה:</strong> <span dir="ltr">open</span>: 2, <span dir="ltr">read</span>: 4, <span dir="ltr">write</span>: 3, <span dir="ltr">close</span>: 2. סך הכול <span dir="ltr">2 + 4 + 3 + 2 = 11</span> קריאות מערכת. רק הקריאה הראשונה פנתה ל-<span dir="ltr">SSD</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 11–19. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>13. בדקו את עצמכם</h2>
+    <h2>14. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מאיפה מתחיל פענוח <span dir="ltr">"source_data_file"</span></td><td class="hide"><span dir="ltr">fs->pwd</span>, התיקייה <span dir="ltr">ex1</span> (<span dir="ltr">Inode #655415</span>)</td></tr>
+        <tr><td>ה-fd של המקור ושל היעד</td><td class="hide"><span dir="ltr">fd_src = 3</span>, <span dir="ltr">fd_dst = 4</span></td></tr>
+        <tr><td>הדגלים לפתיחת היעד</td><td class="hide"><span dir="ltr">O_WRONLY | O_CREAT | O_TRUNC</span>, עם הרשאות <span dir="ltr">0644</span></td></tr>
+        <tr><td>מה קורה ב-<span dir="ltr">read</span> הראשונה</td><td class="hide">החטאה: בלוק של <span dir="ltr">4,096</span> בתים נקרא מה-<span dir="ltr">SSD</span> למטמון הדפים</td></tr>
+        <tr><td>מה קורה ב-<span dir="ltr">read</span> השנייה</td><td class="hide">פגיעה: הבתים מועתקים מהזיכרון, בלי קלט/פלט לדיסק</td></tr>
+        <tr><td>מה <span dir="ltr">write</span> עושה לדף</td><td class="hide">כותבת למטמון הדפים ומסמנת <span dir="ltr">PG_dirty</span>. הכתיבה לדיסק נדחית</td></tr>
+        <tr><td>איך ה-<span dir="ltr">kernel</span> מזהה סוף קובץ</td><td class="hide"><span dir="ltr">f_pos >= inode->i_size</span>, לא בית מיוחד שנשמר בדיסק</td></tr>
+        <tr><td>מה מעבירים ל-<span dir="ltr">write</span> בלולאה</td><td class="hide"><span dir="ltr">bytes_read</span>, ולא <span dir="ltr">BUF_SIZE</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 11–19</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>15. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">קובץ המקור הוא בגודל 200 בתים, <span dir="ltr">BUF_SIZE</span> עדיין 64, והלולאה זהה. מה ירוץ?</p>

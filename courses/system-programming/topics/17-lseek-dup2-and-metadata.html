@@ -96,6 +96,16 @@ lseek(3, 0, SEEK_SET);    /* (ו) */</code></pre>
 
   <section class="lesson-block">
     <h2>4. קבצים דלילים: חור בקובץ שלא תופס בלוקים</h2>
+    <aside class="think">
+      <p class="think-q">קובץ חדש וריק. התוכנית מריצה <span dir="ltr">lseek(fd, 8192, SEEK_SET)</span> ואחר כך <span dir="ltr">write(fd, "X", 1)</span>. מה יהיה <span dir="ltr">i_size</span>, ובכמה בלוקים של 4KB יחזיק הקובץ נתונים בדיסק?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p><span dir="ltr">i_size = 8193</span>, ובלוק אחד בלבד, זה שמחזיק את <span dir="ltr">"X"</span>. <span dir="ltr">8192 ÷ 4096 = 2</span>, אז הבית נכתב בתחילת בלוק לוגי 2, והבלוקים הלוגיים 0 ו-1 נשארים בלי מיפוי: חור, שקריאה ממנו מחזירה אפסים.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       אם <span dir="ltr">lseek</span> רק מחליפה מספר, מה יקרה אם מזיזים את <span dir="ltr">f_pos</span> רחוק מעבר לסוף הקובץ ואז כותבים? השקף נותן דוגמה בשם
       "יצירת חור באמצעות <span dir="ltr">lseek</span> ו-<span dir="ltr">write</span>" (<span dir="ltr">Sparse Files: Hole Creation via lseek + write</span>):
@@ -297,8 +307,52 @@ close(1);</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 11, 22; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 12</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>11. תרגול מודרך: lseek ו-dup2 על אותו קובץ</h2>
+    <div class="hints">
+      <p class="hints-q">קובץ בגודל 100 בתים (<span dir="ltr">i_size = 100</span>) נפתח לקריאה ב-<span dir="ltr">fd 3</span>, עם <span dir="ltr">f_pos = 0</span>, וה-<span dir="ltr">fd 5</span> לא בשימוש. התוכנית מריצה בסדר הזה: (א) <span dir="ltr">lseek(3, 20, SEEK_SET)</span>; (ב) <span dir="ltr">dup2(3, 5)</span>; (ג) <span dir="ltr">read(5, buf, 30)</span>; (ד) <span dir="ltr">lseek(3, 0, SEEK_CUR)</span>; (ה) <span dir="ltr">lseek(3, 0, SEEK_END)</span>; (ו) <span dir="ltr">read(5, buf, 10)</span>; (ז) <span dir="ltr">close(3)</span>; (ח) <span dir="ltr">read(5, buf, 10)</span>. מה מחזירה כל קריאה מ-(א), (ג), (ד), (ה), (ו) ו-(ח), ומה <span dir="ltr">f_pos</span> ו-<span dir="ltr">f_count</span> אחרי כל שורה?</p>
+      <div class="hint">לפי הנוסחה של <span dir="ltr">SEEK_SET</span>, מה <span dir="ltr">f_pos</span> אחרי (א)? ומה קורה ל-<span dir="ltr">f_count</span> אחרי (ב)?</div>
+      <div class="hint">אחרי <span dir="ltr">dup2</span> שני המתארים חולקים <span dir="ltr">struct file</span> אחת. קריאה דרך <span dir="ltr">fd 5</span> מזיזה את ה-<span dir="ltr">f_pos</span> שגם <span dir="ltr">fd 3</span> רואה.</div>
+      <div class="hint"><span dir="ltr">SEEK_END</span> מציבה <span dir="ltr">i_size + offset</span>. ומה מחזירה <span dir="ltr">read</span> כש-<span dir="ltr">f_pos >= i_size</span>? ומה <span dir="ltr">close(3)</span> עושה ל-<span dir="ltr">f_count</span> ול-<span dir="ltr">fd 5</span>?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> <span dir="ltr">SEEK_SET</span> מציבה <span dir="ltr">f_pos = 20</span>. מחזירה <span dir="ltr">20</span>. <span dir="ltr">f_count = 1</span>.</div>
+          <div class="reveal-step"><strong>(ב)</strong> <span dir="ltr">fd 5</span> מצביע על אותה <span dir="ltr">struct file</span>: <span dir="ltr">f_count = 2</span>, <span dir="ltr">f_pos</span> נשאר 20.</div>
+          <div class="reveal-step"><strong>(ג)</strong> נשארו <span dir="ltr">100 − 20 = 80</span> בתים, ולכן <span dir="ltr">read</span> מחזירה <span dir="ltr">30</span> ו-<span dir="ltr">f_pos = 50</span>.</div>
+          <div class="reveal-step"><strong>(ד)</strong> <span dir="ltr">50 + 0 = 50</span>. מחזירה <span dir="ltr">50</span>: המיקום המשותף, שהקריאה דרך <span dir="ltr">fd 5</span> כבר הזיזה.</div>
+          <div class="reveal-step"><strong>(ה)</strong> <span dir="ltr">i_size + 0 = 100</span>. מחזירה <span dir="ltr">100</span>, ו-<span dir="ltr">f_pos = 100</span>.</div>
+          <div class="reveal-step"><strong>(ו)</strong> <span dir="ltr">f_pos = 100 >= i_size = 100</span>, ולכן <span dir="ltr">read</span> מחזירה <span dir="ltr">0</span> (<span dir="ltr">EOF</span>).</div>
+          <div class="reveal-step"><strong>(ז)</strong> <span dir="ltr">f_count</span> יורד מ-2 ל-1, והרשומה נשארת.</div>
+          <div class="reveal-step"><strong>(ח)</strong> <span dir="ltr">fd 5</span> עדיין תקף, והמצב לא השתנה: מחזירה שוב <span dir="ltr">0</span>.</div>
+          <div class="reveal-step"><strong>מה לקחת מכאן:</strong> כל הקריאות ברצף הזיזו או קראו את אותו מספר אחד, <span dir="ltr">f_pos</span>, ושום קריאת <span dir="ltr">lseek</span> לא פנתה לדיסק.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 20–21; <span dir="ltr">lecture-04.pdf</span>, עמ׳ 11. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>11. בדקו את עצמכם</h2>
+    <h2>12. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>הנוסחה של <span dir="ltr">SEEK_SET</span></td><td class="hide"><span dir="ltr">f_pos = offset</span></td></tr>
+        <tr><td>הנוסחה של <span dir="ltr">SEEK_CUR</span></td><td class="hide"><span dir="ltr">f_pos = f_pos + offset</span></td></tr>
+        <tr><td>הנוסחה של <span dir="ltr">SEEK_END</span></td><td class="hide"><span dir="ltr">f_pos = i_size + offset</span></td></tr>
+        <tr><td>כמה קלט/פלט לדיסק עושה <span dir="ltr">lseek</span></td><td class="hide">אפס: היא משנה רק את <span dir="ltr">f_pos</span> בזיכרון</td></tr>
+        <tr><td>על מה <span dir="ltr">lseek</span> נכשלת</td><td class="hide">צינורות, <span dir="ltr">FIFO</span>, שקעים ומסופים: מחזירה <span dir="ltr">-1</span> עם <span dir="ltr">errno = ESPIPE</span></td></tr>
+        <tr><td>התוצאה של <span dir="ltr">lseek(fd, 1048576, SEEK_SET)</span> ואחריה כתיבת בית</td><td class="hide"><span dir="ltr">i_size = 1,048,577</span> ובלוק אחד של <span dir="ltr">4 KB</span> בדיסק</td></tr>
+        <tr><td>מה קורה ל-<span dir="ltr">f_count</span> אחרי <span dir="ltr">dup2(3, 1)</span></td><td class="hide">עולה ל-2: שני מתארים חולקים <span dir="ltr">struct file</span> ו-<span dir="ltr">f_pos</span> אחד</td></tr>
+        <tr><td>מתי <span dir="ltr">unlink</span> משחררת את ה-<span dir="ltr">inode</span> ואת הבלוקים</td><td class="hide">כש-<span dir="ltr">links == 0</span> וגם <span dir="ltr">f_count == 0</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 20–22</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>13. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">הקובץ <span dir="ltr">data.bin</span> בגודל 100 בתים. תוכנית מריצה <span dir="ltr">lseek(fd, 200, SEEK_SET)</span> ונסגרת, בלי לכתוב כלום. מה קרה לקובץ?</p>

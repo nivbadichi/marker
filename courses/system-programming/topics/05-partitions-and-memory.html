@@ -93,6 +93,16 @@
 
   <section class="lesson-block">
     <h2>4. למה כל מחיצה, ומה יש בתוכה</h2>
+    <aside class="think">
+      <p class="think-q">ראיתם בפרק על שרשרת האתחול ש-UEFI יודעת לקרוא רק GPT ו-FAT32. מבין שלוש המחיצות (EFI, Swap, EXT4), איזו חייבת להיות בפורמט ש-UEFI מבינה, ומה נשמר בה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>מחיצת ה-EFI, בפורמט FAT32. בה יושבים קובצי ההרצה של UEFI ומנהל האתחול, ולכן הקושחה מוצאת אותם בלי להכיר את EXT4. את הקרנל ושאר הקבצים אפשר לשמור במחיצת EXT4, כמו שהטבלה שמתחת מראה.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>הרצאה 3 עונה לכל מחיצה על שלוש שאלות: למה צריך אותה, מה יש בה בדיוק, ואיך משתמשים בה.</p>
     <table>
       <thead><tr><th>מחיצה</th><th>למה צריך אותה</th><th>מה יש בה בדיוק</th><th>איך משתמשים בה</th></tr></thead>
@@ -283,8 +293,48 @@
     <p class="source-tag">מקור: <span dir="ltr">lecture-02.pdf</span>, עמ׳ 7–8; <span dir="ltr">lecture-03.pdf</span>, עמ׳ 6–7</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>9. תרגול מודרך: ארבע גישות לזיכרון</h2>
+    <div class="hints">
+      <p class="hints-q">תוכנית שרצה ב-Ring 3 ניגשת לארבעה מקומות: (א) דף של הקוד (<span dir="ltr">.text</span>) שביט ה-Present שלו 1; (ב) דף אחר של הקוד שביט ה-Present שלו 0; (ג) דף של הערימה שפונה מה-RAM, וביט ה-Present שלו 0; (ד) כתובת שמתחילה ב-<span dir="ltr">0xffff8...</span>. מה קורה בכל גישה, מאיפה מגיע הדף כשהוא חסר, וכמה page faults נוצרים?</p>
+      <div class="hint">מה אומר ביט ה-Present על המקום של הדף, ומה קורה כשהוא 1 ומה כשהוא 0?</div>
+      <div class="hint">כשהדף חסר, ה-kernel מביא אותו ממקום שתלוי בסוג הדף: אנונימי או מגובה בקובץ. איך מסומנים הקוד והערימה בשקף של מרחב הכתובות?</div>
+      <div class="hint">הכתובת <span dir="ltr">0xffff8...</span> שייכת לאזור מסוים בשקף. מי מגן עליו, ובאיזה ביט?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א):</strong> Present = 1, הדף ב-RAM. התרגום מצליח והגישה מתבצעת, בלי page fault.</div>
+          <div class="reveal-step"><strong>(ב):</strong> Present = 0, ולכן page fault. הקוד מגובה בקובץ (<span dir="ltr">File-backed</span>), ולכן ה-kernel מביא אותו ממערכת הקבצים EXT4, <span dir="ltr">/dev/nvme0n1p3</span>.</div>
+          <div class="reveal-step"><strong>(ג):</strong> Present = 0, ולכן page fault. הערימה אנונימית (<span dir="ltr">Anon</span>), ולכן ה-kernel מביא אותה ממחיצת ה-Swap, <span dir="ltr">/dev/nvme0n1p2</span>.</div>
+          <div class="reveal-step"><strong>(ד):</strong> זה מרחב הגרעין (Ring 0), והוא מוגן על ידי ביט <span dir="ltr">U/S</span> ב-MMU. תוכנית שרצה ב-Ring 3 נחסמת, ולא מביאים לה דף משום מקום.</div>
+          <div class="reveal-step"><strong>סך הכול:</strong> שני page faults, אחד ב-(ב) ואחד ב-(ג).</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 6–7. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>9. בדקו את עצמכם</h2>
+    <h2>10. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>איפה יושבת טבלת ה-GPT הראשית ואיפה הגיבוי</td><td class="hide">בתחילת הדיסק (<span dir="ltr">LBA 0–33</span>) ובסופו</td></tr>
+        <tr><td>המחיצה הראשונה</td><td class="hide"><span dir="ltr">/dev/nvme0n1p1</span>, מחוברת ב-<span dir="ltr">/boot/efi</span>, <span dir="ltr">FAT32</span>, 512 MB</td></tr>
+        <tr><td>המחיצה השנייה</td><td class="hide"><span dir="ltr">/dev/nvme0n1p2</span>, בלי נקודת חיבור ובלי מערכת קבצים, Swap, 16 GB</td></tr>
+        <tr><td>המחיצה השלישית</td><td class="hide"><span dir="ltr">/dev/nvme0n1p3</span>, מחוברת ב-<span dir="ltr">/</span>, <span dir="ltr">EXT4</span>, כ-1.98 TB</td></tr>
+        <tr><td>גודל הדף בזיכרון הווירטואלי</td><td class="hide"><span dir="ltr">4KB</span></td></tr>
+        <tr><td>ארבע רמות התרגום</td><td class="hide"><span dir="ltr">PML4 → PDPT → PD → PT</span></td></tr>
+        <tr><td>ביט <span dir="ltr">Present</span> = 0</td><td class="hide">page fault: דף אנונימי מה-Swap, דף מגובה בקובץ מ-EXT4</td></tr>
+        <tr><td>למה צריך Swap גם עם 64GB RAM</td><td class="hide">שינה עמוקה, קפיצות זמניות בצריכת זיכרון ועומס שיא בלי <span dir="ltr">OOM Killer</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-03.pdf</span>, עמ׳ 6–7; <span dir="ltr">lecture-02.pdf</span>, עמ׳ 8</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">תקלה מחקה את כל התוכן של <span dir="ltr">/dev/nvme0n1p1</span>, אבל מחיצת ה-<span dir="ltr">EXT4</span> שלמה, כולל קובצי ה-<span dir="ltr">kernel</span> ב-<span dir="ltr">/boot</span>. מה יקרה בהדלקה הבאה?</p>

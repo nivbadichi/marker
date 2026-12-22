@@ -238,6 +238,16 @@
 
   <section class="lesson-block">
     <h2>7. למה קומה אמצעית? הסיבות מהשקף</h2>
+    <aside class="think">
+      <p class="think-q">שני תהליכים פותחים את אותו קובץ, וכל אחד קורא ממנו 30 בתים. אילו המיקום בקובץ היה שדה של ה-<span dir="ltr">inode</span>, מה היה קורה לקריאה של התהליך השני?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לקובץ יש <span dir="ltr">struct inode</span> אחד בזיכרון, ולכן היה גם מיקום אחד בלבד. התהליך שקורא שני היה ממשיך מבית 30, במקום להתחיל מההתחלה. בגלל זה המיקום יושב ב-<span dir="ltr">struct file</span>, שנוצר בכל <span dir="ltr">open()</span>: לכל פתיחה יש <span dir="ltr">f_pos</span> משלה.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       מכל ה-<span dir="ltr">fd[i]</span> אפשר היה להצביע ישר אל ה-<span dir="ltr">inode</span>. שקף 7 עונה למה זה לא נעשה: "<span dir="ltr">Why 3 Levels of Indirection?</span>", ונותן ארבע סיבות. שלוש הראשונות עוסקות בשיתוף ובהרשאה, והרביעית היא מחזור החיים מהבלוק הקודם:
     </p>
@@ -387,8 +397,47 @@
     <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 4, 9</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>11. תרגול מודרך: שלוש פתיחות בשני תהליכים</h2>
+    <div class="hints">
+      <p class="hints-q">הקובץ <span dir="ltr">X</span> בגודל 100 בתים והקובץ <span dir="ltr">Y</span> בגודל 50 בתים. תהליך A פותח את X ואחר כך את Y. תהליך B פותח את X. בכל אחד משני התהליכים רק 0, 1 ו-2 היו פתוחים קודם. אחר כך, בסדר הזה: A קורא <span dir="ltr">read(fdX, buf, 30)</span>; B קורא <span dir="ltr">read(fdX, buf, 60)</span>; A קורא <span dir="ltr">read(fdX, buf, 30)</span>; A קורא <span dir="ltr">read(fdY, buf, 80)</span>. (א) איזה מתאר מקבלת כל פתיחה? (ב) כמה <span dir="ltr">struct file</span> וכמה <span dir="ltr">struct inode</span> יש בזיכרון? (ג) מה כל <span dir="ltr">read</span> מחזירה, ומה <span dir="ltr">f_pos</span> בכל <span dir="ltr">struct file</span> בסוף?</p>
+      <div class="hint">המתארים הם לכל תהליך. האם הפתיחה של B מושפעת ממה ש-A פתח?</div>
+      <div class="hint">כל <span dir="ltr">open</span> יוצרת <span dir="ltr">struct file</span> משלה. ספרו את הפתיחות. ובזיכרון יש <span dir="ltr">inode</span> אחד לכל קובץ פעיל: כמה קבצים שונים נפתחו?</div>
+      <div class="hint">לכל <span dir="ltr">struct file</span> יש <span dir="ltr">f_pos</span> משלה, אז עקבו אחרי שלוש הרשומות בנפרד. ושימו לב איזו קריאה מבקשת יותר ממה שנשאר.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> אצל A: <span dir="ltr">X ← 3</span> ו-<span dir="ltr">Y ← 4</span>. אצל B: <span dir="ltr">X ← 3</span>. לכל תהליך טבלת מתארים משלו, ולכן גם B מקבל 3.</div>
+          <div class="reveal-step"><strong>(ב)</strong> שלוש <span dir="ltr">struct file</span> (A על X, A על Y, B על X) ושני <span dir="ltr">struct inode</span> (אחד ל-X ואחד ל-Y), למרות ששתי הפתיחות של X.</div>
+          <div class="reveal-step"><strong>(ג)</strong> A על X: הקריאה הראשונה מחזירה 30 (<span dir="ltr">f_pos = 30</span>), והשלישית מחזירה 30 (<span dir="ltr">f_pos = 60</span>). B על X: מחזירה 60, ו-<span dir="ltr">f_pos = 60</span> ברשומה שלו, בלי קשר ל-A. A על Y: נשארו רק 50 בתים, ולכן הקריאה מחזירה 50 ו-<span dir="ltr">f_pos = 50</span>.</div>
+          <div class="reveal-step"><strong>מה לקחת מכאן:</strong> שתי הרשומות של X הגיעו במקרה שניהן ל-60, אבל הן שתי רשומות נפרדות שהגיעו לשם בדרכים שונות.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 5–8. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>11. בדקו את עצמכם</h2>
+    <h2>12. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה <span dir="ltr">fs_struct</span> שומר</td><td class="hide"><span dir="ltr">root</span> (<span dir="ltr">/</span>) ו-<span dir="ltr">pwd</span>, התיקייה הנוכחית</td></tr>
+        <tr><td>מאיפה מתחיל פענוח נתיב יחסי</td><td class="hide">מה-<span dir="ltr">pwd</span> של התהליך</td></tr>
+        <tr><td>הכלל שלפיו <span dir="ltr">open</span> בוחרת מתאר</td><td class="hide">האינדקס הלא-שלילי הנמוך ביותר שאינו בשימוש אצל התהליך</td></tr>
+        <tr><td>מאיפה מוקצה <span dir="ltr">struct file</span></td><td class="hide"><span dir="ltr">slab cache</span> בשם <span dir="ltr">filp_cachep</span></td></tr>
+        <tr><td>מה <span dir="ltr">f_mode</span> אומר</td><td class="hide"><span dir="ltr">FMODE_READ</span> או <span dir="ltr">FMODE_WRITE</span>: מה מותר לעשות עם המתאר. <span dir="ltr">write</span> על <span dir="ltr">O_RDONLY</span> נכשלת עם <span dir="ltr">EBADF</span></td></tr>
+        <tr><td>כמה <span dir="ltr">struct inode</span> בזיכרון כש-50 תהליכים פותחים אותו קובץ</td><td class="hide">אחד</td></tr>
+        <tr><td>לפי מה מאונדקס <span dir="ltr">inode_hashtable</span></td><td class="hide"><span dir="ltr">hash(superblock, i_ino)</span></td></tr>
+        <tr><td>מה מחזיק מטמון הדפים של <span dir="ltr">inode</span></td><td class="hide"><span dir="ltr">XArray</span> שממפה אינדקסים של דפים למסגרות של <span dir="ltr">4 KB</span> ב-<span dir="ltr">RAM</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 5–8</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>13. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מתכנן מציע לשמור את <span dir="ltr">f_pos</span> של כל קריאה ישירות ב-<span dir="ltr">struct ext4_inode</span> שעל הדיסק, "כדי שהמיקום יישמר גם אחרי כיבוי". האם ההצעה טובה, ואם לא, מה הפגם המרכזי בה?</p>
