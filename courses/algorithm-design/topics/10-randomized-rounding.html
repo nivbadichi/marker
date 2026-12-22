@@ -94,6 +94,16 @@
 
   <section class="lesson-block">
     <h2>4. חוזרים <span dir="ltr">d · log n</span> פעמים: הכיסוי כמעט בטוח (מאורע A)</h2>
+    <aside class="think">
+      <p class="think-q">בסבב אחד איבר מפספס (לא מכוסה) בהסתברות לכל היותר <span dir="ltr">e<sup>−1</sup></span>. אם עושים 3 סבבים בלתי תלויים, מה החסם על ההסתברות שהאיבר לא מכוסה אחרי שלושתם? ולמה זו מכפלה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>החסם הוא <span dir="ltr">(e<sup>−1</sup>)<sup>3</sup> = e<sup>−3</sup></span>. איבר נשאר לא מכוסה רק אם פספס בכל אחד מהסבבים, והסבבים בלתי תלויים, ולכן מכפילים את ההסתברויות. זה אותו חישוב כמו בבלוק, רק עם <span dir="ltr">d · log n</span> סבבים במקום 3.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       הסתברות קבועה לכל איבר לא מספיקה, כי יש <span dir="ltr">n</span> איברים ומספיק שאחד מהם יפוספס.
       לכן בוחרים באופן בלתי תלוי <span dir="ltr">d · log n</span> אוספים כאלה (כל אחד הוא סבב של הטלות), ולוקחים את האיחוד שלהם, <span dir="ltr">C′</span>.
@@ -184,8 +194,45 @@
     <p class="source-tag">מקור: <span dir="ltr">lp-approximation.pdf</span>, עמ׳ 27, 34–35</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: איבר בשלוש קבוצות</h2>
+    <div class="hints">
+      <p class="hints-q">איבר נמצא בשלוש קבוצות, וערכיהן בפתרון השברי הם <span dir="ltr">1/2, 1/4, 1/4</span> (סכום 1). (א) מה ההסתברות שהוא מכוסה בסבב אחד? (ב) מה ההסתברות שהוא לא מכוסה אחרי שני סבבים בלתי תלויים?</p>
+      <div class="hint">איבר לא מכוסה בסבב רק אם כל שלוש הקבוצות לא נבחרו. מה ההסתברות שקבוצה עם ערך <span dir="ltr">p</span> לא נבחרת?</div>
+      <div class="hint">ההחלטות על הקבוצות בלתי תלויות, ולכן מכפילים את שלוש ההסתברויות "לא נבחרה". ההסתברות שהאיבר מכוסה היא המשלים של התוצאה.</div>
+      <div class="hint">ל-(ב): הסבבים בלתי תלויים. איבר לא מכוסה אחרי שני סבבים רק אם פספס בשניהם.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א):</strong> ההסתברות שהאיבר לא מכוסה בסבב אחד: <span dir="ltr">(1 − 1/2) · (1 − 1/4) · (1 − 1/4) = 1/2 · 3/4 · 3/4 = 9/32</span>. לכן הוא מכוסה בהסתברות <span dir="ltr">1 − 9/32 = 23/32 ≈ 0.72</span>, וזה אכן לפחות <span dir="ltr">1 − e<sup>−1</sup> ≈ 0.632</span>.</div>
+          <div class="reveal-step"><strong>(ב):</strong> שני סבבים בלתי תלויים, ולכן הוא לא מכוסה בהסתברות <span dir="ltr">(9/32)<sup>2</sup> = 81/1024 ≈ 0.08</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lp-approximation.pdf</span>, עמ׳ 28–31. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>ההסתברות לבחור קבוצה <span dir="ltr">S</span> בסבב</td><td class="hide"><span dir="ltr">p<sub>S</sub></span></td></tr>
+        <tr><td>תוחלת העלות של סבב אחד</td><td class="hide"><span dir="ltr">OPT<sub>f</sub></span></td></tr>
+        <tr><td>ההסתברות שאיבר מכוסה בסבב אחד</td><td class="hide"><span dir="ltr">≥ 1 − e<sup>−1</sup></span></td></tr>
+        <tr><td>מספר הסבבים</td><td class="hide"><span dir="ltr">d · log n</span></td></tr>
+        <tr><td>החסם על מאורע A (הכיסוי לא תקין)</td><td class="hide"><span dir="ltr">Pr[A] ≤ 1/4</span></td></tr>
+        <tr><td>החסם על מאורע B (המחיר גבוה מדי)</td><td class="hide"><span dir="ltr">Pr[B] ≤ 1/4</span></td></tr>
+        <tr><td>החסם על <span dir="ltr">Pr[A או B]</span></td><td class="hide"><span dir="ltr">≤ 1/2</span></td></tr>
+        <tr><td>תוחלת מספר ההרצות (בודקים וחוזרים)</td><td class="hide"><span dir="ltr">≤ 2</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lp-approximation.pdf</span>, עמ׳ 27–35</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">איבר נמצא בארבע קבוצות, וערכיהן בפתרון השברי הם <span dir="ltr">0.7, 0.1, 0.1, 0.1</span> (סכום 1). מה ההסתברות שהאיבר <strong>לא</strong> מכוסה בסבב אחד?</p>

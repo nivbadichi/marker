@@ -70,6 +70,16 @@ match(query):
 
   <section class="lesson-block">
     <h2>4. סטטוס וסדר מילים: הנדירות קודם</h2>
+    <aside class="think">
+      <p class="think-q">כל הצעה היא רשימת מילים, וטבלה אחת מגובבת לפי המילה הראשונה של ההצעה. אם המילה הראשונה היא הנדירה ביותר, מה זה עושה לכמות העבודה בעיבוד מסמך?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>זה חוסך עבודה. הצעה עוברת לטבלה השנייה רק אם המילה הראשונה שלה מופיעה במסמך, ומילה נדירה מופיעה בקושי במסמכים, ולכן רוב ההצעות בכלל לא מגיעות לשלב הבא.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>מייצגים כל הצעה כרשימת מילים בסדר מסוים, עם שני דברים נוספים:</p>
     <ul>
       <li><span class="term" data-term="bid-status">סטטוס</span>: כמה מהמילים הראשונות ברשימה כבר נמצאו במסמך הנוכחי. ההצעה נשמרת באינדקס עם סטטוס 0.</li>
@@ -162,8 +172,48 @@ output matched bids</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">advertising-web.pdf</span>, עמ׳ 43–45</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: סדר וריצה על מסמך</h2>
+    <div class="hints">
+      <p class="hints-q">רשימת המילים הנפוצות, מהנפוצה ביותר: <span dir="ltr">is, big, red</span>. ההצעות: <span dir="ltr">b<sub>1</sub> = {red, apple}</span>, <span dir="ltr">b<sub>2</sub> = {is, big}</span>, <span dir="ltr">b<sub>3</sub> = {zebra}</span>. המסמך: <span dir="ltr">“the red apple is big”</span>. מהו סדר המילים של כל הצעה ושל המסמך, ואילו הצעות יותאמו?</p>
+      <div class="hint">קודם מילים שאינן ברשימת הנפוצות, בסדר לקסיקוגרפי. אחריהן הנפוצות, מהנדירה ביותר לשכיחה ביותר.</div>
+      <div class="hint">סדרו כך את המילים של כל הצעה ואת המסמך. עברו על מילות המסמך לפי הסדר, ובדקו בכל מילה אם היא המילה הראשונה של הצעה.</div>
+      <div class="hint">הצעה שהמילה הראשונה שלה הופיעה עוברת לטבלה החלקית, עם המפתח של המילה הבאה שלה. כשמגיעה המילה האחרונה שלה, ההצעה מותאמת.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>הסדר:</strong> <span dir="ltr">b<sub>1</sub></span>: <span dir="ltr">apple, red</span>. <span dir="ltr">b<sub>2</sub></span>: <span dir="ltr">big, is</span> (big פחות נפוצה מ-is). <span dir="ltr">b<sub>3</sub></span>: <span dir="ltr">zebra</span>. המסמך: <span dir="ltr">apple, the, red, big, is</span> (קודם apple ו-the, שאינן ברשימה, ואז red, big, is).</div>
+          <div class="reveal-step"><span dir="ltr">apple</span>: <span dir="ltr">b<sub>1</sub></span> מתחילה בה, ולכן עוברת לטבלה החלקית עם סטטוס 1 ומפתח <span dir="ltr">red</span>. המילה <span dir="ltr">the</span>: אין הצעות.</div>
+          <div class="reveal-step"><span dir="ltr">red</span>: היא המילה האחרונה של <span dir="ltr">b<sub>1</sub></span>, ולכן <span dir="ltr">b<sub>1</sub></span> מותאמת. המילה <span dir="ltr">big</span>: <span dir="ltr">b<sub>2</sub></span> מתחילה בה, ועוברת לטבלה החלקית עם מפתח <span dir="ltr">is</span>.</div>
+          <div class="reveal-step"><span dir="ltr">is</span>: היא המילה האחרונה של <span dir="ltr">b<sub>2</sub></span>, ולכן גם היא מותאמת.</div>
+          <div class="reveal-step"><strong>הפלט:</strong> <span dir="ltr">b<sub>1</sub>, b<sub>2</sub></span>. ההצעה <span dir="ltr">b<sub>3</sub></span> אפילו לא הועתקה לטבלה החלקית, כי <span dir="ltr">zebra</span> לא במסמך.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">advertising-web.pdf</span>, עמ׳ 41–45. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מפתח הגיבוב בהתאמה מדויקת</td><td class="hide">רשימת מילים ממוינת לקסיקוגרפית</td></tr>
+        <tr><td>הזיכרון בדוגמה של מיליון מפרסמים</td><td class="hide"><span dir="ltr">10<sup>6</sup> × 100 × 100 = 10<sup>10</sup></span> בתים, כ-10 ג׳יגה-בייט</td></tr>
+        <tr><td>סטטוס של הצעה</td><td class="hide">כמה מהמילים הראשונות שלה כבר נמצאו במסמך</td></tr>
+        <tr><td>סדר המילים בהצעה</td><td class="hide">הנדירות קודם</td></tr>
+        <tr><td>מילה שאינה בין <span dir="ltr">n</span> הנפוצות</td><td class="hide">נחשבת נדירה, ובתחילת הסדר לקסיקוגרפית</td></tr>
+        <tr><td>המפתח בטבלת כל ההצעות</td><td class="hide">המילה הראשונה של ההצעה</td></tr>
+        <tr><td>המפתח בטבלה החלקית כשהסטטוס <span dir="ltr">i</span></td><td class="hide">המילה ה-<span dir="ltr">(i + 1)</span></td></tr>
+        <tr><td>מתי הצעה עוברת לרשימת ההתאמות</td><td class="hide">כשהגיעה המילה האחרונה שלה</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">advertising-web.pdf</span>, עמ׳ 38–45</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מפרסם הציע על <span dir="ltr">{red, bike}</span> בהתאמה מדויקת. אילו שאילתות ימצאו את ההצעה?</p>

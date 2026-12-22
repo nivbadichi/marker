@@ -77,6 +77,16 @@
 
   <section class="lesson-block">
     <h2>4. התהליך: משנים איבר אחד בכל פעם</h2>
+    <aside class="think">
+      <p class="think-q">משנים איבר יחיד ב-<span dir="ltr">U</span>, בשורה <span dir="ltr">r</span>. אילו תאים במכפלה <span dir="ltr">U · V</span> משתנים, ומה זה אומר על כמה שגיאה צריך לחשב מחדש?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לפי הפרק, רק שורה <span dir="ltr">r</span> של המכפלה משתנה. לכן מחשבים מחדש רק את ריבועי ההפרשים של התאים הידועים בשורה הזאת, ושאר השגיאה נשארת כמו שהייתה. תא ריק ב-<span dir="ltr">M</span> אין לו תרומה לשגיאה.</p>
+        </div>
+      </div>
+    </aside>
+
     <ul>
       <li>מתחילים מ-<span dir="ltr">U</span> ו-<span dir="ltr">V</span> כלשהן.</li>
       <li>שוב ושוב משנים <strong>איבר יחיד</strong> ב-<span dir="ltr">U</span> או ב-<span dir="ltr">V</span> (זה פשוט יותר) כך שהשגיאה תקטן.</li>
@@ -240,8 +250,47 @@ prediction = (U·V)[i][j]
     <p class="source-tag">מקור: <span dir="ltr">recommender-systems.pdf</span>, עמ׳ 68</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>9. תרגול מודרך: ערך חדש לאיבר ב-U</h2>
+    <div class="hints">
+      <p class="hints-q">נתון <span dir="ltr">d = 2</span>. שורה <span dir="ltr">r</span> של <span dir="ltr">M</span> היא <span dir="ltr">(4, 7, ריק)</span>. שורה <span dir="ltr">r</span> של <span dir="ltr">U</span> היא <span dir="ltr">(x, 2)</span>, והאיבר <span dir="ltr">x</span> הוא זה שמשנים. שורה 1 של <span dir="ltr">V</span> היא <span dir="ltr">(1, 2, 1)</span> ושורה 2 שלה היא <span dir="ltr">(1, 1, 1)</span>. מה הערך החדש של <span dir="ltr">x</span>, ומה ההערכה לתא הריק?</p>
+      <div class="hint">כתבו את <span dir="ltr">p<sub>rj</sub></span> כפונקציה של <span dir="ltr">x</span> לכל עמודה <span dir="ltr">j</span>. שימו לב: רק שורה <span dir="ltr">r</span> של המכפלה תלויה ב-<span dir="ltr">x</span>.</div>
+      <div class="hint">סכמו ריבועי הפרשים רק על העמודות שבהן <span dir="ltr">M</span> לא ריק. מה קורה לעמודה השלישית?</div>
+      <div class="hint">גזרו לפי <span dir="ltr">x</span> ושוו ל-0, או השתמשו בנוסחת המונה והמכנה של הבלוק הקודם.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>שלב 1:</strong> <span dir="ltr">p<sub>r1</sub> = x + 2</span>, <span dir="ltr">p<sub>r2</sub> = 2x + 2</span>, <span dir="ltr">p<sub>r3</sub> = x + 2</span>. העמודה השלישית ריקה ב-<span dir="ltr">M</span>, ולכן אין לה תרומה.</div>
+          <div class="reveal-step"><strong>שלב 2:</strong> השגיאה: <span dir="ltr">(4 − x − 2)<sup>2</sup> + (7 − 2x − 2)<sup>2</sup> = (2 − x)<sup>2</sup> + (5 − 2x)<sup>2</sup></span>. הנגזרת: <span dir="ltr">−2(2 − x) − 4(5 − 2x) = 0</span>, כלומר <span dir="ltr">10x = 24</span>.</div>
+          <div class="reveal-step"><strong>שלב 3:</strong> <span dir="ltr">x = 2.4</span>. בנוסחה: המונה <span dir="ltr">1·(4 − 2) + 2·(7 − 2) = 12</span>, המכנה <span dir="ltr">1<sup>2</sup> + 2<sup>2</sup> = 5</span>, והמנה <span dir="ltr">12/5 = 2.4</span>.</div>
+          <div class="reveal-step"><strong>שלב 4:</strong> השורה במכפלה היא <span dir="ltr">(4.4, 6.8, 4.4)</span>. ההפרשים בתאים הידועים הם <span dir="ltr">−0.4</span> ו-<span dir="ltr">0.2</span>, וסכום הריבועים <span dir="ltr">0.2</span>. ההערכה לתא הריק היא <span dir="ltr">4.4</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">recommender-systems.pdf</span>, עמ׳ 55–56. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>9. בדקו את עצמכם</h2>
+    <h2>10. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">M</span></td><td class="hide">מטריצת התועלת, <span dir="ltr">n</span> שורות ו-<span dir="ltr">m</span> עמודות</td></tr>
+        <tr><td><span dir="ltr">U</span></td><td class="hide"><span dir="ltr">n</span> שורות ו-<span dir="ltr">d</span> עמודות</td></tr>
+        <tr><td><span dir="ltr">V</span></td><td class="hide"><span dir="ltr">d</span> שורות ו-<span dir="ltr">m</span> עמודות</td></tr>
+        <tr><td>מה מחפשים</td><td class="hide"><span dir="ltr">U</span> ו-<span dir="ltr">V</span> כך ש-<span dir="ltr">U · V</span> מקרבת את <span dir="ltr">M</span> בתאים הלא ריקים</td></tr>
+        <tr><td>ערך התחלה לכל איבר (הממוצע של האיברים הלא ריקים <span dir="ltr">a</span>)</td><td class="hide"><span dir="ltr">e = √(a / d)</span></td></tr>
+        <tr><td>המכנה של הערך החדש <span dir="ltr">x</span> ב-<span dir="ltr">U</span></td><td class="hide"><span dir="ltr">Σ<sub>j</sub> v<sub>sj</sub><sup>2</sup></span></td></tr>
+        <tr><td>תרומה של תא ריק ב-<span dir="ltr">M</span> לשגיאה</td><td class="hide">אין</td></tr>
+        <tr><td>מניעת התאמת יתר: מזיזים איבר</td><td class="hide">חצי מהדרך לערך האופטימלי</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">recommender-systems.pdf</span>, עמ׳ 38–68</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
     <div class="quiz">
       <p class="quiz-q">יש 1,000 משתמשים ו-2,000 פריטים, ובוחרים <span dir="ltr">d = 10</span>. כמה איברים יש ב-<span dir="ltr">U</span> וב-<span dir="ltr">V</span> יחד?</p>
       <ul class="quiz-opts">

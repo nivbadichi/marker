@@ -61,6 +61,16 @@
 
   <section class="lesson-block">
     <h2>4. מה עושים במרחב לא-אוקלידי: נציג מרכזי</h2>
+    <aside class="think">
+      <p class="think-q">הנתונים הם מחרוזות, ואין ממוצע של שתי מחרוזות. איזו נקודה אפשר בכל זאת להשתמש בה כ"מיקום" של אשכול?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>נקודה מתוך האשכול עצמו. במרחב לא-אוקלידי ה"מיקומים" היחידים הם הנקודות עצמן, ולכן בוחרים את הנקודה הקרובה ביותר לשאר, הנציג המרכזי.</p>
+        </div>
+      </div>
+    </aside>
+
 <p>במרחב לא-אוקלידי ה"מיקומים" היחידים שאפשר לדבר עליהם הם הנקודות עצמן. אין "ממוצע" של שתי נקודות.</p>
 <p><strong>גישה 1:</strong> מייצגים אשכול בעזרת <span class="term" data-term="clustroid">נציג מרכזי</span> (<span dir="ltr">clustroid</span>): נקודת הנתונים ה"קרובה ביותר" לשאר הנקודות.
 בחישוב מרחקים בין אשכולות מתייחסים אליו כאילו היה מרכז הכובד.</p>
@@ -122,8 +132,48 @@ while more clusters are wanted:
     <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 18</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: מי מתמזג ראשון</h2>
+    <div class="hints">
+      <p class="hints-q">על המישור שלושה אשכולות: <span dir="ltr">A = {(1,1), (3,1)}</span>, <span dir="ltr">B = {(6,1)}</span>, <span dir="ltr">C = {(2,4)}</span>. לפי מרחק בין מרכזי כובד, איזה זוג ממזגים ראשון, ומה מרכז הכובד של האשכול הממוזג?</p>
+      <div class="hint">חשבו את מרכז הכובד של <span dir="ltr">A</span>: הממוצע בכל ציר. של <span dir="ltr">B</span> ו-<span dir="ltr">C</span> הוא הנקודה עצמה.</div>
+      <div class="hint">חשבו את שלושת המרחקים בין מרכזי הכובד. שימו לב: אפשר לקרוא אותם מהמרחק בציר אחד או בשני צירים.</div>
+      <div class="hint">מרכז הכובד של האשכול הממוזג הוא הממוצע של כל נקודות הנתונים בו, לא הממוצע של שני מרכזי הכובד.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step">מרכז <span dir="ltr">A</span>: <span dir="ltr">((1+3)/2, (1+1)/2) = (2, 1)</span>.</div>
+          <div class="reveal-step">המרחקים: <span dir="ltr">A–B</span> הוא 4 (הפרש בציר ראשון), <span dir="ltr">A–C</span> הוא 3 (הפרש בציר שני), <span dir="ltr">B–C = √(16 + 9) = 5</span>.</div>
+          <div class="reveal-step">הקטן ביותר הוא <span dir="ltr">A–C</span>, ולכן ממזגים אותם.</div>
+          <div class="reveal-step">מרכז הכובד החדש: הממוצע של <span dir="ltr">(1,1), (3,1), (2,4)</span>, כלומר <span dir="ltr">(6/3, 6/3) = (2, 2)</span>.</div>
+          <div class="reveal-step">הממוצע של שני מרכזי הכובד היה נותן <span dir="ltr">(2, 2.5)</span>, וזה לא נכון: מרכז כובד הוא ממוצע של הנקודות.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 12–13. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מרכז כובד של אשכול</td><td class="hide">ממוצע נקודות הנתונים שלו</td></tr>
+        <tr><td>מרחק בין אשכולות במקרה האוקלידי</td><td class="hide">המרחק בין מרכזי הכובד</td></tr>
+        <tr><td>נציג מרכזי</td><td class="hide">נקודת נתונים קיימת, ה"קרובה ביותר" לשאר</td></tr>
+        <tr><td>הנציג לפי סכום ריבועים</td><td class="hide"><span dir="ltr">min<sub>c</sub> Σ<sub>x∈C</sub> d(x, c)<sup>2</sup></span></td></tr>
+        <tr><td>גישה 2: מרחק בין אשכולות</td><td class="hide">המינימום של המרחקים בין שתי נקודות, אחת מכל אשכול</td></tr>
+        <tr><td>קוטר של אשכול</td><td class="hide">המרחק המקסימלי בין שתי נקודות בו</td></tr>
+        <tr><td>זמן המימוש הנאיבי</td><td class="hide"><span dir="ltr">O(N<sup>3</sup>)</span></td></tr>
+        <tr><td>זמן עם תור עדיפויות</td><td class="hide"><span dir="ltr">O(N<sup>2</sup> log N)</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 12–18</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 <div class="quiz">
 <p class="quiz-q">אשכול מכיל את הנקודות <span dir="ltr">(2,1)</span>, <span dir="ltr">(4,3)</span>, <span dir="ltr">(6,8)</span>. מהו מרכז הכובד שלו?</p>
 <ul class="quiz-opts">

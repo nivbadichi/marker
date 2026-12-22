@@ -158,6 +158,16 @@ s.t. for all i:  yᵢ(w · xᵢ + b) ≥ γ</code></pre>
 
   <section class="lesson-block">
     <h2>8. המקרה הקשיח: SVM עם אילוצים</h2>
+    <aside class="think">
+      <p class="think-q">בבלוק הקודם יצא שאחרי הנרמול <span dir="ltr">γ = 1/‖w‖</span>. אם רוצים שוליים גדולים, מה צריך לקרות ל-<span dir="ltr">‖w‖</span>, ואיך זה משנה את הבעיה שפותרים?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>צריך להקטין את <span dir="ltr">‖w‖</span>. לכן במקום למקסם את <span dir="ltr">γ</span> מזערים את <span dir="ltr">‖w‖</span>, ומזערים שקול את <span dir="ltr">½‖w‖<sup>2</sup></span>, בתנאי ש-<span dir="ltr">y<sub>i</sub>(w · x<sub>i</sub> + b) ≥ 1</span> לכל דוגמה.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>ההתחלה הייתה <span dir="ltr">max γ</span> בתנאי <span dir="ltr">y<sub>i</sub>(w · x<sub>i</sub> + b) ≥ γ</span>, אבל <span dir="ltr">w</span> יכול לגדול בלי גבול. אחרי הנרמול <span dir="ltr">γ = 1/‖w‖</span>, ולכן:</p>
 <pre><code>arg max γ = arg max 1/‖w‖
           = arg min ‖w‖
@@ -209,8 +219,46 @@ s.t. for all i:  yᵢ(w · xᵢ + b) ≥ 1</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">svm.pdf</span>, עמ׳ 15</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>10. תרגול מודרך: ביטחון ושוליים</h2>
+    <div class="hints">
+      <p class="hints-q">הקו <span dir="ltr">w · x + b = 0</span> עם <span dir="ltr">w = (0.6, 0.8)</span> ו-<span dir="ltr">b = −2</span>. שלוש דוגמאות: <span dir="ltr">(5, 0)</span> עם <span dir="ltr">y = +1</span>, <span dir="ltr">(1, 1)</span> עם <span dir="ltr">y = −1</span>, <span dir="ltr">(2, 2)</span> עם <span dir="ltr">y = +1</span>. מה הביטחון <span dir="ltr">γ<sub>i</sub></span> של כל אחת, והאם כולן מסווגות נכון? מה השוליים?</p>
+      <div class="hint">בדקו קודם ש-<span dir="ltr">‖w‖ = 1</span>, כי רק אז <span dir="ltr">|w · x + b|</span> הוא המרחק מהקו.</div>
+      <div class="hint">לכל דוגמה חשבו <span dir="ltr">w · x + b</span> ואז כפלו ב-<span dir="ltr">y<sub>i</sub></span>. ביטחון חיובי אומר חיזוי נכון.</div>
+      <div class="hint">השוליים הם המרחק של הדוגמה הקרובה ביותר, כלומר הקטן מבין שלושת הביטחונות.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>שלב 1:</strong> <span dir="ltr">‖w‖<sup>2</sup> = 0.36 + 0.64 = 1</span>, ולכן הנוסחה תקפה.</div>
+          <div class="reveal-step"><strong>שלב 2:</strong> <span dir="ltr">(5, 0)</span>: <span dir="ltr">3 − 2 = 1</span>, ביטחון <span dir="ltr">1</span>. <span dir="ltr">(1, 1)</span>: <span dir="ltr">0.6 + 0.8 − 2 = −0.6</span>, ובכפל ב-<span dir="ltr">−1</span> ביטחון <span dir="ltr">0.6</span>. <span dir="ltr">(2, 2)</span>: <span dir="ltr">1.2 + 1.6 − 2 = 0.8</span>, ביטחון <span dir="ltr">0.8</span>.</div>
+          <div class="reveal-step"><strong>שלב 3:</strong> כל הביטחונות חיוביים, ולכן כל הדוגמאות מסווגות נכון. השוליים הם <span dir="ltr">min = 0.6</span>, והדוגמה הקרובה ביותר לקו היא <span dir="ltr">(1, 1)</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">svm.pdf</span>, עמ׳ 8–10. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>10. בדקו את עצמכם</h2>
+    <h2>11. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>השוליים <span dir="ltr">γ</span></td><td class="hide">המרחק של הדוגמה הקרובה ביותר מקו ההחלטה</td></tr>
+        <tr><td><span dir="ltr">SVM</span> בוחרת</td><td class="hide">את המפריד עם השוליים הגדולים ביותר</td></tr>
+        <tr><td>המרחק של נקודה <span dir="ltr">A</span> מהקו כש-<span dir="ltr">‖w‖ = 1</span></td><td class="hide"><span dir="ltr">|w · A + b|</span></td></tr>
+        <tr><td>הביטחון בדוגמה <span dir="ltr">i</span></td><td class="hide"><span dir="ltr">γ<sub>i</sub> = (w · x<sub>i</sub> + b) · y<sub>i</sub></span></td></tr>
+        <tr><td>וקטורים תומכים</td><td class="hide">הנקודות שיושבות על מישורי השוליים</td></tr>
+        <tr><td>מספר הווקטורים התומכים בדרך כלל, בנתונים ב-<span dir="ltr">d</span> ממדים</td><td class="hide"><span dir="ltr">d + 1</span></td></tr>
+        <tr><td>השוליים אחרי הנרמול</td><td class="hide"><span dir="ltr">γ = 1/‖w‖</span></td></tr>
+        <tr><td>SVM עם אילוצים קשיחים: מזערים</td><td class="hide"><span dir="ltr">½‖w‖<sup>2</sup></span> בתנאי <span dir="ltr">y<sub>i</sub>(w · x<sub>i</sub> + b) ≥ 1</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">svm.pdf</span>, עמ׳ 6–14</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>12. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מודל טועה ב-1% על נתוני האימון וב-30% על נתונים שהוחזקו בצד. מה המסקנה?</p>

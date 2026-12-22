@@ -14,6 +14,16 @@
 
   <section class="lesson-block">
     <h2>1. הבעיה: אשכולות בכל צורה</h2>
+    <aside class="think">
+      <p class="think-q">K-means ו-BFR מייצגים אשכול סביב מרכז כובד אחד, וצריכים אשכולות שנראים כמו אליפסות. איך אפשר לייצג אשכול בצורה כלשהי, בלי הנחה כזו?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לא בנקודה אחת אלא באוסף של <strong>נקודות מייצגות</strong> (<span dir="ltr">representative points</span>). זה הרעיון של CURE: האוסף יכול לעקוב אחרי צורה כלשהי של האשכול.</p>
+        </div>
+      </div>
+    </aside>
+
 <p>הבעיה ב-<span class="term" data-term="bfr">BFR</span> וב-<span class="term" data-term="k-means">K-means</span>: ההנחה שאשכולות מפולגים נורמלית בכל ממד, ושהצירים קבועים. אליפסות בזווית אינן מתאימות.</p>
 <p><span class="term" data-term="cure">אלגוריתם CURE</span> (<span dir="ltr">Clustering Using REpresentatives</span>):</p>
 <ul>
@@ -179,8 +189,47 @@ pass 2:
     <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 60</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>10. תרגול מודרך: דליים בזרם</h2>
+    <div class="hints">
+      <p class="hints-q">בזרם נתונים עם <span dir="ltr">p = 2</span>, הגיעו 14 איברים ושום דלי לא פג. מהם גדלי הדליים, מהחדש לישן? ואילו דליים משמשים לשאילתה על <span dir="ltr">m = 6</span> הנקודות האחרונות?</p>
+      <div class="hint">כל 2 איברים נוצר דלי חדש בגודל 2. עקבו אחרי הרשימה אחרי 2, 4, 6, 8 איברים.</div>
+      <div class="hint">כשיש שלושה דליים באותו גודל, ממזגים את שני הישנים והגודל מוכפל. המיזוג עלול להמשיך אם נוצרו שוב שלושה באותו גודל.</div>
+      <div class="hint">אחרי 12 איברים הגדלים מהחדש לישן הם 2, 2, 4, 4. מה קורה כשמגיע הדלי של האיברים 13–14? לשאילתה: בוחרים את קבוצת הדליים הקטנה ביותר, מהחדשים, שמכסה את <span dir="ltr">m</span> הנקודות.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step">אחרי 2 איברים: <span dir="ltr">2</span>. אחרי 4: <span dir="ltr">2, 2</span>. אחרי 6: שלושה דליים של 2, ממזגים את שני הישנים, ומקבלים <span dir="ltr">2, 4</span> (מהחדש לישן).</div>
+          <div class="reveal-step">אחרי 8: <span dir="ltr">2, 2, 4</span>. אחרי 10: שלושה של 2, ממזגים, ומקבלים <span dir="ltr">2, 4, 4</span>. אחרי 12: <span dir="ltr">2, 2, 4, 4</span>.</div>
+          <div class="reveal-step">אחרי 14: שלושה דליים של 2, ממזגים שניים ל-4, ועכשיו יש שלושה דליים של 4, ולכן ממזגים את שני הישנים ל-8. התוצאה, מהחדש לישן: <span dir="ltr">2, 4, 8</span> (סך הכול 14).</div>
+          <div class="reveal-step"><strong>השאילתה על <span dir="ltr">m = 6</span>:</strong> הדלי החדש מכסה 2 נקודות, עם הדלי של 4 יש 6, ולכן שני הדליים החדשים מספיקים. זה פחות מ-<span dir="ltr">2m = 12</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 56–60. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>10. בדקו את עצמכם</h2>
+    <h2>11. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>איך CURE מייצג אשכול</td><td class="hide">אוסף נקודות מייצגות</td></tr>
+        <tr><td>איזה מרחב CURE מניח</td><td class="hide">אוקלידי</td></tr>
+        <tr><td>הזזת המייצגות לעבר מרכז הכובד</td><td class="hide">למשל 20%; מקטינה רגישות לחריגות</td></tr>
+        <tr><td>מעבר 2 של CURE</td><td class="hide">כל נקודה לאשכול של המייצגת הקרובה אליה</td></tr>
+        <tr><td>איך BFR מייצג אשכול</td><td class="hide"><span dir="ltr">N, SUM, SUMSQ</span></td></tr>
+        <tr><td>איך K-means מייצג אשכול</td><td class="hide">מרכז כובד</td></tr>
+        <tr><td>מקסימום דליים מאותו גודל</td><td class="hide">שניים</td></tr>
+        <tr><td>גודל קבוצת הדליים שעונה לשאילתה על <span dir="ltr">m</span></td><td class="hide">לכל היותר <span dir="ltr">2m</span> נקודות</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 46–60</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>12. בדקו את עצמכם</h2>
 <div class="quiz">
 <p class="quiz-q">עם <span dir="ltr">p = 2</span> הגיעו 10 איברי זרם, ושום דלי לא פג. אילו גדלי דליים קיימים, מהחדש לישן?</p>
 <ul class="quiz-opts">

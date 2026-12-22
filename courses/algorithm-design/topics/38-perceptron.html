@@ -59,6 +59,16 @@
 
   <section class="lesson-block">
     <h2>3. אימון: לתקן רק כשטועים</h2>
+    <aside class="think">
+      <p class="think-q">הפרספטרון חזה <span dir="ltr">+1</span> על דוגמה שהתווית שלה <span dir="ltr">−1</span>, כלומר <span dir="ltr">w · x</span> גדול מדי. הווקטורים באורך 1. איזה שינוי ב-<span dir="ltr">w</span> יקטין את <span dir="ltr">w · x</span> על הדוגמה הזאת?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>להחסיר ממנה את <span dir="ltr">x</span>: <span dir="ltr">w − ηx</span>. אז <span dir="ltr">(w − ηx) · x = w · x − η‖x‖<sup>2</sup> = w · x − η</span>, כי <span dir="ltr">‖x‖ = 1</span>. זה בדיוק העדכון <span dir="ltr">w + η · y · x</span> כש-<span dir="ltr">y = −1</span>.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>החיזוי הוא <span dir="ltr">y′ = sign(w · x)</span>. כך מוצאים את <span dir="ltr">w</span>:</p>
 <pre><code>w(0) = 0
 for t = 0, 1, 2, ...:
@@ -212,8 +222,47 @@ for t = 0, 1, 2, ...:
     <p class="source-tag">מקור: <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 37</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>9. תרגול מודרך: מעבר ראשון על נקודות</h2>
+    <div class="hints">
+      <p class="hints-q">הסף <span dir="ltr">θ = 0</span>, <span dir="ltr">η = 1</span>, וכש-<span dir="ltr">w · x = 0</span> חוזים <span dir="ltr">+1</span>. שלוש נקודות באורך 1, לפי הסדר: <span dir="ltr">(0, 1)</span> עם <span dir="ltr">y = +1</span>, ואחריה <span dir="ltr">(1, 0)</span> עם <span dir="ltr">y = −1</span>, ואחריה <span dir="ltr">(0.6, 0.8)</span> עם <span dir="ltr">y = +1</span>. מתחילים מ-<span dir="ltr">w = (0, 0)</span>. כמה טעויות יש במעבר הראשון, מה <span dir="ltr">w</span> בסופו, והאם מעבר שני משנה משהו?</p>
+      <div class="hint">לכל נקודה חשבו <span dir="ltr">w · x</span> עם ה-<span dir="ltr">w</span> הנוכחי, והשוו את הסימן לתווית.</div>
+      <div class="hint">בטעות מעדכנים <span dir="ltr">w ← w + η · y · x</span>, והנקודה הבאה כבר נבדקת מול ה-<span dir="ltr">w</span> החדש. בלי טעות לא משנים דבר.</div>
+      <div class="hint">במעבר השני בדקו שוב את שלוש הנקודות מול ה-<span dir="ltr">w</span> שהתקבל בסוף המעבר הראשון.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>נקודה ראשונה:</strong> <span dir="ltr">w · x = 0</span>, חוזים <span dir="ltr">+1</span>. נכון, אין שינוי.</div>
+          <div class="reveal-step"><strong>נקודה שנייה:</strong> <span dir="ltr">w · x = 0</span>, חוזים <span dir="ltr">+1</span> אבל התווית <span dir="ltr">−1</span>. טעות: <span dir="ltr">w = (0, 0) − (1, 0) = (−1, 0)</span>.</div>
+          <div class="reveal-step"><strong>נקודה שלישית:</strong> <span dir="ltr">w · x = −0.6</span>, חוזים <span dir="ltr">−1</span> אבל התווית <span dir="ltr">+1</span>. טעות: <span dir="ltr">w = (−1, 0) + (0.6, 0.8) = (−0.4, 0.8)</span>.</div>
+          <div class="reveal-step"><strong>מעבר שני:</strong> הערכים <span dir="ltr">w · x</span> הם <span dir="ltr">0.8</span>, <span dir="ltr">−0.4</span>, <span dir="ltr">0.4</span>, וכולם בסימן הנכון. סך הכול 2 טעויות, והאלגוריתם התכנס.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 29, 32. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>9. בדקו את עצמכם</h2>
+    <h2>10. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>כלל ההחלטה</td><td class="hide"><span dir="ltr">+1</span> כאשר <span dir="ltr">w · x ≥ θ</span>, אחרת <span dir="ltr">−1</span></td></tr>
+        <tr><td>החיזוי באימון</td><td class="hide"><span dir="ltr">y′ = sign(w · x)</span></td></tr>
+        <tr><td>העדכון כשיש טעות</td><td class="hide"><span dir="ltr">w + η · y · x</span></td></tr>
+        <tr><td>דוגמה שסווגה נכון</td><td class="hide">אין שינוי (האלגוריתם שמרני)</td></tr>
+        <tr><td>נתונים ניתנים להפרדה</td><td class="hide">האלגוריתם יתכנס (משפט ההתכנסות)</td></tr>
+        <tr><td>נתונים שלא ניתנים להפרדה</td><td class="hide">חזרה על אותם משקלים, לולאה אינסופית (משפט המחזור)</td></tr>
+        <tr><td>חסם הטעויות באימון</td><td class="hide">קטן מ-<span dir="ltr">1 / γ<sup>2</sup></span></td></tr>
+        <tr><td>יותר משתי מחלקות</td><td class="hide">וקטור <span dir="ltr">w<sub>c</sub></span> לכל מחלקה, ונבחרת <span dir="ltr">arg max<sub>c</sub> w<sub>c</sub> · x</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 29–36</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">נתון <span dir="ltr">w = (2, −1)</span> וסף <span dir="ltr">θ = 1</span>. מה החיזוי עבור <span dir="ltr">x = (0.6, 0.8)</span>?</p>

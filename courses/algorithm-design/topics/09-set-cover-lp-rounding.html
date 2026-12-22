@@ -51,6 +51,16 @@
 
   <section class="lesson-block">
     <h2>3. האלגוריתם: Set-Cover-via-LP-Rounding</h2>
+    <aside class="think">
+      <p class="think-q">לפני שרואים את האלגוריתם: במופע שבו כל איבר מופיע בקבוצה אחת בלבד: מה <span dir="ltr">f</span> במקרה הזה, ומה אילוץ הכיסוי של איבר אומר על הערך השברי של הקבוצה היחידה שלו?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p><span dir="ltr">f = 1</span>, כי כל איבר מופיע בקבוצה אחת. האילוץ אומר שסכום הערכים של הקבוצות של האיבר הוא לפחות 1, ויש לו רק קבוצה אחת, ולכן ערכה לפחות 1. הסף <span dir="ltr">1/f</span> הוא אז 1, וכל קבוצה כזאת עוברת אותו.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>כך הוא מופיע בשקף:</p>
 <pre><code>Set-Cover-via-LP-Rounding(X,F)
 1) f ⟵ max_{x∈X} frequency(x)
@@ -133,8 +143,46 @@
     <p class="source-tag">מקור: <span dir="ltr">lp-approximation.pdf</span>, עמ׳ 16, 25–26, 49 (ההרצה עצמה אינה מהשקפים)</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: עיגול במופע חדש</h2>
+    <div class="hints">
+      <p class="hints-q">נתון <span dir="ltr">X = {a, b, c}</span> וארבע קבוצות בעלות 1 כל אחת: <span dir="ltr">S1 = {a, b}</span>, <span dir="ltr">S2 = {a, c}</span>, <span dir="ltr">S3 = {a}</span>, <span dir="ltr">S4 = {b, c}</span>. הפתרון שהרלקסציה מחזירה הוא <span dir="ltr">x<sub>S1</sub> = x<sub>S2</sub> = x<sub>S4</sub> = 1/2</span> ו-<span dir="ltr">x<sub>S3</sub> = 0</span> (עלות שברית <span dir="ltr">3/2</span>). מה <span dir="ltr">f</span>? אילו קבוצות האלגוריתם בוחר, ומה עלות הכיסוי? האם היא עומדת בהבטחה <span dir="ltr">f · OPT<sub>f</sub></span>?</p>
+      <div class="hint">לכל איבר ספרו בכמה קבוצות הוא מופיע. <span dir="ltr">f</span> הוא המקסימום.</div>
+      <div class="hint">הסף הוא <span dir="ltr">1/f</span>. בדקו לכל קבוצה אם <span dir="ltr">x<sub>S</sub> ≥ 1/f</span>.</div>
+      <div class="hint">עלות הכיסוי היא סכום העלויות של הקבוצות שנבחרו. השוו אותה ל-<span dir="ltr">f</span> כפול עלות הכיסוי השברי <span dir="ltr">3/2</span>.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>התדירות:</strong> <span dir="ltr">a</span> ב-<span dir="ltr">S1, S2, S3</span> (3 קבוצות), <span dir="ltr">b</span> ב-<span dir="ltr">S1, S4</span>, <span dir="ltr">c</span> ב-<span dir="ltr">S2, S4</span>. לכן <span dir="ltr">f = 3</span>.</div>
+          <div class="reveal-step"><strong>הבחירה:</strong> הסף <span dir="ltr">1/3</span>. הקבוצות <span dir="ltr">S1, S2, S4</span> בערך <span dir="ltr">1/2 ≥ 1/3</span> נבחרות, ו-<span dir="ltr">S3</span> בערך 0 נזרקת. אכן <span dir="ltr">a</span> ב-<span dir="ltr">S1</span>, <span dir="ltr">b</span> ב-<span dir="ltr">S1</span>, <span dir="ltr">c</span> ב-<span dir="ltr">S2</span>: הכיסוי חוקי.</div>
+          <div class="reveal-step"><strong>העלות:</strong> <span dir="ltr">c(C) = 3</span>. ההבטחה: <span dir="ltr">f · OPT<sub>f</sub> = 3 · 3/2 = 4.5</span>, ו-<span dir="ltr">3 ≤ 4.5</span>. העלות עומדת בהבטחה.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lp-approximation.pdf</span>, עמ׳ 25–26. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה עושה עיגול</td><td class="hide">הופך ערך שברי ל-0 או ל-1</td></tr>
+        <tr><td><span dir="ltr">f</span></td><td class="hide"><span dir="ltr">max<sub>x∈X</sub> frequency(x)</span></td></tr>
+        <tr><td>כלל הבחירה של הקבוצות</td><td class="hide"><span dir="ltr">x<sub>S</sub> ≥ 1/f</span></td></tr>
+        <tr><td>יחס הקירוב של האלגוריתם</td><td class="hide"><span dir="ltr">f</span></td></tr>
+        <tr><td>העיגול הפשוט (כל ערך שאינו אפס ל-1)</td><td class="hide">עלול להגדיל את העלות פי <span dir="ltr">Ω(n)</span></td></tr>
+        <tr><td>בכמה העיגול מגדיל את <span dir="ltr">x<sub>S</sub></span> של קבוצה שנבחרה</td><td class="hide">לכל היותר פי <span dir="ltr">f</span></td></tr>
+        <tr><td>בדוגמת המשולש: <span dir="ltr">f</span></td><td class="hide">2</td></tr>
+        <tr><td>בדוגמת המשולש: עלות הכיסוי שנבחר</td><td class="hide">3</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lp-approximation.pdf</span>, עמ׳ 25–26</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q"><span dir="ltr">X = {1, …, 6}</span>, והקבוצות <span dir="ltr">A = {1,2,3,4}</span>, <span dir="ltr">B = {1,5}</span>, <span dir="ltr">C = {2,5}</span>, <span dir="ltr">D = {3,6}</span>, <span dir="ltr">E = {4,6}</span>. מה <span dir="ltr">f</span>, ומה הסף של האלגוריתם?</p>

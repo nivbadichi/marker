@@ -51,6 +51,16 @@
 
   <section class="lesson-block">
     <h2>3. ההגדרה של TF-IDF</h2>
+    <aside class="think">
+      <p class="think-q">מילה מופיעה כמעט בכל המסמכים במאגר. האם היא מבדילה בין המסמכים? איזה ציון היית רוצה שתקבל בפרופיל של מסמך, ולמה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>היא לא מבדילה, ולכן הציון שלה צריך להיות קרוב ל-0. זה מה שעושה <span dir="ltr">IDF</span>: כשהמילה כמעט בכל המסמכים, <span dir="ltr">N / n<sub>i</sub></span> קרוב ל-1, הלוגריתם קרוב ל-0, וגם המכפלה עם <span dir="ltr">TF</span> נשארת קרובה ל-0.</p>
+        </div>
+      </div>
+    </aside>
+
     <ul>
       <li>התדירות <span dir="ltr">f<sub>ij</sub></span>: כמה פעמים מופיע מונח <span dir="ltr">i</span> במסמך <span dir="ltr">j</span>.</li>
       <li>הציון <span dir="ltr">TF</span>: <span dir="ltr">TF<sub>ij</sub> = f<sub>ij</sub> / max<sub>k</sub> f<sub>kj</sub></span></li>
@@ -167,8 +177,46 @@ for user x:
     <p class="source-tag">מקור: <span dir="ltr">recommender-systems.pdf</span>, עמ׳ 15–16</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: ניקוד TF-IDF</h2>
+    <div class="hints">
+      <p class="hints-q">במאגר יש <span dir="ltr">2<sup>14</sup></span> מסמכים, ומילה מופיעה ב-<span dir="ltr">2<sup>9</sup></span> מהם. במסמך <span dir="ltr">j</span> היא מופיעה 3 פעמים, והתדירות המקסימלית של מונח במסמך היא 12. מה הניקוד שלה ב-<span dir="ltr">j</span> (לוגריתם בבסיס 2)? ומה היה הניקוד אילו הייתה המילה השכיחה ביותר במסמך אחר?</p>
+      <div class="hint">התחילו ב-<span dir="ltr">IDF</span>: מה היחס <span dir="ltr">N / n<sub>i</sub></span>, ומה הלוגריתם שלו?</div>
+      <div class="hint">חשבו את <span dir="ltr">TF</span>: התדירות של המילה במסמך, מחולקת בתדירות המקסימלית באותו מסמך.</div>
+      <div class="hint">הניקוד הוא <span dir="ltr">TF</span> כפול <span dir="ltr">IDF</span>. מה <span dir="ltr">TF</span> של המילה השכיחה ביותר במסמך?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>שלב 1:</strong> <span dir="ltr">IDF = log<sub>2</sub>(2<sup>14</sup> / 2<sup>9</sup>) = log<sub>2</sub> 2<sup>5</sup> = 5</span>.</div>
+          <div class="reveal-step"><strong>שלב 2:</strong> <span dir="ltr">TF = 3 / 12 = 1/4</span>, ולכן הניקוד ב-<span dir="ltr">j</span> הוא <span dir="ltr">(1/4) × 5 = 1.25</span>.</div>
+          <div class="reveal-step"><strong>שלב 3:</strong> במסמך שבו המילה היא השכיחה ביותר <span dir="ltr">TF = 1</span>, והניקוד הוא <span dir="ltr">1 × 5 = 5</span>. אותה מילה, אותו <span dir="ltr">IDF</span>, ורק <span dir="ltr">TF</span> שונה.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">recommender-systems.pdf</span>, עמ׳ 12–13. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>הרעיון של הגישה</td><td class="hide">ממליצים על פריטים הדומים לאלה שהמשתמש דירג גבוה</td></tr>
+        <tr><td>פרופיל פריט</td><td class="hide">קבוצה (וקטור) של תכונות</td></tr>
+        <tr><td><span dir="ltr">TF<sub>ij</sub></span></td><td class="hide"><span dir="ltr">f<sub>ij</sub> / max<sub>k</sub> f<sub>kj</sub></span></td></tr>
+        <tr><td><span dir="ltr">IDF<sub>i</sub></span></td><td class="hide"><span dir="ltr">log (N / n<sub>i</sub>)</span></td></tr>
+        <tr><td>הניקוד <span dir="ltr">w<sub>ij</sub></span></td><td class="hide"><span dir="ltr">TF<sub>ij</sub> × IDF<sub>i</sub></span></td></tr>
+        <tr><td><span dir="ltr">TF</span> של המונח השכיח ביותר במסמך</td><td class="hide"><span dir="ltr">1</span></td></tr>
+        <tr><td>הניבוי של התועלת</td><td class="hide">דמיון קוסינוס: <span dir="ltr">u(x, i) = cos(x, i)</span></td></tr>
+        <tr><td>חיסרון: לא ממליצים מחוץ לפרופיל של המשתמש</td><td class="hide">התמחות יתר (<span dir="ltr">Overspecialization</span>)</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">recommender-systems.pdf</span>, עמ׳ 9–16</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
     <div class="quiz">
       <p class="quiz-q">במאגר <span dir="ltr">2<sup>16</sup></span> מסמכים. מילה מופיעה ב-<span dir="ltr">2<sup>6</sup></span> מהם, ובמסמך מסוים 5 פעמים, כשהתדירות המקסימלית בו 25. מה ניקוד <span dir="ltr">TF-IDF</span> (לוגריתם בבסיס 2)?</p>
       <ul class="quiz-opts">

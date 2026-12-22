@@ -126,6 +126,16 @@
 
   <section class="lesson-block">
     <h2>5. הגברה: בניית AND ובניית OR</h2>
+    <aside class="think">
+      <p class="think-q">לשתי נקודות <span dir="ltr">x</span> ו-<span dir="ltr">y</span> יש הסתברות <span dir="ltr">0.7</span> ש-<span dir="ltr">h(x) = h(y)</span> לפונקציה אקראית אחת מהמשפחה. מרכיבים פונקציה חדשה משתי פונקציות בלתי תלויות, כך שהיא אומרת "שווים" רק אם <strong>שתיהן</strong> אומרות "שווים". מה ההסתברות שהיא אומרת "שווים"?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p><span dir="ltr">0.7 · 0.7 = 0.49</span>. הפונקציות בלתי תלויות, ולכן מכפילים. זו בניית AND: עם <span dir="ltr">r</span> פונקציות ההסתברות היא <span dir="ltr">p<sup>r</sup></span>.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       משפחה בסיסית בדרך כלל לא מספיק חדה: <span dir="ltr">p<sub>1</sub></span> לא מספיק קרוב ל-1 ו-<span dir="ltr">p<sub>2</sub></span> לא מספיק קרוב ל-0.
       טכניקת הרצועות שהוסברה למטריצות חתימה עוברת גם להקשר הכללי הזה, ואפשר לעשות LSH עם כל משפחה (<span dir="ltr">d<sub>1</sub>, d<sub>2</sub>, p<sub>1</sub>, p<sub>2</sub></span>)-רגישה.
@@ -253,8 +263,46 @@
     <p class="source-tag">מקור: <span dir="ltr">finding-similar-items-2.pdf</span>, עמ׳ 14</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>9. תרגול מודרך: AND ואחריו OR</h2>
+    <div class="hints">
+      <p class="hints-q">נתונה משפחה (<span dir="ltr">0.1, 0.6, 0.9, 0.4</span>)-רגישה. בונים ממנה בניית AND עם <span dir="ltr">r = 3</span>, ומהתוצאה בניית OR עם <span dir="ltr">b = 2</span>. מה המשפחה החדשה?</p>
+      <div class="hint">בניית AND מעלה את <span dir="ltr">p</span> בחזקת <span dir="ltr">r</span>. חשבו כך את <span dir="ltr">p<sub>1</sub></span> ואת <span dir="ltr">p<sub>2</sub></span>.</div>
+      <div class="hint">עכשיו בניית OR עם <span dir="ltr">b = 2</span>: <span dir="ltr">p ↦ 1 − (1 − p)<sup>b</sup></span>, על כל אחד משני הערכים שקיבלתם.</div>
+      <div class="hint">המרחקים <span dir="ltr">d<sub>1</sub></span> ו-<span dir="ltr">d<sub>2</sub></span> לא משתנים בבניות. בדקו שהערך הגבוה עלה והנמוך ירד.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>AND:</strong> <span dir="ltr">0.9<sup>3</sup> = 0.729</span> ו-<span dir="ltr">0.4<sup>3</sup> = 0.064</span>.</div>
+          <div class="reveal-step"><strong>OR:</strong> <span dir="ltr">1 − (1 − 0.729)<sup>2</sup> = 1 − 0.271<sup>2</sup> = 1 − 0.073441 = 0.926559</span>. ו-<span dir="ltr">1 − (1 − 0.064)<sup>2</sup> = 1 − 0.936<sup>2</sup> = 1 − 0.876096 = 0.123904</span>.</div>
+          <div class="reveal-step"><strong>המשפחה:</strong> בקירוב (<span dir="ltr">0.1, 0.6, 0.9266, 0.1239</span>)-רגישה. <span dir="ltr">p<sub>1</sub></span> עלה מ-0.9 ל-0.9266, ו-<span dir="ltr">p<sub>2</sub></span> ירד מ-0.4 ל-0.1239.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">finding-similar-items-2.pdf</span>, עמ׳ 8–12. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>9. בדקו את עצמכם</h2>
+    <h2>10. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מרחק ז׳קאר</td><td class="hide">1 פחות דמיון ז׳קאר</td></tr>
+        <tr><td>משפחת Min-Hash</td><td class="hide"><span dir="ltr">Pr[h(x) = h(y)] = 1 − d(x, y)</span></td></tr>
+        <tr><td>אם <span dir="ltr">d(x, y) ≤ d<sub>1</sub></span></td><td class="hide">ההסתברות ש-<span dir="ltr">h(x) = h(y)</span> לפחות <span dir="ltr">p<sub>1</sub></span></td></tr>
+        <tr><td>אם <span dir="ltr">d(x, y) ≥ d<sub>2</sub></span></td><td class="hide">ההסתברות ש-<span dir="ltr">h(x) = h(y)</span> לכל היותר <span dir="ltr">p<sub>2</sub></span></td></tr>
+        <tr><td>בניית AND</td><td class="hide"><span dir="ltr">(p<sub>1</sub>)<sup>r</sup>, (p<sub>2</sub>)<sup>r</sup></span></td></tr>
+        <tr><td>בניית OR</td><td class="hide"><span dir="ltr">1 − (1 − p<sub>1</sub>)<sup>b</sup>, 1 − (1 − p<sub>2</sub>)<sup>b</sup></span></td></tr>
+        <tr><td>AND של <span dir="ltr">r</span> ואחריו OR של <span dir="ltr">b</span></td><td class="hide"><span dir="ltr">1 − (1 − s<sup>r</sup>)<sup>b</sup></span></td></tr>
+        <tr><td>דוגמת השקף: AND עם <span dir="ltr">r = 4</span> ואז OR עם <span dir="ltr">b = 4</span> על (<span dir="ltr">.2, .8, .8, .2</span>)</td><td class="hide"><span dir="ltr">(.2, .8, .8785, .0064)</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">finding-similar-items-2.pdf</span>, עמ׳ 3–12</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">על מספרים ממשיים מגדירים <span dir="ltr">d(x, y) = (x − y)<sup>2</sup></span>. האם זה מדד מרחק, ואם לא, איזה תנאי נכשל?</p>

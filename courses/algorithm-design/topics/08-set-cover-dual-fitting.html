@@ -172,6 +172,16 @@ subject to:  Σ_{x: x∈S} y_x ≤ c(S),    S ∈ F
 
   <section class="lesson-block">
     <h2>6. הרעיון של התאמת הדואלי</h2>
+    <aside class="think">
+      <p class="think-q">החמדן מחייב כל איבר חדש של הקבוצה שנבחרה במחיר <span dir="ltr">price(e) = α</span>, כלומר עלות הקבוצה מחולקת בין האיברים שהיא כיסתה לראשונה. מה סכום ה-<span dir="ltr">price</span> על כל האיברים?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>בדיוק עלות הכיסוי שהחמדן בחר. כל קבוצה שנבחרת מחלקת את כל העלות שלה בין האיברים החדשים שלה, ואף איבר לא משלם פעמיים. לכן אפשר להשתמש במחירים כפתרון דואלי שעלותו היא עלות הכיסוי.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       מסמנים ב-<span dir="ltr">OPT<sub>f</sub></span> את עלות הפתרון האופטימלי לכיסוי השברי, כלומר לתוכנית הכיסוי, וב-<span dir="ltr">OPT</span> את עלות הכיסוי האופטימלי האמיתי. לפי השקף:
     </p>
@@ -269,8 +279,46 @@ subject to:  Σ_{x: x∈S} y_x ≤ c(S),    S ∈ F
     <p class="source-tag">מקור: <span dir="ltr">lp-approximation.pdf</span>, עמ׳ 24</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>9. תרגול מודרך: הרצה עם עלויות</h2>
+    <div class="hints">
+      <p class="hints-q">נתון <span dir="ltr">X = {a, b, c, d}</span> ושלוש קבוצות: <span dir="ltr">S1 = {a, b, c}</span> בעלות 6, <span dir="ltr">S2 = {c, d}</span> בעלות 3, <span dir="ltr">S3 = {d}</span> בעלות 1. הריצו את <span dir="ltr">Greedy-Set-Cover-v2</span> (הגרסה המתוקנת). אילו קבוצות נבחרות, מה <span dir="ltr">price</span> של כל איבר, ומה הקשר בין סכום המחירים לעלות הכיסוי?</p>
+      <div class="hint">חשבו <span dir="ltr">α = c(S) / |S ∩ U|</span> לכל קבוצה כש-<span dir="ltr">U = X</span>. נבחרת הקבוצה עם ה-<span dir="ltr">α</span> הקטן ביותר.</div>
+      <div class="hint">עדכנו את <span dir="ltr">U</span> וחשבו את <span dir="ltr">α</span> מחדש: <span dir="ltr">|S ∩ U|</span> כבר לא כולל איברים שכוסו.</div>
+      <div class="hint">לכל איבר חדש של הקבוצה שנבחרה נקבע <span dir="ltr">price(e) = α</span>. סכמו את כל המחירים והשוו לסכום העלויות של הקבוצות שנבחרו.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>צעד 1:</strong> <span dir="ltr">α(S1) = 6/3 = 2</span>, <span dir="ltr">α(S2) = 3/2 = 1.5</span>, <span dir="ltr">α(S3) = 1/1 = 1</span>. נבחרת <span dir="ltr">S3</span> ו-<span dir="ltr">price(d) = 1</span>. עכשיו <span dir="ltr">U = {a, b, c}</span>.</div>
+          <div class="reveal-step"><strong>צעד 2:</strong> <span dir="ltr">α(S1) = 6/3 = 2</span>, <span dir="ltr">α(S2) = 3/|{c}| = 3</span>. נבחרת <span dir="ltr">S1</span>, ו-<span dir="ltr">price(a) = price(b) = price(c) = 2</span>. <span dir="ltr">U</span> ריקה.</div>
+          <div class="reveal-step"><strong>הקשר:</strong> סכום המחירים <span dir="ltr">1 + 2 + 2 + 2 = 7</span>, ועלות הכיסוי <span dir="ltr">C = {S3, S1}</span> היא <span dir="ltr">1 + 6 = 7</span>. הם שווים, כפי שהבלוק על האלגוריתם אומר.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lp-approximation.pdf</span>, עמ׳ 14. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>9. בדקו את עצמכם</h2>
+    <h2>10. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>שם השיטה</td><td class="hide">התאמת הדואלי (Dual Fitting)</td></tr>
+        <tr><td>הבחירה בשורה 4: מזערים את</td><td class="hide"><span dir="ltr">α = c(S) / |S ∩ U|</span></td></tr>
+        <tr><td>סכום ה-<span dir="ltr">price(e)</span></td><td class="hide">עלות הכיסוי שהחמדן בחר</td></tr>
+        <tr><td>אילוץ לכל איבר <span dir="ltr">x</span> בתוכנית הכיסוי</td><td class="hide"><span dir="ltr">∑<sub>S: x∈S</sub> x<sub>S</sub> ≥ 1</span></td></tr>
+        <tr><td>מטרת הדואל (תוכנית האריזה)</td><td class="hide"><span dir="ltr">maximize ∑<sub>x∈X</sub> y<sub>x</sub></span></td></tr>
+        <tr><td>אילוץ לכל קבוצה בדואל</td><td class="hide"><span dir="ltr">∑<sub>x∈S</sub> y<sub>x</sub> ≤ c(S)</span></td></tr>
+        <tr><td>הכיווץ שהופך את <span dir="ltr">c<sub>x</sub></span> לחוקי</td><td class="hide"><span dir="ltr">y<sub>x</sub> = c<sub>x</sub> / H(n)</span></td></tr>
+        <tr><td>יחס הקירוב שמתקבל</td><td class="hide"><span dir="ltr">H(n)</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lp-approximation.pdf</span>, עמ׳ 14–24</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">קבוצות עם עלויות: <span dir="ltr">S1 = {a,b,c}</span> בעלות 6, <span dir="ltr">S2 = {c,d}</span> בעלות 3, <span dir="ltr">S3 = {a}</span> בעלות 1, <span dir="ltr">S4 = {b,d}</span> בעלות 4. מריצים את <span dir="ltr">Greedy-Set-Cover-v2</span>. מה <span dir="ltr">price(b)</span>?</p>

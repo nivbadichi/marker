@@ -109,6 +109,16 @@
 
   <section class="lesson-block">
     <h2>6. דלילות, התחלה קרה ושלוש גישות</h2>
+    <aside class="think">
+      <p class="think-q">פריט חדש עלה היום לאתר, ואיש עוד לא דירג אותו. איך נראית העמודה שלו במטריצת התועלת, ולמה זה מקשה על הניבוי?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>כל התאים בעמודה שלו לא ידועים. האקסטרפולציה מסיקה דירוגים לא ידועים מתוך הידועים, ולפריט הזה אין שום דירוג ידוע להישען עליו. זה המצב שהפרק קורא לו התחלה קרה.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>הקושי המרכזי באקסטרפולציה: המטריצה דלילה, כי רוב האנשים לא דירגו את רוב הפריטים.</p>
     <p>מצב קיצוני של זה הוא <span class="term" data-term="cold-start">התחלה קרה</span> (<span dir="ltr">Cold start</span>):</p>
     <ul>
@@ -134,8 +144,46 @@
     <p class="source-tag">מקור: <span dir="ltr">recommender-systems.pdf</span>, עמ׳ 8</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: דלילות והתחלה קרה</h2>
+    <div class="hints">
+      <p class="hints-q">בחנות קטנה יש שלושה משתמשים וארבעה פריטים. דנה דירגה את פריט <span dir="ltr">1</span> ב-<span dir="ltr">0.8</span> ואת פריט <span dir="ltr">3</span> ב-<span dir="ltr">0.4</span>. גיל דירג את פריט <span dir="ltr">1</span> ב-<span dir="ltr">0.6</span> ואת פריט <span dir="ltr">3</span> ב-<span dir="ltr">1</span>. עילי עוד לא דירג דבר. איזה חלק ממטריצת התועלת לא ידוע, ומי נמצא בהתחלה קרה?</p>
+      <div class="hint">כמה תאים יש במטריצה? זה מספר המשתמשים כפול מספר הפריטים.</div>
+      <div class="hint">ספרו את התאים הידועים, ואז חשבו איזה חלק מהתאים נשאר לא ידוע.</div>
+      <div class="hint">חפשו שורה שלמה ריקה ועמודות שלמות ריקות. מה אומר הפרק על משתמש בלי היסטוריה ועל פריט בלי דירוגים?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>שלב 1:</strong> במטריצה <span dir="ltr">3 · 4 = 12</span> תאים, וידועים בה רק <span dir="ltr">4</span>.</div>
+          <div class="reveal-step"><strong>שלב 2:</strong> לא ידועים <span dir="ltr">8</span> מתוך <span dir="ltr">12</span>, כלומר שני שלישים. המטריצה דלילה.</div>
+          <div class="reveal-step"><strong>שלב 3:</strong> עילי הוא משתמש חדש בלי היסטוריה: כל השורה שלו ריקה. פריטים <span dir="ltr">2</span> ו-<span dir="ltr">4</span> הם פריטים בלי אף דירוג: כל העמודה שלהם ריקה. אלה מצבי התחלה קרה.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">recommender-systems.pdf</span>, עמ׳ 5–8. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>קבוצת המשתמשים וקבוצת הפריטים</td><td class="hide"><span dir="ltr">X</span> ו-<span dir="ltr">S</span></td></tr>
+        <tr><td>קבוצת הדירוגים <span dir="ltr">R</span></td><td class="hide">קבוצה סדורה לחלוטין</td></tr>
+        <tr><td>פונקציית התועלת</td><td class="hide"><span dir="ltr">u : X × S → R</span></td></tr>
+        <tr><td>מטריצה שרוב תאיה לא ידועים</td><td class="hide">דלילה (<span dir="ltr">sparse</span>)</td></tr>
+        <tr><td>אילו דירוגים לא ידועים מעניינים בעיקר</td><td class="hide">הגבוהים</td></tr>
+        <tr><td>איסוף משתמע: למשל</td><td class="hide">רכישה מעידה על דירוג גבוה</td></tr>
+        <tr><td>התחלה קרה</td><td class="hide">פריט חדש בלי דירוגים או משתמש חדש בלי היסטוריה</td></tr>
+        <tr><td>שלוש הגישות</td><td class="hide">מבוססת תוכן, שיתופית, גורמים חבויים</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">recommender-systems.pdf</span>, עמ׳ 4–8</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
     <div class="quiz">
       <p class="quiz-q">בחנות יש 1,000 משתמשים ו-500 פריטים, וידועים 4,000 דירוגים. איזה חלק ממטריצת התועלת לא ידוע?</p>
       <ul class="quiz-opts">

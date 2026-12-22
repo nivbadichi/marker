@@ -123,6 +123,16 @@
 
   <section class="lesson-block">
     <h2>6. התיקון: הציון ψ</h2>
+    <aside class="think">
+      <p class="think-q">הציון הוא <span dir="ltr">ψ<sub>i</sub>(q) = x<sub>i</sub> (1 − e<sup>−f<sub>i</sub></sup>)</span>, ו-<span dir="ltr">f<sub>i</sub></span> הוא חלק התקציב שנשאר. מה קורה לציון של מפרסם שניצל את כל התקציב שלו?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>אז <span dir="ltr">f<sub>i</sub> = 0</span>, ולכן <span dir="ltr">e<sup>0</sup> = 1</span> והציון הוא <span dir="ltr">ψ<sub>i</sub> = x<sub>i</sub> · 0 = 0</span>. מפרסם שנשאר לו חלק מהתקציב מקבל ציון גדול מ-0, ולכן מי שהתקציב שלו נגמר לא יקבל את השאילתה על פני מי שעוד נשאר לו.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>שני שינויים: להעדיף הצעות גבוהות יותר, ולהיות “<span dir="ltr">risk averse</span>” (שונאי סיכון) לגבי תקציבים לא מנוצלים. לכל מציע:</p>
     <ul>
       <li>הצעה <span dir="ltr">x<sub>i</sub></span>, תקציב <span dir="ltr">b<sub>i</sub></span>, וסכום שכבר הוצא <span dir="ltr">m<sub>i</sub></span>.</li>
@@ -148,8 +158,47 @@
     <p class="source-tag">מקור: <span dir="ltr">advertising-web.pdf</span>, עמ׳ 37</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: מי מנצח לפי ψ</h2>
+    <div class="hints">
+      <p class="hints-q">שני מפרסמים על שאילתה <span dir="ltr">q</span>. <span dir="ltr">A<sub>1</sub></span>: הצעה <span dir="ltr">x<sub>1</sub> = 2</span>, תקציב <span dir="ltr">b<sub>1</sub> = 10</span>, כבר הוצאו <span dir="ltr">m<sub>1</sub> = 5</span>. <span dir="ltr">A<sub>2</sub></span>: הצעה <span dir="ltr">x<sub>2</sub> = 1</span>, תקציב <span dir="ltr">b<sub>2</sub> = 4</span>, עוד לא הוצאו כלום. למי מוקצית <span dir="ltr">q</span>? ואם מגיעה שאילתה נוספת מיד אחריה, למי היא תוקצה?</p>
+      <div class="hint">חשבו לכל מפרסם את חלק התקציב שנשאר: <span dir="ltr">f = 1 − m / b</span>.</div>
+      <div class="hint">חשבו <span dir="ltr">ψ = x (1 − e<sup>−f</sup>)</span> לכל אחד, והקצו לגדול יותר. ערכים לעזרה: <span dir="ltr">e<sup>−0.5</sup> ≈ 0.607</span>, <span dir="ltr">e<sup>−1</sup> ≈ 0.368</span>.</div>
+      <div class="hint">המנצח מוציא את ההצעה שלו: <span dir="ltr">m</span> שלו גדל ב-<span dir="ltr">x</span>. חשבו מחדש את שני הציונים. ערך לעזרה: <span dir="ltr">e<sup>−0.3</sup> ≈ 0.741</span>.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>שאילתה ראשונה:</strong> <span dir="ltr">f<sub>1</sub> = 1 − 5/10 = 0.5</span> ו-<span dir="ltr">f<sub>2</sub> = 1</span>.</div>
+          <div class="reveal-step"><span dir="ltr">ψ<sub>1</sub> = 2 · (1 − e<sup>−0.5</sup>) ≈ 0.79</span> ו-<span dir="ltr">ψ<sub>2</sub> = 1 · (1 − e<sup>−1</sup>) ≈ 0.63</span>. הגדול יותר הוא <span dir="ltr">A<sub>1</sub></span>, והוא מקבל את <span dir="ltr">q</span>. אחרי זה <span dir="ltr">m<sub>1</sub> = 5 + 2 = 7</span>.</div>
+          <div class="reveal-step"><strong>שאילתה שנייה:</strong> <span dir="ltr">f<sub>1</sub> = 1 − 7/10 = 0.3</span>, ו-<span dir="ltr">ψ<sub>1</sub> = 2 · (1 − e<sup>−0.3</sup>) ≈ 0.52</span>. הציון של <span dir="ltr">A<sub>2</sub></span> נשאר 0.63.</div>
+          <div class="reveal-step">עכשיו <span dir="ltr">A<sub>2</sub></span> גדול יותר, ולכן הוא מקבל את <span dir="ltr">q</span>. בגלל הציון, מי שהצעתו גבוהה אבל נשאר לו מעט תקציב מפסיד לאחר.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">advertising-web.pdf</span>, עמ׳ 37. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>היחס של BALANCE עם שני מפרסמים</td><td class="hide"><span dir="ltr">3/4</span></td></tr>
+        <tr><td>היחס של BALANCE במקרה הכללי</td><td class="hide"><span dir="ltr">1 − 1/e ≈ 0.63</span></td></tr>
+        <tr><td>היחס של החמדן</td><td class="hide"><span dir="ltr">1/2</span></td></tr>
+        <tr><td>הכנסת האופטימום בקלט הגרוע</td><td class="hide"><span dir="ltr">N · B</span></td></tr>
+        <tr><td>קירוב הסכום ההרמוני</td><td class="hide"><span dir="ltr">H<sub>n</sub> ≈ ln(n)</span></td></tr>
+        <tr><td>מספר הסבבים שאחריהם אי אפשר להקצות</td><td class="hide"><span dir="ltr">k = N (1 − 1/e)</span></td></tr>
+        <tr><td>חלק התקציב שנשאר</td><td class="hide"><span dir="ltr">f<sub>i</sub> = 1 − m<sub>i</sub> / b<sub>i</sub></span></td></tr>
+        <tr><td>הציון <span dir="ltr">ψ<sub>i</sub>(q)</span></td><td class="hide"><span dir="ltr">x<sub>i</sub> (1 − e<sup>−f<sub>i</sub></sup>)</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">advertising-web.pdf</span>, עמ׳ 30–37</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">בקלט הגרוע עם <span dir="ltr">N&nbsp;=&nbsp;4</span> ו-<span dir="ltr">B&nbsp;=&nbsp;12</span>, כמה קיבל כל מפרסם אצל <span dir="ltr">BALANCE</span> אחרי שני סבבים?</p>

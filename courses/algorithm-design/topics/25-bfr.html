@@ -70,6 +70,16 @@
 
   <section class="lesson-block">
     <h2>4. הסיכום: N, SUM ו-SUMSQ</h2>
+    <aside class="think">
+      <p class="think-q">אשכול ב-3 ממדים מכיל מיליון נקודות, ואשכול אחר ב-3 ממדים מכיל שלוש נקודות. כמה מספרים צריך לשמור לכל אחד מהם, לפי שיטת הסיכום של BFR?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>אותו מספר: <span dir="ltr">2d + 1 = 7</span>. הערך <span dir="ltr">N</span> אחד, וקטור <span dir="ltr">SUM</span> באורך 3, ווקטור <span dir="ltr">SUMSQ</span> באורך 3. הסיכום לא תלוי בכמות הנקודות, וזה מה שמאפשר לזיכרון להיות <span dir="ltr">O(clusters)</span>.</p>
+        </div>
+      </div>
+    </aside>
+
 <p>לכל אשכול, קבוצת הנזרקים מסוכמת בעזרת <span class="term" data-term="cluster-summary">שלושה נתונים</span>:</p>
 <ul>
 <li>מספר הנקודות <span dir="ltr">N</span>.</li>
@@ -175,8 +185,48 @@ at the last load:
     <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 43</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>9. תרגול מודרך: סיכום אשכול וקבלת נקודה</h2>
+    <div class="hints">
+      <p class="hints-q">אשכול ב-2 ממדים מכיל את הנקודות <span dir="ltr">(1,2), (3,2), (3,6), (5,6)</span>. חשבו <span dir="ltr">N, SUM, SUMSQ</span>, את מרכז הכובד ואת סטיית התקן בכל ממד. אחר כך: האם לקבל את הנקודה <span dir="ltr">(5, 8)</span> בסף של 2 סטיות תקן (<span dir="ltr">2√2 ≈ 2.83</span>)?</p>
+      <div class="hint">מחברים כל ממד לבד: <span dir="ltr">SUM</span> הוא סכום הקואורדינטות, ו-<span dir="ltr">SUMSQ</span> סכום הריבועים. <span dir="ltr">N</span> הוא מספר הנקודות.</div>
+      <div class="hint">מרכז הכובד בממד <span dir="ltr">i</span> הוא <span dir="ltr">SUM<sub>i</sub> / N</span>. השונות היא <span dir="ltr">SUMSQ<sub>i</sub> / N − (SUM<sub>i</sub> / N)<sup>2</sup></span>, וסטיית התקן היא השורש שלה.</div>
+      <div class="hint">לנקודה החדשה מנרמלים בכל ממד: <span dir="ltr">y<sub>i</sub> = (x<sub>i</sub> − c<sub>i</sub>) / σ<sub>i</sub></span>. אחר כך מחברים ריבועים ולוקחים שורש, ומשווים לסף.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>הסיכום:</strong> <span dir="ltr">N = 4</span>, <span dir="ltr">SUM = (1+3+3+5, 2+2+6+6) = (12, 16)</span>, <span dir="ltr">SUMSQ = (1+9+9+25, 4+4+36+36) = (44, 80)</span>.</div>
+          <div class="reveal-step"><strong>מרכז כובד:</strong> <span dir="ltr">(12/4, 16/4) = (3, 4)</span>.</div>
+          <div class="reveal-step"><strong>שונות:</strong> <span dir="ltr">(44/4 − 3<sup>2</sup>, 80/4 − 4<sup>2</sup>) = (2, 4)</span>, ולכן סטיית התקן היא <span dir="ltr">σ = (√2, 2)</span>.</div>
+          <div class="reveal-step"><strong>הנקודה <span dir="ltr">(5, 8)</span>:</strong> <span dir="ltr">y = ((5−3)/√2, (8−4)/2) = (√2, 2)</span>, והמרחק הוא <span dir="ltr">√(2 + 4) = √6 ≈ 2.45</span>.</div>
+          <div class="reveal-step">המרחק קטן מ-<span dir="ltr">2.83</span>, ולכן הנקודה מתקבלת: היא מצטרפת לאשכול ולקבוצת הנזרקים.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 32–39. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>9. בדקו את עצמכם</h2>
+    <h2>10. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>הזיכרון שדורש BFR</td><td class="hide"><span dir="ltr">O(clusters)</span>, לא <span dir="ltr">O(data)</span></td></tr>
+        <tr><td>מספר הערכים שמייצגים אשכול</td><td class="hide"><span dir="ltr">2d + 1</span></td></tr>
+        <tr><td>שלושת הנתונים של אשכול</td><td class="hide">מספר הנקודות, <span dir="ltr">SUM</span>, <span dir="ltr">SUMSQ</span></td></tr>
+        <tr><td>מרכז הכובד בממד <span dir="ltr">i</span></td><td class="hide"><span dir="ltr">SUM<sub>i</sub> / N</span></td></tr>
+        <tr><td>השונות בממד <span dir="ltr">i</span></td><td class="hide"><span dir="ltr">SUMSQ<sub>i</sub> / N − (SUM<sub>i</sub> / N)<sup>2</sup></span></td></tr>
+        <tr><td>קבוצת הנזרקים (DS)</td><td class="hide">נקודות קרובות מספיק למרכז, מסוכמות ומושלכות</td></tr>
+        <tr><td>קבוצת הדחיסה (CS)</td><td class="hide">חבורות קרובות זו לזו, לא לאף מרכז; מסוכמות ולא משויכות</td></tr>
+        <tr><td>מרחק מהלנוביס</td><td class="hide">אוקלידי מנורמל: <span dir="ltr">√( Σ ((x<sub>i</sub> − c<sub>i</sub>) / σ<sub>i</sub>)<sup>2</sup> )</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 28–39</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
 <div class="quiz">
 <p class="quiz-q">שתי חבורות בממד אחד: בראשונה <span dir="ltr">N = 2, SUM = 4, SUMSQ = 10</span>, בשנייה <span dir="ltr">N = 2, SUM = 8, SUMSQ = 34</span>. מהי השונות של האיחוד?</p>
 <ul class="quiz-opts">

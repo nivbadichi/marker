@@ -95,6 +95,16 @@
 
   <section class="lesson-block">
     <h2>4. הלמה: עלות הפרימלי לכל היותר <span dir="ltr">αβ</span> כפול הדואלי</h2>
+    <aside class="think">
+      <p class="think-q">לפני הלמה: אם בשני הצדדים אין ריכוך בכלל, כלומר <span dir="ltr">α = 1</span> ו-<span dir="ltr">β = 1</span>, איזה יחס קירוב אפשר לצפות לקבל, ולמה זה מתאים למה שכבר ידוע על תנאי המשלימות?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>יחס <span dir="ltr">αβ = 1</span>, כלומר עלות הפרימלי לא עולה על הערך הדואלי, ובעזרת הדואליות החלשה זה פתרון אופטימלי. זה מתאים לפתיחת הפרק: תנאי המשלימות המדויקים מתקיימים בדיוק כשהפתרונות הפרימלי והדואלי אופטימליים.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       <strong>למה (<span dir="ltr">Complementary Slackness</span>):</strong> אם <span dir="ltr">x</span> ו-<span dir="ltr">y</span> הם פתרונות אפשריים של הפרימלי ושל הדואלי, ומקיימים את תנאי המשלימות המרוככים, אז:
     </p>
@@ -168,8 +178,46 @@
     <p class="source-tag">מקור: <span dir="ltr">lp-approximation.pdf</span>, עמ׳ 41</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: בודקים תנאים מרוככים</h2>
+    <div class="hints">
+      <p class="hints-q">נתון <span dir="ltr">α = 2</span> ו-<span dir="ltr">β = 3</span>. לשני משתנים פרימליים שאינם אפס יש <span dir="ltr">c<sub>1</sub> = 6</span> ו-<span dir="ltr">c<sub>2</sub> = 10</span>, ובשניהם <span dir="ltr">Σ<sub>i</sub> a<sub>ij</sub>y<sub>i</sub> = 4</span>. (א) לאיזה מהם מתקיים התנאי הפרימלי המרוכך? (ב) לאילוץ פרימלי עם <span dir="ltr">b<sub>i</sub> = 5</span> ו-<span dir="ltr">y<sub>i</sub> ≠ 0</span>: בין אילו ערכים חייב להיות <span dir="ltr">Σ<sub>j</sub> a<sub>ij</sub>x<sub>j</sub></span>? (ג) אם <span dir="ltr">Σ b<sub>i</sub>y<sub>i</sub> = 7</span> והתנאים כולם מתקיימים, מה החסם על עלות הפרימלי?</p>
+      <div class="hint">התנאי הפרימלי המרוכך למשתנה שאינו אפס: <span dir="ltr">c<sub>j</sub>/α ≤ Σ<sub>i</sub> a<sub>ij</sub>y<sub>i</sub> ≤ c<sub>j</sub></span>. חשבו את <span dir="ltr">c<sub>j</sub>/α</span> לכל אחד מהשניים.</div>
+      <div class="hint">בדקו לכל <span dir="ltr">j</span> אם הערך 4 נמצא בין שני הקצוות. ל-(ב) כתבו את התנאי הדואלי המרוכך עם <span dir="ltr">b<sub>i</sub></span> ו-<span dir="ltr">β</span>.</div>
+      <div class="hint">ל-(ג) הציבו בלמה: עלות הפרימלי היא לכל היותר <span dir="ltr">α · β</span> כפול הערך הדואלי.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א):</strong> ל-<span dir="ltr">x<sub>1</sub></span>: <span dir="ltr">6/2 = 3 ≤ 4 ≤ 6</span>, התנאי מתקיים. ל-<span dir="ltr">x<sub>2</sub></span>: <span dir="ltr">10/2 = 5</span> והערך 4 קטן מ-5, התנאי לא מתקיים.</div>
+          <div class="reveal-step"><strong>(ב):</strong> התנאי הדואלי המרוכך: <span dir="ltr">b<sub>i</sub> ≤ Σ<sub>j</sub> a<sub>ij</sub>x<sub>j</sub> ≤ β · b<sub>i</sub></span>, כלומר בין <span dir="ltr">5</span> ל-<span dir="ltr">3 · 5 = 15</span>.</div>
+          <div class="reveal-step"><strong>(ג):</strong> לפי הלמה <span dir="ltr">Σ c<sub>j</sub>x<sub>j</sub> ≤ αβ · Σ b<sub>i</sub>y<sub>i</sub> = 2 · 3 · 7 = 42</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lp-approximation.pdf</span>, עמ׳ 37–39. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>התוכנית הפרימלית</td><td class="hide"><span dir="ltr">minimize Σ c<sub>j</sub>x<sub>j</sub></span></td></tr>
+        <tr><td>התוכנית הדואלית</td><td class="hide"><span dir="ltr">maximize Σ b<sub>i</sub>y<sub>i</sub></span></td></tr>
+        <tr><td>התנאי הפרימלי המרוכך</td><td class="hide"><span dir="ltr">x<sub>j</sub> = 0</span> או <span dir="ltr">c<sub>j</sub>/α ≤ Σ a<sub>ij</sub>y<sub>i</sub> ≤ c<sub>j</sub></span></td></tr>
+        <tr><td>התנאי הדואלי המרוכך</td><td class="hide"><span dir="ltr">y<sub>i</sub> = 0</span> או <span dir="ltr">b<sub>i</sub> ≤ Σ a<sub>ij</sub>x<sub>j</sub> ≤ β · b<sub>i</sub></span></td></tr>
+        <tr><td>הלמה</td><td class="hide"><span dir="ltr">Σ c<sub>j</sub>x<sub>j</sub> ≤ αβ · Σ b<sub>i</sub>y<sub>i</sub></span></td></tr>
+        <tr><td>יחס הקירוב שמתקבל</td><td class="hide"><span dir="ltr">αβ</span></td></tr>
+        <tr><td>נקודת ההתחלה של האלגוריתם</td><td class="hide"><span dir="ltr">x = 0</span>, <span dir="ltr">y = 0</span></td></tr>
+        <tr><td>למה הערך הדואלי הוא חסם על <span dir="ltr">OPT</span></td><td class="hide">דואליות חלשה</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lp-approximation.pdf</span>, עמ׳ 36–41</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">אלגוריתם בסכמה מסיים עם פתרונות אפשריים <span dir="ltr">x</span> ו-<span dir="ltr">y</span> שמקיימים את התנאים המרוככים עם <span dir="ltr">α = 1</span>, <span dir="ltr">β = 3</span>, וערך הדואלי שלו הוא <span dir="ltr">Σ b<sub>i</sub>y<sub>i</sub> = 5</span>. מה אפשר להסיק?</p>

@@ -161,6 +161,16 @@
 
   <section class="lesson-block">
     <h2>6. שידוך מקוון והאלגוריתם החמדן</h2>
+    <aside class="think">
+      <p class="think-q">בת מגיעה, וכל הבנים שמחוברים אליה כבר משודכים. מה יעשה האלגוריתם, ואפשר יהיה לתקן את זה בהמשך?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>הוא ישאיר אותה בלי שידוך. אי אפשר לתקן, כי אלגוריתם מקוון מקבל החלטות <strong>בלתי הפיכות</strong>: בן שכבר שודך לא משתחרר.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       בגרסה המקוונת (<span dir="ltr">Online Bipartite Matching</span>) קבוצת הבנים נתונה מראש. בכל סבב נחשפות ההעדפות של בת אחת,
       כלומר הצלעות שלה, ואז צריך להחליט: לשדך אותה לאחד הבנים, או לא לשדך אותה בכלל. יישום לדוגמה: הקצאת משימות לשרתים.
@@ -225,8 +235,47 @@
     <p class="source-tag">מקור: <span dir="ltr">advertising-web.pdf</span>, עמ׳ 16–18</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: החמדן על גרף חדש</h2>
+    <div class="hints">
+      <p class="hints-q">בנים 1, 2, 3, 4. הבנות מגיעות בסדר <span dir="ltr">a, b, c, d</span> עם הצלעות: <span dir="ltr">a: 1, 2</span>; <span dir="ltr">b: 1</span>; <span dir="ltr">c: 2, 3</span>; <span dir="ltr">d: 3, 4</span>. מה הגודל הקטן ביותר שהחמדן יכול לקבל, ומה גודל שידוך המקסימום? האם זה עומד בחסם של השיעור?</p>
+      <div class="hint">הבת <span dir="ltr">a</span> יכולה לבחור בן 1 או בן 2. בדקו מה קורה להמשך בכל אחת מהאפשרויות.</div>
+      <div class="hint">הבת <span dir="ltr">b</span> מחוברת רק לבן 1. מה קורה לה אם <span dir="ltr">a</span> לקחה אותו?</div>
+      <div class="hint">כדי למצוא את האופטימום, נסו לתת לכל בת בן אחר בלי התנגשות, ו-<span dir="ltr">b</span> תתחיל מבן 1.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>הרע ביותר לחמדן:</strong> <span dir="ltr">a</span> בוחרת בן 1, ואז <span dir="ltr">b</span> נשארת בלי שידוך (הבן היחיד שלה תפוס). הבת <span dir="ltr">c</span> לוקחת בן 2 או 3, ו-<span dir="ltr">d</span> לוקחת בן פנוי. התוצאה: 3 זוגות.</div>
+          <div class="reveal-step"><strong>אם <span dir="ltr">a</span> בוחרת בן 2:</strong> <span dir="ltr">b</span> לוקחת את 1, <span dir="ltr">c</span> את 3, <span dir="ltr">d</span> את 4, כלומר 4 זוגות. לכן 3 הוא הקטן ביותר.</div>
+          <div class="reveal-step"><strong>האופטימום:</strong> <span dir="ltr">(a,2), (b,1), (c,3), (d,4)</span>, ארבעה זוגות, וזה גם שידוך מושלם.</div>
+          <div class="reveal-step"><strong>היחס:</strong> <span dir="ltr">3/4</span> במקרה הרע, וזה לפחות <span dir="ltr">1/2</span>, ולכן זה עומד בחסם <span dir="ltr">|M<sub>greedy</sub>| ≥ ½|M<sub>opt</sub>|</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">advertising-web.pdf</span>, עמ׳ 14–18. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>אלגוריתם מקוון</td><td class="hide">רואה את הקלט חלק אחר חלק, ומחליט החלטות בלתי הפיכות</td></tr>
+        <tr><td>אלגוריתם חמדן</td><td class="hide">מחליט לפי מה שממקסם פונקציה של האיבר ושל העבר</td></tr>
+        <tr><td>היחס התחרותי</td><td class="hide"><span dir="ltr">min<sub>I</sub> |S<sub>online</sub>(I)| / |S<sub>opt</sub>(I)|</span></td></tr>
+        <tr><td>שידוך</td><td class="hide">קבוצת צלעות שכל צומת מופיע בה לכל היותר פעם אחת</td></tr>
+        <tr><td>שידוך מושלם</td><td class="hide">כל צמתי הגרף משודכים</td></tr>
+        <tr><td>אלגוריתם לא מקוון לשידוך מקסימום</td><td class="hide">מסלולים משפרים (Hopcroft &amp; Karp)</td></tr>
+        <tr><td>היחס התחרותי של החמדן בשידוך מקוון</td><td class="hide"><span dir="ltr">1/2</span></td></tr>
+        <tr><td>החסם שבהוכחה</td><td class="hide"><span dir="ltr">|M<sub>opt</sub>| ≤ 2·|M<sub>greedy</sub>|</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">advertising-web.pdf</span>, עמ׳ 5–18</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">איזו מהמשימות האלה מחייבת אלגוריתם מקוון?</p>

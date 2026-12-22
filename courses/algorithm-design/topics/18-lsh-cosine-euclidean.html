@@ -71,6 +71,16 @@
 
   <section class="lesson-block">
     <h2>3. על-מישורים אקראיים: המשפחה</h2>
+    <aside class="think">
+      <p class="think-q">לשני וקטורים יש זווית <span dir="ltr">θ = 60°</span> ביניהם, כלומר <span dir="ltr">π/3</span>. אם בוחרים על-מישור אקראי, מה ההסתברות ששניהם יהיו באותו צד שלו?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p><span dir="ltr">1 − θ/π = 1 − (π/3)/π = 2/3</span>. זה הכלל של על-מישורים אקראיים: ככל שהזווית קטנה, ההסתברות להיות באותו דלי גדלה.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       לפי השקף, למרחק קוסינוס יש טכניקה דומה ל-<span class="term" data-term="minhash">Min-Hashing</span>.
       שיטת <span class="term" data-term="random-hyperplanes">על-המישורים האקראיים</span> (<span dir="ltr">Random Hyperplanes</span>) היא משפחה
@@ -230,8 +240,46 @@
     <p class="source-tag">מקור: <span dir="ltr">finding-similar-items-2.pdf</span>, עמ׳ 30</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>9. תרגול מודרך: הטלה על ישר עם דליים</h2>
+    <div class="hints">
+      <p class="hints-q">הדליים בגודל <span dir="ltr">a = 10</span>. (א) שתי נקודות במרחק <span dir="ltr">d = 4</span>, והזווית בין הקטע ביניהן לישר מקיימת <span dir="ltr">cos θ = 1/2</span>. מה ההסתברות שהן באותו דלי, ומה החסם המובטח? (ב) שתי נקודות במרחק <span dir="ltr">d = 25</span>: מה צריך להתקיים כדי שיהיה סיכוי שהן באותו דלי? (ג) מה הפרמטרים של המשפחה שמתקבלת עבור <span dir="ltr">a = 10</span>?</p>
+      <div class="hint">המרחק בין ההטלות הוא <span dir="ltr">w = d · cos θ</span>. חשבו את <span dir="ltr">w</span> ל-(א), ואז <span dir="ltr">P(same bucket | θ) = (a − w)/a</span>.</div>
+      <div class="hint">החסם המובטח למרחק קרוב הוא <span dir="ltr">1 − d/a</span>. השוו אותו לתוצאה. ל-(ב) הנקודות באותו דלי רק אם <span dir="ltr">w ≤ a</span>, כלומר <span dir="ltr">d · cos θ ≤ a</span>.</div>
+      <div class="hint">ל-(ג) הציבו <span dir="ltr">a = 10</span> בצורה <span dir="ltr">(a/2, 2a, 1/2, 1/3)</span>.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א):</strong> <span dir="ltr">w = 4 · 1/2 = 2</span>, ולכן <span dir="ltr">(10 − 2)/10 = 0.8</span>. החסם המובטח הוא <span dir="ltr">1 − 4/10 = 0.6</span>, והתוצאה <span dir="ltr">0.8</span> אכן לפחות כמוהו.</div>
+          <div class="reveal-step"><strong>(ב):</strong> צריך <span dir="ltr">cos θ ≤ a/d = 10/25 = 0.4</span>. הזווית חייבת להיות קרובה ל-90°.</div>
+          <div class="reveal-step"><strong>(ג):</strong> <span dir="ltr">(5, 20, 1/2, 1/3)</span>: נקודות במרחק עד 5 באותו דלי בהסתברות לפחות ½, ובמרחק מעל 20 בהסתברות לכל היותר 1/3.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">finding-similar-items-2.pdf</span>, עמ׳ 24–30. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>9. בדקו את עצמכם</h2>
+    <h2>10. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מרחק קוסינוס</td><td class="hide"><span dir="ltr">d(x, y) = θ = arccos(x·y / (‖x‖·‖y‖))</span></td></tr>
+        <tr><td>הטווח של <span dir="ltr">d</span></td><td class="hide"><span dir="ltr">[0, π]</span></td></tr>
+        <tr><td>פונקציית על-מישור <span dir="ltr">h<sub>v</sub>(x)</span></td><td class="hide"><span dir="ltr">+1</span> אם <span dir="ltr">v·x ≥ 0</span>, אחרת <span dir="ltr">−1</span></td></tr>
+        <tr><td>ההסתברות לאותו צד של על-מישור אקראי</td><td class="hide"><span dir="ltr">1 − d(x, y)/π</span></td></tr>
+        <tr><td>משפחת על-המישורים</td><td class="hide"><span dir="ltr">(d<sub>1</sub>, d<sub>2</sub>, 1 − d<sub>1</sub>/π, 1 − d<sub>2</sub>/π)</span>-רגישה</td></tr>
+        <tr><td>המרחק בין ההטלות על ישר</td><td class="hide"><span dir="ltr">w = d · cos θ</span></td></tr>
+        <tr><td>הסתברות לאותו דלי כש-<span dir="ltr">d ≪ a</span></td><td class="hide"><span dir="ltr">≥ 1 − d/a</span></td></tr>
+        <tr><td>המשפחה למרחק אוקלידי</td><td class="hide"><span dir="ltr">(a/2, 2a, 1/2, 1/3)</span>-רגישה</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">finding-similar-items-2.pdf</span>, עמ׳ 16–30</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">הנקודות הן <span dir="ltr">x = (1, 0)</span> ו-<span dir="ltr">y = (−1, 1)</span>. מה ההסתברות שעל-מישור אקראי ישים אותן באותו דלי?</p>

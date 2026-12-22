@@ -109,6 +109,16 @@
 
   <section class="lesson-block">
     <h2>5. למידה מבוססת מופעים: השכן הקרוב</h2>
+    <aside class="think">
+      <p class="think-q">שמרתם את כל דוגמאות האימון ולא בניתם שום מודל. מגיעה שאילתה חדשה <span dir="ltr">q</span>. איך תנחשו את הפלט שלה, ואיפה תהיה העבודה בזמן שאילתה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>מחפשים את הדוגמה הקרובה ביותר ל-<span dir="ltr">q</span> (או את <span dir="ltr">k</span> הקרובות) וחוזים לפיהן: עם שכן אחד, אותו פלט כמו שלו; עם <span dir="ltr">k</span> שכנים, ממוצע הפלטים שלהם. האימון זול, אבל כל שאילתה דורשת חיפוש בכל הנתונים.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       האינטואיציה: כדי לנחש את הפלט של נקודה חדשה, מסתכלים על הנקודות המוכרות שדומות לה.
       ב<span class="term" data-term="instance-based-learning">למידה מבוססת מופעים</span> (<span dir="ltr">Instance Based Learning</span>) לא בונים מודל מצומצם:
@@ -229,8 +239,46 @@ predict y*</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 12–13</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>9. תרגול מודרך: חיזוי עם k שכנים</h2>
+    <div class="hints">
+      <p class="hints-q">שבע נקודות האימון מהבלוק הקודם: <span dir="ltr">x = 1…7</span> עם <span dir="ltr">y = 1, 2, 4, 8, 4, 2, 1</span>. מה החיזוי בנקודה <span dir="ltr">q = 2.4</span> עם <span dir="ltr">1-NN</span>, עם <span dir="ltr">2-NN</span> ועם <span dir="ltr">3-NN</span>?</p>
+      <div class="hint">חשבו את המרחק <span dir="ltr">|x − q|</span> מכל נקודה אימון.</div>
+      <div class="hint">סדרו את המרחקים מהקטן לגדול. מי שלוש הנקודות הקרובות ביותר?</div>
+      <div class="hint">עם <span dir="ltr">1-NN</span> לוקחים את הפלט של השכן הראשון, ועם <span dir="ltr">k-NN</span> את ממוצע הפלטים של <span dir="ltr">k</span> הראשונים.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>שלב 1:</strong> המרחקים: <span dir="ltr">x=1: 1.4</span>, <span dir="ltr">x=2: 0.4</span>, <span dir="ltr">x=3: 0.6</span>, <span dir="ltr">x=4: 1.6</span>. כל השאר רחוקים יותר.</div>
+          <div class="reveal-step"><strong>שלב 2:</strong> הקרובות לפי הסדר: <span dir="ltr">x = 2</span> (<span dir="ltr">y = 2</span>), <span dir="ltr">x = 3</span> (<span dir="ltr">y = 4</span>), <span dir="ltr">x = 1</span> (<span dir="ltr">y = 1</span>).</div>
+          <div class="reveal-step"><strong>שלב 3:</strong> <span dir="ltr">1-NN</span>: <span dir="ltr">2</span>. <span dir="ltr">2-NN</span>: <span dir="ltr">(2 + 4) / 2 = 3</span>. <span dir="ltr">3-NN</span>: <span dir="ltr">(2 + 4 + 1) / 3 = 7/3 ≈ 2.33</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 7–10. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>9. בדקו את עצמכם</h2>
+    <h2>10. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>למידה מונחית</td><td class="hide">הנתונים אומרים מה המודל הנכון לקבוצת האימון</td></tr>
+        <tr><td>למידה לא מונחית</td><td class="hide">הנתונים לא אומרים מה המודל הנכון</td></tr>
+        <tr><td>פלט <span dir="ltr">y</span> ממשי / פלט קטגוריאלי</td><td class="hide">רגרסיה / סיווג</td></tr>
+        <tr><td>הקבוצה שנותנת את שיעור השגיאה של המודל הגמור</td><td class="hide">קבוצת מבחן</td></tr>
+        <tr><td>למידה מבוססת מופעים: מה שומרים</td><td class="hide">את כל נתוני האימון</td></tr>
+        <tr><td><span dir="ltr">1-NN</span>: החיזוי</td><td class="hide">אותו פלט כמו השכן</td></tr>
+        <tr><td><span dir="ltr">k-NN</span>: החיזוי</td><td class="hide">ממוצע הפלטים של <span dir="ltr">k</span> השכנים</td></tr>
+        <tr><td>רגרסיית גרעין: משקל נקודה</td><td class="hide"><span dir="ltr">w<sub>i</sub> = exp( − d(x<sub>i</sub>, q)<sup>2</sup> / K<sub>w</sub> )</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 1–11</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מערכת צריכה לחזות את מחיר המשלוח בשקלים לפי משקל ומרחק, מתוך משלוחים קודמים שמחירם ידוע. מה סוג הבעיה?</p>

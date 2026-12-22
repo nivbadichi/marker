@@ -32,6 +32,16 @@ s.t. for all i:
 
   <section class="lesson-block">
     <h2>2. משתני רפיון (Slack variables)</h2>
+    <aside class="think">
+      <p class="think-q">נקודה סווגה נכון, אבל <span dir="ltr">y<sub>i</sub>(w · x<sub>i</sub> + b) = 0.7</span>. הדרישה מהפרק הקודם היא ערך של 1 לפחות. האם הנקודה הזאת משלמת קנס, ואם כן, כמה (קנס ליניארי, הקטן ביותר שמספיק)?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>כן. הדרישה היא ערך של 1, לא רק סימן נכון, ו-<span dir="ltr">0.7 &lt; 1</span>. האילוץ עם רפיון הוא <span dir="ltr">y<sub>i</sub>(w · x<sub>i</sub> + b) ≥ 1 − ξ<sub>i</sub></span>, ולכן הקנס הקטן ביותר הוא <span dir="ltr">ξ<sub>i</sub> = 1 − 0.7 = 0.3</span>.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>לכל דוגמה מוסיפים <span class="term" data-term="slack-variables">משתנה רפיון</span> <span dir="ltr">ξ<sub>i</sub> ≥ 0</span>:</p>
 <pre><code>min over w, b, ξᵢ ≥ 0:
   ½‖w‖² + C · Σᵢ₌₁ⁿ ξᵢ
@@ -252,8 +262,46 @@ and ξᵢ ≥ 0 for all i</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">svm.pdf</span>, עמ׳ 28–30</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>10. תרגול מודרך: ערך הפונקציה עם הפסד ציר</h2>
+    <div class="hints">
+      <p class="hints-q">נתון <span dir="ltr">w = (1, 1)</span>, <span dir="ltr">b = −3</span> ו-<span dir="ltr">C = 0.5</span>. ארבע דוגמאות: <span dir="ltr">(2, 2)</span> עם <span dir="ltr">y = +1</span>, <span dir="ltr">(1, 1)</span> עם <span dir="ltr">y = −1</span>, <span dir="ltr">(2, 1)</span> עם <span dir="ltr">y = +1</span>, <span dir="ltr">(3, 1)</span> עם <span dir="ltr">y = −1</span>. אילו דוגמאות משלמות קנס, ומה הערך של <span dir="ltr">½ w · w + C · Σ max{0, 1 − z<sub>i</sub>}</span>?</p>
+      <div class="hint">לכל דוגמה חשבו <span dir="ltr">z<sub>i</sub> = y<sub>i</sub> · (w · x<sub>i</sub> + b)</span>.</div>
+      <div class="hint">ההפסד של דוגמה הוא <span dir="ltr">max{0, 1 − z<sub>i</sub>}</span>. מי מהדוגמאות עם <span dir="ltr">z<sub>i</sub> ≥ 1</span> לא משלמת כלום?</div>
+      <div class="hint">חברו: <span dir="ltr">½ w · w</span> ועוד <span dir="ltr">C</span> כפול סכום ההפסדים.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>שלב 1:</strong> <span dir="ltr">z</span> של הדוגמאות לפי הסדר: <span dir="ltr">1</span>, <span dir="ltr">1</span>, <span dir="ltr">0</span>, <span dir="ltr">−1</span>. למשל בדוגמה הראשונה <span dir="ltr">2 + 2 − 3 = 1</span>, ובשלישית <span dir="ltr">2 + 1 − 3 = 0</span>.</div>
+          <div class="reveal-step"><strong>שלב 2:</strong> ההפסדים: <span dir="ltr">0, 0, 1, 2</span>. שתי הדוגמאות הראשונות על השוליים בדיוק ולא משלמות, והשלישית והרביעית משלמות.</div>
+          <div class="reveal-step"><strong>שלב 3:</strong> <span dir="ltr">½ w · w = 1</span>, וסכום ההפסדים <span dir="ltr">3</span>, ולכן <span dir="ltr">f = 1 + 0.5 · 3 = 2.5</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">svm.pdf</span>, עמ׳ 17–19. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>10. בדקו את עצמכם</h2>
+    <h2>11. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>הדרישה בפרק הקודם (מקרה קשיח)</td><td class="hide"><span dir="ltr">y<sub>i</sub>(w · x<sub>i</sub> + b) ≥ 1</span></td></tr>
+        <tr><td>האילוץ עם משתנה רפיון</td><td class="hide"><span dir="ltr">y<sub>i</sub>(w · x<sub>i</sub> + b) ≥ 1 − ξ<sub>i</sub></span>, עם <span dir="ltr">ξ<sub>i</sub> ≥ 0</span></td></tr>
+        <tr><td>נקודה עם ערך <span dir="ltr">≥ 1</span></td><td class="hide">אין קנס</td></tr>
+        <tr><td><span dir="ltr">C = ∞</span></td><td class="hide">מקבלים רק <span dir="ltr">w, b</span> שמפרידים בלי אף טעות</td></tr>
+        <tr><td><span dir="ltr">C = 0</span></td><td class="hide"><span dir="ltr">w = 0</span>: בפועל מתעלמים מהנתונים</td></tr>
+        <tr><td>הפסד ציר</td><td class="hide"><span dir="ltr">max{0, 1 − z}</span>, כש-<span dir="ltr">z = y<sub>i</sub> · (x<sub>i</sub> · w + b)</span></td></tr>
+        <tr><td>ב-<span dir="ltr">SGD</span>: מתי <span dir="ltr">w</span> משתנה</td><td class="hide">אחרי כל דוגמה</td></tr>
+        <tr><td>סיווג נקודה חדשה באחד מול כולם</td><td class="hide"><span dir="ltr">arg max<sub>c</sub> (w<sub>c</sub> · x + b<sub>c</sub>)</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">svm.pdf</span>, עמ׳ 16–28</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>12. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">דוגמה חיובית מקבלת <span dir="ltr">w · x + b = 0.3</span>. מה נכון לגביה?</p>

@@ -39,6 +39,16 @@
 
   <section class="lesson-block">
     <h2>3. למה אשכול הוא בעיה קשה</h2>
+    <aside class="think">
+      <p class="think-q">בשני ממדים קל לראות מי קרוב ומי רחוק. במרחב עם 10,000 ממדים כמעט כל זוגות הנקודות נמצאים בערך באותו מרחק. מה זה עושה להחלטה איזו נקודה שייכת לאשכול של מי?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>זה הופך אותה לקשה. כשהפער בין הקרוב ביותר לרחוק ביותר נעלם ביחס למרחק עצמו, "קרוב" ו"רחוק" כמעט מפסיקים להבדיל בין זוגות, ואין על מה להסתמך כדי לקבץ. זו קללת הממדיות שבבלוק.</p>
+        </div>
+      </div>
+    </aside>
+
 <p>לפי השקף, אשכול בשני ממדים <em>נראה</em> קל, וגם אשכול של כמות קטנה של נתונים נראה קל. ברוב המקרים המראה אינו מטעה.
 הקושי מתחיל כשהיישום כולל לא 2 ממדים אלא 10 או 10,000.</p>
 <figure class="pdf-figure">
@@ -123,8 +133,48 @@
     <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 10</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: שלושה שירים, מי הכי קרוב</h2>
+    <div class="hints">
+      <p class="hints-q">יש 6 לקוחות. לשיר א׳ האזינו לקוחות 1, 3, 4, 6. לשיר ב׳ האזינו לקוחות 1, 2, 4, 6. לשיר ג׳ האזינו לקוחות 3, 4, 5. אילו שני שירים הכי קרובים זה לזה במרחק אוקלידי?</p>
+      <div class="hint">כתבו כל שיר כנקודה של שש קואורדינטות: 1 ללקוח שהאזין, 0 ללקוח שלא.</div>
+      <div class="hint">שתי נקודות עם ערכי 0 ו-1 שונות בכל ממד שבו הערכים שלהן לא שווים. ספרו בכמה ממדים כל זוג שונה.</div>
+      <div class="hint">המרחק האוקלידי הוא שורש של מספר הממדים השונים. מי מהשלושה הקטן ביותר?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step">הנקודות: שיר א׳ <span dir="ltr">(1, 0, 1, 1, 0, 1)</span>, שיר ב׳ <span dir="ltr">(1, 1, 0, 1, 0, 1)</span>, שיר ג׳ <span dir="ltr">(0, 0, 1, 1, 1, 0)</span>.</div>
+          <div class="reveal-step">א׳ מול ב׳: שונות בלקוחות 2 ו-3, כלומר שני ממדים, והמרחק <span dir="ltr">√2 ≈ 1.41</span>.</div>
+          <div class="reveal-step">א׳ מול ג׳: שונות בלקוחות 1, 5, 6, כלומר שלושה ממדים, והמרחק <span dir="ltr">√3 ≈ 1.73</span>.</div>
+          <div class="reveal-step">ב׳ מול ג׳: שונות בלקוחות 1, 2, 3, 5, 6, כלומר חמישה ממדים, והמרחק <span dir="ltr">√5 ≈ 2.24</span>.</div>
+          <div class="reveal-step"><strong>המסקנה:</strong> שירים א׳ ו-ב׳ הכי קרובים. הם גם אלה שקבוצות הלקוחות שלהם הכי דומות.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 8. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>חברים באותו אשכול</td><td class="hide">קרובים (דומים) זה לזה</td></tr>
+        <tr><td>נקודה שרחוקה מכל האשכולות</td><td class="hide">חריגה (<span dir="ltr">outlier</span>)</td></tr>
+        <tr><td>מה קורה למרחקים במרחב רב-ממדי</td><td class="hide">כמעט כולם בערך באותו גודל</td></tr>
+        <tr><td>שם התופעה</td><td class="hide">קללת הממדיות</td></tr>
+        <tr><td>הגבול של <span dir="ltr">(max − min) / min</span> כש-<span dir="ltr">d → ∞</span></td><td class="hide"><span dir="ltr">0</span></td></tr>
+        <tr><td>מרחב השירים</td><td class="hide">ממד לכל לקוח, ערך 0 או 1</td></tr>
+        <tr><td>מדד מרחק כשמסתכלים על קבוצות כקבוצות</td><td class="hide">ז׳קאר</td></tr>
+        <tr><td>שתי משפחות השיטות</td><td class="hide">היררכי ושיוך נקודות</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">clustering.pdf</span>, עמ׳ 2–10</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 <div class="quiz">
 <p class="quiz-q">חנות מקוונת מייצגת כל ספר בווקטור של 0 ו-1 באורך מספר הלקוחות. מתי שני ספרים יהיו קרובים במרחב הזה?</p>
 <ul class="quiz-opts">

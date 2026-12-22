@@ -171,6 +171,16 @@
 
   <section class="lesson-block">
     <h2>6. המשפט: APPROX-TSP-TOUR הוא קירוב-2</h2>
+    <aside class="think">
+      <p class="think-q">לפני ההוכחה: מוחקים צלע אחת מהסיור האופטימלי <span dir="ltr">τ<sup>*</sup></span>. מה מקבלים, ומה זה אומר על העלות של העץ הפורש המינימלי <span dir="ltr">T</span> ביחס ל-<span dir="ltr">c(τ<sup>*</sup>)</span>?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>מקבלים עץ פורש. העץ הזה עולה לכל היותר כמו <span dir="ltr">τ<sup>*</sup></span> (נמחקה צלע, והעלויות אינן שליליות), ו-<span dir="ltr">T</span> הוא העץ הפורש הזול ביותר, ולכן <span dir="ltr">c(T) ≤ c(τ<sup>*</sup>)</span>. זה החסם התחתון על האופטימום.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       <strong>משפט</strong> (מהשקף): <span dir="ltr">Approx-TSP-Tour</span> הוא אלגוריתם קירוב פולינומי עם <span class="term" data-term="approximation-ratio">יחס קירוב</span> 2 ל-<span dir="ltr">TSP</span> עם אי-שוויון המשולש.
       כלומר, תמיד <span dir="ltr">c(τ) ≤ 2c(τ<sup>*</sup>)</span>.
@@ -209,8 +219,46 @@
     <p class="source-tag">מקור: <span dir="ltr">approximation-algorithms.pdf</span>, עמ׳ 23</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: אותו אלגוריתם על עץ חדש</h2>
+    <div class="hints">
+      <p class="hints-q">ב-<span dir="ltr">Approx-TSP-Tour</span> נבחר השורש <span dir="ltr">r</span>, ו-<span dir="ltr">Prim</span> מחזיר עץ <span dir="ltr">T</span> עם הצלעות <span dir="ltr">r–a</span> (עלות 2), <span dir="ltr">r–b</span> (3), <span dir="ltr">a–c</span> (1), <span dir="ltr">a–d</span> (2). הילדים של <span dir="ltr">r</span> לפי הסדר: <span dir="ltr">a</span> ואז <span dir="ltr">b</span>. הילדים של <span dir="ltr">a</span>: <span dir="ltr">c</span> ואז <span dir="ltr">d</span>. מהו הסיור <span dir="ltr">τ</span>? מה עלות ההליכה המלאה <span dir="ltr">W</span>? ומה אפשר להסיק על <span dir="ltr">c(τ)</span> ועל <span dir="ltr">c(τ<sup>*</sup>)</span>, בהנחה שאי-שוויון המשולש מתקיים?</p>
+      <div class="hint">מעבר <span dir="ltr">preorder</span>: מבקרים בצומת, ואחר כך בכל אחד מילדיו לפי הסדר. כתבו את הרשימה <span dir="ltr">L</span> והוסיפו חזרה לשורש.</div>
+      <div class="hint">הליכה מלאה עוברת על כל צלע של העץ פעמיים. חשבו קודם <span dir="ltr">c(T)</span>.</div>
+      <div class="hint">איזה צעד בהוכחה מחבר בין <span dir="ltr">c(τ)</span> ל-<span dir="ltr">c(W)</span>, ומה אומר הצעד על <span dir="ltr">c(T)</span> מול <span dir="ltr">c(τ<sup>*</sup>)</span>?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>הסיור:</strong> מעבר preorder נותן <span dir="ltr">L = r, a, c, d, b</span>, ולכן <span dir="ltr">τ = r, a, c, d, b</span> וחזרה ל-<span dir="ltr">r</span>.</div>
+          <div class="reveal-step"><strong>העלויות:</strong> <span dir="ltr">c(T) = 2 + 3 + 1 + 2 = 8</span>. ההליכה המלאה עוברת על כל צלע פעמיים, ולכן <span dir="ltr">c(W) = 2c(T) = 16</span>.</div>
+          <div class="reveal-step"><strong>מסקנות:</strong> לפי אי-שוויון המשולש <span dir="ltr">c(τ) ≤ c(W) = 16</span>. וכיוון ש-<span dir="ltr">c(T) ≤ c(τ<sup>*</sup>)</span>, מתקבל <span dir="ltr">c(τ<sup>*</sup>) ≥ 8</span>. יחד: <span dir="ltr">c(τ) ≤ 16 ≤ 2c(τ<sup>*</sup>)</span>, כלומר הסיור אינו יקר מפי 2 מהאופטימום.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">approximation-algorithms.pdf</span>, עמ׳ 19–23. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>שלבי האלגוריתם</td><td class="hide">עץ פורש מינימלי, מעבר preorder, סיור</td></tr>
+        <tr><td>אי-שוויון המשולש</td><td class="hide"><span dir="ltr">c(u,w) ≤ c(u,v) + c(v,w)</span></td></tr>
+        <tr><td>יחס הקירוב</td><td class="hide">2</td></tr>
+        <tr><td>זמן הריצה</td><td class="hide"><span dir="ltr">Θ(V<sup>2</sup>)</span></td></tr>
+        <tr><td>עץ מול סיור אופטימלי</td><td class="hide"><span dir="ltr">c(T) ≤ c(τ<sup>*</sup>)</span></td></tr>
+        <tr><td>ההליכה המלאה מול העץ</td><td class="hide"><span dir="ltr">c(W) = 2c(T)</span></td></tr>
+        <tr><td>הסיור מול ההליכה המלאה</td><td class="hide"><span dir="ltr">c(τ) ≤ c(W)</span></td></tr>
+        <tr><td>מה מצדיק את הצעד האחרון</td><td class="hide">אי-שוויון המשולש: קפיצה ישירה לא יקרה מעקיפה</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">approximation-algorithms.pdf</span>, עמ׳ 16, 19–23</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">ההליכה המלאה <span dir="ltr">W</span> על העץ כבר עוברת בכל הערים וחוזרת להתחלה. למה האלגוריתם לא מחזיר אותה כסיור?</p>

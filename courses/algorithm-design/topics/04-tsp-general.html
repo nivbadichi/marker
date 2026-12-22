@@ -85,6 +85,16 @@
 
   <section class="lesson-block">
     <h2>4. הבנייה: מגרף של HC למופע של TSP</h2>
+    <aside class="think">
+      <p class="think-q">לפני הבנייה: לכל צלע של הגרף המקורי <span dir="ltr">G</span> נותנים מחיר 1, ולצלעות שנוספו להשלמה לגרף מלא נותנים מחיר יקר מאוד. אם ב-<span dir="ltr">G</span> יש מעגל המילטוני, כמה יעלה הסיור הזול ביותר בגרף החדש?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>בדיוק <span dir="ltr">|V|</span>. המעגל ההמילטוני עובר בכל צומת פעם אחת ומשתמש ב-<span dir="ltr">|V|</span> צלעות, וכולן צלעות של <span dir="ltr">G</span> ולכן עולות 1 כל אחת. סיור כזה הוא הסיור הזול ביותר שאפשר להכיר כאן, כפי שהבלוק מראה.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       לוקחים מופע כלשהו של <span dir="ltr">HC</span>, גרף <span dir="ltr">G = (V, E)</span>, ובונים ממנו בזמן פולינומי מופע <span dir="ltr">(G', c)</span> של <span dir="ltr">TSP</span>:
       <span dir="ltr">G' = (V, E')</span> הוא <strong>גרף מלא</strong> על אותם צמתים, ופונקציית המחיר היא:
@@ -147,8 +157,46 @@ c(u,v) = ρ·|V| + 1    if (u,v) ∉ E</code></pre>
     <p class="source-tag">מקור: <span dir="ltr">approximation-algorithms.pdf</span>, עמ׳ 27</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>6. תרגול מודרך: הבנייה עם מספרים חדשים</h2>
+    <div class="hints">
+      <p class="hints-q">כש-<span dir="ltr">ρ = 3</span> ובגרף <span dir="ltr">G</span> יש <span dir="ltr">|V| = 5</span> צמתים. מהו מחיר כל צלע בגרף <span dir="ltr">G′</span>? מה מחיר הסיור הזול כשיש מעגל המילטוני, ומהו החסם התחתון על מחיר כל סיור כשאין? ואם אלגוריתם הקירוב <span dir="ltr">A</span> החזיר סיור במחיר <span dir="ltr">14</span>, מה מסיקים על <span dir="ltr">G</span>?</p>
+      <div class="hint">כתבו את שני המחירים לפי הנוסחה: <span dir="ltr">1</span> לצלע ב-<span dir="ltr">E</span>, ו-<span dir="ltr">ρ·|V| + 1</span> לצלע שלא ב-<span dir="ltr">E</span>.</div>
+      <div class="hint">סיור על 5 צמתים משתמש ב-5 צלעות. כשאין מעגל, לפחות אחת מהן יקרה, והארבע האחרות עולות לפחות 1 כל אחת.</div>
+      <div class="hint">חשבו את הסף <span dir="ltr">ρ·|V|</span> והשוו אליו את <span dir="ltr">14</span>. מה אומר <span dir="ltr">A</span> כשיש מעגל, ומה כשאין?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>המחירים:</strong> צלע של <span dir="ltr">E</span> עולה 1. צלע שלא ב-<span dir="ltr">E</span> עולה <span dir="ltr">3·5 + 1 = 16</span>.</div>
+          <div class="reveal-step"><strong>שני המקרים:</strong> יש מעגל: סיור במחיר <span dir="ltr">|V| = 5</span>. אין מעגל: כל סיור עולה לפחות <span dir="ltr">16 + 4 = 20</span>, וזה <span dir="ltr">&gt; ρ·|V| = 15</span>.</div>
+          <div class="reveal-step"><strong>המסקנה:</strong> כשיש מעגל, <span dir="ltr">A</span> מחזיר לכל היותר <span dir="ltr">3·5 = 15</span>. כשאין, מחזיר יותר מ-15. הסיור שלו עלה <span dir="ltr">14 ≤ 15</span>, ולכן ב-<span dir="ltr">G</span> יש מעגל המילטוני.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">approximation-algorithms.pdf</span>, עמ׳ 26–27. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>6. בדקו את עצמכם</h2>
+    <h2>7. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה קובע המשפט</td><td class="hide">אם P ≠ NP, אין ρ-קירוב פולינומי ל-TSP הכללי</td></tr>
+        <tr><td>שיטת ההוכחה</td><td class="hide">בדרך השלילה: הקירוב היה מכריע HC</td></tr>
+        <tr><td>הבעיה שממנה בונים את המופע</td><td class="hide">מעגל המילטוני, NP-שלמה</td></tr>
+        <tr><td>מחיר צלע ב-<span dir="ltr">E</span></td><td class="hide">1</td></tr>
+        <tr><td>מחיר צלע שלא ב-<span dir="ltr">E</span></td><td class="hide"><span dir="ltr">ρ·|V| + 1</span></td></tr>
+        <tr><td>מחיר סיור כשיש מעגל המילטוני</td><td class="hide"><span dir="ltr">|V|</span></td></tr>
+        <tr><td>מחיר כל סיור כשאין מעגל</td><td class="hide"><span dir="ltr">ρ·|V| + |V| &gt; ρ·|V|</span></td></tr>
+        <tr><td>הסף שלפיו מכריעים אם יש מעגל</td><td class="hide"><span dir="ltr">ρ·|V|</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">approximation-algorithms.pdf</span>, עמ׳ 24–27</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">נתון שבבנייה נותנים לצלע שאינה ב-<span dir="ltr">E</span> מחיר 2 במקום <span dir="ltr">ρ·|V| + 1</span>. עם <span dir="ltr">ρ = 2</span> ו-<span dir="ltr">|V| = 4</span>, למה ההוכחה נשברת?</p>

@@ -92,6 +92,16 @@
 
   <section class="lesson-block">
     <h2>4. האלגוריתם <span dir="ltr">Primal-Dual-Set-Cover</span></h2>
+    <aside class="think">
+      <p class="think-q">איבר <span dir="ltr">a</span> נמצא בשתי קבוצות בלבד, במחירים 4 ו-7, וכל ערכי <span dir="ltr">y</span> הם 0. מעלים את <span dir="ltr">y<sub>a</sub></span>. באיזה ערך קבוצה נעשית הדוקה, איזו, ומה הסכום אז בקבוצה השנייה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>הקבוצה במחיר 4 נעשית הדוקה כש-<span dir="ltr">y<sub>a</sub> = 4</span>, כי הסכום בה הוא <span dir="ltr">y<sub>a</sub></span> והיא מגיעה ראשונה למחירה. באותו רגע הסכום בקבוצה במחיר 7 הוא 4, פחות מ-7, ולכן היא לא הדוקה. עוצרים בערך המינימלי שמילא קבוצה, כדי שאף קבוצה לא תהיה ארוזה יתר על המידה.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       קבוצה <span dir="ltr">S</span> היא <strong>הדוקה</strong> אם <span dir="ltr">Σ<sub>x: x∈S</sub> y<sub>x</sub> = c(S)</span>: הקופות של האיברים שלה הגיעו בדיוק למחיר שלה. הפסאודו-קוד כפי שהוא בשקף:
     </p>
@@ -212,8 +222,46 @@
     <p class="source-tag">מקור: <span dir="ltr">lp-approximation.pdf</span>, עמ׳ 55</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: מריצים את האלגוריתם</h2>
+    <div class="hints">
+      <p class="hints-q"><span dir="ltr">X = {a, b, c}</span>, <span dir="ltr">S<sub>1</sub> = {a, b}</span> במחיר 3, <span dir="ltr">S<sub>2</sub> = {b, c}</span> במחיר 4, <span dir="ltr">S<sub>3</sub> = {c}</span> במחיר 2. הריצה בוחרת קודם את <span dir="ltr">a</span> ואחר כך את <span dir="ltr">c</span>. מה <span dir="ltr">C</span>, מה <span dir="ltr">y</span> ומה עלות הכיסוי? מה <span dir="ltr">f</span>, והאם העלות לכל היותר <span dir="ltr">f</span> כפול הסכום <span dir="ltr">Σ y<sub>x</sub></span>?</p>
+      <div class="hint">כשמעלים את <span dir="ltr">y<sub>a</sub></span>, באילו קבוצות <span dir="ltr">a</span> נמצא, ומה הסכום בכל אחת כשהערך הוא <span dir="ltr">t</span>? מי מגיעה ראשונה למחיר שלה?</div>
+      <div class="hint">אחרי שהקבוצה ההדוקה נכנסת ל-<span dir="ltr">C</span>, האיברים שלה יוצאים מ-<span dir="ltr">U</span>. מי נשאר? זכרו ש-<span dir="ltr">y<sub>b</sub></span> נשאר 0.</div>
+      <div class="hint">עכשיו מעלים את <span dir="ltr">y<sub>c</sub></span> ובודקים את הסכום בכל קבוצה של <span dir="ltr">c</span>. בסוף חשבו את <span dir="ltr">f</span> כמספר הקבוצות הגדול ביותר של איבר אחד.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>סיבוב 1:</strong> <span dir="ltr">a</span> נמצא רק ב-<span dir="ltr">S<sub>1</sub></span>, והסכום בה הוא <span dir="ltr">y<sub>a</sub></span>. היא נעשית הדוקה ב-<span dir="ltr">y<sub>a</sub> = 3</span>. נכנסת ל-<span dir="ltr">C</span>, ו-<span dir="ltr">a, b</span> יוצאים מ-<span dir="ltr">U</span>, כך ש-<span dir="ltr">U = {c}</span>.</div>
+          <div class="reveal-step"><strong>סיבוב 2:</strong> <span dir="ltr">c</span> נמצא ב-<span dir="ltr">S<sub>2</sub></span> וב-<span dir="ltr">S<sub>3</sub></span>. הסכום בשתיהן הוא <span dir="ltr">y<sub>c</sub></span> (כי <span dir="ltr">y<sub>b</sub> = 0</span>). <span dir="ltr">S<sub>3</sub></span> מגיעה למחירה ראשונה, ב-<span dir="ltr">y<sub>c</sub> = 2</span>. היא נכנסת ל-<span dir="ltr">C</span>, ו-<span dir="ltr">S<sub>2</sub></span> לא הדוקה (סכום 2 מול מחיר 4). <span dir="ltr">U = ∅</span>.</div>
+          <div class="reveal-step"><strong>תוצאה:</strong> <span dir="ltr">C = {S<sub>1</sub>, S<sub>3</sub>}</span>, <span dir="ltr">y = (3, 0, 2)</span>, עלות <span dir="ltr">3 + 2 = 5</span>. <span dir="ltr">f = 2</span> (האיברים <span dir="ltr">b</span> ו-<span dir="ltr">c</span> בשתי קבוצות כל אחד), והסכום הדואלי הוא 5, ולכן <span dir="ltr">5 ≤ 2 · 5</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lp-approximation.pdf</span>, עמ׳ 42–48. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>הפרמטרים של הסכמה כאן</td><td class="hide"><span dir="ltr">α = 1</span>, <span dir="ltr">β = f</span></td></tr>
+        <tr><td>קבוצה הדוקה</td><td class="hide"><span dir="ltr">Σ<sub>x∈S</sub> y<sub>x</sub> = c(S)</span></td></tr>
+        <tr><td>התוכנית הפרימלית (כיסוי)</td><td class="hide"><span dir="ltr">minimize Σ c(S) · x<sub>S</sub></span></td></tr>
+        <tr><td>התוכנית הדואלית (אריזה)</td><td class="hide"><span dir="ltr">maximize Σ y<sub>x</sub></span></td></tr>
+        <tr><td>הגדרת <span dir="ltr">f</span></td><td class="hide">המספר הגדול ביותר של קבוצות שאיבר אחד שייך אליהן</td></tr>
+        <tr><td>אילו קבוצות האלגוריתם לוקח</td><td class="hide">רק קבוצות הדוקות</td></tr>
+        <tr><td>יחס הקירוב של האלגוריתם</td><td class="hide"><span dir="ltr">f</span></td></tr>
+        <tr><td>דוגמת המשולש (<span dir="ltr">f = 2</span>)</td><td class="hide">עלות 2, שווה ל-<span dir="ltr">OPT</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lp-approximation.pdf</span>, עמ׳ 42–55</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q"><span dir="ltr">X = {a, b, c}</span>. <span dir="ltr">S<sub>1</sub> = {a, b, c}</span> במחיר 3, ו-<span dir="ltr">S<sub>2</sub> = {a}</span>, <span dir="ltr">S<sub>3</sub> = {b}</span>, <span dir="ltr">S<sub>4</sub> = {c}</span> במחיר 1 כל אחת. האלגוריתם בוחר את האיברים בסדר <span dir="ltr">a, b, c</span>. מה הוא מחזיר?</p>

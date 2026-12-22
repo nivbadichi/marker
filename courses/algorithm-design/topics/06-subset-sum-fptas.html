@@ -144,6 +144,16 @@
 
   <section class="lesson-block">
     <h2>6. האלגוריתם Approx-Subset-Sum</h2>
+    <aside class="think">
+      <p class="think-q">הגיזום מכניס שגיאה של פקטור עד <span dir="ltr">1 + δ</span> בכל סיבוב, והאלגוריתם מריץ אותו <span dir="ltr">n</span> פעמים. מה זה אומר על הבחירה של <span dir="ltr">δ</span>? למה לא לקחת פשוט <span dir="ltr">δ = ε</span>?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>השגיאות של הסיבובים מצטברות, ולכן אי אפשר לתת לכל סיבוב את כל ה-<span dir="ltr">ε</span>. מחלקים את "תקציב השגיאה" בין <span dir="ltr">n</span> הסיבובים, ובוחרים <span dir="ltr">δ = ε/2n</span>. כך השגיאה הכוללת, <span dir="ltr">(1 + ε/2n)<sup>n</sup></span>, נשארת לכל היותר <span dir="ltr">1 + ε</span>.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>זה האלגוריתם המדויק, עם שורה אחת נוספת: גיזום בכל סיבוב, עם <span dir="ltr">δ = ε/2n</span>.</p>
 <pre><code>Approx-Subset-Sum(S,t,ε)
 1) n ⟵ |S|
@@ -272,8 +282,46 @@
     <p class="source-tag">מקור: <span dir="ltr">approximation-algorithms.pdf</span>, עמ׳ 50–51</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>10. תרגול מודרך: גיזום של רשימה חדשה</h2>
+    <div class="hints">
+      <p class="hints-q">הריצו <span dir="ltr">Trim(L, δ)</span> על <span dir="ltr">L = ⟨10, 11, 12, 13, 20, 21⟩</span> עם <span dir="ltr">δ = 0.25</span>. איזו רשימה מתקבלת, ואיזה איבר שנשאר מייצג את <span dir="ltr">21</span> (ואיזה אי-שוויון מהתכונה מתקיים עבורו)? ובנוסף: מה <span dir="ltr">δ</span> כש-<span dir="ltr">n = 5</span> ו-<span dir="ltr">ε = 0.5</span>?</p>
+      <div class="hint">האיבר הראשון תמיד נשמר, ואז <span dir="ltr">last = 10</span>. מה הסף <span dir="ltr">last · (1 + δ)</span>?</div>
+      <div class="hint">איבר נשמר רק אם הוא גדול מהסף. אם נשמר, מעדכנים את <span dir="ltr">last</span> ומחשבים סף חדש.</div>
+      <div class="hint">התכונה: לכל <span dir="ltr">y</span> שהוסר יש <span dir="ltr">z</span> ברשימה החדשה עם <span dir="ltr">y/(1+δ) ≤ z ≤ y</span>. את <span dir="ltr">δ</span> של האלגוריתם מחשבים לפי <span dir="ltr">ε/2n</span>.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>הגיזום:</strong> <span dir="ltr">last = 10</span>, הסף <span dir="ltr">10 · 1.25 = 12.5</span>: <span dir="ltr">11</span> ו-<span dir="ltr">12</span> נמחקים. <span dir="ltr">13 &gt; 12.5</span> נשמר, ו-<span dir="ltr">last = 13</span>, הסף <span dir="ltr">16.25</span>. <span dir="ltr">20 &gt; 16.25</span> נשמר, ו-<span dir="ltr">last = 20</span>, הסף <span dir="ltr">25</span>. <span dir="ltr">21</span> לא גדול מ-25 ונמחק. התוצאה <span dir="ltr">⟨10, 13, 20⟩</span>.</div>
+          <div class="reveal-step"><strong>הנציג של 21:</strong> האיבר <span dir="ltr">20</span>. בדיקה: <span dir="ltr">21/1.25 = 16.8 ≤ 20 ≤ 21</span>.</div>
+          <div class="reveal-step"><strong>החישוב של δ:</strong> <span dir="ltr">δ = ε/2n = 0.5/10 = 0.05</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">approximation-algorithms.pdf</span>, עמ׳ 41. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>10. בדקו את עצמכם</h2>
+    <h2>11. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה מחפשים ב-SS</td><td class="hide">תת-קבוצה עם סכום מקסימלי <span dir="ltr">≤ t</span></td></tr>
+        <tr><td>מה מבדיל FPTAS מ-PTAS</td><td class="hide">זמן הריצה פולינומי גם ב-<span dir="ltr">1/ε</span></td></tr>
+        <tr><td>מתי <span dir="ltr">Trim</span> שומר איבר</td><td class="hide"><span dir="ltr">y<sub>i</sub> &gt; last · (1 + δ)</span></td></tr>
+        <tr><td>התכונה של הגיזום</td><td class="hide"><span dir="ltr">y/(1+δ) ≤ z ≤ y</span></td></tr>
+        <tr><td>ה-<span dir="ltr">δ</span> של האלגוריתם</td><td class="hide"><span dir="ltr">ε/2n</span></td></tr>
+        <tr><td>יחס הקירוב המובטח</td><td class="hide"><span dir="ltr">1 + ε</span></td></tr>
+        <tr><td>אורך כל רשימה (לכל היותר)</td><td class="hide"><span dir="ltr">4n ln t / ε + 2</span></td></tr>
+        <tr><td>בדוגמה: מה הוחזר ומה האופטימום</td><td class="hide"><span dir="ltr">302</span> מול <span dir="ltr">307</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">approximation-algorithms.pdf</span>, עמ׳ 37–51</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>12. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">לסכמת קירוב יש זמן ריצה <span dir="ltr">O(2<sup>1/ε</sup> · n<sup>2</sup>)</span>. מה היא?</p>

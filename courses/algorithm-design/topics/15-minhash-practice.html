@@ -40,6 +40,16 @@
 
   <section class="lesson-block">
     <h2>2. האלגוריתם SIG(M,k) במעבר אחד</h2>
+    <aside class="think">
+      <p class="think-q">לעמודה יש 1 בשורות 2 ו-5 בלבד, וערכי פונקציית הגיבוב <span dir="ltr">h<sub>i</sub></span> הם <span dir="ltr">h<sub>i</sub>(2) = 7</span> ו-<span dir="ltr">h<sub>i</sub>(5) = 3</span>. מה יהיה ה-minhash של העמודה לפי <span dir="ltr">h<sub>i</sub></span>?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>3. ה-minhash של עמודה לפי <span dir="ltr">h<sub>i</sub></span> הוא הערך הקטן ביותר של <span dir="ltr">h<sub>i</sub></span> מבין השורות שבהן יש לעמודה 1, וכאן <span dir="ltr">min(7, 3) = 3</span>. האלגוריתם מגיע לאותה תוצאה בשורות 8–10: מתחיל מ-<span dir="ltr">∞</span> ומעדכן במינימום בכל שורה שיש בה 1.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>האלגוריתם בשקף עובר על המטריצה פעם אחת בלבד (<span dir="ltr">One-pass implementation</span>):</p>
 <pre><code>SIG(M,k)
 1)  for i ⟵ 1 to k do
@@ -255,8 +265,47 @@
     <p class="source-tag">מקור: <span dir="ltr">finding-similar-items-1.pdf</span>, עמ׳ 34</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: מטריצה חדשה</h2>
+    <div class="hints">
+      <p class="hints-q">במטריצה 4 שורות (0 עד 3) ושתי עמודות. לעמודה <span dir="ltr">A</span> יש 1 בשורות 0, 2, 3, ולעמודה <span dir="ltr">B</span> יש 1 בשורות 1, 2. פונקציות הגיבוב: <span dir="ltr">h<sub>1</sub>(x) = x + 2 mod 5</span> ו-<span dir="ltr">h<sub>2</sub>(x) = 2x + 1 mod 5</span>. חשבו את מטריצת החתימות. מה ההערכה לדמיון ז׳קאר של <span dir="ltr">A</span> ו-<span dir="ltr">B</span>, ומה הדמיון האמיתי?</p>
+      <div class="hint">חשבו קודם את <span dir="ltr">h<sub>1</sub></span> ואת <span dir="ltr">h<sub>2</sub></span> לכל אחת מארבע השורות.</div>
+      <div class="hint">התחילו מ-<span dir="ltr">∞</span> בכל תא, ועברו על השורות לפי הסדר. בכל שורה עדכנו במינימום רק את העמודות שיש להן 1 בה.</div>
+      <div class="hint">ההערכה: בכמה מתוך 2 השורות של החתימה שתי העמודות שוות. הדמיון האמיתי: חיתוך חלקי איחוד של קבוצות השורות שיש בהן 1.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>ערכי הגיבוב:</strong> <span dir="ltr">h<sub>1</sub></span> בשורות 0–3: <span dir="ltr">2, 3, 4, 0</span>. <span dir="ltr">h<sub>2</sub></span> בשורות 0–3: <span dir="ltr">1, 3, 0, 2</span>.</div>
+          <div class="reveal-step"><strong>הרצה:</strong> שורה 0 (<span dir="ltr">A</span>): <span dir="ltr">A = (2, 1)</span>. שורה 1 (<span dir="ltr">B</span>): <span dir="ltr">B = (3, 3)</span>. שורה 2 (שתיהן): <span dir="ltr">A = (min(2,4), min(1,0)) = (2, 0)</span> ו-<span dir="ltr">B = (min(3,4), min(3,0)) = (3, 0)</span>. שורה 3 (<span dir="ltr">A</span>): <span dir="ltr">A = (min(2,0), min(0,2)) = (0, 0)</span>.</div>
+          <div class="reveal-step"><strong>החתימות:</strong> <span dir="ltr">A = (0, 0)</span> ו-<span dir="ltr">B = (3, 0)</span>. הן שוות בשורה אחת מתוך 2, ולכן ההערכה היא <span dir="ltr">1/2</span>.</div>
+          <div class="reveal-step"><strong>הדמיון האמיתי:</strong> <span dir="ltr">A = {0, 2, 3}</span>, <span dir="ltr">B = {1, 2}</span>, חיתוך 1 ואיחוד 4, כלומר <span dir="ltr">1/4</span>. עם 2 פונקציות בלבד ההערכה גסה, כמו שהפרק מציין.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">finding-similar-items-1.pdf</span>, עמ׳ 22–31. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>גיבוב אוניברסלי</td><td class="hide"><span dir="ltr">h<sub>a,b</sub>(x) = ((a·x + b) mod p) mod N</span></td></tr>
+        <tr><td>התנאי על <span dir="ltr">p</span></td><td class="hide">מספר ראשוני, <span dir="ltr">p &gt; N</span></td></tr>
+        <tr><td>מספר פונקציות הגיבוב בשקף</td><td class="hide"><span dir="ltr">k = 100</span></td></tr>
+        <tr><td>הערך ההתחלתי של כל תא ב-<span dir="ltr">SIG</span></td><td class="hide"><span dir="ltr">∞</span></td></tr>
+        <tr><td>עדכון תא כשיש 1 בשורה</td><td class="hide"><span dir="ltr">SIG(i,c) ← min{SIG(i,c), h<sub>ir</sub>}</span></td></tr>
+        <tr><td>מספר המעברים על המטריצה</td><td class="hide">מעבר אחד</td></tr>
+        <tr><td>בהאצה: עמודה אחת עם <span dir="ltr">∞</span> והשנייה בלי</td><td class="hide">נחשב כערכי minhash שונים</td></tr>
+        <tr><td>בהאצה: שתי העמודות עם <span dir="ltr">∞</span></td><td class="hide">מתעלמים מהשורה</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">finding-similar-items-1.pdf</span>, עמ׳ 22–34</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">למטריצה של בלוק 3 מוסיפים עמודה חדשה <span dir="ltr">T = {1, 2, 4}</span>, עם אותן <span dir="ltr">h<sub>1</sub></span> ו-<span dir="ltr">h<sub>2</sub></span>. מה החתימה של <span dir="ltr">T</span>, ומה ההערכה מהחתימות לדמיון שלה עם <span dir="ltr">S<sub>2</sub></span>, שהחתימה שלה <span dir="ltr">(3, 2)</span>?</p>

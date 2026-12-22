@@ -86,6 +86,16 @@
 
   <section class="lesson-block">
     <h2>4. שינגלים: איך הופכים מסמך לקבוצה</h2>
+    <aside class="think">
+      <p class="think-q">המסמך <span dir="ltr">aaaa</span> מורכב מארבע אותיות זהות. כמה איברים יש בקבוצת השינגלים שלו באורך 2?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>איבר אחד בלבד, <span dir="ltr">{aa}</span>. התת-מחרוזת <span dir="ltr">aa</span> מופיעה במסמך שלוש פעמים, אבל קבוצה סופרת כל איבר פעם אחת, כמו <span dir="ltr">ab</span> בדוגמה של <span dir="ltr">abcdabd</span>.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       דמיון ז׳קאר מוגדר על קבוצות, אבל מסמך הוא רצף של תווים. הגשר הוא <span class="term" data-term="shingling">שינגלים</span> (<span dir="ltr">k-Shingles</span>):
       שינגל באורך <span dir="ltr">k</span> של מסמך הוא כל תת-מחרוזת באורך <span dir="ltr">k</span> שמופיעה בו. קבוצת כל השינגלים מייצגת את המסמך.
@@ -186,8 +196,47 @@
     <p class="source-tag">מקור: <span dir="ltr">finding-similar-items-1.pdf</span>, עמ׳ 9</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>8. תרגול מודרך: דמיון בין שני מסמכים</h2>
+    <div class="hints">
+      <p class="hints-q">מה דמיון ז׳קאר בין קבוצות השינגלים באורך 2 של <span dir="ltr">abcbc</span> ושל <span dir="ltr">abcd</span>?</p>
+      <div class="hint">כתבו את כל התת-מחרוזות באורך 2 של <span dir="ltr">abcbc</span>, משמאל לימין.</div>
+      <div class="hint">תת-מחרוזת שחוזרת נספרת פעם אחת. כתבו כך גם את הקבוצה של <span dir="ltr">abcd</span>.</div>
+      <div class="hint">ספרו את החיתוך ואת האיחוד, וחלקו: <span dir="ltr">|S ∩ T| / |S ∪ T|</span>.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>שלב 1:</strong> ב-<span dir="ltr">abcbc</span> התת-מחרוזות באורך 2 הן <span dir="ltr">ab, bc, cb, bc</span>, ולכן הקבוצה היא <span dir="ltr">{ab, bc, cb}</span> (<span dir="ltr">bc</span> נספרת פעם אחת).</div>
+          <div class="reveal-step"><strong>שלב 2:</strong> ב-<span dir="ltr">abcd</span>: <span dir="ltr">ab, bc, cd</span>, כלומר <span dir="ltr">{ab, bc, cd}</span>.</div>
+          <div class="reveal-step"><strong>שלב 3:</strong> החיתוך הוא <span dir="ltr">{ab, bc}</span>, כלומר 2 איברים. האיחוד הוא <span dir="ltr">{ab, bc, cb, cd}</span>, כלומר 4 איברים.</div>
+          <div class="reveal-step"><strong>שלב 4:</strong> <span dir="ltr">SIM = 2/4 = 1/2</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">finding-similar-items-1.pdf</span>, עמ׳ 4, 6. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>8. בדקו את עצמכם</h2>
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>דמיון ז׳קאר <span dir="ltr">SIM(S, T)</span></td><td class="hide"><span dir="ltr">|S ∩ T| / |S ∪ T|</span></td></tr>
+        <tr><td>ערכי הקצה של <span dir="ltr">SIM</span></td><td class="hide">1 לקבוצות זהות, 0 בלי איבר משותף</td></tr>
+        <tr><td>דוגמת השקף: חיתוך 3, איחוד 8</td><td class="hide"><span dir="ltr">SIM = 3/8</span></td></tr>
+        <tr><td>שינגל באורך <span dir="ltr">k</span></td><td class="hide">תת-מחרוזת באורך <span dir="ltr">k</span> שמופיעה במסמך</td></tr>
+        <tr><td>השינגלים באורך 2 של <span dir="ltr">abcdabd</span></td><td class="hide"><span dir="ltr">{ab, bc, cd, da, bd}</span></td></tr>
+        <tr><td>ערך <span dir="ltr">k</span> להודעות דואר</td><td class="hide">5</td></tr>
+        <tr><td>ערך <span dir="ltr">k</span> למסמכים גדולים</td><td class="hide">9</td></tr>
+        <tr><td>המקום של שינגל מגובב</td><td class="hide">4 בתים</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">finding-similar-items-1.pdf</span>, עמ׳ 4–9</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">מה דמיון ז׳קאר בין קבוצות השינגלים באורך 2 של <span dir="ltr">D<sub>1</sub> = aabb</span> ושל <span dir="ltr">D<sub>2</sub> = abab</span>?</p>

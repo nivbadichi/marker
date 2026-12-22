@@ -130,6 +130,16 @@
 
   <section class="lesson-block">
     <h2>5. רדוקציה: להשוות בין קושי של בעיות</h2>
+    <aside class="think">
+      <p class="think-q">לפני ההגדרה: נתונה המרה פולינומית שהופכת כל מופע של בעיה A למופע של בעיה B עם אותה תשובה (כן או לא). ל-B יש אלגוריתם פולינומי שמכריע אותה. מה אפשר להגיד על A?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>גם ל-A יש אלגוריתם פולינומי. מפעילים על מופע של A את ההמרה (זמן פולינומי), ואחר כך את האלגוריתם של B על התוצאה. התשובה של B היא גם התשובה על המופע המקורי, כי ההמרה שומרת על התשובה. לכן אומרים ש-A "קלה יותר" מ-B.</p>
+        </div>
+      </div>
+    </aside>
+
     <p>
       איך אומרים שבעיה אחת "קלה יותר" מאחרת? בעזרת <span class="term" data-term="polynomial-time-reduction">רדוקציה פולינומית</span>.
       ההגדרה בשקף: יהיו <span dir="ltr">A</span> ו-<span dir="ltr">B</span> שתי בעיות הכרעה (<span dir="ltr">decision problems</span>), כלומר בעיות שהתשובה עליהן "כן" או "לא", כמו <span dir="ltr">SAT</span>.
@@ -209,8 +219,46 @@
     <p class="source-tag">מקור: <span dir="ltr">approximation-algorithms.pdf</span>, עמ׳ 7</p>
   </section>
 
+    <section class="lesson-block">
+    <h2>7. תרגול מודרך: יחס קירוב במקסימיזציה</h2>
+    <div class="hints">
+      <p class="hints-q">בבעיית מקסימיזציה האופטימום הוא <span dir="ltr">C<sup>*</sup> = 50</span> והאלגוריתם החזיר פתרון בערך <span dir="ltr">C = 40</span>. מה היחס במופע הזה? ואם ידוע שהאלגוריתם הוא <span dir="ltr">1.25</span>-אלגוריתם קירוב, האם ייתכן שבמופע אחר עם אותו אופטימום הוא יחזיר <span dir="ltr">38</span>?</p>
+      <div class="hint">בבעיית מקסימיזציה מתקיים <span dir="ltr">0 &lt; C ≤ C<sup>*</sup></span>. איזה משני השברים <span dir="ltr">C/C<sup>*</sup></span> ו-<span dir="ltr">C<sup>*</sup>/C</span> הוא לפחות 1?</div>
+      <div class="hint">חשבו את השבר שהוא לפחות 1, ובכך מצאתם את היחס במופע הראשון.</div>
+      <div class="hint">לאלגוריתם עם <span dir="ltr">ρ = 1.25</span> מותר ליחס להגיע לכל היותר ל-<span dir="ltr">1.25</span> בכל מופע. חשבו את היחס כשהוא מחזיר <span dir="ltr">38</span> והשוו.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>שלב 1:</strong> במקסימיזציה <span dir="ltr">C ≤ C<sup>*</sup></span>, ולכן השבר הגדול הוא <span dir="ltr">C<sup>*</sup>/C = 50/40 = 1.25</span>. (השבר השני הוא <span dir="ltr">40/50 = 0.8</span>, קטן מ-1.)</div>
+          <div class="reveal-step"><strong>שלב 2:</strong> היחס במופע הראשון הוא <span dir="ltr">1.25</span>, בדיוק על הגבול של אלגוריתם עם <span dir="ltr">ρ = 1.25</span>.</div>
+          <div class="reveal-step"><strong>שלב 3:</strong> אם יוחזר <span dir="ltr">38</span>, היחס יהיה <span dir="ltr">50/38 ≈ 1.316 &gt; 1.25</span>. זה מפר את ההבטחה, ולכן לא ייתכן. הערך הנמוך ביותר שמותר הוא <span dir="ltr">50/1.25 = 40</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">approximation-algorithms.pdf</span>, עמ׳ 7. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
   <section class="lesson-block">
-    <h2>7. בדקו את עצמכם</h2>
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה מגדיר אלגוריתם קירוב</td><td class="hide">זמן ריצה פולינומי ופתרון קרוב לאופטימום</td></tr>
+        <tr><td>המחלקה P</td><td class="hide">בעיות שאפשר לפתור בזמן פולינומי</td></tr>
+        <tr><td>המחלקה NP</td><td class="hide">בעיות שאפשר לוודא פתרון שלהן בזמן פולינומי</td></tr>
+        <tr><td>רדוקציה פולינומית מ-<span dir="ltr">A</span> ל-<span dir="ltr">B</span></td><td class="hide">המרה בזמן פולינומי ששומרת על התשובה</td></tr>
+        <tr><td>מה אומרת "SAT היא NP-קשה"</td><td class="hide">כל בעיה ב-NP ניתנת לרדוקציה ל-SAT</td></tr>
+        <tr><td>ההגדרה של יחס קירוב</td><td class="hide"><span dir="ltr">max(C/C<sup>*</sup>, C<sup>*</sup>/C) ≤ ρ(n)</span></td></tr>
+        <tr><td>איזה שבר גדול במינימיזציה</td><td class="hide"><span dir="ltr">C/C<sup>*</sup></span></td></tr>
+        <tr><td>הגבול התחתון על <span dir="ltr">ρ(n)</span></td><td class="hide"><span dir="ltr">ρ(n) ≥ 1</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">approximation-algorithms.pdf</span>, עמ׳ 1–7</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">בעיה חדשה <span dir="ltr">Q</span>: אם מישהו נותן פתרון מוצע למופע, אפשר לבדוק בזמן פולינומי אם הוא נכון. אבל אף אחד לא מכיר אלגוריתם פולינומי שמוצא פתרון. מה אפשר לקבוע בוודאות לפי ההגדרות?</p>
