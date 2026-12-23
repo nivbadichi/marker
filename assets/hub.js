@@ -804,6 +804,9 @@
         td.innerHTML = '';
         td.appendChild(b);
         b.addEventListener('click', function () { flip(b); });
+        /* the whole cell is the target, not only the button inside it */
+        td.addEventListener('click', function (e) { if (e.target === td) flip(b); });
+        td.style.cursor = 'pointer';
       });
       function flip(b, on) {
         var open = on === undefined ? !b.classList.contains('on') : on;

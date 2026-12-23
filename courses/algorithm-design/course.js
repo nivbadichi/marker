@@ -135,6 +135,8 @@ window.COURSE = {
     {
       title: 'מבחני תרגול',
       modules: [
+        { id: '42-review-checklists', title: 'רשימות בדיקה לחזרה, לפי יחידה', short: 'רשימות חזרה',
+          desc: 'לכל אחת מתשע היחידות: מה כדאי שתדעו לכתוב או לחשב בעצמכם, עם קישור לפרק', minutes: 20, sources: ['approximation-algorithms.pdf', 'lp-approximation.pdf', 'finding-similar-items-1.pdf', 'finding-similar-items-2.pdf', 'clustering.pdf', 'advertising-web.pdf', 'recommender-systems.pdf', 'large-scale-ml.pdf', 'svm.pdf'] },
         { id: '19-mock-exam-easy', title: 'מבחן תרגול: רמה קלה', short: 'מבחן תרגול: קל',
           desc: 'מבחן תרגול שנכתב לאתר: הפעלה של רעיון אחד מפרק על מקרה קטן וחדש, עם פתרונות מאחורי כפתור', minutes: 135,
           sources: ['approximation-algorithms.pdf', 'lp-approximation.pdf', 'finding-similar-items-1.pdf', 'finding-similar-items-2.pdf', 'clustering.pdf', 'advertising-web.pdf', 'recommender-systems.pdf', 'large-scale-ml.pdf', 'svm.pdf'] },

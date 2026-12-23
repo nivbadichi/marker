@@ -141,6 +141,8 @@ window.COURSE = {
     {
       title: 'מבחני תרגול',
       modules: [
+        { id: '41-hand-calculations', title: 'חישובים שצריך לדעת לעשות ביד', short: 'חישובים ביד',
+          desc: 'שישה עשר סוגי חישובים, מאנטרופיה ועד UPGMA, עם קישור לפרק שמלמד כל אחד', minutes: 15, sources: [] },
         { id: '24-mock-exam-easy', title: 'מבחן תרגול: רמה קלה', short: 'מבחן תרגול: קל',
           desc: 'מבחן תרגול שנכתב לאתר: רעיון אחד מהשיעורים בכל סעיף, על מקרה קטן וחדש, עם פתרונות מאחורי כפתור', minutes: 90,
           sources: ['intro-kdd.pdf', 'lecture-02.pdf', 'lecture-03.pdf', 'lecture-04.pdf', 'lecture-05.pdf', 'lecture-06.pdf', 'lecture-07.pdf', 'lecture-08.pdf', 'lecture-09.pdf'] },

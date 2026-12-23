@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>רשימות בדיקה לחזרה, לפי יחידה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="42-review-checklists">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. איך להשתמש ברשימות</h2>
+    <p>לכל יחידה יש רשימה של דברים שכדאי שתדעו לעשות בעצמכם, בלי להסתכל. כל שורה מקושרת לפרק שמלמד אותה. שורה שלא הצלחתם, חזרו לפרק ונסו שוב. המטרה היא לא לקרוא עוד פעם, אלא להצליח לכתוב או לחשב.</p>
+    <p class="source-tag">מקור: הפרקים שבקישורים, שנכתבו לפי שקפי הקורס. לא נוסף כאן חומר חדש</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. יחידה 1: אלגוריתמי קירוב</h2>
+    <table>
+      <thead><tr><th>לבדוק שאפשר</th><th>איפה באתר</th></tr></thead>
+      <tbody>
+        <tr><td>לכתוב מהזיכרון את ההוכחה שהאלגוריתם לכיסוי צמתים נותן קירוב 2</td><td><a href="02-vertex-cover.html">כיסוי צמתים</a></td></tr>
+        <tr><td>לכתוב את ההוכחה של קירוב 2 ל-<span dir="ltr">TSP</span> עם אי-שוויון המשולש, ואת ההוכחה שלכללי אין קירוב בקבוע</td><td><a href="03-tsp-triangle.html">TSP עם משולש</a> · <a href="04-tsp-general.html">TSP כללי</a></td></tr>
+        <tr><td>להוכיח את החסם <span dir="ltr">H(n)</span> של <span dir="ltr">Set Cover</span> החמדן</td><td><a href="05-set-cover.html">כיסוי קבוצות</a></td></tr>
+        <tr><td>להריץ ביד את <span dir="ltr">Approx-Subset-Sum</span> על הדוגמה מהשקפים: <span dir="ltr">S={104,102,201,101}, t=308, ε=0.4</span></td><td><a href="06-subset-sum-fptas.html">Subset Sum</a></td></tr>
+        <tr><td>להסביר מה ההבדל בין <span dir="ltr">PTAS</span> ל-<span dir="ltr">FPTAS</span></td><td><a href="06-subset-sum-fptas.html">Subset Sum</a></td></tr>
+        </tbody>
+    </table>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. יחידה 2: קירוב בעזרת תכנון ליניארי</h2>
+    <table>
+      <thead><tr><th>לבדוק שאפשר</th><th>איפה באתר</th></tr></thead>
+      <tbody>
+        <tr><td>לכתוב מאפס את ה-<span dir="ltr">LP</span> ואת הבעיה הדואלית של <span dir="ltr">Set Cover</span></td><td><a href="07-lp-duality.html">דואליות</a> · <a href="08-set-cover-dual-fitting.html">Dual Fitting</a></td></tr>
+        <tr><td>להוכיח את משפט הדואליות החלש</td><td><a href="07-lp-duality.html">דואליות</a></td></tr>
+        <tr><td>להוכיח את היחס <span dir="ltr">f</span> בעיגול הדטרמיניסטי ובסכמת <span dir="ltr">Primal-Dual</span></td><td><a href="09-set-cover-lp-rounding.html">עיגול</a> · <a href="12-set-cover-primal-dual.html">Primal-Dual לכיסוי קבוצות</a></td></tr>
+        <tr><td>להסביר שלב אחר שלב את ניתוח העיגול האקראי</td><td><a href="10-randomized-rounding.html">עיגול אקראי</a></td></tr>
+        <tr><td>להריץ ביד את <span dir="ltr">Primal-Dual Set Cover</span> על דוגמה מהשקפים</td><td><a href="11-primal-dual-schema.html">סכמת הפרימל-דואל</a> · <a href="12-set-cover-primal-dual.html">Primal-Dual לכיסוי קבוצות</a></td></tr>
+        </tbody>
+    </table>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. יחידה 3: מציאת פריטים דומים, חלק א׳</h2>
+    <table>
+      <thead><tr><th>לבדוק שאפשר</th><th>איפה באתר</th></tr></thead>
+      <tbody>
+        <tr><td>לחשב ביד חתימת <span dir="ltr">MinHash</span> עם שתי פונקציות גיבוב</td><td><a href="14-minhash.html">Minhash</a> · <a href="15-minhash-practice.html">חישוב חתימות</a></td></tr>
+        <tr><td>לחשב את ההסתברות שזוג מסמכים יהיה מועמד עבור <span dir="ltr">b=20, r=5</span> ו-<span dir="ltr">s=0.8</span> או <span dir="ltr">s=0.3</span></td><td><a href="16-lsh-bands.html">שיטת הרצועות</a></td></tr>
+        <tr><td>להוכיח שההסתברות להתאמה ב-<span dir="ltr">MinHash</span> שווה לדמיון ז׳קאר</td><td><a href="14-minhash.html">Minhash</a></td></tr>
+        </tbody>
+    </table>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. יחידה 4: מדדי מרחק ו-LSH</h2>
+    <table>
+      <thead><tr><th>לבדוק שאפשר</th><th>איפה באתר</th></tr></thead>
+      <tbody>
+        <tr><td>לחשב את ההגברה בדוגמה <span dir="ltr">r=b=4</span> על המשפחה <span dir="ltr">(0.2, 0.8, 0.8, 0.2)</span></td><td><a href="17-ls-families.html">פונקציות רגישות-מקום</a></td></tr>
+        <tr><td>להוכיח את ההסתברות של היפר-מישור אקראי למרחק קוסינוס</td><td><a href="18-lsh-cosine-euclidean.html">קוסינוס ואוקלידי</a></td></tr>
+        <tr><td>לבדוק אם פונקציית מרחק נתונה היא מטריקה</td><td><a href="17-ls-families.html">מדדי מרחק</a></td></tr>
+        </tbody>
+    </table>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. יחידה 5: אשכולות</h2>
+    <table>
+      <thead><tr><th>לבדוק שאפשר</th><th>איפה באתר</th></tr></thead>
+      <tbody>
+        <tr><td>להריץ ביד אשכול היררכי על שש הנקודות מהשקף ולצייר את הדנדרוגרמה</td><td><a href="23-hierarchical.html">אשכול היררכי</a></td></tr>
+        <tr><td>לחשב ייצוג של <span dir="ltr">BFR</span>, שונות וסטיית תקן בכל ממד</td><td><a href="25-bfr.html">BFR</a></td></tr>
+        <tr><td>להסביר מה ההבדל בין <span dir="ltr">centroid</span> ל-<span dir="ltr">clustroid</span> ולמה צריך את השני</td><td><a href="23-hierarchical.html">אשכול היררכי</a></td></tr>
+        </tbody>
+    </table>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. יחידה 6: פרסום ברשת</h2>
+    <table>
+      <thead><tr><th>לבדוק שאפשר</th><th>איפה באתר</th></tr></thead>
+      <tbody>
+        <tr><td>להוכיח את יחס 1/2 של השידוך המקוון החמדני</td><td><a href="27-online-matching.html">שידוך מקוון</a></td></tr>
+        <tr><td>להוכיח את יחס 3/4 של <span dir="ltr">BALANCE</span> עם שני מפרסמים</td><td><a href="28-adwords-balance.html">AdWords ו-BALANCE</a></td></tr>
+        <tr><td>לפרט את שלבי ההוכחה ליחס 1−1/e</td><td><a href="29-balance-general.html">BALANCE כללי</a></td></tr>
+        <tr><td>לבנות רצף שאילתות שבו החמדני משיג רק חצי מהאופטימום</td><td><a href="27-online-matching.html">שידוך מקוון</a> · <a href="28-adwords-balance.html">AdWords ו-BALANCE</a></td></tr>
+        </tbody>
+    </table>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. יחידה 7: מערכות המלצה</h2>
+    <table>
+      <thead><tr><th>לבדוק שאפשר</th><th>איפה באתר</th></tr></thead>
+      <tbody>
+        <tr><td>לחשב מרחק <span dir="ltr">Jaccard</span> ו-<span dir="ltr">cosine</span> בין משתמשים</td><td><a href="33-collaborative-filtering.html">סינון שיתופי</a></td></tr>
+        <tr><td>לנרמל מטריצה ולחשב <span dir="ltr">cosine</span> ממורכז</td><td><a href="33-collaborative-filtering.html">סינון שיתופי</a></td></tr>
+        <tr><td>לחזות דירוג בשיטת <span dir="ltr">item-item</span></td><td><a href="33-collaborative-filtering.html">סינון שיתופי</a></td></tr>
+        <tr><td>לבצע צעד אחד של פירוק <span dir="ltr">UV</span></td><td><a href="35-uv-decomposition.html">פירוק UV</a></td></tr>
+        </tbody>
+    </table>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. יחידה 8: למידת מכונה בקנה מידה גדול</h2>
+    <table>
+      <thead><tr><th>לבדוק שאפשר</th><th>איפה באתר</th></tr></thead>
+      <tbody>
+        <tr><td>לחשב <span dir="ltr">GINI</span> ו-<span dir="ltr">entropy</span> לפיצול נתון</td><td><a href="37-decision-trees.html">עצי החלטה</a></td></tr>
+        <tr><td>לעקוב ביד אחרי עדכוני פרספטרון</td><td><a href="38-perceptron.html">פרספטרון</a></td></tr>
+        <tr><td>להסביר מתי פרספטרון לא מתכנס, ומה עושים כשהנתונים לא ניתנים להפרדה</td><td><a href="38-perceptron.html">פרספטרון</a></td></tr>
+        </tbody>
+    </table>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. יחידה 9: מכונת וקטורים תומכים</h2>
+    <table>
+      <thead><tr><th>לבדוק שאפשר</th><th>איפה באתר</th></tr></thead>
+      <tbody>
+        <tr><td>לגזור את השוליים <span dir="ltr">γ = 1/‖w‖</span> מהזיכרון</td><td><a href="40-svm-margin.html">SVM: שוליים</a></td></tr>
+        <tr><td>לפתור את דוגמת ארבע הנקודות מהפרק</td><td><a href="40-svm-margin.html">SVM: שוליים</a></td></tr>
+        <tr><td>לחשב צעד גרדיאנט אחד</td><td><a href="41-svm-training.html">אימון SVM</a></td></tr>
+        </tbody>
+    </table>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

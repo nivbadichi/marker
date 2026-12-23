@@ -108,6 +108,8 @@ window.COURSE = {
     {
       title: 'מבחני תרגול',
       modules: [
+        { id: '27-review-topics', title: 'מפת חזרה: מה לדעת מכל נושא', short: 'מפת חזרה',
+          desc: 'לכל נושא בקורס: מה צריך לדעת ואיפה באתר, ואילו נושאים עוד לא נלמדו', minutes: 15, sources: [] },
         { id: '19-mock-exam-easy', title: 'מבחן תרגול: רמה קלה', short: 'מבחן תרגול: קל',
           desc: 'מבחן תרגול שנכתב לאתר מתוך פרקים 1–13 ו-22: רעיון אחד על מקרה קטן בכל סעיף, עם פתרונות מאחורי כפתור', minutes: 55,
           sources: ['cloud-computing-2027-L1', 'cloud-computing-2027-L2.pdf', 'cloud-computing-2027-L3.pdf', 'cloud-computing-2027-L4-L5-L6.pdf', 'cloud-computing-2027-L7'] },

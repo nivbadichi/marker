@@ -28,7 +28,7 @@ window.STUDY_HUB = {
           desc: 'מערכת ההפעלה וה-kernel, מצבי המעבד, מהמחשב הריק עד מערכת מותקנת, מערכת הקבצים EXT4 וקריאות מערכת לעבודה עם קבצים.',
           chips: ['יצחק נודלר', 'בהמשך הסמסטר: עוד 11 נושאים'] },
         { slug: 'algorithm-design', title: 'שיטות בתכנון אלגוריתמים', titleEn: 'Methods in Algorithm Design',
-          mark: 'א', color: 'sage', chapters: 41,
+          mark: 'א', color: 'sage', chapters: 42,
           desc: 'אלגוריתמי קירוב, קירוב בעזרת תכנון ליניארי ודואליות, ומציאת פריטים דומים עם Minhash ו-LSH, אשכולות, פרסום ברשת, מערכות המלצה ולמידת מכונה בקנה מידה גדול, כולל SVM.',
           chips: ['פרופ׳ אביבית לוי'] },
         { slug: 'security-engineering', title: 'הנדסת אבטחה', titleEn: 'Security Engineering',
@@ -40,7 +40,7 @@ window.STUDY_HUB = {
           desc: 'מחזור החיים של הנתונים, יסודות פייתון, פונקציות, מחלקות וקבצים, מבני נתונים, חקר נתונים, ביטויים רגולריים, NumPy, ו-pandas עם groupby וטבלאות ציר.',
           chips: ['מירי נודלמן', 'בלי מבחן'] },
         { slug: 'cloud-computing', title: 'מחשוב ענן', titleEn: 'Cloud Computing',
-          mark: 'ע', color: 'plum', chapters: 25,
+          mark: 'ע', color: 'plum', chapters: 26,
           desc: 'מה זה ענן, מודלי שירות ומימוש, התשתית הגלובלית של AWS, רשתות בענן, אחסון ומחשוב, Linux, ומצגות הסטודנטים, עם מבחני תרגול בשלוש רמות קושי.',
           chips: ['עמית דונסקי', 'בהמשך הסמסטר: עוד 9 נושאים'] },
         { slug: 'software-engineering', title: 'שיטות בהנדסת תוכנה', titleEn: 'Software Engineering Methods',
@@ -58,7 +58,7 @@ window.STUDY_HUB = {
       title: 'סמסטר א׳ · תשפ״ז',
       courses: [
         { slug: 'knowledge-discovery', title: 'שיטות בגילוי ידע', titleEn: 'Methods of Knowledge Discovery',
-          mark: 'ג', color: 'dusty-blue', chapters: 40,
+          mark: 'ג', color: 'dusty-blue', chapters: 41,
           desc: 'תהליך ה-KDD, עצי החלטה, הערכת מודלים, אשכולות, ייצוג ידע, טקסט ותמונה, רשתות נוירונים, רשתות חברתיות, אבטחת סייבר, זיהוי חריגות וביואינפורמטיקה.',
           chips: ['ד״ר שולה שצמן', 'בהמשך הסמסטר: עוד 4 נושאים'] }
       ]
