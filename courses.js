@@ -27,10 +27,6 @@ window.STUDY_HUB = {
           mark: 'ת', color: 'clay', chapters: 21,
           desc: 'מערכת ההפעלה וה-kernel, מצבי המעבד, מהמחשב הריק עד מערכת מותקנת, מערכת הקבצים EXT4 וקריאות מערכת לעבודה עם קבצים.',
           chips: ['יצחק נודלר', 'בהמשך הסמסטר: עוד 11 נושאים'] },
-        { slug: 'algorithm-design', title: 'שיטות בתכנון אלגוריתמים', titleEn: 'Methods in Algorithm Design',
-          mark: 'א', color: 'sage', chapters: 42,
-          desc: 'אלגוריתמי קירוב, קירוב בעזרת תכנון ליניארי ודואליות, ומציאת פריטים דומים עם Minhash ו-LSH, אשכולות, פרסום ברשת, מערכות המלצה ולמידת מכונה בקנה מידה גדול, כולל SVM.',
-          chips: ['פרופ׳ אביבית לוי'] },
         { slug: 'security-engineering', title: 'הנדסת אבטחה', titleEn: 'Security Engineering',
           mark: 'ה', color: 'teal', chapters: 86,
           desc: 'קריפטוגרפיה, תקיפות רשת ו-TLS, אבטחת אפליקציות ווב, קוד מאובטח, אבטחת מערכת ההפעלה ובידוד, ונוזקות, עם מבחני תרגול בשלוש רמות קושי.',
@@ -60,7 +56,11 @@ window.STUDY_HUB = {
         { slug: 'knowledge-discovery', title: 'שיטות בגילוי ידע', titleEn: 'Methods of Knowledge Discovery',
           mark: 'ג', color: 'dusty-blue', chapters: 41,
           desc: 'תהליך ה-KDD, עצי החלטה, הערכת מודלים, אשכולות, ייצוג ידע, טקסט ותמונה, רשתות נוירונים, רשתות חברתיות, אבטחת סייבר, זיהוי חריגות וביואינפורמטיקה.',
-          chips: ['ד״ר שולה שצמן', 'בהמשך הסמסטר: עוד 4 נושאים'] }
+          chips: ['ד״ר שולה שצמן', 'בהמשך הסמסטר: עוד 4 נושאים'] },
+        { slug: 'algorithm-design', title: 'שיטות בתכנון אלגוריתמים', titleEn: 'Methods in Algorithm Design',
+          mark: 'א', color: 'sage', chapters: 31,
+          desc: 'אלגוריתמי קירוב, קירוב בעזרת תכנון ליניארי ודואליות, מציאת פריטים דומים עם Minhash ו-LSH, אשכולות, ותרגילים עם פתרונות.',
+          chips: ['פרופ׳ אביבית לוי'] }
       ]
     }
     // {

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>תרגיל 4: אשכולות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="46-ex4-clustering">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. על התרגיל</h2>
+    <p>התרגיל הרביעי עוסק באשכולות: אשכול היררכי, נציג מרכזי (clustroid), <span dir="ltr">K-means</span> ו-<span dir="ltr">BFR</span>. נסו לפתור על דף ובדקו עם הפרקים.</p>
+    <aside class="callout callout-note">
+      <p>בתרגיל הזה מופיעות השאלות בלבד. פתרונות עדיין לא נוספו.</p>
+    </aside>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. שאלה 1: אשכול היררכי חד-ממדי</h2>
+    <p>בצעו אשכול היררכי של קבוצת הנקודות החד-ממדית <span dir="ltr">1, 4, 9, 16, 25, 36, 49, 64, 81</span>, כשכל אשכול מיוצג על ידי מרכז הכובד (הממוצע) שלו, ובכל שלב ממזגים את שני האשכולות שמרכזיהם הקרובים ביותר.</p>
+    <p>לומדים בפרק <a href="23-hierarchical.html">אשכול היררכי</a>.</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. שאלה 2: נציג מרכזי במרחב מחרוזות</h2>
+    <p>במרחב המחרוזות עם מרחק עריכה, תנו דוגמה לקבוצת מחרוזות שבה בחירת הנציג המרכזי לפי מזעור סכום המרחקים לשאר הנקודות נותנת נקודה אחת, ובחירה לפי מזעור המרחק המרבי לשאר הנקודות נותנת נקודה אחרת.</p>
+    <p>לומדים בפרק <a href="23-hierarchical.html">אשכול היררכי: מרכז כובד ונציג מרכזי</a>.</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. שאלה 3: K-means: מרכז התחלתי שעובר אשכול</h2>
+    <p>תנו דוגמה לקבוצת נקודות ולבחירה של <span dir="ltr">k</span> מרכזים התחלתיים באלגוריתם <span dir="ltr">K-means</span>, כך שכשהנקודות משויכות מחדש בסוף למרכז הקרוב ביותר, לפחות אחת מ-<span dir="ltr">k</span> נקודות ההתחלה עוברת לאשכול אחר.</p>
+    <p>לומדים בפרק <a href="24-k-means.html">אלגוריתם K-means</a>.</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. שאלה 4: BFR: ייצוג שלושה אשכולות</h2>
+    <p>תנו דוגמה לשלושה אשכולות במרחב אוקלידי דו-ממדי וחשבו את הייצוג שלהם באלגוריתם <span dir="ltr">BFR</span>. חשבו גם את השונות ואת סטיית התקן בכל ממד.</p>
+    <p>לומדים בפרק <a href="25-bfr.html">אלגוריתם BFR</a>.</p>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

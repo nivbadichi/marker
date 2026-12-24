@@ -20,7 +20,7 @@
     </p>
     <aside class="callout callout-warn">
       <p>הקורס לא פרסם מבחן לדוגמה ולא פרסם את מבנה הבחינה. לכן המבנה כאן הוא של האתר בלבד, ולא מבנה הבחינה האמיתית: אין כאן ניקוד, ואין "בחרו 3 מתוך 4".
-        השאלות בנויות רק מהפרקים שנלמדו עד עכשיו, עד הפרק האחרון, <a href="41-svm-training.html">אימון <span dir="ltr">SVM</span></a>. כשיתווספו הרצאות, יתווספו גם שאלות.</p>
+        השאלות בנויות רק מהפרקים שנלמדו עד עכשיו, עד הפרק האחרון, <a href="26-cure-streams.html">אלגוריתם <span dir="ltr">CURE</span> ואשכול בזרמי נתונים</a>. כשיתווספו הרצאות, יתווספו גם שאלות.</p>
     </aside>
     <table>
       <thead><tr><th>חלק</th><th>מה עושים</th><th>מאילו פרקים</th></tr></thead>
@@ -30,14 +30,11 @@
         <tr><td>חלק א׳, שאלה 3</td><td>4 סעיפים פתוחים</td><td>דואליות, עיגול, סכמת הפרימל-דואל</td></tr>
         <tr><td>חלק א׳, שאלה 4</td><td>4 סעיפים פתוחים</td><td>ז׳קאר ושינגלים, Minhash, רצועות, משפחות רגישות-מקום</td></tr>
         <tr><td>חלק א׳, שאלה 5</td><td>4 סעיפים</td><td>אשכולות: מבוא, היררכי, <span dir="ltr">K-means</span>, <span dir="ltr">BFR</span>, <span dir="ltr">CURE</span></td></tr>
-        <tr><td>חלק א׳, שאלה 6</td><td>4 סעיפים</td><td>פרסום ברשת: שידוך מקוון, <span dir="ltr">AdWords</span>, <span dir="ltr">BALANCE</span>, מימוש</td></tr>
-        <tr><td>חלק א׳, שאלה 7</td><td>4 סעיפים</td><td>מערכות המלצה: <span dir="ltr">TF-IDF</span>, תוכן, סינון שיתופי, הערכה</td></tr>
-        <tr><td>חלק א׳, שאלה 8</td><td>4 סעיפים</td><td>שכנים קרובים, עצי החלטה, פרספטרון, <span dir="ltr">SVM</span></td></tr>
-        <tr><td>חלק ב׳: בדקו את עצמכם</td><td>12 שאלות אמריקאיות עם הסבר מיידי</td><td>מכל היחידות</td></tr>
+        <tr><td>חלק ב׳: בדקו את עצמכם</td><td>9 שאלות אמריקאיות עם הסבר מיידי</td><td>מכל היחידות</td></tr>
       </tbody>
     </table>
     <p>
-      זמן מומלץ, הצעה של האתר בלבד: כשעתיים לחלק א׳ וכרבע שעה לחלק ב׳. אפשר לפתור בשתי ישיבות: שאלות 1–4, ואחר כך שאלות 5–8. מחשבון עוזר בכמה סעיפים.
+      זמן מומלץ, הצעה של האתר בלבד: כשעתיים לחלק א׳ וכרבע שעה לחלק ב׳. אפשר לפתור בשתי ישיבות: שאלות 1–3, ואחר כך שאלות 4–5. מחשבון עוזר בכמה סעיפים.
     </p>
     <aside class="callout callout-key">
       <p>פתרו לבד, על דף, ורק אז פתחו את הפתרון. בסוף כל סעיף בפתרון יש קישור לפרק ולבלוק שמלמדים את הנושא, ובסוף כל שאלה מופיעים העמודים בשקפים.</p>
@@ -162,70 +159,7 @@ subject to 2y1 +  y2 ≤ 6
   </section>
 
   <section class="lesson-block">
-    <h2>7. חלק א׳, שאלה 6: פרסום ברשת</h2>
-    <ol>
-      <li>שלושה מפרסמים על אותה שאילתה: <span dir="ltr">A</span> מציע 60 סנט עם <span class="term" data-term="click-through-rate">שיעור הקלקה</span> של 5%, <span dir="ltr">B</span> מציע דולר עם 2%, <span dir="ltr">C</span> מציע 30 סנט עם 12%. דרגו אותם לפי הצעה כפול <span dir="ltr">CTR</span>.</li>
-      <li>שידוך מקוון: הבנים <span dir="ltr">b<sub>1</sub>, b<sub>2</sub>, b<sub>3</sub></span>. הבנות מגיעות בסדר <span dir="ltr">g<sub>1</sub></span> (אוהבת את <span dir="ltr">b<sub>1</sub>, b<sub>2</sub></span>), <span dir="ltr">g<sub>2</sub></span> (רק <span dir="ltr">b<sub>1</sub></span>), <span dir="ltr">g<sub>3</sub></span> (רק <span dir="ltr">b<sub>3</sub></span>). החמדן בוחר תמיד את הבן הפנוי עם האינדקס הנמוך. כמה זוגות הוא מוצא, וכמה השידוך המקסימלי?</li>
-      <li>למפרסמים <span dir="ltr">A</span> ו-<span dir="ltr">B</span> תקציב 6 לכל אחד. <span dir="ltr">A</span> מציע 1 על <span dir="ltr">x</span> ועל <span dir="ltr">y</span>, ו-<span dir="ltr">B</span> מציע 1 רק על <span dir="ltr">y</span>. מגיעות <span dir="ltr">y</span> שש פעמים ואחר כך <span dir="ltr">x</span> שש פעמים. כמה מרוויח <span class="term" data-term="balance-algorithm"><span dir="ltr">BALANCE</span></span> כששוויון נשבר לטובת <span dir="ltr">A</span>, וכמה האופטימום?</li>
-      <li>ברשימת המילים השכיחות, מהשכיחה ביותר: <span dir="ltr">the, and, new</span>. כל מילה אחרת נחשבת נדירה. באיזה סדר תישמר ההצעה <span dir="ltr">{the, new, yacht, anchor}</span>, ומה מפתח הגיבוב שלה?</li>
-    </ol>
-    <div class="reveal">
-      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
-      <div class="reveal-body" hidden>
-        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong></div>
-        <div class="reveal-step"><strong>סעיף 1:</strong> מכפילים: <span dir="ltr">A: 60·0.05 = 3</span> סנט, <span dir="ltr">B: 100·0.02 = 2</span>, <span dir="ltr">C: 30·0.12 = 3.6</span>. הסדר הוא <span dir="ltr">C, A, B</span>, הפוך לגמרי מהסדר לפי ההצעה לבדה. לומדים בפרק <a href="28-adwords-balance.html"><span dir="ltr">AdWords</span> ו-<span dir="ltr">BALANCE</span></a>, בלוק 3.</div>
-        <div class="reveal-step"><strong>סעיף 2:</strong> <span dir="ltr">g<sub>1</sub></span> מקבלת את <span dir="ltr">b<sub>1</sub></span>, <span dir="ltr">g<sub>2</sub></span> נשארת בלי בן, ו-<span dir="ltr">g<sub>3</sub></span> מקבלת את <span dir="ltr">b<sub>3</sub></span>: 2 זוגות. השידוך המקסימלי הוא 3: <span dir="ltr">g<sub>1</sub>–b<sub>2</sub>, g<sub>2</sub>–b<sub>1</sub>, g<sub>3</sub>–b<sub>3</sub></span>. כאן היחס <span dir="ltr">2/3</span>, מעל ההבטחה של <span dir="ltr">1/2</span>. לומדים בפרק <a href="27-online-matching.html">שידוך מקוון</a>, בלוק 6.</div>
-        <div class="reveal-step"><strong>סעיף 3:</strong> ב-<span dir="ltr">y</span> היתרות מתחלפות: <span dir="ltr">A, B, A, B, A, B</span>, ואז לכל אחד נשארו 3. על <span dir="ltr">x</span> רק <span dir="ltr">A</span> מציע, ולכן נמכרות עוד 3 שאילתות ו-3 נשארות. ההכנסה 9. האופטימום נותן את כל ה-<span dir="ltr">y</span> ל-<span dir="ltr">B</span> ואת כל ה-<span dir="ltr">x</span> ל-<span dir="ltr">A</span>: 12. היחס <span dir="ltr">9/12 = 3/4</span>, בדיוק המקרה הגרוע של שני מפרסמים. לומדים בפרק <a href="28-adwords-balance.html"><span dir="ltr">AdWords</span> ו-<span dir="ltr">BALANCE</span></a>, בלוק 7.</div>
-        <div class="reveal-step"><strong>סעיף 4:</strong> המילים הנדירות ראשונות, לפי א״ב: <span dir="ltr">anchor, yacht</span>. אחריהן השכיחות בסדר הפוך לשכיחות: <span dir="ltr">new, the</span>. ההצעה נשמרת כ-<span dir="ltr">anchor, yacht, new, the</span> והמפתח הוא <span dir="ltr">anchor</span>. מסמך שאין בו <span dir="ltr">anchor</span> לא יגיע להצעה הזאת בכלל. לומדים בפרק <a href="30-adwords-implementation.html">מימוש <span dir="ltr">AdWords</span></a>, בלוק 4.</div>
-        <p class="source-tag">מקור: <span dir="ltr">advertising-web.pdf</span>, עמ׳ 15, 17, 21–22, 26–27, 42–43</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="lesson-block">
-    <h2>8. חלק א׳, שאלה 7: מערכות המלצה</h2>
-    <ol>
-      <li>במאגר <span dir="ltr">2<sup>16</sup></span> מסמכים, והמילה <span dir="ltr">w</span> מופיעה ב-<span dir="ltr">2<sup>10</sup></span> מהם. במסמך <span dir="ltr">d</span> היא מופיעה 6 פעמים, והמילה השכיחה ביותר ב-<span dir="ltr">d</span> מופיעה 24 פעמים. (לוגריתם בבסיס 2, כמו בדוגמה בשקפים) מה ניקוד ה-<span class="term" data-term="tf-idf"><span dir="ltr">TF-IDF</span></span> שלה?</li>
-      <li>פרופיל המשתמש הוא <span dir="ltr">x = (3, 4)</span>, ופרופילי שני סרטים <span dir="ltr">i = (4, 3)</span>, <span dir="ltr">j = (0, 5)</span>. על איזה סרט ימליץ מסנן <span class="term" data-term="content-based">מבוסס תוכן</span> שמשתמש בקוסינוס?</li>
-      <li>שני המשתמשים הדומים ביותר ל-<span dir="ltr">x</span> שדירגו את הפריט: דמיון <span dir="ltr">0.6</span> ודירוג 4, דמיון <span dir="ltr">0.2</span> ודירוג 2. מה הניבוי בממוצע משוקלל, ומה בממוצע פשוט?</li>
-      <li>שיטה ניבאה <span dir="ltr">3, 5, 2</span> לשלושה תאים שבהם הדירוגים האמיתיים <span dir="ltr">4, 3, 4</span>. מה ה-<span class="term" data-term="rmse"><span dir="ltr">RMSE</span></span>?</li>
-    </ol>
-    <div class="reveal">
-      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
-      <div class="reveal-body" hidden>
-        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong></div>
-        <div class="reveal-step"><strong>סעיף 1:</strong> <span dir="ltr">TF = 6/24 = 1/4</span>. <span dir="ltr">IDF = log<sub>2</sub>(2<sup>16</sup>/2<sup>10</sup>) = 6</span>. הניקוד <span dir="ltr">1/4 · 6 = 1.5</span>. לומדים בפרק <a href="32-content-based.html">מבוסס תוכן</a>, בלוק 3.</div>
-        <div class="reveal-step"><strong>סעיף 2:</strong> <span dir="ltr">cos(x, i) = (12 + 12)/(5·5) = 0.96</span>, ו-<span dir="ltr">cos(x, j) = 20/(5·5) = 0.8</span>. ההמלצה היא על <span dir="ltr">i</span>. לומדים בפרק <a href="32-content-based.html">מבוסס תוכן</a>, בלוק 5.</div>
-        <div class="reveal-step"><strong>סעיף 3:</strong> משוקלל: <span dir="ltr">(0.6·4 + 0.2·2)/(0.6 + 0.2) = 2.8/0.8 = 3.5</span>. פשוט: <span dir="ltr">(4 + 2)/2 = 3</span>. המשוקלל נוטה אל מי שדומה יותר. לומדים בפרק <a href="33-collaborative-filtering.html">סינון שיתופי</a>, בלוק 4.</div>
-        <div class="reveal-step"><strong>סעיף 4:</strong> השגיאות <span dir="ltr">−1, 2, −2</span>, הריבועים <span dir="ltr">1, 4, 4</span>, הממוצע שלהם 3, ולכן <span dir="ltr">RMSE = √3 ≈ 1.73</span>. לומדים בפרק <a href="34-hybrid-evaluation.html">הערכה וסיבוכיות</a>, בלוק 3.</div>
-        <p class="source-tag">מקור: <span dir="ltr">recommender-systems.pdf</span>, עמ׳ 12, 14, 20, 33</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="lesson-block">
-    <h2>9. חלק א׳, שאלה 8: למידת מכונה ו-<span dir="ltr">SVM</span></h2>
-    <ol>
-      <li>נקודות האימון <span dir="ltr">(x, y)</span>: <span dir="ltr">(1,2), (3,6), (4,5), (8,11)</span>. מה חוזים עבור <span dir="ltr">x = 2.8</span> עם שכן אחד, ומה עם שלושה שכנים?</li>
-      <li>לצומת בעץ החלטה מגיעות 8 דוגמאות: 6 ממחלקה אחת ו-2 מהשנייה. מה מדד ה-<span class="term" data-term="gini-impurity">ג׳יני</span> שלו, ומה אי-הטוהר לפי <span dir="ltr">1 − max p<sub>i</sub></span>?</li>
-      <li><span class="term" data-term="perceptron">פרספטרון</span> עם <span dir="ltr">θ = 0</span> ו-<span dir="ltr">η = 0.5</span>, והמשקלים <span dir="ltr">w = (1, −1)</span>. מגיעה הדוגמה <span dir="ltr">x = (0.6, 0.8)</span> עם <span dir="ltr">y = +1</span>. מה קורה?</li>
-      <li>מפריד <span dir="ltr">SVM</span> בצורה הקנונית: <span dir="ltr">w = (3, 4)</span>, <span dir="ltr">b = −5</span>. מה השוליים <span dir="ltr">γ</span>? ומה הפסד הציר של הדוגמאות <span dir="ltr">((2, 1), +1)</span> ו-<span dir="ltr">((1, 0.25), +1)</span>?</li>
-    </ol>
-    <div class="reveal">
-      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
-      <div class="reveal-body" hidden>
-        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong></div>
-        <div class="reveal-step"><strong>סעיף 1:</strong> המרחקים מ-<span dir="ltr">2.8</span>: <span dir="ltr">1.8, 0.2, 1.2, 5.2</span>. שכן אחד הוא <span dir="ltr">x = 3</span>, והניבוי 6. שלושה שכנים הם <span dir="ltr">3, 4, 1</span>, והניבוי <span dir="ltr">(6 + 5 + 2)/3 ≈ 4.33</span>. לומדים בפרק <a href="36-ml-intro-knn.html">מבוא ושכנים קרובים</a>, בלוק 5.</div>
-        <div class="reveal-step"><strong>סעיף 2:</strong> <span dir="ltr">p = (3/4, 1/4)</span>. ג׳יני: <span dir="ltr">1 − 9/16 − 1/16 = 0.375</span>. המדד השני: <span dir="ltr">1 − 3/4 = 0.25</span>. לומדים בפרק <a href="37-decision-trees.html">עצי החלטה</a>, בלוק 3.</div>
-        <div class="reveal-step"><strong>סעיף 3:</strong> <span dir="ltr">w · x = 0.6 − 0.8 = −0.2</span>, החיזוי <span dir="ltr">−1</span>, טעות. מעדכנים: <span dir="ltr">w = (1, −1) + 0.5·(0.6, 0.8) = (1.3, −0.6)</span>. עכשיו <span dir="ltr">w · x = 0.3</span>, והדוגמה מסווגת נכון. לומדים בפרק <a href="38-perceptron.html">פרספטרון</a>, בלוק 3.</div>
-        <div class="reveal-step"><strong>סעיף 4:</strong> <span dir="ltr">‖w‖ = 5</span>, ולכן <span dir="ltr">γ = 1/‖w‖ = 0.2</span>. לדוגמה הראשונה <span dir="ltr">y(w · x + b) = 6 + 4 − 5 = 5 ≥ 1</span>, ואין הפסד. לשנייה <span dir="ltr">3 + 1 − 5 = −1</span>, וההפסד <span dir="ltr">max{0, 1 − (−1)} = 2</span>: היא בצד הלא נכון. לומדים בפרקים <a href="40-svm-margin.html">שוליים ב-<span dir="ltr">SVM</span></a>, בלוק 7, ו-<a href="41-svm-training.html">אימון <span dir="ltr">SVM</span></a>, בלוק 4.</div>
-        <p class="source-tag">מקור: <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 8–9, 18, 29, 32; <span dir="ltr">svm.pdf</span>, עמ׳ 12–14, 19</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="lesson-block">
-    <h2>10. חלק ב׳: בדקו את עצמכם</h2>
+    <h2>7. חלק ב׳: בדקו את עצמכם</h2>
 
     <div class="quiz">
       <p class="quiz-q">לבעיית מקסימיזציה יש אלגוריתם עם יחס קירוב <span dir="ltr">ρ = 1.25</span>. במופע מסוים <span dir="ltr">C* = 100</span>. מה הערך הנמוך ביותר שהאלגוריתם עלול להחזיר?</p>
@@ -310,34 +244,8 @@ subject to 2y1 +  y2 ≤ 6
       </ul>
     </div>
 
-    <div class="quiz">
-      <p class="quiz-q">על כל הקלטים אלגוריתם מקוון מרוויח לפחות 60% מהאופטימום, ועל רוב הקלטים 95%. יש קלט שעליו הוא מרוויח בדיוק 60%. מה <span class="term" data-term="competitive-ratio">היחס התחרותי</span> שלו?</p>
-      <ul class="quiz-opts">
-        <li><button data-feedback="זה הביצוע הטיפוסי. היחס התחרותי לא שואל מה קורה ברוב המקרים אלא במקרה הגרוע.">0.95</button></li>
-        <li><button data-correct="true" data-feedback="נכון. היחס התחרותי הוא הביצוע הגרוע ביותר על פני כל הקלטים (פרק 27).">0.6</button></li>
-        <li><button data-feedback="אין כאן ממוצע על קלטים. לוקחים את המינימום.">בערך 0.8, הממוצע</button></li>
-      </ul>
-    </div>
 
-    <div class="quiz">
-      <p class="quiz-q">סרט חדש עלה לשירות ואף אחד עוד לא דירג אותו. איזו שיטה יכולה להמליץ עליו?</p>
-      <ul class="quiz-opts">
-        <li><button data-feedback="הניבוי הוא ממוצע של דירוגי משתמשים דומים לאותו סרט, ואין כאלה.">סינון שיתופי <span dir="ltr">User-user</span></button></li>
-        <li><button data-feedback="כדי למצוא פריטים דומים לפי דירוגים צריך שלסרט החדש יהיו דירוגים. זו בעיית המדרג הראשון.">סינון שיתופי <span dir="ltr">Item-item</span></button></li>
-        <li><button data-correct="true" data-feedback="נכון. פרופיל הפריט נבנה מהתכונות שלו ולא דורש דירוגים (פרק 32).">מבוססת תוכן, לפי השחקנים, הבמאי והז׳אנר שלו</button></li>
-      </ul>
-    </div>
-
-    <div class="quiz">
-      <p class="quiz-q"><span dir="ltr">Winnow</span> חזה <span dir="ltr">+1</span> על דוגמה שהתווית שלה <span dir="ltr">−1</span>. מה קורה למשקל של מאפיין עם <span dir="ltr">x<sub>i</sub> &gt; 0</span>, לפני הנרמול?</p>
-      <ul class="quiz-opts">
-        <li><button data-feedback="זה קידום, שקורה בטעות ההפוכה: כשחזו −1 והתווית +1.">הוא מוכפל בגורם גדול מ-1</button></li>
-        <li><button data-feedback="זה העדכון החיבורי של הפרספטרון. ב-Winnow העדכון כפלי.">מחסרים ממנו <span dir="ltr">η·x<sub>i</sub></span></button></li>
-        <li><button data-correct="true" data-feedback="נכון. המעריך η·y·xi שלילי, ולכן זו הורדה (demote) (פרק 39).">הוא מוכפל בגורם קטן מ-1</button></li>
-      </ul>
-    </div>
-
-    <p class="source-tag">מקור: <span dir="ltr">approximation-algorithms.pdf</span>, עמ׳ 7, 19–22, 31, 38–39; <span dir="ltr">lp-approximation.pdf</span>, עמ׳ 29–30; <span dir="ltr">finding-similar-items-1.pdf</span>, עמ׳ 4, 6; <span dir="ltr">finding-similar-items-2.pdf</span>, עמ׳ 9, 20–21; <span dir="ltr">clustering.pdf</span>, עמ׳ 14; <span dir="ltr">advertising-web.pdf</span>, עמ׳ 9; <span dir="ltr">recommender-systems.pdf</span>, עמ׳ 15, 29; <span dir="ltr">large-scale-ml.pdf</span>, עמ׳ 38–39</p>
+    <p class="source-tag">מקור: <span dir="ltr">approximation-algorithms.pdf</span>, עמ׳ 7, 19–22, 31, 38–39; <span dir="ltr">lp-approximation.pdf</span>, עמ׳ 29–30; <span dir="ltr">finding-similar-items-1.pdf</span>, עמ׳ 4, 6; <span dir="ltr">finding-similar-items-2.pdf</span>, עמ׳ 9, 20–21; <span dir="ltr">clustering.pdf</span>, עמ׳ 14</p>
   </section>
 
 </main>

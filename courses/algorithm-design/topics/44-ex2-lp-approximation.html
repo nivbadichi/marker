@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>תרגיל 2: קירוב בעזרת תכנון ליניארי</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="44-ex2-lp-approximation">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. על התרגיל</h2>
+    <p>התרגיל השני עוסק בקירוב בעזרת תכנון ליניארי: עיגול של פתרון שברי, עיגול אקראי ותנאי המשלימות המרוככים. לכל שאלה מופיע הנוסח ופתרון מוצע מאחורי כפתור. נסו לפתור לבד לפני שפותחים.</p>
+    <aside class="callout callout-note">
+      <p>הפתרונות נכתבו על ידי סטודנטים בקורס, ואינם פתרונות רשמיים של המרצה. הנוסחאות בקובץ המקור של השאלות ושל חלק מהפתרונות לא נשמרו, והן שוחזרו לפי שקפי הקורס. כל מקום ששוחזר מסומן.</p>
+    </aside>
+    <p><strong>הזוג הסטנדרטי של כיסוי קבוצות.</strong> בכיסוי קבוצות יש עולם <span dir="ltr">X</span> ומשפחה <span dir="ltr">F</span> עם עלות <span dir="ltr">c(S)</span> לכל קבוצה. <span dir="ltr">f</span> הוא המספר הגדול ביותר של קבוצות שאיבר אחד שייך להן.</p>
+    <table>
+      <thead><tr><th>הפרימלי (כיסוי)</th><th>הדואלי (אריזה)</th></tr></thead>
+      <tbody><tr>
+        <td><span dir="ltr">min Σ<sub>S∈F</sub> c(S)·x<sub>S</sub></span><br><span dir="ltr">s.t. Σ<sub>S∋e</sub> x<sub>S</sub> ≥ 1  ∀e ∈ X</span><br><span dir="ltr">x<sub>S</sub> ≥ 0</span></td>
+        <td><span dir="ltr">max Σ<sub>e∈X</sub> y<sub>e</sub></span><br><span dir="ltr">s.t. Σ<sub>e∈S</sub> y<sub>e</sub> ≤ c(S)  ∀S ∈ F</span><br><span dir="ltr">y<sub>e</sub> ≥ 0</span></td>
+      </tr></tbody>
+    </table>
+    <p>לפי דואליות, <span dir="ltr">OPT<sub>f</sub> = Σ c(S)x<sup>*</sup><sub>S</sub> = Σ y<sup>*</sup><sub>e</sub> ≤ OPT</span>, כי כל כיסוי שלם הוא פתרון אפשרי של התוכנית. הנושאים נלמדו בפרקים <a href="07-lp-duality.html">דואליות</a>, <a href="09-set-cover-lp-rounding.html">עיגול</a>, <a href="10-randomized-rounding.html">עיגול אקראי</a> ו<a href="11-primal-dual-schema.html">סכמת הפרימל-דואל</a>.</p>
+    <p class="source-tag">הנוסחאות שוחזרו לפי <span dir="ltr">lp-approximation.pdf</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. שאלה 1: לבחור כל קבוצה שאינה אפס</h2>
+    <div class="callout callout-note" style="margin-block:0"><p><strong>שאלה 1.</strong> משנים את האלגוריתם של כיסוי קבוצות בעיגול כך שיבחר את <strong>כל</strong> הקבוצות שאינן אפס בפתרון השברי. הראו שגם הוא מקבל יחס <span dir="ltr">f</span>. רמז: השתמשו בתנאי המשלימות הפרימליים.</p></div>
+    <p><strong>האלגוריתם המקורי</strong> בוחר <span dir="ltr">C = {S : x<sup>*</sup><sub>S</sub> ≥ 1/f}</span>. <strong>המשונה</strong> בוחר <span dir="ltr">C = {S : x<sup>*</sup><sub>S</sub> &gt; 0}</span>. ההוכחה מהשיעור לא עוברת, כי היא חייבה כל קבוצה שנבחרה את החלק <span dir="ltr">1/f</span> שלה, וכאן <span dir="ltr">x<sup>*</sup><sub>S</sub></span> יכול להיות זעיר. את המחיר גובים מהמחירים הדואליים.</p>
+    <aside class="think"><p class="think-q">לפני ההוכחה: אם <span dir="ltr">x<sup>*</sup><sub>S</sub> &gt; 0</span> בפתרון אופטימלי, מה אומר תנאי המשלימות הפרימלי על סכום המחירים של איברי <span dir="ltr">S</span>?</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+      <div class="reveal-body" hidden>
+        <p>שהסכום שווה בדיוק ל-<span dir="ltr">c(S)</span>: הקבוצה "מלאה". זה נכון רק בפתרון אופטימלי, שכן בפתרון אפשרי בלבד מקבלים אי-שוויון <span dir="ltr">≤</span>.</p>
+      </div>
+    </div>
+    </aside>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת ההוכחה">הצגת ההוכחה</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>שלב 1, כל איבר מכוסה:</strong> לכל <span dir="ltr">e</span> אילוץ התוכנית נותן <span dir="ltr">Σ<sub>S∋e</sub> x<sup>*</sup><sub>S</sub> ≥ 1</span>. סכום של מספרים אי-שליליים שמגיע ל-1 מכיל מחובר חיובי, ולכן קבוצה <span dir="ltr">S ∋ e</span> עם <span dir="ltr">x<sup>*</sup><sub>S</sub> &gt; 0</span> נבחרה. <span dir="ltr">C</span> אף מכיל את הפלט של האלגוריתם המקורי.</div>
+        <div class="reveal-step"><strong>שלב 2, הקבוצות שנבחרו מלאות:</strong> יהיו <span dir="ltr">x<sup>*</sup></span> ו-<span dir="ltr">y<sup>*</sup></span> פתרונות אופטימליים של הפרימלי ושל הדואלי. תנאי המשלימות הפרימלי עם <span dir="ltr">α = 1</span>: <span dir="ltr">x<sup>*</sup><sub>S</sub> &gt; 0 ⇒ Σ<sub>e∈S</sub> y<sup>*</sup><sub>e</sub> = c(S)</span>.</div>
+        <div class="reveal-step"><strong>שלב 3, החישוב:</strong> <pre><code>c(C) = Σ_{S∈C} c(S)
+     = Σ_{S∈C} Σ_{e∈S} y*_e        (שלב 2)
+     = Σ_{e∈X} y*_e · |{S ∈ C : e ∈ S}|   (החלפת סדר הסכימה)
+     ≤ f · Σ_{e∈X} y*_e            (e שייך לכל היותר ל-f קבוצות, y* ≥ 0)
+     = f · OPT_f ≤ f · OPT</code></pre></div>
+        <div class="reveal-step"><strong>מסקנה:</strong> בחירת כל הקבוצות שאינן אפס היא קירוב-<span dir="ltr">f</span> לכל מופע. זו הלמה של הפרימל-דואל עם <span dir="ltr">α = 1</span> ו-<span dir="ltr">β = f</span>.</div>
+      </div>
+    </div>
+    <p class="source-tag">הפתרון: שאלה 1 בתרגיל. הוכחה שהוצגה בשקפים על המחירים הדואליים</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. שאלה 2: סיבוב אחד של עיגול אקראי מכסה חצי מהאיברים</h2>
+    <div class="callout callout-note" style="margin-block:0"><p><strong>שאלה 2.</strong> תהי <span dir="ltr">C</span> אוסף הקבוצות שהעיגול האקראי בחר. הראו שבהסתברות קבועה <span dir="ltr">C</span> מכסה לפחות חצי מהאיברים בעלות של לכל היותר <span dir="ltr">x · OPT</span>, כש-<span dir="ltr">x</span> קבוע. (במסמך השאלות חסרים כאן הסימנים; הנוסח הזה שוחזר לפי הפתרון.)</p></div>
+    <p><strong>האלגוריתם.</strong> פותרים את התוכנית, ומכניסים כל קבוצה <span dir="ltr">S</span> ל-<span dir="ltr">C</span> בהסתברות <span dir="ltr">p<sub>S</sub> = x<sup>*</sup><sub>S</sub></span>, בלי תלות בקבוצות האחרות. המטרה: <span dir="ltr">Pr[C מכסה ≥ n/2 איברים ו-c(C) ≤ x·OPT] ≥ q</span> עבור קבוע <span dir="ltr">q &gt; 0</span>.</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת ההוכחה</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>שלב 1, איבר אחד:</strong> יהיה <span dir="ltr">e</span> בקבוצות <span dir="ltr">S<sub>1</sub>, …, S<sub>k</sub></span>. הוא מוחמץ רק אם כולן לא נבחרו, והבחירות בלתי תלויות: <span dir="ltr">Pr[e מוחמץ] = Π(1 − p<sub>i</sub>) ≤ Π e<sup>−p<sub>i</sub></sup> = e<sup>−Σp<sub>i</sub></sup> ≤ 1/e</span>. הצעד משתמש ב-<span dir="ltr">1 − t ≤ e<sup>−t</sup></span> ובאילוץ <span dir="ltr">Σp<sub>i</sub> ≥ 1</span>.</div>
+        <div class="reveal-step"><strong>שלב 2, כל האיברים:</strong> יהי <span dir="ltr">U</span> מספר האיברים שהוחמצו. לפי לינאריות התוחלת: <span dir="ltr">E[U] ≤ n/e</span>. אי-שוויון מרקוב עם <span dir="ltr">t = n/2</span>: <span dir="ltr">Pr[U ≥ n/2] ≤ (n/e)/(n/2) = 2/e ≈ 0.736</span>. לכן בהסתברות של לפחות <span dir="ltr">1 − 2/e ≈ 0.264</span> מכוסים לפחות חצי מהאיברים.</div>
+        <div class="reveal-step"><strong>שלב 3, העלות:</strong> התוחלת של העלות היא בדיוק ערך התוכנית: <span dir="ltr">E[c(C)] = Σ c(S)x<sup>*</sup><sub>S</sub> = OPT<sub>f</sub> ≤ OPT</span>. מרקוב שוב: <span dir="ltr">Pr[c(C) ≥ x·OPT] ≤ 1/x</span>.</div>
+        <div class="reveal-step"><strong>שלב 4, חסם האיחוד:</strong> <span dir="ltr">Pr[כישלון] ≤ 2/e + 1/x</span>. כל קבוע <span dir="ltr">x &gt; e/(e−2) ≈ 3.78</span> משאיר הסתברות הצלחה חיובית שאינה תלויה ב-<span dir="ltr">n</span> או במופע. עם <span dir="ltr">x = 10</span>: <span dir="ltr">1 − 2/e − 1/10 ≈ 0.164</span>.</div>
+      </div>
+    </div>
+    <p>כלומר בהסתברות של לפחות 0.16 סיבוב אחד מכסה חצי מהאיברים בעלות <span dir="ltr">O(OPT)</span>. אפשר לחזור על הסיבוב על מה שנשאר, כמו בפרק <a href="10-randomized-rounding.html">עיגול אקראי</a>.</p>
+    <h3>דוגמה קטנה לבדיקת המספרים</h3>
+    <p>חמישה איברים <span dir="ltr">1…5</span> וחמש קבוצות עם עלות 1: <span dir="ltr">S<sub>1</sub> = {2,3,5}, S<sub>2</sub> = {1,3,4}, S<sub>3</sub> = {1,2,4}, S<sub>4</sub> = {1,5}, S<sub>5</sub> = {3,4,5}</span>. כאן <span dir="ltr">f = 3</span>. הפתרון האופטימלי של התוכנית הוא <span dir="ltr">x<sup>*</sup> = (1/2, 1/4, 1/2, 1/4, 1/4)</span> והדואלי <span dir="ltr">y<sup>*</sup> = (1/2, 1/4, 1/4, 1/4, 1/2)</span>, שניהם בערך <span dir="ltr">7/4</span>, ו-<span dir="ltr">OPT = 2</span>. (הדוגמה היא מהפתרון המקורי, והבדיקה נעשתה מחדש.)</p>
+    <table>
+      <thead><tr><th>מה בודקים</th><th>התוצאה</th></tr></thead>
+      <tbody>
+        <tr><td>שאלה 1, הכלל המקורי <span dir="ltr">x ≥ 1/3</span></td><td><span dir="ltr">{S<sub>1</sub>, S<sub>3</sub>}</span>, עלות 2, שווה לאופטימום</td></tr>
+        <tr><td>שאלה 1, הכלל המשונה</td><td>כל חמש הקבוצות, עלות 5 ≤ <span dir="ltr">f·OPT = 6</span></td></tr>
+        <tr><td>שאלה 2, ההסתברות להחמיץ איבר</td><td><span dir="ltr">9/32</span> או <span dir="ltr">1/4</span>, כולן ≤ <span dir="ltr">1/e</span></td></tr>
+        <tr><td>שאלה 2, תוחלת האיברים שהוחמצו</td><td><span dir="ltr">11/8 ≈ 1.38</span> ≤ <span dir="ltr">5/e ≈ 1.84</span></td></tr>
+        <tr><td>שאלה 2, ההסתברות המדויקת לכסות לפחות 3 מ-5</td><td><span dir="ltr">55/64 ≈ 86%</span>, מול 26% שמובטחים</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-note">
+      <p>המספרים ממחישים את ההוכחות ואינם מחליפים אותן. חסמי מרקוב זהירים: 86% בפועל מול 26% מובטחים.</p>
+    </aside>
+    <p class="source-tag">הפתרון: שאלה 2 בתרגיל. הנוסח של שאלה 2 שוחזר</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. שאלה 3: דוגמה נגדית לטענה על פתרון שברי</h2>
+    <div class="callout callout-note" style="margin-block:0"><p><strong>שאלה 3.</strong> תנו דוגמה נגדית לטענה: "במופע של כיסוי קבוצות שבו כל איבר שייך לדיוק <span dir="ltr">f</span> קבוצות יש פתרון שברי אופטימלי <span dir="ltr">(1/f)</span>-שלם, כלומר כזה שכל קבוצה נבחרת בכפולה שלמה של <span dir="ltr">1/f</span>".</p></div>
+    <aside class="think"><p class="think-q">לפני הפתרון: בכיסוי צמתים (<span dir="ltr">f = 2</span>) במשולש הפתרון השברי הוא <span dir="ltr">(1/2, 1/2, 1/2)</span>, וזה בדיוק כפולות של <span dir="ltr">1/2</span>. כדי לשבור את הטענה צריך <span dir="ltr">f = 3</span> ופתרון שבו יש <span dir="ltr">1/2</span>. מה יהיה ערך הפתרון, ולמה הוא לא יכול להיות כפולה של <span dir="ltr">1/3</span>?</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+      <div class="reveal-body" hidden>
+        <p>אם עלויות כולן 1, ערך הפתרון הוא סכום ה-<span dir="ltr">x<sub>S</sub></span>. סכום של כפולות של <span dir="ltr">1/3</span> הוא כפולה של <span dir="ltr">1/3</span>, ו-<span dir="ltr">3/2</span> אינו כזה.</p>
+      </div>
+    </div>
+    </aside>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הדוגמה הנגדית</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>המופע (<span dir="ltr">f = 3</span>):</strong> איברים <span dir="ltr">a, b, c</span> וחמש קבוצות בעלות 1: <span dir="ltr">S<sub>1</sub> = {b, c}, S<sub>2</sub> = {a, c}, S<sub>3</sub> = {a, b}, S<sub>4</sub> = {a, b}, S<sub>5</sub> = {c}</span>. כל איבר שייך בדיוק לשלוש קבוצות: <span dir="ltr">a ∈ S<sub>2</sub>, S<sub>3</sub>, S<sub>4</sub></span>, <span dir="ltr">b ∈ S<sub>1</sub>, S<sub>3</sub>, S<sub>4</sub></span>, <span dir="ltr">c ∈ S<sub>1</sub>, S<sub>2</sub>, S<sub>5</sub></span>.</div>
+        <div class="reveal-step"><strong>פתרון שברי טוב:</strong> <span dir="ltr">x = (1/2, 1/2, 1/2, 0, 0)</span> אפשרי: כל איבר מכוסה על ידי שתי קבוצות בחצי, כלומר בדיוק 1. העלות <span dir="ltr">3/2</span>.</div>
+        <div class="reveal-step"><strong>הוא אופטימלי:</strong> הפתרון הדואלי <span dir="ltr">y = (1/2, 1/2, 1/2)</span> אפשרי: כל קבוצה מכילה לכל היותר שני איברים, ולכן סכום המחירים שלה לכל היותר 1. הערך הדואלי <span dir="ltr">3/2</span> שווה לערך הפרימלי, ולכן שניהם אופטימליים.</div>
+        <div class="reveal-step"><strong>אין פתרון אופטימלי שהוא <span dir="ltr">(1/3)</span>-שלם:</strong> כל הפתרונות האופטימליים עולים <span dir="ltr">3/2</span>. בפתרון שבו כל <span dir="ltr">x<sub>S</sub></span> כפולה של <span dir="ltr">1/3</span>, העלות (סכום ה-<span dir="ltr">x<sub>S</sub></span>) היא כפולה של <span dir="ltr">1/3</span>, ו-<span dir="ltr">3/2 = 4.5/3</span> אינו כזה. לכן הטענה שגויה.</div>
+        <div class="reveal-step"><strong>לשם השוואה:</strong> האופטימום השלם הוא 2, למשל <span dir="ltr">S<sub>3</sub></span> ו-<span dir="ltr">S<sub>1</sub></span>. הפער בין 2 ל-<span dir="ltr">3/2</span> הוא <span class="term" data-term="integrality-gap">פער שלמות</span>.</div>
+      </div>
+    </div>
+    <aside class="callout callout-warn">
+      <p>בקובץ המקור של הפתרון הדוגמה מוצגת בציור שלא נשמר: אותו מבנה כללי (<span dir="ltr">f = 3</span>, קבוצות בעלות 1, פתרון <span dir="ltr">(1/2, 1/2, 1/2, 0, 0)</span> בעלות <span dir="ltr">3/2</span>), אבל חלוקת האיברים לקבוצות לא ידועה. הדוגמה כאן נבנתה מחדש ונבדקה, והיא לא "מהשקפים".</p>
+    </aside>
+    <p class="source-tag">הפתרון: שאלה 3 בתרגיל. הדוגמה נבנתה מחדש בידי האתר</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. שאלה 4: מי משלם על הדואלי, ובאיזה קצב</h2>
+    <div class="callout callout-note" style="margin-block:0"><p><strong>שאלה 4.</strong> הראו שאם <span dir="ltr">x</span> ו-<span dir="ltr">y</span> הם פתרונות אפשריים של הפרימלי ושל הדואלי, ומקיימים את התנאים הפרימליים עם <span dir="ltr">α</span> ואת התנאים הדואליים עם <span dir="ltr">β</span>, אז <span dir="ltr">x</span> משלם על <span dir="ltr">y</span> בקצב <span dir="ltr">αβ</span>: <span dir="ltr">Σ<sub>S</sub> c(S)x<sub>S</sub> ≤ αβ Σ<sub>e</sub> y<sub>e</sub></span>. (בקובץ המקור אין את הנוסחאות; הן שוחזרו לפי הלמה בפרק על הסכמה.)</p></div>
+    <table>
+      <thead><tr><th>התנאים</th><th>הניסוח לכיסוי קבוצות</th></tr></thead>
+      <tbody>
+        <tr><td>פרימליים, <span dir="ltr">α ≥ 1</span></td><td><span dir="ltr">x<sub>S</sub> &gt; 0 ⇒ c(S)/α ≤ Σ<sub>e∈S</sub> y<sub>e</sub> ≤ c(S)</span></td></tr>
+        <tr><td>דואליים, <span dir="ltr">β ≥ 1</span></td><td><span dir="ltr">y<sub>e</sub> &gt; 0 ⇒ 1 ≤ Σ<sub>S∋e</sub> x<sub>S</sub> ≤ β</span></td></tr>
+      </tbody>
+    </table>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת ההוכחה</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>צעד 1, תנאי פרימלי:</strong> לכל קבוצה עם <span dir="ltr">x<sub>S</sub> &gt; 0</span> מתקיים <span dir="ltr">c(S) ≤ α Σ<sub>e∈S</sub> y<sub>e</sub></span>, ולקבוצה עם <span dir="ltr">x<sub>S</sub> = 0</span> אין תרומה. לכן <span dir="ltr">Σ<sub>S</sub> c(S)x<sub>S</sub> ≤ α Σ<sub>S</sub> x<sub>S</sub> Σ<sub>e∈S</sub> y<sub>e</sub></span>.</div>
+        <div class="reveal-step"><strong>צעד 2, החלפת סדר הסכימה:</strong> סוכמים על זוגות <span dir="ltr">(e, S)</span> עם <span dir="ltr">e ∈ S</span>: <span dir="ltr">Σ<sub>S</sub> x<sub>S</sub> Σ<sub>e∈S</sub> y<sub>e</sub> = Σ<sub>e</sub> y<sub>e</sub> Σ<sub>S∋e</sub> x<sub>S</sub></span>.</div>
+        <div class="reveal-step"><strong>צעד 3, תנאי דואלי:</strong> לכל <span dir="ltr">e</span> עם <span dir="ltr">y<sub>e</sub> &gt; 0</span> מתקיים <span dir="ltr">Σ<sub>S∋e</sub> x<sub>S</sub> ≤ β</span>, ולכל <span dir="ltr">y<sub>e</sub> = 0</span> אין תרומה. כש-<span dir="ltr">y ≥ 0</span> מקבלים <span dir="ltr">Σ<sub>e</sub> y<sub>e</sub> Σ<sub>S∋e</sub> x<sub>S</sub> ≤ β Σ<sub>e</sub> y<sub>e</sub></span>.</div>
+        <div class="reveal-step"><strong>מסקנה:</strong> <span dir="ltr">Σ<sub>S</sub> c(S)x<sub>S</sub> ≤ α · β · Σ<sub>e</sub> y<sub>e</sub></span>. בכיסוי קבוצות עם <span dir="ltr">α = 1</span> ו-<span dir="ltr">β = f</span> מקבלים יחס <span dir="ltr">f</span>.</div>
+      </div>
+    </div>
+    <p>זו אותה הוכחה כמו בפרק <a href="11-primal-dual-schema.html">סכמת הפרימל-דואל</a>, כתובה לכיסוי קבוצות. <span dir="ltr">Σ y<sub>e</sub></span> הוא ערך של פתרון דואלי אפשרי, ולכן חסם תחתון על האופטימום.</p>
+    <p class="source-tag">הפתרון: שאלה 4 בתרגיל. הנוסחאות שוחזרו לפי <span dir="ltr">lp-approximation.pdf</span>, עמ׳ 38–39</p>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

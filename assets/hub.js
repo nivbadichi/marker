@@ -402,6 +402,7 @@
 
     initReadProgress();
     initHighlights(main);
+    initBlockReveal(main);
   }
 
   /* PRINT — two buttons in the lesson header: the page with every solution and
@@ -445,6 +446,31 @@
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('lit'); io.unobserve(e.target); } });
     }, { rootMargin: '0px 0px -25% 0px' });
     heads.forEach(function (h) { io.observe(h); });
+  }
+
+  /* lesson blocks below the fold rise in once, as they come into view; blocks already on screen never move */
+  function initBlockReveal(main) {
+    if (REDUCED || !('IntersectionObserver' in window)) return;
+    var vh = window.innerHeight || 800, late = [];
+    $all('.lesson-block', main).forEach(function (b) {
+      var r = b.getBoundingClientRect();
+      if (r.top > vh * 0.9) { b.classList.add('rv'); late.push(b); }
+    });
+    if (!late.length) return;
+    var ticking = false;
+    function check() {
+      ticking = false;
+      var line = (window.innerHeight || 800) * 0.92;
+      late = late.filter(function (b) {
+        if (b.getBoundingClientRect().top < line) { b.classList.add('rv-in'); return false; }
+        return true;
+      });
+      if (!late.length) window.removeEventListener('scroll', onScroll);
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(check); } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    /* a link to a place further down must never land on an empty page */
+    window.addEventListener('hashchange', function () { late.forEach(function (b) { b.classList.add('rv-in'); }); late = []; });
   }
 
   /* clickable cards light up softly under the mouse */
@@ -642,7 +668,7 @@
       var t = deck[at], m = t.module && findModule(t.module);
       var k = known().filter(function (s) { return deck.some(function (d) { return d.slug === s; }); }).length;
       flash.innerHTML =
-        '<div class="fc-top"><span>כרטיס ' + (at + 1) + ' מתוך ' + deck.length + '</span><div class="track" title="מונחים שסימנתם כידועים"><div class="fill"></div></div><span>' + k + ' ידועים</span></div>' +
+        '<div class="fc-top"><span>כרטיס ' + (at + 1) + ' מתוך ' + deck.length + '</span><div class="track" title="מונחים שסימנתם כידועים"><div class="fill" style="transform:scaleX(' + (deck.length ? k / deck.length : 0) + ')"></div></div><span>' + k + ' ידועים</span></div>' +
         '<div class="fc-stage"><div class="fc-card" role="button" tabindex="0" aria-label="הפיכת הכרטיס">' +
           '<div class="fc-face fc-front">' + (t.category ? '<span class="fc-cat">' + esc(t.category) + '</span>' : '') +
             '<span class="fc-term">' + esc(t.term) + '</span><span class="fc-hint">' + icon('flip') + 'מה זה אומר? לחיצה או רווח כדי להפוך</span></div>' +
@@ -652,7 +678,6 @@
         '<div class="fc-actions"><button type="button" class="fc-no">' + icon('x') + 'עוד לא</button><button type="button" class="fc-yes">' + icon('check') + 'ידעתי</button></div>' +
         '<div class="fc-foot"><span class="keys"><span><kbd>רווח</kbd> הפיכה</span><span><kbd>1</kbd> עוד לא</span><span><kbd>2</kbd> ידעתי</span></span>' +
         '<button type="button" class="btn ghost fc-shuffle">' + icon('shuffle') + 'ערבוב</button></div>';
-      requestAnimationFrame(function () { var f = $('.fc-top .fill', flash); if (f) f.style.transform = 'scaleX(' + (deck.length ? k / deck.length : 0) + ')'; });
       var card = $('.fc-card', flash);
       card.addEventListener('click', flip);
       card.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); flip(); } });

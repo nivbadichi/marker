@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>תרגיל 1: אלגוריתמי קירוב</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="43-ex1-approximation">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. על התרגיל</h2>
+    <p>התרגיל הראשון עוסק באלגוריתמי קירוב: כיסוי צמתים, הסוכן הנוסע, כיסוי קבוצות וסכום תת-קבוצה. לכל שאלה מופיע הנוסח, ומאחורי כפתור יש פתרון מוצע. נסו לפתור לבד לפני שפותחים.</p>
+    <aside class="callout callout-note">
+      <p>הפתרונות נכתבו על ידי סטודנטים בקורס, ואינם פתרונות רשמיים של המרצה. הם נבדקו מול שקפי הקורס. ציורים שלא נשמרו בקובץ המקור שוחזרו, והמקומות האלה מסומנים.</p>
+    </aside>
+    <p>הנושאים נלמדים בפרקים: <a href="02-vertex-cover.html">כיסוי צמתים</a>, <a href="03-tsp-triangle.html">הסוכן הנוסע עם אי-שוויון המשולש</a>, <a href="05-set-cover.html">כיסוי קבוצות</a> ו<a href="06-subset-sum-fptas.html">סכום תת-קבוצה</a>.</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. שאלה 1: גרף שהאלגוריתם תמיד טועה בו</h2>
+    <div class="callout callout-note" style="margin-block:0"><p><strong>שאלה 1.</strong> תנו דוגמה לגרף שעליו <span dir="ltr">APPROX-VERTEX-COVER</span> מחזיר תמיד פתרון שאינו אופטימלי.</p></div>
+    <aside class="think"><p class="think-q">לפני הפתרון: האלגוריתם מוסיף לכיסוי את שני הקצוות של כל צלע שהוא בוחר. איזה גרף קטן יש בו צומת אחד שמכסה את כל הצלעות, כך שהוספת קצה שני היא בהכרח בזבוז?</p></aside>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>הגרף:</strong> גרף כוכב: צומת מרכזי <span dir="ltr">c</span> שמחובר לארבעה צמתים <span dir="ltr">v<sub>1</sub>, v<sub>2</sub>, v<sub>3</sub>, v<sub>4</sub></span>. בגרף ארבע צלעות, וכולן נוגעות ב-<span dir="ltr">c</span>.</div>
+        <div class="reveal-step"><strong>מה האלגוריתם עושה:</strong> הוא בוחר צלע כלשהי <span dir="ltr">(c, v<sub>i</sub>)</span> ומוסיף לכיסוי את שני הקצוות. אחר כך נמחקות כל הצלעות שנוגעות ב-<span dir="ltr">c</span> או ב-<span dir="ltr">v<sub>i</sub></span>, וזה כל ארבע הצלעות, כך שהוא עוצר. לא משנה איזו צלע נבחרה: <span dir="ltr">|C| = 2</span>.</div>
+        <div class="reveal-step"><strong>האופטימום:</strong> הצומת <span dir="ltr">c</span> לבדו מכסה את כל הצלעות, ולכן <span dir="ltr">|C<sup>*</sup>| = 1 &lt; 2</span>. אי אפשר לכסות את הגרף בפחות מצומת אחד, כי יש בו צלעות.</div>
+      </div>
+    </div>
+    <p class="source-tag">הפתרון: שאלה 1 בתרגיל, גרף כוכב. הציור של הגרף שוחזר בטקסט</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. שאלה 2: הצלעות שנבחרו הן זיווג מקסימלי</h2>
+    <div class="callout callout-note" style="margin-block:0"><p><strong>שאלה 2.</strong> תהי <span dir="ltr">A</span> קבוצת הצלעות שנבחרו בשורה 4 של <span dir="ltr">APPROX-VERTEX-COVER</span>. הוכיחו ש-<span dir="ltr">A</span> היא זיווג מקסימלי (maximal matching) בגרף <span dir="ltr">G</span>.</p></div>
+    <p><strong>הגדרות.</strong> זיווג הוא קבוצת צלעות שאין לשתיים מהן קצה משותף. זיווג <em>מקסימלי</em> הוא זיווג שאי אפשר להוסיף לו צלע ולהישאר זיווג. זה לא אותו דבר כמו זיווג <em>מקסימום</em>, שהוא הגדול ביותר האפשרי.</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת ההוכחה</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>חלק א, <span dir="ltr">A</span> הוא זיווג:</strong> קחו שתי צלעות ב-<span dir="ltr">A</span> כשהצלע <span dir="ltr">e<sub>1</sub> = (u, v)</span> נבחרה ראשונה. ברגע שנבחרה, נמחקות כל הצלעות שנוגעות ב-<span dir="ltr">u</span> או ב-<span dir="ltr">v</span>. לכן הצלע <span dir="ltr">e<sub>2</sub></span> שנבחרה אחריה לא נוגעת באף אחד מהם. כל זוג צלעות ב-<span dir="ltr">A</span> זר, ולכן <span dir="ltr">A</span> זיווג.</div>
+        <div class="reveal-step"><strong>חלק ב, הזיווג מקסימלי (בסתירה):</strong> בהנחה שאפשר להוסיף ל-<span dir="ltr">A</span> צלע <span dir="ltr">xy</span> ולהישאר זיווג. אז <span dir="ltr">x</span> ו-<span dir="ltr">y</span> לא מזווגים על ידי <span dir="ltr">A</span>. האלגוריתם מסתיים כשלא נשארות צלעות, ולכן <span dir="ltr">xy</span> נמחקה בשלב כלשהו. צלע נמחקת רק אם היא נוגעת בקצה של צלע שכבר נבחרה, כלומר <span dir="ltr">x</span> או <span dir="ltr">y</span> מזווג על ידי <span dir="ltr">A</span>. זו סתירה.</div>
+      </div>
+    </div>
+    <p>הקשר לקירוב: זו בדיוק הטענה שמשמשת בהוכחת יחס 2 בפרק <a href="02-vertex-cover.html">כיסוי צמתים</a>, שם כתוב בשקף "<span dir="ltr">(why?)</span>" ליד <span dir="ltr">|C<sup>*</sup>| ≥ |A|</span>. כל צלע ב-<span dir="ltr">A</span> דורשת צומת נפרד בכל כיסוי, כי הצלעות זרות.</p>
+    <p class="source-tag">הפתרון: שאלה 2 בתרגיל. הקישור לפרק הוא של האתר</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. שאלה 3: כיסוי צמתים אופטימלי בעץ, בזמן לינארי</h2>
+    <div class="callout callout-note" style="margin-block:0"><p><strong>שאלה 3.</strong> תנו אלגוריתם חמדני יעיל שמוצא כיסוי צמתים אופטימלי בעץ, בזמן לינארי.</p></div>
+    <aside class="think"><p class="think-q">לפני הפתרון: בעץ יש עלה, צומת עם שכן אחד. כדי לכסות את הצלע של העלה חייבים לבחור את העלה או את השכן שלו. איזה מהשניים לא יפסיד לעולם?</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+      <div class="reveal-body" hidden>
+        <p>השכן. הצלע היחידה של העלה היא <span dir="ltr">(u, v)</span>, והצומת <span dir="ltr">v</span> מכסה אותה וגם עוד צלעות. בחירת העלה <span dir="ltr">u</span> מכסה רק אותה.</p>
+      </div>
+    </div>
+    </aside>
+    <p><strong>האלגוריתם.</strong> כל עוד נשארה צלע: לוקחים עלה <span dir="ltr">u</span> ואת השכן היחיד שלו <span dir="ltr">v</span>, מוסיפים את <span dir="ltr">v</span> לכיסוי, ומוחקים את <span dir="ltr">v</span> ואת כל הצלעות שלו. מה שנשאר הוא יער, וממשיכים בו. כדי לעשות את זה בזמן לינארי שומרים דרגות צמתים ותור של עלים:</p>
+<pre><code>C ← ∅;  degree ← the initial degrees
+Q ← all vertices of degree 1
+while Q is not empty:
+    u ← dequeue(Q)
+    if degree[u] ≠ 1: continue          // u lost its edge meanwhile
+    v ← the only active neighbour of u
+    C ← C ∪ {v}
+    for each active edge (v, w):
+        deactivate (v, w)
+        degree[v]--;  degree[w]--
+        if degree[w] = 1: enqueue(Q, w)
+return C</code></pre>
+    <p><strong>דוגמה.</strong> עץ עם שישה צמתים וחמש צלעות: <span dir="ltr">A–B, B–C, B–D, D–E, D–F</span>. העלה <span dir="ltr">A</span> מביא לבחירת <span dir="ltr">B</span>, שמכסה את <span dir="ltr">A–B, B–C, B–D</span>. נשארות <span dir="ltr">D–E, D–F</span>; העלה <span dir="ltr">E</span> מביא לבחירת <span dir="ltr">D</span>. התוצאה <span dir="ltr">C = {B, D}</span>, וכל חמש הצלעות מכוסות. (העץ הזה שוחזר: הציור המקורי לא נשמר בקובץ.)</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת ההוכחות">הצגת ההוכחות</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>כיסוי תקין:</strong> כל צלע שנמחקת נוגעת בצומת שנבחר. בכל יער שיש בו צלע יש גם עלה, ולכן האלגוריתם לא יכול לעצור כשנשארה צלע לא מכוסה.</div>
+        <div class="reveal-step"><strong>אופטימליות (טיעון החלפה):</strong> כדי לכסות את הצלע <span dir="ltr">(u, v)</span> של העלה צריך לבחור את <span dir="ltr">u</span> או את <span dir="ltr">v</span>. אם כיסוי אופטימלי בוחר את <span dir="ltr">u</span> ולא את <span dir="ltr">v</span>, מחליפים <span dir="ltr">u</span> ב-<span dir="ltr">v</span>: הגודל זהה, ושום צלע לא נפגעת, כי הצלע היחידה של <span dir="ltr">u</span> היא <span dir="ltr">(u, v)</span> ו-<span dir="ltr">v</span> מכסה אותה. לכן קיים כיסוי אופטימלי שמכיל את <span dir="ltr">v</span>, ובאינדוקציה על היער שנשאר, הבחירות החמדניות נשארות אופטימליות.</div>
+        <div class="reveal-step"><strong>זמן ריצה:</strong> כל צלע מעובדת מספר קבוע של פעמים: נמחקת פעם אחת ומעדכנת שתי דרגות. לכן <span dir="ltr">O(|V| + |E|) = O(n)</span>, כי בעץ <span dir="ltr">|E| = n − 1</span>.</div>
+      </div>
+    </div>
+    <p class="source-tag">הפתרון: שאלה 3 בתרגיל. הפסאודו-קוד והדוגמה מהפתרון, בניסוח של האתר</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. שאלה 4: סיור אופטימלי לא חותך את עצמו</h2>
+    <div class="callout callout-note" style="margin-block:0"><p><strong>שאלה 4.</strong> צמתי מופע של הסוכן הנוסע הם נקודות במישור, והעלות היא המרחק האוקלידי. הראו שסיור אופטימלי אף פעם לא חותך את עצמו.</p></div>
+    <p>הטענה נוגעת לכל סיור אופטימלי, ולכן מוכיחים אותה בסתירה: מניחים שיש חיתוך ובונים סיור קצר יותר.</p>
+    <p><strong>דוגמה מספרית.</strong> ארבע ערים בקודקודי מלבן 4×3: <span dir="ltr">A</span> למעלה משמאל, <span dir="ltr">B</span> למעלה מימין, <span dir="ltr">C</span> למטה מימין, <span dir="ltr">D</span> למטה משמאל. הסיור החותך <span dir="ltr">A → C → B → D → A</span> עולה <span dir="ltr">5 + 3 + 5 + 3 = 16</span> (האלכסונים באורך 5). הסיור <span dir="ltr">A → B → C → D → A</span> עולה <span dir="ltr">4 + 3 + 4 + 3 = 14</span>.</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת ההוכחה</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>הגדרה:</strong> יהי סיור אופטימלי <span dir="ltr">T</span> ששתי צלעות שלו, <span dir="ltr">AC</span> ו-<span dir="ltr">BD</span>, נחתכות בנקודה פנימית <span dir="ltr">X</span> (זו ההנחה לצורך הסתירה). כותבים <span dir="ltr">T = A → C → P → B → D → Q → A</span>, כש-<span dir="ltr">P</span> ו-<span dir="ltr">Q</span> הן שאר הערים בשני המקטעים.</div>
+        <div class="reveal-step"><strong>סיור חדש:</strong> <span dir="ltr">T′ = A → B → rev(P) → C → D → Q → A</span>, כלומר הופכים את המקטע <span dir="ltr">P</span>. כל עיר מופיעה פעם אחת וזה מעגל סגור אחד, ולכן <span dir="ltr">T′</span> סיור חוקי. שתי הצלעות <span dir="ltr">AC, BD</span> הוחלפו ב-<span dir="ltr">AB, CD</span>, ושאר הצלעות נשארו באותו אורך.</div>
+        <div class="reveal-step"><strong>הסיור החדש קצר יותר:</strong> מאי-השוויון המשולש בצורה חזקה (הנקודות <span dir="ltr">A, X, B</span> לא על ישר אחד כי הצלעות נחתכות בנקודה אחת ואינן על אותו ישר): <span dir="ltr">d(A,B) &lt; d(A,X) + d(X,B)</span> ו-<span dir="ltr">d(C,D) &lt; d(C,X) + d(X,D)</span>. מכיוון ש-<span dir="ltr">X</span> נמצאת על <span dir="ltr">AC</span> ועל <span dir="ltr">BD</span>, הסכום הוא <span dir="ltr">d(A,B) + d(C,D) &lt; d(A,C) + d(B,D)</span>. לכן <span dir="ltr">L(T′) &lt; L(T)</span>.</div>
+        <div class="reveal-step"><strong>סתירה:</strong> ההנחה הייתה ש-<span dir="ltr">T</span> אופטימלי, אבל קיים סיור קצר ממנו. לכן אין חיתוך.</div>
+      </div>
+    </div>
+    <p>הקשר: אי-השוויון המשולש מוסבר בפרק <a href="03-tsp-triangle.html">הסוכן הנוסע עם אי-שוויון המשולש</a>.</p>
+    <p class="source-tag">הפתרון: שאלה 4 בתרגיל. הדוגמה המספרית והרצת הסיור מהפתרון</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. שאלה 5: כיסוי קבוצות הוא NP-שלם</h2>
+    <div class="callout callout-note" style="margin-block:0"><p><strong>שאלה 5.</strong> הראו שגרסת ההכרעה של כיסוי קבוצות (Set-Cover) היא <span class="term" data-term="np-complete">NP-שלמה</span>, בעזרת רדוקציה מכיסוי צמתים.</p></div>
+    <p><strong>הבעיה.</strong> נתונים עולם סופי <span dir="ltr">X</span>, משפחת תת-קבוצות <span dir="ltr">F</span> שלו ומספר <span dir="ltr">k ≥ 0</span>. השאלה: האם יש <span dir="ltr">C ⊆ F</span> עם <span dir="ltr">|C| ≤ k</span> ו-<span dir="ltr">∪<sub>S∈C</sub> S = X</span>.</p>
+    <p>ההוכחה בשלושה שלבים: הבעיה ב-NP, רדוקציה פולינומית מכיסוי צמתים, והוכחה שהשתי הבעיות נותנות אותה תשובה. הרדוקציה והמושגים נלמדו בפרק <a href="01-intro-approximation.html">מבוא לאלגוריתמי קירוב</a>.</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת ההוכחה</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>שלב 1, הבעיה ב-NP:</strong> כתעודה משמשת תת-משפחה <span dir="ltr">C ⊆ F</span>. בודקים בזמן <span dir="ltr">O(|C|)</span> ש-<span dir="ltr">|C| ≤ k</span>, ובזמן <span dir="ltr">O(|C| · |X|)</span> שהאיחוד שלה הוא כל <span dir="ltr">X</span>. שתי הבדיקות פולינומיות.</div>
+        <div class="reveal-step"><strong>שלב 2, הרדוקציה:</strong> מקבלים גרף <span dir="ltr">G = (V, E)</span> ומספר <span dir="ltr">k</span>, ובונים <span dir="ltr">X = E</span> (כל צלע הופכת לאיבר שצריך לכסות), לכל צומת <span dir="ltr">v ∈ V</span> קבוצה <span dir="ltr">S<sub>v</sub> = {e ∈ E : v ∈ e}</span> (הצלעות שנוגעות בו), ו-<span dir="ltr">k′ = k</span>. הבנייה סורקת את הצמתים והצלעות פעם אחת, <span dir="ltr">O(|V| + |E|)</span>.</div>
+        <div class="reveal-step"><strong>שלב 3א, מכיסוי צמתים לכיסוי קבוצות:</strong> אם <span dir="ltr">V′</span> כיסוי צמתים עם <span dir="ltr">|V′| ≤ k</span>, אז <span dir="ltr">C = {S<sub>v</sub> : v ∈ V′}</span> מכיל לכל היותר <span dir="ltr">k</span> קבוצות, וכל צלע נוגעת בצומת של <span dir="ltr">V′</span>, ולכן שייכת לקבוצה שלו.</div>
+        <div class="reveal-step"><strong>שלב 3ב, בכיוון ההפוך:</strong> אם <span dir="ltr">C</span> כיסוי קבוצות עם <span dir="ltr">|C| ≤ k′ = k</span>, אז <span dir="ltr">V′ = {v : S<sub>v</sub> ∈ C}</span> גדול לכל היותר <span dir="ltr">k</span>. כל צלע ב-<span dir="ltr">X</span> מכוסה על ידי קבוצה <span dir="ltr">S<sub>v</sub></span> מ-<span dir="ltr">C</span>, כלומר נוגעת ב-<span dir="ltr">v ∈ V′</span>. לכן <span dir="ltr">V′</span> כיסוי צמתים.</div>
+        <div class="reveal-step"><strong>מסקנה:</strong> כיסוי קבוצות ב-NP, כיסוי צמתים (שהוא NP-שלם) מצטמצם אליו בזמן פולינומי, ולכן הוא NP-שלם.</div>
+      </div>
+    </div>
+    <p><strong>דוגמה קטנה</strong> (הציור המקורי שוחזר): גרף עם צמתים <span dir="ltr">a, b, c</span> וצלעות <span dir="ltr">e<sub>1</sub> = ab</span>, <span dir="ltr">e<sub>2</sub> = bc</span>. אז <span dir="ltr">X = {e<sub>1</sub>, e<sub>2</sub>}</span>, <span dir="ltr">S<sub>a</sub> = {e<sub>1</sub>}</span>, <span dir="ltr">S<sub>b</sub> = {e<sub>1</sub>, e<sub>2</sub>}</span>, <span dir="ltr">S<sub>c</sub> = {e<sub>2</sub>}</span>. הצומת <span dir="ltr">b</span> מכסה את שתי הצלעות, והקבוצה <span dir="ltr">S<sub>b</sub></span> מכסה את <span dir="ltr">X</span>, עם <span dir="ltr">k = k′ = 1</span>.</p>
+    <p class="source-tag">הפתרון: שאלה 5 בתרגיל</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. שאלה 6: סכום תת-קבוצה, הסכום הקטן ביותר שאינו קטן מ-t</h2>
+    <div class="callout callout-note" style="margin-block:0"><p><strong>שאלה 6.</strong> איך משנים את סכמת הקירוב של סכום תת-קבוצה כדי למצוא קירוב טוב לערך הקטן ביותר שאינו קטן מ-<span dir="ltr">t</span> ושהוא סכום של תת-קבוצה כלשהי של הרשימה?</p></div>
+    <p><strong>ההבדל מההרצאה.</strong> בהרצאה מחפשים את הסכום הגדול ביותר שאינו עובר את <span dir="ltr">t</span>. כאן מחפשים את הסכום הקטן ביותר ש<strong>אינו קטן</strong> מ-<span dir="ltr">t</span>. המטרה: ערך <span dir="ltr">z</span> עם <span dir="ltr">z ≥ t</span> ו-<span dir="ltr">z ≤ (1 + ε) · y<sup>*</sup></span>, כש-<span dir="ltr">y<sup>*</sup></span> האופטימום.</p>
+    <aside class="think"><p class="think-q">לפני הפתרון: האלגוריתם מההרצאה מקצץ סכומים קרובים לקטן מביניהם ומוחק כל סכום שמעל <span dir="ltr">t</span>. מה בכל אחד משני הדברים האלה שובר את הבעיה החדשה?</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+      <div class="reveal-body" hidden>
+        <p>הקיצוץ מעגל כלפי מטה, ולכן סכום חוקי (מעל <span dir="ltr">t</span>) עלול ליפול מתחת ל-<span dir="ltr">t</span> ולהפוך ללא חוקי. והמחיקה זורקת בדיוק את הסכומים שמעל <span dir="ltr">t</span>, שהם הפתרונות שמחפשים.</p>
+      </div>
+    </div>
+    </aside>
+    <p><strong>שלושה שינויים.</strong></p>
+    <ol>
+      <li><strong>קיצוץ כלפי מעלה, <span dir="ltr">TRIM-UP</span>.</strong> סורקים מהגדול לקטן, ומשאירים איבר רק אם הוא קטן מספיק מהאחרון שנשמר. איבר שנמחק מיוצג על ידי איבר שגדול ממנו ביותר מפי <span dir="ltr">1 + δ</span> לכל היותר.</li>
+      <li><strong>שומרים מעל <span dir="ltr">t</span> רק את הקטן ביותר.</strong> אחרי כל סיבוב מחשבים <span dir="ltr">u = min{z ∈ L<sub>i</sub> : z ≥ t}</span> ומוחקים כל <span dir="ltr">z &gt; u</span>.</li>
+      <li><strong>הפלט:</strong> האיבר האחרון ברשימה (הגדול ביותר, שהוא <span dir="ltr">u</span>), אם הוא לפחות <span dir="ltr">t</span>.</li>
+    </ol>
+<pre><code>TRIM-UP(L, δ):                       // L = ⟨y1 ≤ ... ≤ ym⟩
+    L' ← ⟨ym⟩;  last ← ym
+    for i = m−1 downto 1:
+        if yi < last / (1 + δ):
+            prepend yi to L';  last ← yi
+    return L'
+
+MODIFIED-APPROX-SUBSET-SUM(S, t, ε):
+    L0 ← ⟨0⟩;  δ ← ε / (2n)
+    for i = 1 to n:
+        Li ← MERGE(Li−1, Li−1 + xi)
+        Li ← TRIM-UP(Li, δ)
+        u ← min{ z ∈ Li : z ≥ t };  remove every z > u from Li
+    return max(Ln) if it is ≥ t</code></pre>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת ההוכחות</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>מדוע <span dir="ltr">δ = ε/(2n)</span>:</strong> בכל אחד מ-<span dir="ltr">n</span> הסיבובים הקיצוץ מגדיל ערך בגורם של לכל היותר <span dir="ltr">1 + δ</span>, ובסך הכול <span dir="ltr">(1 + ε/2n)<sup>n</sup> ≤ e<sup>ε/2</sup> ≤ 1 + ε</span> עבור <span dir="ltr">0 &lt; ε ≤ 1</span>.</div>
+        <div class="reveal-step"><strong>הטענה:</strong> יהי <span dir="ltr">y<sup>*</sup></span> האופטימום, ו-<span dir="ltr">y<sup>*</sup><sub>i</sub></span> הסכום של האיברים מבין הראשונים <span dir="ltr">i</span> בתת-הקבוצה האופטימלית. אחרי הסיבוב ה-<span dir="ltr">i</span> ברשימה <span dir="ltr">L<sub>i</sub></span> יש (א) איבר <span dir="ltr">z</span> עם <span dir="ltr">y<sup>*</sup><sub>i</sub> ≤ z ≤ (1+δ)<sup>i</sup> y<sup>*</sup><sub>i</sub></span>, או (ב) איבר <span dir="ltr">z ≥ t</span> עם <span dir="ltr">z ≤ (1+δ)<sup>i</sup> y<sup>*</sup></span>.</div>
+        <div class="reveal-step"><strong>אינדוקציה:</strong> במקרה (א), בסיבוב הבא <span dir="ltr">z</span> (או <span dir="ltr">z + x<sub>i+1</sub></span>, לפי אם <span dir="ltr">x<sub>i+1</sub></span> בתת-הקבוצה האופטימלית) נמצא ברשימה הממוזגת, והקיצוץ מחליף אותו בנציג <span dir="ltr">z′</span> עם <span dir="ltr">z ≤ z′ ≤ (1+δ)z</span>. אם <span dir="ltr">z′</span> שורד את המחיקה, מקרה (א) נשמר עבור <span dir="ltr">i+1</span>. אם הוא נמחק, קיים <span dir="ltr">u ≥ t</span> ברשימה עם <span dir="ltr">u &lt; z′ ≤ (1+δ)<sup>i+1</sup> y<sup>*</sup></span>, וזה מקרה (ב). במקרה (ב), הקיצוץ מחליף את <span dir="ltr">z</span> בנציג שגדול ממנו לכל היותר בגורם <span dir="ltr">1+δ</span>, והמחיקה משאירה ברשימה איבר <span dir="ltr">≥ t</span> שאינו גדול מהנציג הזה. לכן מקרה (ב) נשמר.</div>
+        <div class="reveal-step"><strong>סיום:</strong> ב-<span dir="ltr">i = n</span> מתקבל איבר <span dir="ltr">z ≥ t</span> עם <span dir="ltr">z ≤ (1+δ)<sup>n</sup> y<sup>*</sup> ≤ (1+ε) y<sup>*</sup></span>. הפלט <span dir="ltr">u</span> הוא הקטן ביותר שאינו קטן מ-<span dir="ltr">t</span> ולכן <span dir="ltr">u ≤ (1+ε) y<sup>*</sup></span>.</div>
+        <div class="reveal-step"><strong>זמן ריצה:</strong> ברשימה לאחר קיצוץ יש איברים מתחת ל-<span dir="ltr">t</span> שכל שניים סמוכים ביניהם ביחס של יותר מ-<span dir="ltr">1 + δ</span>, כלומר לכל היותר <span dir="ltr">log<sub>1+δ</sub> t + 2 = O(n ln t / ε)</span>, ועוד איבר אחד לכל היותר שמעל <span dir="ltr">t</span>. כל שורה בסיבוב היא סריקה לינארית של רשימה, ולכן הכול <span dir="ltr">O(n<sup>2</sup> ln t / ε)</span>, פולינומי ב-<span dir="ltr">n</span>, ב-<span dir="ltr">ln t</span> וב-<span dir="ltr">1/ε</span>: סכמת קירוב פולינומית לחלוטין (<span class="term" data-term="fptas">FPTAS</span>).</div>
+      </div>
+    </div>
+    <aside class="callout callout-note">
+      <p>ההוכחה כאן כתובה מחדש בידי האתר לפי רעיון הפתרון המקורי (עיגול כלפי מעלה, שמירת הסכום הקטן ביותר מעל <span dir="ltr">t</span> ו-<span dir="ltr">δ = ε/2n</span>). הפלט הוא ערך מובטח בין <span dir="ltr">t</span> ל-<span dir="ltr">(1+ε)y<sup>*</sup></span>; הערך עצמו נבנה מעיגולים, ולכן הוא לא בהכרח סכום מדויק של תת-קבוצה.</p>
+    </aside>
+    <p>הנושא מוסבר בפרק <a href="06-subset-sum-fptas.html">סכום תת-קבוצה ו-FPTAS</a>.</p>
+    <p class="source-tag">הפתרון: שאלה 6 בתרגיל. ההוכחה הפורמלית כתובה לצורך האתר</p>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>תרגיל 3: מציאת פריטים דומים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="45-ex3-similar-items">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. על התרגיל</h2>
+    <p>התרגיל השלישי עוסק במציאת פריטים דומים: חתימות <span dir="ltr">Minhash</span>, הגברה בבניות AND ו-OR, סקיצות לקוסינוס ו-LSH למרחק אוקלידי. נסו לפתור על דף ובדקו עם הפרקים.</p>
+    <aside class="callout callout-note">
+      <p>בתרגיל הזה מופיעות השאלות בלבד. פתרונות עדיין לא נוספו.</p>
+    </aside>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. שאלה 1: חתימות Minhash</h2>
+    <p>נתונה מטריצת המאפיינים:</p>
+    <table>
+      <thead><tr><th>איבר</th><th><span dir="ltr">S<sub>1</sub></span></th><th><span dir="ltr">S<sub>2</sub></span></th><th><span dir="ltr">S<sub>3</sub></span></th><th><span dir="ltr">S<sub>4</sub></span></th></tr></thead>
+      <tbody>
+        <tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+        <tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr>
+        <tr><td>2</td><td>1</td><td>0</td><td>0</td><td>1</td></tr>
+        <tr><td>3</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+        <tr><td>4</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+        <tr><td>5</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+      </tbody>
+    </table>
+    <ol type="a">
+      <li>חשבו את חתימת ה-Minhash של כל עמודה באמצעות שלוש פונקציות הגיבוב <span dir="ltr">h<sub>1</sub>(x) = (2x + 1) mod 6</span>, <span dir="ltr">h<sub>2</sub>(x) = (3x + 2) mod 6</span> ו-<span dir="ltr">h<sub>3</sub>(x) = (5x + 2) mod 6</span>.</li>
+      <li>אילו מהפונקציות הן תמורות אמיתיות?</li>
+      <li>עד כמה קרובים הדמיונות המשוערכים של שישה זוגות העמודות לדמיוני ז׳קאר האמיתיים?</li>
+    </ol>
+    <p>לומדים בפרק <a href="14-minhash.html">Minhash</a> ו<a href="15-minhash-practice.html">חתימות בפועל</a>.</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. שאלה 2: הגברה בבניות AND ו-OR</h2>
+    <p>מה ההשפעה על ההסתברות של משפחת פונקציות ה-Minhash כשמפעילים עליה:</p>
+    <ol type="a">
+      <li>בנייה של AND בגודל 2 ואחריה בנייה של OR בגודל 3.</li>
+      <li>בנייה של OR בגודל 3 ואחריה בנייה של AND בגודל 2.</li>
+    </ol>
+    <p>לומדים בפרק <a href="17-ls-families.html">משפחות רגישות-מקום והגברה</a>.</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. שאלה 3: סקיצות לקוסינוס</h2>
+    <p>מחשבים סקיצות בעזרת ארבעה וקטורים "אקראיים": <span dir="ltr">v<sub>1</sub> = [+1, +1, +1, −1]</span>, <span dir="ltr">v<sub>2</sub> = [+1, +1, −1, +1]</span>, <span dir="ltr">v<sub>3</sub> = [+1, −1, +1, +1]</span>, <span dir="ltr">v<sub>4</sub> = [−1, +1, +1, +1]</span>. חשבו את הסקיצות של הוקטורים:</p>
+    <ol type="a">
+      <li><span dir="ltr">[2, 3, 4, 5]</span></li>
+      <li><span dir="ltr">[−2, 3, −4, 5]</span></li>
+      <li><span dir="ltr">[2, −3, 4, −5]</span></li>
+    </ol>
+    <p>לכל זוג: מהי הזווית המשוערכת לפי הסקיצות, ומהן הזוויות האמיתיות?</p>
+    <p>לומדים בפרק <a href="18-lsh-cosine-euclidean.html">LSH למדדי מרחק אחרים: קוסינוס ואוקלידי</a>.</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. שאלה 4: LSH למרחק אוקלידי</h2>
+    <p>נתונות שלוש נקודות במרחב אוקלידי תלת-ממדי: <span dir="ltr">p<sub>1</sub> = (1, 2, 3)</span>, <span dir="ltr">p<sub>2</sub> = (0, 2, 4)</span> ו-<span dir="ltr">p<sub>3</sub> = (4, 3, 2)</span>. שלוש פונקציות הגיבוב הן שלושת הצירים. הדליים באורך <span dir="ltr">a</span>: דלי אחד הוא <span dir="ltr">[0, a)</span>, הבא <span dir="ltr">[a, 2a)</span>, הקודם <span dir="ltr">[−a, 0)</span>, וכן הלאה.</p>
+    <ol type="a">
+      <li>לכל אחד משלושת הישרים (הצירים), שבצו כל נקודה לדלי, עבור <span dir="ltr">a = 1</span>.</li>
+      <li>מהם זוגות המועמדים עבור <span dir="ltr">a = 1</span>?</li>
+    </ol>
+    <p>לומדים בפרק <a href="18-lsh-cosine-euclidean.html">LSH למדדי מרחק אחרים: קוסינוס ואוקלידי</a>.</p>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>
