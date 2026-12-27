@@ -121,6 +121,7 @@ Most courses are added while the semester is on. Lay out the whole course from d
 | `span.term[data-term=slug]` | glossary word with a hover definition |
 | `figure.video-embed[data-youtube=ID][data-title]` + `figcaption.video-note` | YouTube, poster first; only real video IDs you have checked |
 | `figure.pdf-figure > img + figcaption` | a figure from the slides, with page number |
+| `figure.flow-figure > ol.flow > li.flow-step` | a short process drawn top to bottom (`strong` + `span` in each step); it may end in one `li.flow-split` with an `.is-ok` and an `.is-bad` step, each opening with `b.flow-when` |
 | `details.ext-box[data-source] > summary` | extra material from the course files only, not required for the exam |
 | `p.source-tag` | where the block comes from: file and pages |
 | `figure.viz-wrap > div.viz` + `<script src="../viz/x.js">` | interactive visualisation; use the CSS tokens so dark mode works |

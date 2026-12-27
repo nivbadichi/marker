@@ -19,6 +19,9 @@
    students' own final deck, read in full; its slide numbers are that deck's.
    The site is study material only: no homework, assignment briefs, submissions or grading
    (the owner's rule, 2026-12-15).
+   Chapter 28-secure-s3-upload is the one chapter that is not from the slides: a general worked example
+   added on the owner's word (2026-12-26). Its S3 facts were checked against the official AWS docs, and
+   the page says so in its source tags. Keep it general: no real bucket names, people or outside links.
    Student presentations are their own unit and are marked as such: their numbers are the
    students' own figures, not the lecturer's.
    The course is still running: meetings not taught yet are chapters with soon: true
@@ -31,7 +34,7 @@ window.COURSE = {
   titleEn: 'Cloud Computing',
   subtitle: 'שנקר · הנדסת תוכנה · תשפ״ז',
   lecturer: 'עמית דונסקי',
-  intro: '<p>מה זה ענן ולמה ארגונים עוברים אליו, מודלי השירות (<span dir="ltr">IaaS</span>, <span dir="ltr">PaaS</span>, <span dir="ltr">SaaS</span>), התשתית הגלובלית של <span dir="ltr">AWS</span>, רשתות בענן, אחסון ומחשוב, ו-<span dir="ltr">Linux</span>. הכול לפי השקפים והסילבוס של הקורס.</p>',
+  intro: '<p>מה זה ענן ולמה ארגונים עוברים אליו, מודלי השירות (<span dir="ltr">IaaS</span>, <span dir="ltr">PaaS</span>, <span dir="ltr">SaaS</span>), התשתית הגלובלית של <span dir="ltr">AWS</span>, רשתות בענן, אחסון ומחשוב, ו-<span dir="ltr">Linux</span>. הכול לפי השקפים והסילבוס של הקורס, ועוד דוגמה מעשית כללית אחת על העלאה מאובטחת ל-<span dir="ltr">S3</span>.</p>',
 
   banner: null,
 
@@ -84,6 +87,8 @@ window.COURSE = {
       modules: [
         { id: '24-information-security-keys', title: 'אבטחת מידע: זוג מפתחות והצפנה', short: 'זוג מפתחות',
           desc: 'Keypair, קריפטוגרפיה של מפתח ציבורי, יצירת זוג מפתחות ואקראיות אמיתית', minutes: 20, sources: ['cloud-computing-2027-L8'] },
+        { id: '28-secure-s3-upload', title: 'דוגמה מעשית: העלאה מאובטחת של קבצים ל-S3', short: 'העלאה מאובטחת ל-S3',
+          desc: 'קובץ אחד מההעלאה ועד אישור או בידוד: מדיניות חתומה, דליים פרטיים, ארבע בדיקות, והעברה שלא מאבדת קבצים', minutes: 25, sources: [] },
         { id: '25-high-availability', title: 'זמינות גבוהה: צמתים, אשכולות ו-Bastion Host', short: 'זמינות גבוהה',
           desc: 'חיסול נקודות כשל בודדות, צמתים ואשכולות, Active/Passive ו-Active/Active, Bastion Host ו-SSH Tunnel', minutes: 25, sources: ['cloud-computing-2027-L8'] }
       ]
@@ -125,7 +130,7 @@ window.COURSE = {
       title: 'בהמשך הסמסטר',
       modules: [
         { soon: true, when: 'מפגש 4', title: 'אבטחת מידע',
-          desc: 'מודלים ותקנים של אבטחת מידע: GDPR ו-HIPAA, מודל ה-PKI, ניהול זהויות, הקשחת שרתים, מתקפות DDoS, והצפנה At Rest ו-On Transit. יסודות הקריפטוגרפיה וה-Keypair כבר בפרק על זוג מפתחות, והשאר בהכנה.' },
+          desc: 'מודלים ותקנים של אבטחת מידע: GDPR ו-HIPAA, מודל ה-PKI, ניהול זהויות, הקשחת שרתים, מתקפות DDoS, והצפנה At Rest ו-On Transit. יסודות הקריפטוגרפיה וה-Keypair כבר בפרק על זוג מפתחות, הצפנה במנוחה ובתנועה מופיעה בדוגמה על העלאה מאובטחת ל-S3, והשאר בהכנה.' },
         { soon: true, when: 'מפגש 7', title: 'זמינות ושרידות',
           desc: 'High Availability, ממדי Scaling ושיטות Scaling, Load Balancing בשכבה 4 ובשכבה 7, וגישת ה-Multi AZ. מפגש 7 פתח את הנושא (תכנון, תיעוד ובנייה של ארכיטקטורת זמינות גבוהה), אבל השקפים שלו עוד לא נמצאים בחומרים של האתר, והפרק בהכנה. בינתיים, Multi-AZ מול עותקי קריאה מופיע במצגת הסטודנטים על RDS מול Vultr.' },
         { soon: true, when: 'מפגש 8', title: 'להריץ קוד בלי שרתים',

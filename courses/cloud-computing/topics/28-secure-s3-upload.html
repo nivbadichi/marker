@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דוגמה מעשית: העלאה מאובטחת של קבצים ל-S3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="28-secure-s3-upload">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הרעיון: קובץ מבחוץ לא נכנס ישר פנימה</h2>
+    <p>חבילה שמגיעה לבניין מאובטח לא עולה ישר למשרד. היא נעצרת בחדר דואר, נבדקת, ורק אז ממשיכה אל הנמען או נשארת בחדר נעול. הפרק הזה בונה את אותו רעיון עם <a href="11-cloud-storage.html"><span dir="ltr">S3</span></a>.</p>
+    <p>הדוגמה: ארגון מקבל כל יום קובצי <span dir="ltr">CSV</span> עם נתונים רגישים מספקים חיצוניים, ומערכת פנימית מעבדת אותם. קובץ כזה עלול להכיל וירוס, להיות תוכנה שמתחפשת לקובץ טקסט, לשאת נתונים מזויפים, או להסתיר נוסחה שתרוץ כשפותחים אותו בגיליון אלקטרוני.</p>
+    <aside class="think">
+      <p class="think-q">מה הבעיה בלתת לספק להעלות את הקובץ ישר למקום שממנו המערכת הפנימית קוראת, ולבדוק אותו שם?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>בין ההעלאה לבדיקה יש רגע שבו הקובץ כבר נמצא במקום "נקי", והמערכת עלולה לעבד אותו לפני שנבדק. לכן מפרידים: אזור המתנה לקבצים שלא נבדקו, ואזור אחר שמגיעים אליו רק אחרי בדיקה.</p>
+        </div>
+      </div>
+    </aside>
+    <p>ארבע מטרות קובעות כל החלטה בהמשך:</p>
+    <ul>
+      <li>הקבצים נשארים פרטיים ומוצפנים.</li>
+      <li>העלאה אפשרית רק בדרך מוגבלת, ובלי לתת לספק מפתח גישה.</li>
+      <li>קובץ חשוד נשמר בבידוד לזמן מוגבל, כדי שאפשר יהיה לחקור אותו.</li>
+      <li>התראה יוצאת רק כשבדיקה ברורה נכשלה, בלי אזעקות שווא.</li>
+    </ul>
+    <aside class="callout callout-key">
+      <p>המיקום של הקובץ הוא מה שאומר אם סומכים עליו. כל קובץ חדש מתחיל באזור שלא סומכים עליו, ורק שירות הבדיקה מעביר אותו הלאה.</p>
+    </aside>
+    <p class="source-tag">מקור: דוגמה כללית שנכתבה לאתר, ולא שקף מהקורס. העובדות על <span dir="ltr">S3</span> נבדקו מול התיעוד הרשמי של <span dir="ltr">AWS</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. המושגים</h2>
+    <p>את <span class="term" data-term="s3"><span dir="ltr">S3</span></span>, <span class="term" data-term="bucket">דלי (<span dir="ltr">Bucket</span>)</span> ו<span class="term" data-term="object">אובייקט (<span dir="ltr">Object</span>)</span> מסביר <a href="11-cloud-storage.html">פרק האחסון</a>. כאן נוספים המושגים שמגינים עליהם.</p>
+    <h3>מי רשאי לעשות מה</h3>
+    <table>
+      <thead><tr><th>המושג</th><th>מה הוא עושה</th></tr></thead>
+      <tbody>
+        <tr><td><span class="term" data-term="attack-surface">משטח תקיפה</span> ו<span class="term" data-term="attack-vector">וקטור תקיפה</span></td><td>משטח הוא מקום שאפשר לתקוף, למשל דף ההעלאה. וקטור הוא דרך מסוימת לתקוף שם, למשל לשנות את תנאי ההעלאה.</td></tr>
+        <tr><td><span class="term" data-term="least-privilege">הרשאה מינימלית (<span dir="ltr">Least privilege</span>)</span></td><td>כל גורם מקבל רק את מה שהוא צריך. הספק יכול רק להעלות, ושירות הבדיקה ניגש רק לדליים שלו. את ההרשאות מנהלים ב-<span class="term" data-term="iam"><span dir="ltr">IAM</span></span>.</td></tr>
+        <tr><td><span class="term" data-term="bucket-policy">מדיניות דלי (<span dir="ltr">Bucket policy</span>)</span></td><td>מסמך <span dir="ltr">JSON</span> שמוצמד לדלי וקובע מי רשאי לעשות בו מה, ובאילו תנאים.</td></tr>
+        <tr><td><span class="term" data-term="block-public-access">חסימת גישה ציבורית (<span dir="ltr">Block Public Access</span>)</span></td><td>מתגי בטיחות שגוברים על מדיניות והרשאות ציבוריות. גם אם מישהו כותב בטעות מדיניות שפותחת את הדלי לכולם, הדלי נשאר סגור.</td></tr>
+        <tr><td><span class="term" data-term="presigned-post">מדיניות העלאה חתומה (<span dir="ltr">Presigned POST</span>)</span></td><td>אישור זמני שנחתם מראש. מי שמחזיק בו יכול להעלות קובץ בלי מפתח, אבל רק בתנאים שנחתמו: לאיזה דלי, תחת איזו תחילית, איזה סוג, איזה גודל ועד מתי.</td></tr>
+        <tr><td><span class="term" data-term="cors">מנגנון <span dir="ltr">CORS</span></span></td><td>כלל לדפדפן: מאיזה אתר מותר לדף לפנות אל הדלי. הוא לא מחליף הרשאות, ומדיניות הדלי ממשיכה לחול כרגיל.</td></tr>
+      </tbody>
+    </table>
+    <h3>מה קורה לקובץ עצמו</h3>
+    <table>
+      <thead><tr><th>המושג</th><th>מה הוא עושה</th></tr></thead>
+      <tbody>
+        <tr><td><span class="term" data-term="encryption-in-transit">הצפנה בתנועה (<span dir="ltr">HTTPS</span>)</span></td><td>הקובץ מוצפן בזמן שהוא עובר ברשת, ולכן מי שמאזין בדרך לא יכול לקרוא או לשנות אותו.</td></tr>
+        <tr><td><span class="term" data-term="encryption-at-rest">הצפנה במנוחה (<span dir="ltr">SSE-S3</span>)</span></td><td>הקובץ שמור מוצפן, ו-<span dir="ltr">S3</span> מנהל את המפתחות. מאז ינואר 2023 כל אובייקט חדש מוצפן כך כברירת מחדל.</td></tr>
+        <tr><td><span class="term" data-term="object-tag">תגית אובייקט (<span dir="ltr">Object tag</span>)</span></td><td>זוג של שם וערך שמוצמד לאובייקט. כאן היא חותמת הבדיקה: <span dir="ltr">status=clean</span> או <span dir="ltr">status=suspicious</span>.</td></tr>
+        <tr><td><span class="term" data-term="lifecycle-rule">כלל מחזור חיים (<span dir="ltr">Lifecycle rule</span>)</span></td><td>כלל ש-<span dir="ltr">S3</span> מפעיל לבד, למשל מחיקה אחרי 30 יום. ייתכן עיכוב בין מועד התפוגה למחיקה בפועל.</td></tr>
+        <tr><td><span class="term" data-term="magic-bytes">בתים קסומים (<span dir="ltr">Magic bytes</span>)</span></td><td>הבתים הראשונים של קובץ, שמגלים מה הוא באמת, בלי קשר לשם שלו. תוכנת <span dir="ltr">Windows</span> מתחילה ב-<span dir="ltr">MZ</span>, וקובץ <span dir="ltr">ZIP</span> ב-<span dir="ltr">PK</span>.</td></tr>
+        <tr><td><span class="term" data-term="csv-injection">הזרקת נוסחה (<span dir="ltr">CSV injection</span>)</span></td><td>תא שמתחיל בתו כמו <span dir="ltr">=</span>, <span dir="ltr">+</span>, <span dir="ltr">-</span> או <span dir="ltr">@</span> עלול להיפתח בגיליון אלקטרוני כנוסחה ולא כטקסט.</td></tr>
+        <tr><td><span class="term" data-term="sha-256">טביעת <span dir="ltr">SHA-256</span></span></td><td>טביעת אצבע של התוכן. אותו תוכן נותן תמיד אותה טביעה, וכך מזהים קובץ שכבר טופל.</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: דוגמה כללית שנכתבה לאתר. ההגדרות של <span dir="ltr">S3</span> נבדקו מול התיעוד הרשמי של <span dir="ltr">AWS</span>, והזרקת נוסחה מול <span dir="ltr">OWASP</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. ארבעה דליים ומסלול אחד</h2>
+    <p>כל דלי הוא אזור עם רמת אמון אחרת. רק הדלי של הדף פתוח לקריאה מבחוץ, וגם בו מדיניות הדלי מתירה לקרוא קובץ אחד בלבד. בשלושת האחרים חסימת הגישה הציבורית נשארת מופעלת.</p>
+    <table>
+      <thead><tr><th>תפקיד הדלי</th><th>השם בדוגמה</th><th>מי ניגש אליו</th></tr></thead>
+      <tbody>
+        <tr><td>דף ההעלאה</td><td><span dir="ltr">example-public</span></td><td>כולם קוראים את הדף. רק שירות הבדיקה כותב.</td></tr>
+        <tr><td>אזור ההמתנה</td><td><span dir="ltr">example-incoming</span></td><td>הספק מעלה בתנאי המדיניות החתומה. רק שירות הבדיקה קורא משם.</td></tr>
+        <tr><td>קבצים מאושרים</td><td><span dir="ltr">example-approved</span></td><td>שירות הבדיקה כותב. המערכת הפנימית קוראת.</td></tr>
+        <tr><td>בידוד</td><td><span dir="ltr">example-quarantine</span></td><td>שירות הבדיקה כותב. רק צוות האבטחה קורא.</td></tr>
+      </tbody>
+    </table>
+    <p>בתרשים: המסלול של קובץ אחד, מההעלאה ועד אישור או בידוד.</p>
+    <figure class="flow-figure">
+      <ol class="flow">
+        <li class="flow-step"><strong>הספק פותח את דף ההעלאה</strong><span>בלי מפתח. התנאים החתומים כבר כתובים בדף.</span></li>
+        <li class="flow-step"><strong>שירות <span dir="ltr">S3</span> בודק את תנאי ההעלאה</strong><span>לא מתאים? ההעלאה נדחית, ושום דבר לא נשמר.</span></li>
+        <li class="flow-step"><strong>הקובץ ממתין בדלי פרטי</strong><span>זה <span dir="ltr">example-incoming</span>. אף מערכת לא מעבדת קבצים מכאן.</span></li>
+        <li class="flow-step"><strong>שירות הבדיקה מריץ ארבע בדיקות</strong><span>גודל, קוד זדוני, סוג אמיתי, פורמט.</span></li>
+        <li class="flow-split">
+          <div class="flow-step is-ok"><b class="flow-when">הכול תקין</b><strong>אישור</strong><span>לדלי המאושרים, עם תגית <span dir="ltr">clean</span></span></div>
+          <div class="flow-step is-bad"><b class="flow-when">בדיקה נכשלה</b><strong>בידוד</strong><span>לדלי הבידוד, עם תגית <span dir="ltr">suspicious</span> והתראה</span></div>
+        </li>
+      </ol>
+      <figcaption>המסלול של קובץ אחד. רק שירות הבדיקה מוציא קבצים מאזור ההמתנה.</figcaption>
+    </figure>
+    <p class="source-tag">מקור: דוגמה כללית שנכתבה לאתר, עם שמות דליים לדוגמה בלבד</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. האישור להעלות: מדיניות חתומה</h2>
+    <p>כך נראים התנאים שנחתמים (שדות החתימה עצמה הושמטו כדי שיהיה קל לקרוא):</p>
+<pre><code>{
+  "expiration": "2027-01-10T13:00:00Z",
+  "conditions": [
+    {"bucket": "example-incoming"},
+    ["starts-with", "$key", "uploads/"],
+    {"Content-Type": "text/csv"},
+    ["content-length-range", 1, 1048576]
+  ]
+}</code></pre>
+    <ul>
+      <li>התפוגה (<span dir="ltr">expiration</span>): אחרי השעה הזו <span dir="ltr">S3</span> דוחה כל העלאה.</li>
+      <li>הדלי והתחילית (<span dir="ltr">starts-with</span>): אפשר להעלות רק לאזור ההמתנה, ורק תחת <span dir="ltr">uploads/</span>.</li>
+      <li>הסוג (<span dir="ltr">Content-Type</span>): הטופס חייב להצהיר <span dir="ltr">text/csv</span>. זו הצהרה בלבד, לא בדיקה של התוכן.</li>
+      <li>הגודל (<span dir="ltr">content-length-range</span>): בין בית אחד ל-<span dir="ltr">1 MB</span>, כלומר 1,048,576 בתים.</li>
+    </ul>
+    <p>מי שמשנה תנאי אחד בעותק של המדיניות שובר את החתימה, ו-<span dir="ltr">S3</span> דוחה את ההעלאה.</p>
+    <aside class="think">
+      <p class="think-q">שירות הבדיקה רץ על שרת פרטי שלא מקבל חיבורים נכנסים, ולכן הדף לא יכול לבקש ממנו חתימה בכל העלאה. איך הדף בכל זאת מקבל תנאים חתומים ובתוקף?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>הופכים את הכיוון: השרת פותח חיבור יוצא, חותם כל 5 דקות מדיניות חדשה שתקפה לשעה, וכותב אותה לתוך הדף בדלי הציבורי. הדף נשמר עם <span dir="ltr">Cache-Control: no-cache</span>, כדי שהדפדפן יבדוק מול <span dir="ltr">S3</span> אם יש גרסה חדשה לפני שהוא משתמש בעותק השמור.</p>
+          <p>יש לזה מחיר: כל מי שפותח את הדף יכול להעלות כל עוד המדיניות תקפה. הוא עדיין מוגבל לתנאים, וכל קובץ שלו נבדק.</p>
+        </div>
+      </div>
+    </aside>
+    <aside class="callout callout-warn">
+      <p>המדיניות מגבילה את התחילית, לא את השם המלא. הדף נותן לכל קובץ שם אקראי, וזה מונע התנגשות בטעות. אבל מי שבונה בקשה בעצמו בוחר כל שם תחת <span dir="ltr">uploads/</span>, ואם הוא יודע שם של קובץ שממתין הוא יכול לדרוס אותו. לכן השמות חייבים להיות קשים לניחוש, ואסור שמישהו מבחוץ יוכל להציג את רשימת הקבצים.</p>
+    </aside>
+    <p class="source-tag">מקור: דוגמה כללית שנכתבה לאתר. התנאים נבדקו מול התיעוד של <span dir="ltr">AWS</span> על <span dir="ltr">generate_presigned_post</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. הקובץ צעד אחר צעד, ומול מה כל צעד מגן</h2>
+    <h3>שלב 0: הכנת הדף</h3>
+    <p>שירות הבדיקה חותם מדיניות חדשה וכותב אותה לדף. אם השירות נופל, המדיניות האחרונה פגה תוך שעה והדף מפסיק לקבל העלאות. זה כשל בטוח: המערכת נסגרת, ולא נשארת פתוחה בלי בדיקה.</p>
+    <h3>שלב 1: פתיחת הדף</h3>
+    <ul>
+      <li>מול זר שמצא את הדף: הוא מוגבל לתנאים, והקובץ שלו נבדק כמו כל קובץ.</li>
+      <li>מול מי שמעתיק או משנה את המדיניות: העתק פג אחרי שעה לכל היותר, ושינוי שובר את החתימה.</li>
+    </ul>
+    <h3>שלב 2: ההעלאה</h3>
+    <ul>
+      <li>מול ציתות ושינוי בדרך: הדף שולח ב-<span dir="ltr">HTTPS</span>, ומדיניות הדלי דוחה כל בקשה שלא הגיעה כך.</li>
+      <li>מול קובץ ענק: תנאי הגודל במדיניות.</li>
+      <li>מול הצפה בהרבה קבצים קטנים: אין במדיניות תנאי שמגביל כמות. לכן שירות הבדיקה סופר, ומתריע כשבסריקה אחת יש הרבה יותר קבצים מהרגיל.</li>
+    </ul>
+    <p>כך נראה הכלל שדוחה בקשות בלי <span dir="ltr">HTTPS</span>:</p>
+<pre><code>{
+  "Effect": "Deny",
+  "Principal": "*",
+  "Action": "s3:*",
+  "Resource": [
+    "arn:aws:s3:::example-incoming",
+    "arn:aws:s3:::example-incoming/*"
+  ],
+  "Condition": {
+    "Bool": {
+      "aws:SecureTransport": "false"
+    }
+  }
+}</code></pre>
+    <h3>שלב 3: ארבע בדיקות</h3>
+    <p>כמה דקות אחרי ההעלאה השירות קורא את הקובץ לזיכרון ובודק לפי הסדר:</p>
+    <ol>
+      <li>גודל: בדיקה חוזרת, למקרה שמישהו שינה בטעות את תנאי ההעלאה.</li>
+      <li>קוד זדוני: סריקת אנטי-וירוס מול חתימות של קוד זדוני מוכר, שמתעדכנות כל הזמן.</li>
+      <li>סוג אמיתי: הבתים הקסומים, ושהתוכן הוא טקסט <span dir="ltr">UTF-8</span> תקין.</li>
+      <li>פורמט: העמודות הצפויות בסדר הנכון, מספרים ותאריכים תקינים, ואף תא שנראה כמו נוסחה. מספר שלילי כמו <span dir="ltr">-3.5</span> הוא ערך תקין ולא נוסחה.</li>
+    </ol>
+    <p>מול שליחה חוזרת של אותו קובץ, השירות שומר את טביעת ה-<span dir="ltr">SHA-256</span> של כל קובץ שטופל. קובץ זהה נמחק בלי התראה.</p>
+    <aside class="callout callout-warn">
+      <p>קובץ שעבר את הבדיקות הוא קובץ שלא נמצאה בו בעיה, לא קובץ שהוכח כבטוח. סריקת חתימות מזהה בעיקר קוד זדוני שכבר מוכר, ולכן צריך כמה שכבות ולא בדיקה אחת.</p>
+    </aside>
+    <h3>שלב 4: ניתוב וחותמת</h3>
+    <p>בדליים רגילים, העברה ב-<span dir="ltr">S3</span> היא שתי פעולות: העתקה ואז מחיקה. לכן הסדר חשוב:</p>
+    <ol>
+      <li>מעתיקים לדלי היעד, ובאותה פעולה מצמידים תגית חדשה.</li>
+      <li>מוודאים שההעתקה הצליחה.</li>
+      <li>רק אז מוחקים מאזור ההמתנה.</li>
+    </ol>
+    <p>אם ההעתקה נכשלה, המקור עדיין קיים והסריקה הבאה תנסה שוב. אפשר גם להתנות את ההעתקה בכך שהקובץ לא השתנה מאז שנבדק (תנאי <span dir="ltr">CopySourceIfMatch</span>), כדי שלא יאושר קובץ שהוחלף בין הבדיקה להעתקה.</p>
+    <p>ההתראה על קובץ פסול כוללת את שם הקובץ, הבדיקה שנכשלה והשעה, בלי הנתונים שבתוכו. היא נשמרת קודם בתור, ורק אז נשלחת, כך שהתראה שלא יצאה תישלח שוב בסריקה הבאה.</p>
+    <h3>שלב 5: ניקוי ותיעוד</h3>
+    <ul>
+      <li>מול קבצים שנשכחו: כללי מחזור חיים מוחקים שאריות, למשל אחרי 7 ימים באזור ההמתנה ואחרי 30 יום בבידוד.</li>
+      <li>מול "אף אחד לא יודע מה קרה": השירות כותב יומן של כל בדיקה, העברה והתראה.</li>
+    </ul>
+    <p>הסודות של השירות עצמו (מפתחות גישה, טוקן של ערוץ ההתראות) נשמרים מחוץ לקוד. למה זה חשוב, ואיך עושים את זה עם כספת: <a href="26-students-secrets-manager.html">מצגת הסטודנטים על <span dir="ltr">Secrets Manager</span></a>.</p>
+    <p class="source-tag">מקור: דוגמה כללית שנכתבה לאתר. מדיניות הדלי, ההעתקה, התגיות ומחזור החיים נבדקו מול התיעוד הרשמי של <span dir="ltr">AWS</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. איך יודעים שזה עובד: בדיקה לכל הגנה</h2>
+    <p>הגנה שלא ניסו לעקוף היא רק הנחה. לכל וקטור מכינים ניסיון, וקובעים מראש מה צריך לקרות.</p>
+    <table>
+      <thead><tr><th>מה מנסים</th><th>מה צריך לקרות</th><th>מה זה מוכיח</th></tr></thead>
+      <tbody>
+        <tr><td>קובץ תקין</td><td>מגיע לדלי המאושרים, בלי התראה</td><td>המסלול הרגיל עובד</td></tr>
+        <tr><td>קובץ <span class="term" data-term="eicar"><span dir="ltr">EICAR</span></span></td><td>מגיע לבידוד, עם התראה</td><td>האנטי-וירוס פועל</td></tr>
+        <tr><td>תוכנה ששינו לה את הסיומת ל-<span dir="ltr">csv</span></td><td>מגיעה לבידוד</td><td>הבתים הקסומים נבדקים, ולא סומכים על השם</td></tr>
+        <tr><td>עמודות שגויות, או תא עם נוסחה</td><td>הקובץ מגיע לבידוד</td><td>בדיקת הפורמט פועלת</td></tr>
+        <tr><td>סוג שגוי, קובץ גדול מדי, תחילית אחרת</td><td>שירות <span dir="ltr">S3</span> דוחה, ושום דבר לא נשמר</td><td>התנאים החתומים נאכפים</td></tr>
+        <tr><td>מדיניות שפג תוקפה</td><td>שירות <span dir="ltr">S3</span> דוחה</td><td>האישור באמת זמני</td></tr>
+        <tr><td>פנייה ב-<span dir="ltr">HTTP</span> רגיל</td><td>נדחית</td><td>מדיניות הדלי מחייבת <span dir="ltr">HTTPS</span></td></tr>
+        <tr><td>אותו קובץ פעמיים</td><td>השני נמחק, בלי התראה</td><td>זיהוי הכפילות פועל</td></tr>
+        <tr><td>משתמש אנונימי שמנסה לקרוא, לכתוב או להציג רשימה בדלי פרטי</td><td>נדחה</td><td>הדליים הפרטיים סגורים</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-note">
+      <p>קובץ <span dir="ltr">EICAR</span> הוא מחרוזת לא מזיקה שרוב תוכנות האנטי-וירוס מזהות בכוונה כאילו הייתה וירוס. כך בודקים את הסורק בלי להחזיק קוד זדוני אמיתי.</p>
+    </aside>
+    <p class="source-tag">מקור: דוגמה כללית שנכתבה לאתר. ההסבר על <span dir="ltr">EICAR</span> נבדק מול האתר של <span dir="ltr">EICAR</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. תרגול מודרך: משהו השתבש</h2>
+    <div class="hints">
+      <p class="hints-q">שרת הבדיקה כבה לשלוש שעות. בזמן הזה (א) מה קורה לקבצים שכבר הועלו ועוד לא נבדקו? (ב) האם ספק יכול להמשיך להעלות? (ג) השרת נכבה באמצע העברה, אחרי ההעתקה ולפני המחיקה. מה יקרה כשיחזור?</p>
+      <div class="hint">(א) באיזה דלי הם נמצאים, ומי מעבד קבצים משם?</div>
+      <div class="hint">(ב) לכמה זמן תקפה המדיניות האחרונה שנכתבה לדף, ומי מחדש אותה?</div>
+      <div class="hint">(ג) איפה נמצא הקובץ ברגע הזה, ומה הסריקה הבאה תמצא באזור ההמתנה?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> הם ממתינים בדלי הפרטי <span dir="ltr">example-incoming</span>. אף מערכת לא מעבדת קבצים משם, ולכן יש עיכוב אבל אין סיכון שקובץ לא בדוק יעובד.</div>
+          <div class="reveal-step"><strong>(ב)</strong> רק עד שהמדיניות האחרונה פגה, שעה לכל היותר. אחר כך <span dir="ltr">S3</span> דוחה, כי השרת הוא זה שמחדש אותה.</div>
+          <div class="reveal-step"><strong>(ג)</strong> הקובץ נמצא בשני הדליים. הסריקה הבאה מוצאת אותו שוב באזור ההמתנה ומסיימת את הטיפול: אם הטביעה שלו כבר נרשמה הוא נמחק ככפול, ואם לא, הוא נבדק ומועתק שוב לאותו שם. בשני המקרים הקובץ לא אבד. בסדר ההפוך, מחיקה ואז העתקה, הוא היה אובד.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: תרגיל חדש, לפי הדוגמה שבפרק</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>האיום</th><th>מה עוצר אותו</th></tr></thead>
+      <tbody>
+        <tr><td>שינוי של תנאי ההעלאה</td><td class="hide">החתימה נשברת, ו-<span dir="ltr">S3</span> דוחה</td></tr>
+        <tr><td>שימוש באישור ישן</td><td class="hide">זמן התפוגה שבמדיניות החתומה</td></tr>
+        <tr><td>האזנה ברשת</td><td class="hide">הצפנה בתנועה, וכלל שדוחה בקשות בלי <span dir="ltr">HTTPS</span></td></tr>
+        <tr><td>תוכנה בתחפושת של <span dir="ltr">CSV</span></td><td class="hide">בדיקת הבתים הקסומים</td></tr>
+        <tr><td>תא שהוא נוסחה</td><td class="hide">בדיקת הפורמט</td></tr>
+        <tr><td>דלי שנפתח לציבור בטעות</td><td class="hide">חסימת גישה ציבורית (<span dir="ltr">Block Public Access</span>)</td></tr>
+        <tr><td>שליחה חוזרת של אותו קובץ</td><td class="hide">טביעת <span dir="ltr">SHA-256</span></td></tr>
+        <tr><td>קובץ שאבד באמצע העברה</td><td class="hide">הסדר: העתקה, וידוא, ורק אז מחיקה</td></tr>
+        <tr><td>קבצים שנשארים לנצח</td><td class="hide">כלל מחזור חיים</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: סיכום של הדוגמה שבפרק</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">ספק מעתיק את המדיניות החתומה מהדף, ומשנה בעותק את הגודל המרבי מ-<span dir="ltr">1 MB</span> ל-<span dir="ltr">100 MB</span>. מה קורה כשהוא מעלה קובץ של <span dir="ltr">50 MB</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="S3 לא מחכה לשירות הבדיקה. הוא בודק את החתימה ואת התנאים בזמן ההעלאה, והקובץ לא נשמר.">הקובץ נשמר באזור ההמתנה, ובדיקת הגודל תשלח אותו לבידוד</button></li>
+        <li><button data-correct="true" data-feedback="נכון. החתימה מכסה את כל התנאים. שינוי של אחד מהם שובר אותה, ולכן S3 דוחה עוד לפני שמשהו נשמר.">ההעלאה נדחית, כי החתימה כבר לא מתאימה לתנאים</button></li>
+        <li><button data-feedback="התנאים כתובים בגלוי, אבל אי אפשר לשנות אותם בלי המפתח שחתם עליהם.">ההעלאה מצליחה, כי התנאים כתובים בדף וכל אחד יכול לערוך אותם</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מפתח מציע לוותר על בדיקת הבתים הקסומים: "המדיניות החתומה כבר מחייבת <span dir="ltr">text/csv</span>". מה חסר בטיעון?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. מי ששולח את הטופס כותב בו את הסוג. התנאי בודק מה הוצהר, ורק קריאה של הבתים מגלה מה יש בקובץ.">הסוג הוא הצהרה של השולח, ו-<span dir="ltr">S3</span> לא בודק שהתוכן באמת כזה</button></li>
+        <li><button data-feedback="המדיניות כן נאכפת בזמן ההעלאה. הבעיה היא במה שהיא בודקת: הצהרה, לא תוכן.">תנאי הסוג נבדק רק אחרי שהמדיניות פגה</button></li>
+        <li><button data-feedback="הצפנה שומרת על סודיות הקובץ. היא לא אומרת דבר על הסוג שלו.">הקובץ מוצפן, ולכן <span dir="ltr">S3</span> לא יודע מה הסוג שהוצהר</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">תלונה מהספק: ההעלאה מהדף נכשלת בגלל <span dir="ltr">CORS</span>. עמית מציע לפתוח את <span dir="ltr">example-incoming</span> לגישה ציבורית "כדי שזה יעבוד". מה נכון?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="CORS הוא כלל לדפדפן, לא הרשאה. פתיחת הדלי לציבור לא מתקנת אותו, ורק חושפת קבצים שלא נבדקו.">ההצעה טובה, כי <span dir="ltr">CORS</span> והרשאות הם אותו מנגנון</button></li>
+        <li><button data-feedback="CORS קשור לכתובת שממנה הדף נטען, לא לזמן התפוגה של החתימה.">צריך להאריך את תוקף המדיניות החתומה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. חסר כלל CORS שמתיר לכתובת של הדף לשלוח POST. ההרשאות של הדלי נשארות סגורות, כי CORS לא מחליף אותן.">מוסיפים כלל <span dir="ltr">CORS</span> לכתובת של הדף, והדלי נשאר פרטי</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">שירות אחר מעביר קבצים בסדר הפוך: קודם מוחק מאזור ההמתנה, ואז כותב לדלי היעד מהעותק שבזיכרון. מתי זה מתגלה כבעיה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="אם שתי הפעולות מצליחות התוצאה זהה. ההבדל מופיע רק בכשל.">בכל העברה, כי התגית נמחקת יחד עם המקור</button></li>
+        <li><button data-correct="true" data-feedback="נכון. המקור כבר נמחק והעותק בזיכרון אבד, ולכן אין מה לנסות שוב. בסדר של העתקה, וידוא ומחיקה תמיד נשאר עותק אחד לפחות.">כשהשרת נופל אחרי המחיקה ולפני הכתיבה, והקובץ אובד</button></li>
+        <li><button data-feedback="גודל הקובץ מוגבל, והסדר מסוכן גם בקובץ קטן.">רק כשהקובץ גדול מ-<span dir="ltr">1 MB</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בבדיקה של המערכת, קובץ <span dir="ltr">EICAR</span> הגיע לדלי המאושרים. קובץ עם עמודות שגויות הגיע לבידוד כמו שצריך. איפה מחפשים את התקלה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. הניתוב לבידוד עובד, כי הקובץ השני הגיע לשם. מה שלא עבד הוא הזיהוי של הקובץ הראשון, כלומר הסריקה.">בסריקת האנטי-וירוס, כי הניתוב לבידוד הוכח כתקין</button></li>
+        <li><button data-feedback="אם הניתוב היה שבור, גם הקובץ עם העמודות השגויות לא היה מגיע לבידוד.">בניתוב לבידוד, כי קובץ פסול הגיע למקום הלא נכון</button></li>
+        <li><button data-feedback="הקובץ התקבל כחוק. המדיניות החתומה לא בודקת קוד זדוני, וזה התפקיד של הסריקה.">במדיניות החתומה, שהייתה צריכה לדחות אותו</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מנהלת מבקשת התראה על כל העלאה, גם על קבצים תקינים, "כדי להיות בטוחים". מה הסיכון?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההתראה לא כוללת את תוכן הקובץ, והיא לא משנה את ההרשאות.">ההתראות יפתחו את הדליים הפרטיים</button></li>
+        <li><button data-feedback="ההתראה יוצאת אחרי הבדיקה ולא מחליפה אותה.">קבצים תקינים יעברו בטעות לבידוד</button></li>
+        <li><button data-correct="true" data-feedback="נכון. כשרוב ההודעות לא דורשות פעולה, מפסיקים לקרוא אותן. את התיעוד של קבצים תקינים שומרים ביומן, ומתריעים רק על כשל ברור.">הצוות יתרגל להתעלם, ויפספס את ההתראה החשובה</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>
