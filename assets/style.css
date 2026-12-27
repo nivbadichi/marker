@@ -557,8 +557,8 @@ html[data-theme="dark"] .callout-key { background: color-mix(in srgb, var(--hl) 
 .flow-step { padding: .75rem .95rem; background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius-sm); text-align: start; overflow-wrap: anywhere; }
 .flow-step strong, .flow-step > span { display: block; line-height: 1.5; }
 .flow-step > span { font-size: .94rem; color: var(--ink-soft); }
-.flow-split { display: flex; gap: .7rem; }
-.flow-split .flow-step { flex: 1 1 0; min-width: 0; }
+.flow-split { display: flex; flex-wrap: wrap; gap: .7rem; }
+.flow-split .flow-step { flex: 1 1 7rem; min-width: 0; } /* side by side, stacked when a word would break */
 .flow-when { display: block; font-size: .85rem; line-height: 1.5; }
 .flow-step.is-ok { background: var(--ok-bg); border-color: var(--ok-line); }
 .flow-step.is-bad { background: var(--err-bg); border-color: var(--err-line); }
