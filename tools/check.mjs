@@ -83,6 +83,16 @@ function checkOutside(file, html) {
   });
 }
 
+/* "{{term}}" is a writing-time marker for an English word. The engine does not know it, so a reader would
+   see the braces. In text use <span dir="ltr">term</span>; in data-feedback, which is plain text, write
+   the word itself. Code blocks may hold real double braces. */
+function checkMarkers(file, text) {
+  const shown = text.replace(/<(pre|code)\b[\s\S]*?<\/\1>/g, (s) => s.replace(/[^\n]/g, ' '));
+  shown.split('\n').forEach((line, i) => {
+    for (const m of line.matchAll(/\{\{[^{}]*\}\}/g)) err(`${rel(file)}:${i + 1}`, `leftover marker ${m[0]}: write <span dir="ltr">…</span> in text, or the plain word in data-feedback`);
+  });
+}
+
 function checkQuizzes(file, html) {
   const blocks = html.split(/class="(?:quiz|exam-q)"/).slice(1);
   blocks.forEach((b, i) => {
@@ -150,6 +160,7 @@ for (const slug of folders) {
     err('courses.js', `"${slug}" says chapters: ${said}, but its course.js has ${moduleIds.size} chapters (not counting "soon" ones)`);
 
   const glossary = fs.existsSync(path.join(dir, 'glossary.js')) ? loadScript(path.join(dir, 'glossary.js'), 'COURSE_GLOSSARY') : [];
+  for (const n of ['course.js', 'glossary.js']) if (fs.existsSync(path.join(dir, n))) checkMarkers(path.join(dir, n), fs.readFileSync(path.join(dir, n), 'utf8'));
   const slugs = new Set();
   for (const g of glossary || []) {
     if (!g.slug || !g.term || !g.he) err(`${where}/glossary.js`, `a term is missing slug, term or he: ${JSON.stringify(g).slice(0, 80)}`);
@@ -173,6 +184,7 @@ for (const slug of folders) {
     checkLinks(f, html);
     checkQuizzes(f, html);
     checkOutside(f, html);
+    checkMarkers(f, html);
   }
 
   const topicsDir = path.join(dir, 'topics');

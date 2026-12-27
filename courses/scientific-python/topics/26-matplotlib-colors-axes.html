@@ -92,7 +92,7 @@ plt.plot(x, x + 3, ':r')</code></pre>
 plt.xlim(-1, 11)
 plt.ylim(-1.5, 1.5)</code></pre>
     <figure class="pdf-figure">
-      <img src="../figures/26-matplotlib-colors-axes/xlim.png" alt="סינוס מהיר עם ציר x מ-{{-1}} עד 11, והגל נעצר ב-0 וב-10" loading="lazy">
+      <img src="../figures/26-matplotlib-colors-axes/xlim.png" alt="סינוס מהיר עם ציר x מ-‎-1‎ עד 11, והגל נעצר ב-0 וב-10" loading="lazy">
       <figcaption>הגל נעצר ב-0 וב-10. יחידה ריקה בכל צד. מתוך <span dir="ltr">lecture-08-matplotlib.ipynb</span>.</figcaption>
     </figure>
     <p><span dir="ltr">xlim(-1, 11)</span> הופך את ציר x לרץ מ-<span dir="ltr">-1</span> עד 11, אבל התוויות מראות רק 0 עד 10. הציר באמת מתחיל ב-<span dir="ltr">-1</span> ונגמר ב-11, ופשוט אין תווית לשני הקצוות האלה: <span dir="ltr">Matplotlib</span> מסמן כל 2 יחידות (0, 2, ... 10), ו-<span dir="ltr">-1</span> ו-11 לא נופלים על הצעד הזה. בציר y, הערכים <span dir="ltr">-1.5</span> ו-<span dir="ltr">1.5</span> נופלים על צעד של 0.5, ולכן שני הקצוות מקבלים תוויות.</p>
@@ -187,8 +187,8 @@ plt.legend()</code></pre>
     <div class="quiz">
       <p class="quiz-q">מישהו מריץ <span dir="ltr">plt.xlim(0, 20)</span> על גל שמצויר מ-<span dir="ltr">x</span> בין 0 ל-10. מה רואים?</p>
       <ul class="quiz-opts">
-        <li><button data-correct="true" data-feedback="נכון. הגבולות קובעים את החלון שרואים, לא את הנתונים. כמו בדוגמה של {{xlim(-1, 11)}}, אזור בלי נתונים נשאר ריק.">הגל תופס חצי ציר, ובחצי הימני אין כלום</button></li>
-        <li><button data-feedback="{{xlim}} לא מותח נתונים. הגל מסתיים ב-10.">הגל נמתח לכל הרוחב</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הגבולות קובעים את החלון שרואים, לא את הנתונים. כמו בדוגמה של ‎xlim(-1, 11)‎, אזור בלי נתונים נשאר ריק.">הגל תופס חצי ציר, ובחצי הימני אין כלום</button></li>
+        <li><button data-feedback="xlim לא מותח נתונים. הגל מסתיים ב-10.">הגל נמתח לכל הרוחב</button></li>
         <li><button data-feedback="אין שגיאה: אפשר להציג טווח רחב מהנתונים.">שגיאה, כי יש נתונים רק עד 10</button></li>
       </ul>
     </div>
@@ -197,14 +197,14 @@ plt.legend()</code></pre>
       <ul class="quiz-opts">
         <li><button data-correct="true" data-feedback="נכון. כשנותנים את הגדול קודם, הציר מתהפך."><span dir="ltr">plt.ylim(1.2, -1.2)</span></button></li>
         <li><button data-feedback="זה הסדר הרגיל: הציר עולה כלפי מעלה."><span dir="ltr">plt.ylim(-1.2, 1.2)</span></button></li>
-        <li><button data-feedback="{{axis(&quot;equal&quot;)}} משווה את אורך היחידה בשני הצירים, ולא הופך ציר."><span dir="ltr">plt.axis("equal")</span></button></li>
+        <li><button data-feedback="‎axis(&quot;equal&quot;)‎ משווה את אורך היחידה בשני הצירים, ולא הופך ציר."><span dir="ltr">plt.axis("equal")</span></button></li>
       </ul>
     </div>
     <div class="quiz">
       <p class="quiz-q">בקוד כתוב <span dir="ltr">plt.plot(x, x + 2, "-.k")</span>. מה זה מצייר?</p>
       <ul class="quiz-opts">
-        <li><button data-correct="true" data-feedback="נכון. {{k}} הוא שחור, ו-{{-.}} הוא {{dashdot}}.">קו שחור בסגנון קו ונקודה</button></li>
-        <li><button data-feedback="{{-.}} אינו {{-}}, ו-{{k}} הוא שחור ולא אפור.">קו רציף בצבע אפור</button></li>
+        <li><button data-correct="true" data-feedback="נכון. k הוא שחור, ו-‎-.‎ הוא dashdot.">קו שחור בסגנון קו ונקודה</button></li>
+        <li><button data-feedback="‎-.‎ אינו ‎-‎, ו-k הוא שחור ולא אפור.">קו רציף בצבע אפור</button></li>
         <li><button data-feedback="הקיצור תומך בצבע וסגנון בכל סדר, ובשמונה הצבעים הבסיסיים.">שגיאה, כי הקיצור תומך רק בצבע ראשון</button></li>
       </ul>
     </div>

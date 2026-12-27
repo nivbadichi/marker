@@ -200,25 +200,25 @@ interpreter /lib64/ld-linux-x86-64.so.2</code></pre>
     <div class="quiz">
       <p class="quiz-q">בטבלת המיפוי מופיעים הטווחים: <span dir="ltr">.text</span>, <span dir="ltr">.rodata</span>, <span dir="ltr">.data</span>, <span dir="ltr">.bss</span>, ערימה ומחסנית. מי מהם לא יימצא כמקטע בקובץ ה-<span dir="ltr">ELF</span> של <span dir="ltr">bash</span>, ומי כן אבל בלי בתים בדיסק?</p>
       <ul class="quiz-opts">
-        <li><button data-correct="true" data-feedback="נכון. השקף מסמן את הערימה והמחסנית &quot;לא ב-{{ELF}}&quot;, ואת {{.bss}} כ-{{SHT_NOBITS}}: מקטע שקיים בכותרות אבל נוצר מאפסים.">הערימה והמחסנית לא ב-<span dir="ltr">ELF</span> בכלל; <span dir="ltr">.bss</span> ב-<span dir="ltr">ELF</span> אבל בלי בתים בדיסק</button></li>
-        <li><button data-feedback="שניהם מקטעי {{PT_LOAD}} של הקובץ ({{PT_LOAD #2}} ו-{{PT_LOAD #3}})."><span dir="ltr">.rodata</span> ו-<span dir="ltr">.data</span> לא ב-<span dir="ltr">ELF</span></button></li>
-        <li><button data-feedback="גם הערימה אנונימית (&quot;לא ב-{{ELF}}&quot;): היא נבנית בזמן ריצה על ידי {{malloc}} ו-{{brk()}}.">רק המחסנית לא ב-<span dir="ltr">ELF</span>; הערימה מגובה בקובץ</button></li>
+        <li><button data-correct="true" data-feedback="נכון. השקף מסמן את הערימה והמחסנית &quot;לא ב-ELF&quot;, ואת ‎.bss‎ כ-SHT_NOBITS: מקטע שקיים בכותרות אבל נוצר מאפסים.">הערימה והמחסנית לא ב-<span dir="ltr">ELF</span> בכלל; <span dir="ltr">.bss</span> ב-<span dir="ltr">ELF</span> אבל בלי בתים בדיסק</button></li>
+        <li><button data-feedback="שניהם מקטעי PT_LOAD של הקובץ (PT_LOAD #2 ו-PT_LOAD #3)."><span dir="ltr">.rodata</span> ו-<span dir="ltr">.data</span> לא ב-<span dir="ltr">ELF</span></button></li>
+        <li><button data-feedback="גם הערימה אנונימית (&quot;לא ב-ELF&quot;): היא נבנית בזמן ריצה על ידי malloc ו-‎brk()‎.">רק המחסנית לא ב-<span dir="ltr">ELF</span>; הערימה מגובה בקובץ</button></li>
       </ul>
     </div>
     <div class="quiz">
       <p class="quiz-q">תהליך <span dir="ltr">bash</span> יוצר תהליכון נוסף, ללא <span dir="ltr">fork()</span>. מה ההשפעה על <span dir="ltr">mm_users</span> ועל <span dir="ltr">mm_count</span> לפי ההגדרות בשקף?</p>
       <ul class="quiz-opts">
-        <li><button data-correct="true" data-feedback="נכון. השקף: {{mm_users}} גדל בתהליכונים. אצל {{fork()}} נוצר {{mm_struct}} חדש, ולכן {{mm_users}} של המקורי נשאר."><span dir="ltr">mm_users</span> יעלה, כי התהליכון חולק את אותו <span dir="ltr">mm_struct</span></button></li>
-        <li><button data-feedback="מרחב כתובות חדש נוצר ב-{{fork()}}, לא ביצירת תהליכון."><span dir="ltr">mm_users</span> יישאר 1 ו-<span dir="ltr">mm_struct</span> חדש ייווצר לתהליכון</button></li>
-        <li><button data-feedback="תהליכון חולק את ה-{{mm_struct}} של התהליך ({{CLONE_VM = 1}}), ולכן הספירה של המשימות שמשתמשות בו עולה.">לא ישתנה דבר, כי תהליכון לא קשור ל-<span dir="ltr">mm_struct</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. השקף: mm_users גדל בתהליכונים. אצל ‎fork()‎ נוצר mm_struct חדש, ולכן mm_users של המקורי נשאר."><span dir="ltr">mm_users</span> יעלה, כי התהליכון חולק את אותו <span dir="ltr">mm_struct</span></button></li>
+        <li><button data-feedback="מרחב כתובות חדש נוצר ב-‎fork()‎, לא ביצירת תהליכון."><span dir="ltr">mm_users</span> יישאר 1 ו-<span dir="ltr">mm_struct</span> חדש ייווצר לתהליכון</button></li>
+        <li><button data-feedback="תהליכון חולק את ה-mm_struct של התהליך (CLONE_VM = 1), ולכן הספירה של המשימות שמשתמשות בו עולה.">לא ישתנה דבר, כי תהליכון לא קשור ל-<span dir="ltr">mm_struct</span></button></li>
       </ul>
     </div>
     <div class="quiz">
       <p class="quiz-q">מה <span dir="ltr">bash</span> רואה ב-<span dir="ltr">fd[3]</span> של ה-<span dir="ltr">fdtable</span> שלו לפני שפתח קבצים נוספים, ומה יקרה ב-<span dir="ltr">open()</span> הבא?</p>
       <ul class="quiz-opts">
-        <li><button data-correct="true" data-feedback="נכון. {{fd[0..2]}} תפוסים בידי {{/dev/pts/3}}, והפנוי הנמוך ביותר הוא 3."><span dir="ltr">NULL</span>; ה-<span dir="ltr">open()</span> הבא יקבל את <span dir="ltr">fd 3</span></button></li>
-        <li><button data-feedback="רק {{fd[0]}}, {{fd[1]}} ו-{{fd[2]}} מצביעים על {{/dev/pts/3}}."><span dir="ltr">struct file*</span> של <span dir="ltr">/dev/pts/3</span>; ה-<span dir="ltr">open()</span> הבא יקבל <span dir="ltr">fd 4</span></button></li>
-        <li><button data-feedback="ה-{{open()}} מקצה תמיד את המתאר הפנוי הנמוך ביותר, כאן 3. 64 הוא רק הגודל של המערך המהיר."><span dir="ltr">NULL</span>; ה-<span dir="ltr">open()</span> הבא יקבל <span dir="ltr">fd 64</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. ‎fd[0..2]‎ תפוסים בידי ‎/dev/pts/3‎, והפנוי הנמוך ביותר הוא 3."><span dir="ltr">NULL</span>; ה-<span dir="ltr">open()</span> הבא יקבל את <span dir="ltr">fd 3</span></button></li>
+        <li><button data-feedback="רק ‎fd[0]‎, ‎fd[1]‎ ו-‎fd[2]‎ מצביעים על ‎/dev/pts/3‎."><span dir="ltr">struct file*</span> של <span dir="ltr">/dev/pts/3</span>; ה-<span dir="ltr">open()</span> הבא יקבל <span dir="ltr">fd 4</span></button></li>
+        <li><button data-feedback="ה-‎open()‎ מקצה תמיד את המתאר הפנוי הנמוך ביותר, כאן 3. 64 הוא רק הגודל של המערך המהיר."><span dir="ltr">NULL</span>; ה-<span dir="ltr">open()</span> הבא יקבל <span dir="ltr">fd 64</span></button></li>
       </ul>
     </div>
     

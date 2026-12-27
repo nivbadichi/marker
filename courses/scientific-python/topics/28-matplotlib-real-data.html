@@ -178,16 +178,16 @@ plt.legend(scatterpoints=1, frameon=False,
     <div class="quiz">
       <p class="quiz-q">קוד אחד כותב <span dir="ltr">plt.scatter(x, y, cmap="jet")</span> ללא <span dir="ltr">c</span>. מה יקרה?</p>
       <ul class="quiz-opts">
-        <li><button data-correct="true" data-feedback="נכון. זו האזהרה שהמחברת מציגה. מפת צבעים צריכה ערכי {{c}}.">אזהרה: <span dir="ltr">cmap</span> יתעלמו ממנו, כי אין <span dir="ltr">c</span> למפות</button></li>
-        <li><button data-feedback="בלי {{c}} אין ערכים שאפשר למפות לצבעים, ולכן {{cmap}} מתעלמים ממנו.">הנקודות ייצבעו בצבעי <span dir="ltr">jet</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. זו האזהרה שהמחברת מציגה. מפת צבעים צריכה ערכי c.">אזהרה: <span dir="ltr">cmap</span> יתעלמו ממנו, כי אין <span dir="ltr">c</span> למפות</button></li>
+        <li><button data-feedback="בלי c אין ערכים שאפשר למפות לצבעים, ולכן cmap מתעלמים ממנו.">הנקודות ייצבעו בצבעי <span dir="ltr">jet</span></button></li>
         <li><button data-feedback="זו אזהרה, והגרף כן מצויר.">שגיאה, ולא יצויר דבר</button></li>
       </ul>
     </div>
     <div class="quiz">
       <p class="quiz-q">נתונים: ערים עם אוכלוסייה שנעה בין אלפים בודדים לכמה מיליונים. למה צובעים לפי <span dir="ltr">np.log10(population)</span> ולא לפי האוכלוסייה עצמה?</p>
       <ul class="quiz-opts">
-        <li><button data-correct="true" data-feedback="נכון. {{log10}} דוחס טווח רחב מאוד לטווח קטן, ובלעדיו כמעט כל הערים היו מקבלות צבע כהה כמעט זהה.">כך ערים קטנות וגדולות מקבלות צבעים שונים וניתנים להבחנה</button></li>
-        <li><button data-feedback="{{scatter}} מקבל כל מספר. הבעיה היא קריאות הצבעים.">כי <span dir="ltr">scatter</span> לא מקבל מספרים גדולים בכלל</button></li>
+        <li><button data-correct="true" data-feedback="נכון. log10 דוחס טווח רחב מאוד לטווח קטן, ובלעדיו כמעט כל הערים היו מקבלות צבע כהה כמעט זהה.">כך ערים קטנות וגדולות מקבלות צבעים שונים וניתנים להבחנה</button></li>
+        <li><button data-feedback="scatter מקבל כל מספר. הבעיה היא קריאות הצבעים.">כי <span dir="ltr">scatter</span> לא מקבל מספרים גדולים בכלל</button></li>
         <li><button data-feedback="הלוגריתם אינו מעגל. 3 ו-6 מתקבלים רק כי 1,000 ו-1,000,000 הם חזקות של 10.">כי הלוגריתם הופך את המספרים לשלמים</button></li>
       </ul>
     </div>
@@ -196,7 +196,7 @@ plt.legend(scatterpoints=1, frameon=False,
       <ul class="quiz-opts">
         <li><button data-correct="true" data-feedback="נכון. עצם ריק עם גודל ותווית נקלט במקרא.">לצייר <span dir="ltr">scatter([], [], s=..., label=...)</span> ואז <span dir="ltr">legend()</span></button></li>
         <li><button data-feedback="המקרא נבנה מעצמים שמצויירים, ולכן צריך עצם.">לכתוב את הגודל ישר בתוך <span dir="ltr">legend()</span> בלי עצם</button></li>
-        <li><button data-feedback="{{colorbar}} מסביר צבעים, לא גדלים.">להשתמש ב-<span dir="ltr">plt.colorbar()</span> במקום</button></li>
+        <li><button data-feedback="colorbar מסביר צבעים, לא גדלים.">להשתמש ב-<span dir="ltr">plt.colorbar()</span> במקום</button></li>
       </ul>
     </div>
     

@@ -207,25 +207,25 @@
     <div class="quiz">
       <p class="quiz-q">מיד אחרי <span dir="ltr">fork()</span> ולפני כל כתיבה: מה נכון לגבי הטבלאות של האב ושל הבן?</p>
       <ul class="quiz-opts">
-        <li><button data-correct="true" data-feedback="נכון. כל תהליך מקבל {{mm_struct}} ו-{{pgd}} משלו, וה-{{PTE}} של שניהם מצביעים על אותן מסגרות {{A}}–{{E}}, עם ספירת הפניות 2."><span dir="ltr">mm_struct</span> ו-<span dir="ltr">CR3</span> נפרדים לכל תהליך, אבל המסגרות הפיזיות משותפות</button></li>
-        <li><button data-feedback="שיתוף {{mm_struct}} ({{CLONE_VM = 1}}) הוא מה שמבדיל תהליכון. ב-{{fork()}} {{CLONE_VM = 0}}, ולכן נוצר {{mm_struct}} חדש."><span dir="ltr">mm_struct</span> אחד משותף, כמו בתהליכון</button></li>
-        <li><button data-feedback="לפי השקף {{kernel_clone()}} לא מעתיק נתונים. הבידוד מושג דרך טבלאות דפים נפרדות ו-{{PTE}} לקריאה בלבד.">כל מסגרת הועתקה מיד, כדי שהבן יהיה מבודד</button></li>
+        <li><button data-correct="true" data-feedback="נכון. כל תהליך מקבל mm_struct ו-pgd משלו, וה-PTE של שניהם מצביעים על אותן מסגרות A–E, עם ספירת הפניות 2."><span dir="ltr">mm_struct</span> ו-<span dir="ltr">CR3</span> נפרדים לכל תהליך, אבל המסגרות הפיזיות משותפות</button></li>
+        <li><button data-feedback="שיתוף mm_struct (CLONE_VM = 1) הוא מה שמבדיל תהליכון. ב-‎fork()‎ CLONE_VM = 0, ולכן נוצר mm_struct חדש."><span dir="ltr">mm_struct</span> אחד משותף, כמו בתהליכון</button></li>
+        <li><button data-feedback="לפי השקף ‎kernel_clone()‎ לא מעתיק נתונים. הבידוד מושג דרך טבלאות דפים נפרדות ו-PTE לקריאה בלבד.">כל מסגרת הועתקה מיד, כדי שהבן יהיה מבודד</button></li>
       </ul>
     </div>
     <div class="quiz">
       <p class="quiz-q">הבן (<span dir="ltr">bash_child</span>) קורא ל-<span dir="ltr">execve()</span> מיד אחרי <span dir="ltr">fork()</span>, אחרי שכתב רק למסגרת מחסנית אחת. כמה מסגרות <span dir="ltr">bash</span> הועתקו בפועל?</p>
       <ul class="quiz-opts">
-        <li><button data-correct="true" data-feedback="נכון. {{A}}–{{D}} לא הועתקו בכלל, וה-{{mm_struct}} הישן של הבן מושלך על ידי {{execve()}}.">אחת או שתיים, מסגרות מחסנית בלבד</button></li>
-        <li><button data-feedback="{{COW}} בדיוק נועד להימנע מהעתקה כשאין כתיבה.">כולן, וה-<span dir="ltr">COW</span> רק מהיר יותר</button></li>
-        <li><button data-feedback="הכתיבה הראשונה גרמה ל-{{#PF}} והעתקה של מסגרת אחת, {{E}} ל-{{E&#x27;}}.">אף מסגרת, כי הכתיבה הראשונה כבר שינתה את ה-<span dir="ltr">PTE</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. A–D לא הועתקו בכלל, וה-mm_struct הישן של הבן מושלך על ידי ‎execve()‎.">אחת או שתיים, מסגרות מחסנית בלבד</button></li>
+        <li><button data-feedback="COW בדיוק נועד להימנע מהעתקה כשאין כתיבה.">כולן, וה-<span dir="ltr">COW</span> רק מהיר יותר</button></li>
+        <li><button data-feedback="הכתיבה הראשונה גרמה ל-‎#PF‎ והעתקה של מסגרת אחת, E ל-‎E&#x27;‎.">אף מסגרת, כי הכתיבה הראשונה כבר שינתה את ה-<span dir="ltr">PTE</span></button></li>
       </ul>
     </div>
     <div class="quiz">
       <p class="quiz-q">מה הערך ש-<span dir="ltr">fork()</span> מחזיר בתהליך הבן, ומי קובע אותו?</p>
       <ul class="quiz-opts">
-        <li><button data-correct="true" data-feedback="נכון. הבן יודע לפי {{0}} שעליו לקרוא ל-{{execve()}}, והאב מקבל את ה-{{PID}} של הבן, 4121."><span dir="ltr">0</span>, ו-<span dir="ltr">pt_regs->ax</span> של הבן נקבע ב-<span dir="ltr">copy_thread()</span></button></li>
-        <li><button data-feedback="4121 הוא ה-{{PID}} של הבן, והאב הוא שמקבל אותו.">4121, כמו האב</button></li>
-        <li><button data-feedback="{{-1}} מציין כישלון, ובסיפור היצירה מצליחה."><span dir="ltr">-1</span>, כי <span dir="ltr">bash</span> לא יכול ליצור תהליך</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הבן יודע לפי 0 שעליו לקרוא ל-‎execve()‎, והאב מקבל את ה-PID של הבן, 4121."><span dir="ltr">0</span>, ו-<span dir="ltr">pt_regs->ax</span> של הבן נקבע ב-<span dir="ltr">copy_thread()</span></button></li>
+        <li><button data-feedback="4121 הוא ה-PID של הבן, והאב הוא שמקבל אותו.">4121, כמו האב</button></li>
+        <li><button data-feedback="‎-1‎ מציין כישלון, ובסיפור היצירה מצליחה."><span dir="ltr">-1</span>, כי <span dir="ltr">bash</span> לא יכול ליצור תהליך</button></li>
       </ul>
     </div>
     

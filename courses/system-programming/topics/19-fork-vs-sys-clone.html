@@ -162,25 +162,25 @@ SYSCALL_DEFINE5(clone, ...) { return kernel_clone(&amp;args); } // מקצה stru
     <div class="quiz">
       <p class="quiz-q">מתכנת מריץ <span dir="ltr">strace -f</span> על תוכנית שקוראת ל-<span dir="ltr">fork()</span> ב-<span dir="ltr">glibc</span> מודרני על <span dir="ltr">x86-64</span>, ומחפש בפלט את השורה <span dir="ltr">fork(</span>. למה הוא לא ימצא אותה?</p>
       <ul class="quiz-opts">
-        <li><button data-correct="true" data-feedback="נכון. השקף קובע: העטיפה {{__libc_fork()}} מבצעת {{SYS_clone}} (56) עם דגלים, ולא את קריאת המערכת הישנה.">כי <span dir="ltr">glibc</span> מפעיל את <span dir="ltr">SYS_clone</span>, ו-<span dir="ltr">SYS_fork</span> (57) לא מופעלת בשביל <span dir="ltr">fork()</span></button></li>
-        <li><button data-feedback="עם הדגל {{-f}} {{strace}} עוקב גם אחרי תהליכים בנים. הבעיה אחרת: הקריאה שמופיעה היא {{clone}}.">כי <span dir="ltr">strace</span> לא מציג קריאות מערכת של תהליכים בנים</button></li>
-        <li><button data-feedback="יצירת משימה חדשה היא שירות של ה-{{kernel}}. {{fork()}} פונה אליו דרך קריאת מערכת, אבל לא זו שנושאת את שמו.">כי <span dir="ltr">fork()</span> רץ כולו במרחב המשתמש ולא פונה ל-<span dir="ltr">kernel</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. השקף קובע: העטיפה ‎__libc_fork()‎ מבצעת SYS_clone (56) עם דגלים, ולא את קריאת המערכת הישנה.">כי <span dir="ltr">glibc</span> מפעיל את <span dir="ltr">SYS_clone</span>, ו-<span dir="ltr">SYS_fork</span> (57) לא מופעלת בשביל <span dir="ltr">fork()</span></button></li>
+        <li><button data-feedback="עם הדגל ‎-f‎ strace עוקב גם אחרי תהליכים בנים. הבעיה אחרת: הקריאה שמופיעה היא clone.">כי <span dir="ltr">strace</span> לא מציג קריאות מערכת של תהליכים בנים</button></li>
+        <li><button data-feedback="יצירת משימה חדשה היא שירות של ה-kernel. ‎fork()‎ פונה אליו דרך קריאת מערכת, אבל לא זו שנושאת את שמו.">כי <span dir="ltr">fork()</span> רץ כולו במרחב המשתמש ולא פונה ל-<span dir="ltr">kernel</span></button></li>
       </ul>
     </div>
     <div class="quiz">
       <p class="quiz-q">תהליכון חדש (<span dir="ltr">pthread</span>) ותהליך בן (<span dir="ltr">fork()</span>) נוצרים מאותה משימה. מה נכון לגבי טבלת ה-<span dir="ltr">FD</span> והמרחב הווירטואלי?</p>
       <ul class="quiz-opts">
-        <li><button data-correct="true" data-feedback="נכון, וזה נקבע ב-{{CLONE_VM}} וב-{{CLONE_FILES}}: ערך 1 בתהליכון, ערך 0 בתהליך בן.">בתהליכון שניהם משותפים, ובתהליך בן הם פרטיים (טבלת <span dir="ltr">FD</span> מועתקת, מרחב הכתובות בשיטת <span dir="ltr">COW</span>)</button></li>
-        <li><button data-feedback="משותף רק בתהליכון. {{fork()}} נותן לבן טבלת {{FD}} מועתקת ומרחב כתובות מועתק ב-{{COW}}.">בשניהם הטבלה והמרחב משותפים</button></li>
-        <li><button data-feedback="הכיוון הפוך: תהליכון הוא מי שחולק, ולכן {{CLONE_VM = 1}} ו-{{CLONE_FILES = 1}}.">בתהליכון הם פרטיים, ובתהליך בן משותפים</button></li>
+        <li><button data-correct="true" data-feedback="נכון, וזה נקבע ב-CLONE_VM וב-CLONE_FILES: ערך 1 בתהליכון, ערך 0 בתהליך בן.">בתהליכון שניהם משותפים, ובתהליך בן הם פרטיים (טבלת <span dir="ltr">FD</span> מועתקת, מרחב הכתובות בשיטת <span dir="ltr">COW</span>)</button></li>
+        <li><button data-feedback="משותף רק בתהליכון. ‎fork()‎ נותן לבן טבלת FD מועתקת ומרחב כתובות מועתק ב-COW.">בשניהם הטבלה והמרחב משותפים</button></li>
+        <li><button data-feedback="הכיוון הפוך: תהליכון הוא מי שחולק, ולכן CLONE_VM = 1 ו-CLONE_FILES = 1.">בתהליכון הם פרטיים, ובתהליך בן משותפים</button></li>
       </ul>
     </div>
     <div class="quiz">
       <p class="quiz-q">לתהליך (<span dir="ltr">bash</span>) יש <span dir="ltr">pid = 4120</span> ו-<span dir="ltr">tgid = 4120</span>. הוא יוצר בן עם <span dir="ltr">fork()</span> ואחר כך תהליכון עם <span dir="ltr">pthread_create</span>. איזה זוג <span dir="ltr">pid</span>/<span dir="ltr">tgid</span> מתאים לתהליכון, אם הוא נוצר בתוך הבן (<span dir="ltr">pid = 4121</span>)?</p>
       <ul class="quiz-opts">
-        <li><button data-correct="true" data-feedback="נכון. {{CLONE_THREAD = 1}} משאיר את ה-{{tgid}} של היוצר (4121), ורק ה-{{pid}} חדש. {{getpid()}} בתהליכון יחזיר 4121."><span dir="ltr">tgid = 4121</span> וגם <span dir="ltr">pid</span> חדש, כי הוא באותה קבוצה כמו הבן</button></li>
-        <li><button data-feedback="התהליכון נוצר בתוך הבן, לא בתוך {{bash}}. ה-{{tgid}} שלו הוא זה של היוצר, 4121."><span dir="ltr">tgid = 4120</span>, כי הוא נולד מ-<span dir="ltr">bash</span></button></li>
-        <li><button data-feedback="{{tgid}} חדש רק כש-{{CLONE_THREAD = 0}}, כלומר בתהליך חדש. תהליכון נשאר באותה קבוצה.">גם <span dir="ltr">pid</span> וגם <span dir="ltr">tgid</span> חדשים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. CLONE_THREAD = 1 משאיר את ה-tgid של היוצר (4121), ורק ה-pid חדש. ‎getpid()‎ בתהליכון יחזיר 4121."><span dir="ltr">tgid = 4121</span> וגם <span dir="ltr">pid</span> חדש, כי הוא באותה קבוצה כמו הבן</button></li>
+        <li><button data-feedback="התהליכון נוצר בתוך הבן, לא בתוך bash. ה-tgid שלו הוא זה של היוצר, 4121."><span dir="ltr">tgid = 4120</span>, כי הוא נולד מ-<span dir="ltr">bash</span></button></li>
+        <li><button data-feedback="tgid חדש רק כש-CLONE_THREAD = 0, כלומר בתהליך חדש. תהליכון נשאר באותה קבוצה.">גם <span dir="ltr">pid</span> וגם <span dir="ltr">tgid</span> חדשים</button></li>
       </ul>
     </div>
     

@@ -176,25 +176,25 @@ char *argv[] = {
     <div class="quiz">
       <p class="quiz-q">מתכנת מניח ש-<span dir="ltr">read()</span> על <span dir="ltr">STDIN_FILENO</span> יחזיר שורה שנגמרת בשני בתים, <span dir="ltr">0x0D 0x0A</span>, כמו בקבצי טקסט של <span dir="ltr">Windows</span>, והוא מסיר שני תווים מסוף השורה. מה יקרה בפועל כשהמשתמש מקליד בחלון מסוף רגיל של <span dir="ltr">Linux</span>?</p>
       <ul class="quiz-opts">
-        <li><button data-correct="true" data-feedback="נכון. {{n_tty}} המיר את {{CR}} ל-{{LF}} יחיד, ולכן הבית האחרון הוא {{0x0A}} ואין {{0x0D}} לפניו. הסרת שני תווים מוחקת גם תו אמיתי.">יוסר התו האחרון של הפקודה עצמה, כי בסוף השורה יש בית אחד בלבד</button></li>
-        <li><button data-feedback="הכיוון הפוך: במסלול הקלט {{n_tty}} ממיר {{CR}} ל-{{LF}} דרך {{icrnl}}, והוא לא מוסיף {{CR}}.">לא יקרה כלום, כי <span dir="ltr">n_tty</span> מוסיף <span dir="ltr">0x0D</span> לפני כל <span dir="ltr">LF</span></button></li>
-        <li><button data-feedback="{{bash}} לא יודע מה הניחה התוכנית האחרת. הבעיה היא בקוד שמסיר שני תווים: הוא יקלקל את הקלט שהוא מקבל."><span dir="ltr">bash</span> יסרב להריץ את הפקודה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. n_tty המיר את CR ל-LF יחיד, ולכן הבית האחרון הוא 0x0A ואין 0x0D לפניו. הסרת שני תווים מוחקת גם תו אמיתי.">יוסר התו האחרון של הפקודה עצמה, כי בסוף השורה יש בית אחד בלבד</button></li>
+        <li><button data-feedback="הכיוון הפוך: במסלול הקלט n_tty ממיר CR ל-LF דרך icrnl, והוא לא מוסיף CR.">לא יקרה כלום, כי <span dir="ltr">n_tty</span> מוסיף <span dir="ltr">0x0D</span> לפני כל <span dir="ltr">LF</span></button></li>
+        <li><button data-feedback="bash לא יודע מה הניחה התוכנית האחרת. הבעיה היא בקוד שמסיר שני תווים: הוא יקלקל את הקלט שהוא מקבל."><span dir="ltr">bash</span> יסרב להריץ את הפקודה</button></li>
       </ul>
     </div>
     <div class="quiz">
       <p class="quiz-q">המשתמש מקליד <span dir="ltr">echo hi</span>, והמשתמש השני מקליד <span dir="ltr">./echo hi</span> (ויש בתיקייה קובץ הרצה בשם <span dir="ltr">echo</span>). איזה משפט נכון לפי כללי <span dir="ltr">bash</span>?</p>
       <ul class="quiz-opts">
-        <li><button data-feedback="הפקודה השנייה מכילה {{/}}. לפי השקף {{bash}} מדלג על builtins וגם על {{$PATH}}.">בשתי הפקודות <span dir="ltr">bash</span> מריץ את <span dir="ltr">echo</span> שב-builtins</button></li>
-        <li><button data-correct="true" data-feedback="נכון. {{echo}} בלי {{/}} נבדק קודם בטבלת ה-builtins. {{./echo}} מכיל {{/}}, ולכן {{bash}} פותר את הנתיב ישירות, ביחס לתיקייה הנוכחית.">הפקודה הראשונה תריץ builtin, והשנייה את הקובץ שבתיקייה הנוכחית</button></li>
-        <li><button data-feedback="הפקודה השנייה כוללת {{/}}, ולכן אין חיפוש ב-{{$PATH}}. והראשונה נבדקת קודם מול builtins.">בשתי הפקודות <span dir="ltr">bash</span> מחפש ב-<span dir="ltr">$PATH</span></button></li>
+        <li><button data-feedback="הפקודה השנייה מכילה ‎/‎. לפי השקף bash מדלג על builtins וגם על ‎$PATH‎.">בשתי הפקודות <span dir="ltr">bash</span> מריץ את <span dir="ltr">echo</span> שב-builtins</button></li>
+        <li><button data-correct="true" data-feedback="נכון. echo בלי ‎/‎ נבדק קודם בטבלת ה-builtins. ‎./echo‎ מכיל ‎/‎, ולכן bash פותר את הנתיב ישירות, ביחס לתיקייה הנוכחית.">הפקודה הראשונה תריץ builtin, והשנייה את הקובץ שבתיקייה הנוכחית</button></li>
+        <li><button data-feedback="הפקודה השנייה כוללת ‎/‎, ולכן אין חיפוש ב-‎$PATH‎. והראשונה נבדקת קודם מול builtins.">בשתי הפקודות <span dir="ltr">bash</span> מחפש ב-<span dir="ltr">$PATH</span></button></li>
       </ul>
     </div>
     <div class="quiz">
       <p class="quiz-q">מה הערך של <span dir="ltr">argc</span> עבור הפקודה <span dir="ltr">./sparse_copy a b</span>, ומה נמצא בתא האחרון של <span dir="ltr">argv</span>?</p>
       <ul class="quiz-opts">
-        <li><button data-correct="true" data-feedback="נכון. שלושה טוקנים (הפקודה ושני ארגומנטים), ואחריהם תא זקיף {{NULL}} במקום {{argv[3]}}."><span dir="ltr">argc = 3</span>, והתא <span dir="ltr">argv[3]</span> הוא <span dir="ltr">NULL</span></button></li>
-        <li><button data-feedback="{{argc}} לא סופר את ה-{{NULL}}. יש שלושה טוקנים."><span dir="ltr">argc = 4</span>, והתא <span dir="ltr">argv[3]</span> הוא <span dir="ltr">NULL</span></button></li>
-        <li><button data-feedback="{{argv[0]}} הוא שם הפקודה, והוא נספר ב-{{argc}}. בסיפור של השקף שני הטוקנים נותנים {{argc = 2}}."><span dir="ltr">argc = 2</span>, כי <span dir="ltr">argv[0]</span> לא נספר</button></li>
+        <li><button data-correct="true" data-feedback="נכון. שלושה טוקנים (הפקודה ושני ארגומנטים), ואחריהם תא זקיף NULL במקום ‎argv[3]‎."><span dir="ltr">argc = 3</span>, והתא <span dir="ltr">argv[3]</span> הוא <span dir="ltr">NULL</span></button></li>
+        <li><button data-feedback="argc לא סופר את ה-NULL. יש שלושה טוקנים."><span dir="ltr">argc = 4</span>, והתא <span dir="ltr">argv[3]</span> הוא <span dir="ltr">NULL</span></button></li>
+        <li><button data-feedback="‎argv[0]‎ הוא שם הפקודה, והוא נספר ב-argc. בסיפור של השקף שני הטוקנים נותנים argc = 2."><span dir="ltr">argc = 2</span>, כי <span dir="ltr">argv[0]</span> לא נספר</button></li>
       </ul>
     </div>
     

@@ -144,25 +144,25 @@ with plt.style.context('dark_background'):
     <div class="quiz">
       <p class="quiz-q">משתמש כתב <span dir="ltr">plt.rc("axes", facecolor="#E6E6E6")</span> לפני שורה של גרפים. מה קורה לגרף הבא?</p>
       <ul class="quiz-opts">
-        <li><button data-correct="true" data-feedback="נכון. {{plt.rc}} משפיע על כל גרף שבא אחריו.">גם הוא מקבל רקע אפור, כי <span dir="ltr">rc</span> קובע ברירת מחדל</button></li>
-        <li><button data-feedback="{{rc}} משנה את ברירות המחדל לכל מה שבא אחריו.">רק הגרף הראשון מושפע</button></li>
-        <li><button data-feedback="{{rc}} קובע את ברירות המחדל מיד, ולא נקשר ל-{{show}}.">שום דבר, עד <span dir="ltr">plt.show()</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. plt.rc משפיע על כל גרף שבא אחריו.">גם הוא מקבל רקע אפור, כי <span dir="ltr">rc</span> קובע ברירת מחדל</button></li>
+        <li><button data-feedback="rc משנה את ברירות המחדל לכל מה שבא אחריו.">רק הגרף הראשון מושפע</button></li>
+        <li><button data-feedback="rc קובע את ברירות המחדל מיד, ולא נקשר ל-show.">שום דבר, עד <span dir="ltr">plt.show()</span></button></li>
       </ul>
     </div>
     <div class="quiz">
       <p class="quiz-q">איך חוזרים להגדרות שהיו לפני ההתנסות?</p>
       <ul class="quiz-opts">
         <li><button data-correct="true" data-feedback="נכון. כך בנוי הקוד בשקף: העתקה, התנסות ושחזור.">לשמור <span dir="ltr">plt.rcParams.copy()</span> לפני כן, ואחר כך <span dir="ltr">plt.rcParams.update(my_params)</span></button></li>
-        <li><button data-feedback="הגדרות {{rc}} מחזיקות בין גרפים, ולכן צריך לשחזר אותן.">לסגור ולפתוח את הגרף</button></li>
-        <li><button data-feedback="{{show}} רק מציגה.">להריץ <span dir="ltr">plt.show()</span></button></li>
+        <li><button data-feedback="הגדרות rc מחזיקות בין גרפים, ולכן צריך לשחזר אותן.">לסגור ולפתוח את הגרף</button></li>
+        <li><button data-feedback="show רק מציגה.">להריץ <span dir="ltr">plt.show()</span></button></li>
       </ul>
     </div>
     <div class="quiz">
       <p class="quiz-q">מה <span dir="ltr">with plt.style.context("dark_background"):</span> עושה לגרפים שמחוץ לבלוק?</p>
       <ul class="quiz-opts">
-        <li><button data-correct="true" data-feedback="נכון. זה היתרון של {{with}}: אחרי הבלוק ההגדרות הקודמות חוזרות.">שום דבר: הסגנון חל רק בתוך הבלוק</button></li>
-        <li><button data-feedback="זה מה ש-{{plt.style.use}} עושה, ולא {{style.context}}.">כל הגרפים שאחרי כן נשארים כהים</button></li>
-        <li><button data-feedback="{{dark_background}} מופיע ברשימת הסגנונות בשקף.">שגיאה, כי <span dir="ltr">dark_background</span> אינו סגנון</button></li>
+        <li><button data-correct="true" data-feedback="נכון. זה היתרון של with: אחרי הבלוק ההגדרות הקודמות חוזרות.">שום דבר: הסגנון חל רק בתוך הבלוק</button></li>
+        <li><button data-feedback="זה מה ש-plt.style.use עושה, ולא style.context.">כל הגרפים שאחרי כן נשארים כהים</button></li>
+        <li><button data-feedback="dark_background מופיע ברשימת הסגנונות בשקף.">שגיאה, כי <span dir="ltr">dark_background</span> אינו סגנון</button></li>
       </ul>
     </div>
     

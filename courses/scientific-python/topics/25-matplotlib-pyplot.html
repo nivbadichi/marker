@@ -155,24 +155,24 @@ ax[1].plot(y, np.cos(y))</code></pre>
       <p class="quiz-q">מישהו כותב <span dir="ltr">fig, ax = plt.subplots(2)</span> ואחר כך <span dir="ltr">ax[2].plot(x, y)</span>. מה יקרה?</p>
       <ul class="quiz-opts">
         <li><button data-correct="true" data-feedback="נכון. שני פאנלים נותנים אינדקסים 0 ו-1, והאינדקס מתחיל ב-0 כמו בכל רצף בפייתון.">שגיאה, כי יש רק <span dir="ltr">ax[0]</span> ו-<span dir="ltr">ax[1]</span></button></li>
-        <li><button data-feedback="{{subplots(2)}} יוצר שני פאנלים בלבד. הספירה מ-1 שייכת ל-{{plt.subplot}}, לא ל-{{ax}}.">יצויר הפאנל השלישי</button></li>
-        <li><button data-feedback="האינדקס של {{ax}} מתחיל ב-0, ולכן הפאנל השני הוא {{ax[1]}}.">יצויר הפאנל השני, כי האינדקסים מתחילים ב-1</button></li>
+        <li><button data-feedback="‎subplots(2)‎ יוצר שני פאנלים בלבד. הספירה מ-1 שייכת ל-plt.subplot, לא ל-ax.">יצויר הפאנל השלישי</button></li>
+        <li><button data-feedback="האינדקס של ax מתחיל ב-0, ולכן הפאנל השני הוא ‎ax[1]‎.">יצויר הפאנל השני, כי האינדקסים מתחילים ב-1</button></li>
       </ul>
     </div>
     <div class="quiz">
       <p class="quiz-q">קו שמצויר מ-10 נקודות נראה משונן, וקו שמצויר מ-100 נקודות נראה חלק. מה הכלל?</p>
       <ul class="quiz-opts">
-        <li><button data-correct="true" data-feedback="נכון. ה-{{cos}} של {{y}} בן 10 הנקודות משונן, וה-{{sin}} של {{x}} בן 100 הנקודות חלק."><span dir="ltr">Matplotlib</span> מחברת את הנקודות שניתנו, ולכן מעט נקודות נותנות קו משונן</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ה-cos של y בן 10 הנקודות משונן, וה-sin של x בן 100 הנקודות חלק."><span dir="ltr">Matplotlib</span> מחברת את הנקודות שניתנו, ולכן מעט נקודות נותנות קו משונן</button></li>
         <li><button data-feedback="הצבע והסגנון לא משפיעים על מספר הנקודות שהקו נבנה מהן.">הסגנון <span dir="ltr">"-"</span> מחליק קווים רק כשהצבע כחול</button></li>
-        <li><button data-feedback="{{plt.show()}} רק מציגה את הציור."><span dir="ltr">plt.show()</span> מחליקה קווים אוטומטית</button></li>
+        <li><button data-feedback="‎plt.show()‎ רק מציגה את הציור."><span dir="ltr">plt.show()</span> מחליקה קווים אוטומטית</button></li>
       </ul>
     </div>
     <div class="quiz">
       <p class="quiz-q">אחרי <span dir="ltr">plt.subplot(2, 1, 2)</span> קוראים ל-<span dir="ltr">plt.plot(x, y)</span>. איפה מצויר הקו?</p>
       <ul class="quiz-opts">
-        <li><button data-correct="true" data-feedback="נכון. {{plt.plot()}} מצייר על הפאנל הנוכחי, ו-{{(2, 1, 2)}} הוא פאנל 2 בגריד של שתי שורות.">בפאנל התחתון, כי הוא הפאנל הנוכחי</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ‎plt.plot()‎ מצייר על הפאנל הנוכחי, ו-‎(2, 1, 2)‎ הוא פאנל 2 בגריד של שתי שורות.">בפאנל התחתון, כי הוא הפאנל הנוכחי</button></li>
         <li><button data-feedback="פאנל 1 הוא העליון. כאן נבחר פאנל 2.">בפאנל העליון</button></li>
-        <li><button data-feedback="{{plt.plot()}} מצייר רק על הפאנל הנוכחי.">בשני הפאנלים</button></li>
+        <li><button data-feedback="‎plt.plot()‎ מצייר רק על הפאנל הנוכחי.">בשני הפאנלים</button></li>
       </ul>
     </div>
     
