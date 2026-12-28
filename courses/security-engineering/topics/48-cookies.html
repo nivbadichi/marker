@@ -157,6 +157,22 @@ Set-Cookie: HSID=AYQEVn….DKrdst; Domain=.foo.com; Path=/;
       <div class="viz" data-viz="48-cookie-scope"></div>
       <figcaption>שנו את הפרוטוקול, השרת והנתיב של הבקשה, וראו אילו משתי העוגיות מהשקף הדפדפן מצרף אליה. שימו לב ש-<span dir="ltr">HttpOnly</span> לא משנה אף פעם אם עוגייה נשלחת · <span dir="ltr">n4-network-4.pdf</span>, עמ׳ 38</figcaption>
     </figure>
+    <h3>לאיזה דומיין מותר לשרת לקבוע עוגייה?</h3>
+    <p>שרת לא יכול לכתוב ב-<span dir="ltr">Domain</span> כל שם שירצה. לפי השקף ״<span dir="ltr">Cookies subdomains</span>״, מותר לדומיין של השרת עצמו, או מתת-דומיין אל הדומיין שמעליו:</p>
+    <table>
+      <thead><tr><th>השרת</th><th>רוצה לקבוע עוגייה ל-</th><th>מותר?</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">a.com</td><td dir="ltr">gmail.com</td><td>לא. זה אתר אחר.</td></tr>
+        <tr><td dir="ltr">a.x.com</td><td dir="ltr">x.com</td><td>כן. <span dir="ltr">a.x.com</span> הוא תת-דומיין של <span dir="ltr">x.com</span>.</td></tr>
+        <tr><td dir="ltr">a.com</td><td dir="ltr">.com</td><td>לא. אחרת העוגייה הייתה מגיעה לכל האתרים שמסתיימים ב-<span dir="ltr">.com</span>.</td></tr>
+        <tr><td dir="ltr">a.co.il</td><td dir="ltr">.co.il</td><td>לא, מאותה סיבה.</td></tr>
+      </tbody>
+    </table>
+    <p>
+      איך הדפדפן יודע ש-<span dir="ltr">x.com</span> הוא אתר, ו-<span dir="ltr">.co.il</span> הוא רק סיומת? לפי מספר הנקודות אי אפשר לדעת. בשביל זה יש רשימה, <span dir="ltr">Public Suffix List</span>, של סיומות שאתרים שונים חולקים.
+      השקף מזכיר לידה את <span dir="ltr">blog.com</span> מול <span dir="ltr">google.com</span>: תחת שירות בלוגים כל תת-דומיין יכול להיות של אדם אחר, ותחת <span dir="ltr">google.com</span> הכול שייך לאותו ארגון. לכן סיומת של שירות בלוגים מתאימה לרשימה, ו-<span dir="ltr">google.com</span> לא.
+    </p>
+    <h3>עד מתי העוגייה תקפה?</h3>
     <p>השקף ״<span dir="ltr">Expires and Max age</span>״ מראה שתי דרכים לקבוע תוקף:</p>
 <pre><code>Set-Cookie: lu=Rg3vHJZnehYLjVg7qi3bZjzg; Expires=Tue, 15-Jan-2013 21:47:38 GMT;
             Path=/; Domain=.foo.com;
@@ -168,7 +184,7 @@ Set-Cookie: reg_fb_gate=AzATY; max-age=300; Path=/; Domain=.foo.com; HttpOnly</c
     <aside class="callout callout-key">
       <p>כל מאפיין בכותרת <span dir="ltr">Set-Cookie</span> מצמצם את העוגייה: לאיזה שרת ונתיב היא נשלחת, עד מתי, רק בחיבור מאובטח (<span dir="ltr">Secure</span>), ובלי גישה מסקריפט (<span dir="ltr">HttpOnly</span>).</p>
     </aside>
-    <p class="source-tag">מקור: <span dir="ltr">n4-network-4.pdf</span>, עמ׳ 37–39</p>
+    <p class="source-tag">מקור: <span dir="ltr">n4-network-4.pdf</span>, עמ׳ 37–39. הבלוק על הדומיין המותר: המצגת <span dir="ltr">Web Application Security</span> בגרסת <span dir="ltr">PowerPoint</span>, שקף 41. בשקף יש ראשי פרקים בלבד, וההסבר נוסף בפרק</p>
   </section>
 
   <section class="lesson-block">
