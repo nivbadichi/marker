@@ -32,7 +32,21 @@
         <tr><td><span dir="ltr">Multi AZ</span></td><td>הקצאה בכמה <span dir="ltr">Availability Zones</span></td></tr>
         </tbody>
     </table>
-    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L8</span>, דפים 33–37 (לפי מספור הצופה של דרייב). דפים 34, 37 הם דפי כותרת</p>
+    <h3>איך זה נראה ב-<span dir="ltr">AWS</span></h3>
+    <p>התרשים בשקף מראה שני אזורי זמינות. בכל אחד יש שרת <span dir="ltr">EC2</span> ובסיס נתונים <span dir="ltr">RDS</span>, ומעליהם <span dir="ltr">ELB</span> אחד (מאזן העומסים של <span dir="ltr">AWS</span>) שמחובר לשני השרתים. בין שני בסיסי הנתונים יש חץ מהאזור הראשון לשני, ומתחת לתרשים כתוב <span dir="ltr">Fault Tolerance &amp; Automatic Failover</span>.</p>
+    <p>תרשים נוסף מראה את הרשת שמתחת: <span dir="ltr">Region</span> אחד, בתוכו <span dir="ltr">VPC</span> אחד, ובתוכו שני אזורי זמינות. לכל אזור יש <span dir="ltr">Subnets</span> משלו: <span dir="ltr">A1</span> ו-<span dir="ltr">A2</span> באחד, <span dir="ltr">B1</span> ו-<span dir="ltr">B2</span> בשני.</p>
+    <h3>דוגמה אמיתית: החומרה מתחת לשרת מתקלקלת</h3>
+    <p>בשקף מופיעה הודעה ש-<span dir="ltr">AWS</span> שלחה ללקוח בפברואר 2021. היא זיהתה בעיה בחומרה שעליה רץ שרת <span dir="ltr">EC2</span> שלו, כתבה שייתכן שהשרת כבר לא זמין, והודיעה שתעצור אותו כשבועיים אחר כך. ההודעה מבקשת לפעול לפני המועד הזה.</p>
+    <aside class="think">
+      <p class="think-q">ההודעה הזו מגיעה לשני צוותים. לאחד יש שרת יחיד, ולשני המבנה עם שני אזורי הזמינות. מה כל אחד מהם צריך לעשות?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לצוות הראשון השרת הוא <span dir="ltr">SPoF</span>: אם הוא כבר לא זמין, השירות למטה עכשיו, והצוות צריך להקים שרת חלופי מיד. בכל מקרה צריך לעשות את זה לפני מועד העצירה. אצל הצוות השני השרת באזור האחר ממשיך לשרת, ואפשר להחליף את השרת הפגום בלי שהלקוחות נפגעים.</p>
+        </div>
+      </div>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L8</span>, דפים 41–46 (לפי מספור הצופה של דרייב)</p>
   </section>
 
   <section class="lesson-block">
@@ -47,7 +61,7 @@
         <tr><td><span dir="ltr">Redundancy</span></td><td>הקצאה של כמה צמתים זהים, שכל אחד מהם יכול לאמץ את הלקוחות היתומים של צומת שנכשל</td></tr>
         </tbody>
     </table>
-    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L8</span>, דפים 38–39 (לפי מספור הצופה של דרייב)</p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L8</span>, דפים 47–48 (לפי מספור הצופה של דרייב)</p>
   </section>
 
   <section class="lesson-block">
@@ -59,6 +73,7 @@
         <tr><td>כשצומת נכשל</td><td>האחריות ללקוחות הקיימים והחדשים עוברת (<span dir="ltr">failover</span>) לצומת הפסיבי</td><td>הלקוחות שלו מתחברים אוטומטית לכל אחד מהצמתים האחרים</td></tr>
         </tbody>
     </table>
+    <p>בתרשימים רואים עוד הבדל. ב-<span dir="ltr">Active/Active</span> הלקוחות פונים ל-<span dir="ltr">Load Balancer</span>, והוא מחובר לשני השרתים. ב-<span dir="ltr">Active/Passive</span> הלקוחות מחוברים לשרת הפעיל בלבד. בשני המקרים השרתים מחוברים לאותו שרת נתונים משותף (<span dir="ltr">Shared Data Server</span>).</p>
     <aside class="think">
       <p class="think-q">באשכול Active/Passive הצומת הפסיבי לא משרת אף לקוח עד שהראשי נכשל. באשכול Active/Active כל הצמתים משרתים. מה ההבדל ביחס למה שקורה בכשל?</p>
       <div class="reveal">
@@ -68,17 +83,26 @@
         </div>
       </div>
     </aside>
-    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L8</span>, דפים 40–41 (לפי מספור הצופה של דרייב). המסקנה בשאלת החשיבה היא מהמבנה בשקפים</p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L8</span>, דפים 49–50 (לפי מספור הצופה של דרייב). המסקנה בשאלת החשיבה היא מהמבנה בשקפים</p>
   </section>
 
   <section class="lesson-block">
     <h2>4. אבטחה בסביבה של זמינות גבוהה: Bastion Host ו-SSH Tunnel</h2>
     <p><span dir="ltr">Bastion Host</span> הוא שרת שמטרתו לתת גישה לרשת פרטית מרשת חיצונית. מכיוון שהוא חשוף לעולם החיצון, הוא עצמו <span dir="ltr">attack surface</span>, והוא ממוקם לרוב בצד הציבורי של אזור מפורז (<span dir="ltr">DMZ</span>).</p>
     <p><span dir="ltr">SSH Tunnel</span> הוא שיטה להעברת נתוני רשת כלשהם דרך חיבור <span dir="ltr">SSH</span> מוצפן. כשעוברים בתוך המנהרה דרך <span dir="ltr">Bastion Host</span>, נקודת הקצה הרחוקה מיוצגת בצד הקרוב ב-<span dir="ltr">localhost</span>.</p>
+    <p>המסלול לפי התרשימים בשקפים:</p>
+    <figure class="flow-figure">
+      <ol class="flow">
+        <li class="flow-step"><strong>המשתמש</strong><span>מתחבר מהאינטרנט</span></li>
+        <li class="flow-step"><strong><span dir="ltr">Bastion Host</span></strong><span>ב-<span dir="ltr">Public Subnet</span>, מאחורי חומת אש, עם <span dir="ltr">Security Group</span> משלו</span></li>
+        <li class="flow-step"><strong>השרתים הפנימיים</strong><span>ב-<span dir="ltr">Private Subnet</span>, עם חומת אש ו-<span dir="ltr">Security Group</span> משלהם</span></li>
+      </ol>
+      <figcaption>בתרשים של ה-<span dir="ltr">SSH Tunnel</span>, המנהרה עוברת דרך ה-<span dir="ltr">Bastion</span> ומגיעה לשרתים בשתי רשתות פרטיות.</figcaption>
+    </figure>
     <aside class="callout callout-key">
       <p>אותו שרת שנותן גישה לרשת הפרטית הוא גם מקום חשוף. לכן אומרים עליו שהוא משטח תקיפה, והוא ממוקם בקצה הציבורי של ה-<span dir="ltr">DMZ</span>.</p>
     </aside>
-    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L8</span>, דפים 42–46 (לפי מספור הצופה של דרייב). דפים 42, 44 ו-46 הם דפי כותרת או תרשימים</p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L8</span>, דפים 51–55 (לפי מספור הצופה של דרייב)</p>
   </section>
 
   <section class="lesson-block">
@@ -97,7 +121,7 @@
         </div>
       </div>
     </div>
-    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L8</span>, דפים 33–41 (לפי מספור הצופה של דרייב). התרגיל חדש; המונחים לפי השקפים</p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L8</span>, דפים 42–50 (לפי מספור הצופה של דרייב). התרגיל חדש; המונחים לפי השקפים</p>
   </section>
 
   <section class="lesson-block">
@@ -116,7 +140,7 @@
         <tr><td>מה <span dir="ltr">Bastion Host</span></td><td class="hide">שרת שנותן גישה לרשת פרטית; חשוף, ולכן משטח תקיפה</td></tr>
         </tbody>
     </table>
-    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L8</span>, דפים 33–46 (לפי מספור הצופה של דרייב)</p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L8</span>, דפים 42–55 (לפי מספור הצופה של דרייב)</p>
   </section>
 
   <section class="lesson-block">

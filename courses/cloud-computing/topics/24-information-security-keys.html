@@ -48,33 +48,65 @@
         </tbody>
     </table>
     <p>איך הצפנה, הרשאות ובדיקות עובדות יחד על קובץ אחד מראה <a href="28-secure-s3-upload.html">הדוגמה על העלאה מאובטחת ל-<span dir="ltr">S3</span></a>.</p>
-    <p>בשקף שאחריו, <span dir="ltr">How does it work?</span>, מופיעים סיסמה (<span dir="ltr">shenkar</span>), מחרוזת כמו <span dir="ltr">d&amp;55h(!*q</span>, והשלבים <span dir="ltr">Encryption</span> ו-<span dir="ltr">Decryption</span> עם <span dir="ltr">Public Key Algorithm</span> ו-<span dir="ltr">Private Key</span>.</p>
+    <p>השקף <span dir="ltr">How does it work?</span> מראה את זה על סיסמה אחת:</p>
+    <figure class="flow-figure">
+      <ol class="flow">
+        <li class="flow-step"><strong>הטקסט המקורי</strong><span>הסיסמה <span dir="ltr">shenkar</span></span></li>
+        <li class="flow-step"><strong>הצפנה</strong><span>המפתח הציבורי והאלגוריתם</span></li>
+        <li class="flow-step"><strong>הטקסט המוצפן</strong><span><span dir="ltr">d&amp;55h(!*q</span></span></li>
+        <li class="flow-step"><strong>פענוח</strong><span>המפתח הפרטי והאלגוריתם</span></li>
+        <li class="flow-step"><strong>שוב הטקסט המקורי</strong><span>הסיסמה <span dir="ltr">shenkar</span></span></li>
+      </ol>
+      <figcaption>האלגוריתם מופיע בשני הכיוונים. מה שמתחלף הוא המפתח.</figcaption>
+    </figure>
+    <h3>המשל מהשקף: מנעול ומפתח</h3>
+    <table>
+      <thead><tr><th></th><th>מפתח ציבורי: המנעול</th><th>מפתח פרטי: המפתח</th></tr></thead>
+      <tbody>
+        <tr><td>מי מחזיק בו</td><td>משותף עם כולם</td><td>רק הבעלים</td></tr>
+        <tr><td>מה עושים איתו</td><td>כל אחד יכול לנעול (להצפין)</td><td>רק הוא פותח (מפענח), ולכן שומרים אותו בסוד</td></tr>
+      </tbody>
+    </table>
     <aside class="think">
       <p class="think-q">מישהו מצפין הודעה עם המפתח הציבורי של השרת ושולח אותה ברשת פתוחה. מי יכול לפענח אותה?</p>
       <div class="reveal">
         <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
         <div class="reveal-body" hidden>
-          <p>רק מי שיש לו את המפתח הפרטי התואם. לפי השקף, פענוח נעשה עם המפתח הפרטי, וזה מה שנשאר בצד המשתמש.</p>
+          <p>רק מי שיש לו את המפתח הפרטי התואם. לפי השקף, פענוח נעשה עם המפתח הפרטי. ההודעה הוצפנה במפתח הציבורי של השרת, ולכן רק השרת, שמחזיק במפתח הפרטי התואם, יכול לפענח אותה.</p>
         </div>
       </div>
     </aside>
-    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L8</span>, דפים 33–34 (לפי מספור הצופה של דרייב). הדף 34 מתואר לפי הטקסט שבו בלבד, לא לפי התרשים</p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L8</span>, דפים 33–35 (לפי מספור הצופה של דרייב)</p>
   </section>
 
   <section class="lesson-block">
     <h2>3. ליצור זוג מפתחות בעצמך</h2>
-    <p>שקף התרגול מפרט את השלבים (הפקודות עצמן מופיעות כתמונה, ולכן אינן באתר):</p>
     <ol>
       <li>לוודא שנמצאים בתיקיית הבית.</li>
-      <li>ליצור זוג מפתחות בפקודה שבשקף, <strong>עם סיסמה חזקה</strong> (בשקף: <span dir="ltr">*** USE STRONG PASSWORD ***</span>).</li>
-      <li>להוסיף את הסיומת <span dir="ltr">.pem</span> לקובץ המפתח הפרטי.</li>
-      <li>התוצאה הסופית נראית כמו בתמונה שבשקף.</li>
-      <li>לבדוק את המפתח הפרטי בפקודה נוספת: התוצאה אמורה להתאים למפתח הציבורי.</li>
+      <li>ליצור את הזוג, <strong>עם סיסמה חזקה</strong>. בין הגרשיים כותבים את השם שלכם:
+        <pre><code>ssh-keygen -t rsa -C "Your Name"</code></pre>
+        הפקודה שואלת באיזה קובץ לשמור (בשקף: <span dir="ltr">./amit</span>) ומבקשת את הסיסמה פעמיים.</li>
+      <li>להוסיף את הסיומת <span dir="ltr">.pem</span> לקובץ המפתח הפרטי:
+        <pre><code>mv amit amit.pem</code></pre></li>
+      <li>לבדוק ששני הקבצים שם:
+        <pre><code>ll amit.p*
+-rw------- 1 ubuntu ubuntu 2635 Mar 21 13:48 amit.pem
+-rw-r--r-- 1 ubuntu ubuntu  565 Mar 21 13:48 amit.pub</code></pre></li>
+      <li>לבדוק את המפתח הפרטי:
+        <pre><code>ssh-keygen -y -f ./amit.pem
+cat amit.pub</code></pre>
+        הפקודה הראשונה מבקשת את הסיסמה ומדפיסה מפתח ציבורי מתוך הפרטי. הפלט צריך להתאים לקובץ <span dir="ltr">amit.pub</span>.</li>
     </ol>
-    <aside class="callout callout-note">
-      <p>הפקודות עצמן אינן בטקסט של הדף שנקרא, ולכן האתר לא ממציא אותן. לפקודות המדויקות יש לפתוח את השקף עצמו.</p>
+    <aside class="think">
+      <p class="think-q">הסתכלו על ההרשאות של שני הקבצים בשלב 4. מי יכול לקרוא כל אחד מהם, ולמה זה מתאים למשל המנעול והמפתח?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>את <span dir="ltr">amit.pem</span> (<span dir="ltr" style="white-space:nowrap">-rw-------</span>) רק הבעלים קורא וכותב, כי זה המפתח הסודי. את <span dir="ltr">amit.pub</span> (<span dir="ltr" style="white-space:nowrap">-rw-r--r--</span>) כולם יכולים לקרוא, כי זה המנעול שמותר לחלק. איך קוראים הרשאות מוסבר <a href="22-linux-permissions-and-scripting.html">בפרק על הרשאות ב-<span dir="ltr">Linux</span></a>.</p>
+        </div>
+      </div>
     </aside>
-    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L8</span>, דפים 37 (לפי מספור הצופה של דרייב). הפקודות מופיעות רק כתמונה</p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L8</span>, דפים 36–37 (לפי מספור הצופה של דרייב). שאלת החשיבה חדשה</p>
   </section>
 
   <section class="lesson-block">
@@ -110,7 +142,7 @@
         </div>
       </div>
     </div>
-    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L8</span>, דפים 32, 37 (לפי מספור הצופה של דרייב). התרגיל חדש; הכללים לפי השקפים</p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L8</span>, דפים 32, 36 (לפי מספור הצופה של דרייב). התרגיל חדש; הכללים לפי השקפים</p>
   </section>
 
   <section class="lesson-block">
