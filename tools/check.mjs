@@ -1,13 +1,17 @@
 #!/usr/bin/env node
 /* Checks every course for the mistakes that break pages quietly.
    Run from the repo root:  node tools/check.mjs
+   A folder of the same shape outside the repo (see tools/pack.mjs):
+                            node tools/check.mjs <folder>
+   There, links to assets/ are looked up in this repo.
    Exit code 1 when anything is wrong, so it can gate a commit or CI. */
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const ROOT = process.argv[2] ? path.resolve(process.argv[2]) : REPO;
 const errors = [];
 const warnings = [];
 const err = (where, msg) => errors.push(`${where}: ${msg}`);
@@ -34,7 +38,9 @@ function checkLinks(file, html) {
     if (!url || /^(https?:|mailto:|tel:|data:|javascript:|#)/i.test(url)) continue;
     const clean = decodeURIComponent(url.split('#')[0].split('?')[0]);
     if (!clean) continue;
-    const target = path.resolve(path.dirname(file), clean);
+    let target = path.resolve(path.dirname(file), clean);
+    const shared = path.join(ROOT, 'assets') + path.sep;
+    if (target.startsWith(shared)) target = path.join(REPO, 'assets', target.slice(shared.length));
     if (!fs.existsSync(target)) err(rel(file), `link to a missing file: ${url}`);
   }
 }
