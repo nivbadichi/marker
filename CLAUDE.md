@@ -20,7 +20,7 @@ Everything a reader sees is Hebrew and right-to-left, like the classmate's site 
 headings, chapters, quizzes, glossary definitions, buttons. The slides are mostly in English, so
 explain in Hebrew and give the lecturer's English term once in brackets, e.g. אנטרופיה (Entropy),
 wrapped in `<span dir="ltr">`. Only code, formulas and file names stay in English. `titleEn` in
-course.js is kept for search only and is not shown.
+course.js is not shown anywhere.
 
 ## The rule that matters most
 
@@ -31,7 +31,9 @@ say it, leave it out or ask. **Nothing from outside the course, ever**: no outsi
 definition, defence or "commonly known" explanation (owner's order 2026-12-03, after 75 outside
 boxes were removed). An `ext-box` is only for extra material that is itself in the course files,
 and must carry `data-source` naming where (e.g. `data-source="lecture"`); `tools/check.mjs` refuses
-one without it, and refuses the outside-knowledge phrases listed there.
+one without it, and refuses the outside-knowledge phrases listed there. One exception, on the owner's word
+(2026-12-26): cloud computing's `28-secure-s3-upload`, a general worked example checked against the
+official AWS documentation and marked as such in its source tags. Add no other without his word.
 
 ## Study material only (the owner's order, 2026-12-15)
 
@@ -41,13 +43,18 @@ no grading weights of assignments, no "graded, so no solution here" notes, and n
 `resources`. A lecture slide that ends in a homework task is taught without that task. The banner may
 say what the exam is and what it takes to pass it. Lessons, worked examples, in-class exercises,
 quizzes, practice exams and the glossary are the site. One course is left as it is on his word:
-שיטות בהנדסת תוכנה, whose lessons are built around its team project.
+שיטות בהנדסת תוכנה, whose lessons are built around its team project. And one course carries its exercises
+on his order of 2026-12-24: שיטות בתכנון אלגוריתמים has a unit with the questions of exercises 1-4, and for
+1-2 also solutions written by students, with no names and marked as not the lecturer's.
 
 ## Layout
 
 ```
 index.html, courses.js        home page + the list of courses on it
 assets/style.css, hub.js      the shared design and engine (never copied into a course)
+assets/icon.svg, share.png    the tab icon and the link-preview picture
+assets/*.bin                  packed content (see "Packed content" below)
+assets/gate.js, view.js       the scripts that serve packed content, with view.html at the root
 courses/<slug>/
   course.js                   units, modules, grading banner, materials list
   glossary.js                 the course's terms
@@ -58,14 +65,21 @@ courses/<slug>/
   sources/                    the lecturer's files (PDF, slides, exams)
   figures/                    images cut from the slides (figures/<module-id>/name.png)
   viz/                        optional interactive scripts for this course
-tools/check.mjs               run before every commit: node tools/check.mjs
+tools/check.mjs               run before every commit: node tools/check.mjs  (or: node tools/check.mjs <folder>)
 tools/new-course.mjs          starts an empty course from courses/_template
+tools/render-pages.ps1        turns PDF pages into PNG files, for slide figures (Windows)
+tools/pack.mjs                packs and unpacks packed content; usage at the top of the file
+docs/                         where-we-are.md (state and log), decisions.md, what was removed on 2026-12-15
+.github/workflows/check.yml   runs the checker on every push and pull request
+START-HERE.bat, Dockerfile, compose.yaml   local viewing
 ```
 
 The engine builds the sidebar, lesson header (unit chip, title, time, sources, "mark as done"),
 previous/next, course map, glossary page and materials page from `course.js` and `glossary.js`.
 A lesson page holds only its `<section class="lesson-block">` blocks.
-`courses/_template/` shows every component working; copy markup from there.
+`courses/_template/` shows the basic components working; copy markup from there. For the ones it lacks, copy
+from a chapter that uses them: `system-programming/topics/18-command-to-bash.html` (think, hints, cloze),
+`cloud-computing/topics/28-secure-s3-upload.html` (flow figure).
 
 ## Adding a course, step by step
 
@@ -78,7 +92,8 @@ A lesson page holds only its `<section class="lesson-block">` blocks.
 4. Write each `topics/<module-id>.html` (copy the head and the three script tags from the template).
    A good module: an intuition block first, then one block per idea, worked examples from the
    exercises with the solution behind a `reveal`, a `callout-exam` where the lecturer stressed
-   something, slide figures where a picture explains better, and 6–8 quiz questions at the end.
+   something, slide figures where a picture explains better, one think-first question, one hint ladder and one fill-in
+   summary table, and 6–8 quiz questions at the end.
    **The quiz tests understanding, never memory** (the owner, 2026-12-02: "השאלות ... הן שאלות של זיכרון,
    לא שאלות של הבנת החומר"). Every question puts the idea to work on a case the page did not show:
    predict what happens, explain why it works or fails, spot the flaw, pick the fit for a scenario,
@@ -91,6 +106,8 @@ A lesson page holds only its `<section class="lesson-block">` blocks.
    to the number of real (not "soon") chapters, so its card shows progress before it is first
    opened. The checker fails if that number and `course.js` disagree; update it with each lecture.
 7. `node tools/check.mjs` must end with 0 errors. Then open the pages in a browser.
+8. Every change to the site brings `docs/where-we-are.md` up to date in the same push (the course's entry, the
+   open list and a line in the log), and README.md when a course's scope changes.
 
 ## A course that is still running
 
@@ -104,12 +121,32 @@ Most courses are added while the semester is on. Lay out the whole course from d
   its `soon` chapter(s) into real ones (give each an `id`, remove `soon`, write `topics/<id>.html`), add
   its terms to `glossary.js` and the file to `resources`. A lecture that covers more or less than the
   syllabus said gets the chapters it really teaches; move or rename the `soon` ones to match.
+- A deck that arrives before its lecture waits: only topics already taught get real chapters, and the others
+  stay `soon`. Chapters removed for this reason are in git; ids are not reused for other content.
 - New material for a chapter that already exists (exercise solutions, a past exam, a recording) goes
   into that chapter or the exam-prep unit; never change a fact without the new file saying so.
 - Saved progress is kept by chapter `id`, so never rename an `id` once a chapter is published.
 - `node tools/check.mjs` warns when a `soon` chapter already has a page (forgot to remove `soon`).
 
-## Components (all in the template)
+## Packed content
+
+A folder of the same shape as this site (`index.html`, `courses.js`, `courses/<slug>/`) can be kept outside
+the repo and packed into one encrypted file in `assets/`. Usage is at the top of `tools/pack.mjs`. To change
+one:
+
+1. Unpack it to an empty folder outside the repo. The folder is never committed.
+2. Add `courses/<slug>/` and its entry in the folder's own `courses.js`. All the rules above apply.
+3. `node tools/check.mjs <folder>` must end with 0 errors; links to `assets/` are looked up in this repo.
+4. Look at it in a browser from a temporary copy that has this repo's `assets/` beside it. Never put
+   `assets/` in the folder itself: the tool packs every file it finds there.
+5. Pack it again, and test the result through the real entry on a local server before the push.
+
+Every page view loads the whole pack, so keep it small: few pictures, shrunk, and no materials files. There
+`resources` stays empty and the materials page lists names only.
+
+The repo is public: docs and commit messages do not describe a pack's content or how it is opened.
+
+## Components
 
 | Markup | What it is |
 |---|---|
@@ -118,6 +155,10 @@ Most courses are added while the semester is on. Lay out the whole course from d
 | `div.reveal > button.reveal-btn + div.reveal-body[hidden]` | hidden solution; `div.reveal-step` for steps |
 | `div.quiz > p.quiz-q + ul.quiz-opts > li > button` | instant question; exactly one `data-correct="true"`, every option gets `data-feedback` |
 | `div.exam > ol.exam-q-list > li.exam-q` | practice exam: `h3.exam-q-title` + `ul.quiz-opts.exam-opts`; graded on submit |
+| `aside.think > p.think-q + div.reveal` | a question to try before the explanation, with a hidden answer; the engine adds the label |
+| `div.hints > p.hints-q + div.hint… + div.reveal` | an exercise with a hint ladder: one hint at a time, never the answer; the engine adds the numbers and the button |
+| `table.cloze` with `td.hide` | summary table with hidden cells to fill in from memory; tap a cell to show it |
+| `a.btn` | a link drawn as a button (used for the lecturer's own site in automata) |
 | `span.term[data-term=slug]` | glossary word with a hover definition |
 | `figure.video-embed[data-youtube=ID][data-title]` + `figcaption.video-note` | YouTube, poster first; only real video IDs you have checked |
 | `figure.pdf-figure > img + figcaption` | a figure from the slides, with page number |
@@ -143,7 +184,10 @@ are tokens in `assets/style.css`; never hard-code a colour in a lesson or viz. C
 The engine also gives every course, with no work per course: search over chapters, terms and
 pages inside the course (Ctrl+K or "/"; the home page has no search, the owner's call of
 2026-12-02), the course map as a path with "next up", progress as one segment per chapter in its
-unit colour, "continue where you stopped" on the map. The home page has no overall progress:
+unit colour, "continue where you stopped" on the map, review by topic and mixed practice on the map page
+(`#review`, `#practice`; they read the chapter pages, so a new chapter joins by itself, and they are hidden
+under `file://`), printing a lesson with or without solutions, and the lesson's contents list as a bottom
+sheet on narrow screens. The home page has no overall progress:
 progress belongs to each course, so each course card carries its own (percent, chapters done,
 segments) and its own "continue where you stopped"; a semester with one course shows one wide
 card. A week
@@ -151,5 +195,6 @@ strip of the days you studied (kept in the browser), flashcards built from `glos
 lettered quiz options (א ב ג ד) with a running tally, a reading-progress line, question pips in
 practice exams, and confetti with a short message when a chapter is finished. Motion follows one
 rule: nothing animates on keyboard actions; the highlighter stroke under a section title the
-first time you reach it, the flashcard flip and the confetti are the moments that move; clickable
+first time you reach it, lesson blocks below the fold rising in once, the flashcard flip and the confetti
+are the moments that move; clickable
 cards light up softly under the mouse; everything respects reduced motion.
