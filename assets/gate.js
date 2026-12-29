@@ -1,13 +1,15 @@
 /* Home page only. Taps on the title's letters, in the right order, open an
-   encrypted pack (assets/d.bin) in view.html. The order is the key: without it
-   the pack cannot be read, and nothing here says what it is. See tools/pack.mjs. */
+   encrypted pack (assets/*.bin) in view.html; each pack has its own order.
+   The order is the key: without it the pack cannot be read, and nothing here
+   says what it is. See tools/pack.mjs. */
 (function () {
   'use strict';
   var TAPS = 8, ITER = 2000000;
+  var PACKS = ['d', 'e'];                                // assets/<name>.bin; all share one salt, so the slow step runs once
   var h1 = document.querySelector('.home-hero h1');
   if (!h1) return;
   // coming back home locks it again (and removes what an earlier version left behind)
-  try { sessionStorage.removeItem('mk'); } catch (e) {}
+  try { sessionStorage.removeItem('mk'); sessionStorage.removeItem('mk-p'); } catch (e) {}
   if (window.caches) caches.delete('p1').catch(function () {});
   if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
     navigator.serviceWorker.getRegistrations().then(function (rs) { rs.forEach(function (r) { r.unregister(); }); }).catch(function () {});
@@ -66,21 +68,28 @@
     if (busy || h1.classList.contains('yes') || !window.crypto || !crypto.subtle) return;
     busy = true;
     h1.classList.add('trying');
-    var data, raw;
-    fetch('assets/d.bin', { cache: 'no-cache' }).then(function (r) { return r.arrayBuffer(); }).then(function (buf) {
-      data = new Uint8Array(buf);
+    var packs, raw, pack;
+    Promise.all(PACKS.map(function (p) {
+      return fetch('assets/' + p + '.bin', { cache: 'no-cache' }).then(function (r) { return r.arrayBuffer(); }).then(function (buf) { return new Uint8Array(buf); });
+    })).then(function (all) {
+      packs = all;
       return crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveBits']);
     }).then(function (base) {
-      return crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: data.slice(0, 16), iterations: ITER }, base, 256);
+      return crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: packs[0].slice(0, 16), iterations: ITER }, base, 256);
     }).then(function (bits) {
       raw = new Uint8Array(bits);
       return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
     }).then(function (key) {
-      return crypto.subtle.decrypt({ name: 'AES-GCM', iv: data.slice(16, 28) }, key, data.slice(28));
+      return packs.reduce(function (chain, data, i) {     // the first pack this order opens; none: a wrong order
+        return chain.catch(function () {
+          return crypto.subtle.decrypt({ name: 'AES-GCM', iv: data.slice(16, 28) }, key, data.slice(28)).then(function () { pack = PACKS[i]; });
+        });
+      }, Promise.reject());
     }).then(function () {
       // the order was right, so a failure may now be said
       try {
         if (!window.DecompressionStream) throw 0;
+        sessionStorage.setItem('mk-p', pack);
         sessionStorage.setItem('mk', btoa(String.fromCharCode.apply(null, raw)));
       } catch (e) {
         alert('הדפדפן הזה לא תומך. נסו לעדכן את הטלפון, ובלי גלישה פרטית.');

@@ -1636,6 +1636,7 @@
         var last = store('studyhub:last');
         if (last && COURSE && last.course === COURSE.id) localStorage.removeItem('studyhub:last');
         sessionStorage.removeItem('mk');
+        sessionStorage.removeItem('mk-p');
         sessionStorage.setItem('mk-out', '1');
       } catch (e) {}
       var c = $('.curtain', document.documentElement);

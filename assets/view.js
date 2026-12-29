@@ -1,11 +1,11 @@
 /* view.html: shows one page of the unlocked pack. Pages are kept encrypted in
-   assets/d.bin and built here in the browser, with the key gate.js left in this
+   assets/*.bin and built here in the browser, with the key gate.js left in this
    tab. No service worker, so it works in every mobile browser. */
 (function () {
   'use strict';
-  var V = '?v=6';
-  var key = null;
-  try { key = sessionStorage.getItem('mk'); } catch (e) {}
+  var V = '?v=7';
+  var key = null, pack = null;
+  try { key = sessionStorage.getItem('mk'); pack = sessionStorage.getItem('mk-p'); } catch (e) {}
   function home() { location.replace('index.html'); }
   window.addEventListener('pageshow', function (e) { if (e.persisted) location.reload(); });
   if (!key || !window.DecompressionStream) { home(); return; }
@@ -31,7 +31,7 @@
     location.href = route(h);
   });
 
-  fetch('assets/d.bin', { cache: 'no-cache' }).then(function (r) { return r.arrayBuffer(); }).then(function (buf) {
+  fetch('assets/' + (/^[a-z]$/.test(pack || '') ? pack : 'd') + '.bin', { cache: 'no-cache' }).then(function (r) { return r.arrayBuffer(); }).then(function (buf) {
     var data = new Uint8Array(buf);
     return crypto.subtle.importKey('raw', bytes(key), 'AES-GCM', false, ['decrypt']).then(function (k) {
       return crypto.subtle.decrypt({ name: 'AES-GCM', iv: data.slice(16, 28) }, k, data.slice(28));
