@@ -1,246 +1,182 @@
-# Where we are (2026-12-02, night)
+# Where we are (2026-12-29)
 
-## Done
-- Studied the classmate's site (niv1999.github.io/study-hub): plain HTML/CSS/JS, Hebrew RTL, one folder
-  per course, each course carrying its own copy of the stylesheet, script and sidebar. No licence on
-  their repo, so nothing was copied: this is a fresh build of the same look and features.
-- Built the shared design (`assets/style.css`) and engine (`assets/hub.js`), the home page, the starter
-  course (`courses/_template`), the checker and the new-course tool, run files (START-HERE.bat, Docker),
-  and the guide for adding courses (`CLAUDE.md`). Why one shared engine: `docs/decisions.md`.
-- Redesign, same day ("make it way better"): the "study desk" look (paper with dot grid and grain,
-  Frank Ruhl Libre headings, drawn icons instead of emoji, softer callouts without the coloured side
-  bar), and new study tools in the engine: search (Ctrl+K or "/"), the course map as a path with
-  "next up" and a continue button, "continue where you stopped" on the home page, flashcards from
-  the glossary with "I knew it" saved per term, a quiz tally per chapter, a reading-progress line,
-  question pips and a score ring in practice exams, a toast and a small burst when a chapter is done,
-  a greeting by time of day on the home page. Precedents: learning paths (Duolingo, Brilliant),
-  the command menu (shadcn/cmdk, Raycast), flashcards (Anki, Quizlet); ideas only, no code taken.
+Counts below were read from the repo with a script on 2026-12-29. How to build
+and extend courses is in `CLAUDE.md`; why things are built this way is in `docs/decisions.md`.
 
-- Second redesign, same day ("way too simple ... more approachable"): after looking at component
-  libraries (Magic UI's demos: the cursor spotlight card, the dock; ideas only, no code taken) and
-  real learning products (Duolingo and Brilliant style paths, Codecademy, Khan), the owner picked
-  "Highlighter night" from three directions. Navy frame, lime highlighter, bold unit colours,
-  Rubik and IBM Plex Sans Hebrew, chunky press buttons, lesson covers in the unit colour, unit
-  bands on the map, segmented progress, a week strip of study days, lettered quiz options,
-  confetti on finishing a chapter, a highlighter stroke under section titles, and a soft light
-  under the mouse on clickable cards. The grain and dot grid are gone. The study-desk look was
-  never saved in git, so its only copy is a temporary backup on this computer.
+## The site today
 
-## Proven
-- `node tools/check.mjs`: 0 errors on the starter course; a deliberately broken copy was flagged
-  (wrong id, missing glossary word, quiz with no right answer, broken link, missing script).
-- In a browser over a local server, after the redesign: the course map path with done, next and
-  ahead stations (with a temporary six-chapter course, removed after), the lesson header, mark-done
-  with the burst and toast, quiz feedback and tally, search with highlighted matches, flashcards
-  flip and answer, home page empty and with cards, resume card and overall ring, practice exam
-  grading with pips and ring, dark mode, and a phone width (375px) with no sideways scrolling.
-  The browser console showed no errors.
-- After the second redesign, with a temporary six-chapter course (removed after): course map,
-  lesson cover, highlighter stroke, quiz letters and feedback, mark-done with confetti and the
-  message, home page with cards, resume and overall progress, the empty home page, flashcards,
-  the week strip with three study days, dark mode, and a phone width (375px) with no sideways
-  scrolling. No console errors. The checker: 0 errors.
+- Marker (מרקר) is a free, static study site for software engineering courses at Shenkar: Hebrew,
+  right-to-left, no sign-up. Progress is kept only in each visitor's own browser.
+- 8 public courses, 280 chapters, 33 more topics shown as "בקרוב" (coming soon), 1,906 quiz and
+  practice-exam questions with one right answer each, and 74 interactive examples.
+- **Served** by GitHub Pages at https://nivbadichi.github.io/marker/ from the `main` branch of
+  https://github.com/nivbadichi/marker. No build step and no packages.
+- **Publishing:** a push to `main` updates the live site. There is no staging copy, so look at the
+  pages locally first (`START-HERE.bat`, or any static file server at the repo root).
+- **Checking:** `node tools/check.mjs` must end with 0 errors (now: 0 errors, 0 warnings, with the
+  template course included). The GitHub action "check courses" runs it on every push and pull
+  request, but it does not hold back publishing, so run it before the push.
+- The course files in `courses/<slug>/sources/` are public together with the site.
 
-## First real course (2026-12-02): שיטות בגילוי ידע, ד״ר שולה שצמן
-- Folder `courses/knowledge-discovery`. Sources: the syllabus, the first-meeting deck (intro-kdd.pdf),
-  lectures 2 to 6, the Colab guide. 23 chapters in 7 units, 115 slide pictures (shrunk to 11.4 MB;
-  originals were only in a temporary backup), a glossary of 294 terms, and six "coming soon"
-  chapters (meetings 8 to 13, from the syllabus) in an eighth unit.
-- The owner's order: the course is still running, so each new lecture is added as it comes, and the
-  same for future courses. How: `CLAUDE.md`, "A course that is still running". The engine shows
-  soon chapters greyed with a clock on the map and in the side menu, and leaves them out of progress.
-- The whole site is Hebrew and right-to-left (his order, `CLAUDE.md` "Hebrew everywhere"). The
-  glossary keeps the English term from the slides as the headword, with the Hebrew explanation under
-  it, so a word seen on a slide can be looked up.
-- Slide mistakes keep the slide's value with a warning box beside it; the site's own worked answers are
-  marked "פתרון מוצע, לא מהשקפים" (never first person: no "ours" anywhere on the site, his ruling 2026-12-03). Guest lecturers are named in the source tags.
-- Grading: the owner ruled on 2026-12-02 that the syllabus is current (exam 40%, exercises 40%,
-  project 20%, pass with 60). The first-meeting slide's other split was removed from the banner.
-- Left out: the YouTube link on intro-kdd.pdf p59 (its last character could not be read).
-- Proven in a browser over a local server: the course map with the soon unit and the banner note,
-  chapter pages (pictures load and stay sharp, quizzes answer, hover terms, h3 subheadings), the
-  glossary, the home page card, dark mode, a 375px phone width with no sideways scrolling, no
-  console errors. The checker: 0 errors, 0 warnings. Every picture path in the chapters exists.
-- Not proven: every one of the 23 chapters opened by hand (three were); the facts in each chapter
-  against the slides were checked by the writers only.
+## The courses
 
-## Home page redesign and going public (2026-12-02)
-- His words: "drop the search bar, and the global progress bar, a progress bar is individual for each
-  course". The home page has no search and no all-courses progress. Each course card carries its own
-  progress (percent on the colour field, chapters done, one segment per chapter) and its own
-  "continue where you stopped" (kept per course in the browser). A semester with one course shows one
-  wide card. `courses.js` gives each course `chapters:` so the card shows progress before the course
-  is opened; the checker fails if it disagrees with `course.js`. Search inside a course is kept.
-- Precedents: Coursera's "My learning" and Khan Academy's course list (a progress bar and a "continue"
-  per course, no total); ideas only.
-- Published on his word ("public give it a diffrent name, and give credits ... to the user that
-  invented the OG studyhub"; hosting: "which ever doesnt cost money"): public repo
-  https://github.com/nivbadichi/study-map, served free by GitHub Pages at
-  https://nivbadichi.github.io/study-map/. The course files in `sources/` are public with it; he
-  chose that knowingly. Credit to niv1999 in the home footer and the README.
-- Proven: the home page in a browser at desktop, phone (375px) and dark mode, the card's link and its
-  continue button go to the right pages, no console errors, the checker 0 errors.
+"Study aids" below means that a chapter has all three of: a think-first question, a hint ladder and a
+fill-in summary table. 221 chapters have them.
 
-## Made for sharing (2026-12-02)
-- His words: "the site is built for me personally ... when I send it to people it becomes less good;
-  make it more global." The home page no longer greets him by name or says "my": the title is
-  "מפת לימוד", a time-of-day greeting with no name, a line saying it is free, needs no sign-up and
-  keeps progress only in the visitor's browser. Added a tab icon on every page and a link preview
-  (title, description and a 1200x630 picture) for the home page and the course map, so a link sent
-  in WhatsApp or similar shows a proper card. The picture was drawn with headless Chrome from a
-  one-off page kept in the session scratchpad.
-- Proven: in a browser at desktop and phone width, no name anywhere on the home page, the icon on
-  the home and a chapter page, no console errors, the checker 0 errors. Not proven: how WhatsApp
-  itself draws the preview (it caches and was not tried).
+### B.Sc., year 3, semester A, תשפ״ז
 
-## Second course (2026-12-02): תכנות מערכות, יצחק נודלר
-- Folder `courses/system-programming`. Sources: the syllabus, lectures 1 to 4 and the processor-modes
-  deck (the lecturer's files were 1, 3, 4, 5; renumbered 1-4 on 2026-12-03 by the owner's wish for no gaps). 11 chapters in 4 units, 34 slide pictures, a glossary of 129 terms,
-  and 11 "coming soon" chapters (from the syllabus, shown without meeting numbers). The lecturer's order does
-  not follow the syllabus numbering; the header of `course.js` explains the mapping.
-- 2026-12-08: lecture 5 (file system calls in depth, the my_cp_prog trace) added as chapters 15-17 in the
-  unit "קריאות מערכת לקבצים לעומק" (ids 15-17, since 12-14 are the practice exams), with 23 glossary terms.
-  Chapters 10 and 11 now point to it. The practice exams do not cover lecture 5 yet.
-- Grading on the banner from the syllabus: exam 90%, homework 10%, pass with 60 on the exam and 60 overall.
-- Slide problems kept with a warning box beside them: the mode-bit typo and the opposite convention in the
-  modes deck, the Intel/ARM ring names on lecture 1 p10, blocks 9217/9218 disagreeing between two slides,
-  the journaling order, the inode-bitmap size, the missing "part 1" in lecture 4.
-- Engine fix found while checking (both courses): a quiz question, a quiz option or a source line that mixed
-  Hebrew with English code could not wrap, so on a phone the page scrolled sideways. The engine now puts
-  their content in one span (`wrapInner` in `hub.js`), and long strings without spaces break. Before: 10 of
-  11 chapters here and 12 of 23 in the first course scrolled sideways at 375px; after: none of 39 pages.
-- Proven over a local server: the checker 0 errors 0 warnings; every chapter's pictures load (fetched, all
-  found); quiz answers and feedback; the course map, the glossary, the home page with two cards; dark mode;
-  375px phone width with no sideways scroll on all 39 pages; no console errors.
-- Not proven: every chapter read by hand in the browser (four were looked at); the facts were checked against
-  the slides by the writers (three per page).
+**תכנות מערכות** · `system-programming` · יצחק נודלר
+- 21 chapters, 11 soon. Glossary 159 terms, 4 interactive examples, 3 practice exams.
+- Covers lectures 1-5, the processor-modes deck, and the two process-creation decks (chapters 18-21:
+  bash, fork against SYS_clone, ELF and mm_struct, kernel_clone and copy-on-write).
+- Missing: the practice exams stop at chapter 17, so nothing in them is about chapters 18-21.
+- Holds: lectures are numbered 1-5 with no gap (the first files were numbered 1, 3, 4, 5). Soon topics
+  follow the syllabus order and carry no meeting numbers, because the lectures do not follow it.
 
-## Third course (2026-12-02, late evening)
-- `courses/algorithm-design/`: "שיטות בתכנון אלגוריתמים" (Methods in Algorithm Design, Prof. Avivit Levy).
-  18 chapters in three units from four English decks (approximation algorithms; LP-based approximation;
-  finding similar items, parts 1 and 2), plus 4 soon chapters for meetings 7-14 from the syllabus.
-  70 slide figures, 80 glossary terms, 6-8 quiz questions per chapter. Card on the home page (sage, "א").
-- Homework (two graded sheets, 10% of the grade): each question is shown in its chapter as a "מתרגיל הבית"
-  note with no solution or hint, because the site is public. The sheets themselves are on the resources page.
-- Slide problems kept with a warning box beside them, among them: H(m) written "= ln m + 1" where it is ≤;
-  an upside-down ratio in the subset-sum trimming proof; pseudocode mixing sets and elements in the dual-fitting
-  greedy (a corrected version follows, labelled ours); "with high probability" before only ≥ 1/2 is shown;
-  "number" for "fraction" and "column" for "row" in the minhash deck; a wrong probability (θ/π for the
-  same-side case) in the cosine-distance proof; cosine similarity written 1 − d instead of 1 − d/π.
-- Proven over a local server: the checker 0 errors 0 warnings; all 18 chapters at 375px with no sideways
-  scroll; all 70 figures load; a quiz answered; the course map, the glossary (80 terms), the resources page
-  with the two homework sheets, the home page with three cards, dark mode; no console errors.
-- Not proven: every chapter read by hand (two were looked at); the facts were checked against the slides by
-  the writers (three per page). Formulas inside code blocks use plain-text notation (Σ_{x∈S}), as on a slide.
+**הנדסת אבטחה** · `security-engineering` · ד״ר ערן קאופמן
+- 86 chapters, 1 soon. Glossary 377 terms, 34 interactive examples.
+- Covers every deck in `sources/`: introduction, C1-C4 cryptography, N1-N4 network, S1-S2 system,
+  malware. The last unit has the two 2024 exams, the sample exam, questions by topic, a map of what
+  the exams ask, and three practice exams written for the site.
+- Missing: server-side security (meeting 11), no deck yet.
+- Holds: units follow the syllabus order (decks N3 and N4 are swapped against it); malware comes after
+  the secure-code and OS units it builds on.
 
-## Fourth course, quizzes that test understanding, hands-on examples (2026-12-02, night)
-- `courses/security-engineering/`: "הנדסת אבטחה" (Security Engineering, Dr. Eran Kaufman), 86 chapters: 78 lesson
-  chapters from the lecture decks, then a unit "מבחני תרגול": the two 2024 exams and the sample exam (all
-  practice exams, the owner's word), questions by topic, a map of what the exams ask most, and three practice
-  exams written for the site at easy, medium and hard level (the classmate's site does the same). Graded homework is
-  shown as the task only, never solved; no exploit code, shellcode or payloads anywhere.
-- The owner's rule (2026-12-02): the questions at the end of each chapter test understanding, never memory
-  (a new case to predict, explain, spot a flaw, choose or compute). All four courses were rewritten to it,
-  retro. The rule is in `CLAUDE.md`, step 4. 1003 questions on 140 pages, each with one right answer and an
-  explanation on every option.
-- The owner's wish (2026-12-02): hands-on examples inside the chapters, like the classmate's site, retro too.
-  56 examples across the four courses, about one chapter in two or three, each built on the lecture's own
-  example, with a reset to it: `courses/<course>/viz/<NN>-name.js` in the page's `figure.viz-wrap` slot, plain
-  JS, the site's colours only (dark mode works by itself), keyboard and touch, short motion that respects
-  reduced motion. Shared styles for them in `assets/style.css` (the `.viz-*` rules). Chapters with a homework
-  box got no example that performs the homework.
-- Proven over a local server, headless Edge at 375px in light, and in dark with reduced motion: 143 pages
-  each, every example's controls pressed (640 presses), no console errors, no failed requests, no broken
-  images, no sideways scroll, example buttons at least 40px tall; the home page shows four cards; the checker
-  0 errors 0 warnings. Fixed on the way: long web addresses in exam answers now wrap; example table headers
-  and the main example button are readable in dark mode.
-- Not proven: a real phone; every example read by a person (the builders tried each one in a browser).
+**תכנות מדעי בשפת פייתון** · `scientific-python` · מירי נודלמן
+- 33 chapters, no soon. Glossary 103 terms. No exam in this course, so no practice exams.
+- Covers lectures 1-8, up to Matplotlib and Seaborn (chapters 25-33), with the Colab notebooks and
+  data files on the materials page.
+- Missing: there is no syllabus in the materials, so later topics are not listed. Left out: the
+  notebook sections marked "[Skip]" (array filtering, random walks).
+- Holds: the site numbers the decks in teaching order; the mapping is at the top of `course.js`.
 
-## Not checked yet
-- Opening pages by double-click (file://) in a real browser.
-- The Docker image was not built (it would download the nginx image).
-- A real phone (only a phone-sized window was tried); Safari.
+**מחשוב ענן** · `cloud-computing` · עמית דונסקי
+- 27 chapters, 9 soon. Glossary 131 terms, 1 interactive example, 3 practice exams.
+- Covers lectures 1-6, the Linux part of lecture 7, and lecture 8 (chapters 24-26). The student decks
+  are a unit of their own, and their numbers are marked as the students' own.
+- Missing: slides 21-46 of lecture 7 (information security, high availability). The practice exams
+  cover chapters 1-13 and 22, nothing from lecture 8. Chapters 1-17, 22 and 23 have no study aids.
+- Holds: the slides are view-only, so there are no slide files or pictures and every diagram is
+  described in words. The syllabus file stays off the site and the materials page is empty.
+- Chapter 28 (secure upload to S3) is a general worked example, not course material, and says so in
+  its source tags. It is the only one (`docs/decisions.md`, 5).
 
-## Next
-1. When lecture 7 or later arrives: follow `CLAUDE.md` "A course that is still running" (turn the
-   matching soon chapter into a real one; never rename a chapter id), update `chapters:` in
-   `courses.js`, run the checker, commit and push (the push publishes the site).
-2. A new course: follow `CLAUDE.md` "Adding a course".
+**שיטות בהנדסת תוכנה** · `software-engineering` · ד״ר מיכל חלמיש, יצחק נודלר
+- 36 chapters, 5 soon. Glossary 178 terms, 13 interactive examples.
+- Covers the lecture decks from the introduction to design and implementation, the life-cycle decks,
+  the lecturer's example documents, and design patterns (Iterator, Singleton, Observer, Strategy).
+- No exam: the last unit is 30 practice questions for the project presentation.
+- Missing: detailed design (SDD) and the later project meetings.
+- Holds: the course is built around its team project, so it keeps the project's rules and grading,
+  the one course that does. The three project topics are shown as the task only, never solved.
 
-## Practice exams for the other three courses, and this year's syllabus (2026-12-03)
-- The owner's answers of 2026-12-03 applied: every course banner and syllabus link says תשפ״ז; the security
-  malware unit stays after the secure-code and OS units it builds on (the reason is in its course.js header);
-  2024 exam B, question 3 shows the file's answer as a Hebrew summary; chapters 50 and 52 carry the
-  "מתרגיל הבית" note pointing to chapter 53, unsolved.
-- Knowledge Discovery (24-26), Algorithm Design (19-21) and System Programming (12-14) each have a unit
-  "מבחני תרגול": easy, medium and hard, 4 open questions with solutions behind a button and 8 quiz items
-  each, built only from the chapters taught so far. These courses published no sample exam, so block 1 says
-  the structure is the site's own (no points, no "3 of 4"). When lectures are added, the exams can grow.
-- Written by one writer per course and checked by a second reader per course against the chapters and
-  slides; every fault found (no wrong numbers; wording, near-copies of chapter quizzes, one question too
-  close to Algorithm Design homework 2) was fixed. Proven: tools/check.mjs 0/0; every "block N" link points
-  at a real block (218 links); all 152 pages per theme at 375px, light and dark, no errors; every solution
-  opens on all nine pages. Not proven: every slide picture compared by hand.
+**מבוא לאוטומטים ושפות פורמליות** · `automata` · ד״ר דביר רוס
+- 5 chapters, 3 soon. A map of links to the lecturer's own course site, which holds the material; so no
+  quizzes, glossary or files here.
+- Missing: units 4, 6 and 7 are soon chapters, to be linked when published on the lecturer's site.
 
-## The site's name is now מרקר (2026-12-03)
-- His words: "can we change the name of the app to be a little more diffrent then niv1999's one?"; from four
-  offered names he picked "Marker is nice". The visible name "מפת לימוד" became "מרקר" in the home title,
-  heading and link preview, in each course map's title and link preview, in the README and CLAUDE.md headings,
-  and in the link-preview picture (redrawn from the same page, only the name changed). The web address stays
-  study-map so links already shared keep working; "מפת לימוד" stays where it names the per-course map feature.
-  The credit to niv1999 is unchanged.
-- Proven: tools/check.mjs 0/0; all 152 pages per theme at 375px, light and dark, no errors; the home page and
-  its tab title show מרקר in a browser.
+### M.Sc., semester A, תשפ״ז
 
-## The address now matches the name (2026-12-05)
-- His words: "change the repo also so the URL matches the new name". The repository is now
-  https://github.com/nivbadichi/marker and the site is served at https://nivbadichi.github.io/marker/.
-  The link-preview addresses on the home page and the four course maps, the README and CLAUDE.md point there.
-  GitHub forwards the old repository address, but the old site address (github.io/study-map) no longer serves
-  the site, so links shared before this date stop working.
+**שיטות בגילוי ידע** · `knowledge-discovery` · ד״ר שולה שצמן
+- 41 chapters, 4 soon. Glossary 388 terms, 12 interactive examples, 3 practice exams that cover
+  lectures 1-9, and a list of calculations to be able to do by hand.
+- Covers lectures 1-9, up to phylogenetic trees, genome assembly and biological networks.
+- Missing: meetings 10-13 of the syllabus (ethics and law, time series, spatial data, fake news).
+- Holds: where a slide has a mistake, the page keeps the slide's value with a warning box beside it.
 
-## Cloud Computing course: מחשוב ענן (2026-12-08)
-- 21 chapters from lectures 1-6 and the syllabus: four units of lecture topics (cloud basics, networking,
-  storage and compute, Linux), the student decks as their own unit (their numbers are the students' own),
-  the assignments as published (no solutions), and three practice exams (easy, medium, hard) written for
-  the site from chapters 1-13. Nine meetings still to come are `soon` chapters with the syllabus wording;
-  information security (meeting 4) stays `soon` until its slides reach the files.
-- The slides are view-only on Drive, so no slide files and no slide pictures are in the course; every
-  diagram is described in words, and page numbers are the Drive viewer's.
-- The owner's rule of 2026-12-08, settled the same day: each course names its lecturer once, on its card
-  and course header (the name the syllabus gives); everywhere in the lessons, exams and glossary the text
-  says "המרצה". System Programming's pages used the lecturer's first name as the person in its examples
-  (115 places); they now say "המרצה". Usernames inside quoted slide output (itzhak, /home/itzhak) stay as
-  the slides show them. The syllabus PDF is kept off the site, and the cloud course's materials page stays
-  empty (his choice).
-- One interactive example: an IPv4 address in binary with a prefix slider (chapter 7).
-- 2026-12-08, last pass: an empty materials page now tells visitors the materials will appear once added
-  (it used to give build instructions), and six lesson lines in three courses that still spoke as "we"
-  were reworded (quotes of slides and students left as quotes). Live, checked on the site.
-- The three open points about the cloud course (which limits list some services belong to, alone or in
-  pairs for the presentation, the Ubuntu support wording) are dropped by the owner's word: the pages keep
-  what the slides say.
+**שיטות בתכנון אלגוריתמים** · `algorithm-design` · פרופ׳ אביבית לוי
+- 31 chapters, no soon. Glossary 107 terms, 10 interactive examples, 3 practice exams, a checklist
+  per unit.
+- Covers approximation, LP-based approximation, similar items (two decks) and clustering.
+- Four exercises: 1-2 with solutions written by students (the pages say they are not the lecturer's),
+  3-4 as questions only.
+- Taken off on 2026-12-24 because they were not taught yet: 15 chapters on web advertising,
+  recommender systems, large-scale machine learning and SVM, with their four decks. They are in git
+  before commit 88658b0, under chapter ids 27-41.
 
-## Knowledge discovery, lecture 7 (2026-12-09)
-- Lecture 7 (83 pages: anomalies, noise and surprises; KNN, LOF, DBSCAN; clustering exercises; Isolation
-  Forest, One-Class SVM, Autoencoders) is four chapters, 27 to 30, in a new unit "חריגות בנתונים ותרגול
-  אשכולות". The "meeting 8" soon chapter is gone; five soon chapters are left. 33 new glossary terms.
-- The slides' worked solutions have arithmetic and labelling slips (distance matrices, the single-link
-  merges of question 2, the complete-link tables of exercises 4 and 5, k-means cells, DBSCAN tables). Each
-  chapter shows the correct steps and names the slide's slip in a warning box next to them.
-- Each practice exam has one more open question (easy: outlier types, Z-Score, IQR, DBSCAN; medium:
-  single and complete link and k-means on a number line; hard: a card-fraud scenario) and two more quiz
-  questions, all from lecture 7.
-- Proven over a local server at 375px: every solution opens, every quiz answers, every glossary word and
-  link resolves, every picture loads, no sideways scrolling, no console errors; in dark mode a warning
-  box, a table and a figure were looked at. The checker: 0 errors, 0 warnings.
-- A second reader compared each "the slide prints X" note with the slide pages: nine held. One was wrong
-  (the exercise 1 question does say √10, not 10) and one went too far (the question 2 dendrogram has no
-  height axis); both notes were corrected. Not compared: the chapters' other facts, line by line.
+## The shared engine
 
-## One credit on the home page (2026-12-13)
-- On the site, the credit to niv1999 lives only in the credit box at the bottom of the home page ("תודה לניב
-  שטיינגרט", with the github.com/niv1999 button). The footer line that repeated it was removed (commit
-  c513929), and so was the small link near the top ("מבוסס על study-hub של ניב שטיינגרט") that jumped down
-  to the box. The README keeps its own thanks section. The older "credit in the home footer" lines above
-  are history.
+One stylesheet and one script (`assets/style.css`, `assets/hub.js`) serve every page.
+
+- **Home page:** courses by degree and semester; each card has its own progress and its own "continue
+  where you stopped"; a greeting by time of day with no name; a strip of this week's study days. No
+  search and no overall progress.
+- **Course map:** units as a path, "next up", progress by chapter, soon topics greyed and not counted.
+- **Review by topic** (`index.html#review`): the key ideas, exam points, warnings or solved examples of
+  chosen units in one scroll.
+- **Mixed practice** (`index.html#practice`): 10 random questions from the course's quizzes and practice
+  exams; missed questions are kept until answered correctly. Both tools read the chapter pages when
+  opened, so a new chapter joins them by itself. They are hidden when a page is opened by double-click.
+- **Lesson page:** contents list at the side on wide screens and as a bottom sheet on narrow ones;
+  quizzes with feedback on every option and a tally; think-first questions, hint ladders, fill-in
+  tables, hidden solutions; glossary words with a pop-up; printing with solutions or as a clean
+  practice sheet; mark as done.
+- **Glossary** as a list or as flashcards with "I knew it"; **practice exams** graded on submit, best
+  score kept; **search** inside a course (Ctrl+K or "/"); **dark mode**; reduced motion respected.
+- **Packed content:** a folder of the same shape can be kept as one encrypted file in `assets/`. See
+  `CLAUDE.md`, "Packed content".
+
+## The owner's decisions that still hold
+
+- For everyone, not for one person: "make it more global" (2026-12-02). No name in the greeting, no
+  "my courses", no first person anywhere; the checker refuses it.
+- Progress belongs to a course: "drop the search bar, and the global progress bar, a progress bar is
+  individual for each course" (2026-12-02).
+- Free hosting, "which ever doesnt cost money", with the course files public, chosen knowingly
+  (2026-12-02).
+- The name is מרקר, Marker (2026-12-03: "Marker is nice"), and the address matches it since 2026-12-05.
+  Links to the old address (study-map) do not work.
+- Questions test understanding, never memory (2026-12-02). Practice exams come at three levels and are
+  marked as the site's own where the course published no sample.
+- Only the course's own material (2026-12-03), with one marked exception (`docs/decisions.md`, 5).
+- Each lecturer is named once, on the course card and header; the lessons say "המרצה" (2026-12-08).
+- One credit to niv1999, in the box at the bottom of the home page; the README has its own thanks
+  section (2026-12-13).
+- Study material only: "האתר לא צריך לדבר על מטלות. הוא נטו אתר של חומר" (2026-12-15). What was removed
+  is in `docs/removed-assignments-2026-12-15.md`; the exceptions are in `docs/decisions.md`, 2 and 4.
+
+## Open
+
+1. `courses/software-engineering/index.html` has no link preview tags; the other seven courses do.
+2. Algorithm design shows no soon chapters for syllabus meetings 9-14, though the rule in `CLAUDE.md`
+   asks for them.
+3. Practice exams to extend: system programming (chapters 18-21) and cloud computing (lecture 8).
+4. Exercises 3-4 in algorithm design have no solutions.
+5. Card texts in `courses.js` lag behind the content: Matplotlib and Seaborn (Python), process creation
+   (system programming), key pairs and high availability (cloud).
+6. The header comment of `courses/cloud-computing/course.js` does not mention lecture 8.
+7. Every course map ends with "נבנה מתוך חומרי הקורס בלבד", which cloud computing's chapter 28 no longer
+   fits.
+8. `START-HERE.bat` still shows the first working name, "Study Hub".
+9. No test is on record for: a real phone, Safari, opening pages by double-click, building the Docker image.
+
+## Log, newest first
+
+- **12-29** Home page assets, the pack tool and a packed file updated; the checker accepts a folder outside the
+  repo. README, CLAUDE.md, the decisions and this page brought up to date.
+- **12-28** Security: which domain a cookie may be set for (48), XSS without a script tag (51). Cloud:
+  lecture 8 completed (24-26), page numbers in chapter 25 corrected.
+- **12-27** Cloud: chapter 28, the secure S3 upload example, and the shared flow figure. Leftover `{{ }}`
+  markers removed from 16 chapters; the checker refuses them from now on.
+- **12-24** Algorithm design: moved to the M.Sc. area, untaught topics taken off, exercises 1-4 added.
+  Engine: no layout jump on quiz options, hover effects only with a mouse, lesson blocks rise in once.
+- **12-23** Review aids: unit checklists (algorithm design), calculations by hand (knowledge discovery),
+  topic map (cloud), short concept practice (security, 83).
+- **12-22** Engine: printing, page map on narrow screens, review by topic, mixed practice; think-first,
+  hints and fill-in tables, first as a pilot in algorithm design and then in the lesson chapters of five more
+  courses. New chapters: system programming 18-21, Python 25-33, cloud 24-26.
+- **12-20** Knowledge discovery lecture 9 (36-40); software engineering 32-36, implementation and design
+  patterns; more practice-exam questions in algorithm design, knowledge discovery and cloud. Home page
+  assets and the pack tool added.
+- **12-16** Algorithm design: clustering and the topics later taken off. Knowledge discovery lecture 8,
+  bioinformatics (31-35).
+- **12-15** Study material only: assignment content removed from six courses. Python lecture 7, pandas
+  (20-24). Cloud class 7 (22, 23). Fixed: the materials page was blank in every course.
+- **12-13** Automata and software engineering added; a separate area for each degree; one credit box.
+- **12-09** Knowledge discovery lecture 7, anomalies and clustering exercises (27-30).
+- **12-08** Cloud computing and scientific Python added. System programming lecture 5 (15-17).
+- **12-05** The site moved to its present address.
+- **12-03** Named מרקר. Practice exams in three more courses; 75 boxes of outside material removed; first
+  person removed everywhere.
+- **12-02** First version: engine, template, checker, and four courses (knowledge discovery, system
+  programming, algorithm design, security). Went public the same day.
