@@ -91,7 +91,7 @@
       <thead><tr><th>ההקשר</th><th>מה עושים (לפי השקף)</th><th>&lt;</th><th>&gt;</th></tr></thead>
       <tbody>
         <tr><td>תוכן <span dir="ltr">HTML</span></td><td>ממירים ערכים שאינם ברשימה המותרת לישויות <span dir="ltr">HTML</span> (<span dir="ltr">HTML entities</span>)</td><td dir="ltr">&amp;lt;</td><td dir="ltr">&amp;gt;</td></tr>
-        <tr><td>מחרוזת <span dir="ltr">JavaScript</span></td><td>תווים שאינם אותיות או ספרות עוברים <span dir="ltr">Unicode-escape</span></td><td dir="ltr"><</td><td dir="ltr">></td></tr>
+        <tr><td>מחרוזת <span dir="ltr">JavaScript</span></td><td>תווים שאינם אותיות או ספרות עוברים <span dir="ltr">Unicode-escape</span></td><td dir="ltr">\u003c</td><td dir="ltr">\u003e</td></tr>
       </tbody>
     </table>
     <p>
@@ -100,7 +100,7 @@
     </p>
 <pre><code>&lt;a href="#" onclick="x='This string needs two layers of escaping'"&gt;test&lt;/a&gt;</code></pre>
     <figure class="pdf-figure">
-      <img src="../figures/51-xss-defenses-csp/encode-output.png" alt="שקף Encode data on output: מקודדים ממש לפני שכותבים לדף נתון שהמשתמש שולט בו, כי ההקשר קובע את סוג הקידוד; בהקשר HTML התו &lt; הופך ל-&amp;lt; והתו &gt; ל-&amp;gt;; במחרוזת JavaScript התו &lt; הופך ל-< והתו &gt; ל->; בתוך event handler צריך שתי שכבות: קודם Unicode-escape ואחר כך קידוד HTML" loading="lazy">
+      <img src="../figures/51-xss-defenses-csp/encode-output.png" alt="שקף Encode data on output: מקודדים ממש לפני שכותבים לדף נתון שהמשתמש שולט בו, כי ההקשר קובע את סוג הקידוד; בהקשר HTML התו &lt; הופך ל-&amp;lt; והתו &gt; ל-&amp;gt;; במחרוזת JavaScript התו &lt; הופך ל-\u003c והתו &gt; ל-\u003e; בתוך event handler צריך שתי שכבות: קודם Unicode-escape ואחר כך קידוד HTML" loading="lazy">
       <figcaption>קידוד בפלט לפי ההקשר · <span dir="ltr">n4-network-4.pdf</span>, עמ׳ 63</figcaption>
     </figure>
     <p>
@@ -108,7 +108,7 @@
       בלי קידוד, הדפדפן רואה תגית ומציג "Dan" מודגש: הקלט שינה את מבנה הדף. עם קידוד, הדף מקבל <span dir="ltr">&amp;lt;b&amp;gt;Dan&amp;lt;/b&amp;gt;</span>, והמשתמשים רואים על המסך את הטקסט המדויק שהוקלד, עם הסוגריים. אותו עיקרון מנטרל כל תגית אחרת.
     </p>
     <aside class="callout callout-key">
-      <p>מקודדים ברגע הכתיבה לדף, ולפי ההקשר: ב-<span dir="ltr">HTML</span> לישויות (<span dir="ltr">&amp;lt; &amp;gt;</span>), במחרוזת <span dir="ltr">JavaScript</span> ל-<span dir="ltr">< ></span>, ובמטפל אירוע שתי שכבות: קודם <span dir="ltr">Unicode</span>, אחר כך <span dir="ltr">HTML</span>.</p>
+      <p>מקודדים ברגע הכתיבה לדף, ולפי ההקשר: ב-<span dir="ltr">HTML</span> לישויות (<span dir="ltr">&amp;lt; &amp;gt;</span>), במחרוזת <span dir="ltr">JavaScript</span> ל-<span dir="ltr">\u003c \u003e</span>, ובמטפל אירוע שתי שכבות: קודם <span dir="ltr">Unicode</span>, אחר כך <span dir="ltr">HTML</span>.</p>
     </aside>
     <p class="source-tag">מקור: <span dir="ltr">n4-network-4.pdf</span>, עמ׳ 63</p>
   </section>

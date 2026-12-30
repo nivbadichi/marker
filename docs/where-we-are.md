@@ -1,4 +1,4 @@
-# Where we are (2026-12-29)
+# Where we are (2026-12-30)
 
 Counts below were read from the repo with a script on 2026-12-29. How to build
 and extend courses is in `CLAUDE.md`; why things are built this way is in `docs/decisions.md`.
@@ -152,6 +152,8 @@ One stylesheet and one script (`assets/style.css`, `assets/hub.js`) serve every 
 
 ## Log, newest first
 
+- **12-30** Security: in 51, the Unicode escapes for the JavaScript string context show as on the slide
+  (they had turned into plain angle brackets).
 - **12-29** Home page assets, the pack tool and a packed file updated; the checker accepts a folder outside the
   repo. README, CLAUDE.md, the decisions and this page brought up to date.
 - **12-28** Security: which domain a cookie may be set for (48), XSS without a script tag (51). Cloud:
