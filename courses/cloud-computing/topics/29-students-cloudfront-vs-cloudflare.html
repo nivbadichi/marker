@@ -215,7 +215,7 @@
         </div>
       </div>
     <aside class="callout callout-note">
-      <p>שלושת הסכומים בעמודת "לפי שימוש" יוצאים בדיוק בחישוב חוזר של האתר. בחודש המבצע זה מסתדר כשהמחיר הנמוך, <span dir="ltr">$0.080</span>, מתחיל אחרי <span dir="ltr">10 TB</span>; נקודת המעבר הזו היא מסקנה של האתר מהסכום. עמודת התוכנית הקבועה תלויה במכסות של כל תוכנית, שאינן בפרק, ולכן היא מובאת כמו במצגת בלי בדיקה.</p>
+      <p>שלושת הסכומים בעמודת "לפי שימוש" יוצאים, אחרי עיגול, בחישוב חוזר של האתר. בחודש המבצע זה מסתדר כשהמחיר הנמוך, <span dir="ltr">$0.080</span>, מתחיל אחרי <span dir="ltr">10 TB</span> מתחילת החודש, כולל ה-<span dir="ltr">TB</span> החינמי; נקודת המעבר הזו היא מסקנה של האתר מהסכום. עמודת התוכנית הקבועה תלויה במכסות של כל תוכנית, שאינן בפרק, ולכן היא מובאת כמו במצגת בלי בדיקה.</p>
     </aside>
     <aside class="callout callout-key">
       <p>בתשלום לפי שימוש החשבון עוקב אחרי התנועה: בין השורה הראשונה לשנייה התעבורה גדלה בערך פי 15, והחשבון בערך פי 19. בתוכנית קבועה הסכום ידוע מראש, והשאלה היא מה לא כלול בה.</p>
@@ -257,7 +257,7 @@
         <tr><td>מה <span dir="ltr">TTL</span> קובע</td><td class="hide">כמה זמן עותק נחשב טרי</td></tr>
         <tr><td>מה <span dir="ltr">cache key</span> קובע</td><td class="hide">לפי מה מזהים עותק: נתיב, ואולי <span dir="ltr">query string</span>, עוגיות וכותרות</td></tr>
         <tr><td>שכבות המטמון ב-<span dir="ltr">CloudFront</span></td><td class="hide"><span dir="ltr">edge location</span> ואחריו <span dir="ltr">regional edge cache</span></td></tr>
-        <tr><td>הסדר בתוך מרכז של <span dir="ltr">Cloudflare</span></td><td class="hide"><span dir="ltr">DDoS</span>, <span dir="ltr">WAF</span>, <span dir="ltr">Cache</span></td></tr>
+        <tr><td>הסדר בתוך מרכז של <span dir="ltr">Cloudflare</span></td><td class="hide">קודם <span dir="ltr">DDoS</span>, אחר כך <span dir="ltr">WAF</span>, ולבסוף <span dir="ltr">Cache</span></td></tr>
         <tr><td>מה <span dir="ltr">anycast</span></td><td class="hide">כתובת <span dir="ltr">IP</span> אחת בהרבה מקומות</td></tr>
         <tr><td>שני תכנים שלא נשמרים אף פעם</td><td class="hide">מחיר, ועגלה עם תשלום</td></tr>
         <tr><td>הקובץ הגדול ביותר במטמון</td><td class="hide"><span dir="ltr">50 GB</span> ב-<span dir="ltr">CloudFront</span>, <span dir="ltr">512 MB</span> ב-<span dir="ltr">Cloudflare</span></td></tr>
@@ -296,11 +296,11 @@
     </div>
 
     <div class="quiz">
-      <p class="quiz-q">בחנות על <span dir="ltr">Cloudflare Pro</span> רוצים שדף מוצר יישמר 10 דקות. ב-<span dir="ltr">Cache Rule</span> אי אפשר לבחור <span dir="ltr">Edge TTL</span> כזה. מה הדרך לפי המצגת?</p>
+      <p class="quiz-q">בחנות על <span dir="ltr">Cloudflare Pro</span> יש <span dir="ltr">Cache Rule</span> ששומר דפי מוצר, אבל לא נקבע בו <span dir="ltr">Edge TTL</span>. שרת המקור שולח עם הדף <span dir="ltr">TTL</span> של 10 דקות. מה קורה לעותק בקצה?</p>
       <ul class="quiz-opts">
-        <li><button data-feedback="ביטול מעביר את כל העומס לשרת המקור. אפשר לקבל TTL קצר בלי לוותר על המטמון.">לבטל את המטמון לדפי מוצר ולהגיש אותם תמיד מהמקור</button></li>
-        <li><button data-correct="true" data-feedback="נכון. לכלל יש רצפה, שעה ב-Pro, ולכן TTL קצר ממנה מגיע מהמקור.">לקבוע את ה-<span dir="ltr">TTL</span> בשרת המקור</button></li>
-        <li><button data-feedback="הפוך: ב-Free הרצפה היא שעתיים, גבוהה יותר מאשר ב-Pro.">לעבור ל-<span dir="ltr">Free</span>, שם הרצפה נמוכה יותר</button></li>
+        <li><button data-feedback="הרצפה של שעה חלה על TTL שקובעים בתוך הכלל. כאן הכלל לא קובע זמן, והמספר מגיע מהמקור.">הוא נחשב טרי שעה, כי זו הרצפה ב-<span dir="ltr">Pro</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. הרצפה מגבילה רק את מה שכותבים בכלל. כשהכלל שותק, המקור קובע, וכך מקבלים זמן קצר משעה.">הוא נחשב טרי 10 דקות, ואז הבקשה הבאה היא החטאה</button></li>
+        <li><button data-feedback="הכלל שומר את הדף. TTL קצר רק מקצר את הזמן שבו העותק טרי, ולא מבטל את השמירה.">הוא לא נשמר בכלל, כי 10 דקות הן פחות מהרצפה</button></li>
       </ul>
     </div>
 
@@ -334,7 +334,7 @@
     <div class="quiz">
       <p class="quiz-q">חנות קטנה בוחרת ב-<span dir="ltr">CloudFront</span> את התוכנית הקבועה ב-<span dir="ltr">$15</span>, ורוצה לשמור דפי מוצר לפי ה-<span dir="ltr">query string</span>, כמו בטבלת המטמון. מה הבעיה?</p>
       <ul class="quiz-opts">
-        <li><button data-feedback="תמונות, CSS ו-JS נשמרות במדיניות המוכנה CachingOptimized. הבעיה היא במדיניות המותאמת.">בתוכנית הזו אי אפשר לשמור תמונות</button></li>
+        <li><button data-feedback="תמונות, CSS ו-JS נשמרות במדיניות CachingOptimized. הבעיה היא במדיניות המותאמת.">בתוכנית הזו אי אפשר לשמור תמונות</button></li>
         <li><button data-feedback="בחנות הקטנה היא יקרה במעט, $15 מול $11, ובחנות הצומחת היא זולה יותר. המחיר הוא לא מה שמונע את השמירה.">התוכנית הקבועה יקרה יותר מתשלום לפי שימוש בכל מצב</button></li>
         <li><button data-correct="true" data-feedback="נכון. בטבלת המטמון דף המוצר נשמר במדיניות מותאמת, ובתוכניות Free ו-Pro הקבועות אין כזו. המחיר הנמוך בא עם ויתור.">אין בתוכנית הזו מדיניות מטמון מותאמת</button></li>
       </ul>

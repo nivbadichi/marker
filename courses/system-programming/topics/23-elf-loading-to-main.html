@@ -39,7 +39,7 @@
         <tr><td><span dir="ltr">.bss</span> (<span dir="ltr">SHT_NOBITS</span>)</td><td><span dir="ltr">0x55d8e0004000 - 0x55d8e0005000</span></td><td><span dir="ltr">4 KB</span></td><td><span dir="ltr">rw-p</span></td><td>אנונימי, אפסים</td><td>משתנים גלובליים בלי ערך התחלתי</td></tr>
         <tr><td>ערימה</td><td><span dir="ltr">0x55d8e0200000 - 0x55d8e0200000</span></td><td>0</td><td><span dir="ltr">rw-p</span></td><td>אנונימי</td><td>ריקה בהתחלה: <span dir="ltr">start_brk == brk</span></td></tr>
         <tr><td><span dir="ltr">ld-linux-x86-64.so.2</span></td><td><span dir="ltr">0x7f4c20000000 - 0x7f4c20030000</span></td><td><span dir="ltr">192 KB</span></td><td><span dir="ltr">r-xp</span> / <span dir="ltr">rw-p</span></td><td>הקובץ <span dir="ltr">/lib64/ld-linux...</span></td><td>הטוען הדינמי. ה-<span dir="ltr">kernel</span> ממפה אותו</td></tr>
-        <tr><td>מחסנית</td><td><span dir="ltr">0x7ffd123dd000 - 0x7ffd123ff000</span></td><td><span dir="ltr">136 KB</span></td><td><span dir="ltr">rw-p</span></td><td>אנונימי, אפסים</td><td><span dir="ltr">argc</span>, <span dir="ltr">argv[]</span>, <span dir="ltr">envp[]</span>, <span dir="ltr">auxv[]</span></td></tr>
+        <tr><td>מחסנית</td><td><span dir="ltr">0x7ffd123dd000 - 0x7ffd123ff000</span></td><td><span dir="ltr">136 KB</span></td><td><span dir="ltr">rw-p</span></td><td>אנונימי, אפסים</td><td><span dir="ltr">argc, argv[], envp[], auxv[]</span></td></tr>
       </tbody>
     </table>
     <p>שלושת האזורים שמגיעים מהקובץ תופסים יחד <span dir="ltr">16 KB</span>, וזה גם הגודל ש-<span dir="ltr">ls</span> הראה לקובץ <span dir="ltr">sparse_copy</span> ב<a href="18-command-to-bash.html">פרק על הדרך מהמסוף אל <span dir="ltr">bash</span></a>. ה-<span dir="ltr">.bss</span> לא נכלל, כי אין לו בתים בדיסק.</p>
@@ -53,7 +53,7 @@
       </div>
     </aside>
     <aside class="callout callout-warn">
-      <p>בשורה של <span dir="ltr">ld-linux</span> השקף נותן טווח אחד עם שתי הרשאות, <span dir="ltr">r-xp</span> ו-<span dir="ltr">rw-p</span>. ל-<span dir="ltr">VMA</span> אחד יש הרשאות אחת, ולכן בפועל יש כאן יותר מרשומה אחת. השקף לא אומר איפה עובר הגבול ביניהן.</p>
+      <p>בשורה של <span dir="ltr">ld-linux</span> השקף נותן טווח אחד עם שתי הרשאות, <span dir="ltr">r-xp</span> ו-<span dir="ltr">rw-p</span>. לכל <span dir="ltr">VMA</span> יש סט הרשאות אחד, ולכן בפועל יש כאן יותר מרשומה אחת. השקף לא אומר איפה עובר הגבול ביניהן.</p>
     </aside>
     <p class="source-tag">מקור: <span dir="ltr">execve.pdf</span>, עמ׳ 13. גודל הקובץ: <span dir="ltr">process-creation.pdf</span>, עמ׳ 2</p>
   </section>
@@ -86,7 +86,7 @@
         <tr><td>הכי גבוה, <span dir="ltr">0x7ffd123ff000</span></td><td>הבתים של המחרוזות עצמן, ועוד 16 בתים של <span dir="ltr">AT_RANDOM</span></td><td><span dir="ltr">"./sparse_copy"</span>, <span dir="ltr">"sparse_input_10mb.txt"</span>, <span dir="ltr">"HOME=/home/itzhak"</span> ועוד</td></tr>
         <tr><td>מתחת למחרוזות</td><td><span class="term" data-term="auxv"><span dir="ltr">auxv[]</span></span>, נגמר ב-<span dir="ltr">AT_NULL</span></td><td>מידע לטוען הדינמי ול-<span dir="ltr">glibc</span>: <span dir="ltr">AT_PHDR</span>, <span dir="ltr">AT_ENTRY</span>, <span dir="ltr">AT_PAGESZ=4096</span>, <span dir="ltr">AT_RANDOM</span></td></tr>
         <tr><td>מתחת ל-<span dir="ltr">auxv</span></td><td><span dir="ltr">envp[0..k-1]</span> ואחריהם <span dir="ltr">NULL</span></td><td>מצביעים למחרוזות הסביבה</td></tr>
-        <tr><td>מתחת ל-<span dir="ltr">envp</span></td><td><span dir="ltr">argv[0]</span>, <span dir="ltr">argv[1]</span>, <span dir="ltr">NULL</span></td><td>מצביעים לשתי מחרוזות הארגומנטים</td></tr>
+        <tr><td>מתחת ל-<span dir="ltr">envp</span></td><td><span dir="ltr">argv[0], argv[1], NULL</span></td><td>מצביעים לשתי מחרוזות הארגומנטים</td></tr>
         <tr><td>הכי נמוך, לשם מצביע <span dir="ltr">RSP</span></td><td><span dir="ltr">argc = 2</span>, מספר של 64 ביט</td><td>המבנה שה-<span dir="ltr">ABI</span> של <span dir="ltr">x86-64</span> דורש בנקודת הכניסה</td></tr>
       </tbody>
     </table>
@@ -152,7 +152,7 @@
         <tr><td>זהות</td><td><span dir="ltr">comm = "sparse_copy"</span>, <span dir="ltr">pid = 4121</span>, <span dir="ltr">real_parent = 4120</span></td><td><span dir="ltr">bash</span>, האב, מחכה ב-<span dir="ltr">wait4()</span></td></tr>
         <tr><td>זיכרון</td><td><span dir="ltr">mm_struct</span> חדש (<span dir="ltr">0xffff888104a25000</span>), <span dir="ltr">CR3 = 0x107a00000</span></td><td>ה-<span dir="ltr">mm_struct</span> הישן של הבן שוחרר</td></tr>
         <tr><td>קבצים פתוחים</td><td><span dir="ltr">fd[0..2]</span> על <span dir="ltr">/dev/pts/3</span>. המתארים שסומנו <span dir="ltr">FD_CLOEXEC</span> נסגרו</td><td>ה-<span dir="ltr">openat()</span> הבא יקבל <span dir="ltr">fd = 3</span></td></tr>
-        <tr><td>שרשרת הכניסה</td><td><span dir="ltr">sysret</span>, <span dir="ltr">ld-linux</span>, <span dir="ltr">_start()</span>, <span dir="ltr">main(2, argv, envp)</span></td><td>פתיחת <span dir="ltr">sparse_input_10mb.txt</span></td></tr>
+        <tr><td>שרשרת הכניסה</td><td><span dir="ltr">sysret -&gt; ld-linux -&gt; _start() -&gt; main(2, argv, envp)</span></td><td>פתיחת <span dir="ltr">sparse_input_10mb.txt</span></td></tr>
       </tbody>
     </table>
     <aside class="callout callout-key">
@@ -165,7 +165,7 @@
   <section class="lesson-block">
     <h2>7. תרגול מודרך: לקרוא מחסנית התחלתית</h2>
     <div class="hints">
-      <p class="hints-q">משתמש מריץ <span dir="ltr">./wc_tool -l a.txt b.txt</span>, ולתהליך יש בדיוק 3 משתני סביבה. ברגע הכניסה ל-<span dir="ltr">Ring 3</span>, <span dir="ltr">RSP = 0x7ffd123fe000</span> (מספר שהומצא לתרגיל). (א) מה הערך שנמצא בכתובת <span dir="ltr">RSP</span>? (ב) באיזה מרחק מ-<span dir="ltr">RSP</span> נמצא ה-<span dir="ltr">NULL</span> של <span dir="ltr">argv</span>? (ג) באיזו כתובת מתחיל <span dir="ltr">envp</span>? (ד) באיזו כתובת מתחיל <span dir="ltr">auxv</span>? (ה) איך <span dir="ltr">_start()</span> יכולה לדעת איפה מתחיל <span dir="ltr">envp</span>, אם אף אחד לא מסר לה את הכתובת?</p>
+      <p class="hints-q">משתמש מריץ <span dir="ltr">./wc_tool -l a.txt b.txt</span>, ולתהליך יש בדיוק 3 משתני סביבה. ברגע הכניסה ל-<span dir="ltr">Ring 3</span>, <span dir="ltr">RSP = 0x7ffd123fe000</span> (מספר שהומצא לתרגיל). (א) מה הערך שנמצא בכתובת <span dir="ltr">RSP</span>? (ב) באיזה מרחק מ-<span dir="ltr">RSP</span> נמצא ה-<span dir="ltr">NULL</span> של <span dir="ltr">argv</span>? (ג) באיזו כתובת מתחיל <span dir="ltr">envp</span>? (ד) באיזו כתובת מתחיל <span dir="ltr">auxv</span>? (ה) איך אפשר לדעת איפה מתחיל <span dir="ltr">envp</span>, אם אף אחד לא מסר את הכתובת?</p>
       <div class="hint">ב-(א): ספרו את הטוקנים בשורה, כולל שם התוכנית ובלי <span dir="ltr">NULL</span>.</div>
       <div class="hint">ב-(ב): <span dir="ltr">argc</span> תופס 8 בתים, וכל תא ב-<span dir="ltr">argv</span> תופס 8 בתים. כמה תאים יש לפני ה-<span dir="ltr">NULL</span>?</div>
       <div class="hint">ב-(ג): <span dir="ltr">envp</span> מתחיל מיד אחרי תא ה-<span dir="ltr">NULL</span> של <span dir="ltr">argv</span>. המרחקים בבסיס 10, והכתובת בבסיס 16.</div>
@@ -177,7 +177,7 @@
           <div class="reveal-step"><strong>(ב)</strong> 40 בתים: 8 של <span dir="ltr">argc</span> ועוד <span dir="ltr">4 × 8 = 32</span> של ארבעת המצביעים.</div>
           <div class="reveal-step"><strong>(ג)</strong> מרחק 48, שהוא <span dir="ltr">0x30</span>, ולכן <span dir="ltr">0x7ffd123fe030</span>.</div>
           <div class="reveal-step"><strong>(ד)</strong> שלושה מצביעים ו-<span dir="ltr">NULL</span> הם 32 בתים. <span dir="ltr">48 + 32 = 80</span>, שהוא <span dir="ltr">0x50</span>, ולכן <span dir="ltr">0x7ffd123fe050</span>.</div>
-          <div class="reveal-step"><strong>(ה)</strong> היא מחשבת: <span dir="ltr">RSP + 8 + 8 × (argc + 1)</span>. מספיק לדעת את <span dir="ltr">RSP</span>, ואת <span dir="ltr">argc</span> קוראים משם.</div>
+          <div class="reveal-step"><strong>(ה)</strong> מחשבים: <span dir="ltr">RSP + 8 + 8 × (argc + 1)</span>. מספיק לדעת את <span dir="ltr">RSP</span>, ואת <span dir="ltr">argc</span> קוראים משם.</div>
           <div class="reveal-step"><strong>מה לקחת מכאן:</strong> המבנה קבוע ורק האורכים משתנים. לכן <span dir="ltr">argc</span> נמצא ראשון, וכל מערך נגמר ב-<span dir="ltr">NULL</span>.</div>
         </div>
       </div>
@@ -235,7 +235,7 @@
       </ul>
     </div>
     <div class="quiz">
-      <p class="quiz-q">לו ה-<span dir="ltr">kernel</span> היה מדלג על <span dir="ltr">ld-linux</span> ושם ב-<span dir="ltr">pt_regs-&gt;ip</span> ישר את <span dir="ltr">e_entry</span> של <span dir="ltr">sparse_copy</span>. מה היה משתבש?</p>
+      <p class="quiz-q">לו ה-<span dir="ltr">kernel</span> היה מדלג על <span dir="ltr">ld-linux</span> ושם ב-<span dir="ltr">pt_regs-&gt;ip</span> ישר את <span dir="ltr">e_entry</span> של <span dir="ltr">sparse_copy</span>, מה היה משתבש?</p>
       <ul class="quiz-opts">
         <li><button data-feedback="ה-kernel מיפה את התוכנית ואת הטוען. libc.so.6 לא נמצאת בטבלת האזורים שלו.">כלום, כי ה-<span dir="ltr">kernel</span> כבר מיפה את כל מה שהתוכנית צריכה</button></li>
         <li><button data-feedback="המחסנית נבנית ב-‎create_elf_tables()‎, לפני המסירה, והיא לא תלויה בטוען."><span dir="ltr">main()</span> הייתה מקבלת <span dir="ltr">argc</span> שגוי</button></li>

@@ -34,7 +34,7 @@
         <tr><td><span dir="ltr">1983</span></td><td>תקליטור (<span dir="ltr">CD-ROM</span>)</td></tr>
         <tr><td><span dir="ltr">1999</span></td><td>כרטיס זיכרון (<span dir="ltr">SD card</span>)</td></tr>
         <tr><td><span dir="ltr">2000</span></td><td>זיכרון נייד (<span dir="ltr">USB</span>)</td></tr>
-        <tr><td><span dir="ltr">2013</span></td><td>ענן ענק (<span dir="ltr">Hyper cloud</span>)</td></tr>
+        <tr><td><span dir="ltr">2013</span></td><td>ענן (<span dir="ltr">Hyper cloud</span>)</td></tr>
       </tbody>
     </table>
     <p>הפרק עוסק באמצעי אחסון אחר לגמרי: המולקולה ששומרת את המידע התורשתי.</p>
@@ -104,7 +104,7 @@
     <p>אם כותבים כל מקטע של הקובץ פעם אחת, אובדן של מולקולה אחת הוא אובדן של מקטע. השיטה <span class="term" data-term="dna-fountain">DNA Fountain</span> לא כותבת מקטעים, אלא <span class="term" data-term="droplet">טיפות</span> (<span dir="ltr">droplets</span>): כל טיפה מערבבת כמה מקטעים יחד.</p>
     <ol>
       <li><strong>עיבוד מקדים.</strong> יוצרים קובץ בינארי.</li>
-      <li><strong>חלוקה למקטעים זרים.</strong> מחלקים את הקובץ למקטעים שאינם חופפים, באורך <span dir="ltr">L</span> ביטים. בדוגמה <span dir="ltr" style="white-space:nowrap">L = 4</span>, ובמציאות המקטעים ארוכים יותר.</li>
+      <li><strong>חלוקה למקטעים זרים.</strong> מחלקים את הקובץ הדחוס למקטעים שאינם חופפים, באורך <span dir="ltr">L</span> ביטים. בדוגמה <span dir="ltr" style="white-space:nowrap">L = 4</span>, ובמציאות המקטעים ארוכים יותר.</li>
       <li><strong><span class="term" data-term="luby-transform">טרנספורם של לובי</span> (<span dir="ltr">Luby Transform, LT</span>).</strong> לפי השקף, זה השלב הקריטי ביותר. בוחרים באקראי כמה מקטעים, ומחברים אותם ביט מול ביט מודולו <span dir="ltr">2</span> (<span dir="ltr">Bitwise addition mod 2</span>). לתוצאה מצרפים מלפנים <span class="term" data-term="seed-dna">seed</span> אקראי, וזו הטיפה.</li>
       <li><strong>קוד לתיקון שגיאות.</strong> אוסף הטיפות מאפשר לשחזר את המידע גם אם חלק מהן נעלמו בדרך.</li>
       <li><strong>תרגום לבסיסים.</strong> ממירים כל טיפה לדנ״א לפי הטבלה, ופוסלים רצפים לא תקינים.</li>
@@ -192,10 +192,11 @@ droplet 2 = seg 4 + seg 6 + seg 7
         <tr><td><strong>Total</strong></td><td></td><td><strong>200</strong></td></tr>
       </tbody>
     </table>
+    <p>השקף לא מסביר מה תפקיד השדה <span dir="ltr">RS</span>. בציר הזמן בעמ׳ 8 הוא נקרא <span dir="ltr">RS code</span>.</p>
     <aside class="callout callout-note">
       <p>חישוב של האתר, לא מהשקף: כל בית הוא <span dir="ltr">8</span> ביטים, כלומר <span dir="ltr">4</span> בסיסים, ולכן <span dir="ltr">32</span> בתים הם <span dir="ltr">128</span> בסיסים. מתוך <span dir="ltr">200</span> בסיסים רק <span dir="ltr">128</span> הם המידע, כלומר <span dir="ltr">64%</span>. הסכום בשקף נכון: <span dir="ltr" style="white-space:nowrap">24 + 16 + 128 + 8 + 24 = 200</span>.</p>
     </aside>
-    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 10–12</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 8, 10–12</p>
   </section>
 
   <section class="lesson-block">
@@ -217,7 +218,7 @@ droplet 2 = seg 4 + seg 6 + seg 7
     </ol>
     <p>מתחילים מ-<span dir="ltr">T</span> חסום. סבב אחד מוסיף את <span dir="ltr">G</span>, וסבב נוסף מוסיף את <span dir="ltr">A</span>.</p>
     <p><strong>אחסון.</strong> במקום חוות שרתים (<span dir="ltr">Server farms</span>) יש מקפיאים של דנ״א (<span dir="ltr">Freezers of DNA</span>).</p>
-    <p><strong><span class="term" data-term="dna-sequencing">ריצוף</span> (<span dir="ltr">Sequencing</span>), הקריאה.</strong> המולקולות מונחות על משטח, ומכל אחת יש צבר של עותקים. מול הגדיל נבנה גדיל משלים, בסיס אחר בסיס. לכל בסיס יש צבע, והמכשיר מצלם את הצבעים לפי הסדר. באיור הגדיל <span dir="ltr">ACGATG</span> נקרא דרך המשלים שלו: <span dir="ltr">T, G, C, T, A, C</span>. אפשר להשוות ל<a href="39-genome-assembly.html">פרק על הרכבת גנום</a>, שבו הקריאות של המכשיר היו נקודת המוצא.</p>
+    <p><strong><span class="term" data-term="dna-sequencing">ריצוף</span> (<span dir="ltr">Sequencing</span>), הקריאה.</strong> המולקולות מונחות על משטח, ומכל אחת יש צבר של עותקים. מול הגדיל נבנה גדיל משלים, בסיס אחר בסיס. לכל בסיס יש צבע, והמכשיר מצלם את הצבעים לפי הסדר. באיור נקראים ששת הבסיסים הראשונים של הגדיל <span dir="ltr">ACGATGGC</span>, דרך המשלים שלהם: <span dir="ltr" style="white-space:nowrap">T, G, C, T, A, C</span>. אפשר להשוות ל<a href="39-genome-assembly.html">פרק על הרכבת גנום</a>, שבו הקריאות של המכשיר היו נקודת המוצא.</p>
     <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 13–15</p>
   </section>
 
@@ -414,11 +415,11 @@ droplet 2 = seg 4 + seg 6 + seg 7
     </div>
 
     <div class="quiz">
-      <p class="quiz-q">צוות מציע לוותר על השדה <span dir="ltr">RS</span> ועל הטיפות העודפות, ולכתוב כל מקטע פעם אחת. מה הסיכון העיקרי?</p>
+      <p class="quiz-q">קובץ חולק לשמונה מקטעים. צוות א כתב כל מקטע במולקולה אחת, ובסך הכול <span dir="ltr">8</span> מולקולות. צוות ב כתב <span dir="ltr">12</span> טיפות שונות בשיטת <span dir="ltr">DNA Fountain</span>. אצל כל צוות אבדה מולקולה אחת. מה אפשר לשחזר?</p>
       <ul class="quiz-opts">
-        <li><button data-feedback="פחות תוספות דווקא מגדילות את חלק המידע בכל מולקולה.">המולקולות יהיו צפופות פחות</button></li>
-        <li><button data-correct="true" data-feedback="נכון. הסינתזה והריצוף אינם מושלמים, והיתירות היא שמאפשרת לשחזר למרות זאת.">שגיאה או אובדן של מולקולה אחת יהפכו לאובדן מידע</button></li>
-        <li><button data-feedback="התרגום נעשה לפי הטבלה, והוא לא תלוי בשדה RS.">לא יהיה אפשר לתרגם ביטים לבסיסים</button></li>
+        <li><button data-feedback="אצל צוות א זה נכון. אצל צוות ב כל טיפה מערבבת כמה מקטעים, והמקטעים האלה מופיעים גם בטיפות אחרות.">בשני הצוותים חסר מקטע אחד, כי בשניהם אבדה מולקולה אחת</button></li>
+        <li><button data-correct="true" data-feedback="נכון. אצל צוות א המקטע היה כתוב רק במקום אחד. אצל צוות ב נשארו 11 טיפות לשמונה מקטעים. זה לא מובטח, כי זה תלוי באילו מקטעים יש בכל טיפה, אבל בשביל זה יוצרים יותר טיפות ממספר המקטעים.">אצל צוות א חסר מקטע, ואצל צוות ב יש סיכוי לשחזר את כל הקובץ</button></li>
+        <li><button data-feedback="ערבוב לא מונע שחזור. טיפה עם מקטע אחד מגלה אותו, ומחסרים אותו משאר הטיפות.">אצל צוות א חסר מקטע, ואצל צוות ב הכול אבד, כי המקטעים מעורבבים</button></li>
       </ul>
     </div>
   </section>

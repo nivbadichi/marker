@@ -94,11 +94,11 @@ match(query):
       <li>המילים הנפוצות באות אחריהן, בסדר הפוך לשכיחות: הנפוצה ביותר אחרונה.</li>
     </ul>
     <p>כך אפשר לסדר את המילים של כל מסמך ושל כל הצעה.</p>
+    <p><strong>תרגיל: מהו הסדר של ההצעה?</strong> דוגמת המחשה, לא מהשקפים. הנפוצות (מהנפוצה ביותר): <span dir="ltr">the,&nbsp;new,&nbsp;phone</span>. ההצעה: <span dir="ltr">{new,&nbsp;zoom,&nbsp;the,&nbsp;lens,&nbsp;phone}</span>.</p>
     <div class="reveal">
-      <button class="reveal-btn" type="button" data-hide="הסתרת התרגיל">תרגיל: מהו הסדר של ההצעה?</button>
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
       <div class="reveal-body" hidden>
-        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong> רשימת הנפוצות (מהנפוצה ביותר): <span dir="ltr">the, new, phone</span>. ההצעה: <span dir="ltr">{new, zoom, the, lens, phone}</span>.</div>
-        <div class="reveal-step">קודם המילים שאינן ברשימה, לקסיקוגרפית: <span dir="ltr">lens, zoom</span>. אחריהן הנפוצות מהנדירה לשכיחה: <span dir="ltr">phone, new, the</span>.</div>
+        <div class="reveal-step">קודם המילים שאינן ברשימה, לקסיקוגרפית: <span dir="ltr">lens,&nbsp;zoom</span>. אחריהן הנפוצות מהנדירה לשכיחה: <span dir="ltr">phone,&nbsp;new,&nbsp;the</span>.</div>
       </div>
     </div>
     <p class="source-tag">מקור: <span dir="ltr">advertising-web.pdf</span>, עמ׳ 41–42</p>
@@ -117,7 +117,7 @@ match(query):
     <aside class="callout callout-warn">
       <p>
         בציור, שלב <span dir="ltr">(c)</span> כתוב “<span dir="ltr">Rehash w</span>”. מה שמגובב מחדש הוא ההצעה <span dir="ltr">b</span>, לפי המילה הבאה שלה,
-        כמו בשלב <span dir="ltr">c</span> של האלגוריתם בעמ׳ 44 (הבלוק הבא).
+        כמו בשלב <span dir="ltr">c</span> של האלגוריתם בעמ׳ 44 (הבלוק הבא). (בדיקה של האתר, לא מהשקף.)
       </p>
     </aside>
     <p class="source-tag">מקור: <span dir="ltr">advertising-web.pdf</span>, עמ׳ 43, 45</p>
@@ -152,10 +152,10 @@ output matched bids</code></pre>
     <table>
       <thead><tr><th>הצעה</th><th>מילים לפי הסדר</th></tr></thead>
       <tbody>
-        <tr><td>הצעה <span dir="ltr">b<sub>1</sub></span></td><td>רשימה: <span dir="ltr">zoom</span></td></tr>
-        <tr><td>הצעה <span dir="ltr">b<sub>2</sub></span></td><td>רשימה: <span dir="ltr">phone, new</span></td></tr>
-        <tr><td>הצעה <span dir="ltr">b<sub>3</sub></span></td><td>רשימה: <span dir="ltr">camera, new</span></td></tr>
-        <tr><td>הצעה <span dir="ltr">b<sub>4</sub></span></td><td>רשימה: <span dir="ltr">battery, phone</span></td></tr>
+        <tr><td>הצעה <span dir="ltr">b<sub>1</sub></span></td><td><span dir="ltr">zoom</span></td></tr>
+        <tr><td>הצעה <span dir="ltr">b<sub>2</sub></span></td><td><span dir="ltr">phone, new</span></td></tr>
+        <tr><td>הצעה <span dir="ltr">b<sub>3</sub></span></td><td><span dir="ltr">camera, new</span></td></tr>
+        <tr><td>הצעה <span dir="ltr">b<sub>4</sub></span></td><td><span dir="ltr">battery, phone</span></td></tr>
       </tbody>
     </table>
     <p>המסמך: <span dir="ltr">“new camera with new phone”</span>.</p>
@@ -270,11 +270,11 @@ output matched bids</code></pre>
     </div>
 
     <div class="quiz">
-      <p class="quiz-q">למה לא לפתור את בעיית המסמכים כמו התאמה מדויקת, ולחפש בטבלה כל תת-קבוצה של מילות המייל?</p>
+      <p class="quiz-q">במייל יש 100 מילים שונות, ובכל הצעה יש עד 3 מילים. מתכנת מציע לחפש בטבלת הגיבוב כל קבוצה של עד 3 מילים מהמייל. מגיעים מאות מיילים בשנייה. מה נכון לומר על ההצעה שלו?</p>
       <ul class="quiz-opts">
-        <li><button data-feedback="לא. אפשר לגבב הצעות על קבוצות מילים, כמו בהתאמה המדויקת. הבעיה היא כמות החיפושים.">אי אפשר לגבב קבוצה של מילים</button></li>
-        <li><button data-correct="true" data-feedback="נכון. למייל של 100 מילים יש הרבה מדי תת-קבוצות, אפילו אם מסתפקים בקטנות, ומסמכים מגיעים במאות בשנייה.">מספר תת-הקבוצות גדול מדי</button></li>
-        <li><button data-feedback="לא. אינדקס גיבוב להצעות עדיין אפשרי; המגבלה כאן היא מספר תת-הקבוצות לחיפוש.">אי אפשר להחזיק אינדקס להצעות</button></li>
+        <li><button data-feedback="לא. 300 הוא 100 כפול 3, אבל צריך לספור קבוצות. כבר מספר הזוגות מתוך 100 מילים הוא 4,950.">זה מעשי: כ-300 חיפושים לכל מייל</button></li>
+        <li><button data-correct="true" data-feedback="נכון. 100 מילים בודדות, 4,950 זוגות ו-161,700 שלשות הם 166,750 חיפושים למייל אחד. כפול מאות מיילים בשנייה מקבלים עשרות מיליוני חיפושים בכל שנייה.">זה יקר מדי: יותר מ-166,000 חיפושים לכל מייל</button></li>
+        <li><button data-feedback="לא. כל הצעה היא קבוצה של עד 3 מילים, ולכן אם כל מילותיה במייל, אחד החיפושים ימצא אותה. הבעיה היא כמות החיפושים.">זה יפספס הצעות שכל המילים שלהן במייל</button></li>
       </ul>
     </div>
   </section>

@@ -15,6 +15,7 @@
   <section class="lesson-block">
     <h2>1. מעקרונות לשרטוט</h2>
     <p>פרק <a href="25-high-availability.html">זמינות גבוהה</a> הסביר מה מחפשים: לחסל כל נקודה שכשל בה מפיל את השירות (<span class="term" data-term="spof"><span dir="ltr">SPoF</span></span>). פרק <a href="10-planning-a-vpc.html">תכנון VPC</a> הסביר איך מחלקים רשת לחלקים ציבוריים ופרטיים בשני אזורי זמינות. במפגש 9 שני הנושאים נפגשים: תכנון, תיעוד ובנייה של ארכיטקטורה שלמה.</p>
+    <p>המצגת מונה שלושה כלים נגד <span dir="ltr">SPoF</span>: <span dir="ltr">Auto Scaling</span> לשרתים, מעבר אוטומטי (<span dir="ltr">failover</span>) לכל הרכיבים, ופריסה ב-<span dir="ltr">Multi AZ</span>.</p>
     <p>כל רכיב בשרטוט עונה על אחת משלוש שאלות:</p>
     <ul>
       <li>איך בקשה של משתמש <strong>נכנסת</strong>, גם כשאחד השרתים נפל?</li>
@@ -47,10 +48,10 @@
         <path d="M270 22H300" style="fill:none;stroke:var(--ink);stroke-width:1.3"/>
         <rect x="5" y="88" width="390" height="502" rx="12" style="fill:var(--bg);stroke:var(--ink-soft);stroke-width:1.5"/>
         <text x="18" y="108" text-anchor="start" font-size="13" font-weight="700" style="fill:var(--ink)">VPC</text>
-        <rect x="14" y="182" width="176" height="106" rx="9" style="fill:var(--tint);stroke:var(--line);stroke-width:1.5"/><text x="24" y="202" text-anchor="start" font-size="11.5" font-weight="600" style="fill:var(--ink-soft)">Public 1A</text><rect x="130" y="190" width="52" height="16" rx="8" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1"/><text x="156" y="202" text-anchor="middle" font-size="10" font-weight="400" style="fill:var(--ink-soft)">Routes</text>
-        <rect x="210" y="182" width="176" height="106" rx="9" style="fill:var(--tint);stroke:var(--line);stroke-width:1.5"/><text x="220" y="202" text-anchor="start" font-size="11.5" font-weight="600" style="fill:var(--ink-soft)">Public 1B</text><rect x="326" y="190" width="52" height="16" rx="8" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1"/><text x="352" y="202" text-anchor="middle" font-size="10" font-weight="400" style="fill:var(--ink-soft)">Routes</text>
-        <rect x="14" y="366" width="176" height="214" rx="9" style="fill:var(--surface-2);stroke:var(--line);stroke-width:1.5"/><text x="24" y="570" text-anchor="start" font-size="11.5" font-weight="600" style="fill:var(--ink-soft)">Private 1A</text><rect x="130" y="558" width="52" height="16" rx="8" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1"/><text x="156" y="570" text-anchor="middle" font-size="10" font-weight="400" style="fill:var(--ink-soft)">Routes</text>
-        <rect x="210" y="366" width="176" height="214" rx="9" style="fill:var(--surface-2);stroke:var(--line);stroke-width:1.5"/><text x="220" y="570" text-anchor="start" font-size="11.5" font-weight="600" style="fill:var(--ink-soft)">Private 1B</text><rect x="326" y="558" width="52" height="16" rx="8" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1"/><text x="352" y="570" text-anchor="middle" font-size="10" font-weight="400" style="fill:var(--ink-soft)">Routes</text>
+        <rect x="14" y="182" width="176" height="106" rx="9" style="fill:var(--tint);stroke:var(--line);stroke-width:1.5"/><text x="24" y="202" text-anchor="start" font-size="11.5" font-weight="600" style="fill:var(--ink-soft)">Public 1A</text><rect x="130" y="190" width="52" height="16" rx="8" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1"/><text x="156" y="202" text-anchor="middle" font-size="12.5" font-weight="400" style="fill:var(--ink-soft)">Routes</text>
+        <rect x="210" y="182" width="176" height="106" rx="9" style="fill:var(--tint);stroke:var(--line);stroke-width:1.5"/><text x="220" y="202" text-anchor="start" font-size="11.5" font-weight="600" style="fill:var(--ink-soft)">Public 1B</text><rect x="326" y="190" width="52" height="16" rx="8" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1"/><text x="352" y="202" text-anchor="middle" font-size="12.5" font-weight="400" style="fill:var(--ink-soft)">Routes</text>
+        <rect x="14" y="366" width="176" height="214" rx="9" style="fill:var(--surface-2);stroke:var(--line);stroke-width:1.5"/><text x="24" y="570" text-anchor="start" font-size="11.5" font-weight="600" style="fill:var(--ink-soft)">Private 1A</text><rect x="130" y="558" width="52" height="16" rx="8" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1"/><text x="156" y="570" text-anchor="middle" font-size="12.5" font-weight="400" style="fill:var(--ink-soft)">Routes</text>
+        <rect x="210" y="366" width="176" height="214" rx="9" style="fill:var(--surface-2);stroke:var(--line);stroke-width:1.5"/><text x="220" y="570" text-anchor="start" font-size="11.5" font-weight="600" style="fill:var(--ink-soft)">Private 1B</text><rect x="326" y="558" width="52" height="16" rx="8" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1"/><text x="352" y="570" text-anchor="middle" font-size="12.5" font-weight="400" style="fill:var(--ink-soft)">Routes</text>
         <rect x="42" y="382" width="316" height="72" rx="9" style="fill:none;stroke:var(--plum);stroke-width:1.8;stroke-dasharray:7 4"/>
         <path d="M200 38V74" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#a)"/>
         <text x="208" y="60" text-anchor="start" font-size="11.5" font-weight="600" style="fill:var(--ink-soft)">SSL</text>
@@ -89,7 +90,7 @@
         <tr><td><span class="term" data-term="auto-scaling-group"><span dir="ltr">Auto Scaling Group</span></span></td><td>סביב שרתי ה-<span dir="ltr">Web</span>, על פני שתי הרשתות הפרטיות</td><td>שני השרתים שייכים לקבוצה אחת שיכולה לגדול ולקטון</td></tr>
         <tr><td><span class="term" data-term="bastion-host"><span dir="ltr">Bastion</span></span></td><td>רשת ציבורית <span dir="ltr">1A</span> בלבד</td><td>הכניסה של המנהל לשני שרתי ה-<span dir="ltr">Web</span></td></tr>
         <tr><td><span class="term" data-term="nat-gateway"><span dir="ltr">NAT</span></span></td><td>אחד בכל רשת ציבורית</td><td>היציאה של הרשת הפרטית באותו צד</td></tr>
-        <tr><td>בסיסי הנתונים <span dir="ltr">M</span> ו-<span dir="ltr">S</span></td><td>אחד בכל רשת פרטית</td><td>זוג שמחובר בקו דו-כיווני</td></tr>
+        <tr><td>בסיסי הנתונים <span dir="ltr">M</span> ו-<span dir="ltr">S</span></td><td>אחד בכל רשת פרטית</td><td>זוג שמחובר בקו מקווקו דו-כיווני. השקף לא מפרש את האותיות; כאן הן נקראות כראשי (<span dir="ltr">M</span>) ומשני (<span dir="ltr">S</span>)</td></tr>
         <tr><td><span class="term" data-term="route-table"><span dir="ltr">Route Table</span></span></td><td>ליד כל רשת משנה</td><td>לכל רשת טבלת ניתוב משלה</td></tr>
       </tbody>
     </table>
@@ -211,7 +212,7 @@
     <aside class="callout callout-warn">
       <p>הכלל במצגת הוא מעבר אוטומטי לכל הרכיבים. הבדיקה הזו מראה למה המילה "לכל" חשובה: רכיב אחד שצויר פעם אחת מספיק כדי להשאיר חור.</p>
     </aside>
-    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L9</span>, דפים 23–31 (לפי מספור הצופה של דרייב). הבדיקה והמסקנה על ה-<span dir="ltr">Bastion</span> הן של האתר, לפי השרטוט בדף 31</p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L9</span>, דפים 23–31 (לפי מספור הצופה של דרייב). הבדיקה והמסקנות הן של האתר, לפי השרטוט בדף 31. גם הקריאה של <span dir="ltr">S</span> כמחליף של <span dir="ltr">M</span> היא הסקה של האתר</p>
   </section>
 
   <section class="lesson-block">
@@ -316,7 +317,7 @@
       <ul class="quiz-opts">
         <li><button data-feedback="ה-NAT נותן יציאה לרשת פרטית, וחוסם כניסה מבחוץ. הוא לא יכול לעזור כאן."><span dir="ltr">NAT Gateway</span> ברשת הציבורית, שיכניס את הבקשה</button></li>
         <li><button data-feedback="ה-Bastion הוא דרך למנהל להגיע לרשת פרטית, לא תנאי לגלישה לשרת ציבורי."><span dir="ltr">Bastion Host</span> שיעביר את הבקשה</button></li>
-        <li><button data-correct="true" data-feedback="נכון. כדי שהאינטרנט יפתח חיבור צריך גם כתובת ציבורית וגם קבוצת אבטחה שמרשה. הראשון קיים, השני חסר."><span dir="ltr">Security Group</span> שמרשה את החיבור</button></li>
+        <li><button data-correct="true" data-feedback="נכון. כדי שהאינטרנט יפתח חיבור צריך גם כתובת ציבורית וגם קבוצת אבטחה שמרשה. הראשונה קיימת, השנייה חסרה."><span dir="ltr">Security Group</span> שמרשה את החיבור</button></li>
       </ul>
     </div>
   </section>

@@ -60,7 +60,7 @@ window.STUDY_HUB = {
         { slug: 'algorithm-design', title: 'שיטות בתכנון אלגוריתמים', titleEn: 'Methods in Algorithm Design',
           mark: 'א', color: 'sage', chapters: 39,
           desc: 'אלגוריתמי קירוב, קירוב בעזרת תכנון ליניארי ודואליות, מציאת פריטים דומים עם Minhash ו-LSH, אשכולות, פרסום ברשת, מערכות המלצה, ותרגילים עם פתרונות.',
-          chips: ['פרופ׳ אביבית לוי'] }
+          chips: ['פרופ׳ אביבית לוי', 'בהמשך הסמסטר: עוד 2 נושאים'] }
       ]
     }
     // {

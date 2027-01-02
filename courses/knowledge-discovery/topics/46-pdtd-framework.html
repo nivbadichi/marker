@@ -21,14 +21,14 @@
         <tr><td><span class="term" data-term="topology-vector">וקטור טופולוגיה</span> (<span dir="ltr">Topology vector</span>)</td><td>פרופיל של <span dir="ltr">20</span> תאים (<span dir="ltr">bins</span>): <span dir="ltr">D = (d<sub>1</sub>, d<sub>2</sub>, …, d<sub>20</sub>)</span>, מנורמל ב-<span dir="ltr">L1</span> כדי להשוות צורות</td></tr>
         <tr><td>מדדים סקלריים (<span dir="ltr">Scalar indices</span>)</td><td>שלושה מספרים: <span dir="ltr">DAI</span> לאסימטריה, <span dir="ltr">DCC</span> להתקבצות, <span dir="ltr">KLD</span> להבדל בין התפלגויות</td></tr>
         <tr><td><span dir="ltr">Functional PCA</span></td><td>הופך את הפרופיל לקו רציף, ומוצא את צורות השינוי העיקריות</td></tr>
-        <tr><td>מטריקת <span dir="ltr">DTD</span></td><td>מרחק בין כל שני חלבונים, לפי מרחק <span dir="ltr">Wasserstein</span></td></tr>
+        <tr><td>מטריקת <span dir="ltr">DTD</span></td><td>מרחק בין כל שני חלבונים, לפי מרחק <span dir="ltr">Wasserstein</span>: <span dir="ltr" style="white-space:nowrap">DTD(P, Q) = W<sub>1</sub>(D<sup>P</sup>, D<sup>Q</sup>)</span></td></tr>
       </tbody>
     </table>
     <aside class="callout callout-key">
       <p>הרעיון המשותף: הופכים סדרה לאורך הרצף למאפיינים שמודל סיווג יכול להשתמש בהם.</p>
     </aside>
     <p>השקפים לא כותבים מה פירוש ראשי התיבות <span dir="ltr">PDTD</span>. את <span dir="ltr">DTD</span> הם כן מפרשים: <span dir="ltr">Disorder Topology Distance</span>.</p>
-    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 71–72</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 70–72, 76</p>
   </section>
 
   <section class="lesson-block">
@@ -67,11 +67,11 @@ DAI &lt; 0   N-terminal enrichment</code></pre>
 
 high DCC   block-like IDR organization</code></pre>
     <div class="reveal">
-      <p><strong>דוגמה מחושבת:</strong> שני חלבונים באורך <span dir="ltr">500</span>, ולשניהם <span dir="ltr">150</span> חומצות אמיניות לא מסודרות. בחלבון <span dir="ltr">A</span> הן בגוש אחד. בחלבון <span dir="ltr">B</span> הן בשלושה קטעים: <span dir="ltr">40</span>, <span dir="ltr">50</span> ו-<span dir="ltr">60</span>. בחלבון <span dir="ltr">A</span> נמדד <span dir="ltr" style="white-space:nowrap">D<sub>Nterm</sub> = 10</span> ו-<span dir="ltr" style="white-space:nowrap">D<sub>Cterm</sub> = 120</span>, ובחלבון <span dir="ltr">B</span> נמדד <span dir="ltr" style="white-space:nowrap">D<sub>Nterm</sub> = 50</span> ו-<span dir="ltr" style="white-space:nowrap">D<sub>Cterm</sub> = 50</span>. בשניהם <span dir="ltr" style="white-space:nowrap">D<sub>total</sub> = 150</span>.</p>
+      <p><strong>דוגמה מחושבת:</strong> שני חלבונים באורך <span dir="ltr">500</span>, ולשניהם <span dir="ltr">150</span> חומצות אמיניות לא מסודרות. בחלבון <span dir="ltr">A</span> הן בגוש אחד. בחלבון <span dir="ltr">B</span> הן בשלושה קטעים: <span dir="ltr">40</span>, <span dir="ltr">50</span> ו-<span dir="ltr">60</span>. בחלבון <span dir="ltr">A</span> נמדד <span dir="ltr" style="white-space:nowrap">D<sub>Nterm</sub> = 0</span> ו-<span dir="ltr" style="white-space:nowrap">D<sub>Cterm</sub> = 110</span>, ובחלבון <span dir="ltr">B</span> נמדד <span dir="ltr" style="white-space:nowrap">D<sub>Nterm</sub> = 50</span> ו-<span dir="ltr" style="white-space:nowrap">D<sub>Cterm</sub> = 50</span>. בשניהם <span dir="ltr" style="white-space:nowrap">D<sub>total</sub> = 150</span>.</p>
       <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
       <div class="reveal-body" hidden>
         <div class="reveal-step"><strong>דוגמה של האתר, לא מהשקפים.</strong> אחוז אי-הסדר זהה: <span dir="ltr" style="white-space:nowrap">150 / 500 = 30%</span>.</div>
-        <div class="reveal-step"><strong>חלבון A:</strong> <span dir="ltr" style="white-space:nowrap">DAI = (120 − 10) / 150 ≈ 0.73</span>, <span dir="ltr" style="white-space:nowrap">DCC = 150 / 500 = 0.30</span>.</div>
+        <div class="reveal-step"><strong>חלבון A:</strong> <span dir="ltr" style="white-space:nowrap">DAI = (110 − 0) / 150 ≈ 0.73</span>, <span dir="ltr" style="white-space:nowrap">DCC = 150 / 500 = 0.30</span>.</div>
         <div class="reveal-step"><strong>חלבון B:</strong> <span dir="ltr" style="white-space:nowrap">DAI = (50 − 50) / 150 = 0</span>. האורך הממוצע הוא <span dir="ltr" style="white-space:nowrap">(40 + 50 + 60) / 3 = 50</span>, ולכן <span dir="ltr" style="white-space:nowrap">DCC = 50 / 500 = 0.10</span>.</div>
         <div class="reveal-step">שני מספרים קטנים כבר מבדילים בין שני חלבונים שהאחוז הכללי לא הבדיל ביניהם.</div>
       </div>
@@ -86,7 +86,7 @@ high DCC   block-like IDR organization</code></pre>
   </section>
 
   <section class="lesson-block">
-    <h2>4. דיברגנס KL: כמה שונות שתי התפלגויות</h2>
+    <h2>4. <span dir="ltr">KL divergence</span>: כמה שונות שתי התפלגויות</h2>
     <p><span class="term" data-term="kl-divergence">KL divergence</span> (<span dir="ltr">Kullback–Leibler divergence</span>) הוא מדד של <span class="term" data-term="entropy">אנטרופיה</span> יחסית. הוא מודד כמה מידע הולך לאיבוד כשמשתמשים בהתפלגות אחת כקירוב להתפלגות אחרת. <span dir="ltr">P</span> ו-<span dir="ltr">Q</span> הן שתי התפלגויות:</p>
 <pre><code>D_KL(P || Q)
   = Σ_i P(i) · log( P(i) / Q(i) )</code></pre>
@@ -139,7 +139,7 @@ Z = X_norm · W</code></pre>
 
   <section class="lesson-block">
     <h2>6. מרחק Wasserstein: כמה רחוק צריך להזיז</h2>
-    <p>מדד <span dir="ltr">DTD</span> (<span dir="ltr">Disorder Topology Distance</span>) הוא מרחק בין שני חלבונים, ומבוסס על <span class="term" data-term="wasserstein-distance">מרחק Wasserstein</span>. לפי השקף, היתרון שלו הוא רגישות גיאומטרית: הוא מרגיש <strong>לאן</strong> אי-הסדר זז לאורך החלבון. הנוסחה:</p>
+    <p>מדד <span dir="ltr">DTD</span> (<span dir="ltr">Disorder Topology Distance</span>) הוא מרחק בין שני חלבונים, ומבוסס על <span class="term" data-term="wasserstein-distance">מרחק Wasserstein</span>. לפי השקף, היתרון שלו הוא רגישות גיאומטרית: הוא מרגיש <strong>לאן</strong> אי-הסדר זז לאורך החלבון. בעמ׳ 72 הוא נכתב בקיצור <span dir="ltr" style="white-space:nowrap">DTD(P, Q) = W<sub>1</sub>(D<sup>P</sup>, D<sup>Q</sup>)</span>, כלומר מרחק <span dir="ltr">Wasserstein</span> בין שני וקטורי הטופולוגיה. הנוסחה המלאה:</p>
 <pre><code>D_ij = Σ_(k=1..20) | A_k - B_k |
 
 A_k = Σ_(m=1..k) p_im    protein i
@@ -224,7 +224,7 @@ Q2 = (0.1, 0.1, 0.1, 0.1, 0.6)  far</code></pre>
     <aside class="callout callout-exam">
       <p>המשפט שמודגש באדום בשקף האחרון: ההתפלגות אומרת איך הערכים מפוזרים, והמבנה הספקטרלי אומר אילו כיוונים ורכיבים פנימיים יוצרים את הפיזור הזה.</p>
     </aside>
-    <p>זה גם מסביר למה במסגרת יש גם <span dir="ltr">FPCA</span> וגם <span dir="ltr">DTD</span>. הראשון מפרק את השינוי לצורות, והשני נותן מספר אחד של מרחק בין שני פרופילים.</p>
+    <p>הערה של האתר: זה יכול להסביר למה במסגרת יש גם <span dir="ltr">FPCA</span> וגם <span dir="ltr">DTD</span>. הראשון מפרק את השינוי לצורות, והשני נותן מספר אחד של מרחק בין שני פרופילים.</p>
     <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 78–79</p>
   </section>
 

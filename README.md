@@ -20,19 +20,19 @@
 
 | קורס | על מה |
 |---|---|
-| [תכנות מערכות](https://nivbadichi.github.io/marker/courses/system-programming/index.html) | מערכת ההפעלה וה-kernel, מצבי המעבד, מהמחשב הריק עד מערכת מותקנת, מערכת הקבצים EXT4, קריאות מערכת ויצירת תהליכים |
+| [תכנות מערכות](https://nivbadichi.github.io/marker/courses/system-programming/index.html) | מערכת ההפעלה וה-kernel, מצבי המעבד, מהמחשב הריק עד מערכת מותקנת, מערכת הקבצים EXT4, קריאות מערכת, ויצירת תהליכים מ-fork ועד execve ו-wait4 |
 | [הנדסת אבטחה](https://nivbadichi.github.io/marker/courses/security-engineering/index.html) | קריפטוגרפיה, תקיפות רשת ו-TLS, אבטחת אפליקציות ווב, קוד מאובטח, אבטחת מערכת ההפעלה ונוזקות |
 | [תכנות מדעי בשפת פייתון](https://nivbadichi.github.io/marker/courses/scientific-python/index.html) | מחזור החיים של הנתונים, יסודות פייתון, מבני נתונים, ביטויים רגולריים, NumPy, pandas, Matplotlib ו-Seaborn, ומבוא ללמידת מכונה |
-| [מחשוב ענן](https://nivbadichi.github.io/marker/courses/cloud-computing/index.html) | מודלי שירות ומימוש, התשתית הגלובלית של AWS, רשתות בענן, אחסון ומחשוב, Linux, זוגות מפתחות וזמינות גבוהה |
-| [שיטות בהנדסת תוכנה](https://nivbadichi.github.io/marker/courses/software-engineering/index.html) | מחזור החיים של מערכת תוכנה דרך פרויקט צוות: תהליכי פיתוח, טרום-דרישות, דרישות ומסמך ה-SRS, ארכיטקטורה, מימוש ותבניות עיצוב |
+| [מחשוב ענן](https://nivbadichi.github.io/marker/courses/cloud-computing/index.html) | מודלי שירות ומימוש, התשתית הגלובלית של AWS, רשתות בענן, אחסון ומחשוב, Linux, זוגות מפתחות ותכנון ארכיטקטורה בזמינות גבוהה |
+| [שיטות בהנדסת תוכנה](https://nivbadichi.github.io/marker/courses/software-engineering/index.html) | מחזור החיים של מערכת תוכנה דרך פרויקט צוות: תהליכי פיתוח ו-Agile, טרום-דרישות, דרישות ומסמך ה-SRS, ארכיטקטורה, מימוש ותבניות עיצוב |
 | [מבוא לאוטומטים ושפות פורמליות](https://nivbadichi.github.io/marker/courses/automata/index.html) | מילים ושפות, אוטומטים סופיים דטרמיניסטיים ולא דטרמיניסטיים, מזעור, ביטויים רגולריים ולמת הניפוח, עם קישורים ליחידות באתר המרצה, מבחן לדוגמה ומבחני עבר |
 
 **תואר שני בהנדסת תוכנה · סמסטר א׳ · תשפ״ז**
 
 | קורס | על מה |
 |---|---|
-| [שיטות בגילוי ידע](https://nivbadichi.github.io/marker/courses/knowledge-discovery/index.html) | תהליך ה-KDD, עצי החלטה, הערכת מודלים, אשכולות, ייצוג ידע, רשתות נוירונים, זיהוי חריגות, ביואינפורמטיקה |
-| [שיטות בתכנון אלגוריתמים](https://nivbadichi.github.io/marker/courses/algorithm-design/index.html) | אלגוריתמי קירוב, קירוב בעזרת תכנון ליניארי ודואליות, מציאת פריטים דומים עם Minhash ו-LSH, אשכולות, ותרגילים, חלקם עם פתרונות |
+| [שיטות בגילוי ידע](https://nivbadichi.github.io/marker/courses/knowledge-discovery/index.html) | תהליך ה-KDD, עצי החלטה, הערכת מודלים, אשכולות, ייצוג ידע, רשתות נוירונים, זיהוי חריגות, ביואינפורמטיקה, אחסון ב-DNA וסדרות עתיות |
+| [שיטות בתכנון אלגוריתמים](https://nivbadichi.github.io/marker/courses/algorithm-design/index.html) | אלגוריתמי קירוב, קירוב בעזרת תכנון ליניארי ודואליות, מציאת פריטים דומים עם Minhash ו-LSH, אשכולות, פרסום ברשת, מערכות המלצה, ותרגילים, חלקם עם פתרונות |
 
 קורס שעוד רץ: נושאים שעוד לא נלמדו מופיעים במפה כ"בקרוב", והופכים לפרקים כשההרצאה מגיעה.
 

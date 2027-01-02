@@ -26,7 +26,7 @@
     <aside class="callout callout-note">
       <p>המקום של <span dir="ltr">XP</span> בין השיטות הזריזות, והסיבה ש-<span dir="ltr">Scrum</span> צריך אותה, נמצאים ב<a href="10-agile.html">פרק 10</a>. הפרק הזה נכנס לפרקטיקות עצמן.</p>
     </aside>
-    <p class="source-tag">מקור: <span dir="ltr">agile-development.pdf</span>, עמ׳ 17</p>
+    <p class="source-tag">מקור: <span dir="ltr">agile-development.pdf</span>, עמ׳ 17. הניסוח בפסקה הראשונה הוא הסבר של האתר</p>
   </section>
 
   <section class="lesson-block">
@@ -118,18 +118,21 @@
       </tbody>
     </table>
     <p>
-      לשיפור המתמיד קוראים <span class="term" data-term="refactoring" dir="ltr">Refactoring</span>: הצוות מחפש שיפורים אפשריים בתוכנה ומבצע אותם גם כשאין בהם צורך מיידי. <a href="10-agile.html">פרק 10</a> מוסיף את הגבול: ההתנהגות החיצונית לא משתנה.
+      לשיפור המתמיד קוראים <span class="term" data-term="refactoring" dir="ltr">Refactoring</span> (בפרק 10: שכתוב קוד מתמיד): הצוות מחפש שיפורים אפשריים בתוכנה ומבצע אותם גם כשאין בהם צורך מיידי. <a href="10-agile.html">פרק 10</a> מוסיף את הגבול: ההתנהגות החיצונית לא משתנה.
       לפי המצגת, הקוד נהיה מובן יותר ולכן צריך פחות תיעוד, ושינויים קלים יותר כי הקוד בנוי היטב וברור.
     </p>
+    <aside class="callout callout-note">
+      <p>בפרק 10 העיקרון "לקבל את השינוי" אומר לתכנן מערכת שקולטת שינויים (עמ׳ 6). <span dir="ltr">XP</span> מגיעה לשם בדרך אחרת: לא מנחשים מראש איזה שינוי יבוא, אלא שומרים על קוד נקי שקל לשנות (עמ׳ 23).</p>
+    </aside>
     <aside class="callout callout-warn">
       <p>יש שינויים שדורשים לשנות את הארכיטקטורה עצמה (<span dir="ltr">architecture refactoring</span>), והם יקרים הרבה יותר. שיפור מתמיד של הקוד לא פותר את זה.</p>
     </aside>
-    <p class="source-tag">מקור: <span dir="ltr">agile-development.pdf</span>, עמ׳ 23–24; <span dir="ltr">process-architecture.pdf</span>, עמ׳ 17. המסעדה היא דוגמה של האתר</p>
+    <p class="source-tag">מקור: <span dir="ltr">agile-development.pdf</span>, עמ׳ 6, 23–24; <span dir="ltr">process-models.pdf</span>, עמ׳ 11. המסעדה היא דוגמה של האתר</p>
   </section>
 
   <section class="lesson-block">
     <h2>6. דוגמאות לשיפור קוד</h2>
-    <p>המצגת נותנת שלוש דוגמאות: לארגן מחדש היררכיה של מחלקות כדי להסיר קוד כפול, לסדר ולשנות שמות של תכונות ומתודות כדי שיהיו מובנים, ולהחליף קוד שכתוב במקום בקריאה למתודה מספרייה. המטרות הן פישוט, גמישות ופחות כפילות.</p>
+    <p>המצגת נותנת שלוש דוגמאות: לארגן מחדש היררכיה של מחלקות כדי להסיר קוד כפול, לסדר ולשנות שמות של תכונות ומתודות כדי שיהיו מובנים, ולהחליף קוד שכתוב ישירות בתוך המתודה (<span dir="ltr">inline</span>) בקריאה למתודה מספרייה. המטרות הן פישוט, גמישות ופחות כפילות.</p>
     <p><strong>דוגמה ראשונה: הערה שאפשר לוותר עליה.</strong> לפני:</p>
 <pre><code>/** Sets the value of x.
   * @param x the horizontal position in pixels.
@@ -181,7 +184,7 @@ public void setX(int x) {
       <p>בשקף כתוב בצעד 4 <span dir="ltr">"Repeat steps 2-4"</span>, כלומר הצעד חוזר גם על עצמו. הכוונה הסבירה היא לחזור על צעדים 2 ו-3.</p>
     </aside>
     <p>הבדיקה בצעד 1 היא מה שמבדיל בין שיפור לניחוש: היא עברה לפני השינוי, ולכן אם היא נכשלת אחריו, השינוי הוא שגרם לזה.</p>
-    <p class="source-tag">מקור: <span dir="ltr">agile-development.pdf</span>, עמ׳ 30–31</p>
+    <p class="source-tag">מקור: <span dir="ltr">agile-development.pdf</span>, עמ׳ 30–31. ההסבר על הבדיקה בצעד 1 הוא של האתר</p>
   </section>
 
   <section class="lesson-block">
@@ -197,7 +200,7 @@ public void setX(int x) {
       כתיבת הבדיקה קודם מבהירה את הדרישה, כי צריך להחליט מה התוצאה הנכונה לפני שכותבים קוד. הבדיקה היא תוכנית ולא רק נתונים: היא עומדת בפני עצמה, מדמה את הקלט, ובודקת לבד שהתוצאה מתאימה למפרט.
       לרוב נשענים על מסגרת בדיקות כמו <span dir="ltr">JUnit</span>, שבה קל לכתוב בדיקות ולהריץ קבוצה שלמה שלהן.
     </p>
-    <p><strong>חמשת הצעדים לתכונה חדשה:</strong></p>
+    <p><strong>חמשת הצעדים לתכונה חדשה.</strong> זה התהליך שנקרא בפרק 10 פיתוח מונחה בדיקות (<span dir="ltr">TDD</span>):</p>
     <ol>
       <li>מריצים את כל בדיקות היחידה של הפרויקט ומוודאים שכולן עוברות.</li>
       <li>כותבים בדיקת יחידה לתכונה החדשה.</li>
@@ -216,15 +219,15 @@ public void setX(int x) {
       <li>מריצים את כל בדיקות היחידה של כל הפרויקט. זו <span class="term" data-term="regression-testing">בדיקת רגרסיה</span> (<span dir="ltr">Regression testing</span>): היא מוודאת שהקוד החדש לא שבר קוד של מישהו אחר.</li>
       <li>אם בדיקה אחרת נכשלה, ברור מיד מי שבר אותה, כי לפני השינוי הכול עבר. מתקנים את הכול, ורק אז מכניסים את השינוי למאגר הקוד (<span dir="ltr">repository</span>).</li>
     </ol>
-    <p class="source-tag">מקור: <span dir="ltr">agile-development.pdf</span>, עמ׳ 32–35, 40</p>
+    <p class="source-tag">מקור: <span dir="ltr">agile-development.pdf</span>, עמ׳ 32–35, 40. ההסבר על צעד 3 הוא של האתר</p>
   </section>
 
   <section class="lesson-block">
     <h2>9. איך נראית בדיקה טובה</h2>
     <p>כל בדיקה צריכה לענות עבר או נכשל (<span dir="ltr">pass/fail</span>). כך נראה פלט גרוע:</p>
 <pre><code>Now Testing Person.java:
-First Name: Tanner
-Last Name: Burke
+First Name: Test
+Last Name: User
 Age: 1</code></pre>
     <p>אין כאן תשובה. מי שקורא צריך לזכור בעצמו מה הגיל הנכון. פלט טוב אומר מה ציפו לקבל ומה התקבל:</p>
 <pre><code>Now Testing Person.java:
@@ -245,8 +248,11 @@ Summary: 2 tests passed, 1 failed.</code></pre>
         <tr><td>כמה חייב לעבור</td><td>100%, לפני שקוד נכנס למאגר</td><td>לא חייבות לעבור ב-100%</td></tr>
       </tbody>
     </table>
+    <aside class="callout callout-warn">
+      <p>בעמ׳ 17 כתוב שבנייה מתקבלת רק אם כל הבדיקות עברו, ובעמ׳ 37 שבדיקות קבלה לא חייבות לעבור ב-100%. הדרישה ל-100% בעמ׳ 37 היא על בדיקות היחידה.</p>
+    </aside>
     <p>במצב שבפלט למעלה אסור להכניס את הקוד למאגר: בדיקת יחידה אחת מתוך שלוש נכשלה.</p>
-    <p class="source-tag">מקור: <span dir="ltr">agile-development.pdf</span>, עמ׳ 34, 36–38</p>
+    <p class="source-tag">מקור: <span dir="ltr">agile-development.pdf</span>, עמ׳ 17, 34, 36–38. השם בפלט הוחלף</p>
   </section>
 
   <section class="lesson-block">
@@ -302,7 +308,7 @@ Summary: 2 tests passed, 1 failed.</code></pre>
       <tbody>
         <tr><td><span class="term" data-term="collective-ownership">בעלות משותפת</span> (<span dir="ltr">Collective ownership</span>)</td><td>לכולם יש גישה לכל הקוד, וכל מתכנת יכול לשנות כל חלק כשיש הזדמנות לשפר. הצוות הוא שיוצר את המוצר. לפי השקף זה עובד בצוותי <span dir="ltr">XP</span> ממושמעים</td></tr>
         <tr><td><span class="term" data-term="sustainable-pace">קצב שאפשר להתמיד בו</span> (<span dir="ltr">Sustainable pace</span>)</td><td>שבוע עבודה של 40 שעות. אסור לעבוד שעות נוספות שבועות ברצף, והצורך בהן הוא סימפטום של בעיה עמוקה יותר</td></tr>
-        <tr><td>פגישת עמידה יומית (<span dir="ltr">Daily standup</span>)</td><td>עומדים כדי שתהיה קצרה. כל אחד מסכם על מה יעבוד, מעלה בעיות וקשיים ויודע מה קורה. גם הזוגות הראשונים של היום נקבעים בה</td></tr>
+        <tr><td>פגישה יומית בעמידה (<span dir="ltr">Daily standup</span>)</td><td>עומדים כדי שתהיה קצרה. כל אחד מסכם על מה יעבוד, מעלה בעיות וקשיים ויודע מה קורה. גם הזוגות הראשונים של היום נקבעים בה</td></tr>
         <tr><td>אלה רק כללים (<span dir="ltr">Just rules</span>)</td><td>חברי הצוות מסכימים למלא את כולם. אפשר להסכים לשנות כלל, אבל חייבים לטפל בתופעות הלוואי של השינוי</td></tr>
       </tbody>
     </table>
@@ -330,11 +336,11 @@ Summary: 2 tests passed, 1 failed.</code></pre>
     <div class="reveal">
       <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
       <div class="reveal-body" hidden>
-        <div class="reveal-step"><strong>קלט א:</strong> 15 בטווח הבודד, ו-<span dir="ltr">15 × 2 = 30</span> בטווח היומי. הפלט <span dir="ltr">OK</span>, וזו בדיקה 4.</div>
-        <div class="reveal-step"><strong>קלט ב:</strong> 15 בטווח הבודד, אבל <span dir="ltr">15 × 6 = 90</span>, יותר מ-60. הפלט הוא שגיאה. המינון הבודד נכון והתדירות גבוהה מדי, ולכן זו בדיקה 1, והוא גם הצד הגבוה של בדיקה 3.</div>
-        <div class="reveal-step"><strong>קלט ג:</strong> <span dir="ltr">25 × 2 = 50</span> בטווח היומי, אבל 25 יותר מ-20. הפלט הוא שגיאה, וזה הצד הגבוה של בדיקה 2. קוד שבודק רק את הסכום היומי היה מאשר אותו בטעות.</div>
-        <div class="reveal-step"><strong>קלט ד:</strong> 5 בטווח הבודד, אבל <span dir="ltr">5 × 1 = 5</span>, פחות מ-10. הפלט הוא שגיאה, וזה הצד הנמוך של בדיקה 3.</div>
-        <div class="reveal-step"><strong>מה חסר:</strong> בדיקה 2 דורשת גם מינון בודד נמוך מדי. למשל 3 מ״ג 4 פעמים ביום: <span dir="ltr">3 × 4 = 12</span> בטווח היומי, אבל 3 פחות מ-5. בלי הקלט הזה כל הבדיקות יכולות לעבור גם אם הקוד שכח לבדוק את הגבול התחתון.</div>
+        <div class="reveal-step"><strong>קלט א:</strong> 15 בטווח הבודד, ו-<span dir="ltr">15 × 2 = 30</span> בטווח היומי. הפלט <span dir="ltr">OK</span>, וזו בדיקה 4.</div>
+        <div class="reveal-step"><strong>קלט ב:</strong> 15 בטווח הבודד, אבל <span dir="ltr">15 × 6 = 90</span>, יותר מ-60. הפלט הוא שגיאה. המינון הבודד נכון והתדירות גבוהה מדי, ולכן זו בדיקה 1, והוא גם הצד הגבוה של בדיקה 3.</div>
+        <div class="reveal-step"><strong>קלט ג:</strong> <span dir="ltr">25 × 2 = 50</span> בטווח היומי, אבל 25 יותר מ-20. הפלט הוא שגיאה, וזה הצד הגבוה של בדיקה 2. קוד שבודק רק את הסכום היומי היה מאשר אותו בטעות. המכפלה אמנם בטווח, אבל בדיקה 4 מיועדת לקלט תקין, וכאן המינון הבודד חורג.</div>
+        <div class="reveal-step"><strong>קלט ד:</strong> 5 בטווח הבודד, אבל <span dir="ltr">5 × 1 = 5</span>, פחות מ-10. הפלט הוא שגיאה, וזה הצד הנמוך של בדיקה 3.</div>
+        <div class="reveal-step"><strong>מה חסר:</strong> בדיקה 2 דורשת גם מינון בודד נמוך מדי. למשל 3 מ״ג 4 פעמים ביום: <span dir="ltr">3 × 4 = 12</span> בטווח היומי, אבל 3 פחות מ-5. בלי הקלט הזה כל הבדיקות יכולות לעבור גם אם הקוד שכח לבדוק את הגבול התחתון של המינון הבודד.</div>
       </div>
     </div>
     <p class="source-tag">מקור: <span dir="ltr">agile-development.pdf</span>, עמ׳ 39. הטווחים, הקלטים והחישובים של האתר, לא מהשקף</p>
@@ -373,7 +379,7 @@ Summary: 2 tests passed, 1 failed.</code></pre>
         <tr><td>מה צריך לקרות בהרצה הראשונה של בדיקה לתכונה חדשה</td><td class="hide">היא נכשלת</td></tr>
         <tr><td>מה בודקת בדיקת רגרסיה</td><td class="hide">שהקוד החדש לא שבר קוד קיים</td></tr>
         <tr><td>כמה בדיקות חייבות לעבור לפני כניסה למאגר</td><td class="hide">כל בדיקות היחידה. בדיקות קבלה לא חייבות לעבור ב-100%</td></tr>
-        <tr><td>מה הצורך בשעות נוספות מעיד</td><td class="hide">על בעיה עמוקה יותר</td></tr>
+        <tr><td>על מה מעיד הצורך בשעות נוספות</td><td class="hide">על בעיה עמוקה יותר</td></tr>
       </tbody>
     </table>
     <p class="source-tag">מקור: <span dir="ltr">agile-development.pdf</span>, עמ׳ 17, 20, 23, 31, 34–37, 48</p>
@@ -438,7 +444,7 @@ Summary: 2 tests passed, 1 failed.</code></pre>
     <div class="quiz">
       <p class="quiz-q">צוות עובד כבר שבוע שלישי ברצף 55 שעות, והמנהל מציע להמשיך כך עד השחרור. מה <span dir="ltr">XP</span> אומרת על המצב?</p>
       <ul class="quiz-opts">
-        <li><button data-feedback="אפשר לשנות כלל בהסכמה, אבל אז חייבים לטפל בתופעות הלוואי. כאן רק ממשיכים, בלי לשאול למה צריך את השעות.">מותר, אם כל חברי הצוות הסכימו לשנות את הכלל</button></li>
+        <li><button data-feedback="הכלל אוסר שעות נוספות שבועות ברצף ולא מחריג את התקופה שלפני שחרור. זה כבר השבוע השלישי.">מותר, כי מדובר רק בתקופה שלפני השחרור</button></li>
         <li><button data-correct="true" data-feedback="נכון. שעות נוספות שבועות ברצף אסורות, והצורך בהן הוא סימפטום, למשל של הערכות לא נכונות או של יותר מדי סיפורים בגרסה.">צריך לעצור ולחפש את הבעיה שיוצרת את הצורך בשעות</button></li>
         <li><button data-feedback="לפי המצגת התפוקה של זוג לא נמוכה מזו של שניים לחוד. הפיצול לא מטפל בסיבה לעומס.">צריך לעבור לעבודה ביחידים, כדי להכפיל את התפוקה</button></li>
       </ul>

@@ -65,11 +65,11 @@ window.COURSE = {
         { id: '10-agile', title: 'Agile, Scrum ו-XP', short: 'Agile',
           desc: 'למה Agile נולד, הערכים והעקרונות, איטרטיבי מול מצטבר, Scrum מההתחלה ועד הסגירה, מתי זריזות מתאימה, ומה קורה במערכות גדולות', minutes: 50, sources: ['process-architecture.pdf', 'process-models.pdf', 'agile-development.pdf'] },
         { id: '37-extreme-programming', title: 'Extreme Programming: סיפורים, בדיקות לפני הקוד ועבודה בזוגות', short: 'XP לעומק',
-          desc: 'מחזור הגרסה, סיפורי משתמש ומשימות, שיפור קוד מתמיד, כתיבת הבדיקה לפני הקוד, תכנות בזוגות וכללי הצוות', minutes: 40, sources: ['agile-development.pdf'] },
+          desc: 'מחזור הגרסה, סיפורי משתמש ומשימות, שיפור קוד מתמיד, כתיבת הבדיקה לפני הקוד, תכנות בזוגות וכללי הצוות', minutes: 40, sources: ['agile-development.pdf', 'process-models.pdf'] },
         { id: '11-devops-and-ai', title: 'DevOps, אספקה רציפה ופיתוח בעידן ה-AI', short: 'DevOps ו-AI',
           desc: 'CALMS, שלוש הדרכים, CI ו-CD, מדדי DORA, ומה AI משנה בתהליך', minutes: 30, sources: ['process-architecture.pdf', 'process-models.pdf'] },
         { id: '12-choosing-a-process', title: 'איך בוחרים תהליך לפרויקט', short: 'בחירת תהליך',
-          desc: 'הגורמים שמכריעים בין משמעת לזריזות, והמציאות ההיברידית', minutes: 20, sources: ['process-architecture.pdf', 'process-models.pdf', 'lifecycle-models.pdf'] }
+          desc: 'הגורמים שמכריעים בין משמעת לזריזות, והמציאות ההיברידית', minutes: 20, sources: ['process-architecture.pdf', 'process-models.pdf', 'lifecycle-models.pdf', 'agile-development.pdf'] }
       ]
     },
     {

@@ -7,8 +7,8 @@ and extend courses is in `CLAUDE.md`; why things are built this way is in `docs/
 
 - Marker (מרקר) is a free, static study site for software engineering courses at Shenkar: Hebrew,
   right-to-left, no sign-up. Progress is kept only in each visitor's own browser.
-- 8 public courses, 287 chapters, 31 more topics shown as "בקרוב" (coming soon), 1,945 quiz and
-  practice-exam questions with one right answer each, and 74 interactive examples.
+- 8 public courses, 307 chapters, 33 more topics shown as "בקרוב" (coming soon), 2,090 quiz and
+  practice-exam questions with one right answer each, and 76 interactive examples.
 - **Served** by GitHub Pages at https://nivbadichi.github.io/marker/ from the `main` branch of
   https://github.com/nivbadichi/marker. No build step and no packages.
 - **Publishing:** a push to `main` updates the live site. There is no staging copy, so look at the
@@ -21,15 +21,16 @@ and extend courses is in `CLAUDE.md`; why things are built this way is in `docs/
 ## The courses
 
 "Study aids" below means that a chapter has all three of: a think-first question, a hint ladder and a
-fill-in summary table. 226 chapters have them.
+fill-in summary table. 246 chapters have them.
 
 ### B.Sc., year 3, semester A, תשפ״ז
 
 **תכנות מערכות** · `system-programming` · יצחק נודלר
-- 21 chapters, 11 soon. Glossary 159 terms, 4 interactive examples, 3 practice exams.
-- Covers lectures 1-5, the processor-modes deck, and the two process-creation decks (chapters 18-21:
-  bash, fork against SYS_clone, ELF and mm_struct, kernel_clone and copy-on-write).
-- Missing: the practice exams stop at chapter 17, so nothing in them is about chapters 18-21.
+- 25 chapters, 11 soon. Glossary 174 terms, 4 interactive examples, 3 practice exams.
+- Covers lectures 1-5, the processor-modes deck, and the four process decks (chapters 18-25: bash, fork
+  against SYS_clone, ELF and mm_struct, kernel_clone and copy-on-write, execve and its point of no return,
+  loading an ELF file up to main, copying a sparse file, exit, zombie and wait4).
+- Missing: the practice exams stop at chapter 17, so nothing in them is about chapters 18-25.
 - Holds: lectures are numbered 1-5 with no gap (the first files were numbered 1, 3, 4, 5). Soon topics
   follow the syllabus order and carry no meeting numbers, because the lectures do not follow it.
 
@@ -55,19 +56,22 @@ fill-in summary table. 226 chapters have them.
   output disagrees with its own code or data, the page keeps the slide's value with a note beside it.
 
 **מחשוב ענן** · `cloud-computing` · עמית דונסקי
-- 27 chapters, 9 soon. Glossary 131 terms, 1 interactive example, 3 practice exams.
-- Covers lectures 1-6, the Linux part of lecture 7, and lecture 8 (chapters 24-26). The student decks
-  are a unit of their own, and their numbers are marked as the students' own.
-- Missing: slides 21-46 of lecture 7 (information security, high availability). The practice exams
-  cover chapters 1-13 and 22, nothing from lecture 8. Chapters 1-17, 22 and 23 have no study aids.
-- Holds: the slides are view-only, so there are no slide files or pictures and every diagram is
-  described in words. The syllabus file stays off the site and the materials page is empty.
+- 29 chapters, 9 soon. Glossary 146 terms, 1 interactive example, 3 practice exams.
+- Covers lectures 1-6, the Linux part of lecture 7, lecture 8 (chapters 24-26) and lecture 9 (chapter 30,
+  designing a high-availability architecture, and the student deck in 29). The student decks are a unit of
+  their own, and their numbers are marked as the students' own.
+- Missing: slides 21-46 of lecture 7. The file in Moodle still jumps over them (checked 2027-01-02), but
+  lectures 8 and 9 cover their subjects. The practice exams cover chapters 1-13 and 22, nothing from
+  lectures 8-9. Chapters 1-17, 22 and 23 have no study aids.
+- Holds: the slides are view-only, so there are no slide files or pictures: diagrams are described in words
+  or drawn for the site. The syllabus file stays off the site and the materials page is empty.
 - Chapter 28 (secure upload to S3) is a general worked example, not course material, and says so in
   its source tags. It is the only one (`docs/decisions.md`, 5).
 
 **שיטות בהנדסת תוכנה** · `software-engineering` · ד״ר מיכל חלמיש, יצחק נודלר
-- 36 chapters, 5 soon. Glossary 178 terms, 13 interactive examples.
+- 37 chapters, 5 soon. Glossary 191 terms, 13 interactive examples.
 - Covers the lecture decks from the introduction to design and implementation, the life-cycle decks,
+  the Agile deck (chapter 10, and 37 on Extreme Programming; its view on team size is in chapter 12),
   the lecturer's example documents, and design patterns (Iterator, Singleton, Observer, Strategy).
 - No exam: the last unit is 30 practice questions for the project presentation.
 - Missing: detailed design (SDD) and the later project meetings.
@@ -87,21 +91,27 @@ fill-in summary table. 226 chapters have them.
 ### M.Sc., semester A, תשפ״ז
 
 **שיטות בגילוי ידע** · `knowledge-discovery` · ד״ר שולה שצמן
-- 41 chapters, 4 soon. Glossary 388 terms, 12 interactive examples, 3 practice exams that cover
-  lectures 1-9, and a list of calculations to be able to do by hand.
-- Covers lectures 1-9, up to phylogenetic trees, genome assembly and biological networks.
-- Missing: meetings 10-13 of the syllabus (ethics and law, time series, spatial data, fake news).
+- 46 chapters, 4 soon. Glossary 428 terms, 12 interactive examples, 3 practice exams that cover
+  lectures 1-9, and a list of calculations to be able to do by hand (lecture 10 included).
+- Covers lectures 1-10, up to DNA storage, time series and ARIMA, and the protein-sequence part (42-46).
+- Missing: the rest of the time series subject (the lecture 11 deck is published but not taught yet, so it stays
+  a soon chapter), ethics and law, spatial data, fake news.
 - Holds: where a slide has a mistake, the page keeps the slide's value with a warning box beside it.
 
 **שיטות בתכנון אלגוריתמים** · `algorithm-design` · פרופ׳ אביבית לוי
-- 31 chapters, no soon. Glossary 107 terms, 10 interactive examples, 3 practice exams, a checklist
+- 39 chapters, 2 soon. Glossary 153 terms, 12 interactive examples, 3 practice exams, a checklist
   per unit.
-- Covers approximation, LP-based approximation, similar items (two decks) and clustering.
+- Covers approximation, LP-based approximation, similar items (two decks), clustering, web advertising (27-30)
+  and the first part of recommender systems (31-34: content-based and collaborative filtering, evaluation).
+- Missing: the second part of the recommender deck, latent factor models. The deck itself (page 8) puts them in
+  the second part, which starts after page 37, so the chapters stop there.
+- Holds: the lecturer's corrected decks are the source for 27-34. On page 9 of the advertising deck the
+  competitive ratio reads "max" where its meaning calls for "min"; the page keeps the slide and says so.
 - Four exercises: 1-2 with solutions written by students (the pages say they are not the lecturer's),
   3-4 as questions only.
-- Taken off on 2026-12-24 because they were not taught yet: 15 chapters on web advertising,
-  recommender systems, large-scale machine learning and SVM, with their four decks. They are in git
-  before commit 88658b0, under chapter ids 27-41.
+- Taken off on 2026-12-24 because they were not taught yet: 15 chapters (ids 27-41). Chapters 27-34 came back
+  on 2027-01-02, corrected from the new decks. Still off: 35-41 (latent factors, large-scale machine learning
+  and SVM, and practice on them), in git before commit 88658b0.
 
 ## The shared engine
 
@@ -147,20 +157,20 @@ One stylesheet and one script (`assets/style.css`, `assets/hub.js`) serve every 
 ## Open
 
 1. `courses/software-engineering/index.html` has no link preview tags; the other seven courses do.
-2. Algorithm design shows no soon chapters for syllabus meetings 9-14, though the rule in `CLAUDE.md`
-   asks for them.
-3. Practice exams to extend: system programming (chapters 18-21) and cloud computing (lecture 8).
-4. Exercises 3-4 in algorithm design have no solutions.
-5. Card texts in `courses.js` lag behind the content: Matplotlib and Seaborn (Python), process creation
-   (system programming), key pairs and high availability (cloud).
-6. The header comment of `courses/cloud-computing/course.js` does not mention lecture 8.
-7. Every course map ends with "נבנה מתוך חומרי הקורס בלבד", which cloud computing's chapter 28 no longer
+2. Practice exams do not cover the newest chapters: system programming (18-25), cloud computing (lectures 8-9),
+   knowledge discovery (lecture 10), algorithm design (27-34). No new ones are written for the site unless the
+   owner asks.
+3. Exercises 3-4 in algorithm design have no solutions.
+4. Every course map ends with "נבנה מתוך חומרי הקורס בלבד", which cloud computing's chapter 28 no longer
    fits.
-8. `START-HERE.bat` still shows the first working name, "Study Hub".
-9. No test is on record for: a real phone, Safari, opening pages by double-click, building the Docker image.
+5. `START-HERE.bat` still shows the first working name, "Study Hub".
+6. No test is on record for: a real phone, Safari, opening pages by double-click, building the Docker image.
 
 ## Log, newest first
 
+- **2027-01-02** Cloud: lecture 9 (29, 30). System programming: execve, ELF loading, exit and wait4 (22-25).
+  Knowledge discovery: lecture 10 (42-46). Algorithm design: web advertising and the first part of recommender
+  systems are back (27-34), corrected from the new decks. Software engineering: the Agile deck (10, 37).
 - **2027-01-02** Python: lecture 9, introduction to machine learning (34-38), the pandas notebook added and chapters
   20-24 extended from it. Automata: the lecturer's new unit numbers, a chapter on regular expressions, the full
   links for the pumping lemma, and the past exams with the formula sheets.

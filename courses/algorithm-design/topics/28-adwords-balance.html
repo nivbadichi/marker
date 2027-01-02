@@ -55,9 +55,9 @@
     <table>
       <thead><tr><th>מפרסם</th><th>הצעה</th><th>שיעור הקלקה</th><th>תוחלת ההכנסה</th></tr></thead>
       <tbody>
-        <tr><td>מפרסם <span dir="ltr">A</span></td><td>סכום <span dir="ltr">$1.00</span></td><td>שיעור <span dir="ltr">1%</span></td><td>תוחלת <span dir="ltr">1¢</span></td></tr>
-        <tr><td>מפרסם <span dir="ltr">B</span></td><td>סכום <span dir="ltr">$0.75</span></td><td>שיעור <span dir="ltr">2%</span></td><td>תוחלת <span dir="ltr">1.5¢</span></td></tr>
-        <tr><td>מפרסם <span dir="ltr">C</span></td><td>סכום <span dir="ltr">$0.50</span></td><td>שיעור <span dir="ltr">2.5%</span></td><td>תוחלת <span dir="ltr">1.25¢</span></td></tr>
+        <tr><td>מפרסם <span dir="ltr">A</span></td><td><span dir="ltr">$1.00</span></td><td><span dir="ltr">1%</span></td><td><span dir="ltr">1¢</span></td></tr>
+        <tr><td>מפרסם <span dir="ltr">B</span></td><td><span dir="ltr">$0.75</span></td><td><span dir="ltr">2%</span></td><td><span dir="ltr">1.5¢</span></td></tr>
+        <tr><td>מפרסם <span dir="ltr">C</span></td><td><span dir="ltr">$0.50</span></td><td><span dir="ltr">2.5%</span></td><td><span dir="ltr">1.25¢</span></td></tr>
       </tbody>
     </table>
     <div class="reveal">
@@ -70,7 +70,7 @@
     <aside class="callout callout-warn">
       <p>
         השקף קורא לגודל הזה “<span dir="ltr">expected revenue per click</span>”. לפי ההגדרות שלו עצמו, ההצעה משולמת על הקלקה,
-        ולכן <span dir="ltr">Bid&nbsp;×&nbsp;CTR</span> הוא תוחלת ההכנסה מ<strong>חשיפה</strong> אחת. למשל <span dir="ltr">$1.00&nbsp;×&nbsp;1%&nbsp;=&nbsp;1¢</span> לכל הצגה.
+        ולכן <span dir="ltr">Bid&nbsp;×&nbsp;CTR</span> הוא תוחלת ההכנסה מ<strong>חשיפה</strong> אחת. למשל <span dir="ltr">$1.00&nbsp;×&nbsp;1%&nbsp;=&nbsp;1¢</span> לכל הצגה. (בדיקה של האתר, לא מהשקף.)
       </p>
     </aside>
     <p class="source-tag">מקור: <span dir="ltr">advertising-web.pdf</span>, עמ׳ 20–22</p>
@@ -139,7 +139,7 @@
   <section class="lesson-block">
     <h2>6. האלגוריתם BALANCE</h2>
     <aside class="think">
-      <p class="think-q">החמדן נכשל בזרם <span dir="ltr">x x x x y y y y</span> כי הוא בחר שוב ושוב ב-<span dir="ltr">B</span> וגמר את התקציב שלו מוקדם. איזה כלל בחירה היה מונע את זה?</p>
+      <p class="think-q">החמדן הגיע רק לחצי בזרם <span dir="ltr">x&nbsp;x&nbsp;x&nbsp;x&nbsp;y&nbsp;y&nbsp;y&nbsp;y</span>. איזה כלל בחירה היה עוזר?</p>
       <div class="reveal">
         <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
         <div class="reveal-body" hidden>
@@ -149,7 +149,7 @@
     </aside>
 
     <p>
-      האלגוריתם <span class="term" data-term="balance-algorithm">BALANCE</span> (בשקף: <span dir="ltr">[MSVV]</span>) עובד כך:
+      האלגוריתם <span class="term" data-term="balance-algorithm">BALANCE</span> עובד כך:
       לכל שאילתה בוחרים את המפרסם עם <strong>התקציב הלא-מנוצל הגדול ביותר</strong> (מבין אלה שהציעו עליה).
       שוויון נשבר באופן שרירותי, אבל דטרמיניסטי.
     </p>
@@ -193,14 +193,14 @@
       ו-<span dir="ltr">x&nbsp;+&nbsp;y&nbsp;=&nbsp;B</span>. השאילתות שלא הוקצו שייכות ל-<span dir="ltr">A<sub>2</sub></span> באופטימום: אילו היה אפשר לתת אותן
       ל-<span dir="ltr">A<sub>1</sub></span>, זה היה קורה, כי נשאר לו תקציב.
     </p>
-    <figure class="pdf-figure">
-      <img src="../figures/28-adwords-balance/analysis.png" alt="עמודות תקציב: בפתרון האופטימלי כל מפרסם מקבל B שאילתות; אצל BALANCE נשארות x שאילתות שלא שובצו ו-A1 מקבל y; מוצגים שני מקרים לפי כמה משאילתות A1 עברו אל A2" loading="lazy">
-      <figcaption>שני המקרים בהוכחה. בציור: כחול הן שאילתות של <span dir="ltr">A<sub>1</sub></span> באופטימום, ירוק של <span dir="ltr">A<sub>2</sub></span> · <span dir="ltr">advertising-web.pdf</span>, עמ׳ 29</figcaption>
-    </figure>
     <p><strong>המטרה:</strong> להראות <span dir="ltr">y&nbsp;≥&nbsp;x</span>.</p>
     <div class="reveal">
       <button class="reveal-btn" type="button" data-hide="הסתרת ההוכחה">הצגת שני המקרים</button>
       <div class="reveal-body" hidden>
+        <figure class="pdf-figure">
+          <img src="../figures/28-adwords-balance/analysis.png" alt="עמודות תקציב: בפתרון האופטימלי כל מפרסם מקבל B שאילתות; אצל BALANCE נשארות x שאילתות שלא שובצו ו-A1 מקבל y; מוצגים שני מקרים לפי כמה משאילתות A1 עברו אל A2" loading="lazy">
+          <figcaption>שני המקרים בהוכחה. בציור: כחול הן שאילתות של <span dir="ltr">A<sub>1</sub></span> באופטימום, ירוק של <span dir="ltr">A<sub>2</sub></span> · <span dir="ltr">advertising-web.pdf</span>, עמ׳ 29</figcaption>
+        </figure>
         <div class="reveal-step"><strong>מקרה 1:</strong> לכל היותר חצי מהשאילתות של <span dir="ltr">A<sub>1</sub></span> הוקצו ל-<span dir="ltr">A<sub>2</sub></span>. אז <span dir="ltr">y&nbsp;≥&nbsp;B/2</span>, ולכן <span dir="ltr">y&nbsp;≥&nbsp;x</span>.</div>
         <div class="reveal-step"><strong>מקרה 2:</strong> יותר מחצי מהן הוקצו ל-<span dir="ltr">A<sub>2</sub></span>. מסתכלים על האחרונה שהוקצתה כך, ומסמנים ב-<span dir="ltr">B<sub>i</sub></span> את התקציב ש<strong>נשאר</strong> למפרסם <span dir="ltr">A<sub>i</sub></span>. באותו רגע <span dir="ltr">B<sub>2</sub>&nbsp;&gt;&nbsp;B<sub>1</sub></span>, לפי כלל הבחירה של האלגוריתם: השאילתה הלכה למי שנשאר לו יותר.</div>
         <div class="reveal-step">גם <span dir="ltr">B<sub>2</sub>&nbsp;&lt;&nbsp;B/2</span>: יותר מחצי מהשאילתות של <span dir="ltr">A<sub>1</sub></span> הלכו ל-<span dir="ltr">A<sub>2</sub></span>, ולכן מה שנשאר לו חייב להיות פחות מחצי. מכאן שגם <span dir="ltr">B<sub>1</sub>&nbsp;&lt;&nbsp;B/2</span>, ומה שלא נוצל אצל <span dir="ltr">A<sub>1</sub></span> הוא <span dir="ltr">x&nbsp;≤&nbsp;B/2</span>. מכיוון ש-<span dir="ltr">x&nbsp;+&nbsp;y&nbsp;=&nbsp;B</span>, מתקבל <span dir="ltr">y&nbsp;≥&nbsp;x</span>.</div>
@@ -208,7 +208,11 @@
       </div>
     </div>
     <aside class="callout callout-note">
-      <p>בשוויון יתרות האלגוריתם עדיין יכול לבחור ב-<span dir="ltr">A<sub>2</sub></span>, ואז <span dir="ltr">B<sub>2</sub>&nbsp;=&nbsp;B<sub>1</sub></span>. המסקנה <span dir="ltr">B<sub>1</sub>&nbsp;&lt;&nbsp;B/2</span> לא משתנה.</p>
+      <p>בדיקה של האתר, לא מהשקף: בשוויון יתרות האלגוריתם יכול לבחור ב-<span dir="ltr">A<sub>2</sub></span>, ואז <span dir="ltr">B<sub>2</sub>&nbsp;=&nbsp;B<sub>1</sub></span>.</p>
+      <ul>
+        <li>כש-<span dir="ltr">B</span> זוגי מתקבל <span dir="ltr">B<sub>1</sub>&nbsp;≤&nbsp;B/2</span>, וזה מספיק ל-<span dir="ltr">y&nbsp;≥&nbsp;x</span>.</li>
+        <li>כש-<span dir="ltr">B</span> אי-זוגי וקטן היחס יכול לרדת מעט מתחת ל-<span dir="ltr">3/4</span>. למשל <span dir="ltr">B&nbsp;=&nbsp;3</span>, זרם <span dir="ltr">x&nbsp;x&nbsp;x&nbsp;y&nbsp;y&nbsp;y</span> (רק <span dir="ltr">A<sub>2</sub></span> מציע על <span dir="ltr">y</span>), ובשוויון בוחרים ב-<span dir="ltr">A<sub>2</sub></span>: ההכנסה היא 4 מתוך 6. ככל ש-<span dir="ltr">B</span> גדל הפער נעלם.</li>
+      </ul>
     </aside>
     <p>ומה קורה עם הרבה מפרסמים, או עם הצעות שונות? <a href="29-balance-general.html">BALANCE במקרה הכללי</a>.</p>
     <p class="source-tag">מקור: <span dir="ltr">advertising-web.pdf</span>, עמ׳ 28–29</p>

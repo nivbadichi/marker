@@ -70,7 +70,7 @@ window.COURSE_GLOSSARY = [
   {"slug":"subnet","term":"Subnet","he":"רשת משנה בתוך VPC, ציבורית או פרטית. בתרשים, ברשת הציבורית יושב ה-NAT, וברשת הפרטית המכונות.","category":"רשת בענן","module":"10-planning-a-vpc"},
   {"slug":"nat","term":"NAT","he":"Network Address Translation, תרגום כתובות רשת. בתרשים מהרצאה 1 הוא יושב ברשת הציבורית עם כתובת EIP, והמכונות שברשת הפרטית יוצאות דרכו.","category":"רשת בענן","module":"10-planning-a-vpc"},
   {"slug":"eip","term":"EIP (Elastic IP)","he":"כתובת Elastic IP. בתרשים מהרצאה 1 היא הכתובת של ה-NAT. מגבלת ברירת המחדל: 5 לכל Region.","category":"רשת בענן","module":"10-planning-a-vpc"},
-  {"slug":"internet-gateway","term":"Internet Gateway","he":"רכיב שבתרשים מהרצאה 1 מחובר ל-VPC. השקפים לא מפרטים אותו עד עכשיו; בסילבוס של מפגש הרשתות מופיע הנושא Inbound and Outbound gateways.","category":"רשת בענן","module":"10-planning-a-vpc"},
+  {"slug":"internet-gateway","term":"Internet Gateway","he":"החיבור הלוגי של ה-VPC לאינטרנט הציבורי. גדל לרוחב, יתיר וזמין מאוד. דרכו משאבים יוצאים לאינטרנט, והאינטרנט יכול לפנות למשאב שיש לו כתובת ציבורית ו-Security Group שמרשה.","category":"רשת בענן","module":"10-planning-a-vpc"},
   {"slug":"s3","term":"S3","he":"שירות אחסון האובייקטים של AWS: נתונים בתוך Buckets, בלי קיבולת סופית, עם הרשאות ומחזור חיים לאובייקטים, ואפשר לשאול עליו ב-SQL. הושק ב-14 במרץ 2006.","category":"אחסון","module":"11-cloud-storage"},
   {"slug":"bucket","term":"Bucket","he":"היחידה שבה S3 שומר אובייקטים. שם של Bucket חייב להיות ייחודי בכל AWS.","category":"אחסון","module":"11-cloud-storage"},
   {"slug":"ebs","term":"EBS (Elastic Block Store)","he":"אחסון בלוקים: כוננים קבועים וניתנים להעברה, שמשוכפלים אוטומטית בתוך ה-Availability Zone שלהם.","category":"אחסון","module":"11-cloud-storage"},

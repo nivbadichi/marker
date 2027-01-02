@@ -3,6 +3,7 @@
    Built from the syllabus and the decks in sources/: approximation-algorithms, lp-approximation,
    finding-similar-items (two parts; part 2 continues part 1), clustering, advertising-web, and
    recommender-systems up to page 37 (part 1; latent factors, page 38 on, not taught yet).
+   Not taught yet, from the syllabus: dimensionality reduction (11-12) and large-scale machine learning (13-14).
    The course is still running: meetings not taught yet are chapters with
    soon: true (see CLAUDE.md, "A course that is still running").
    Exercises 1-2 carry student-written solutions (owner's order 2026-12-24, no names); 3-4 are questions only.
@@ -131,7 +132,7 @@ window.COURSE = {
       title: 'מבחני תרגול',
       modules: [
         { id: '42-review-checklists', title: 'רשימות בדיקה לחזרה, לפי יחידה', short: 'רשימות חזרה',
-          desc: 'לכל אחת משבע היחידות: מה כדאי שתדעו לכתוב או לחשב בעצמכם, עם קישור לפרק', minutes: 20, sources: ['approximation-algorithms.pdf', 'lp-approximation.pdf', 'finding-similar-items-1.pdf', 'finding-similar-items-2.pdf', 'clustering.pdf', 'advertising-web.pdf', 'recommender-systems.pdf'] },
+          desc: 'לכל אחת משש היחידות: מה כדאי שתדעו לכתוב או לחשב בעצמכם, עם קישור לפרק', minutes: 20, sources: ['approximation-algorithms.pdf', 'lp-approximation.pdf', 'finding-similar-items-1.pdf', 'finding-similar-items-2.pdf', 'clustering.pdf', 'advertising-web.pdf', 'recommender-systems.pdf'] },
         { id: '19-mock-exam-easy', title: 'מבחן תרגול: רמה קלה', short: 'מבחן תרגול: קל',
           desc: 'מבחן תרגול שנכתב לאתר: הפעלה של רעיון אחד מפרק על מקרה קטן וחדש, עם פתרונות מאחורי כפתור', minutes: 135,
           sources: ['approximation-algorithms.pdf', 'lp-approximation.pdf', 'finding-similar-items-1.pdf', 'finding-similar-items-2.pdf', 'clustering.pdf'] },
@@ -141,6 +142,15 @@ window.COURSE = {
         { id: '21-mock-exam-hard', title: 'מבחן תרגול: רמה קשה', short: 'מבחן תרגול: קשה',
           desc: 'מבחן תרגול שנכתב לאתר: תרחישים שמחברים כמה פרקים וחישובים במספרים חדשים, עם פתרונות מאחורי כפתור', minutes: 270,
           sources: ['approximation-algorithms.pdf', 'lp-approximation.pdf', 'finding-similar-items-1.pdf', 'finding-similar-items-2.pdf', 'clustering.pdf'] }
+      ]
+    },
+    {
+      title: 'בהמשך הסמסטר',
+      modules: [
+        { soon: true, when: 'מפגשים 11-12', title: 'צמצום ממדים (Dimensionality Reduction)',
+          desc: 'החלק שנותר מהמפגשים על מערכות המלצה. המודל, שיטות מבוססות תוכן וסינון שיתופי כבר באתר.' },
+        { soon: true, when: 'מפגשים 13-14', title: 'למידת מכונה בקנה מידה גדול (Large-Scale Machine Learning)',
+          desc: 'המודל של למידת מכונה, Perceptrons, SVM, ולמידה מהשכנים הקרובים (Learning from Nearest Neighbors)' }
       ]
     }
   ],

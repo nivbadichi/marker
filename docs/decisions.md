@@ -50,7 +50,8 @@ learning and SVM, written from decks whose lectures had not been given yet.
 **Decision.** Take those chapters, their decks and their practice-exam questions off the site.
 
 **Consequences.** The chapters are in git before commit 88658b0 (ids 27-41) and can come back when the
-lectures are given.
+lectures are given. Chapters 27-34 (web advertising, first part of recommender systems) came back on
+2027-01-02, corrected from the lecturer's new decks; 35-41 stay off.
 
 ## 4. Exercises in algorithm design (2026-12-24)
 

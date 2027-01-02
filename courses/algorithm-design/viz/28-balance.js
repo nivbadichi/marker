@@ -1,5 +1,5 @@
 /* Chapter 28: a query stream run one query at a time, greedy (worst case) against BALANCE.
-   The lecture's example (advertising-web.pdf, pp. 24-25): A bids on x, B on x and y, budgets $4,
+   The lecture's example (advertising-web.pdf, pp. 24-25 greedy, p. 27 BALANCE): A bids on x, B on x and y, budgets $4,
    stream x x x x y y y y; BALANCE breaks ties for A there (A B A B B B _ _). */
 (function () {
   'use strict';

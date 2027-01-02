@@ -38,7 +38,7 @@
         </div>
       </div>
     </aside>
-    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 19–20</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 19–20. התשובה לשאלה על <span dir="ltr">K-fold</span> היא לפי פרק האימות הצולב</p>
   </section>
 
   <section class="lesson-block">
@@ -47,10 +47,10 @@
     <table>
       <thead><tr><th>המרכיב</th><th>מה הוא</th><th>דוגמה בשקף</th></tr></thead>
       <tbody>
-        <tr><td><span class="term" data-term="trend">מגמה</span> (<span dir="ltr">Trend, T</span>)</td><td>הכיוון לטווח ארוך</td><td>גידול של התוצר לאורך עשורים</td></tr>
-        <tr><td><span class="term" data-term="seasonality">עונתיות</span> (<span dir="ltr">Seasonality, S</span>)</td><td>דפוס מחזורי קבוע</td><td>מכירות בחנויות בתקופת חגים</td></tr>
-        <tr><td><span class="term" data-term="cyclical-component">מחזוריות</span> (<span dir="ltr">Cyclical, C</span>)</td><td>תנודות לטווח ארוך</td><td>מחזורי עסקים בכלכלה</td></tr>
-        <tr><td><span class="term" data-term="irregular-component">אי-סדירות</span> (<span dir="ltr">Irregular, I</span>)</td><td>רעש אקראי</td><td>אירועים בלתי צפויים</td></tr>
+        <tr><td><span class="term" data-term="trend">מגמה</span> <span dir="ltr" style="white-space:nowrap">(Trend, T)</span></td><td>הכיוון לטווח ארוך</td><td>גידול של התוצר לאורך עשורים</td></tr>
+        <tr><td><span class="term" data-term="seasonality">עונתיות</span> <span dir="ltr" style="white-space:nowrap">(Seasonality, S)</span></td><td>דפוס קבוע שחוזר על עצמו</td><td>מכירות בחנויות בתקופת חגים</td></tr>
+        <tr><td><span class="term" data-term="cyclical-component">מחזוריות</span> <span dir="ltr" style="white-space:nowrap">(Cyclical, C)</span></td><td>תנודות לטווח ארוך</td><td>מחזורי עסקים בכלכלה</td></tr>
+        <tr><td><span class="term" data-term="irregular-component">אי-סדירות</span> <span dir="ltr" style="white-space:nowrap">(Irregular, I)</span></td><td>רעש אקראי</td><td>אירועים בלתי צפויים</td></tr>
       </tbody>
     </table>
 <pre><code>Y(t) = T(t) + S(t) + C(t) + I(t)</code></pre>
@@ -90,7 +90,7 @@
 
   <section class="lesson-block">
     <h2>3. שתי משפחות של מודלים</h2>
-    <p>כדי לחזות את הערך הבא יש בשקפים שתי גישות. ב<a href="30-model-based-anomalies.html">פרק על אנומליות במודלים</a> שתיהן הוזכרו ככלים לסדרות זמן. כאן יש הסבר איך הן עובדות.</p>
+    <p>כדי לחזות את הערך הבא יש בשקפים שתי גישות. ב<a href="30-model-based-anomalies.html">פרק על אנומליות במודלים</a> שתיהן הוזכרו ככלים לסדרות זמן, שם אחר לסדרות עתיות. כאן יש הסבר איך הן עובדות.</p>
     <h3>מודל סטטיסטי: ARIMA</h3>
     <p>השם הוא ראשי תיבות של <span dir="ltr">AutoRegressive Integrated Moving Average</span>. השקף קורא לו ״תקן הזהב״ בחיזוי סטטיסטי (<span dir="ltr">The gold standard in statistical forecasting</span>). הוא נכתב <span dir="ltr">ARIMA(p, d, q)</span>, ויש בו שלושה חלקים:</p>
     <table>
@@ -155,7 +155,7 @@
       <thead><tr><th></th><th><span dir="ltr">ARIMA</span></th><th>למידה עמוקה</th></tr></thead>
       <tbody>
         <tr><td>מתאים ביותר ל</td><td>נתונים ליניאריים וסטציונריים</td><td>דפוסים מורכבים ולא ליניאריים</td></tr>
-        <tr><td>היתרון</td><td>אפשר להסביר את המודל (<span dir="ltr">interpretability</span>)</td><td>לומד ממערכי נתונים גדולים</td></tr>
+        <tr><td>מתי בוחרים</td><td>כשצריך להסביר את המודל (<span dir="ltr">interpretability</span>)</td><td>כשיש מערכי נתונים גדולים</td></tr>
       </tbody>
     </table>
     <aside class="callout callout-key">
@@ -176,7 +176,7 @@
         <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
         <div class="reveal-body" hidden>
           <div class="reveal-step"><strong>רבעון 1:</strong> <span dir="ltr" style="white-space:nowrap">123 − 125 = −2</span>.</div>
-          <div class="reveal-step"><strong>רבעון 2:</strong> <span dir="ltr">99 − (110 − 10 + 5) = 99 − 105 = −6</span>.</div>
+          <div class="reveal-step"><strong>רבעון 2:</strong> <span dir="ltr"><span style="white-space:nowrap">99 − (110 − 10 + 5)</span> <span style="white-space:nowrap">= 99 − 105 = −6</span></span>.</div>
           <div class="reveal-step"><strong>רבעון 3:</strong> <span dir="ltr" style="white-space:nowrap">104 − (120 − 20 + 0) = 4</span>.</div>
           <div class="reveal-step"><strong>רבעון 4:</strong> <span dir="ltr" style="white-space:nowrap">138 − (130 + 10 + 0) = −2</span>.</div>
           <div class="reveal-step"><strong>תחזית לרבעון 5:</strong> <span dir="ltr" style="white-space:nowrap">140 + 20 + 0 = 160</span>. הרעש לא נכנס לתחזית, כי הוא אקראי.</div>
@@ -194,7 +194,7 @@
       <tbody>
         <tr><td>הגדרה של סדרה עתית</td><td class="hide">רצף נקודות נתונים שמסודרות לפי זמן</td></tr>
         <tr><td>הנוסחה של ארבעת המרכיבים</td><td class="hide"><span dir="ltr">Y(t) = T(t) + S(t) + C(t) + I(t)</span></td></tr>
-        <tr><td>ההבדל בין עונתיות למחזוריות</td><td class="hide">עונתיות היא דפוס מחזורי קבוע, מחזוריות היא תנודה לטווח ארוך</td></tr>
+        <tr><td>ההבדל בין עונתיות למחזוריות</td><td class="hide">עונתיות היא דפוס קבוע שחוזר על עצמו, מחזוריות היא תנודה לטווח ארוך</td></tr>
         <tr><td><span dir="ltr">ARIMA</span></td><td class="hide"><span dir="ltr">AutoRegressive Integrated Moving Average</span></td></tr>
         <tr><td>הבעיה ש-<span dir="ltr">LSTM</span> פותרת</td><td class="hide">התמוססות הגרדיאנט (<span dir="ltr">vanishing gradient</span>)</td></tr>
         <tr><td>שלושת השערים ב-<span dir="ltr">LSTM</span></td><td class="hide">שכחה, קלט ופלט</td></tr>
@@ -228,11 +228,11 @@
     </div>
 
     <div class="quiz">
-      <p class="quiz-q">מפעל רואה גלים בהזמנות: כמה שנים של גאות ואחריהן כמה שנים של שפל, יחד עם מצב הכלכלה. איזה מרכיב מתאר את זה?</p>
+      <p class="quiz-q">מספר המבקרים באתר טיולים עלה במשך שלוש שנים, ירד במשך שנתיים, עלה במשך חמש שנים ושוב ירד. איזה מרכיב מתאר את הגל הזה?</p>
       <ul class="quiz-opts">
-        <li><button data-feedback="לא כל עלייה וירידה היא עונתיות. עונתיות היא דפוס מחזורי קבוע, כמו חגים.">עונתיות, כי הדפוס עולה ויורד</button></li>
-        <li><button data-feedback="אי-סדירות היא רעש אקראי. גל שנמשך שנים וקשור לכלכלה אינו רעש.">אי-סדירות, כי אי אפשר לדעת מתי יגיע השפל</button></li>
-        <li><button data-correct="true" data-feedback="נכון. מחזורי עסקים הם בדיוק הדוגמה בשקף.">מחזוריות, כי זו תנודה לטווח ארוך</button></li>
+        <li><button data-feedback="לא כל עלייה וירידה היא עונתיות. בעונתיות הדפוס קבוע, כמו חג שחוזר כל שנה. כאן אורך העליות והירידות משתנה.">עונתיות, כי הדפוס עולה ויורד</button></li>
+        <li><button data-feedback="אי-סדירות היא רעש אקראי. גל שנמשך כמה שנים ברצף אינו רעש.">אי-סדירות, כי אי אפשר לדעת מתי תגיע הירידה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. העליות והירידות נמשכות שנים, ואין להן מרווח קבוע, בדומה למחזורי עסקים.">מחזוריות, כי זו תנודה לטווח ארוך</button></li>
       </ul>
     </div>
 
@@ -264,7 +264,7 @@
     </div>
 
     <div class="quiz">
-      <p class="quiz-q">חברת מעליות אוספת רטט של מנועים כל דקה, ורוצה להחליף חלק לפני שהוא נשבר. איך השקף קורא לשימוש הזה?</p>
+      <p class="quiz-q">חברת מעליות אוספת רטט של מנועים כל דקה, ורוצה להחליף חלק לפני שהוא נשבר. איזה שימוש בנתוני חיישנים מתאים כאן?</p>
       <ul class="quiz-opts">
         <li><button data-feedback="זה שימוש בתחום הבריאות, על מטופלים. הרעיון דומה, אבל התחום אחר.">מידול של התקדמות מחלה</button></li>
         <li><button data-correct="true" data-feedback="נכון. נתוני חיישנים לאורך זמן משמשים לזהות תקלה לפני שהיא קורית.">תחזוקה חזויה (<span dir="ltr">Predictive maintenance</span>)</button></li>

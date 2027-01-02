@@ -14,7 +14,7 @@
 
   <section class="lesson-block">
     <h2>1. חנות אחת, שלוש שאלות</h2>
-    <p>בעל חנות רוצה לנחש כמה יימכר היום. יש לו רק רשימה של המכירות בימים הקודמים. השקפים מציעים לו שלוש שאלות, וכל שאלה היא חלק אחד של <span class="term" data-term="arima">ARIMA</span>:</p>
+    <p>בעל חנות רוצה לנחש כמה יימכר היום. יש לו רק רשימה של המכירות בימים הקודמים. המודל <span class="term" data-term="arima">ARIMA</span> בנוי משלושה חלקים, ולכל חלק מתאימה שאלה אחת:</p>
     <table>
       <thead><tr><th>החלק</th><th>השאלה</th><th>הדוגמה בשקף</th></tr></thead>
       <tbody>
@@ -37,6 +37,11 @@
   AR:   φ1·X_(t-1) + ... + φp·X_(t-p)
   I:  + Δ^d X_t
   MA: + θ1·ε_(t-1) + ... + θq·ε_(t-q)</code></pre>
+    <p>בעמ׳ 34 ו-36 מופיעים גם <span dir="ltr">AR</span> לבד ו-<span dir="ltr">MA</span> לבד:</p>
+<pre><code>AR: X_t = φ1·X_(t-1) + ...
+          + φp·X_(t-p) + ε_t
+MA: X_t = ε_t + θ1·ε_(t-1) + ...
+          + θq·ε_(t-q)</code></pre>
     <table>
       <thead><tr><th>הסימן</th><th>המשמעות</th></tr></thead>
       <tbody>
@@ -44,9 +49,11 @@
         <tr><td><span dir="ltr">φ<sub>i</sub></span></td><td>מקדם של <span dir="ltr">AR</span>: כמה כל ערך קודם משפיע על הנוכחי</td></tr>
         <tr><td><span dir="ltr">Δ<sup>d</sup>X<sub>t</sub></span></td><td>ההפרשים של הסדרה, אחרי <span dir="ltr">d</span> פעולות הפרש</td></tr>
         <tr><td><span dir="ltr">θ<sub>j</sub></span></td><td>מקדם של <span dir="ltr">MA</span>: כמה כל שגיאה קודמת משפיעה על התחזית</td></tr>
-        <tr><td><span dir="ltr">ε<sub>t−j</sub></span></td><td><span class="term" data-term="forecast-error">שגיאת חיזוי</span> קודמת. בשקף נקראת גם <span class="term" data-term="white-noise">רעש לבן</span> (<span dir="ltr">White noise</span>), שגיאה אקראית</td></tr>
+        <tr><td><span dir="ltr">ε<sub>t</sub></span></td><td>השגיאה האקראית בזמן <span dir="ltr">t</span>, <span class="term" data-term="white-noise">רעש לבן</span> (<span dir="ltr">White noise</span>)</td></tr>
+        <tr><td><span dir="ltr">ε<sub>t−j</sub></span></td><td><span class="term" data-term="forecast-error">שגיאת חיזוי</span> קודמת (בעמ׳ 40: רעש אקראי)</td></tr>
       </tbody>
     </table>
+    <p>את <span dir="ltr">ε<sub>t</sub></span> אי אפשר לדעת מראש, כי הוא השגיאה של הזמן שעוד לא הגיע. לכן הוא לא נכנס לחישוב של התחזית.</p>
     <p>המודל נכתב <span dir="ltr">ARIMA(p, d, q)</span>, וכל מספר אומר כמה יש מכל חלק:</p>
     <table>
       <thead><tr><th>הפרמטר</th><th>ההגדרה</th><th>במילים פשוטות</th></tr></thead>
@@ -113,7 +120,7 @@ Y_t = Δ^d X_t                d times</code></pre>
   <section class="lesson-block">
     <h2>5. דוגמה שנייה: סיפור המעלית, ARIMA(1, 1, 0)</h2>
     <p>עובד בבניין גבוה עולה בכל בוקר במעלית לקומה אחרת, ומנסה לחזות לאן יגיע מחר. שלושת הימים הראשונים: קומה <span dir="ltr">10</span>, קומה <span dir="ltr">13</span>, קומה <span dir="ltr">18</span>. הוא לא קופץ בכל יום אותו מספר קומות, אבל השינוי מעניין: עלייה של <span dir="ltr">3</span> ואחריה עלייה של <span dir="ltr">5</span>.</p>
-    <p>במקום לשאול ״באיזו קומה?״ שואלים ״כמה עלה?״. זה מה שעושה <span dir="ltr" style="white-space:nowrap">d = 1</span>: המודל חוזה את <strong>השינוי</strong>, לא את הערך. ו-<span dir="ltr" style="white-space:nowrap">p = 1</span> אומר שהשינוי של מחר תלוי בשינוי האחרון, כאן בערך <span dir="ltr">70%</span> ממנו.</p>
+    <p>במקום לשאול ״באיזו קומה?״ שואלים <span style="white-space:nowrap">״כמה עלה?״.</span> זה מה שעושה <span dir="ltr" style="white-space:nowrap">d = 1</span>: המודל חוזה את <strong>השינוי</strong>, לא את הערך. ו-<span dir="ltr" style="white-space:nowrap">p = 1</span> אומר שהשינוי של מחר תלוי בשינוי האחרון, כאן בערך <span dir="ltr">70%</span> ממנו.</p>
     <figure class="flow-figure">
       <ol class="flow">
         <li class="flow-step"><strong>מחשבים הפרשים</strong><span><span dir="ltr" style="white-space:nowrap">13 − 10 = 3</span>, <span dir="ltr" style="white-space:nowrap">18 − 13 = 5</span></span></li>
@@ -145,7 +152,7 @@ Y_t = Δ^d X_t                d times</code></pre>
         <circle cx="300" cy="41.5" r="6" style="fill:var(--surface);stroke:var(--accent);stroke-width:1.5"/>
         <text x="300" y="28.5" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--ink)">21.5</text>
         <text x="300" y="206" text-anchor="middle" font-size="11.5" font-weight="600" style="fill:var(--ink-soft)">day 4</text>
-        <text x="110" y="171.5" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:var(--accent-ink)">+3</text>
+        <text x="110" y="185" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:var(--accent-ink)">+3</text>
         <text x="190" y="127.5" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:var(--accent-ink)">+5</text>
         <text x="270" y="80.8" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:var(--accent-ink)">+3.5</text>
       </svg>
@@ -207,9 +214,9 @@ Y_t = Δ^d X_t                d times</code></pre>
       </tbody>
     </table>
     <aside class="callout callout-warn">
-      <p>שקף 43 אומר ש-<span dir="ltr">ARIMA</span> מתאימה גם כשיש עונתיות, ושקף 38 אומר ש-<span dir="ltr">ARIMA</span> מטפלת בדפוסים לא עונתיים ולכן יש <span dir="ltr">SARIMA</span>. לדפוס שחוזר בכל עונה הבחירה המדויקת היא <span dir="ltr">SARIMA</span>, כי בשביל זה היא נבנתה.</p>
+      <p>שקפים 32, 33 ו-43 מייחסים ל-<span dir="ltr">ARIMA</span> גם טיפול בעונתיות, ושקף 38 אומר ש-<span dir="ltr">ARIMA</span> מטפלת בדפוסים לא עונתיים ולכן יש <span dir="ltr">SARIMA</span>. לדפוס שחוזר בכל עונה הבחירה המדויקת היא <span dir="ltr">SARIMA</span>, כי בשביל זה היא נבנתה.</p>
     </aside>
-    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 38, 43</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 32–33, 38, 43</p>
   </section>
 
   <section class="lesson-block">

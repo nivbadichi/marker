@@ -150,7 +150,7 @@ window.COURSE = {
         { id: '45-protein-sequence-ml', title: 'למידת מכונה על נתוני רצף: חלבונים ואזורים לא מסודרים', short: 'חלבונים ו-IDRs',
           desc: 'סדרה לאורך חלבון, אזורים לא מסודרים, הקשר ל-ASD ולמה ייצוג עשיר משפר סיווג', minutes: 25, sources: ['lecture-10.pdf'] },
         { id: '46-pdtd-framework', title: 'מסגרת PDTD: מדדים, PCA ומרחק Wasserstein', short: 'מסגרת PDTD',
-          desc: 'וקטור טופולוגיה, DAI, DCC, דיברגנס KL, PCA פונקציונלי ומרחק Wasserstein, עם חישובים', minutes: 35, sources: ['lecture-10.pdf'] }
+          desc: 'וקטור טופולוגיה, DAI, DCC, KL divergence, PCA פונקציונלי ומרחק Wasserstein, עם חישובים', minutes: 35, sources: ['lecture-10.pdf'] }
       ]
     },
     {
@@ -175,7 +175,7 @@ window.COURSE = {
         { soon: true, when: 'מפגש 10', title: 'סוגיות אתיות ומשפטיות בכריית נתונים',
           desc: 'פרטיות, הסכמה, שקיפות, בעלות על נתונים, GDPR ו-HIPAA' },
         { soon: true, when: 'מפגש 11', title: 'נתוני סדרות עתיות: המשך',
-          desc: 'ההמשך של סדרות עתיות, אחרי הפרקים על ARIMA ו-LSTM מהרצאה 10' },
+          desc: 'המשך סדרות עתיות, לפי המצגת של הרצאה 11' },
         { soon: true, when: 'מפגש 12', title: 'כריית נתונים מרחביים',
           desc: 'סוגי נתונים מרחביים, טכניקות כרייה ויישומים' },
         { soon: true, when: 'מפגש 13', title: 'חדשות כזב, מידע מוטעה ודיסאינפורמציה',

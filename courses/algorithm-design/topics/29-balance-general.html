@@ -74,12 +74,12 @@
   <section class="lesson-block">
     <h2>4. הטור ההרמוני נותן את k</h2>
     <p>
-      עובדה (תוצאה של <span dir="ltr">Euler</span>): עבור <span dir="ltr">n</span> גדול,
+      עובדה ידועה מהשקף: עבור <span dir="ltr">n</span> גדול,
       <span class="term" data-term="harmonic-number">הסכום ההרמוני</span> מקיים
       <span dir="ltr">H<sub>n</sub> = Σ<sub>i=1..n</sub> 1/i ≈ ln(n)</span>.
     </p>
     <figure class="pdf-figure">
-      <img src="../figures/29-balance-general/harmonic.png" alt="כל N האיברים של הטור מסתכמים ל-ln(N); k האחרונים מסתכמים ל-1, ולכן N פחות k הראשונים מסתכמים ל-ln(N) פחות 1" loading="lazy">
+      <img src="../figures/29-balance-general/harmonic.png" alt="איברי הטור מ-1/1 עד 1/N; חץ על כל הטור מסומן ln(N), חץ על האיברים הראשונים מסומן ln(N) פחות 1, וחץ על k האחרונים מסומן Sk = 1" loading="lazy">
       <figcaption>פירוק הטור לשני חלקים · <span dir="ltr">advertising-web.pdf</span>, עמ׳ 34</figcaption>
     </figure>
     <div class="reveal">
@@ -104,8 +104,8 @@
     <table>
       <thead><tr><th>מפרסם</th><th>הצעה</th><th>תקציב</th></tr></thead>
       <tbody>
-        <tr><td>מפרסם <span dir="ltr">A<sub>1</sub></span></td><td>ערך <span dir="ltr">x<sub>1</sub>&nbsp;=&nbsp;1</span></td><td>ערך <span dir="ltr">b<sub>1</sub>&nbsp;=&nbsp;110</span></td></tr>
-        <tr><td>מפרסם <span dir="ltr">A<sub>2</sub></span></td><td>ערך <span dir="ltr">x<sub>2</sub>&nbsp;=&nbsp;10</span></td><td>ערך <span dir="ltr">b<sub>2</sub>&nbsp;=&nbsp;100</span></td></tr>
+        <tr><td>מפרסם <span dir="ltr">A<sub>1</sub></span></td><td><span dir="ltr">x<sub>1</sub>&nbsp;=&nbsp;1</span></td><td><span dir="ltr">b<sub>1</sub>&nbsp;=&nbsp;110</span></td></tr>
+        <tr><td>מפרסם <span dir="ltr">A<sub>2</sub></span></td><td><span dir="ltr">x<sub>2</sub>&nbsp;=&nbsp;10</span></td><td><span dir="ltr">b<sub>2</sub>&nbsp;=&nbsp;100</span></td></tr>
       </tbody>
     </table>
     <p>מגיעים 10 מופעים של <span dir="ltr">q</span>.</p>
@@ -139,9 +139,11 @@
     </ul>
     <p>את <span dir="ltr">q</span> מקצים למציע עם <span dir="ltr">ψ<sub>i</sub>(q)</span> הגדול ביותר. היחס התחרותי נשאר <span dir="ltr">1&nbsp;−&nbsp;1/e</span>.</p>
 <pre><code>for each query q:
-  for each bidder i on q:
+  for each bidder i on q
+      with b[i] - m[i] &gt;= x[i]:
     f   = 1 - m[i] / b[i]
     psi = x[i] * (1 - e^(-f))
+  if none: show nothing
   give q to the largest psi
   m[winner] += x[winner]</code></pre>
     <div class="reveal">
@@ -159,16 +161,16 @@
   <section class="lesson-block">
     <h2>7. תרגול מודרך: מי מנצח לפי ψ</h2>
     <div class="hints">
-      <p class="hints-q">שני מפרסמים על שאילתה <span dir="ltr">q</span>. <span dir="ltr">A<sub>1</sub></span>: הצעה <span dir="ltr">x<sub>1</sub> = 2</span>, תקציב <span dir="ltr">b<sub>1</sub> = 10</span>, כבר הוצאו <span dir="ltr">m<sub>1</sub> = 5</span>. <span dir="ltr">A<sub>2</sub></span>: הצעה <span dir="ltr">x<sub>2</sub> = 1</span>, תקציב <span dir="ltr">b<sub>2</sub> = 4</span>, עוד לא הוצאו כלום. למי מוקצית <span dir="ltr">q</span>? ואם מגיעה שאילתה נוספת מיד אחריה, למי היא תוקצה?</p>
-      <div class="hint">חשבו לכל מפרסם את חלק התקציב שנשאר: <span dir="ltr">f = 1 − m / b</span>.</div>
-      <div class="hint">חשבו <span dir="ltr">ψ = x (1 − e<sup>−f</sup>)</span> לכל אחד, והקצו לגדול יותר. ערכים לעזרה: <span dir="ltr">e<sup>−0.5</sup> ≈ 0.607</span>, <span dir="ltr">e<sup>−1</sup> ≈ 0.368</span>.</div>
-      <div class="hint">המנצח מוציא את ההצעה שלו: <span dir="ltr">m</span> שלו גדל ב-<span dir="ltr">x</span>. חשבו מחדש את שני הציונים. ערך לעזרה: <span dir="ltr">e<sup>−0.3</sup> ≈ 0.741</span>.</div>
+      <p class="hints-q">שני מפרסמים על שאילתה <span dir="ltr">q</span>. <span dir="ltr">A<sub>1</sub></span>: הצעה <span dir="ltr">x<sub>1</sub>&nbsp;=&nbsp;2</span>, תקציב <span dir="ltr">b<sub>1</sub>&nbsp;=&nbsp;10</span>, כבר הוצא <span dir="ltr">m<sub>1</sub>&nbsp;=&nbsp;5</span>. <span dir="ltr">A<sub>2</sub></span>: הצעה <span dir="ltr">x<sub>2</sub>&nbsp;=&nbsp;1</span>, תקציב <span dir="ltr">b<sub>2</sub>&nbsp;=&nbsp;4</span>, עוד לא הוצא כלום. למי מוקצית <span dir="ltr">q</span>? ואם מגיעה שאילתה נוספת מיד אחריה, למי היא תוקצה?</p>
+      <div class="hint">חשבו לכל מפרסם את חלק התקציב שנשאר: <span dir="ltr">f&nbsp;=&nbsp;1&nbsp;−&nbsp;m&nbsp;/&nbsp;b</span>.</div>
+      <div class="hint">חשבו <span dir="ltr">ψ&nbsp;=&nbsp;x&nbsp;(1&nbsp;−&nbsp;e<sup>−f</sup>)</span> לכל אחד, והקצו לגדול יותר. ערכים לעזרה: <span dir="ltr">e<sup>−0.5</sup>&nbsp;≈&nbsp;0.607</span>, <span dir="ltr">e<sup>−1</sup>&nbsp;≈&nbsp;0.368</span>.</div>
+      <div class="hint">המנצח מוציא את ההצעה שלו: <span dir="ltr">m</span> שלו גדל ב-<span dir="ltr">x</span>. חשבו מחדש את שני הציונים. ערך לעזרה: <span dir="ltr">e<sup>−0.3</sup>&nbsp;≈&nbsp;0.741</span>.</div>
       <div class="reveal">
         <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
         <div class="reveal-body" hidden>
-          <div class="reveal-step"><strong>שאילתה ראשונה:</strong> <span dir="ltr">f<sub>1</sub> = 1 − 5/10 = 0.5</span> ו-<span dir="ltr">f<sub>2</sub> = 1</span>.</div>
-          <div class="reveal-step"><span dir="ltr">ψ<sub>1</sub> = 2 · (1 − e<sup>−0.5</sup>) ≈ 0.79</span> ו-<span dir="ltr">ψ<sub>2</sub> = 1 · (1 − e<sup>−1</sup>) ≈ 0.63</span>. הגדול יותר הוא <span dir="ltr">A<sub>1</sub></span>, והוא מקבל את <span dir="ltr">q</span>. אחרי זה <span dir="ltr">m<sub>1</sub> = 5 + 2 = 7</span>.</div>
-          <div class="reveal-step"><strong>שאילתה שנייה:</strong> <span dir="ltr">f<sub>1</sub> = 1 − 7/10 = 0.3</span>, ו-<span dir="ltr">ψ<sub>1</sub> = 2 · (1 − e<sup>−0.3</sup>) ≈ 0.52</span>. הציון של <span dir="ltr">A<sub>2</sub></span> נשאר 0.63.</div>
+          <div class="reveal-step"><strong>שאילתה ראשונה:</strong> <span dir="ltr">f<sub>1</sub>&nbsp;=&nbsp;1&nbsp;−&nbsp;5/10&nbsp;=&nbsp;0.5</span> ו-<span dir="ltr">f<sub>2</sub>&nbsp;=&nbsp;1</span>.</div>
+          <div class="reveal-step"><span dir="ltr">ψ<sub>1</sub>&nbsp;=&nbsp;2&nbsp;·&nbsp;(1&nbsp;−&nbsp;e<sup>−0.5</sup>)&nbsp;≈&nbsp;0.79</span> ו-<span dir="ltr">ψ<sub>2</sub>&nbsp;=&nbsp;1&nbsp;·&nbsp;(1&nbsp;−&nbsp;e<sup>−1</sup>)&nbsp;≈&nbsp;0.63</span>. הגדול יותר הוא <span dir="ltr">A<sub>1</sub></span>, והוא מקבל את <span dir="ltr">q</span>. אחרי זה <span dir="ltr">m<sub>1</sub>&nbsp;=&nbsp;5&nbsp;+&nbsp;2&nbsp;=&nbsp;7</span>.</div>
+          <div class="reveal-step"><strong>שאילתה שנייה:</strong> <span dir="ltr">f<sub>1</sub>&nbsp;=&nbsp;1&nbsp;−&nbsp;7/10&nbsp;=&nbsp;0.3</span>, ו-<span dir="ltr">ψ<sub>1</sub>&nbsp;=&nbsp;2&nbsp;·&nbsp;(1&nbsp;−&nbsp;e<sup>−0.3</sup>)&nbsp;≈&nbsp;0.52</span>. הציון של <span dir="ltr">A<sub>2</sub></span> נשאר 0.63.</div>
           <div class="reveal-step">עכשיו <span dir="ltr">A<sub>2</sub></span> גדול יותר, ולכן הוא מקבל את <span dir="ltr">q</span>. בגלל הציון, מי שהצעתו גבוהה אבל נשאר לו מעט תקציב מפסיד לאחר.</div>
         </div>
       </div>

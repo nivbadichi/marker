@@ -21,7 +21,7 @@
       <thead><tr><th>מבנה ב-<span dir="ltr">kernel</span></th><th>הערך של <span dir="ltr">PID 4121</span></th><th>מה זה אומר</th></tr></thead>
       <tbody>
         <tr><td><span dir="ltr">task_struct</span></td><td><span dir="ltr">0xffff888103c04000</span>, <span dir="ltr">comm = "sparse_copy"</span></td><td>האב הוא <span dir="ltr">bash</span> (<span dir="ltr">4120</span>), והוא ממתין ב-<span dir="ltr">wait4()</span></td></tr>
-        <tr><td><span dir="ltr">mm_struct</span> / <span dir="ltr">CR3</span></td><td><span dir="ltr">0xffff888104a25000</span> / <span dir="ltr">0x107a00000</span></td><td>מרחב הכתובות ש-<span dir="ltr">execve()</span> בנה</td></tr>
+        <tr><td><span dir="ltr">mm_struct</span> / <span dir="ltr">CR3</span></td><td><span dir="ltr">0xffff888104a25000</span> / <span dir="ltr">0x107a00000</span></td><td>מרחב הכתובות ש-<span dir="ltr">execve()</span> בנתה</td></tr>
         <tr><td><span dir="ltr">files_struct</span></td><td><span dir="ltr">0xffff888102b84800</span>, <span dir="ltr">count = 1</span></td><td>טבלה פרטית. <span dir="ltr">fd[0..2]</span> מצביעים על <span dir="ltr">0xffff888109c11200</span>, המסוף <span dir="ltr">/dev/pts/3</span></td></tr>
         <tr><td>המתאר הפנוי הנמוך ביותר</td><td><span dir="ltr">fd[3] == NULL</span></td><td>ה-<span dir="ltr">openat()</span> הבא יחזיר <span dir="ltr">3</span></td></tr>
         <tr><td><span dir="ltr">argv[1]</span></td><td><span dir="ltr">sparse_input_10mb.txt</span></td><td>שם קובץ הקלט, בדיוק כמו ש-<span dir="ltr">bash</span> פירק מהשורה</td></tr>
@@ -119,7 +119,7 @@
       </ol>
       <figcaption>סבב אחד של הלולאה. הוא חוזר עד ש-<span dir="ltr">read</span> מחזירה 0.</figcaption>
     </figure>
-    <p>את הדרך של הבתים דרך מטמון הדפים מסביר <a href="15-kernel-memory-structures.html">הפרק על מבני ה-<span dir="ltr">kernel</span></a>, והיא לא השתנתה. שני דברים בה מסבירים למה <span dir="ltr">read</span> ו-<span dir="ltr">write</span> בדרך כלל לא מחכות לדיסק: קריאה חוזרת נענית מהזיכרון, וכתיבה חוזרת מיד אחרי ההעתקה לדף. את הכתיבה ל-<span dir="ltr">SSD</span> עושים אחר כך חוטי ה-<span class="term" data-term="writeback"><span dir="ltr">writeback</span></span>.</p>
+    <p>את הדרך של הבתים דרך מטמון הדפים מסביר <a href="15-kernel-memory-structures.html">הפרק על מבני ה-<span dir="ltr">kernel</span></a>, והיא לא השתנתה. שני דברים בה מסבירים למה <span dir="ltr">read</span> ו-<span dir="ltr">write</span> בדרך כלל לא מחכות לדיסק: קריאה של דף שכבר נמצא במטמון נענית מהזיכרון, ו-<span dir="ltr">write</span> מסתיימת מיד אחרי ההעתקה לדף. את הכתיבה ל-<span dir="ltr">SSD</span> עושים אחר כך חוטי ה-<span class="term" data-term="writeback"><span dir="ltr">writeback</span></span>.</p>
     <p>דוגמה מחושבת. בקובץ של <span dir="ltr">10 MB</span> יש רק ארבע מנות של 4096 בתים שאינן כולן אפסים, והאחרונה בקובץ היא אחת מהן. כמה קריאות מערכת עושה התוכנית, וכמה בלוקים יתפוס הפלט?</p>
     <div class="reveal">
         <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
@@ -231,7 +231,7 @@ int write_all(int fd, const char *buf, size_t n) {
     </aside>
     <p>למה לפני ולא אחרי? כי <span dir="ltr">fsync</span> מקבלת מספר מתאר. אחרי <span dir="ltr">close</span> המספר <span dir="ltr">4</span> כבר לא מצביע על הקובץ.</p>
     <aside class="callout callout-key">
-      <p>גם את הערך ש-<span dir="ltr">close(fd_out)</span> מחזירה צריך לבדוק. <span dir="ltr">write</span> שהצליחה אומרת רק שהבתים הגיעו לזיכרון. שגיאה בכתיבה המאוחרת, או בשרת קבצים מרוחק (<span dir="ltr">NFS</span>), יכולה להתגלות רק ב-<span dir="ltr">close</span>.</p>
+      <p>גם את הערך ש-<span dir="ltr">close(fd_out)</span> מחזירה צריך לבדוק. <span dir="ltr">write</span> שהצליחה אומרת רק שהבתים הגיעו לזיכרון. שגיאה בכתיבה המאוחרת, או בשרת קבצים מרוחק (<span dir="ltr">NFS</span>), עלולה להתגלות רק אחר כך, למשל ב-<span dir="ltr">close</span>.</p>
     </aside>
     <p class="source-tag">מקור: <span dir="ltr">exit-and-wait4.pdf</span>, עמ׳ 10</p>
   </section>
@@ -251,7 +251,7 @@ int write_all(int fd, const char *buf, size_t n) {
         <div class="reveal-body" hidden>
           <div class="reveal-step"><strong>(א)</strong> <span dir="ltr" style="white-space:nowrap">5 × 4096 = 20,480</span>, ולכן נשארו <span dir="ltr" style="white-space:nowrap">21,480 − 20,480 = 1000</span> בתים.</div>
           <div class="reveal-step"><strong>(ב)</strong> <span dir="ltr">read</span>: 7, שש מנות ועוד אחת שמחזירה 0. <span dir="ltr">write</span>: 3, למנות 0, 3 ו-5. <span dir="ltr">lseek</span>: 3, למנות 1, 2 ו-4. מנה 3 נכתבת כולה, גם האפסים שבה.</div>
-          <div class="reveal-step"><strong>(ג)</strong> <span dir="ltr">4096</span>, <span dir="ltr">8192</span>, <span dir="ltr">12288</span>, <span dir="ltr">16384</span>, <span dir="ltr">20480</span>, <span dir="ltr">21480</span>.</div>
+          <div class="reveal-step"><strong>(ג)</strong> <span dir="ltr">4096, 8192, 12288, 16384, 20480, 21480</span>.</div>
           <div class="reveal-step"><strong>(ד)</strong> <span dir="ltr" style="white-space:nowrap">ls -l</span>: <span dir="ltr">21480</span>. <span dir="ltr" style="white-space:nowrap">du -h</span>: <span dir="ltr">12K</span>, שלושה בלוקים. הבלוק של מנה 5 מוקצה שלם, למרות שנכתבו בו רק 1000 בתים.</div>
           <div class="reveal-step"><strong>(ה)</strong> <span dir="ltr">16384</span>. הכתיבה האחרונה הייתה אז של מנה 3, והיא הסתיימה ב-<span dir="ltr" style="white-space:nowrap">4 × 4096</span>.</div>
           <div class="reveal-step"><strong>מה לקחת מכאן:</strong> <span dir="ltr">f_pos</span> מתקדם בכל סבב, <span dir="ltr">i_size</span> רק בכתיבה, ובלוקים מוקצים רק למנות שנכתבו.</div>
@@ -268,7 +268,7 @@ int write_all(int fd, const char *buf, size_t n) {
     <table class="cloze">
       <thead><tr><th>מה</th><th>הערך</th></tr></thead>
       <tbody>
-        <tr><td>מספרי הקריאות <span dir="ltr">read</span>, <span dir="ltr">write</span>, <span dir="ltr">lseek</span>, <span dir="ltr">openat</span></td><td class="hide"><span dir="ltr">0</span>, <span dir="ltr">1</span>, <span dir="ltr">8</span>, <span dir="ltr">257</span></td></tr>
+        <tr><td>מספרי הקריאות <span dir="ltr">read</span>, <span dir="ltr">write</span>, <span dir="ltr">lseek</span>, <span dir="ltr">openat</span></td><td class="hide"><span dir="ltr">read: 0, write: 1, lseek: 8, openat: 257</span></td></tr>
         <tr><td>מה אומר <span dir="ltr">AT_FDCWD</span> (<span dir="ltr">-100</span>)</td><td class="hide">נתיב יחסי מתחיל בתיקייה הנוכחית, <span dir="ltr">task-&gt;fs-&gt;pwd</span></td></tr>
         <tr><td>מה ההרשאות של קובץ חדש</td><td class="hide"><span dir="ltr">mode &amp; ~umask</span></td></tr>
         <tr><td>מה התוכנית עושה למנה שכולה אפסים</td><td class="hide"><span dir="ltr">lseek(fd_out, 4096, SEEK_CUR)</span> במקום <span dir="ltr">write</span></td></tr>
