@@ -2,7 +2,7 @@
    שיטות בהנדסת תוכנה (3503141) · שנקר, תשפ"ז
    Built from the syllabus and its appendix, the lecture decks (introduction, planning,
    requirements engineering, architecture design, design and implementation, design patterns), the Hebrew decks on the life cycle (sdlc.pdf,
-   process-models.pdf), the process-architecture deck, the project guide, the three project
+   process-models.pdf), the process-architecture deck, the Agile deck (agile-development.pdf, added 2027-01-02), the project guide, the three project
    topics, the SRS template, and the lecturer's worked documents for the companion system
    ("המערכת המלווה": a multi-agent AI ecosystem for academic courses): one pager, project proposal,
    stakeholders and user classes, architecture alternative 01.
@@ -63,7 +63,9 @@ window.COURSE = {
         { id: '09-process-layers', title: 'שלוש שכבות של ארכיטקטורת תהליך, ומודלים מונחי תוכנית', short: 'שכבות התהליך',
           desc: 'מודל מחזור חיים, מסגרת עבודה ופרדיגמה הנדסית, ואז מפל המים, מודל ה-V, עקומת עלות השינוי והספירלה', minutes: 30, sources: ['process-architecture.pdf', 'process-models.pdf'] },
         { id: '10-agile', title: 'Agile, Scrum ו-XP', short: 'Agile',
-          desc: 'למה Agile נולד, ארבעת הערכים, איטרטיבי מול מצטבר, ופרקטיקות של Scrum ו-XP', minutes: 30, sources: ['process-architecture.pdf', 'process-models.pdf'] },
+          desc: 'למה Agile נולד, הערכים והעקרונות, איטרטיבי מול מצטבר, Scrum מההתחלה ועד הסגירה, מתי זריזות מתאימה, ומה קורה במערכות גדולות', minutes: 50, sources: ['process-architecture.pdf', 'process-models.pdf', 'agile-development.pdf'] },
+        { id: '37-extreme-programming', title: 'Extreme Programming: סיפורים, בדיקות לפני הקוד ועבודה בזוגות', short: 'XP לעומק',
+          desc: 'מחזור הגרסה, סיפורי משתמש ומשימות, שיפור קוד מתמיד, כתיבת הבדיקה לפני הקוד, תכנות בזוגות וכללי הצוות', minutes: 40, sources: ['agile-development.pdf'] },
         { id: '11-devops-and-ai', title: 'DevOps, אספקה רציפה ופיתוח בעידן ה-AI', short: 'DevOps ו-AI',
           desc: 'CALMS, שלוש הדרכים, CI ו-CD, מדדי DORA, ומה AI משנה בתהליך', minutes: 30, sources: ['process-architecture.pdf', 'process-models.pdf'] },
         { id: '12-choosing-a-process', title: 'איך בוחרים תהליך לפרויקט', short: 'בחירת תהליך',
@@ -172,6 +174,7 @@ window.COURSE = {
       { title: 'מודלים של תהליכי פיתוח', file: 'process-models.pdf', pages: 11 },
       { title: 'המודלים של מחזור החיים: טבלת השוואה', file: 'lifecycle-models.pdf', pages: 1 },
       { title: 'ארכיטקטורת תהליך הפיתוח (Process Architecture)', file: 'process-architecture.pdf', pages: 23 },
+      { title: 'פיתוח תוכנה זריז (Agile Software Development)', file: 'agile-development.pdf', pages: 66 },
       { title: 'הנדסת דרישות (Requirements Engineering)', file: 'lecture-03-requirements.pdf', pages: 32 },
       { title: 'תכנון ארכיטקטורה (Architecture Design)', file: 'lecture-04-architecture.pdf', pages: 75 },
       { title: 'תכן ומימוש (Design and Implementation)', file: 'lecture-05-implementation.pdf', pages: 12 },

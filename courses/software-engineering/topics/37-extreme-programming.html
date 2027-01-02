@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Extreme Programming: סיפורים, בדיקות לפני הקוד ועבודה בזוגות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="37-extreme-programming">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. לקחת פיתוח איטרטיבי עד הקצה</h2>
+    <p>
+      אם טוב לבנות גרסה חדשה לעיתים קרובות, אפשר לבנות כמה גרסאות ביום. אם טוב לבדוק, אפשר להריץ את כל הבדיקות בכל בנייה. אם סקירת קוד עוזרת, אפשר שאדם נוסף יסתכל על כל שורה בזמן שהיא נכתבת.
+      זו צורת החשיבה של <span class="term" data-term="xp" dir="ltr">Extreme Programming</span>, או בקיצור <span dir="ltr">XP</span>. לפי המצגת היא אולי השיטה הזריזה המוכרת והנפוצה ביותר, והיא לוקחת את הפיתוח האיטרטיבי לקצה:
+    </p>
+    <ul>
+      <li>גרסאות חדשות של המערכת יכולות להיבנות כמה פעמים ביום.</li>
+      <li>כל שבועיים נמסרת ללקוחות תוספת.</li>
+      <li>בכל בנייה (<span dir="ltr">build</span>) מריצים את כל הבדיקות, והבנייה מתקבלת רק אם הן עברו.</li>
+    </ul>
+    <aside class="callout callout-note">
+      <p>המקום של <span dir="ltr">XP</span> בין השיטות הזריזות, והסיבה ש-<span dir="ltr">Scrum</span> צריך אותה, נמצאים ב<a href="10-agile.html">פרק 10</a>. הפרק הזה נכנס לפרקטיקות עצמן.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">agile-development.pdf</span>, עמ׳ 17</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. מחמישה עקרונות לפרקטיקות</h2>
+    <p>חמשת העקרונות של השיטות הזריזות הופיעו ב<a href="10-agile.html">פרק 10</a>. הטבלה מראה איך <span dir="ltr">XP</span> הופכת כל עיקרון להרגל עבודה יומיומי:</p>
+    <table>
+      <thead><tr><th>העיקרון</th><th>איך <span dir="ltr">XP</span> מיישמת אותו</th></tr></thead>
+      <tbody>
+        <tr><td>מסירה מצטברת</td><td>גרסאות קטנות ותכופות של המערכת</td></tr>
+        <tr><td>מעורבות הלקוח</td><td>הלקוח עובד עם הצוות במשרה מלאה</td></tr>
+        <tr><td>אנשים ולא תהליך</td><td>תכנות בזוגות, בעלות משותפת על הקוד, ותהליך שנמנע משעות עבודה ארוכות</td></tr>
+        <tr><td>לקבל את השינוי</td><td>גרסאות שיוצאות באופן קבוע</td></tr>
+        <tr><td>פשטות</td><td>שיפור מתמיד של הקוד (<span dir="ltr">refactoring</span>)</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">agile-development.pdf</span>, עמ׳ 18</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. מחזור של גרסה אחת</h2>
+    <figure class="pdf-figure">
+      <img src="../figures/37-extreme-programming/release-cycle.png" alt="מעגל של שישה צעדים: בחירת סיפורי משתמש לגרסה, פירוק למשימות, תכנון הגרסה, פיתוח ואינטגרציה ובדיקה, שחרור התוכנה, הערכת המערכת, וחזרה לבחירת סיפורים">
+      <figcaption>מחזור הגרסה של <span dir="ltr">XP</span>. <span dir="ltr">agile-development.pdf</span>, עמ׳ 19</figcaption>
+    </figure>
+    <ol>
+      <li>בוחרים את סיפורי המשתמש שייכנסו לגרסה.</li>
+      <li>מפרקים את הסיפורים למשימות.</li>
+      <li>מתכננים את הגרסה.</li>
+      <li>מפתחים, מחברים ובודקים את התוכנה.</li>
+      <li>משחררים את התוכנה.</li>
+      <li>מעריכים את המערכת, ומה שלמדו משפיע על בחירת הסיפורים הבאים.</li>
+    </ol>
+    <p>
+      ב-<span dir="ltr">XP</span> הלקוח או משתמש הוא חלק מהצוות, והוא אחראי על ההחלטות לגבי הדרישות. הדרישות נכתבות כתרחישים או כ<span class="term" data-term="user-story">סיפורי משתמש</span> (<span dir="ltr">User stories</span>) על כרטיסים.
+      צוות הפיתוח מפרק כל סיפור למשימות מימוש, והמשימות הן הבסיס להערכת הזמן והעלות.
+    </p>
+    <aside class="callout callout-key">
+      <p>יש כאן חלוקת תפקידים: הצוות מעריך כמה כל סיפור יעלה, והלקוח בוחר מה ייכנס לגרסה הבאה, לפי העדיפויות שלו ולפי ההערכות.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">agile-development.pdf</span>, עמ׳ 19–20</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. דוגמה מהמצגת: סיפור על רישום תרופה</h2>
+    <p>הסיפור במצגת נקרא <span dir="ltr">Prescribing medication</span>. רופאה רוצה לרשום תרופה למטופל במרפאה, והרשומה של המטופל כבר פתוחה על המסך. היא לוחצת על שדה התרופה ובוחרת אחת משלוש דרכים:</p>
+    <table>
+      <thead><tr><th>מה היא בוחרת</th><th>מה קורה</th></tr></thead>
+      <tbody>
+        <tr><td>תרופה נוכחית (<span dir="ltr">current medication</span>)</td><td>המערכת מבקשת ממנה לבדוק את המינון. אם היא רוצה לשנות, היא מזינה מינון ומאשרת את המרשם</td></tr>
+        <tr><td>תרופה חדשה (<span dir="ltr">new medication</span>)</td><td>המערכת מניחה שהיא יודעת מה לרשום. היא מקלידה כמה אותיות ראשונות, בוחרת מרשימה, מוודאת שזו התרופה הנכונה, מזינה מינון ומאשרת</td></tr>
+        <tr><td>רשימת התרופות המאושרות (<span dir="ltr">formulary</span>)</td><td>נפתחת תיבת חיפוש ברשימה. היא מחפשת, בוחרת, מוודאת, מזינה מינון ומאשרת</td></tr>
+      </tbody>
+    </table>
+    <p>
+      בכל אחת מהדרכים המערכת בודקת שהמינון בטווח המאושר, ואם לא, מבקשת לשנות אותו. אחרי האישור המרשם מוצג לבדיקה. לחיצה על <span dir="ltr">OK</span> רושמת אותו במסד הנתונים של הביקורת (<span dir="ltr">audit database</span>), ולחיצה על <span dir="ltr">Change</span> מחזירה לתחילת התהליך.
+    </p>
+    <p>הצוות מפרק את הסיפור לכרטיסי משימה. שלושה מהם מופיעים בשקף:</p>
+    <ul>
+      <li>משימה 1: שינוי המינון של תרופה שנרשמה.</li>
+      <li>משימה 2: בחירה מרשימת התרופות המאושרות.</li>
+      <li>משימה 3: בדיקת המינון (<span dir="ltr">Dose checking</span>).</li>
+    </ul>
+    <p>
+      כרטיס 3 כתוב במלואו. הבדיקה היא אמצעי בטיחות, כדי שלא יירשם מינון קטן או גדול באופן מסוכן. לפי המזהה של השם הגנרי של התרופה ברשימה, מוצאים את המינון המומלץ המרבי והמזערי ומשווים אליהם את מה שנרשם.
+      מחוץ לטווח מופיעה הודעת שגיאה שהמינון גבוה מדי או נמוך מדי. בתוך הטווח, הכפתור <span dir="ltr">Confirm</span> נפתח ללחיצה.
+    </p>
+    <aside class="callout callout-note">
+      <p>הסיפור מתאר מה הרופאה עושה ורואה. המשימה כבר אומרת מה המערכת צריכה לחפש, להשוות ולהציג, ולכן אפשר להעריך כמה זמן היא תיקח.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">agile-development.pdf</span>, עמ׳ 21–22</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. לא להתכונן לשינוי, אלא להקל עליו</h2>
+    <aside class="think">
+      <p class="think-q">צוות בונה מערכת הזמנות למסעדה אחת. אחד המפתחים מציע להשקיע עכשיו שבועיים בתמיכה ברשת של מסעדות, כי בטח יבקשו את זה. מה הסיכון בהשקעה הזאת?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>אולי לא יבקשו רשת, אלא משלוחים או תפריט בשתי שפות. אז השבועיים הלכו לאיבוד, והקוד נשאר מסובך בגלל יכולת שאף אחד לא משתמש בה. זו בדיוק הטענה של <span dir="ltr">XP</span>: אי אפשר לחזות שינויים באופן אמין.</p>
+        </div>
+      </div>
+    </aside>
+    <table>
+      <thead><tr><th></th><th>הגישה המקובלת בהנדסת תוכנה</th><th><span dir="ltr">XP</span></th></tr></thead>
+      <tbody>
+        <tr><td>מה עושים עם שינויים עתידיים</td><td>מתכננים לקראתם: משקיעים זמן ומאמץ בניסיון לחזות אותם</td><td>לא מנסים לחזות. משפרים את הקוד כל הזמן</td></tr>
+        <tr><td>למה</td><td>זה מוריד עלויות בהמשך מחזור החיים</td><td>אי אפשר לחזות שינויים באופן אמין, ולכן ההשקעה לא משתלמת. קוד משופר מקל על השינוי כשהוא באמת מגיע</td></tr>
+      </tbody>
+    </table>
+    <p>
+      לשיפור המתמיד קוראים <span class="term" data-term="refactoring" dir="ltr">Refactoring</span>: הצוות מחפש שיפורים אפשריים בתוכנה ומבצע אותם גם כשאין בהם צורך מיידי. <a href="10-agile.html">פרק 10</a> מוסיף את הגבול: ההתנהגות החיצונית לא משתנה.
+      לפי המצגת, הקוד נהיה מובן יותר ולכן צריך פחות תיעוד, ושינויים קלים יותר כי הקוד בנוי היטב וברור.
+    </p>
+    <aside class="callout callout-warn">
+      <p>יש שינויים שדורשים לשנות את הארכיטקטורה עצמה (<span dir="ltr">architecture refactoring</span>), והם יקרים הרבה יותר. שיפור מתמיד של הקוד לא פותר את זה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">agile-development.pdf</span>, עמ׳ 23–24; <span dir="ltr">process-architecture.pdf</span>, עמ׳ 17. המסעדה היא דוגמה של האתר</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. דוגמאות לשיפור קוד</h2>
+    <p>המצגת נותנת שלוש דוגמאות: לארגן מחדש היררכיה של מחלקות כדי להסיר קוד כפול, לסדר ולשנות שמות של תכונות ומתודות כדי שיהיו מובנים, ולהחליף קוד שכתוב במקום בקריאה למתודה מספרייה. המטרות הן פישוט, גמישות ופחות כפילות.</p>
+    <p><strong>דוגמה ראשונה: הערה שאפשר לוותר עליה.</strong> לפני:</p>
+<pre><code>/** Sets the value of x.
+  * @param x the horizontal position in pixels.
+  */
+public void setX(int x) {
+  this.x = x;
+}</code></pre>
+    <p>אחרי שינוי השם, השם עצמו אומר מה שההערה אמרה:</p>
+<pre><code>public void setXPixelPosition(int xPixelPosition) {
+  this.xPixelPosition = xPixelPosition;
+}</code></pre>
+    <p><strong>דוגמה שנייה: שינוי שם של משתנה ואז של מתודה.</strong> ההתחלה:</p>
+<pre><code>public class Person {
+  private String firstName;
+  public void setFirst(String n) {
+    this.firstName = n;
+  }
+}</code></pre>
+    <p>הפרמטר <span dir="ltr"><code>n</code></span> הופך ל-<span dir="ltr"><code>firstName</code></span>, ואחריו המתודה <span dir="ltr"><code>setFirst</code></span> הופכת ל-<span dir="ltr"><code>setFirstName</code></span>:</p>
+<pre><code>public class Person {
+  private String firstName;
+  public void setFirstName(String firstName) {
+    this.firstName = firstName;
+  }
+}</code></pre>
+    <aside class="callout callout-warn">
+      <p>שינוי שם של מתודה מחייב לעדכן כל מקום בתוכנה שקורא לה. סביבת פיתוח (<span dir="ltr">IDE</span>) טובה מוצאת את כל השימושים ומעדכנת אותם לבד.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">agile-development.pdf</span>, עמ׳ 25–29</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. מתי ואיך משפרים קוד</h2>
+    <p>התשובה של המצגת ל"מתי" היא כל הזמן, לאורך כל חיי הפרויקט. בכל תיקון באג ובכל תכונה חדשה מחפשים קוד מסובך מדי:</p>
+    <ul>
+      <li>קטעי לוגיקה כפולים, שאפשר לאחד למתודה משותפת.</li>
+      <li>מתודות ופרמטרים שהשם שלהם לא אומר מה הם עושים.</li>
+      <li>קוד שתוכנן רע, שאפשר לקדם לשימוש טוב יותר ב<a href="33-design-patterns-intro.html">תבניות עיצוב</a>.</li>
+    </ul>
+    <p>גם כתיבת בדיקות יחידה (<span dir="ltr">unit tests</span>) עוזרת למצוא קוד כזה, כי הבדיקה היא לקוחה של המחלקה. אם קשה לכתוב בדיקה למחלקה, גם למי שישתמש בה יהיה קשה.</p>
+    <p>השלבים לשיפור בטוח:</p>
+    <ol>
+      <li>מוודאים שיש בדיקת יחידה שעובדת לתכונה שעומדים לשפר.</li>
+      <li>עושים את השיפור, או חלק ממנו.</li>
+      <li>מריצים שוב את הבדיקה כדי לוודא ששום דבר לא נשבר.</li>
+      <li>חוזרים על השיפור והבדיקה עד שמסיימים.</li>
+    </ol>
+    <aside class="callout callout-warn">
+      <p>בשקף כתוב בצעד 4 <span dir="ltr">"Repeat steps 2-4"</span>, כלומר הצעד חוזר גם על עצמו. הכוונה הסבירה היא לחזור על צעדים 2 ו-3.</p>
+    </aside>
+    <p>הבדיקה בצעד 1 היא מה שמבדיל בין שיפור לניחוש: היא עברה לפני השינוי, ולכן אם היא נכשלת אחריו, השינוי הוא שגרם לזה.</p>
+    <p class="source-tag">מקור: <span dir="ltr">agile-development.pdf</span>, עמ׳ 30–31</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. קודם הבדיקה, אחר כך הקוד</h2>
+    <p>הבדיקות הן במרכז של <span dir="ltr">XP</span>: התוכנית נבדקת אחרי כל שינוי. למצגת ארבעה מאפיינים של הבדיקות בשיטה:</p>
+    <ul>
+      <li><span class="term" data-term="test-first">הבדיקה נכתבת לפני הקוד</span> (<span dir="ltr">Test-first development</span>).</li>
+      <li>הבדיקות נבנות בהדרגה, מתוך התרחישים.</li>
+      <li>המשתמשים משתתפים בפיתוח הבדיקות ובתיקוף.</li>
+      <li>כלי אוטומטי מריץ את כל בדיקות הרכיבים בכל פעם שבונים גרסה חדשה.</li>
+    </ul>
+    <p>
+      כתיבת הבדיקה קודם מבהירה את הדרישה, כי צריך להחליט מה התוצאה הנכונה לפני שכותבים קוד. הבדיקה היא תוכנית ולא רק נתונים: היא עומדת בפני עצמה, מדמה את הקלט, ובודקת לבד שהתוצאה מתאימה למפרט.
+      לרוב נשענים על מסגרת בדיקות כמו <span dir="ltr">JUnit</span>, שבה קל לכתוב בדיקות ולהריץ קבוצה שלמה שלהן.
+    </p>
+    <p><strong>חמשת הצעדים לתכונה חדשה:</strong></p>
+    <ol>
+      <li>מריצים את כל בדיקות היחידה של הפרויקט ומוודאים שכולן עוברות.</li>
+      <li>כותבים בדיקת יחידה לתכונה החדשה.</li>
+      <li>מריצים אותה ורואים שהיא <strong>נכשלת</strong>.</li>
+      <li>מממשים את התכונה.</li>
+      <li>מריצים שוב ורואים שהיא עוברת.</li>
+    </ol>
+    <aside class="callout callout-key">
+      <p>צעד 3 נראה מיותר, אבל הוא בודק את הבדיקה. אין עדיין קוד, ולכן בדיקה טובה חייבת להיכשל. בדיקה שעוברת כבר כאן לא באמת בודקת את התכונה החדשה.</p>
+    </aside>
+    <p><strong>ואז חושבים על עוד בדיקה:</strong></p>
+    <ol>
+      <li>כותבים בדיקה לדבר נוסף שעלול להישבר, למשל ערך לא חוקי שנשלח למתודה.</li>
+      <li>מריצים את כל הבדיקות של התכונה.</li>
+      <li>מתקנים את הקוד אם צריך, וחוזרים עד שאין עוד רעיונות לבדיקות.</li>
+      <li>מריצים את כל בדיקות היחידה של כל הפרויקט. זו <span class="term" data-term="regression-testing">בדיקת רגרסיה</span> (<span dir="ltr">Regression testing</span>): היא מוודאת שהקוד החדש לא שבר קוד של מישהו אחר.</li>
+      <li>אם בדיקה אחרת נכשלה, ברור מיד מי שבר אותה, כי לפני השינוי הכול עבר. מתקנים את הכול, ורק אז מכניסים את השינוי למאגר הקוד (<span dir="ltr">repository</span>).</li>
+    </ol>
+    <p class="source-tag">מקור: <span dir="ltr">agile-development.pdf</span>, עמ׳ 32–35, 40</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. איך נראית בדיקה טובה</h2>
+    <p>כל בדיקה צריכה לענות עבר או נכשל (<span dir="ltr">pass/fail</span>). כך נראה פלט גרוע:</p>
+<pre><code>Now Testing Person.java:
+First Name: Tanner
+Last Name: Burke
+Age: 1</code></pre>
+    <p>אין כאן תשובה. מי שקורא צריך לזכור בעצמו מה הגיל הנכון. פלט טוב אומר מה ציפו לקבל ומה התקבל:</p>
+<pre><code>Now Testing Person.java:
+  Failure: Expected Age 2, but was 1 instead.</code></pre>
+    <p>בדיקות מקובצות ל<span class="term" data-term="test-suite">חבילת בדיקות</span> (<span dir="ltr">Test suite</span>), עם סיכום אחד:</p>
+<pre><code>Now Testing Person.java:
+  Failure: Expected Age 2, but was 1 instead
+Now Testing Account.java:
+  Passed!
+Now Testing Deposit.java:
+  Passed!
+Summary: 2 tests passed, 1 failed.</code></pre>
+    <p>לצד בדיקות היחידה יש <span class="term" data-term="acceptance-test">בדיקות קבלה</span>, והכלל לגביהן אחר:</p>
+    <table>
+      <thead><tr><th></th><th>בדיקות יחידה (<span dir="ltr">Unit tests</span>)</th><th>בדיקות קבלה (<span dir="ltr">Acceptance tests</span>)</th></tr></thead>
+      <tbody>
+        <tr><td>מי כותב</td><td>המתכנתים, לכל תכונה</td><td>הלקוח עוזר לפתח אותן, לסיפורים של הגרסה הבאה</td></tr>
+        <tr><td>כמה חייב לעבור</td><td>100%, לפני שקוד נכנס למאגר</td><td>לא חייבות לעבור ב-100%</td></tr>
+      </tbody>
+    </table>
+    <p>במצב שבפלט למעלה אסור להכניס את הקוד למאגר: בדיקת יחידה אחת מתוך שלוש נכשלה.</p>
+    <p class="source-tag">מקור: <span dir="ltr">agile-development.pdf</span>, עמ׳ 34, 36–38</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. הלקוח כותב בדיקות</h2>
+    <p>הלקוח שבצוות כותב בדיקות תוך כדי הפיתוח, וכך כל קוד חדש נבדק מול מה שהוא באמת צריך. הכרטיס במצגת מתאר בדיקה למשימה של בדיקת המינון:</p>
+    <table>
+      <thead><tr><th>חלק בכרטיס</th><th>מה כתוב בו</th></tr></thead>
+      <tbody>
+        <tr><td>קלט</td><td>המינון הבודד במיליגרמים, וכמה מינונים בודדים ביום</td></tr>
+        <tr><td>בדיקה 1</td><td>המינון הבודד נכון, אבל התדירות גבוהה מדי</td></tr>
+        <tr><td>בדיקה 2</td><td>המינון הבודד גבוה מדי, ונמוך מדי</td></tr>
+        <tr><td>בדיקה 3</td><td>המכפלה של המינון הבודד בתדירות גבוהה מדי, ונמוכה מדי</td></tr>
+        <tr><td>בדיקה 4</td><td>המכפלה של המינון הבודד בתדירות בטווח המותר</td></tr>
+        <tr><td>פלט</td><td><span dir="ltr">OK</span>, או הודעת שגיאה שהמינון מחוץ לטווח הבטוח</td></tr>
+      </tbody>
+    </table>
+    <p>
+      בפועל זה קשה. למי שממלא את תפקיד הלקוח יש זמן מוגבל, והוא לא יכול לעבוד עם הצוות במשרה מלאה. הוא גם עלול להרגיש שמסירת הדרישות הייתה תרומה מספיקה, ולא לרצות להשתתף בבדיקות.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">agile-development.pdf</span>, עמ׳ 38–39</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. איפה הבדיקות נופלות</h2>
+    <ul>
+      <li><strong>קיצורי דרך:</strong> מתכנתים מעדיפים לתכנת ולא לבדוק. לפעמים הם כותבים בדיקות חלקיות, שלא בודקות את כל החריגות (<span dir="ltr">exceptions</span>) האפשריות.</li>
+      <li><strong>קוד שקשה לבדוק:</strong> בממשק משתמש מורכב קשה לכתוב בדיקות יחידה ללוגיקת התצוגה ולמעבר בין מסכים.</li>
+      <li><strong>אין דרך קלה לדעת אם זה מספיק:</strong> גם עם הרבה בדיקות, ייתכן שהן לא מכסות את כל המערכת.</li>
+    </ul>
+    <p>לכן "כל הבדיקות עברו" אומר רק שמה שנבדק עובד.</p>
+    <p class="source-tag">מקור: <span dir="ltr">agile-development.pdf</span>, עמ׳ 41</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>12. <span class="term" data-term="pair-programming">תכנות בזוגות</span></h2>
+    <p>ב-<span dir="ltr">XP</span> שני מתכנתים יושבים יחד ליד אותה עמדה ומפתחים את הקוד. הזוגות מתחלפים, כך שבמהלך הפיתוח כל אחד עובד עם כולם. לפי המצגת זה נותן:</p>
+    <ul>
+      <li><strong>אחריות משותפת:</strong> אדם יחיד לא נושא באשמה על בעיה בקוד, והצוות כולו אחראי לפתור אותה.</li>
+      <li><strong>סקירה לא פורמלית:</strong> לפחות שני אנשים רואים כל שורה.</li>
+      <li><strong>פיזור ידע:</strong> כשמישהו עוזב, הסיכון לפרויקט קטן יותר.</li>
+      <li><strong>תמיכה בשיפור הקוד:</strong> כולם נהנים מהשיפור מיד, ולכן הם נוטים לתמוך בו.</li>
+    </ul>
+    <aside class="callout callout-warn">
+      <p>על התפוקה של זוג יש במצגת שני ניסוחים שונים. בעמ׳ 42 המדידות מצביעות על תפוקה <strong>דומה</strong> לזו של שני אנשים שעובדים לחוד. בעמ׳ 43 יש עדויות שזוג <strong>יעיל יותר</strong> משניים לחוד. שני הניסוחים מסכימים בנקודה אחת: תכנות בזוגות לא בהכרח מבזבז חצי מכוח העבודה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">agile-development.pdf</span>, עמ׳ 42–44</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>13. כללים של הצוות</h2>
+    <table>
+      <thead><tr><th>הכלל</th><th>מה הוא אומר</th></tr></thead>
+      <tbody>
+        <tr><td><span class="term" data-term="collective-ownership">בעלות משותפת</span> (<span dir="ltr">Collective ownership</span>)</td><td>לכולם יש גישה לכל הקוד, וכל מתכנת יכול לשנות כל חלק כשיש הזדמנות לשפר. הצוות הוא שיוצר את המוצר. לפי השקף זה עובד בצוותי <span dir="ltr">XP</span> ממושמעים</td></tr>
+        <tr><td><span class="term" data-term="sustainable-pace">קצב שאפשר להתמיד בו</span> (<span dir="ltr">Sustainable pace</span>)</td><td>שבוע עבודה של 40 שעות. אסור לעבוד שעות נוספות שבועות ברצף, והצורך בהן הוא סימפטום של בעיה עמוקה יותר</td></tr>
+        <tr><td>פגישת עמידה יומית (<span dir="ltr">Daily standup</span>)</td><td>עומדים כדי שתהיה קצרה. כל אחד מסכם על מה יעבוד, מעלה בעיות וקשיים ויודע מה קורה. גם הזוגות הראשונים של היום נקבעים בה</td></tr>
+        <tr><td>אלה רק כללים (<span dir="ltr">Just rules</span>)</td><td>חברי הצוות מסכימים למלא את כולם. אפשר להסכים לשנות כלל, אבל חייבים לטפל בתופעות הלוואי של השינוי</td></tr>
+      </tbody>
+    </table>
+    <p>
+      הכללים תלויים זה בזה, ולכן לשינוי יש תופעות לוואי. בעלות משותפת, למשל, נשענת על הבדיקות: אפשר לגעת בקוד של מישהו אחר בלי לחשוש, כי בדיקות הרגרסיה מגלות אם משהו נשבר. צוות שמוותר על הבדיקות צריך לחשוב מחדש גם על הבעלות המשותפת.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">agile-development.pdf</span>, עמ׳ 46, 48–49, 53. הקשר בין הכללים בפסקה האחרונה הוא הסבר של האתר</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>14. תרגיל: לאיזו בדיקה שייך כל קלט?</h2>
+    <p>
+      תרופה מותרת במינון בודד של 5 עד 20 מ״ג, ובסך הכול 10 עד 60 מ״ג ביום. הלקוח הכין ארבעה קלטים לבדיקת המינון:
+    </p>
+    <table>
+      <thead><tr><th>קלט</th><th>מינון בודד (מ״ג)</th><th>פעמים ביום</th></tr></thead>
+      <tbody>
+        <tr><td>א</td><td>15</td><td>2</td></tr>
+        <tr><td>ב</td><td>15</td><td>6</td></tr>
+        <tr><td>ג</td><td>25</td><td>2</td></tr>
+        <tr><td>ד</td><td>5</td><td>1</td></tr>
+      </tbody>
+    </table>
+    <p>מה הפלט הנכון לכל קלט, לאיזו מארבע הבדיקות שבכרטיס הוא שייך, ואיזה מקרה עוד חסר?</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>קלט א:</strong> 15 בטווח הבודד, ו-<span dir="ltr">15 × 2 = 30</span> בטווח היומי. הפלט <span dir="ltr">OK</span>, וזו בדיקה 4.</div>
+        <div class="reveal-step"><strong>קלט ב:</strong> 15 בטווח הבודד, אבל <span dir="ltr">15 × 6 = 90</span>, יותר מ-60. הפלט הוא שגיאה. המינון הבודד נכון והתדירות גבוהה מדי, ולכן זו בדיקה 1, והוא גם הצד הגבוה של בדיקה 3.</div>
+        <div class="reveal-step"><strong>קלט ג:</strong> <span dir="ltr">25 × 2 = 50</span> בטווח היומי, אבל 25 יותר מ-20. הפלט הוא שגיאה, וזה הצד הגבוה של בדיקה 2. קוד שבודק רק את הסכום היומי היה מאשר אותו בטעות.</div>
+        <div class="reveal-step"><strong>קלט ד:</strong> 5 בטווח הבודד, אבל <span dir="ltr">5 × 1 = 5</span>, פחות מ-10. הפלט הוא שגיאה, וזה הצד הנמוך של בדיקה 3.</div>
+        <div class="reveal-step"><strong>מה חסר:</strong> בדיקה 2 דורשת גם מינון בודד נמוך מדי. למשל 3 מ״ג 4 פעמים ביום: <span dir="ltr">3 × 4 = 12</span> בטווח היומי, אבל 3 פחות מ-5. בלי הקלט הזה כל הבדיקות יכולות לעבור גם אם הקוד שכח לבדוק את הגבול התחתון.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">agile-development.pdf</span>, עמ׳ 39. הטווחים, הקלטים והחישובים של האתר, לא מהשקף</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>15. תרגול מודרך: מוסיפים ביטול הזמנה</h2>
+    <div class="hints">
+      <p class="hints-q">מתכנתת מוסיפה למערכת הזמנות את האפשרות לבטל הזמנה. היא כתבה את הקוד, כתבה לו בדיקה, ראתה שהבדיקה עוברת והכניסה הכול למאגר. למחרת התברר שחישוב ההחזרים, שכתב מתכנת אחר, נשבר. אילו צעדים של הפיתוח מונחה הבדיקות היא דילגה עליהם, ומה כל אחד מהם היה נותן?</p>
+      <div class="hint">מה צריך לקרות לפני שכותבים שורה ראשונה, כדי שיהיה ברור מי שבר מה?</div>
+      <div class="hint">היא ראתה את הבדיקה רק במצב אחד. איזה מצב היא לא ראתה אף פעם?</div>
+      <div class="hint">אילו בדיקות מריצים אחרי שהתכונה החדשה בדוקה כולה, ולפני שמכניסים למאגר?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>הרצה של כל הבדיקות בהתחלה:</strong> אם הכול עובר לפני השינוי, כל כישלון אחריו נגרם מהשינוי.</div>
+          <div class="reveal-step"><strong>בדיקה לפני הקוד, שנכשלת:</strong> היא כתבה את הבדיקה אחרי הקוד וראתה רק הצלחה. לכן לא ברור אם הבדיקה באמת בודקת את הביטול. הכתיבה המוקדמת גם הייתה מבהירה מה צריך לקרות בביטול.</div>
+          <div class="reveal-step"><strong>עוד בדיקות למקרים שעלולים להישבר:</strong> למשל ביטול של הזמנה שכבר בוטלה.</div>
+          <div class="reveal-step"><strong>בדיקות רגרסיה לפני ההכנסה למאגר:</strong> הרצה של כל בדיקות היחידה של הפרויקט. אם לחישוב ההחזרים יש בדיקה, היא הייתה נכשלת מיד, והמתכנתת הייתה מתקנת לפני שמישהו אחר נפגע.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">agile-development.pdf</span>, עמ׳ 34–35. התרגיל עצמו של האתר</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>16. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>התשובה</th></tr></thead>
+      <tbody>
+        <tr><td>כל כמה זמן נמסרת תוספת ללקוחות</td><td class="hide">כל שבועיים</td></tr>
+        <tr><td>מי מעריך זמן ועלות, ומי בוחר סיפורים לגרסה</td><td class="hide">הצוות מעריך, הלקוח בוחר</td></tr>
+        <tr><td>למה <span dir="ltr">XP</span> לא מתכננת לקראת שינויים</td><td class="hide">אי אפשר לחזות אותם באופן אמין</td></tr>
+        <tr><td>מה חייב להיות לפני שמשפרים קוד</td><td class="hide">בדיקת יחידה שעובדת</td></tr>
+        <tr><td>מה צריך לקרות בהרצה הראשונה של בדיקה לתכונה חדשה</td><td class="hide">היא נכשלת</td></tr>
+        <tr><td>מה בודקת בדיקת רגרסיה</td><td class="hide">שהקוד החדש לא שבר קוד קיים</td></tr>
+        <tr><td>כמה בדיקות חייבות לעבור לפני כניסה למאגר</td><td class="hide">כל בדיקות היחידה. בדיקות קבלה לא חייבות לעבור ב-100%</td></tr>
+        <tr><td>מה הצורך בשעות נוספות מעיד</td><td class="hide">על בעיה עמוקה יותר</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">agile-development.pdf</span>, עמ׳ 17, 20, 23, 31, 34–37, 48</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>17. בדיקה עצמית</h2>
+    <div class="quiz">
+      <p class="quiz-q">מתכנת רוצה לפצל מתודה ארוכה של חישוב משכורת לשלוש מתודות קצרות. למתודה אין שום בדיקה. מה הצעד הראשון?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="בדיקה שנכתבת אחרי הפיצול בודקת את הקוד החדש, גם אם הוא כבר טועה. אין לה השוואה למצב הקודם.">לפצל קודם, ולכתוב שלוש בדיקות למתודות החדשות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בדיקה שעוברת לפני השינוי ונכשלת אחריו מראה שהשינוי שבר משהו. בלעדיה אין דרך לדעת.">לכתוב בדיקה שעוברת על המתודה הארוכה</button></li>
+        <li><button data-feedback="הערות לא מגלות אם הפיצול שינה את התוצאה.">להוסיף הערות שמסבירות כל חלק במתודה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לפני הכנסת קוד למאגר רצו 240 בדיקות יחידה ו-10 בדיקות קבלה. נכשלו בדיקת יחידה אחת, של מודול שמתכנת אחר כתב, ובדיקת קבלה אחת. מה חוסם את ההכנסה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. כל בדיקות היחידה חייבות לעבור, לא משנה מי כתב את המודול. בדיקות קבלה לא חייבות לעבור ב-100%.">בדיקת היחידה בלבד</button></li>
+        <li><button data-feedback="דווקא בדיקות הקבלה לא חייבות לעבור במלואן. הדרישה ל-100% היא על בדיקות היחידה.">בדיקת הקבלה בלבד, כי היא של הלקוח</button></li>
+        <li><button data-feedback="הכלל לא עובד באחוזים כלליים. בדיקת יחידה אחת שנכשלה מספיקה כדי לעצור.">שום דבר, כי יותר מ-99% מהבדיקות עברו</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">הלקוח רוצה חמישה סיפורים בגרסה הקרובה. הצוות מעריך שיש זמן לשלושה. איך מחליטים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הצוות אחראי על ההערכות. ההחלטה מה חשוב יותר שייכת ללקוח.">הצוות בוחר את שלושת הסיפורים הקלים ביותר למימוש</button></li>
+        <li><button data-feedback="שעות נוספות ברצף אסורות בשיטה, והצורך בהן מעיד על בעיה אחרת.">מכניסים את כל החמישה ומוסיפים שעות עבודה עד השחרור</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הערכות הזמן באות מהצוות, והלקוח מחליט לפיהן ולפי מה שחשוב לו.">הלקוח בוחר שלושה, לפי העדיפויות שלו ולפי ההערכות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בדיקה של חישוב הנחה מדפיסה למסך: <span dir="ltr">Price after discount: 95</span>. מה הבעיה בה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="גם עם יותר נתונים, מישהו עדיין צריך לחשב בעצמו אם התוצאה נכונה.">היא צריכה להדפיס גם את המחיר המקורי ואת האחוז</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בדיקה צריכה לענות עבר או נכשל, ובכישלון לומר מה ציפו לקבל ומה התקבל.">היא לא אומרת אם 95 היא התוצאה הנכונה</button></li>
+        <li><button data-feedback="כדאי לבדוק עוד מקרים, אבל גם מאה הדפסות כאלה לא יגידו לבד אם משהו נשבר.">היא בודקת מקרה אחד בלבד של הנחה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">איזה מהשינויים האלה הוא <strong>לא</strong> <span dir="ltr">refactoring</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. זה משנה את מה שהמערכת עושה. שיפור קוד שומר על ההתנהגות החיצונית.">שינוי ההנחה ללקוחות קבועים מ-10% ל-12%</button></li>
+        <li><button data-feedback="זו דוגמה רגילה לשיפור: פחות כפילות, אותה התנהגות.">איחוד של שני קטעי קוד זהים למתודה משותפת</button></li>
+        <li><button data-feedback="שם ברור יותר הוא שיפור קוד. צריך רק לעדכן את כל הקריאות למתודה.">החלפת השם <span dir="ltr">calc2</span> ב-<span dir="ltr">totalWithTax</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מתכנתת שכתבה את רוב מודול התשלומים עזבה באמצע הגרסה, והעבודה נמשכה כמעט כרגיל. איזה הרגל מסביר את זה הכי טוב?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="העמידה רק מקצרת את הפגישה. היא לא מעבירה היכרות עם הקוד.">כל פגישה יומית נערכה בעמידה</button></li>
+        <li><button data-feedback="הכרטיסים מתארים מה צריך, לא איך המודול בנוי.">ללקוח היו סיפורים כתובים על כרטיסים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. כל אחד עבד עם כולם, ולכן עוד אנשים הכירו את המודול. זה מקטין את הסיכון כשמישהו עוזב.">הצוות עבד בזוגות שהתחלפו לאורך הפיתוח</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות עובד כבר שבוע שלישי ברצף 55 שעות, והמנהל מציע להמשיך כך עד השחרור. מה <span dir="ltr">XP</span> אומרת על המצב?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="אפשר לשנות כלל בהסכמה, אבל אז חייבים לטפל בתופעות הלוואי. כאן רק ממשיכים, בלי לשאול למה צריך את השעות.">מותר, אם כל חברי הצוות הסכימו לשנות את הכלל</button></li>
+        <li><button data-correct="true" data-feedback="נכון. שעות נוספות שבועות ברצף אסורות, והצורך בהן הוא סימפטום, למשל של הערכות לא נכונות או של יותר מדי סיפורים בגרסה.">צריך לעצור ולחפש את הבעיה שיוצרת את הצורך בשעות</button></li>
+        <li><button data-feedback="לפי המצגת התפוקה של זוג לא נמוכה מזו של שניים לחוד. הפיצול לא מטפל בסיבה לעומס.">צריך לעבור לעבודה ביחידים, כדי להכפיל את התפוקה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מתכנתת כתבה בדיקה ל"חיפוש לפי תאריך", תכונה שעוד לא קיימת. בהרצה הראשונה הבדיקה עברה. מה כדאי לעשות?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. בלי קוד לתכונה הבדיקה הייתה צריכה להיכשל. אם היא עוברת, היא לא תגלה גם מימוש שגוי.">לבדוק את הבדיקה, כי היא לא תלויה בתכונה החדשה</button></li>
+        <li><button data-feedback="היא תעבור גם אחרי מימוש שגוי, ולכן ההצלחה שלה לא אומרת כלום.">להמשיך למימוש, כי בדיקה שעוברת היא סימן טוב</button></li>
+        <li><button data-feedback="ידוע שהתכונה לא קיימת. מה שלא עובד כאן הוא הבדיקה.">לדלג על המימוש, כי התכונה כנראה כבר עובדת</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>
