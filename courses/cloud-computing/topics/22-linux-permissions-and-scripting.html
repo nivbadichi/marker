@@ -25,7 +25,7 @@
       המפגש נפתח בחזרה על עקרונות <span dir="ltr">Bash</span>, מבנה התיקיות וניהול קבצים. החזרה הזו כבר נמצאת בפרק 13, ולכן היא לא חוזרת כאן.
     </p>
     <aside class="callout callout-note">
-      <p>שני החלקים האחרים של המפגש, אבטחת מידע (הצפנה ופענוח, קריפטוגרפיה) וארכיטקטורת זמינות גבוהה (<span dir="ltr">High Availability</span>), עדיין בהכנה: השקפים שלהם (21–46) לא נמצאים בחומרים של האתר. הם מופיעים במפת הקורס כפרקים "בקרוב", ויתווספו כשהשקפים יגיעו.</p>
+      <p>שני החלקים האחרים של המפגש, אבטחת מידע (הצפנה ופענוח, קריפטוגרפיה) וארכיטקטורת זמינות גבוהה (<span dir="ltr">High Availability</span>), נלמדו בהמשך במפגשים 8 ו-9 ויש להם פרקים משלהם: <a href="24-information-security-keys.html">זוג מפתחות והצפנה</a>, <a href="25-high-availability.html">זמינות גבוהה</a> ו<a href="30-ha-architecture.html">תכנון ובנייה של ארכיטקטורה זמינה</a>. השקפים 21–46 של מפגש 7 עצמו לא נמצאים בחומרים של האתר.</p>
     </aside>
     <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L7</span>, שקף הכותרת וסדר היום, שקפים 6–20</p>
   </section>
@@ -152,7 +152,7 @@
     <p>הסיום של הדוגמה בשקף:</p>
     <pre><code>rm *.{1..4}</code></pre>
     <p>
-      הסוגריים נפתחים ל-<span dir="ltr"><code>*.1 *.2 *.3 *.4</code></span>, וכל אחד מהם תופס כל שם שמסתיים בנקודה ובספרה הזו. אחרי הלולאה, זה תופס את <span dir="ltr"><code>test.1</code></span> עד <span dir="ltr"><code>test.3</code></span>, את <span dir="ltr"><code>amit.4</code></span> ואת <span dir="ltr"><code>dunsky.1</code></span> עד <span dir="ltr"><code>dunsky.4</code></span>, כלומר את כל שמונת הקבצים מסעיף 5.
+      הסוגריים נפתחים ל-<span dir="ltr"><code>*.1 *.2 *.3 *.4</code></span>, וכל אחד מהם תופס כל שם שמסתיים בנקודה ובספרה הזו. אחרי הלולאה, זה תופס את <span dir="ltr"><code>test.1</code></span> עד <span dir="ltr"><code>test.3</code></span>, את <span dir="ltr"><code>amit.4</code></span> ואת <span dir="ltr"><code>dunsky.1</code></span> עד <span dir="ltr"><code>dunsky.4</code></span>, כלומר את כל שמונת הקבצים מסעיף 5. הקובץ <span dir="ltr"><code>testme.sh</code></span>, שנמצא באותה תיקייה, נשאר, כי השם שלו לא נגמר בנקודה ובספרה.
     </p>
     <aside class="callout callout-warn">
       <p>זכרו את העיקרון מפרק 13, "<span dir="ltr">No complaints - No problem</span>": <span dir="ltr"><code>rm</code></span> מוחק בשקט. פקודה אחת עם תבנית רחבה מוחקת כל מה שהיא תופסת, גם קבצים שלא התכוונתם אליהם.</p>

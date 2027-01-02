@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>exit, zombie ו-wait4: איך תהליך נגמר והפרומפט חוזר</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="25-exit-zombie-wait4">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. שני צדדים לסוף של תהליך</h2>
+    <p><a href="24-sparse-copy-io.html">בפרק הקודם</a> <span dir="ltr">sparse_copy</span> העתיקה את הקובץ וסגרה את <span dir="ltr">fd 3</span> ואת <span dir="ltr">fd 4</span>. נשארה שורה אחת, <span dir="ltr">return 0</span>. נדמה שכאן הסיפור נגמר, אבל יש מי שעוד מחכה: <span dir="ltr">bash</span> תקוע בתוך <span dir="ltr">wait4()</span> מאז שיצר את הבן, והמשתמש לא יכול להקליד פקודה חדשה.</p>
+    <p>בפרק על <span dir="ltr">execve()</span> תהליך היה דירה. גם הסוף נראה כמו עזיבה של דירה. הדייר מפנה את הרהיטים ומנתק את הקווים, ומשאיר על השולחן פתק: "הכול בסדר" או "הייתה תקלה". הדירה כבר ריקה, אבל הכתובת עדיין רשומה על שמו, עד שבעל הבית בא, קורא את הפתק ומוחק את הרישום.</p>
+    <p>הפתק הוא קוד היציאה. הדירה הריקה עם הפתק היא <span class="term" data-term="zombie"><span dir="ltr">zombie</span></span>. בעל הבית הוא <span dir="ltr">bash</span>, והביקור שלו הוא <span class="term" data-term="wait4"><span dir="ltr">wait4()</span></span>.</p>
+    <figure class="flow-figure">
+      <ol class="flow">
+        <li class="flow-step"><strong><span dir="ltr">return 0</span> ואז <span dir="ltr">exit(0)</span></strong><span><span dir="ltr">4121</span>, ב-<span dir="ltr">Ring 3</span>. <span dir="ltr">glibc</span> מרוקנת את החוצצים של <span dir="ltr">stdio</span>.</span></li>
+        <li class="flow-step"><strong><span dir="ltr">SYS_exit_group</span> (231)</strong><span><span dir="ltr">4121</span> נכנס ל-<span dir="ltr">kernel</span>, ולא יחזור ממנו.</span></li>
+        <li class="flow-step"><strong><span dir="ltr">exit_mm()</span> ו-<span dir="ltr">exit_files()</span></strong><span>הזיכרון משתחרר, והמתארים נסגרים.</span></li>
+        <li class="flow-step"><strong><span dir="ltr">exit_notify()</span></strong><span>המצב נעשה <span dir="ltr">EXIT_ZOMBIE</span>, ו-<span dir="ltr">bash</span> מקבל <span dir="ltr">SIGCHLD</span>.</span></li>
+        <li class="flow-step"><strong><span dir="ltr">wait4()</span> חוזרת אצל <span dir="ltr">bash</span></strong><span><span dir="ltr">4120</span> מקבל את קוד היציאה, וה-<span dir="ltr">task_struct</span> של <span dir="ltr">4121</span> משתחרר.</span></li>
+        <li class="flow-step"><strong>הפרומפט</strong><span><span dir="ltr">bash</span> כותב <span dir="ltr">"$ "</span> למסוף.</span></li>
+      </ol>
+      <figcaption>ארבע התחנות הראשונות הן של הבן. שתי האחרונות הן של האב.</figcaption>
+    </figure>
+    <aside class="callout callout-key">
+      <p>תהליך נגמר בשני שלבים, ושני תהליכים שונים אחראים להם. הבן משחרר כמעט הכול בעצמו. את השארית הקטנה משחרר האב, כשהוא קורא את קוד היציאה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">exit-and-wait4.pdf</span>, עמ׳ 2, 11, 14. הדימוי והתרשים נכתבו לאתר</p>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>2. מ-return 0 עד הכניסה ל-kernel</h2>
+    <p>ב<a href="23-elf-loading-to-main.html">פרק על הדרך אל <span dir="ltr">main()</span></a> מי שקרא ל-<span dir="ltr">main()</span> הייתה <span dir="ltr">__libc_start_main()</span>, של <span dir="ltr">glibc</span>. לכן <span dir="ltr">return 0</span> לא מסיים את התהליך. הוא מחזיר את השליטה ל-<span dir="ltr">glibc</span>, והיא קוראת ל-<span dir="ltr">exit(0)</span>.</p>
+    <table>
+      <thead><tr><th>שלב</th><th>איפה זה רץ</th><th>מה קורה</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">exit(0)</span></td><td><span dir="ltr">Ring 3</span>, בתוך <span dir="ltr">glibc</span></td><td>מריצה פונקציות שנרשמו עם <span dir="ltr">atexit()</span>, ומרוקנת את כל החוצצים של <span dir="ltr">stdio</span></td></tr>
+        <tr><td><span class="term" data-term="exit-group"><span dir="ltr">SYS_exit_group</span></span> (231)</td><td>הכניסה ל-<span dir="ltr">kernel</span></td><td>מסיימת את <strong>כל</strong> התהליכונים בקבוצה, כל מי ש-<span dir="ltr">tgid</span> שלו הוא <span dir="ltr">4121</span></td></tr>
+      </tbody>
+    </table>
+    <p>השלב הראשון חשוב למי שמשתמש ב-<span dir="ltr">printf()</span>. הטקסט נמצא תחילה ב<span class="term" data-term="stdio-buffer">חוצץ</span> בזיכרון של התוכנית, כמו שמסביר <a href="11-stdio-and-fork.html">הפרק על <span dir="ltr">FILE*</span> מול <span dir="ltr">fd</span></a>. עוד מעט הזיכרון הזה ייעלם. <span dir="ltr">exit()</span> היא ההזדמנות האחרונה להעביר אותו ל-<span dir="ltr">kernel</span> ב-<span dir="ltr">write()</span>.</p>
+    <h3>למה 231 ולא 60</h3>
+    <p>יש גם קריאת מערכת בשם <span dir="ltr">SYS_exit</span>, מספר 60. בתהליך עם תהליכון אחד לא רואים הבדל. אבל כשיש כמה תהליכונים, <span dir="ltr">main()</span> שחוזרת אמורה לסיים את התוכנית כולה. לכן <span dir="ltr">exit()</span> של <span dir="ltr">glibc</span> מפעילה את <span dir="ltr">SYS_exit_group</span>, שעוצרת את כל מי שחולק את אותו <span dir="ltr">tgid</span>.</p>
+    <aside class="think">
+      <p class="think-q">תוכנית מדפיסה <span dir="ltr">printf("result=7")</span>, בלי ירידת שורה, כשהפלט שלה מופנה לקובץ. מיד אחר כך, עוד לפני ה-<span dir="ltr">return</span>, מישהו הורג אותה עם <span dir="ltr" style="white-space:nowrap">kill -9</span>. מה יהיה בקובץ?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>כלום. הטקסט עוד היה בחוצץ של <span dir="ltr">stdio</span>, בזיכרון של התהליך. <span dir="ltr" style="white-space:nowrap">kill -9</span> מסיים את התהליך בלי לתת לו להריץ עוד קוד, ולכן <span dir="ltr">exit()</span> לא רצה ואף אחד לא רוקן את החוצץ.</p>
+          <p>בבדיקה של האתר הקובץ היה בגודל 0 אחרי <span dir="ltr" style="white-space:nowrap">kill -9</span>, ובגודל 8 בתים אחרי <span dir="ltr">return 0</span> רגיל.</p>
+        </div>
+      </div>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">exit-and-wait4.pdf</span>, עמ׳ 11. הקשר ל-<span dir="ltr">__libc_start_main()</span>: <span dir="ltr">execve.pdf</span>, עמ׳ 15. השאלה והבדיקה של האתר</p>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>3. בתוך do_exit: מה משתחרר ומה נשאר</h2>
+    <p>בתוך ה-<span dir="ltr">kernel</span> הפונקציה <span dir="ltr">do_exit()</span> מפרקת את <span dir="ltr">PID 4121</span>. השקף מונה שלוש פעולות:</p>
+    <table>
+      <thead><tr><th>פונקציה</th><th>מה היא עושה</th><th>הערכים בסיפור</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">exit_mm()</span></td><td>משחררת את מרחב הכתובות</td><td>ה-<span dir="ltr">mm_struct</span> בכתובת <span dir="ltr">0xffff888104a25000</span> נעלם</td></tr>
+        <tr><td><span dir="ltr">exit_files()</span></td><td>משחררת את <span dir="ltr">files_struct</span> וסוגרת כל מתאר שעוד פתוח</td><td><span dir="ltr">f_count</span> של <span dir="ltr">/dev/pts/3</span> יורד מ-6 ל-3</td></tr>
+        <tr><td><span dir="ltr">exit_notify()</span></td><td>שומרת את קוד היציאה, משנה את המצב ומודיעה לאב</td><td><span dir="ltr">exit_code = 0</span>, המצב <span dir="ltr">EXIT_ZOMBIE</span> (<span dir="ltr">'Z'</span>), ו-<span class="term" data-term="sigchld"><span dir="ltr">SIGCHLD</span></span> ל-<span dir="ltr">4120</span></td></tr>
+      </tbody>
+    </table>
+    <p>מאיפה בא המספר 6? כשה-<span dir="ltr">bash</span> היה לבד, שלושת המתארים שלו הצביעו על הרשומה של המסוף, ו-<span dir="ltr">f_count</span> היה 3. ב-<span dir="ltr">fork()</span> הבן קיבל עותק של שלושת המצביעים, וזה הפך ל-6 (<a href="21-kernel-clone-and-cow.html">הפרק על <span dir="ltr">kernel_clone()</span></a>). <span dir="ltr">execve()</span> לא נגע בהם, כי הם לא סומנו <span dir="ltr">FD_CLOEXEC</span>. עכשיו הבן מוותר על שלושת שלו, ונשארים 3. המסוף לא נסגר, כי <span dir="ltr">bash</span> עדיין מחזיק אותו.</p>
+    <aside class="think">
+      <p class="think-q"><span dir="ltr">sparse_copy</span> סגרה את <span dir="ltr">fd 3</span> ואת <span dir="ltr">fd 4</span> בעצמה. אילו המתכנת היה שוכח את שתי השורות האלה, האם ה-<span dir="ltr">struct file</span> של הקלט ושל הפלט היו נשארים ב-<span dir="ltr">kernel</span> לתמיד?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לא. <span dir="ltr">exit_files()</span> עוברת על כל מה שעוד פתוח. היא הייתה מורידה את <span dir="ltr">f_count</span> של שניהם מ-1 ל-0, והם היו משתחררים.</p>
+          <p>ובכל זאת כדאי לסגור במפורש: רק מי שקורא ל-<span dir="ltr">close()</span> בעצמו יכול לבדוק את הערך שחזר, ולגלות שגיאת כתיבה.</p>
+        </div>
+      </div>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">exit-and-wait4.pdf</span>, עמ׳ 10–11. הספירה <span dir="ltr" style="white-space:nowrap">3 + 3 = 6</span>: <span dir="ltr">bash-task-struct.pdf</span>, עמ׳ 11. השאלה של האתר</p>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>4. zombie: התהליך מת, הרישום נשאר</h2>
+    <p>אחרי <span dir="ltr">exit_notify()</span> אין לתהליך זיכרון, אין לו קבצים, והוא לא ירוץ יותר. למה ה-<span dir="ltr">kernel</span> לא מוחק גם את ה-<span dir="ltr">task_struct</span>? כי יש בו תשובות שהאב עוד לא שמע: ה-<span dir="ltr">exit_code</span>, וסיכום המשאבים (<span dir="ltr">rusage</span>), למשל כמה זמן מעבד התהליך צרך וכמה שגיאות דף היו לו.</p>
+    <table>
+      <thead><tr><th>של <span dir="ltr">PID 4121</span></th><th>בזמן שרץ</th><th>כ-<span dir="ltr">zombie</span></th><th>אחרי <span dir="ltr">wait4()</span></th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">mm_struct</span> ו-<span dir="ltr">CR3</span></td><td>קיים</td><td>שוחרר</td><td>אין</td></tr>
+        <tr><td><span dir="ltr">files_struct</span> והמתארים</td><td>קיים</td><td>שוחרר</td><td>אין</td></tr>
+        <tr><td><span dir="ltr">task_struct</span>, <span dir="ltr">0xffff888103c04000</span></td><td>קיים</td><td><strong>קיים</strong>, עם <span dir="ltr">exit_code</span></td><td>שוחרר</td></tr>
+        <tr><td>ה-<span dir="ltr">PID</span> עצמו, <span dir="ltr">4121</span></td><td>תפוס</td><td><strong>תפוס</strong></td><td>פנוי</td></tr>
+      </tbody>
+    </table>
+    <p>כך זה נראה במערכת אמיתית. בבדיקה של האתר בן סיים, והאב עוד לא קרא ל-<span dir="ltr">wait4()</span>. בעמודת המצב יש <span dir="ltr">Z</span>, וגם הזיכרון (<span dir="ltr">RSS</span> ו-<span dir="ltr">VSZ</span>) הוא 0:</p>
+<pre><code>  PID  PPID STAT   RSS    VSZ COMMAND
+ 4758  4751 Z        0      0 w</code></pre>
+    <p>אי אפשר להרוג <span dir="ltr">zombie</span> עם <span dir="ltr" style="white-space:nowrap">kill -9</span>. הוא כבר מת, ואין קוד שיפסיק לרוץ. בבדיקה הפקודה <span dir="ltr" style="white-space:nowrap">kill -9</span> לא נתנה שגיאה, והשורה עם <span dir="ltr">Z</span> נשארה במקומה. היא נעלמה רק כשהאב קרא ל-<span dir="ltr">wait4()</span>.</p>
+    <aside class="callout callout-key">
+      <p>כמה תהליכי <span dir="ltr">zombie</span> לרגע קצר הם דבר רגיל, וכל תהליך עובר שם. אלפים שנשארים הם סימן לבאג ב<strong>אב</strong>: הוא שוכח לקרוא ל-<span dir="ltr">wait()</span> או ל-<span dir="ltr">waitpid()</span>.</p>
+    </aside>
+    <aside class="callout callout-warn">
+      <p>בעמ׳ 13 כתוב שנשאר <strong>רק</strong> ה-<span dir="ltr">task_struct</span>. בעמ׳ 14 <span dir="ltr">release_task()</span> משחררת את ה-<span dir="ltr">task_struct</span> <strong>וגם</strong> את מחסנית ה-<span dir="ltr">kernel</span> (<span dir="ltr">16 KB</span>, לפי הפרק על <span dir="ltr">kernel_clone()</span>). השקפים לא מסבירים מתי בדיוק המחסנית משתחררת. בכל מקרה מדובר במעט מאוד זיכרון לעומת מה שכבר שוחרר.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">exit-and-wait4.pdf</span>, עמ׳ 11, 13–14. הטבלה סודרה לאתר; פלט הפקודה הוא בדיקה של האתר, לא מהשקף</p>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>5. orphan: מה קורה כשהאב מת קודם</h2>
+    <p>אפשר גם הפוך: האב מסיים, והבן עוד רץ. בן כזה נקרא <span class="term" data-term="orphan"><span dir="ltr">orphan</span></span>, יתום. הוא ממשיך לעבוד כרגיל, אבל אין מי שיקרא את קוד היציאה שלו. לכן ה-<span dir="ltr">kernel</span> מוצא לו אב חדש: <span class="term" data-term="pid-1"><span dir="ltr">PID 1</span></span> (<span dir="ltr">systemd</span> או <span dir="ltr">init</span>), או תהליך קרוב יותר שהוגדר לתפקיד הזה (<span dir="ltr">subreaper</span>).</p>
+    <table>
+      <thead><tr><th></th><th><span dir="ltr">zombie</span></th><th><span dir="ltr">orphan</span></th></tr></thead>
+      <tbody>
+        <tr><td>מי כבר מת</td><td>הבן</td><td>האב</td></tr>
+        <tr><td>האם הבן רץ</td><td>לא</td><td>כן</td></tr>
+        <tr><td>מה תפוס בזיכרון</td><td>רק הרישום ב-<span dir="ltr">kernel</span></td><td>הכול, כמו כל תהליך רגיל</td></tr>
+        <tr><td>מי ההורה</td><td>אותו אב</td><td><span dir="ltr">PID 1</span>, או ה-<span dir="ltr">subreaper</span> הקרוב</td></tr>
+        <tr><td>איך זה נגמר</td><td>האב קורא ל-<span dir="ltr">wait4()</span></td><td>הבן מסיים מתישהו, ו-<span dir="ltr">PID 1</span> קורא מיד ל-<span dir="ltr">wait()</span></td></tr>
+      </tbody>
+    </table>
+    <p>המילה "מיד" בשורה האחרונה היא כל הסיפור. האב החדש הוא תהליך שתפקידו לאסוף, ולכן יתום לא נתקע כ-<span dir="ltr">zombie</span> לתמיד.</p>
+    <p>בבדיקה של האתר בן הדפיס את <span dir="ltr">getppid()</span> פעמיים: לפני שהאב שלו סיים ואחרי. הערך השתנה מ-<span dir="ltr">4775</span> ל-<span dir="ltr">1</span>, בלי שהבן עשה משהו.</p>
+    <p class="source-tag">מקור: <span dir="ltr">exit-and-wait4.pdf</span>, עמ׳ 13. הבדיקה עם <span dir="ltr">getppid()</span> היא של האתר</p>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>6. הצד של האב: wait4 אוספת ומוחקת</h2>
+    <p>עכשיו עוברים ל-<span dir="ltr">bash</span>, <span dir="ltr">PID 4120</span>. הוא נמצא בתוך <span dir="ltr">SYS_wait4</span>, מספר 61, וישן. השקף מתאר ארבעה צעדים:</p>
+    <ol>
+      <li><strong>התעוררות.</strong> <span dir="ltr">SIGCHLD</span> מגיע, ו-<span dir="ltr">kernel_wait4()</span> מוצאת בן במצב <span dir="ltr">EXIT_ZOMBIE</span>: <span dir="ltr">PID 4121</span>.</li>
+      <li><strong>איסוף.</strong> קוד היציאה נכתב, ארוז בתוך מספר אחד, למשתנה <span dir="ltr">status</span> של <span dir="ltr">bash</span>. ממנו <span dir="ltr">bash</span> קובע <span dir="ltr">$? = 0</span>.</li>
+      <li><strong>שחרור אחרון.</strong> <span dir="ltr">release_task()</span> משחררת את ה-<span dir="ltr">task_struct</span> (<span dir="ltr">0xffff888103c04000</span>) ואת מחסנית ה-<span dir="ltr">kernel</span>. <span dir="ltr">PID 4121</span> כבר לא קיים.</li>
+      <li><strong>פרומפט.</strong> <span dir="ltr">bash</span> כותב <span dir="ltr">"$ "</span> ל-<span dir="ltr">/dev/pts/3</span>, והמשתמש יכול להקליד.</li>
+    </ol>
+    <h3>למה status הוא לא קוד היציאה</h3>
+    <p>המספר ש-<span dir="ltr">wait4()</span> כותבת אורז כמה דברים יחד: האם התהליך סיים בעצמו, ועם איזה קוד. לכן לא קוראים אותו ישר. יש שתי פעולות שמפרקות אותו: <span dir="ltr">WIFEXITED(status)</span> אומרת אם הייתה יציאה רגילה, ו-<span dir="ltr">WEXITSTATUS(status)</span> מוציאה את הקוד. כך זה נראה בהרצה של האתר:</p>
+    <table>
+      <thead><tr><th>איך הבן נגמר</th><th><span dir="ltr">status</span> כמו שהוא</th><th><span dir="ltr">WIFEXITED</span></th><th><span dir="ltr">WEXITSTATUS</span></th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">return 0</span></td><td><span dir="ltr">0</span></td><td>אמת</td><td><span dir="ltr">0</span></td></tr>
+        <tr><td><span dir="ltr">return 3</span></td><td><span dir="ltr">768</span></td><td>אמת</td><td><span dir="ltr">3</span></td></tr>
+        <tr><td>נהרג ב-<span dir="ltr" style="white-space:nowrap">kill -9</span></td><td><span dir="ltr">9</span></td><td>שקר</td><td>אין משמעות</td></tr>
+      </tbody>
+    </table>
+    <p>השורה הראשונה מטעה, כי במקרה של 0 שני המספרים שווים. כבר בשורה השנייה רואים שהם שונים.</p>
+<pre><code>// Site example, not from the slides
+int status;
+wait4(pid, &amp;status, 0, NULL);
+if (WIFEXITED(status))
+    printf("exit code: %d\n", WEXITSTATUS(status));</code></pre>
+    <p>גם הקודים 126 ו-127, שהבן יוצא איתם כש<a href="22-execve-point-of-no-return.html"><span dir="ltr">execve()</span> נכשלת</a>, מגיעים ל-<span dir="ltr">$?</span> באותה דרך.</p>
+    <aside class="callout callout-warn">
+      <p>הטבלה בשקף רושמת את צעדים 2 ו-3 בעמודה "הפעולה של <span dir="ltr">bash</span>". מי שכותב את <span dir="ltr">status</span> ומי שמריץ את <span dir="ltr">release_task()</span> הוא ה-<span dir="ltr">kernel</span>, בזמן ש-<span dir="ltr">bash</span> נמצא בתוך קריאת המערכת. הקוד של <span dir="ltr">bash</span> ב-<span dir="ltr">Ring 3</span> ממשיך רק אחרי ש-<span dir="ltr">wait4()</span> חוזרת.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">exit-and-wait4.pdf</span>, עמ׳ 14. הערכים בטבלה והקוד הם בדיקה של האתר, לא מהשקף</p>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>7. לראות את זה קורה</h2>
+    <p>בבדיקה של האתר <span dir="ltr">bash</span> הורץ תחת <span dir="ltr">strace</span>, והוקלדה בו פקודה קצרה. אלה השורות החשובות מהפלט, מקוצרות. מספר התהליך שונה מזה של הסיפור:</p>
+<pre><code>clone(..., flags=CLONE_CHILD_CLEARTID|CLONE_CHILD_SETTID|SIGCHLD, ...) = 4808
+wait4(-1, [{WIFEXITED(s) &amp;&amp; WEXITSTATUS(s) == 0}], ...)               = 4808
+--- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=4808, si_status=0} ---
+write(2, "$ ", 2)                                                     = 2</code></pre>
+    <p>כל הסיפור נמצא כאן: יצירה, המתנה, הודעה ופרומפט. <span dir="ltr">wait4()</span> מחזירה את ה-<span dir="ltr">PID</span> של הבן שנאסף. יש גם שלושה מקומות שבהם כדאי לדייק את מה שכתוב בשקף:</p>
+    <aside class="callout callout-warn">
+      <p>בשקף הפרומפט נכתב ב-<span dir="ltr">write(1, "$ ", 2)</span>. בבדיקה <span dir="ltr">bash</span> אינטראקטיבי כתב אותו ל-<span dir="ltr">fd 2</span>. במסוף לא רואים הבדל, כי <span dir="ltr">fd 1</span> ו-<span dir="ltr">fd 2</span> מצביעים על אותו <span dir="ltr">struct file</span> של <span dir="ltr">/dev/pts/3</span>.</p>
+    </aside>
+    <aside class="callout callout-warn">
+      <p>לפי השקף <span dir="ltr">SIGCHLD</span> הוא שמעיר את <span dir="ltr">bash</span>. בבדיקה נוספת של האתר האב חסם את <span dir="ltr">SIGCHLD</span> לגמרי, ו-<span dir="ltr">wait4()</span> חזרה בכל זאת עם קוד היציאה הנכון. כלומר הסיגנל והחזרה של <span dir="ltr">wait4()</span> קורים יחד, כי הבן סיים, אבל אב שממתין ב-<span dir="ltr">wait4()</span> לא תלוי בסיגנל. סיגנלים הם נושא שמופיע בהמשך הקורס.</p>
+    </aside>
+    <aside class="callout callout-warn">
+      <p>בתחתית עמ׳ 14 כתוב שקובץ הפלט שמור בבטחה (<span dir="ltr">persists safely</span>) על <span dir="ltr">EXT4</span>. לפי עמ׳ 10 זה עוד לא בטוח: <span dir="ltr">close()</span> לא כתבה את הדפים המלוכלכים, והתוכנית בסיפור לא קראה ל-<span dir="ltr">fsync()</span>. הקובץ קיים וכל תוכנית תקרא אותו נכון, אבל הפסקת חשמל ברגע הזה עלולה לפגוע בו.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">exit-and-wait4.pdf</span>, עמ׳ 10, 14. פלט ה-<span dir="ltr">strace</span> והבדיקות הם של האתר, לא מהשקף</p>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>8. אותו מסלול ב-Windows 11</h2>
+    <table>
+      <thead><tr><th>פעולה</th><th><span dir="ltr">Linux</span></th><th><span dir="ltr">Windows 11</span></th></tr></thead>
+      <tbody>
+        <tr><td>פתיחה או יצירה של קובץ</td><td><span dir="ltr">SYS_openat</span> (257), מחזירה <span dir="ltr">fd</span></td><td><span dir="ltr">NtCreateFile()</span>, מחזירה <span dir="ltr">HANDLE</span></td></tr>
+        <tr><td>קריאה וכתיבה</td><td><span dir="ltr">SYS_read</span> (0), <span dir="ltr">SYS_write</span> (1)</td><td><span dir="ltr">NtReadFile()</span>, <span dir="ltr">NtWriteFile()</span></td></tr>
+        <tr><td>חור בקובץ</td><td><span dir="ltr">SYS_lseek</span> (8) ואזור בלי <span dir="ltr">extent</span></td><td><span dir="ltr">FSCTL_SET_SPARSE</span> ו-<span dir="ltr">FSCTL_SET_ZERO_DATA</span></td></tr>
+        <tr><td>סיום תהליך</td><td><span dir="ltr">SYS_exit_group</span> (231)</td><td><span dir="ltr">NtTerminateProcess()</span></td></tr>
+        <tr><td>המתנה לבן</td><td><span dir="ltr">SYS_wait4</span> (61), שגם אוספת את ה-<span dir="ltr">zombie</span></td><td><span dir="ltr">WaitForSingleObject()</span> ואחריה <span dir="ltr">GetExitCodeProcess()</span></td></tr>
+      </tbody>
+    </table>
+    <p>שתי המערכות פותרות את אותה בעיה: מישהו צריך לשמור את קוד היציאה עד שיקראו אותו. ב-<span dir="ltr">Linux</span> הקריאה <span dir="ltr">wait4()</span> עושה הכול ביחד: ממתינה, קוראת ומוחקת. ב-<span dir="ltr">Windows</span> אלה צעדים נפרדים, והמבנה <span dir="ltr">EPROCESS</span> נשאר כל עוד יש <span dir="ltr">HANDLE</span> פתוח אליו. הוא נמחק רק אחרי <span dir="ltr">CloseHandle()</span>. השם <span dir="ltr">zombie</span> לא קיים שם.</p>
+    <aside class="callout callout-note">
+      <p>באותו משפט השקף אומר שני דברים: שהמבנה נשאר כל עוד <strong>איזשהו</strong> <span dir="ltr">HANDLE</span> פתוח, ושהוא נשאר עד ש<strong>האב</strong> סוגר את שלו. החלק הראשון הוא הכלל. אם גם תהליך אחר מחזיק <span dir="ltr">HANDLE</span>, הסגירה של האב לבדה לא מספיקה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">exit-and-wait4.pdf</span>, עמ׳ 15</p>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>9. מעגל שלם: מ-Enter ועד הפרומפט הבא</h2>
+    <p>השקף האחרון מסכם את ארבע המצגות של הסיפור. אלה ארבעת השלבים, עם הפרקים שבהם הם מוסברים:</p>
+    <table>
+      <thead><tr><th>שלב</th><th>המנגנון</th><th>מה קרה בסיפור</th><th>פרקים</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">S01</span></td><td>המסוף, פירוק השורה, <span dir="ltr">SYS_clone</span> (56)</td><td>המשתמש לוחץ <span dir="ltr">Enter</span>, ו-<span dir="ltr">bash</span> (<span dir="ltr">4120</span>) קורא ל-<span dir="ltr">fork()</span></td><td><a href="18-command-to-bash.html">מהמסוף אל <span dir="ltr">bash</span></a>, <a href="19-fork-vs-sys-clone.html"><span dir="ltr">fork()</span> מול <span dir="ltr">SYS_clone</span></a></td></tr>
+        <tr><td><span dir="ltr">S02</span></td><td><span dir="ltr">task_struct</span>, <span dir="ltr">mm_struct</span>, <span dir="ltr">COW</span></td><td><span dir="ltr">bash_child</span> (<span dir="ltr">4121</span>) חולק עם האב מסוף ומסגרות זיכרון</td><td><a href="20-bash-elf-and-mm-struct.html"><span dir="ltr">ELF</span> ו-<span dir="ltr">mm_struct</span></a>, <a href="21-kernel-clone-and-cow.html"><span dir="ltr">kernel_clone()</span></a></td></tr>
+        <tr><td><span dir="ltr">S03</span></td><td><span dir="ltr">SYS_execve</span> (59), <span dir="ltr">begin_new_exec()</span></td><td><span dir="ltr">comm</span> ו-<span dir="ltr">CR3</span> מתחלפים, ו-<span dir="ltr">main()</span> מתחילה</td><td><a href="22-execve-point-of-no-return.html"><span dir="ltr">execve()</span></a>, <a href="23-elf-loading-to-main.html">הדרך אל <span dir="ltr">main()</span></a></td></tr>
+        <tr><td><span dir="ltr">S04</span></td><td><span dir="ltr">openat</span>, <span dir="ltr">read</span>, <span dir="ltr">write</span>, <span dir="ltr">lseek</span>, <span dir="ltr">exit_group</span>, <span dir="ltr">wait4</span></td><td>העתקה עם <span dir="ltr">fd 3</span> ו-<span dir="ltr">fd 4</span>, <span dir="ltr">zombie</span> ואיסוף</td><td><a href="24-sparse-copy-io.html">ה-<span dir="ltr">IO</span> של <span dir="ltr">sparse_copy</span></a>, והפרק הזה</td></tr>
+      </tbody>
+    </table>
+    <p>ועכשיו אפשר לסגור חשבון. כל מבנה שנוצר בשביל <span dir="ltr">PID 4121</span> גם שוחרר, וכל אחד ברגע אחר:</p>
+    <table>
+      <thead><tr><th>מבנה</th><th>כתובת</th><th>מי יצר</th><th>מי שחרר</th></tr></thead>
+      <tbody>
+        <tr><td>ה-<span dir="ltr">mm_struct</span> הראשון, עותק של <span dir="ltr">bash</span></td><td><span dir="ltr">0xffff888104a22800</span></td><td><span dir="ltr">copy_mm()</span></td><td><span dir="ltr">exec_mmap()</span>, בתוך <span dir="ltr">execve()</span></td></tr>
+        <tr><td>ה-<span dir="ltr">mm_struct</span> של <span dir="ltr">sparse_copy</span></td><td><span dir="ltr">0xffff888104a25000</span></td><td><span dir="ltr">execve()</span></td><td><span dir="ltr">exit_mm()</span></td></tr>
+        <tr><td><span dir="ltr">struct file</span> של הקלט ושל הפלט</td><td><span dir="ltr">0xffff888109c11600</span>, <span dir="ltr">0xffff888109c11a00</span></td><td><span dir="ltr">openat()</span></td><td><span dir="ltr">close()</span></td></tr>
+        <tr><td><span dir="ltr">files_struct</span> של הבן</td><td><span dir="ltr">0xffff888102b84800</span></td><td><span dir="ltr">copy_files()</span></td><td><span dir="ltr">exit_files()</span></td></tr>
+        <tr><td><span dir="ltr">task_struct</span> של הבן</td><td><span dir="ltr">0xffff888103c04000</span></td><td><span dir="ltr">dup_task_struct()</span></td><td><span dir="ltr">release_task()</span>, כשהאב ב-<span dir="ltr">wait4()</span></td></tr>
+      </tbody>
+    </table>
+    <p>מבנה אחד היה שם לפני הכול, ונשאר: ה-<span dir="ltr">struct file</span> של המסוף (<span dir="ltr">0xffff888109c11200</span>). ה-<span dir="ltr">f_count</span> שלו עלה מ-3 ל-6 וחזר ל-3.</p>
+    <p>לפי השקף, מכאן הקורס ממשיך לצינורות והפניות, לתהליכונים ולסיגנלים.</p>
+    <p class="source-tag">מקור: <span dir="ltr">exit-and-wait4.pdf</span>, עמ׳ 14, 16. טבלת המבנים סודרה לאתר לפי <span dir="ltr">bash-task-struct.pdf</span>, עמ׳ 10–14, <span dir="ltr">execve.pdf</span>, עמ׳ 7–8, ו-<span dir="ltr">exit-and-wait4.pdf</span>, עמ׳ 4–5, 10–11, 14</p>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>10. תרגול מודרך: אב, שני בנים וקובץ אחד</h2>
+    <div class="hints">
+      <p class="hints-q">סיפור חדש. לתהליך <span dir="ltr">P</span> (<span dir="ltr">PID 5000</span>) שלושה מתארים על המסוף, והוא היחיד שמחזיק אותו. הוא פותח את <span dir="ltr">log.txt</span> ומקבל <span dir="ltr">fd 3</span>. אחר כך הוא קורא פעמיים ל-<span dir="ltr">fork()</span>, ונוצרים שני בנים: <span dir="ltr">5001</span> ו-<span dir="ltr">5002</span>. אף אחד לא קורא ל-<span dir="ltr">execve()</span>. הבן <span dir="ltr">5001</span> מסיים ב-<span dir="ltr">return 4</span>. <span dir="ltr">5002</span> ממשיך לרוץ, ו-<span dir="ltr">P</span> עסוק ועוד לא קרא ל-<span dir="ltr">wait4()</span>. (א) מה <span dir="ltr">f_count</span> של המסוף ושל <span dir="ltr">log.txt</span> לפני שהבן מסיים ואחרי? (ב) מה נשאר מ-<span dir="ltr">5001</span>, ומה יקרה אם יריצו עליו <span dir="ltr" style="white-space:nowrap">kill -9</span>? (ג) <span dir="ltr">P</span> קורא עכשיו ל-<span dir="ltr">wait4()</span> על <span dir="ltr">5001</span>. מה הוא מקבל, ומה משתחרר? (ד) <span dir="ltr">P</span> מסיים בלי לחכות ל-<span dir="ltr">5002</span>. מי האב של <span dir="ltr">5002</span>, ומה שני ה-<span dir="ltr">f_count</span> עכשיו? (ה) <span dir="ltr">5002</span> מסיים. מי אוסף אותו, ומה קורה לשתי הרשומות?</p>
+      <div class="hint">ב-(א): לכל תהליך יש שלושה מתארים על המסוף ומתאר אחד על <span dir="ltr">log.txt</span>. כמה תהליכים יש?</div>
+      <div class="hint">ב-(ב): חשבו מה כבר קרה ב-<span dir="ltr">do_exit()</span>, ומה מחכה לאב.</div>
+      <div class="hint">ב-(ג): <span dir="ltr">wait4()</span> מחזירה דבר אחד, וכותבת ל-<span dir="ltr">status</span> דבר אחר.</div>
+      <div class="hint">ב-(ד): גם אצל <span dir="ltr">P</span> רצה <span dir="ltr">exit_files()</span>. ובן שרץ בלי אב מקבל אב חדש.</div>
+      <div class="hint">ב-(ה): מה קורה ל-<span dir="ltr">struct file</span> כש-<span dir="ltr">f_count</span> שלו מגיע ל-0?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> לפני: שלושה תהליכים, ולכן <span dir="ltr" style="white-space:nowrap">3 × 3 = 9</span> למסוף ו-3 ל-<span dir="ltr">log.txt</span>. אחרי: 6 ו-2. <span dir="ltr">exit_files()</span> סגרה את המתארים של <span dir="ltr">5001</span> גם בלי <span dir="ltr">close()</span>.</div>
+          <div class="reveal-step"><strong>(ב)</strong> נשאר ה-<span dir="ltr">task_struct</span>, במצב <span dir="ltr">Z</span> ועם קוד היציאה 4. <span dir="ltr" style="white-space:nowrap">kill -9</span> לא ישנה כלום.</div>
+          <div class="reveal-step"><strong>(ג)</strong> הערך המוחזר הוא <span dir="ltr">5001</span>. מתוך <span dir="ltr">status</span>, <span dir="ltr">WIFEXITED</span> אמת ו-<span dir="ltr">WEXITSTATUS</span> הוא 4. ה-<span dir="ltr">task_struct</span> של <span dir="ltr">5001</span> משתחרר, והמספר <span dir="ltr">5001</span> פנוי. שני ה-<span dir="ltr">f_count</span> לא משתנים, כי המתארים כבר נסגרו קודם.</div>
+          <div class="reveal-step"><strong>(ד)</strong> האב החדש הוא <span dir="ltr">PID 1</span> (או <span dir="ltr">subreaper</span>). המסוף: 3, ו-<span dir="ltr">log.txt</span>: 1. נשאר רק <span dir="ltr">5002</span>.</div>
+          <div class="reveal-step"><strong>(ה)</strong> <span dir="ltr">PID 1</span> אוסף אותו מיד. שני ה-<span dir="ltr">f_count</span> מגיעים ל-0, ושתי הרשומות משתחררות.</div>
+          <div class="reveal-step"><strong>מה לקחת מכאן:</strong> קבצים וזיכרון משתחררים כשהבן <strong>מסיים</strong>. הרישום משתחרר כשמישהו <strong>אוסף</strong> אותו. אלה שני רגעים שונים.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: השיטה לפי <span dir="ltr">exit-and-wait4.pdf</span>, עמ׳ 11, 13–14. התרגיל והחישוב של האתר, לא מהשקף</p>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>11. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה <span dir="ltr">exit()</span> של <span dir="ltr">glibc</span> עושה לפני הכניסה ל-<span dir="ltr">kernel</span></td><td class="hide">מריצה פונקציות <span dir="ltr">atexit()</span> ומרוקנת חוצצים של <span dir="ltr">stdio</span></td></tr>
+        <tr><td>ההבדל בין <span dir="ltr">SYS_exit_group</span> (231) ל-<span dir="ltr">SYS_exit</span> (60)</td><td class="hide"><span dir="ltr">SYS_exit_group</span> מסיימת את כל התהליכונים עם אותו <span dir="ltr">tgid</span></td></tr>
+        <tr><td>מה משחררות <span dir="ltr">exit_mm()</span> ו-<span dir="ltr">exit_files()</span></td><td class="hide">את מרחב הכתובות, ואת טבלת המתארים עם כל מה שפתוח</td></tr>
+        <tr><td>מה עושה <span dir="ltr">exit_notify()</span></td><td class="hide">שומרת <span dir="ltr">exit_code</span>, עוברת ל-<span dir="ltr">EXIT_ZOMBIE</span>, שולחת <span dir="ltr">SIGCHLD</span> לאב</td></tr>
+        <tr><td>מה נשאר מ-<span dir="ltr">zombie</span>, ובשביל מה</td><td class="hide"><span dir="ltr">task_struct</span>, כדי שהאב יקרא <span dir="ltr">exit_code</span> ו-<span dir="ltr">rusage</span></td></tr>
+        <tr><td>איך נפטרים מ-<span dir="ltr">zombie</span></td><td class="hide">האב קורא ל-<span dir="ltr">wait4()</span>. <span dir="ltr" style="white-space:nowrap">kill -9</span> לא עוזר</td></tr>
+        <tr><td>מי האב של <span dir="ltr">orphan</span></td><td class="hide"><span dir="ltr">PID 1</span>, או <span dir="ltr">subreaper</span> קרוב</td></tr>
+        <tr><td>איך מוציאים את קוד היציאה מ-<span dir="ltr">status</span></td><td class="hide"><span dir="ltr">WIFEXITED(status)</span>, ואם אמת אז <span dir="ltr">WEXITSTATUS(status)</span></td></tr>
+        <tr><td>מי משחררת את ה-<span dir="ltr">task_struct</span></td><td class="hide"><span dir="ltr">release_task()</span>, בתוך <span dir="ltr">wait4()</span> של האב</td></tr>
+        <tr><td><span dir="ltr">f_count</span> של המסוף לאורך הסיפור</td><td class="hide">3, אחרי <span dir="ltr">fork()</span> 6, ואחרי <span dir="ltr">exit_files()</span> שוב 3</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">exit-and-wait4.pdf</span>, עמ׳ 11, 13–14</p>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>12. בדקו את עצמכם</h2>
+    <div class="quiz">
+      <p class="quiz-q">תוכנית השתמשה ב-<span dir="ltr">2 GB</span> זיכרון וסיימה. האב עסוק ויקרא ל-<span dir="ltr">wait4()</span> רק בעוד שעה. כמה זיכרון יהיה תפוס בשעה הזו בגלל הבן?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="exit_mm() רצה כבר אצל הבן, כשהוא סיים. היא לא מחכה לאב."><span dir="ltr">2 GB</span>, כי אף אחד עוד לא אסף את הבן</button></li>
+        <li><button data-correct="true" data-feedback="נכון. מרחב הכתובות שוחרר בזמן היציאה. נשאר task_struct עם קוד היציאה.">כמעט כלום, רק הרישום שלו ב-<span dir="ltr">kernel</span></button></li>
+        <li><button data-feedback="אם הכול היה נמחק, לא היה מאיפה לקרוא את exit_code בעוד שעה.">כלום, כי תהליך שסיים נמחק לגמרי</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q"><span dir="ltr">ps</span> מציג 4,000 שורות במצב <span dir="ltr">Z</span>, ולכולן אותו <span dir="ltr">PPID</span>: 900. איזה תיקון יפתור את הבעיה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הם כבר מתים. סיגנל לא מוחק רישום.">להריץ <span dir="ltr" style="white-space:nowrap">kill -9</span> על כל 4,000 התהליכים</button></li>
+        <li><button data-feedback="הקבצים נסגרים בכל מקרה ב-exit_files(). זה לא מה שמשאיר אותם ברשימה.">לתקן את הבנים, שיסגרו את כל הקבצים לפני היציאה</button></li>
+        <li><button data-feedback="zombie כמעט לא תופס זיכרון. הבעיה היא שאף אחד לא אוסף.">להגדיל את הזיכרון של השרת</button></li>
+        <li><button data-correct="true" data-feedback="נכון. רק קריאה של האב משחררת את ה-task_struct ואת ה-PID.">לתקן את תהליך 900, שיקרא ל-<span dir="ltr">wait()</span> על הבנים שלו</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">בן מסיים ב-<span dir="ltr">return 2</span> כדי לומר "נסה שוב". האב כותב: <span dir="ltr">wait4(pid, &amp;st, 0, NULL); if (st == 2) retry();</span> מה יקרה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. st הוא המספר הארוז, לא הקוד. צריך לבדוק WIFEXITED(st) ואז להשוות את WEXITSTATUS(st) ל-2."><span dir="ltr">retry()</span> לא תיקרא לעולם בגלל <span dir="ltr">return 2</span></button></li>
+        <li><button data-feedback="רק במקרה של 0 שני המספרים שווים. בכל קוד אחר הם שונים."><span dir="ltr">retry()</span> תיקרא, כי <span dir="ltr">st</span> הוא הערך ש-<span dir="ltr">main()</span> החזירה</button></li>
+        <li><button data-feedback="המאקרו לא משפיע על ההמתנה. wait4() חוזרת כרגיל, ורק ההשוואה שגויה.">האב ייתקע, כי חסר <span dir="ltr">WEXITSTATUS</span></button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">תהליך <span dir="ltr">A</span> הפעיל את <span dir="ltr">B</span>, שמעבד נתונים במשך שעה. אחרי עשר דקות <span dir="ltr">A</span> מסיים. מה יקרה ל-<span dir="ltr">B</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="zombie הוא תהליך שכבר סיים. B עוד רץ.">הוא ייעשה <span dir="ltr">zombie</span>, כי אין לו אב</button></li>
+        <li><button data-feedback="לכל תהליך files_struct משלו. exit_files() של A סוגרת רק את המתארים של A.">הוא יסתיים יחד עם <span dir="ltr">A</span>, כי ה-<span dir="ltr">files_struct</span> שלו שוחרר</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הוא orphan: ה-kernel מעביר אותו לאב חדש, שקורא ל-wait() כש-B מסיים.">הוא ימשיך לרוץ, ו-<span dir="ltr">PID 1</span> יאסוף אותו בסוף</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">בתוכנית רצים תהליכון ראשי ועוד שלושה תהליכונים שמחשבים. <span dir="ltr">main()</span> מגיעה ל-<span dir="ltr">return 0</span> באמצע החישוב. מה יקרה לשלושה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="כך היה קורה אילו רק התהליכון הראשי היה יוצא. return מ-main() מגיע ל-exit_group.">ימשיכו עד שיסיימו, ורק אז התהליך ייסגר</button></li>
+        <li><button data-correct="true" data-feedback="נכון. SYS_exit_group מסיימת את כל מי שחולק את אותו tgid. אם צריך את התוצאה, מחכים להם לפני ה-return.">ייעצרו מיד, והחישוב לא יושלם</button></li>
+        <li><button data-feedback="orphan הוא תהליך שהאב שלו מת. התהליכונים שייכים לאותו תהליך ונגמרים איתו.">ייעשו <span dir="ltr">orphan</span> ויעברו ל-<span dir="ltr">PID 1</span></button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">שתי תוכניות כותבות לקובץ עם <span dir="ltr">printf()</span> בלי ירידת שורה. הראשונה שוכחת <span dir="ltr">fclose()</span> ומסיימת ב-<span dir="ltr">return 0</span>. השנייה קורסת באמצע, בלי להגיע ל-<span dir="ltr">exit()</span>. מה יהיה בקבצים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ה-kernel סוגר מתארים, אבל הוא לא מכיר את החוצץ של glibc. מה שנשאר שם הולך לאיבוד.">בשניהם הטקסט יהיה, כי ה-<span dir="ltr">kernel</span> סוגר את הקבצים</button></li>
+        <li><button data-feedback="exit() מרוקנת את כל החוצצים של stdio גם בלי fclose().">בשניהם הטקסט יחסר, כי אף אחת לא קראה ל-<span dir="ltr">fclose()</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. הריקון קורה ב-exit(), ב-Ring 3. רק הראשונה עברה שם.">בראשון הטקסט יהיה, ובשני הוא יחסר</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">תהליך <span dir="ltr">P</span> יוצר בן, ישן 10 שניות, ורק אז קורא ל-<span dir="ltr">wait4()</span>. הבן סיים כבר אחרי שנייה אחת. מה יקרה בקריאה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="wait4() לא מחפשת סיגנל. היא מחפשת בן שסיים, ומצב כזה עדיין רשום.">היא תיתקע, כי <span dir="ltr">SIGCHLD</span> כבר נשלח לפני 9 שניות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הבן מחכה כ-zombie, וה-exit_code שמור ב-task_struct. בדיוק בשביל זה הוא לא נמחק.">היא תחזור מיד עם ה-<span dir="ltr">PID</span> של הבן</button></li>
+        <li><button data-feedback="הרישום של הבן קיים עד שמישהו אוסף אותו. שגיאה הייתה חוזרת בקריאה שנייה על אותו בן.">היא תחזור עם שגיאה, כי הבן כבר לא קיים</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

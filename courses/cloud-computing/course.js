@@ -9,10 +9,12 @@
      cloud-computing-2027-L3.pdf    meeting 3  (43 pages; pages 6-24 are a student deck)
      cloud-computing-2027-L4-L5-L6.pdf  meetings 4-6 (62 pages; pages 5-11, 13-26 and 28-38 are
                                     student decks; the information-security part is only an agenda line)
-     cloud-computing-2027-L7        meeting 7  (49 slides, "Linux deeper dive, Information Security, and HA
-                                    acquaintance"; known from the owner's screenshots of slides 1-20 and 47-49.
-                                    Slides 21-46, information security and high availability, are not in the
-                                    files yet, so those topics stay soon chapters.)
+     cloud-computing-2027-L7        meeting 7  (32 pages in the Drive viewer; the printed numbers jump from 20 to 47,
+                                    so slides 21-46 are not in it. Their subjects, key pairs and high availability,
+                                    come from the L8 and L9 decks.)
+     cloud-computing-2027-L8        meeting 8  (key pairs, high availability, and a student deck on secrets)
+     cloud-computing-2027-L9        meeting 9  (36 pages, "High Availability Part 2"; pages 4-15 are a student deck,
+                                    16-22 repeat the information-security part)
    Student "What's new" segments open each meeting and are not about that meeting's topic, so they are
    one course-wide unit, ordered by the course thread they belong to (storage, compute, serverless, data),
    and each lecture chapter they touch links to them. The meeting-7 segment (RDS vs Vultr) is from the
@@ -90,7 +92,9 @@ window.COURSE = {
         { id: '28-secure-s3-upload', title: 'דוגמה מעשית: העלאה מאובטחת של קבצים ל-S3', short: 'העלאה מאובטחת ל-S3',
           desc: 'קובץ אחד מההעלאה ועד אישור או בידוד: מדיניות חתומה, דליים פרטיים, ארבע בדיקות, והעברה שלא מאבדת קבצים', minutes: 25, sources: [] },
         { id: '25-high-availability', title: 'זמינות גבוהה: צמתים, אשכולות ו-Bastion Host', short: 'זמינות גבוהה',
-          desc: 'חיסול נקודות כשל בודדות, צמתים ואשכולות, Active/Passive ו-Active/Active, Bastion Host ו-SSH Tunnel', minutes: 25, sources: ['cloud-computing-2027-L8'] }
+          desc: 'חיסול נקודות כשל בודדות, צמתים ואשכולות, Active/Passive ו-Active/Active, Bastion Host ו-SSH Tunnel', minutes: 25, sources: ['cloud-computing-2027-L8'] },
+        { id: '30-ha-architecture', title: 'לתכנן ולבנות ארכיטקטורה בזמינות גבוהה', short: 'ארכיטקטורה זמינה',
+          desc: 'השרטוט המלא בשני צדדים: Load Balancer, Auto Scaling Group, NAT ו-Bastion, ושלוש הדרכים ברשת: בקשה, מנהל ועדכון', minutes: 30, sources: ['cloud-computing-2027-L9'] }
       ]
     },
     {
@@ -107,7 +111,9 @@ window.COURSE = {
         { id: '23-students-rds-vs-vultr', title: 'מצגת סטודנטים: AWS RDS מול Vultr Managed Databases', short: 'מצגת: RDS מול Vultr',
           desc: 'בסיסי נתונים מנוהלים: מי אחראי על מה, Multi-AZ מול עותקי קריאה, מחיר, אחסון, אבטחה ואיך בוחרים', minutes: 20, sources: ['cloud-computing-2027-L7'] },
         { id: '26-students-secrets-manager', title: 'מצגת סטודנטים: AWS Secrets Manager מול Cloudflare Secrets Store', short: 'מצגת: Secrets Manager',
-          desc: 'איפה שומרים סיסמאות ומפתחות: כספת מרכזית, רוטציה אוטומטית מול ידנית, וגישה לפי מדיניות מול תפקידים', minutes: 15, sources: ['cloud-computing-2027-L8'] }
+          desc: 'איפה שומרים סיסמאות ומפתחות: כספת מרכזית, רוטציה אוטומטית מול ידנית, וגישה לפי מדיניות מול תפקידים', minutes: 15, sources: ['cloud-computing-2027-L8'] },
+        { id: '29-students-cloudfront-vs-cloudflare', title: 'מצגת סטודנטים: CloudFront מול Cloudflare', short: 'מצגת: CloudFront מול Cloudflare',
+          desc: 'שתי רשתות הפצת תוכן: פגיעה והחטאה, מה שומרים במטמון ומה אף פעם לא, והחשבון החודשי בשלושה מצבים', minutes: 25, sources: ['cloud-computing-2027-L9'] }
       ]
     },
     {
@@ -132,11 +138,11 @@ window.COURSE = {
         { soon: true, when: 'מפגש 4', title: 'אבטחת מידע',
           desc: 'מודלים ותקנים של אבטחת מידע: GDPR ו-HIPAA, מודל ה-PKI, ניהול זהויות, הקשחת שרתים, מתקפות DDoS, והצפנה At Rest ו-On Transit. יסודות הקריפטוגרפיה וה-Keypair כבר בפרק על זוג מפתחות, הצפנה במנוחה ובתנועה מופיעה בדוגמה על העלאה מאובטחת ל-S3, והשאר בהכנה.' },
         { soon: true, when: 'מפגש 7', title: 'זמינות ושרידות',
-          desc: 'High Availability, ממדי Scaling ושיטות Scaling, Load Balancing בשכבה 4 ובשכבה 7, וגישת ה-Multi AZ. מפגש 7 פתח את הנושא (תכנון, תיעוד ובנייה של ארכיטקטורת זמינות גבוהה), אבל השקפים שלו עוד לא נמצאים בחומרים של האתר, והפרק בהכנה. בינתיים, Multi-AZ מול עותקי קריאה מופיע במצגת הסטודנטים על RDS מול Vultr.' },
+          desc: 'ממדי Scaling ושיטות Scaling לעומק, ו-Load Balancing בשכבה 4 מול שכבה 7. זמינות גבוהה, אשכולות ו-Multi AZ כבר בפרק על זמינות גבוהה, והשרטוט המלא עם Load Balancer ו-Auto Scaling Group בפרק על תכנון ובנייה של ארכיטקטורה זמינה.' },
         { soon: true, when: 'מפגש 8', title: 'להריץ קוד בלי שרתים',
           desc: 'היכרות עם עולם ה-Serverless, מודל ה-Stateless Architecture, אבטחת מידע בסביבת Serverless, פרקטיקות Multitenancy, וארכיטקטורה מונוליטית מול Micro Services' },
         { soon: true, when: 'מפגש 9', title: 'שירותים מנוהלים',
-          desc: 'עקרונות והבדלים בין Serverless ל-Managed Services, בסיסי נתונים (RDS), הפצת תוכן (CDN) וניהול תשתיות (System Manager). מצגת הסטודנטים על RDS מול Vultr כבר משווה שני בסיסי נתונים מנוהלים.' },
+          desc: 'עקרונות והבדלים בין Serverless ל-Managed Services, בסיסי נתונים (RDS), הפצת תוכן (CDN) וניהול תשתיות (System Manager). שתי מצגות סטודנטים כבר נוגעות בנושא: RDS מול Vultr בבסיסי נתונים, ו-CloudFront מול Cloudflare בהפצת תוכן.' },
         { soon: true, when: 'מפגש 10', title: 'אוגמנטציה של הענן',
           desc: 'ענן Messaging, מודל ה-Multi Cloud ומוטיב ה-Vendor Lock-In, איגום משאבים מקומיים ומשאבי ענן, מודל ה-ESB, ו-IoT בענן' },
         { soon: true, when: 'מפגש 11', title: 'אוטומציה',

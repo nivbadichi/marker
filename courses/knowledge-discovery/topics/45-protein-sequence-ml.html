@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>למידת מכונה על נתוני רצף: חלבונים ואזורים לא מסודרים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="45-protein-sequence-ml">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. סדרה בלי שעון: לאורך החלבון</h2>
+    <p>בפרקים הקודמים הסדרה התקדמה לאורך הזמן: יום אחרי יום. בדוגמה הזאת אין זמן. יש חלבון, שהוא שרשרת של <span class="term" data-term="amino-acid">חומצות אמיניות</span>, ולכל מקום בשרשרת יש מספר: עד כמה האזור הזה לא מסודר. מתקבל קו שמתקדם לאורך הרצף במקום לאורך הזמן.</p>
+    <figure class="flow-figure">
+      <svg viewBox="0 0 364 194" role="img" aria-label="קו של ציון אי-סדר לאורך רצף החלבון, עם קו מקווקו ב-0.5. שני אזורים מסומנים שבהם הקו מעל 0.5: אחד קצר ליד ההתחלה ואחד ארוך ליד הסוף." direction="ltr" style="display:block;width:100%;max-width:520px;height:auto;margin:0 auto;font-family:var(--font-ui);direction:ltr">
+        <rect x="65.8" y="25" width="23.2" height="135" style="fill:var(--tint-2)"/>
+        <rect x="267.3" y="25" width="51.7" height="135" style="fill:var(--tint-2)"/>
+        <path d="M40 25L40 160L352 160" style="fill:none;stroke:var(--ink-soft);stroke-width:1.3"/>
+        <path d="M40 92.5L352 92.5" style="fill:none;stroke:var(--ink-soft);stroke-width:1.3;stroke-dasharray:5 4"/>
+        <path d="M40.0 134.5L42.6 129.6L45.2 125.9L47.8 123.9L50.3 123.0L52.9 121.4L55.5 117.5L58.1 111.0L60.7 102.6L63.2 94.1L65.8 87.2L68.4 82.7L71.0 80.1L73.6 78.2L76.2 76.3L78.8 74.4L81.3 73.7L83.9 75.5L86.5 80.7L89.1 88.7L91.7 97.9L94.2 106.1L96.8 112.0L99.4 115.6L102.0 118.1L104.6 121.0L107.2 125.4L109.8 131.0L112.3 136.5L114.9 140.1L117.5 141.2L120.1 140.0L122.7 138.0L125.2 136.8L127.8 137.1L130.4 138.4L133.0 139.4L135.6 138.7L138.2 136.0L140.8 132.1L143.3 128.8L145.9 127.7L148.5 129.2L151.1 132.4L153.7 135.6L156.2 137.4L158.8 137.4L161.4 136.3L164.0 135.7L166.6 136.6L169.2 138.9L171.8 141.6L174.3 142.8L176.9 141.3L179.5 137.0L182.1 130.5L184.7 123.3L187.2 116.5L189.8 111.2L192.4 107.9L195.0 107.3L197.6 109.1L200.2 112.9L202.8 118.0L205.3 123.8L207.9 130.1L210.5 136.1L213.1 140.8L215.7 142.9L218.2 142.1L220.8 139.2L223.4 135.7L226.0 133.2L228.6 132.4L231.2 132.7L233.8 132.6L236.3 130.8L238.9 127.2L241.5 122.6L244.1 118.6L246.7 116.6L249.2 116.7L251.8 117.6L254.4 117.7L257.0 115.4L259.6 110.4L262.2 104.0L264.8 97.5L267.3 92.3L269.9 88.2L272.5 84.4L275.1 79.3L277.7 72.3L280.2 64.0L282.8 55.9L285.4 50.0L288.0 47.4L290.6 47.8L293.2 50.0L295.8 52.4L298.3 54.0L300.9 55.1L303.5 57.0L306.1 61.0L308.7 67.4L311.2 75.3L313.8 82.9L316.4 88.6L319.0 91.8L321.6 93.4L324.2 94.8L326.8 97.7L329.3 102.4L331.9 108.1L334.5 113.4L337.1 117.0L339.7 118.7L342.2 119.5L344.8 121.0L347.4 124.4L350.0 129.4" style="fill:none;stroke:var(--accent-ink);stroke-width:2.4"/>
+        <text x="30" y="164.0" text-anchor="end" font-size="11" font-weight="600" style="fill:var(--ink-soft)">0</text>
+        <text x="30" y="96.5" text-anchor="end" font-size="11" font-weight="600" style="fill:var(--ink-soft)">0.5</text>
+        <text x="30" y="29.0" text-anchor="end" font-size="11" font-weight="600" style="fill:var(--ink-soft)">1</text>
+        <text x="196" y="186" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--ink)">position in the protein sequence</text>
+        <text x="40" y="178" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--ink)">N</text>
+        <text x="350" y="178" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--ink)">C</text>
+        <text x="40" y="15" text-anchor="start" font-size="12" font-weight="600" style="fill:var(--ink)">disorder score</text>
+      </svg>
+      <figcaption>פרופיל של רמת אי-הסדר לאורך חלבון. איור של האתר להמחשה, לא נתונים אמיתיים</figcaption>
+    </figure>
+    <aside class="callout callout-key">
+      <p>סדרה היא כל רצף של ערכים שהסדר שלהם חשוב. בסדרה עתית הציר הוא זמן, ובחלבון הציר הוא המקום ברצף. בשני המקרים אסור לערבב.</p>
+    </aside>
+    <p>השקפים משתמשים בסדרה הזאת כדי לבנות מאפיינים ל<span class="term" data-term="classification">סיווג</span>: האם הגן שמייצר את החלבון קשור לאוטיזם או לא.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 57, 65</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. הבעיה: לחזות גנים שקשורים ל-ASD</h2>
+    <p><span class="term" data-term="asd">ASD</span> (<span dir="ltr">Autism Spectrum Disorder</span>) היא הפרעת הספקטרום האוטיסטי. המספרים בשקף:</p>
+    <table>
+      <thead><tr><th>הנתון</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>שכיחות בעולם</td><td>בערך <span dir="ltr">1%</span> עד <span dir="ltr">2%</span></td></tr>
+        <tr><td>גנים שזוהו עד היום</td><td>מאות</td></tr>
+        <tr><td>הערכה של מספר הגנים המעורבים</td><td>בערך <span dir="ltr">1,000</span></td></tr>
+        <tr><td>גנים ברמת ביטחון גבוהה (<span dir="ltr">SFARI score 1</span>)</td><td><span dir="ltr">238</span></td></tr>
+        <tr><td>התוצאה הטובה ביותר של למידת מכונה עד כה</td><td><span dir="ltr">AUC 0.73</span></td></tr>
+      </tbody>
+    </table>
+    <p>בין <span dir="ltr">238</span> לבין <span dir="ltr" style="white-space:nowrap">1,000</span> יש פער גדול, ולכן מנסים לחזות אילו גנים נוספים קשורים. התוצאה <span dir="ltr">0.73</span> נמצאת בדרגה ״סביר״ בסולם של <a href="07-evaluation-metrics.html">פרק מדדי ההערכה</a>, כלומר יש מה לשפר.</p>
+    <table>
+      <thead><tr><th>הגישה</th><th>על מה היא מסתכלת</th></tr></thead>
+      <tbody>
+        <tr><td>רשת גנים של המוח האנושי</td><td>איך הגן מחובר לגנים אחרים ברשת. ראו גם <a href="40-biological-networks.html">רשתות ביולוגיות</a></td></tr>
+        <tr><td>הגישה המשלימה בהרצאה</td><td>תכונות של החלבון עצמו: האזורים הלא מסודרים שלו</td></tr>
+      </tbody>
+    </table>
+    <p>השקף מסמן את הפער: התכונות הביופיזיות המשותפות לחלבוני <span dir="ltr">ASD</span> כמעט לא נחקרו.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 58–61 (עמ׳ 59 מצטט <span dir="ltr" style="white-space:nowrap">Iossifov et al., 2014</span>, עמ׳ 60 את <span dir="ltr" style="white-space:nowrap">Krishnan et al., 2016</span>)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. חלבון מקופל ואזור לא מסודר</h2>
+    <p>חלבונים שונים זה מזה באורך השרשרת, בסדר החומצות האמיניות, בסוג שלהן ובמבנה התלת-ממדי. אלה ארבעת ההבדלים מ<a href="32-dna-proteins.html">הפרק על חלבונים</a>. ההרצאה הזאת מתמקדת באחרון.</p>
+    <p>הכלל המוכר היה: רצף קובע מבנה, והמבנה קובע תפקיד. אבל יש גם מסלול שני:</p>
+    <table>
+      <thead><tr><th></th><th>אזור מסודר (<span dir="ltr">Structured domain</span>)</th><th>אזור לא מסודר (<span dir="ltr">Disordered region</span>)</th></tr></thead>
+      <tbody>
+        <tr><td>המסלול</td><td>רצף, מבנה, תפקיד</td><td>רצף, אי-סדר, תפקיד</td></tr>
+        <tr><td>דוגמה לתפקיד</td><td>זירוז תגובות (<span dir="ltr">enzyme catalysis</span>)</td><td>קישור (<span dir="ltr">binding</span>)</td></tr>
+        <tr><td>מעמד הרעיון</td><td>מבוסס (<span dir="ltr">established</span>)</td><td>מתגבש (<span dir="ltr">emerging</span>)</td></tr>
+      </tbody>
+    </table>
+    <p><span class="term" data-term="idr">IDR</span> (<span dir="ltr">Intrinsically Disordered Region</span>) הוא קטע בחלבון שאין לו מבנה תלת-ממדי יציב, ובכל זאת יש לו תפקיד חשוב. לפי השקף, <span dir="ltr">IDR</span> מוגדר כרצף של לפחות <span dir="ltr">30</span> חומצות אמיניות עוקבות שנחזו כלא מסודרות.</p>
+    <p>רוב החלבונים באדם הם שילוב של שני הסוגים:</p>
+    <table>
+      <thead><tr><th>סוג החלבון</th><th>חלק מהחלבונים באדם</th><th>כמה ממנו לא מסודר</th></tr></thead>
+      <tbody>
+        <tr><td>מקופל לגמרי</td><td><span dir="ltr">37%</span></td><td>עד <span dir="ltr">5%</span></td></tr>
+        <tr><td>אזורים מקופלים וגם <span dir="ltr">IDRs</span></td><td><span dir="ltr">58%</span></td><td>אצל בערך שלושה רבעים מהם פחות מחצי, אצל בערך רבע חצי או יותר</td></tr>
+        <tr><td>לא מסודר לגמרי (<span dir="ltr">IDP</span>)</td><td><span dir="ltr">5%</span></td><td>לפחות <span dir="ltr">95%</span></td></tr>
+      </tbody>
+    </table>
+    <div class="reveal">
+      <p><strong>כמה זה ביחד?</strong> באיזה חלק מהחלבונים באדם לפחות חצי מהרצף לא מסודר?</p>
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>חישוב של האתר, לא מהשקף.</strong> רבע מתוך <span dir="ltr">58%</span> הוא <span dir="ltr">14.5%</span>.</div>
+        <div class="reveal-step">מוסיפים את הלא מסודרים לגמרי: <span dir="ltr" style="white-space:nowrap">14.5% + 5% = 19.5%</span>, בערך אחד מכל חמישה.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 62–64, 67–68 (נתוני החלבונים באדם: <span dir="ltr" style="white-space:nowrap">Tsang et al., 2020</span>)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. איך מודדים רמת אי-סדר</h2>
+    <aside class="think">
+      <p class="think-q">תוכנה נתנה ציון אי-סדר לכל מקום בחלבון, וסימנה כלא מסודרים ארבעה קטעים רצופים, באורך <span dir="ltr">12</span>, <span dir="ltr">30</span>, <span dir="ltr">28</span> ו-<span dir="ltr">75</span>. כמה <span dir="ltr">IDRs</span> יש בחלבון לפי ההגדרה של השקף?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>שניים: הקטע באורך <span dir="ltr">30</span> והקטע באורך <span dir="ltr">75</span>. ההגדרה דורשת לפחות <span dir="ltr">30</span> חומצות אמיניות עוקבות, ולכן <span dir="ltr">30</span> נספר ו-<span dir="ltr">28</span> לא.</p>
+        </div>
+      </div>
+    </aside>
+    <p>תוכנת חיזוי קוראת את רצף החומצות האמיניות, ונותנת לכל מקום ציון בין <span dir="ltr">0</span> ל-<span dir="ltr">1</span>. בשקף מופיע גרף כזה של הכלי <span dir="ltr">IUPred2</span>, ובו קו אופקי ב-<span dir="ltr">0.5</span>. ככל שהציון גבוה יותר, האזור פחות מסודר.</p>
+    <p>כלים שונים לא תמיד מסכימים. בשקף אחר מופיעות תוצאות של תשעה כלים על אותו חלבון, זו מתחת לזו. כל כלי מסמן קטעים קצת אחרים, ושורה נפרדת מציגה את מידת ההסכמה ביניהם (<span dir="ltr">Predicted Disorder Agreement</span>).</p>
+    <aside class="callout callout-note">
+      <p>הציון הוא תחזית מתוך הרצף, לא מדידה במעבדה. לכן כדאי להסתכל גם על ההסכמה בין כלים ולא על כלי אחד.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 65–67</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. הקשר בין IDRs לבין ASD</h2>
+    <p>השקף מנסח בזהירות: אי-סדר בחלבונים <strong>עשוי</strong> לשחק תפקיד ב-<span dir="ltr">ASD</span>. שני ממצאים תומכים בזה:</p>
+    <ul>
+      <li>בערך <span dir="ltr">80%</span> מהחלבונים שמעורבים ב-<span dir="ltr">ASD</span> הכילו אזורים ארוכים של אי-סדר.</li>
+      <li>בערך <span dir="ltr">40%</span> מהמוטציות נמצאו באזורים לא מסודרים.</li>
+    </ul>
+    <p>הגרף בשקף משווה בין קבוצות חלבונים. בכל סף אורך, מ-<span dir="ltr">30</span> ועד <span dir="ltr">100</span> חומצות אמיניות, אחוז החלבונים עם אזור לא מסודר גבוה יותר בקבוצת <span dir="ltr">ASD</span> מאשר בקבוצה הכללית של חלבוני המוח (<span dir="ltr">Brain</span>).</p>
+    <aside class="callout callout-warn">
+      <p>גם בחלבוני המוח האחוז גבוה: בגרף הוא בערך <span dir="ltr">70%</span> בסף של <span dir="ltr">30</span> (קריאה מהגרף). לכן <span dir="ltr">80%</span> לבדו לא אומר הרבה. מה שחשוב הוא ההפרש בין הקבוצות.</p>
+    </aside>
+    <p>ההסבר הביולוגי בשקף עובר דרך הפרדת פאזות (<span dir="ltr">Phase separation</span>). <span dir="ltr">IDRs</span> עוזרים לחלבונים להתקבץ לטיפה צפופה, שנקראת <span class="term" data-term="condensate">קונדנסט</span> (<span dir="ltr">condensate</span>):</p>
+    <figure class="flow-figure">
+      <ol class="flow">
+        <li class="flow-step"><strong>מוטציה קטנה ב-<span dir="ltr">IDR</span></strong><span>שינוי קטן ברצף</span></li>
+        <li class="flow-step"><strong>הקונדנסט לא נוצר כראוי</strong><span>החלבונים לא מתקבצים כמו שצריך</span></li>
+        <li class="flow-step"><strong>תהליכים חשובים בסינפסה נפגעים</strong><span><span class="term" data-term="synapse">הסינפסה</span> היא החיבור בין נוירונים</span></li>
+        <li class="flow-step"><strong><span dir="ltr">ASD</span></strong><span>לפי ההשערה שבשקף</span></li>
+      </ol>
+      <figcaption>השרשרת לפי השקף, מהמוטציה ועד ההשפעה</figcaption>
+    </figure>
+    <p>השקף מוסיף השערה: הצטברות של הרבה מוטציות קטנות כאלה יכולה להסביר חלק מהתורשה שעדיין חסרה לה סיבה ידועה (<span dir="ltr">missing heritability</span>).</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 68–69 (<span dir="ltr" style="white-space:nowrap">Schuch et al., 2016</span>; <span dir="ltr" style="white-space:nowrap">Tsang et al., 2020</span>)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. לא רק כמה, אלא איפה</h2>
+    <p>שרשרת של חלבון היא בעלת כיוון: לקצה אחד קוראים <span dir="ltr">N-terminal</span> ולקצה השני <span dir="ltr">C-terminal</span>. בשקף יש שני חלבונים עם <strong>אותה כמות</strong> של אי-סדר:</p>
+    <figure class="flow-figure">
+      <svg viewBox="0 0 360 158" role="img" aria-label="שני חלבונים באותו אורך. ב-A כל האזורים הלא מסודרים צמודים ליד הקצה C. ב-B אותה כמות מפוזרת בחמישה קטעים לאורך כל החלבון." direction="ltr" style="display:block;width:100%;max-width:520px;height:auto;margin:0 auto;font-family:var(--font-ui);direction:ltr">
+        <text x="180" y="24" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:var(--ink)">Protein A</text>
+        <rect x="20" y="44" width="320" height="14" rx="4" style="fill:var(--surface-2);stroke:var(--ink-soft);stroke-width:1.2"/>
+        <text x="10" y="56" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--ink)">N</text>
+        <text x="350" y="56" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--ink)">C</text>
+        <rect x="220" y="35" width="40" height="32" rx="4" style="fill:var(--accent);stroke:var(--ink-soft);stroke-width:1.2"/>
+        <rect x="262" y="35" width="40" height="32" rx="4" style="fill:var(--accent);stroke:var(--ink-soft);stroke-width:1.2"/>
+        <rect x="304" y="35" width="36" height="32" rx="4" style="fill:var(--accent);stroke:var(--ink-soft);stroke-width:1.2"/>
+        <text x="180" y="106" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:var(--ink)">Protein B</text>
+        <rect x="20" y="126" width="320" height="14" rx="4" style="fill:var(--surface-2);stroke:var(--ink-soft);stroke-width:1.2"/>
+        <text x="10" y="138" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--ink)">N</text>
+        <text x="350" y="138" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--ink)">C</text>
+        <rect x="36" y="117" width="24" height="32" rx="4" style="fill:var(--accent);stroke:var(--ink-soft);stroke-width:1.2"/>
+        <rect x="102" y="117" width="23" height="32" rx="4" style="fill:var(--accent);stroke:var(--ink-soft);stroke-width:1.2"/>
+        <rect x="168" y="117" width="23" height="32" rx="4" style="fill:var(--accent);stroke:var(--ink-soft);stroke-width:1.2"/>
+        <rect x="234" y="117" width="23" height="32" rx="4" style="fill:var(--accent);stroke:var(--ink-soft);stroke-width:1.2"/>
+        <rect x="300" y="117" width="23" height="32" rx="4" style="fill:var(--accent);stroke:var(--ink-soft);stroke-width:1.2"/>
+      </svg>
+      <figcaption>חלבון <span dir="ltr">A</span> דומה לחלבוני <span dir="ltr">ASD</span> בשקף, וחלבון <span dir="ltr">B</span> לא. האזורים הצבועים לא מסודרים. שרטוט לפי עמ׳ 70</figcaption>
+    </figure>
+    <p>אם המאפיין היחיד הוא אחוז אי-הסדר, שני החלבונים זהים בעיני המודל. מה ששונה הוא <span class="term" data-term="disorder-topology">הטופולוגיה</span> (<span dir="ltr">topology</span>): איך האזורים מסודרים לאורך הרצף.</p>
+    <aside class="callout callout-exam">
+      <p>המשפט המודגש באדום בשקף: ייצוג עשיר יותר של המאפיינים מאפשר סיווג טוב יותר (<span dir="ltr">a richer feature representation unlocks better classification</span>).</p>
+    </aside>
+    <p>המסגרת <span dir="ltr">PDTD</span> נבנתה כדי לתפוס את מה שהמספר הכללי מפספס. היא הנושא של <a href="46-pdtd-framework.html">הפרק הבא</a>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 70</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. תרגול מודרך: לאיזו קבוצה שייך החלבון</h2>
+    <div class="hints">
+      <p class="hints-q">חלבון באורך <span dir="ltr">400</span> חומצות אמיניות. הכלי סימן כלא מסודרים שלושה קטעים רצופים: מקומות <span dir="ltr">1</span> עד <span dir="ltr">20</span>, <span dir="ltr">151</span> עד <span dir="ltr">200</span> ו-<span dir="ltr">251</span> עד <span dir="ltr">400</span>.<br><strong>א.</strong> אילו קטעים הם <span dir="ltr">IDRs</span>?<br><strong>ב.</strong> איזה חלק מהחלבון לא מסודר?<br><strong>ג.</strong> לאיזו קבוצה בטבלה של חלבוני האדם הוא שייך?<br><strong>ד.</strong> באיזה קצה יש יותר אי-סדר?</p>
+      <div class="hint">אורך של קטע הוא המקום האחרון פחות הראשון, ועוד אחד.</div>
+      <div class="hint">בסעיף ב סופרים את כל החומצות האמיניות הלא מסודרות, גם בקטע הקצר, ומחלקים ב-<span dir="ltr">400</span>.</div>
+      <div class="hint">בסעיף ג שואלים: האם הוא מתחת ל-<span dir="ltr">5%</span>, מעל <span dir="ltr">95%</span>, או באמצע? ואם באמצע, האם חצי או יותר?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>א.</strong> האורכים הם <span dir="ltr">20</span>, <span dir="ltr">50</span> ו-<span dir="ltr">150</span>. רק <span dir="ltr">50</span> ו-<span dir="ltr">150</span> מגיעים ל-<span dir="ltr">30</span>, ולכן יש שני <span dir="ltr">IDRs</span>.</div>
+          <div class="reveal-step"><strong>ב.</strong> <span dir="ltr">(20 + 50 + 150) / 400 = 220 / 400 = 55%</span>.</div>
+          <div class="reveal-step"><strong>ג.</strong> לקבוצה של <span dir="ltr">58%</span>, שיש בה גם אזורים מקופלים וגם <span dir="ltr">IDRs</span>. בתוכה, לרבע שבו חצי או יותר לא מסודר.</div>
+          <div class="reveal-step"><strong>ד.</strong> ליד הקצה <span dir="ltr">C</span>: הקטע הארוך ביותר מגיע עד סוף החלבון.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 67, 70. התרגיל עצמו חדש, והחישוב לפי ההגדרות שבפרק</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>הציר בסדרה של חלבון</td><td class="hide">המקום ברצף, במקום זמן</td></tr>
+        <tr><td><span dir="ltr">IDR</span></td><td class="hide">קטע בחלבון בלי מבנה תלת-ממדי יציב, שעדיין יש לו תפקיד</td></tr>
+        <tr><td>האורך המינימלי של <span dir="ltr">IDR</span></td><td class="hide">30 חומצות אמיניות עוקבות</td></tr>
+        <tr><td>חלבונים באדם עם אזורים מקופלים וגם <span dir="ltr">IDRs</span></td><td class="hide">58%</td></tr>
+        <tr><td>חלבוני <span dir="ltr">ASD</span> עם אזורים ארוכים של אי-סדר</td><td class="hide">בערך 80%</td></tr>
+        <tr><td>מוטציות באזורים לא מסודרים</td><td class="hide">בערך 40%</td></tr>
+        <tr><td>ה-<span dir="ltr">AUC</span> הטוב ביותר עד כה לפי השקף</td><td class="hide">0.73</td></tr>
+        <tr><td>למה אחוז אי-סדר כללי לא מספיק</td><td class="hide">הוא לא אומר איפה האזורים נמצאים לאורך החלבון</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 59, 65–70</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">לשלושה חלבונים קטעים רצופים לא מסודרים באורך <span dir="ltr">29</span>, <span dir="ltr">31</span> ו-<span dir="ltr">29</span>, כל קטע בחלבון אחר. באיזה מהם יש <span dir="ltr">IDR</span> לפי ההגדרה בשקף?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. הסף הוא 30 חומצות אמיניות עוקבות, ו-29 לא מגיע אליו.">רק בחלבון עם הקטע באורך <span dir="ltr">31</span></button></li>
+        <li><button data-feedback="אזור לא מסודר קצר אינו מספיק. ההגדרה דורשת לפחות 30 עוקבות.">בכולם, כי בכולם יש אזור לא מסודר</button></li>
+        <li><button data-feedback="95% הוא הסף לחלבון שכולו לא מסודר, ולא לקטע בודד.">באף אחד, כי אף אחד לא עובר <span dir="ltr">95%</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">חוקר טוען: ״החלבון הזה מכיל אזור לא מסודר באורך <span dir="ltr">35</span>, ולכן כמעט בטוח שהוא קשור ל-<span dir="ltr">ASD</span>, כי <span dir="ltr">80%</span> מחלבוני <span dir="ltr">ASD</span> מכילים אזור כזה״. מה הבעיה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="80% הוא החלק מתוך חלבוני ASD. הטענה הפוכה: היא עוברת מאזור לא מסודר אל ASD.">אין בעיה, <span dir="ltr">80%</span> הוא רוב ברור</button></li>
+        <li><button data-feedback="שינוי הסף לא פותר את הבעיה. גם בסף גבוה יש חלבוני מוח רבים עם אזורים כאלה.">צריך לבדוק חלבון באורך <span dir="ltr">100</span> ומעלה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בגרף בערך 70% מחלבוני המוח עוברים את הסף של 30, כך שאזור כזה נפוץ גם בלי קשר ל-ASD.">גם בחלבוני מוח אחרים האחוז גבוה, ולכן הממצא לבדו כמעט לא מבדיל</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בונים מסווג עם מאפיין אחד: אחוז אי-הסדר בחלבון. שני חלבונים קיבלו <span dir="ltr">25%</span>, אחד עם גוש ליד הקצה <span dir="ltr">C</span> ואחד עם קטעים מפוזרים. מה המסווג יעשה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="כדי לעשות את זה הוא צריך לדעת על הגוש, והמאפיין היחיד לא מספר על המיקום.">ייתן ציון גבוה יותר לחלבון עם הגוש</button></li>
+        <li><button data-correct="true" data-feedback="נכון. מבחינתו הקלט זהה, ולכן גם הפלט זהה. נחוץ מאפיין שמתאר את הסידור.">ייתן לשניהם אותה תשובה</button></li>
+        <li><button data-feedback="הוא כן ייתן תשובה. הבעיה היא שהיא תהיה זהה לשני חלבונים שונים.">ייכשל ולא ייתן תשובה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה ההקבלה הנכונה בין תחזית מכירות לבין פרופיל אי-סדר של חלבון?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. שניהם הציר שלפיו הערכים מסודרים, ובשניהם הערכים השכנים קשורים.">היום בשנה מקביל למקום ברצף</button></li>
+        <li><button data-feedback="הציון הוא הערך שנמדד, כמו כמות המכירות. הציר הוא המקום.">היום בשנה מקביל לציון האי-סדר</button></li>
+        <li><button data-feedback="הגן הוא החלבון כולו, כלומר סדרה אחת שלמה ולא נקודה בתוכה.">היום בשנה מקביל לסוג הגן</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בחלבון <span dir="ltr">92%</span> מהרצף לא מסודר. לאיזו קבוצה הוא שייך לפי הטבלה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הסף לקבוצה הזאת הוא לפחות 95%, ו-92% נמוך ממנו.">לא מסודר לגמרי, כי הוא כמעט כולו כזה</button></li>
+        <li><button data-feedback="בקבוצה הזאת אי-הסדר הוא עד 5%.">מקופל לגמרי, כי יש בו אזור מקופל</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הוא בין 5% ל-95%, ויותר ממחציתו לא מסודר.">שילוב של אזורים מקופלים ו-<span dir="ltr">IDRs</span>, ברבע שבו חצי או יותר לא מסודר</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לפי השרשרת שבשקף, מוטציה קטנה ב-<span dir="ltr">IDR</span> תוקנה לפני שנוצר הקונדנסט. מה צפוי?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הפגיעה בסינפסה באה אחרי הכישלון של הקונדנסט, לא לפניו.">המוטציה כבר פגעה בסינפסה, ולכן אין הבדל</button></li>
+        <li><button data-correct="true" data-feedback="נכון. השרשרת נקטעת לפני החוליה השנייה, ולכן ההמשך לא קורה.">הקונדנסט ייווצר כרגיל, והתהליכים בסינפסה לא ייפגעו דרך המסלול הזה</button></li>
+        <li><button data-feedback="התיקון מחזיר את האזור למצבו הרגיל, והוא עדיין אזור לא מסודר.">כל החלבון יתקפל למבנה יציב</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מודל חדש לחיזוי גנים שקשורים ל-<span dir="ltr">ASD</span> הגיע ל-<span dir="ltr">AUC 0.81</span>. איך נכון לתאר את זה לפי הסולם של הקורס?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="AUC הוא השטח מתחת לעקומת ROC, לא אחוז התשובות הנכונות.">המודל צודק ב-<span dir="ltr">81%</span> מהגנים</button></li>
+        <li><button data-feedback="0.73 נמצא בדרגה סביר ו-0.81 בדרגה טוב.">אין שיפור, כי <span dir="ltr">0.73</span> ו-<span dir="ltr">0.81</span> באותה דרגה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בסולם של פרק ההערכה, 0.70 עד 0.80 הוא סביר ו-0.80 עד 0.90 הוא טוב.">שיפור לעומת <span dir="ltr">0.73</span>, מדרגה ״סביר״ לדרגה ״טוב״</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

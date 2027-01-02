@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מצגת סטודנטים: CloudFront מול Cloudflare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="29-students-cloudfront-vs-cloudflare">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. חנות אחת, שרת אחד, קונים רחוקים</h2>
+    <p>בפינת "<span dir="ltr">What's new</span>" של מפגש 9 ההשוואה הייתה בין שתי רשתות להפצת תוכן, <span class="term" data-term="cdn"><span dir="ltr">CDN</span></span>: ‏<span class="term" data-term="cloudfront"><span dir="ltr">Amazon CloudFront</span></span> מול <span dir="ltr">Cloudflare</span>. המצגת בונה את ההשוואה סביב סיפור אחד: חנות מקוונת עם <span class="term" data-term="origin"><span dir="ltr">origin</span></span> (שרת המקור) יחיד באזור <span dir="ltr">eu-central-1</span>, פרנקפורט. הקונים נמצאים בספרד ובישראל.</p>
+    <p>למבנה הזה יש שלוש בעיות:</p>
+    <ul>
+      <li><strong>מרחק.</strong> כל תמונה עושה את הדרך מפרנקפורט עד הקונה. רחוק פירושו איטי (<span dir="ltr">latency</span>).</li>
+      <li><strong>עומס.</strong> ביום מבצע כל הקהל פונה לשרת אחד.</li>
+      <li><strong>מטרה אחת.</strong> מתקפת <span dir="ltr">DDoS</span> צריכה לפגוע רק בשרת הזה.</li>
+    </ul>
+    <aside class="think">
+      <p class="think-q">מעבירים את השרת מפרנקפורט למדריד. איזו מהבעיות נפתרת, ולמי?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>רק המרחק, ורק לקונים בספרד. לקונים בישראל הדרך עדיין ארוכה, העומס של יום המבצע עדיין נופל על שרת אחד, ומתקפה עדיין צריכה למצוא מטרה אחת. מה שעוזר לכולם הוא עותקים שנמצאים קרוב לכל קונה.</p>
+        </div>
+      </div>
+    </aside>
+    <table>
+      <thead><tr><th>הנושא במצגת</th><th>איפה הוא בקורס</th></tr></thead>
+      <tbody>
+        <tr><td>מיקומי קצה ושרתי מטמון אזוריים</td><td><a href="04-global-infrastructure.html">התשתית הגלובלית</a></td></tr>
+        <tr><td>תרגום שם האתר לכתובת</td><td><a href="06-dns-and-serverless.html"><span dir="ltr">DNS</span> ו-<span dir="ltr">Route 53</span></a></td></tr>
+        <tr><td>מתקפת <span dir="ltr">DDoS</span> ודרישות הלקוח</td><td><a href="03-case-study-challenges.html">סיפור לקוח</a></td></tr>
+        <tr><td>שכבות 3, 4 ו-7</td><td><a href="09-ports-and-osi.html">מודל ה-<span dir="ltr">OSI</span></a></td></tr>
+        <tr><td>דלי פרטי ב-<span dir="ltr">S3</span> כמקור</td><td><a href="28-secure-s3-upload.html">העלאה מאובטחת ל-<span dir="ltr">S3</span></a></td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-warn">
+      <p>זו מצגת של סטודנטים, לא של המרצה. המספרים הם של הסטודנטים, והמחירים הם מחירי המחירון של 3 בדצמבר 2026 שהם עבדו לפיהם. לפי הסילבוס, הפצת תוכן (<span dir="ltr">CDN</span>) היא חלק מהמפגש על שירותים מנוהלים.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L9</span>, דפים 4–15 (לפי מספור הצופה של דרייב), מצגת הסטודנטים <span dir="ltr">CloudFront vs Cloudflare</span>; סילבוס, מפגש 9. שאלת החשיבה חדשה</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. מה <span dir="ltr">CDN</span> עושה: פגיעה, החטאה ותוקף</h2>
+    <p><span dir="ltr">CDN</span> שומר עותקים של הקבצים במקומות שקרובים לקונה. הקונה פונה לנקודת קצה (<span dir="ltr">edge</span>) ולא לשרת המקור, ומכאן יש שתי אפשרויות:</p>
+    <figure class="flow-figure">
+      <ol class="flow">
+        <li class="flow-step"><strong>הקונה פונה לקצה</strong><span>הבקשה מגיעה לנקודת הקצה ולא לפרנקפורט</span></li>
+        <li class="flow-step"><strong>הקצה מחפש עותק טרי</strong><span>האם יש עותק, והאם התוקף שלו עוד לא עבר?</span></li>
+        <li class="flow-split">
+          <div class="flow-step"><b class="flow-when">יש עותק טרי</b><strong>פגיעה (<span dir="ltr">Hit</span>)</strong><span>הקצה עונה מיד. שרת המקור לא יודע שהייתה בקשה.</span></div>
+          <div class="flow-step"><b class="flow-when">אין עותק טרי</b><strong>החטאה (<span dir="ltr">Miss</span>)</strong><span>הקצה שואל את שרת המקור, מקבל ממנו תשובה ומעביר אותה לקונה.</span></div>
+        </li>
+      </ol>
+      <figcaption>בהחטאה הבקשה עוברת ארבעה צעדים: קונה אל קצה, קצה אל מקור, מקור אל קצה, קצה אל קונה. בפגיעה חסרים שני הצעדים האמצעיים.</figcaption>
+    </figure>
+    <p>שני דברים קובעים איך זה מתנהג:</p>
+    <ul>
+      <li><strong><span class="term" data-term="ttl"><span dir="ltr">TTL</span></span></strong>: כמה זמן עותק נחשב טרי. כשהזמן עובר, הבקשה הבאה היא החטאה.</li>
+      <li><strong><span class="term" data-term="cache-key"><span dir="ltr">Cache key</span></span></strong>: לפי מה מזהים עותק. תמיד לפי הנתיב (<span dir="ltr">path</span>), ואפשר להוסיף גם את הפרמטרים שבכתובת (<span dir="ltr">query string</span>), עוגיות וכותרות.</li>
+    </ul>
+    <aside class="think">
+      <p class="think-q">דף מוצר מציג צבע אחר לפי הכתובת: <span dir="ltr" style="white-space:nowrap">/shirt?color=red</span> ו-<span dir="ltr" style="white-space:nowrap">/shirt?color=blue</span>. ה-<span dir="ltr">cache key</span> מוגדר לפי הנתיב בלבד. קונה אחד ביקש אדום, ודקה אחריו קונה אחר מבקש כחול. מה השני יקבל?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>את הדף האדום. הנתיב <span dir="ltr" style="white-space:nowrap">/shirt</span> זהה בשתי הבקשות, ולכן מבחינת הקצה זה אותו עותק, והבקשה השנייה היא פגיעה. כדי שכל צבע יקבל עותק משלו, גם ה-<span dir="ltr">query string</span> צריך להיכנס ל-<span dir="ltr">cache key</span>.</p>
+        </div>
+      </div>
+    </aside>
+    <aside class="callout callout-key">
+      <p>ככל שיש יותר פגיעות, שלוש הבעיות קטנות יחד: התשובה מגיעה מקרוב, פחות בקשות מגיעות לשרת המקור, והתנועה מתחלקת בין הרבה נקודות.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L9</span>, דפים 4–15 (לפי מספור הצופה של דרייב), מצגת הסטודנטים <span dir="ltr">CloudFront vs Cloudflare</span>. שאלת החשיבה חדשה</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. <span dir="ltr">CloudFront</span>: שתי שכבות מטמון לפני המקור</h2>
+    <p>ב-<span dir="ltr">CloudFront</span> יש שתי שכבות בדרך מהקונה אל המקור:</p>
+    <figure class="flow-figure">
+      <ol class="flow">
+        <li class="flow-step"><strong>קונה</strong><span>מבקש תמונה</span></li>
+        <li class="flow-step"><strong><span dir="ltr">Edge location</span></strong><span>מעל 750 נקודות נוכחות ביותר מ-100 ערים, כולל תל אביב</span></li>
+        <li class="flow-step"><strong><span dir="ltr">Regional edge cache</span></strong><span>15 מטמונים אזוריים, בין הקצה למקור</span></li>
+        <li class="flow-step"><strong><span dir="ltr">Origin</span></strong><span><span dir="ltr">S3</span>, <span dir="ltr">EC2</span> או כל שרת <span dir="ltr">HTTP</span></span></li>
+      </ol>
+      <figcaption>בקשות דינמיות ובקשות <span dir="ltr">POST</span> ו-<span dir="ltr">PUT</span> מדלגות על המטמון האזורי.</figcaption>
+    </figure>
+    <table>
+      <thead><tr><th>במה הוא טוב</th><th>על מה לשים לב</th></tr></thead>
+      <tbody>
+        <tr><td>אין תשלום על העברת הנתונים ממקור שנמצא ב-<span dir="ltr">AWS</span></td><td>בתשלום לפי שימוש החשבון גדל עם התנועה</td></tr>
+        <tr><td>דלי <span dir="ltr">S3</span> יכול להישאר פרטי (<span class="term" data-term="oac"><span dir="ltr">OAC</span></span>)</td><td>בתשלום לפי שימוש, <span class="term" data-term="waf"><span dir="ltr">WAF</span></span> עולה בנפרד</td></tr>
+        <tr><td>כתובות חתומות (<span class="term" data-term="signed-url"><span dir="ltr">signed URLs</span></span>) לקבצים בתשלום</td><td>בתוכניות הקבועות <span dir="ltr">Free</span> ו-<span dir="ltr">Pro</span> אין <span dir="ltr">SLA</span></td></tr>
+        <tr><td>הגנת <span dir="ltr">DDoS</span> בשכבות 3–4, בחינם</td><td>באותן תוכניות אין גם מדיניות מטמון מותאמת</td></tr>
+      </tbody>
+    </table>
+    <p>לפי המצגת הוא מתאים כשהתמונות ב-<span dir="ltr">S3</span> והשרתים ב-<span dir="ltr">EC2</span>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L9</span>, דפים 4–15 (לפי מספור הצופה של דרייב), מצגת הסטודנטים <span dir="ltr">CloudFront vs Cloudflare</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. <span dir="ltr">Cloudflare</span>: כל האתר מאחורי מתווך</h2>
+    <p>ב-<span dir="ltr">Cloudflare</span> לא מוסיפים שכבה לקבצים מסוימים. כל האתר עומד מאחורי <span class="term" data-term="reverse-proxy"><span dir="ltr">reverse proxy</span></span>, מתווך שמקבל את הבקשות במקום שרת המקור ומסתיר את הכתובת שלו.</p>
+    <figure class="flow-figure">
+      <ol class="flow">
+        <li class="flow-step"><strong>הקונה שואל את ה-<span dir="ltr">DNS</span></strong><span>התשובה היא כתובת של <span dir="ltr">Cloudflare</span>, לא הכתובת של החנות</span></li>
+        <li class="flow-step"><strong>מרכז הנתונים הקרוב</strong><span>הבקשה עוברת לפי הסדר: <span dir="ltr">DDoS</span>, אחר כך <span dir="ltr">WAF</span>, אחר כך <span dir="ltr">Cache</span></span></li>
+        <li class="flow-step"><strong><span dir="ltr">Origin</span></strong><span>השרת של החנות, אצל כל ספק</span></li>
+      </ol>
+      <figcaption>רק בקשה שעברה את שתי ההגנות ולא נמצא לה עותק מגיעה לשרת המקור.</figcaption>
+    </figure>
+    <p>איך כתובת אחת מובילה למרכז הקרוב? ב-<span class="term" data-term="anycast"><span dir="ltr">anycast</span></span> אותה כתובת <span dir="ltr">IP</span> נמצאת בהרבה מקומות. המצגת מונה 348 ערים, כולל תל אביב וחיפה.</p>
+    <table>
+      <thead><tr><th>במה הוא טוב</th><th>על מה לשים לב</th></tr></thead>
+      <tbody>
+        <tr><td>הגנת <span dir="ltr">DDoS</span> בשכבות 3, 4 ו-7</td><td>קובץ במטמון: עד <span dir="ltr">512 MB</span></td></tr>
+        <tr><td><span dir="ltr">WAF</span> ותעודת <span dir="ltr">SSL</span> כלולים</td><td>הרבה תמונות או קבצים גדולים: ייתכן שיידרשו שירותים בתשלום</td></tr>
+        <tr><td>עובד לפני כל ספק</td><td>אין <span dir="ltr">SLA</span> ב-<span dir="ltr">Free</span> וב-<span dir="ltr">Pro</span></td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-warn">
+      <p>המתווך מסתיר את כתובת המקור, אבל לא נועל אותו. לפי המצגת, נעילת שרת המקור נשארת באחריות הלקוח. זה <a href="05-shared-responsibility-and-limits.html">מודל האחריות המשותפת</a> במקום נוסף.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L9</span>, דפים 4–15 (לפי מספור הצופה של דרייב), מצגת הסטודנטים <span dir="ltr">CloudFront vs Cloudflare</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. מה שומרים במטמון, ומה אף פעם לא</h2>
+    <p>לפני שבוחרים <span dir="ltr">CDN</span> צריך להחליט מה מותר לשמור בו. המצגת עוברת על ארבעה סוגי תוכן בחנות:</p>
+    <table>
+      <thead><tr><th>התוכן</th><th><span dir="ltr">CloudFront</span></th><th><span dir="ltr">Cloudflare</span></th><th>כמה זמן</th></tr></thead>
+      <tbody>
+        <tr><td>תמונות, <span dir="ltr">CSS</span>, <span dir="ltr">JS</span></td><td><span dir="ltr">CachingOptimized</span>, רק לקבצים סטטיים</td><td>פועל כברירת מחדל; המקור קובע <span dir="ltr">TTL</span> ארוך</td><td>ארוך</td></tr>
+        <tr><td>דף מוצר, בלי המחיר</td><td>מדיניות מותאמת: עם <span dir="ltr">query string</span>, בלי עוגיות, <span dir="ltr">TTL</span> מינימלי 0</td><td><span dir="ltr">Cache Rule</span>; המקור קובע את ה-<span dir="ltr">TTL</span></td><td>קצר</td></tr>
+        <tr><td>מחיר (<span dir="ltr">API</span>)</td><td><span dir="ltr">CachingDisabled</span></td><td>תשובת <span dir="ltr">JSON</span>: לא נשמרת</td><td>אף פעם</td></tr>
+        <tr><td>עגלה ותשלום</td><td><span dir="ltr">CachingDisabled</span>, עם עוגיות ו-<span dir="ltr">POST</span></td><td>כלל <span dir="ltr">Bypass</span></td><td>אף פעם</td></tr>
+      </tbody>
+    </table>
+    <aside class="think">
+      <p class="think-q">למה דף המוצר והמחיר שלו מופיעים בשתי שורות נפרדות, אם הקונה רואה אותם יחד?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>כי הם משתנים בקצב שונה. התיאור והתמונות של המוצר כמעט לא משתנים, ולכן עותק ישן מעט לא מזיק. מחיר ישן כן מזיק: הקונה יראה סכום אחד וישלם אחר. ההפרדה מאפשרת לשמור את רוב הדף במטמון, ולבקש מהמקור רק את הפרט שחייב להיות עדכני.</p>
+        </div>
+      </div>
+    </aside>
+    <aside class="callout callout-note">
+      <p>ב-<span dir="ltr">Cloudflare</span> יש רצפה ל-<span dir="ltr">Edge TTL</span> שקובעים בכלל: שעתיים ב-<span dir="ltr">Free</span> ושעה ב-<span dir="ltr">Pro</span>. לכן <span dir="ltr">TTL</span> קצר יותר מגיע מהמקור ולא מהכלל.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L9</span>, דפים 4–15 (לפי מספור הצופה של דרייב), מצגת הסטודנטים <span dir="ltr">CloudFront vs Cloudflare</span>. ההסבר בשאלת החשיבה הוא מסקנה מהטבלה</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. זה מול זה</h2>
+    <table>
+      <thead><tr><th></th><th><span dir="ltr">CloudFront</span></th><th><span dir="ltr">Cloudflare</span></th></tr></thead>
+      <tbody>
+        <tr><td>הקמה</td><td><span dir="ltr">Distribution</span>, עם מדיניות לכל נתיב</td><td>רשומת <span dir="ltr">DNS</span> שעוברת דרך המתווך</td></tr>
+        <tr><td>מה נשמר כברירת מחדל</td><td>תלוי במדיניות המטמון</td><td>קבצים סטטיים, לא <span dir="ltr">HTML</span></td></tr>
+        <tr><td>הקובץ הגדול ביותר במטמון</td><td><span dir="ltr">50 GB</span></td><td><span dir="ltr">512 MB</span> (בתוכניות שמתחת ל-<span dir="ltr">Enterprise</span>)</td></tr>
+        <tr><td>הצפת בקשות <span dir="ltr">HTTP</span> (שכבה 7)</td><td>הגבלת קצב ב-<span dir="ltr">WAF</span>: כלולה בתוכניות הקבועות, בתוספת תשלום לפי שימוש</td><td>כלולה בהגנת ה-<span dir="ltr">DDoS</span> החינמית</td></tr>
+        <tr><td>התחייבות לזמינות (<span dir="ltr">SLA</span>)</td><td>99.9%, לא בתוכניות הקבועות <span dir="ltr">Free</span> ו-<span dir="ltr">Pro</span></td><td>100%, מ-<span dir="ltr">Business</span> ומעלה</td></tr>
+        <tr><td>תשלום</td><td>לפי שימוש, או תוכניות קבועות</td><td>תוכניות קבועות</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L9</span>, דפים 4–15 (לפי מספור הצופה של דרייב), מצגת הסטודנטים <span dir="ltr">CloudFront vs Cloudflare</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. החשבון החודשי, ואיך מגיעים אליו</h2>
+    <p>הסטודנטים חישבו שלושה מצבים של אותה חנות. המחירים בדולרים לחודש, לפי מחירון 3 בדצמבר 2026:</p>
+    <table>
+      <thead><tr><th>המצב</th><th><span dir="ltr">CloudFront</span> לפי שימוש + <span dir="ltr">WAF</span></th><th><span dir="ltr">CloudFront</span> תוכנית קבועה</th><th><span dir="ltr">Cloudflare Pro</span></th><th><span dir="ltr">Cloudflare Business</span></th></tr></thead>
+      <tbody>
+        <tr><td>חנות קטנה: <span dir="ltr">200 GB</span>, <span dir="ltr">2M</span> בקשות</td><td><span dir="ltr">$11</span></td><td><span dir="ltr">$15</span></td><td><span dir="ltr">$25</span></td><td><span dir="ltr">$250</span></td></tr>
+        <tr><td>חנות צומחת: <span dir="ltr">3 TB</span>, <span dir="ltr">20M</span> בקשות</td><td><span dir="ltr">$208</span></td><td><span dir="ltr">$200</span></td><td><span dir="ltr">$25</span></td><td><span dir="ltr">$250</span></td></tr>
+        <tr><td>חודש מבצע: <span dir="ltr">20 TB</span>, <span dir="ltr">150M</span> בקשות</td><td><span dir="ltr">$1,871</span></td><td><span dir="ltr">$1,000</span> אם זה כל חודש, <span dir="ltr">$200</span> אם זו קפיצה חד-פעמית</td><td><span dir="ltr">$25</span></td><td><span dir="ltr">$250</span></td></tr>
+      </tbody>
+    </table>
+    <p>שלוש הערות של המצגת על הטבלה:</p>
+    <ul>
+      <li>תוכנית ה-<span dir="ltr">$15</span> של <span dir="ltr">CloudFront</span> באה בלי מדיניות מטמון מותאמת ובלי <span dir="ltr">SLA</span>.</li>
+      <li>ב-<span dir="ltr">Cloudflare</span>, הרבה תמונות או קבצים גדולים עשויים לדרוש שירותים בתשלום, וב-<span dir="ltr">Pro</span> אין <span dir="ltr">SLA</span>.</li>
+      <li>לשני הספקים יש גם תוכנית של <span dir="ltr">$0</span>. ב-<span dir="ltr">CloudFront Free</span> היא מכסה <span dir="ltr">1M</span> בקשות ו-<span dir="ltr">100 GB</span>.</li>
+    </ul>
+    <h3>השיטה</h3>
+    <p>בלי מס ובלי הנחות, <span dir="ltr">1,024 GB</span> בכל <span dir="ltr">1 TB</span>, קונים באירופה ובישראל, הכול ב-<span dir="ltr">HTTPS</span>, והמקור ב-<span dir="ltr">AWS</span>.</p>
+    <table>
+      <thead><tr><th>הרכיב</th><th>המחיר</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">CloudFront</span> לפי שימוש, תעבורה</td><td><span dir="ltr">1 TB</span> ראשון חינם, ואחריו <span dir="ltr">$0.085</span> ואז <span dir="ltr">$0.080</span> ל-<span dir="ltr">GB</span></td></tr>
+        <tr><td><span dir="ltr">CloudFront</span> לפי שימוש, בקשות</td><td><span dir="ltr">10M</span> ראשונות חינם, ואחריהן <span dir="ltr">$0.012</span> לכל <span dir="ltr">10,000</span> בקשות</td></tr>
+        <tr><td><span dir="ltr">WAF</span></td><td><span dir="ltr">$5</span> ל-<span dir="ltr">web ACL</span>, ועוד 5 כללים ב-<span dir="ltr">$1</span>, ועוד <span dir="ltr">$0.60</span> לכל מיליון בקשות (עד 31 בינואר 2027)</td></tr>
+        <tr><td><span dir="ltr">CloudFront</span> תוכנית קבועה</td><td><span dir="ltr">Pro $15</span>, <span dir="ltr">Business $200</span>, <span dir="ltr">Premium $1,000</span>, לפי מכסה. קפיצה ראשונה של עד פי 3 לא משפיעה על השירות</td></tr>
+        <tr><td><span dir="ltr">Cloudflare</span></td><td><span dir="ltr">Pro $25</span>, <span dir="ltr">Business $250</span>, בחיוב חודשי</td></tr>
+      </tbody>
+    </table>
+    <p>לא נכללים: שרת המקור, <span dir="ltr">DNS</span>, קוד שרץ בקצה, לוגים, ושירותי תמונות או וידאו בתשלום.</p>
+    <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת החישוב">בדיקה: איך יוצאים <span dir="ltr">$208</span> לחנות הצומחת</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>תעבורה:</strong> <span dir="ltr" style="display:inline-block">3 TB = 3,072 GB</span>. מורידים <span dir="ltr">1,024 GB</span> חינם ונשארים <span dir="ltr">2,048 GB</span>. ‏<span dir="ltr" style="display:inline-block">2,048 × $0.085 = $174.08</span>.</div>
+          <div class="reveal-step"><strong>בקשות:</strong> <span dir="ltr" style="display:inline-block">20M − 10M = 10M</span>, שהם <span dir="ltr">1,000</span> קבוצות של <span dir="ltr">10,000</span>. ‏<span dir="ltr" style="display:inline-block">1,000 × $0.012 = $12</span>.</div>
+          <div class="reveal-step"><strong><span dir="ltr">WAF</span>:</strong> <span dir="ltr" style="display:inline-block">$5 + 5 × $1 + 20 × $0.60 = $22</span>.</div>
+          <div class="reveal-step"><strong>סך הכול:</strong> <span dir="ltr" style="display:inline-block">$174.08 + $12 + $22 = $208.08</span>, כמו בטבלה אחרי עיגול.</div>
+          <div class="reveal-step"><strong>שתי השורות האחרות:</strong> בחנות הקטנה התעבורה והבקשות בתוך החלק החינמי, ונשאר רק ה-<span dir="ltr">WAF</span>: <span dir="ltr" style="display:inline-block">$5 + $5 + 2 × $0.60 = $11.20</span>. בחודש המבצע: <span dir="ltr">$1,602.56</span> תעבורה, <span dir="ltr">$168</span> בקשות ו-<span dir="ltr">$100</span> ל-<span dir="ltr">WAF</span>, ביחד <span dir="ltr">$1,870.56</span>.</div>
+        </div>
+      </div>
+    <aside class="callout callout-note">
+      <p>שלושת הסכומים בעמודת "לפי שימוש" יוצאים בדיוק בחישוב חוזר של האתר. בחודש המבצע זה מסתדר כשהמחיר הנמוך, <span dir="ltr">$0.080</span>, מתחיל אחרי <span dir="ltr">10 TB</span>; נקודת המעבר הזו היא מסקנה של האתר מהסכום. עמודת התוכנית הקבועה תלויה במכסות של כל תוכנית, שאינן בפרק, ולכן היא מובאת כמו במצגת בלי בדיקה.</p>
+    </aside>
+    <aside class="callout callout-key">
+      <p>בתשלום לפי שימוש החשבון עוקב אחרי התנועה: בין השורה הראשונה לשנייה התעבורה גדלה בערך פי 15, והחשבון בערך פי 19. בתוכנית קבועה הסכום ידוע מראש, והשאלה היא מה לא כלול בה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L9</span>, דפים 4–15 (לפי מספור הצופה של דרייב), מצגת הסטודנטים <span dir="ltr">CloudFront vs Cloudflare</span>. הבדיקה והיחסים בין השורות הם חישוב של האתר, לא מהשקף</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. תרגול מודרך: השאלה מהכיתה</h2>
+    <div class="hints">
+      <p class="hints-q">המצגת שאלה את הכיתה: המקור הוא <span dir="ltr">EC2</span>, מוכרים קבצים להורדה בתשלום בגודל <span dir="ltr">2 GB</span>, התקציב קטן, והמחירים משתנים לעיתים קרובות. איזה <span dir="ltr">CDN</span> מתאים, ומה נשאר מחוץ למטמון?</p>
+      <div class="hint">התחילו מהאילוץ הקשיח ביותר. איזה נתון בשאלה אפשר להשוות ישר לשורה בטבלה "זה מול זה"?</div>
+      <div class="hint">הקבצים בתשלום. איזה מהשניים הציע כלי לקבצים כאלה?</div>
+      <div class="hint">לחלק השני, חפשו בטבלת המטמון את השורות שכתוב בהן "אף פעם".</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>גודל הקובץ:</strong> <span dir="ltr">2 GB</span> גדול מ-<span dir="ltr">512 MB</span>, התקרה של <span dir="ltr">Cloudflare</span> מתחת ל-<span dir="ltr">Enterprise</span>, וקטן מ-<span dir="ltr">50 GB</span> של <span dir="ltr">CloudFront</span>.</div>
+          <div class="reveal-step"><strong>קובץ בתשלום:</strong> <span dir="ltr">CloudFront</span> נותן כתובות חתומות, והמקור כבר ב-<span dir="ltr">AWS</span>, כך שאין תשלום על ההעברה ממנו.</div>
+          <div class="reveal-step"><strong>תקציב:</strong> קבצים של <span dir="ltr">2 GB</span> יוצרים הרבה תעבורה, והחשבון לפי שימוש גדל איתה. לכן צריך לחשב את שתי דרכי התשלום לפני שבוחרים.</div>
+          <div class="reveal-step"><strong>מחוץ למטמון:</strong> המחיר, כי הוא משתנה לעיתים קרובות, וגם העגלה והתשלום.</div>
+          <div class="reveal-step"><strong>מסקנה:</strong> <span dir="ltr">CloudFront</span> מתאים יותר כאן. בסיכום של המצגת: <span dir="ltr">CloudFront</span> כשכבר נמצאים ב-<span dir="ltr">AWS</span> ויש קבצים גדולים או פרטיים; <span dir="ltr">Cloudflare</span> לכל ספק, עם שינוי <span dir="ltr">DNS</span> אחד והגנת שכבה 7 כלולה; ובתנועה כבדה משווים את התנאים.</div>
+        </div>
+      </div>
+    </div>
+    <aside class="callout callout-key">
+      <p>המשפט המסכם של המצגת: לקצר את המרחק, לשמור במטמון בזהירות, ולהגן על שרת המקור.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L9</span>, דפים 4–15 (לפי מספור הצופה של דרייב), מצגת הסטודנטים <span dir="ltr">CloudFront vs Cloudflare</span>. השאלה והסיכום מהמצגת; הפתרון בשלבים הוא של האתר, לפי הטבלאות שלה</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה קורה בפגיעה (<span dir="ltr">Hit</span>)</td><td class="hide">הקצה עונה מעותק טרי, ושרת המקור לא מקבל בקשה</td></tr>
+        <tr><td>מה <span dir="ltr">TTL</span> קובע</td><td class="hide">כמה זמן עותק נחשב טרי</td></tr>
+        <tr><td>מה <span dir="ltr">cache key</span> קובע</td><td class="hide">לפי מה מזהים עותק: נתיב, ואולי <span dir="ltr">query string</span>, עוגיות וכותרות</td></tr>
+        <tr><td>שכבות המטמון ב-<span dir="ltr">CloudFront</span></td><td class="hide"><span dir="ltr">edge location</span> ואחריו <span dir="ltr">regional edge cache</span></td></tr>
+        <tr><td>הסדר בתוך מרכז של <span dir="ltr">Cloudflare</span></td><td class="hide"><span dir="ltr">DDoS</span>, <span dir="ltr">WAF</span>, <span dir="ltr">Cache</span></td></tr>
+        <tr><td>מה <span dir="ltr">anycast</span></td><td class="hide">כתובת <span dir="ltr">IP</span> אחת בהרבה מקומות</td></tr>
+        <tr><td>שני תכנים שלא נשמרים אף פעם</td><td class="hide">מחיר, ועגלה עם תשלום</td></tr>
+        <tr><td>הקובץ הגדול ביותר במטמון</td><td class="hide"><span dir="ltr">50 GB</span> ב-<span dir="ltr">CloudFront</span>, <span dir="ltr">512 MB</span> ב-<span dir="ltr">Cloudflare</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L9</span>, דפים 4–15 (לפי מספור הצופה של דרייב), מצגת הסטודנטים <span dir="ltr">CloudFront vs Cloudflare</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
+    <div class="quiz">
+      <p class="quiz-q">החליפו בשרת המקור את התמונה הראשית של החנות, באותו שם קובץ. שעה אחר כך חלק מהקונים עדיין רואים את הישנה. מה ההסבר?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="המקור כבר מחזיק את התמונה החדשה. מי שהיה מגיע אליו היה מקבל אותה.">הבקשות שלהם הגיעו לשרת המקור, והוא שלח את הישנה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. כל עוד העותק טרי זו פגיעה, והקצה לא שואל את המקור. לכן הוא לא יודע שמשהו השתנה.">בנקודת הקצה שלהם יש עותק שה-<span dir="ltr">TTL</span> שלו עוד לא עבר</button></li>
+        <li><button data-feedback="לכל עותק יש TTL. אחרי שהוא עובר, הבקשה הבאה היא החטאה והקצה מקבל את התמונה החדשה.">ה-<span dir="ltr">CDN</span> שומר כל קובץ לתמיד</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">קונה בחיפה מבקש תמונה דרך <span dir="ltr">CloudFront</span>. בנקודת הקצה שלו אין עותק, אבל ב-<span dir="ltr">regional edge cache</span> יש עותק טרי. האם הבקשה מגיעה לשרת בפרנקפורט?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. המטמון האזורי יושב בין הקצה למקור. מספיק שבאחת משתי השכבות יש עותק טרי כדי שהמקור לא יקבל בקשה.">לא, המטמון האזורי עונה במקומו</button></li>
+        <li><button data-feedback="ב-CloudFront יש עוד שכבה בדרך. החטאה בקצה מגיעה קודם למטמון האזורי.">כן, כל החטאה בקצה מגיעה ישר למקור</button></li>
+        <li><button data-feedback="תמונה היא קובץ סטטי. רק בקשות דינמיות ובקשות POST ו-PUT מדלגות על המטמון האזורי.">כן, כי תמונה היא תוכן דינמי</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">אתר שומר את שפת הממשק בעוגייה, וכל השפות באותה כתובת. מפעילים מטמון לדפים עם <span dir="ltr">cache key</span> לפי נתיב בלבד. מה יקרה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="העוגייה אמנם נשלחת, אבל אם היא לא חלק מה-cache key הקצה מתעלם ממנה כשהוא בוחר עותק.">כל קונה יקבל את השפה שלו, כי העוגייה נשלחת עם הבקשה</button></li>
+        <li><button data-feedback="הוא יעבוד, וזו הבעיה: שתי שפות ייחשבו לאותו עותק.">המטמון לא יעבוד בכלל</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לפי הנתיב כל השפות הן אותו עותק. צריך להכניס את העוגייה ל-cache key, או לא לשמור את הדפים האלה.">קונים יקבלו את השפה של מי שביקש ראשון</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בחנות על <span dir="ltr">Cloudflare Pro</span> רוצים שדף מוצר יישמר 10 דקות. ב-<span dir="ltr">Cache Rule</span> אי אפשר לבחור <span dir="ltr">Edge TTL</span> כזה. מה הדרך לפי המצגת?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ביטול מעביר את כל העומס לשרת המקור. אפשר לקבל TTL קצר בלי לוותר על המטמון.">לבטל את המטמון לדפי מוצר ולהגיש אותם תמיד מהמקור</button></li>
+        <li><button data-correct="true" data-feedback="נכון. לכלל יש רצפה, שעה ב-Pro, ולכן TTL קצר ממנה מגיע מהמקור.">לקבוע את ה-<span dir="ltr">TTL</span> בשרת המקור</button></li>
+        <li><button data-feedback="הפוך: ב-Free הרצפה היא שעתיים, גבוהה יותר מאשר ב-Pro.">לעבור ל-<span dir="ltr">Free</span>, שם הרצפה נמוכה יותר</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">אתר ב-<span dir="ltr">CloudFront</span> בתשלום לפי שימוש, בלי <span dir="ltr">WAF</span>, מוצף במיליוני בקשות <span dir="ltr">HTTP</span> שנראות רגילות. למה ההגנה החינמית לא מספיקה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. מול הצפת HTTP צריך ב-CloudFront הגבלת קצב ב-WAF, ובתשלום לפי שימוש זו תוספת לחשבון.">היא פועלת בשכבות 3–4, וההצפה הזו היא בשכבה 7</button></li>
+        <li><button data-feedback="יש הגנה חינמית, בשכבות 3 ו-4. היא פשוט לא השכבה של המתקפה הזו.">ל-<span dir="ltr">CloudFront</span> אין הגנת <span dir="ltr">DDoS</span> בכלל</button></li>
+        <li><button data-feedback="מיקום המקור משפיע על תשלום ההעברה, לא על השכבה שבה ההגנה פועלת.">היא פועלת רק אם המקור נמצא מחוץ ל-<span dir="ltr">AWS</span>, ולא ב-<span dir="ltr">EC2</span> או ב-<span dir="ltr">S3</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">אתר עומד מאחורי <span dir="ltr">Cloudflare</span>, אבל שרת המקור מקבל בקשות מכל כתובת. תוקף גילה את הכתובת של השרת. מה המצב?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="מי שכבר יודע את הכתובת לא צריך לשאול את ה-DNS. הוא פונה ישר לשרת.">האתר מוגן, כי ה-<span dir="ltr">DNS</span> מחזיר רק כתובת של <span dir="ltr">Cloudflare</span></button></li>
+        <li><button data-feedback="ה-WAF בודק רק בקשות שעוברות דרך Cloudflare. בקשה ישירה לשרת עוקפת אותו.">האתר מוגן, כי ה-<span dir="ltr">WAF</span> של <span dir="ltr">Cloudflare</span> בודק כל בקשה לפני שהיא מגיעה לשרת</button></li>
+        <li><button data-correct="true" data-feedback="נכון. המתווך מסתיר את הכתובת אבל לא נועל את השרת. לפי מודל האחריות המשותפת, זה החלק של הלקוח.">התוקף עוקף את ההגנות, ונעילת המקור היא באחריות הלקוח</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה החשבון החודשי ב-<span dir="ltr">CloudFront</span> לפי שימוש עם <span dir="ltr">WAF</span>, לפי השיטה שבפרק, עבור <span dir="ltr">2 TB</span> ו-<span dir="ltr">12M</span> בקשות?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה הסכום של התעבורה והבקשות בלבד. חסר ה-WAF: $5 + $5 + 12 × $0.60 = $17.20.">בערך <span dir="ltr">$89</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. תעבורה: 1,024 GB × $0.085 = $87.04. בקשות: 2M מעבר לחינם, $2.40. ה-WAF: $17.20. ביחד $106.64.">בערך <span dir="ltr">$107</span></button></li>
+        <li><button data-feedback="כאן חויבו גם ה-TB הראשון וגם 10M הבקשות הראשונות, שהם חינם.">בערך <span dir="ltr">$206</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">חנות קטנה בוחרת ב-<span dir="ltr">CloudFront</span> את התוכנית הקבועה ב-<span dir="ltr">$15</span>, ורוצה לשמור דפי מוצר לפי ה-<span dir="ltr">query string</span>, כמו בטבלת המטמון. מה הבעיה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="תמונות, CSS ו-JS נשמרות במדיניות המוכנה CachingOptimized. הבעיה היא במדיניות המותאמת.">בתוכנית הזו אי אפשר לשמור תמונות</button></li>
+        <li><button data-feedback="בחנות הקטנה היא יקרה במעט, $15 מול $11, ובחנות הצומחת היא זולה יותר. המחיר הוא לא מה שמונע את השמירה.">התוכנית הקבועה יקרה יותר מתשלום לפי שימוש בכל מצב</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בטבלת המטמון דף המוצר נשמר במדיניות מותאמת, ובתוכניות Free ו-Pro הקבועות אין כזו. המחיר הנמוך בא עם ויתור.">אין בתוכנית הזו מדיניות מטמון מותאמת</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

@@ -157,7 +157,7 @@
         </tbody>
     </table>
     <p>שתי המערכות נשענות על טבלאות דפים של <span dir="ltr">x86-64</span> (<span dir="ltr">CR3</span> / <span dir="ltr">PML4</span>) ועל שגיאות <span dir="ltr">COW</span>. ההבדל המרכזי לפי השקף הוא ש-<span dir="ltr">Linux</span> מרכיב את היצירה מ-<span dir="ltr">fork()</span> ועוד <span dir="ltr">execve()</span>, ואילו <span dir="ltr">Windows</span> עושה הכול בקריאה אחת.</p>
-    <p>בשלב הבא בסיפור (<span dir="ltr">S03</span>), הבן קורא ל-<span dir="ltr">execve("./sparse_copy", argv, envp)</span> (<span dir="ltr">SYS_execve</span>, מספר 59): ה-<span dir="ltr">kernel</span> בודק הרשאות <span dir="ltr">ELF64</span>, מפרק את תמונת ה-<span dir="ltr">bash</span>, טוען את <span dir="ltr">sparse_copy</span>, מעדכן את <span dir="ltr">comm</span> ל-<span dir="ltr">"sparse_copy"</span> וקופץ ל-<span dir="ltr">_start()</span>. זה חומר של ההרצאה הבאה, ולא של פרק זה.</p>
+    <p>בשלב הבא בסיפור (<span dir="ltr">S03</span>), הבן קורא ל-<span dir="ltr">execve("./sparse_copy", argv, envp)</span> (<span dir="ltr">SYS_execve</span>, מספר 59): ה-<span dir="ltr">kernel</span> בודק הרשאות <span dir="ltr">ELF64</span>, מפרק את תמונת ה-<span dir="ltr">bash</span>, טוען את <span dir="ltr">sparse_copy</span>, מעדכן את <span dir="ltr">comm</span> ל-<span dir="ltr">"sparse_copy"</span> וקופץ ל-<span dir="ltr">_start()</span>. על כל אלה מספרים <a href="22-execve-point-of-no-return.html">הפרק על <span dir="ltr">execve()</span></a> ו<a href="23-elf-loading-to-main.html">הפרק על הדרך אל <span dir="ltr">main()</span></a>.</p>
     <p class="source-tag">מקור: <span dir="ltr">bash-task-struct.pdf</span>, עמ׳ 17–18</p>
   </section>
 

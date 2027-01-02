@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מסגרת PDTD: מדדים, PCA ומרחק Wasserstein</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="46-pdtd-framework">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. ארבעה מבטים על אותו חלבון</h2>
+    <p>ב<a href="45-protein-sequence-ml.html">פרק הקודם</a> שני חלבונים עם אותה כמות של אי-סדר נראו זהים, אף שבאחד האזורים צמודים ובשני הם מפוזרים. מספר אחד לא מספיק. מסגרת <span class="term" data-term="pdtd">PDTD</span> מתארת את הסידור בארבע דרכים:</p>
+    <table>
+      <thead><tr><th>הרכיב</th><th>מה הוא נותן</th></tr></thead>
+      <tbody>
+        <tr><td><span class="term" data-term="topology-vector">וקטור טופולוגיה</span> (<span dir="ltr">Topology vector</span>)</td><td>פרופיל של <span dir="ltr">20</span> תאים (<span dir="ltr">bins</span>): <span dir="ltr">D = (d<sub>1</sub>, d<sub>2</sub>, …, d<sub>20</sub>)</span>, מנורמל ב-<span dir="ltr">L1</span> כדי להשוות צורות</td></tr>
+        <tr><td>מדדים סקלריים (<span dir="ltr">Scalar indices</span>)</td><td>שלושה מספרים: <span dir="ltr">DAI</span> לאסימטריה, <span dir="ltr">DCC</span> להתקבצות, <span dir="ltr">KLD</span> להבדל בין התפלגויות</td></tr>
+        <tr><td><span dir="ltr">Functional PCA</span></td><td>הופך את הפרופיל לקו רציף, ומוצא את צורות השינוי העיקריות</td></tr>
+        <tr><td>מטריקת <span dir="ltr">DTD</span></td><td>מרחק בין כל שני חלבונים, לפי מרחק <span dir="ltr">Wasserstein</span></td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>הרעיון המשותף: הופכים סדרה לאורך הרצף למאפיינים שמודל סיווג יכול להשתמש בהם.</p>
+    </aside>
+    <p>השקפים לא כותבים מה פירוש ראשי התיבות <span dir="ltr">PDTD</span>. את <span dir="ltr">DTD</span> הם כן מפרשים: <span dir="ltr">Disorder Topology Distance</span>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 71–72</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. וקטור הטופולוגיה: צורה בלי גודל</h2>
+    <aside class="think">
+      <p class="think-q">לפי השקף, הממוצע של הערכים ב-<span dir="ltr" style="white-space:nowrap">P = (0.3, 0.25, 0.2, 0.15, 0.1)</span> וגם ב-<span dir="ltr" style="white-space:nowrap">Q = (0.1, 0.15, 0.2, 0.25, 0.3)</span> הוא <span dir="ltr">0.20</span>. האם ייתכן וקטור מנורמל אחר של חמישה תאים, שהממוצע שלו שונה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לא. אחרי הנרמול סכום התאים הוא תמיד <span dir="ltr">1</span>, ולכן הממוצע של חמישה תאים הוא תמיד <span dir="ltr" style="white-space:nowrap">1/5 = 0.20</span>. זו הסיבה שהממוצע לא יכול להבדיל בין חלבונים, וצריך להסתכל על הסידור.</p>
+        </div>
+      </div>
+    </aside>
+    <p>חלבונים שונים באורך ובכמות אי-הסדר. כדי להשוות ביניהם מחלקים כל חלבון לאותו מספר תאים לאורך הרצף, ורושמים כמה אי-סדר יש בכל תא. אחר כך מנרמלים: <span class="term" data-term="l1-normalization">נרמול L1</span> מחלק כל תא בסכום של כולם, והסכום החדש הוא <span dir="ltr">1</span>.</p>
+<pre><code>raw disorder per bin, sum = 20
+  6     5     4     3     2
+after L1, sum = 1
+  0.30  0.25  0.20  0.15  0.10</code></pre>
+    <p>הערכים הגולמיים כאן הם דוגמה של האתר, שנבחרה כך שתיתן את הווקטור <span dir="ltr">P</span> של השקף. חלבון עם ערכים כפולים, <span dir="ltr" style="white-space:nowrap">12, 10, 8, 6, 4</span>, ייתן בדיוק אותו וקטור: הכמות שונה, הצורה זהה.</p>
+    <aside class="callout callout-note">
+      <p>בדוגמאות של השקפים יש חמישה תאים כדי שיהיה קל לחשב. במסגרת עצמה יש <span dir="ltr">20</span>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 72, 76</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. שני מדדים פשוטים: DAI ו-DCC</h2>
+    <p><span class="term" data-term="dai">DAI</span> (<span dir="ltr">Disorder Asymmetry Index</span>) שואל: לאיזה קצה של החלבון נוטה אי-הסדר?</p>
+<pre><code>DAI = (D_Cterm - D_Nterm) / D_total
+
+DAI &gt; 0   C-terminal enrichment
+DAI &lt; 0   N-terminal enrichment</code></pre>
+    <p><span class="term" data-term="dcc">DCC</span> (<span dir="ltr">Disorder Clustering Coefficient</span>) שואל: האם אי-הסדר מרוכז בגוש או מפוזר בחתיכות?</p>
+<pre><code>DCC = mean_length(IDR segments)
+      / protein_length
+
+high DCC   block-like IDR organization</code></pre>
+    <div class="reveal">
+      <p><strong>דוגמה מחושבת:</strong> שני חלבונים באורך <span dir="ltr">500</span>, ולשניהם <span dir="ltr">150</span> חומצות אמיניות לא מסודרות. בחלבון <span dir="ltr">A</span> הן בגוש אחד. בחלבון <span dir="ltr">B</span> הן בשלושה קטעים: <span dir="ltr">40</span>, <span dir="ltr">50</span> ו-<span dir="ltr">60</span>. בחלבון <span dir="ltr">A</span> נמדד <span dir="ltr" style="white-space:nowrap">D<sub>Nterm</sub> = 10</span> ו-<span dir="ltr" style="white-space:nowrap">D<sub>Cterm</sub> = 120</span>, ובחלבון <span dir="ltr">B</span> נמדד <span dir="ltr" style="white-space:nowrap">D<sub>Nterm</sub> = 50</span> ו-<span dir="ltr" style="white-space:nowrap">D<sub>Cterm</sub> = 50</span>. בשניהם <span dir="ltr" style="white-space:nowrap">D<sub>total</sub> = 150</span>.</p>
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>דוגמה של האתר, לא מהשקפים.</strong> אחוז אי-הסדר זהה: <span dir="ltr" style="white-space:nowrap">150 / 500 = 30%</span>.</div>
+        <div class="reveal-step"><strong>חלבון A:</strong> <span dir="ltr" style="white-space:nowrap">DAI = (120 − 10) / 150 ≈ 0.73</span>, <span dir="ltr" style="white-space:nowrap">DCC = 150 / 500 = 0.30</span>.</div>
+        <div class="reveal-step"><strong>חלבון B:</strong> <span dir="ltr" style="white-space:nowrap">DAI = (50 − 50) / 150 = 0</span>. האורך הממוצע הוא <span dir="ltr" style="white-space:nowrap">(40 + 50 + 60) / 3 = 50</span>, ולכן <span dir="ltr" style="white-space:nowrap">DCC = 50 / 500 = 0.10</span>.</div>
+        <div class="reveal-step">שני מספרים קטנים כבר מבדילים בין שני חלבונים שהאחוז הכללי לא הבדיל ביניהם.</div>
+      </div>
+    </div>
+    <aside class="callout callout-note">
+      <p>השקף לא מגדיר היכן נגמר הקצה <span dir="ltr">N</span> והיכן מתחיל הקצה <span dir="ltr">C</span>, למשל חצי חלבון או רבע. בתרגילים כאן הערכים נתונים, או שכתוב במפורש אילו תאים שייכים לכל קצה.</p>
+    </aside>
+    <aside class="callout callout-warn">
+      <p>השם דומה ל<a href="17-sna-basics.html">מקדם האשכול</a> (<span dir="ltr">Clustering coefficient</span>) של צומת בגרף, אבל אלה שני מדדים שונים. <span dir="ltr">DCC</span> הוא אורך ממוצע של קטע חלקי אורך החלבון.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 72–73</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. דיברגנס KL: כמה שונות שתי התפלגויות</h2>
+    <p><span class="term" data-term="kl-divergence">KL divergence</span> (<span dir="ltr">Kullback–Leibler divergence</span>) הוא מדד של <span class="term" data-term="entropy">אנטרופיה</span> יחסית. הוא מודד כמה מידע הולך לאיבוד כשמשתמשים בהתפלגות אחת כקירוב להתפלגות אחרת. <span dir="ltr">P</span> ו-<span dir="ltr">Q</span> הן שתי התפלגויות:</p>
+<pre><code>D_KL(P || Q)
+  = Σ_i P(i) · log( P(i) / Q(i) )</code></pre>
+    <p>בכל תא משווים את <span dir="ltr">P</span> ל-<span dir="ltr">Q</span>. אם הם שווים, היחס הוא <span dir="ltr">1</span>, הלוגריתם הוא <span dir="ltr">0</span>, והתא לא תורם דבר. השקף לא כותב את בסיס הלוגריתם. בחישובים כאן הבסיס הוא <span dir="ltr">2</span>, כמו ב<a href="04-entropy.html">פרק האנטרופיה</a>.</p>
+    <div class="reveal">
+      <p><strong>תרגיל על מספרים נוחים:</strong> <span dir="ltr" style="white-space:nowrap">P = (1/2, 1/4, 1/4)</span>, <span dir="ltr" style="white-space:nowrap">Q = (1/4, 1/2, 1/4)</span>. חשבו את <span dir="ltr" style="white-space:nowrap">D<sub>KL</sub>(P || Q)</span>.</p>
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong> תא 1: <span dir="ltr" style="white-space:nowrap">1/2 · log<sub>2</sub>(2) = 0.5</span>.</div>
+        <div class="reveal-step">תא 2: <span dir="ltr" style="white-space:nowrap">1/4 · log<sub>2</sub>(1/2) = −0.25</span>.</div>
+        <div class="reveal-step">תא 3: <span dir="ltr" style="white-space:nowrap">1/4 · log<sub>2</sub>(1) = 0</span>.</div>
+        <div class="reveal-step">הסכום: <span dir="ltr" style="white-space:nowrap">0.5 − 0.25 + 0 = 0.25</span>.</div>
+      </div>
+    </div>
+    <aside class="callout callout-key">
+      <p>לפי השקף, <span dir="ltr">KL</span> מודד את ההבדל <strong>בכל מאפיין בנפרד</strong>. הוא לא יודע אילו תאים שכנים זה לזה. את ההשלכה של זה רואים בבלוק 6.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 72, 74</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. PCA פונקציונלי: מפרופיל לכמה מספרים</h2>
+    <p><span class="term" data-term="pca">PCA</span> כבר הופיע ב<a href="30-model-based-anomalies.html">פרק על אנומליות במודלים</a> ככלי להפחתת מימדיות. השקף מתאר אותו כהטלה על הווקטורים העצמיים המובילים של מטריצת השונות המשותפת (<span dir="ltr">covariance matrix</span>):</p>
+<pre><code>W = eigenvectors(Σ_norm)
+Z = X_norm · W</code></pre>
+    <table>
+      <thead><tr><th>הסימן</th><th>המשמעות</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">X<sub>norm</sub></span></td><td>הנתונים אחרי נרמול, שורה לכל חלבון</td></tr>
+        <tr><td><span dir="ltr">Σ<sub>norm</sub></span></td><td>מטריצת השונות המשותפת שלהם</td></tr>
+        <tr><td><span dir="ltr">W</span></td><td>הווקטורים העצמיים: הכיוונים שבהם הנתונים משתנים</td></tr>
+        <tr><td><span dir="ltr">Z</span></td><td>הנתונים החדשים: המיקום של כל חלבון על כל כיוון</td></tr>
+      </tbody>
+    </table>
+    <p><span class="term" data-term="functional-pca">Functional PCA</span> (<span dir="ltr">FPCA</span>) עושה את זה לקווים רציפים במקום לטבלת מספרים. מעבירים קו חלק דרך ערכי הפרופיל בשיטה של <span dir="ltr">cubic B-spline interpolation</span>, ומחפשים את צורות השינוי העיקריות: <span dir="ltr" style="white-space:nowrap">φ<sub>1</sub>, φ<sub>2</sub>, φ<sub>3</sub></span> (<span dir="ltr">shape modes</span>).</p>
+    <p>לסיווג זה עוזר כך: במקום להשוות את כל ההבדלים הקטנים, מוצאים כיוון מרכזי אחד שרוב ההבדלים מתרכזים בו.</p>
+    <div class="reveal">
+      <p><strong>תרגיל קטן:</strong> שורה אחת מנורמלת של חלבון היא <span dir="ltr" style="white-space:nowrap">(1, −1, 2)</span>, והווקטור העצמי המוביל הוא <span dir="ltr" style="white-space:nowrap">(0.6, 0, 0.8)</span>. מה המיקום של החלבון על הכיוון הזה?</p>
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong> מכפילים איבר באיבר ומחברים: <span dir="ltr" style="white-space:nowrap">1 · 0.6 + (−1) · 0 + 2 · 0.8</span>.</div>
+        <div class="reveal-step">התוצאה: <span dir="ltr" style="white-space:nowrap">0.6 + 0 + 1.6 = 2.2</span>. שלושה מספרים הפכו למספר אחד.</div>
+      </div>
+    </div>
+    <aside class="callout callout-note">
+      <p>הסימן <span dir="ltr">φ</span> הופיע גם ב<a href="44-arima.html">פרק על ARIMA</a>, ושם הוא היה מקדם של החלק <span dir="ltr">AR</span>. כאן הוא צורה, קו שלם לאורך החלבון.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 72, 75</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. מרחק Wasserstein: כמה רחוק צריך להזיז</h2>
+    <p>מדד <span dir="ltr">DTD</span> (<span dir="ltr">Disorder Topology Distance</span>) הוא מרחק בין שני חלבונים, ומבוסס על <span class="term" data-term="wasserstein-distance">מרחק Wasserstein</span>. לפי השקף, היתרון שלו הוא רגישות גיאומטרית: הוא מרגיש <strong>לאן</strong> אי-הסדר זז לאורך החלבון. הנוסחה:</p>
+<pre><code>D_ij = Σ_(k=1..20) | A_k - B_k |
+
+A_k = Σ_(m=1..k) p_im    protein i
+B_k = Σ_(m=1..k) p_jm    protein j</code></pre>
+    <p>כאן <span dir="ltr" style="white-space:nowrap">p<sub>im</sub></span> הוא אי-הסדר המנורמל של חלבון <span dir="ltr">i</span> בתא <span dir="ltr">m</span>. בשקף הכול כתוב בשורה אחת, והסימונים <span dir="ltr" style="white-space:nowrap">A<sub>k</sub></span> ו-<span dir="ltr" style="white-space:nowrap">B<sub>k</sub></span> נוספו כאן רק כדי שיהיה קל לקרוא. לכל תא <span dir="ltr">k</span> סוכמים קודם כל את התאים מההתחלה ועד <span dir="ltr">k</span>, בכל חלבון בנפרד. רק אז מחסירים, לוקחים ערך מוחלט, ומחברים את כל ההפרשים.</p>
+    <p>הדוגמה של השקף: חלבון <span dir="ltr">ASD</span> עם <span dir="ltr" style="white-space:nowrap">P = (0.3, 0.25, 0.2, 0.15, 0.1)</span>, וחלבון ביקורת עם <span dir="ltr" style="white-space:nowrap">Q = (0.1, 0.15, 0.2, 0.25, 0.3)</span>. לשניהם הממוצע <span dir="ltr">0.20</span> וגם אחוז <span dir="ltr">IDR</span> של <span dir="ltr">20%</span>:</p>
+    <table dir="ltr">
+      <thead><tr><th>k</th><th>P sum</th><th>Q sum</th><th>difference</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>0.30</td><td>0.10</td><td>0.20</td></tr>
+        <tr><td>2</td><td>0.55</td><td>0.25</td><td>0.30</td></tr>
+        <tr><td>3</td><td>0.75</td><td>0.45</td><td>0.30</td></tr>
+        <tr><td>4</td><td>0.90</td><td>0.70</td><td>0.20</td></tr>
+        <tr><td>5</td><td>1.00</td><td>1.00</td><td>0</td></tr>
+      </tbody>
+    </table>
+    <figure class="flow-figure">
+      <svg viewBox="0 0 360 184" role="img" aria-label="לכל תא שתי עמודות: הסכום המצטבר של P ושל Q. ההפרשים הם 0.2, 0.3, 0.3, 0.2 ו-0." direction="ltr" style="display:block;width:100%;max-width:500px;height:auto;margin:0 auto;font-family:var(--font-ui);direction:ltr">
+        <path d="M34 20L34 160L352 160" style="fill:none;stroke:var(--ink-soft);stroke-width:1.3"/>
+        <text x="28" y="164" text-anchor="end" font-size="11" font-weight="600" style="fill:var(--ink-soft)">0</text>
+        <text x="28" y="99.0" text-anchor="end" font-size="11" font-weight="600" style="fill:var(--ink-soft)">0.5</text>
+        <text x="28" y="34" text-anchor="end" font-size="11" font-weight="600" style="fill:var(--ink-soft)">1</text>
+        <rect x="48" y="121.0" width="19" height="39.0" rx="3" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+        <rect x="70" y="147.0" width="19" height="13.0" rx="3" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1.3"/>
+        <text x="68" y="176" text-anchor="middle" font-size="11.5" font-weight="600" style="fill:var(--ink-soft)">k=1</text>
+        <text x="68" y="114.0" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--accent-ink)">0.2</text>
+        <rect x="109" y="88.5" width="19" height="71.5" rx="3" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+        <rect x="131" y="127.5" width="19" height="32.5" rx="3" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1.3"/>
+        <text x="129" y="176" text-anchor="middle" font-size="11.5" font-weight="600" style="fill:var(--ink-soft)">k=2</text>
+        <text x="129" y="81.5" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--accent-ink)">0.3</text>
+        <rect x="170" y="62.5" width="19" height="97.5" rx="3" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+        <rect x="192" y="101.5" width="19" height="58.5" rx="3" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1.3"/>
+        <text x="190" y="176" text-anchor="middle" font-size="11.5" font-weight="600" style="fill:var(--ink-soft)">k=3</text>
+        <text x="190" y="55.5" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--accent-ink)">0.3</text>
+        <rect x="231" y="43.0" width="19" height="117.0" rx="3" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+        <rect x="253" y="69.0" width="19" height="91.0" rx="3" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1.3"/>
+        <text x="251" y="176" text-anchor="middle" font-size="11.5" font-weight="600" style="fill:var(--ink-soft)">k=4</text>
+        <text x="251" y="36.0" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--accent-ink)">0.2</text>
+        <rect x="292" y="30" width="19" height="130" rx="3" style="fill:var(--accent);stroke:var(--accent);stroke-width:1"/>
+        <rect x="314" y="30" width="19" height="130" rx="3" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1.3"/>
+        <text x="312" y="176" text-anchor="middle" font-size="11.5" font-weight="600" style="fill:var(--ink-soft)">k=5</text>
+        <text x="312" y="23" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--accent-ink)">0</text>
+      </svg>
+      <figcaption>העמודה המלאה היא הסכום המצטבר של <span dir="ltr">P</span>, והריקה של <span dir="ltr">Q</span>. המספר מעל הוא ההפרש ביניהן</figcaption>
+    </figure>
+    <p>המרחק: <span dir="ltr" style="white-space:nowrap">0.2 + 0.3 + 0.3 + 0.2 + 0 = 1.0</span>.</p>
+    <aside class="callout callout-warn">
+      <p>בשקף 76 כתוב באדום שהמרחק הוא <span dir="ltr" style="white-space:nowrap">0.2 + 0.1 + 0 + 0.1 + 0.2 = 0.6</span>. זה סכום ההפרשים של כל תא לחוד, בלי לצבור, והוא לא מתאים לנוסחה שבאותו שקף. שקף 77 חוזר על הדוגמה עם הטבלה המצטברת ומקבל <span dir="ltr">1.0</span>, והחישוב של האתר נותן גם הוא <span dir="ltr">1.0</span>. לפי הנוסחה התשובה היא <span dir="ltr">1.0</span>.</p>
+    </aside>
+    <h3>למה לא להסתפק ב-KL</h3>
+    <p>בדוגמה הבאה, של האתר ולא מהשקפים, גוש של אי-סדר נמצא בתא הראשון. בחלבון אחד הוא זז תא אחד, ובשני הוא זז עד הסוף:</p>
+<pre><code>P  = (0.6, 0.1, 0.1, 0.1, 0.1)
+Q1 = (0.1, 0.6, 0.1, 0.1, 0.1)  near
+Q2 = (0.1, 0.1, 0.1, 0.1, 0.6)  far</code></pre>
+    <table dir="ltr">
+      <thead><tr><th></th><th>Q1 (near)</th><th>Q2 (far)</th></tr></thead>
+      <tbody>
+        <tr><td>KL divergence, log base 2</td><td>1.29</td><td>1.29</td></tr>
+        <tr><td>Wasserstein</td><td>0.5</td><td>2.0</td></tr>
+      </tbody>
+    </table>
+    <p>המדד <span dir="ltr">KL</span> רואה בשני המקרים אותו הבדל, כי הוא משווה כל תא לחוד. מרחק <span dir="ltr">Wasserstein</span> גדל פי ארבעה, כי הגוש זז ארבעה תאים במקום אחד.</p>
+    <aside class="callout callout-note">
+      <p>בשקף 70 החלבון שדומה ל-<span dir="ltr">ASD</span> נוטה לקצה <span dir="ltr">C</span>, ואילו כאן הווקטור של חלבון <span dir="ltr">ASD</span> גדול דווקא בתאים הראשונים. השקף לא כותב מאיזה קצה מתחילה הספירה, ולכן הדוגמה הזאת מתאימה לתרגול החישוב ולא למסקנה על כיוון.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 70, 72, 76–77</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. אותן אותיות, שני דברים: Karhunen–Loève</h2>
+    <aside class="callout callout-warn">
+      <p>האותיות <span dir="ltr">KL</span> מופיעות בשקפים בשתי משמעויות. <span dir="ltr">KL divergence</span> הוא <span dir="ltr">Kullback–Leibler</span>, מדד להבדל בין התפלגויות. <span dir="ltr">KL decomposition</span> הוא <span dir="ltr">Karhunen–Loève</span>, פירוק של מבנה השונות לצורות בסיסיות.</p>
+    </aside>
+    <p>השקפים משווים בין מרחק <span dir="ltr">Wasserstein</span> לבין <span class="term" data-term="karhunen-loeve">פירוק Karhunen–Loève</span>. שניהם מנתחים את מבנה השונות המשותפת של תהליכים גאוסיים. הפירוק נותן את <span class="term" data-term="spectral-structure">המבנה הספקטרלי</span> שלה, והמרחק נשען על אותו מבנה כדי למדוד מרחק בין התפלגויות.</p>
+    <table>
+      <thead><tr><th></th><th>התפלגות (<span dir="ltr">Distribution</span>)</th><th>מבנה ספקטרלי (<span dir="ltr">Spectral structure</span>)</th></tr></thead>
+      <tbody>
+        <tr><td>מה היא מתארת</td><td>איך הערכים עצמם מפוזרים: ממוצע, שונות וצורה</td><td>איך השונות בנויה מבפנים: אילו צורות שינוי מרכיבות אותה, וכמה כל אחת תורמת</td></tr>
+        <tr><td>משל המוזיקה</td><td>העוצמה הכללית של הצליל, חזק או חלש</td><td>התדרים שמרכיבים את הצליל, בס, אמצע וגבוהים, והעוצמה של כל אחד</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-exam">
+      <p>המשפט שמודגש באדום בשקף האחרון: ההתפלגות אומרת איך הערכים מפוזרים, והמבנה הספקטרלי אומר אילו כיוונים ורכיבים פנימיים יוצרים את הפיזור הזה.</p>
+    </aside>
+    <p>זה גם מסביר למה במסגרת יש גם <span dir="ltr">FPCA</span> וגם <span dir="ltr">DTD</span>. הראשון מפרק את השינוי לצורות, והשני נותן מספר אחד של מרחק בין שני פרופילים.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 78–79</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. תרגול מודרך: משווים שני פרופילים</h2>
+    <div class="hints">
+      <p class="hints-q">שני חלבונים, חמישה תאים: <span dir="ltr" style="white-space:nowrap">P = (0.4, 0.3, 0.1, 0.1, 0.1)</span> ו-<span dir="ltr" style="white-space:nowrap">Q = (0.1, 0.1, 0.1, 0.3, 0.4)</span>. <br>בתרגיל הזה שני התאים הראשונים הם הקצה <span dir="ltr">N</span> ושני האחרונים הם הקצה <span dir="ltr">C</span>.<br><strong>א.</strong> חשבו <span dir="ltr">DAI</span> לכל חלבון.<br><strong>ב.</strong> חשבו את המרחק לפי הנוסחה של <span dir="ltr">DTD</span>.<br><strong>ג.</strong> בחלבון באורך <span dir="ltr">300</span> יש שני <span dir="ltr">IDRs</span>, באורך <span dir="ltr">30</span> ו-<span dir="ltr">60</span>. מה ה-<span dir="ltr">DCC</span> שלו?</p>
+      <div class="hint">אחרי הנרמול <span dir="ltr" style="white-space:nowrap">D<sub>total</sub> = 1</span>, ולכן ב-<span dir="ltr">DAI</span> נשאר רק ההפרש בין שני הקצוות.</div>
+      <div class="hint">בסעיף ב כותבים שתי שורות של סכומים מצטברים. שתיהן חייבות להיגמר ב-<span dir="ltr">1</span>.</div>
+      <div class="hint">בסעיף ג צריך אורך ממוצע של קטע, לא סכום של האורכים.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>א.</strong> ב-<span dir="ltr">P</span> הקצה <span dir="ltr">N</span> הוא <span dir="ltr" style="white-space:nowrap">0.4 + 0.3 = 0.7</span> והקצה <span dir="ltr">C</span> הוא <span dir="ltr" style="white-space:nowrap">0.1 + 0.1 = 0.2</span>. לכן <span dir="ltr" style="white-space:nowrap">DAI = 0.2 − 0.7 = −0.5</span>, נטייה לקצה <span dir="ltr">N</span>.</div>
+          <div class="reveal-step">ב-<span dir="ltr">Q</span> המצב הפוך: <span dir="ltr" style="white-space:nowrap">DAI = 0.7 − 0.2 = 0.5</span>, נטייה לקצה <span dir="ltr">C</span>.</div>
+          <div class="reveal-step"><strong>ב.</strong> המצטבר של <span dir="ltr">P</span>: <span dir="ltr" style="white-space:nowrap">0.4, 0.7, 0.8, 0.9, 1</span>. המצטבר של <span dir="ltr">Q</span>: <span dir="ltr" style="white-space:nowrap">0.1, 0.2, 0.3, 0.6, 1</span>.</div>
+          <div class="reveal-step">ההפרשים: <span dir="ltr" style="white-space:nowrap">0.3, 0.5, 0.5, 0.3, 0</span>, והמרחק: <span dir="ltr">1.6</span>.</div>
+          <div class="reveal-step"><strong>ג.</strong> האורך הממוצע <span dir="ltr" style="white-space:nowrap">(30 + 60) / 2 = 45</span>, ולכן <span dir="ltr" style="white-space:nowrap">DCC = 45 / 300 = 0.15</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 73, 76–77. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>ארבעת הרכיבים של <span dir="ltr">PDTD</span></td><td class="hide">וקטור טופולוגיה, מדדים סקלריים, <span dir="ltr">FPCA</span> ומטריקת <span dir="ltr">DTD</span></td></tr>
+        <tr><td>כמה תאים בווקטור הטופולוגיה</td><td class="hide">20</td></tr>
+        <tr><td>מה עושה נרמול <span dir="ltr">L1</span></td><td class="hide">מחלק כל תא בסכום, כדי להשוות צורה ולא כמות</td></tr>
+        <tr><td><span dir="ltr">DAI</span></td><td class="hide"><span dir="ltr" style="white-space:nowrap">(D<sub>Cterm</sub> − D<sub>Nterm</sub>) / D<sub>total</sub></span></td></tr>
+        <tr><td><span dir="ltr">DCC</span> גבוה</td><td class="hide">אי-סדר שמאורגן בגושים</td></tr>
+        <tr><td>מה מודד <span dir="ltr">KL divergence</span></td><td class="hide">אובדן מידע כשמקרבים התפלגות אחת באחרת, תא מול תא</td></tr>
+        <tr><td>הצעד הראשון בחישוב מרחק <span dir="ltr">Wasserstein</span></td><td class="hide">סכום מצטבר עד כל תא, ורק אחריו הפרש</td></tr>
+        <tr><td>המרחק בדוגמה של השקף לפי הנוסחה</td><td class="hide">1.0</td></tr>
+        <tr><td>מה עושה <span dir="ltr">FPCA</span></td><td class="hide">מוצא את צורות השינוי העיקריות של קווים רציפים</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 72–79</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">לחלבון <span dir="ltr" style="white-space:nowrap">D<sub>Nterm</sub> = 0.5</span>, <span dir="ltr" style="white-space:nowrap">D<sub>Cterm</sub> = 0.2</span> ו-<span dir="ltr" style="white-space:nowrap">D<sub>total</sub> = 1</span>. מה אומר ה-<span dir="ltr">DAI</span> שלו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="בנוסחה מחסירים את N מ-C. כאן C קטן יותר, ולכן התוצאה שלילית.">הערך <span dir="ltr">0.3</span>, נטייה לקצה <span dir="ltr">C</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. 0.2 פחות 0.5 הם מינוס 0.3, וערך שלילי פירושו העשרה בקצה N.">הערך <span dir="ltr">−0.3</span>, נטייה לקצה <span dir="ltr">N</span></button></li>
+        <li><button data-feedback="זה הסכום של הקצוות. DAI מודד את ההפרש ביניהם.">הערך <span dir="ltr">0.7</span>, אי-סדר גבוה בשני הקצוות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לשני חלבונים באורך <span dir="ltr">400</span> יש <span dir="ltr">120</span> חומצות לא מסודרות. לאחד יש ארבעה קטעים של <span dir="ltr">30</span>, ולשני קטע אחד של <span dir="ltr">120</span>. מה ה-<span dir="ltr">DCC</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="0.30 הוא אחוז אי-הסדר הכללי. ב-DCC נכנס האורך הממוצע של קטע.">זהה בשניהם, <span dir="ltr">0.30</span>, כי הכמות זהה</button></li>
+        <li><button data-feedback="מספר הקטעים מקטין כאן את האורך הממוצע, ולכן דווקא מוריד את DCC.">הראשון גבוה יותר, כי יש בו יותר קטעים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. 30 חלקי 400 לעומת 120 חלקי 400. הגוש היחיד נותן ערך גבוה.">הראשון <span dir="ltr">0.075</span> והשני <span dir="ltr">0.30</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">הפרופיל הגולמי של חלבון אחד הוא <span dir="ltr" style="white-space:nowrap">(2, 4, 2)</span> ושל חלבון שני <span dir="ltr" style="white-space:nowrap">(10, 20, 10)</span>. מה קורה אחרי נרמול <span dir="ltr">L1</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. הסכומים הם 8 ו-40, והחלוקה בהם משאירה רק את הצורה, שהיא זהה.">שניהם הופכים ל-<span dir="ltr" style="white-space:nowrap">(0.25, 0.5, 0.25)</span></button></li>
+        <li><button data-feedback="הנרמול נועד בדיוק להעלים את הבדל הגודל הזה. כל וקטור מסתכם ל-1.">השני נשאר גדול פי חמישה</button></li>
+        <li><button data-feedback="הנרמול מחלק באותו מספר את כל התאים, ולכן התא האמצעי נשאר כפול מהאחרים.">שניהם הופכים ל-<span dir="ltr" style="white-space:nowrap">(1/3, 1/3, 1/3)</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה המרחק לפי הנוסחה של <span dir="ltr">DTD</span> בין <span dir="ltr" style="white-space:nowrap">P = (0.4, 0.3, 0.2, 0.1)</span> לבין <span dir="ltr" style="white-space:nowrap">Q = (0.1, 0.3, 0.2, 0.4)</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה סכום ההפרשים של כל תא לחוד, אותה טעות שבשקף 76. קודם סוכמים במצטבר.">המרחק <span dir="ltr">0.6</span></button></li>
+        <li><button data-feedback="הממוצע של וקטורים מנורמלים תמיד שווה, והמרחק מסתכל על הסידור.">המרחק <span dir="ltr">0</span>, כי הממוצע שווה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. אחרי סכימה מצטברת ההפרש בכל אחד משלושת התאים הראשונים הוא 0.3, ובאחרון 0. יחד 0.9.">המרחק <span dir="ltr">0.9</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בסדרה של חלבונים קרובים, גוש אי-הסדר זז בהדרגה לאורך הרצף. רוצים מדד שיגדל ככל שהגוש רחוק יותר מהמקום המקורי. מה מתאים?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. בגלל הסכום המצטבר, כל תא נוסף שהגוש עובר מוסיף הפרש, ולכן המרחק גדל עם ההזזה.">מרחק <span dir="ltr">Wasserstein</span></button></li>
+        <li><button data-feedback="הוא משווה כל תא לחוד, ולכן אינו מבחין בין הזזה קטנה להזזה גדולה של אותו גוש.">המדד <span dir="ltr">KL divergence</span></button></li>
+        <li><button data-feedback="האחוז לא משתנה כשהגוש רק זז, כי הכמות נשארת אותה כמות.">אחוז אי-הסדר הכללי</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">במאמר כתוב: ״פירקנו את השונות של הפרופילים בשיטת <span dir="ltr">KL</span>, ולקחנו את שלוש הצורות הראשונות״. לאיזה <span dir="ltr">KL</span> הכוונה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="המדד הזה נותן מספר אחד של הבדל בין שתי התפלגויות, ולא צורות.">הכוונה ל-<span dir="ltr">Kullback–Leibler</span>, כי מדובר בהבדל בין התפלגויות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הפירוק הזה מתאר את המבנה הספקטרלי: אילו צורות מרכיבות את השונות וכמה כל אחת תורמת.">הכוונה ל-<span dir="ltr">Karhunen–Loève</span>, כי מפרקים שונות לצורות בסיסיות</button></li>
+        <li><button data-feedback="אלה שני מושגים שונים שחולקים ראשי תיבות.">אין הבדל, אלה שני שמות לאותו דבר</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">יש <span dir="ltr">500</span> חלבונים, ולכל אחד פרופיל של <span dir="ltr">20</span> תאים. אחרי <span dir="ltr">FPCA</span> נשמרות רק שלוש הצורות <span dir="ltr" style="white-space:nowrap">φ<sub>1</sub>, φ<sub>2</sub>, φ<sub>3</sub></span>. מה מקבל מודל הסיווג על כל חלבון?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הצורות אינן תאים שנבחרו. כל צורה היא קו לאורך כל החלבון ומשלבת את כל התאים.">שלושה תאים מתוך העשרים, ומוותר על השאר</button></li>
+        <li><button data-feedback="מרחק בין זוגות הוא התפקיד של DTD, לא של FPCA.">מספר אחד, המרחק שלו מחלבון ביקורת</button></li>
+        <li><button data-correct="true" data-feedback="נכון. זו ההטלה Z, והיא מקטינה 20 מספרים ל-3 ושומרת על הכיוונים העיקריים של השינוי.">שלושה מספרים, המיקום שלו על כל אחת מהצורות</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

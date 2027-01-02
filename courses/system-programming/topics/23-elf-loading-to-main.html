@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מה-ELF ועד main: מפות הזיכרון, המחסנית והמסירה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="23-elf-loading-to-main">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. מרחב כתובות חדש וריק</h2>
+    <p>ב<a href="22-execve-point-of-no-return.html">פרק הקודם</a> <span dir="ltr">begin_new_exec()</span> זרקה את הזיכרון של <span dir="ltr">bash</span> מתוך <span dir="ltr">PID 4121</span>, והתקינה <span class="term" data-term="mm-struct"><span dir="ltr">mm_struct</span></span> חדש בכתובת <span dir="ltr">0xffff888104a25000</span>. המבנה הזה עוד ריק. אין בו קוד, אין בו נתונים ואין בו מחסנית, ואי אפשר להריץ כלום.</p>
+    <p>עד ש-<span dir="ltr">main()</span> מתחילה נשארו שלוש עבודות:</p>
+    <ol>
+      <li><strong>למפות:</strong> לרשום איזה טווח כתובות שייך לאיזה חלק של הקובץ <span dir="ltr">sparse_copy</span>.</li>
+      <li><strong>לבנות מחסנית:</strong> להניח בה את <span dir="ltr">argc</span>, <span dir="ltr">argv</span> ו-<span dir="ltr">envp</span>, כדי ש-<span dir="ltr">main()</span> תקבל אותם.</li>
+      <li><strong>למסור:</strong> לצאת מה-<span dir="ltr">kernel</span> ולהגיע, דרך הטוען הדינמי, אל הקוד של התוכנית.</li>
+    </ol>
+    <aside class="callout callout-key">
+      <p>את שתי העבודות הראשונות עושה ה-<span dir="ltr">kernel</span>, לפני שהוא יוצא מקריאת המערכת. השלישית מתחלקת: ה-<span dir="ltr">kernel</span> רק בוחר איפה להתחיל, ומשם ממשיך קוד שרץ ב-<span dir="ltr">Ring 3</span>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">execve.pdf</span>, עמ׳ 7–8, 12</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. שבעה אזורים בעץ ה-VMA החדש</h2>
+    <p>ה-<span dir="ltr">kernel</span> עובר על כותרות ה-<span dir="ltr">PT_LOAD</span> של הקובץ, ולכל אחת מוסיף רשומת <span class="term" data-term="vma"><span dir="ltr">VMA</span></span> לעץ <span dir="ltr">mm_mt</span>. זו אותה תמונה כמו בטבלה של <span dir="ltr">bash</span> ב<a href="20-bash-elf-and-mm-struct.html">פרק על ה-<span dir="ltr">ELF</span> וה-<span dir="ltr">mm_struct</span></a>, רק עם תוכנית קטנה בהרבה. עמודת הגודל היא חישוב של האתר, לא מהשקף: כתובת הסוף פחות כתובת ההתחלה.</p>
+    <table>
+      <thead><tr><th>אזור</th><th>טווח כתובות</th><th>גודל</th><th>הרשאות</th><th>מאיפה התוכן</th><th>מה יש בו</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">.text</span><br>(<span dir="ltr">PT_LOAD #1</span>)</td><td><span dir="ltr">0x55d8e0000000 - 0x55d8e0002000</span></td><td><span dir="ltr">8 KB</span></td><td><span dir="ltr">r-xp</span></td><td>הקובץ <span dir="ltr">./sparse_copy</span></td><td><span dir="ltr">main()</span> ולולאת ההעתקה</td></tr>
+        <tr><td><span dir="ltr">.rodata</span><br>(<span dir="ltr">PT_LOAD #2</span>)</td><td><span dir="ltr">0x55d8e0002000 - 0x55d8e0003000</span></td><td><span dir="ltr">4 KB</span></td><td><span dir="ltr">r--p</span></td><td>הקובץ <span dir="ltr">./sparse_copy</span></td><td>מחרוזות של הודעות שימוש ושגיאה</td></tr>
+        <tr><td><span dir="ltr">.data</span><br>(<span dir="ltr">PT_LOAD #3</span>)</td><td><span dir="ltr">0x55d8e0003000 - 0x55d8e0004000</span></td><td><span dir="ltr">4 KB</span></td><td><span dir="ltr">rw-p</span></td><td>הקובץ <span dir="ltr">./sparse_copy</span></td><td>משתנים גלובליים עם ערך התחלתי (<span dir="ltr">COW</span>)</td></tr>
+        <tr><td><span dir="ltr">.bss</span> (<span dir="ltr">SHT_NOBITS</span>)</td><td><span dir="ltr">0x55d8e0004000 - 0x55d8e0005000</span></td><td><span dir="ltr">4 KB</span></td><td><span dir="ltr">rw-p</span></td><td>אנונימי, אפסים</td><td>משתנים גלובליים בלי ערך התחלתי</td></tr>
+        <tr><td>ערימה</td><td><span dir="ltr">0x55d8e0200000 - 0x55d8e0200000</span></td><td>0</td><td><span dir="ltr">rw-p</span></td><td>אנונימי</td><td>ריקה בהתחלה: <span dir="ltr">start_brk == brk</span></td></tr>
+        <tr><td><span dir="ltr">ld-linux-x86-64.so.2</span></td><td><span dir="ltr">0x7f4c20000000 - 0x7f4c20030000</span></td><td><span dir="ltr">192 KB</span></td><td><span dir="ltr">r-xp</span> / <span dir="ltr">rw-p</span></td><td>הקובץ <span dir="ltr">/lib64/ld-linux...</span></td><td>הטוען הדינמי. ה-<span dir="ltr">kernel</span> ממפה אותו</td></tr>
+        <tr><td>מחסנית</td><td><span dir="ltr">0x7ffd123dd000 - 0x7ffd123ff000</span></td><td><span dir="ltr">136 KB</span></td><td><span dir="ltr">rw-p</span></td><td>אנונימי, אפסים</td><td><span dir="ltr">argc</span>, <span dir="ltr">argv[]</span>, <span dir="ltr">envp[]</span>, <span dir="ltr">auxv[]</span></td></tr>
+      </tbody>
+    </table>
+    <p>שלושת האזורים שמגיעים מהקובץ תופסים יחד <span dir="ltr">16 KB</span>, וזה גם הגודל ש-<span dir="ltr">ls</span> הראה לקובץ <span dir="ltr">sparse_copy</span> ב<a href="18-command-to-bash.html">פרק על הדרך מהמסוף אל <span dir="ltr">bash</span></a>. ה-<span dir="ltr">.bss</span> לא נכלל, כי אין לו בתים בדיסק.</p>
+    <aside class="think">
+      <p class="think-q">ב-<span dir="ltr">PID 4121</span> יש עכשיו אזור ל-<span dir="ltr">ld-linux-x86-64.so.2</span>, אבל אין בטבלה אזור ל-<span dir="ltr">libc.so.6</span>. התוכנית קוראת ל-<span dir="ltr">printf()</span>. האם חסר כאן משהו?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לא בשלב הזה. הטבלה מראה מה ה-<span dir="ltr">kernel</span> מיפה. הוא מיפה את התוכנית, ואת הטוען שכתוב ב-<span dir="ltr">PT_INTERP</span> שלה. את <span dir="ltr">libc.so.6</span> ימפה הטוען עצמו, אחרי שיתחיל לרוץ, וזה יוסיף עוד רשומות לאותו עץ.</p>
+        </div>
+      </div>
+    </aside>
+    <aside class="callout callout-warn">
+      <p>בשורה של <span dir="ltr">ld-linux</span> השקף נותן טווח אחד עם שתי הרשאות, <span dir="ltr">r-xp</span> ו-<span dir="ltr">rw-p</span>. ל-<span dir="ltr">VMA</span> אחד יש הרשאות אחת, ולכן בפועל יש כאן יותר מרשומה אחת. השקף לא אומר איפה עובר הגבול ביניהן.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">execve.pdf</span>, עמ׳ 13. גודל הקובץ: <span dir="ltr">process-creation.pdf</span>, עמ׳ 2</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. טעינה בעצלתיים: מפה היא עוד לא זיכרון</h2>
+    <p>אחרי המיפוי, הקובץ עדיין לא נקרא לזיכרון. ה-<span dir="ltr">kernel</span> רק הכניס רשומות לעץ. מסגרת פיזית מוקצית רק כשהמעבד באמת מריץ הוראה מדף מסוים או קורא אותו, ואז מתרחשת <span class="term" data-term="page-fault">שגיאת דף</span> וה-<span dir="ltr">kernel</span> מביא את הדף. השקף קורא לזה <span class="term" data-term="lazy-loading"><span dir="ltr">Demand Paging (Lazy Loading)</span></span>.</p>
+    <p>דוגמה מחושבת. <span dir="ltr">sparse_copy</span> התחילה לרוץ. עד עכשיו היא הריצה הוראות רק מהדף הראשון של <span dir="ltr">.text</span>, קראה הודעה אחת מ-<span dir="ltr">.rodata</span> וכתבה ב-<span dir="ltr">.bss</span> למשתנה אחד. כמה מסגרות תופסים ארבעת האזורים של התוכנית עצמה?</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>כמה דפים ממופים:</strong> <span dir="ltr">8 + 4 + 4 + 4 = 20 KB</span>, ובדפים של <span dir="ltr">4 KB</span> אלה 5 דפים.</div>
+          <div class="reveal-step"><strong>כמה נגעו בהם:</strong> 3 דפים: אחד ב-<span dir="ltr">.text</span>, אחד ב-<span dir="ltr">.rodata</span> ואחד ב-<span dir="ltr">.bss</span> (כל נגיעה ראשונה גרמה לשגיאת דף אחת).</div>
+          <div class="reveal-step"><strong>מאיפה בא התוכן:</strong> שני הדפים הראשונים נקראו מהקובץ. הדף של <span dir="ltr">.bss</span> לא נקרא משום מקום: ה-<span dir="ltr">kernel</span> נתן דף מאופס.</div>
+          <div class="reveal-step"><strong>התוצאה:</strong> 3 מסגרות, <span dir="ltr">12 KB</span> מתוך <span dir="ltr">20 KB</span>. הדף השני של <span dir="ltr">.text</span> והדף של <span dir="ltr">.data</span> ממופים, אבל עוד לא בזיכרון.</div>
+      </div>
+    </div>
+    <aside class="callout callout-note">
+      <p>ב<a href="05-partitions-and-memory.html">פרק על המחיצות והזיכרון</a> מופיע שם דומה, <span dir="ltr">Demand Paging &amp; Swapping</span>, ושם מדובר בפינוי של דפים מהזיכרון אל ה-<span dir="ltr">Swap</span>. כאן הכיוון הפוך: הבאה של דף בפעם הראשונה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">execve.pdf</span>, עמ׳ 13. הדוגמה והחישוב של האתר, לא מהשקף</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. המחסנית הראשונה: מה מחכה שם לפני שמישהו רץ</h2>
+    <p>המחסנית החדשה לא מתחילה ריקה. הפונקציה <span dir="ltr">create_elf_tables()</span> מניחה בה את כל מה שהתוכנית צריכה לדעת על הקריאה ל-<span dir="ltr">execve()</span>. כך היא מסודרת, מהכתובת הגבוהה לנמוכה:</p>
+    <table>
+      <thead><tr><th>מיקום</th><th>מה ה-<span dir="ltr">kernel</span> הניח</th><th>בשביל מה</th></tr></thead>
+      <tbody>
+        <tr><td>הכי גבוה, <span dir="ltr">0x7ffd123ff000</span></td><td>הבתים של המחרוזות עצמן, ועוד 16 בתים של <span dir="ltr">AT_RANDOM</span></td><td><span dir="ltr">"./sparse_copy"</span>, <span dir="ltr">"sparse_input_10mb.txt"</span>, <span dir="ltr">"HOME=/home/itzhak"</span> ועוד</td></tr>
+        <tr><td>מתחת למחרוזות</td><td><span class="term" data-term="auxv"><span dir="ltr">auxv[]</span></span>, נגמר ב-<span dir="ltr">AT_NULL</span></td><td>מידע לטוען הדינמי ול-<span dir="ltr">glibc</span>: <span dir="ltr">AT_PHDR</span>, <span dir="ltr">AT_ENTRY</span>, <span dir="ltr">AT_PAGESZ=4096</span>, <span dir="ltr">AT_RANDOM</span></td></tr>
+        <tr><td>מתחת ל-<span dir="ltr">auxv</span></td><td><span dir="ltr">envp[0..k-1]</span> ואחריהם <span dir="ltr">NULL</span></td><td>מצביעים למחרוזות הסביבה</td></tr>
+        <tr><td>מתחת ל-<span dir="ltr">envp</span></td><td><span dir="ltr">argv[0]</span>, <span dir="ltr">argv[1]</span>, <span dir="ltr">NULL</span></td><td>מצביעים לשתי מחרוזות הארגומנטים</td></tr>
+        <tr><td>הכי נמוך, לשם מצביע <span dir="ltr">RSP</span></td><td><span dir="ltr">argc = 2</span>, מספר של 64 ביט</td><td>המבנה שה-<span dir="ltr">ABI</span> של <span dir="ltr">x86-64</span> דורש בנקודת הכניסה</td></tr>
+      </tbody>
+    </table>
+    <p>יש כאן שתי קומות. למעלה נמצאות המחרוזות, ולמטה מערכים של מצביעים אליהן. מי שיודע רק את <span dir="ltr">RSP</span> יכול למצוא הכול: קוראים את <span dir="ltr">argc</span>, ומיד מעליו מתחיל <span dir="ltr">argv</span>. אחרי ה-<span dir="ltr">NULL</span> שלו מתחיל <span dir="ltr">envp</span>, ואחרי ה-<span dir="ltr">NULL</span> הבא מתחיל <span dir="ltr">auxv</span>.</p>
+    <table>
+      <thead><tr><th>מרחק מ-<span dir="ltr">RSP</span></th><th>מה נמצא שם</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">RSP + 0</span></td><td><span dir="ltr">argc = 2</span></td></tr>
+        <tr><td><span dir="ltr">RSP + 8</span></td><td><span dir="ltr">argv[0]</span></td></tr>
+        <tr><td><span dir="ltr">RSP + 16</span></td><td><span dir="ltr">argv[1]</span></td></tr>
+        <tr><td><span dir="ltr">RSP + 24</span></td><td><span dir="ltr">NULL</span> שסוגר את <span dir="ltr">argv</span></td></tr>
+        <tr><td><span dir="ltr">RSP + 32</span></td><td><span dir="ltr">envp[0]</span></td></tr>
+      </tbody>
+    </table>
+    <p>המרחקים הם חישוב של האתר, לא מהשקף: <span dir="ltr">argc</span> תופס 64 ביט, כלומר 8 בתים, וגם כל מצביע תופס 8 בתים.</p>
+    <aside class="think">
+      <p class="think-q">לפני <span dir="ltr">execve()</span> המצביע <span dir="ltr">argv[0]</span> של <span dir="ltr">bash_child</span> הכיל כתובת במחסנית או בנתונים של <span dir="ltr">bash</span>. האם ה-<span dir="ltr">kernel</span> יכול להעתיק את אותם מצביעים כמו שהם למחסנית החדשה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לא. הכתובות האלה היו נכונות רק במרחב הישן, שכבר נזרק. לכן ה-<span dir="ltr">kernel</span> העתיק לעצמו מראש את <strong>המחרוזות</strong>, הניח אותן בראש המחסנית החדשה, וכתב ב-<span dir="ltr">argv</span> מצביעים חדשים אל המקום החדש שלהן.</p>
+        </div>
+      </div>
+    </aside>
+    <aside class="callout callout-note">
+      <p><span dir="ltr">AT_RANDOM</span> הוא לפי השקף הזרע ל-<span dir="ltr">Stack Canary</span>. המצגת רק מזכירה את השם ולא מסבירה את המנגנון.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">execve.pdf</span>, עמ׳ 14</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. המסירה: מ-start_thread ועד main</h2>
+    <p>הכול מוכן, ועדיין לא רצה אף הוראה של <span dir="ltr">sparse_copy</span>. עכשיו ה-<span dir="ltr">kernel</span> משנה שני ערכים ב-<span dir="ltr">pt_regs</span>, האוגרים השמורים שאיתם התהליך יחזור ל-<span dir="ltr">Ring 3</span>. זה מה שעושה <span dir="ltr">start_thread()</span>.</p>
+    <figure class="flow-figure">
+      <ol class="flow">
+        <li class="flow-step"><strong><span dir="ltr">start_thread()</span>, ב-<span dir="ltr">Ring 0</span></strong><span><span dir="ltr">pt_regs-&gt;ip</span> מצביע לכניסה של <span dir="ltr">ld-linux</span>, ו-<span dir="ltr">pt_regs-&gt;sp</span> למקום שבו נמצא <span dir="ltr">argc</span>. אחר כך <span dir="ltr">sysret</span>.</span></li>
+        <li class="flow-step"><strong><span dir="ltr">ld-linux-x86-64.so.2</span>, ב-<span dir="ltr">Ring 3</span></strong><span>ממפה את <span dir="ltr">libc.so.6</span> אל <span dir="ltr">mm_mt</span>, פותר את הסמלים ב-<span dir="ltr">GOT/PLT</span>, וקופץ ל-<span dir="ltr">e_entry</span> של <span dir="ltr">sparse_copy</span>.</span></li>
+        <li class="flow-step"><strong><span dir="ltr">_start()</span>, מתוך <span dir="ltr">crt1.o</span></strong><span>קוראת את <span dir="ltr">argc</span>, <span dir="ltr">argv</span> ו-<span dir="ltr">envp</span> מהמחסנית, וקוראת ל-<span dir="ltr">__libc_start_main()</span>.</span></li>
+        <li class="flow-step"><strong><span dir="ltr">__libc_start_main()</span></strong><span>מאתחלת את <span dir="ltr">glibc</span> ואת ה-<span dir="ltr">canary</span>.</span></li>
+        <li class="flow-step"><strong><span dir="ltr">main(2, argv, envp)</span></strong><span>השורה הראשונה שכתב המתכנת.</span></li>
+      </ol>
+      <figcaption>חמש תחנות. רק הראשונה רצה ב-<span dir="ltr">kernel</span>.</figcaption>
+    </figure>
+    <p>שימו לב למי שרץ ראשון ב-<span dir="ltr">Ring 3</span>. זה לא <span dir="ltr">main()</span>, וגם לא <span dir="ltr">_start()</span>, אלא <span class="term" data-term="ld-linux">הטוען הדינמי</span>. הסיבה היא ש-<span dir="ltr">sparse_copy</span> משתמשת בפונקציות של <span dir="ltr">glibc</span>, ומישהו צריך להביא אותן ולחבר אליהן את הקריאות לפני שהקוד שלה מתחיל.</p>
+    <aside class="callout callout-note">
+      <p>יש כאן שתי נקודות כניסה, והשמות שלהן דומים. <span dir="ltr">elf_entry</span> של ה-<span dir="ltr">kernel</span> מצביע ל-<span dir="ltr">ld-linux</span> (בשקף: <span dir="ltr">_dl_start</span>). <span dir="ltr">e_entry</span> שבכותרת של <span dir="ltr">sparse_copy</span> מצביע ל-<span dir="ltr">_start</span>. הראשונה היא המקום שאליו ה-<span dir="ltr">kernel</span> קופץ, והשנייה היא המקום שאליו <span dir="ltr">ld-linux</span> קופץ בסוף.</p>
+    </aside>
+    <aside class="callout callout-warn">
+      <p>לפי עמ׳ 14, <span dir="ltr">_start()</span> שמה את <span dir="ltr">argc</span> ב-<span dir="ltr">RDI</span>, את <span dir="ltr">argv</span> ב-<span dir="ltr">RSI</span> ואת <span dir="ltr">envp</span> ב-<span dir="ltr">RDX</span>, ומעבירה אותם הלאה. זה הסדר הנכון בכניסה ל-<span dir="ltr">main()</span>. בבדיקה של האתר, עם <span dir="ltr">objdump</span> על תוכנית שקומפלה ב-<span dir="ltr">gcc</span> על <span dir="ltr">x86-64</span>, <span dir="ltr">_start</span> שמה ב-<span dir="ltr">RDI</span> דווקא את הכתובת של <span dir="ltr">main</span>, את <span dir="ltr">argc</span> ב-<span dir="ltr">RSI</span> ואת <span dir="ltr">argv</span> ב-<span dir="ltr">RDX</span>, כי כך <span dir="ltr">__libc_start_main()</span> מקבלת אותם. היא זו שמסדרת אותם אחר כך בשביל <span dir="ltr">main()</span>.</p>
+    </aside>
+    <aside class="callout callout-warn">
+      <p>בעמ׳ 7 כתוב שאם חסרה ספרייה משותפת, ה-<span dir="ltr">kernel</span> הורג את <span dir="ltr">PID 4121</span> ב-<span dir="ltr">SIGKILL</span> או ב-<span dir="ltr">SIGSEGV</span>. לפי עמ׳ 15 מי שמחפש את הספריות הוא <span dir="ltr">ld-linux</span>, שרץ כבר ב-<span dir="ltr">Ring 3</span>. בבדיקה של האתר, הרצה בלי ספרייה נדרשת הסתיימה בהודעה של הטוען ובקוד יציאה 127, בלי סיגנל. המסקנה של השקף לא משתנה: <span dir="ltr">execve()</span> כבר לא יכולה להחזיר <span dir="ltr">-1</span> ל-<span dir="ltr">bash</span>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">execve.pdf</span>, עמ׳ 7, 14–15</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. המצב כש-main מתחילה</h2>
+    <p>כך נראה הסיפור ברגע שהשורה הראשונה של <span dir="ltr">main()</span> עומדת לרוץ:</p>
+    <table>
+      <thead><tr><th>נושא</th><th>מה קבוע עכשיו</th><th>מה הצעד הבא</th></tr></thead>
+      <tbody>
+        <tr><td>זהות</td><td><span dir="ltr">comm = "sparse_copy"</span>, <span dir="ltr">pid = 4121</span>, <span dir="ltr">real_parent = 4120</span></td><td><span dir="ltr">bash</span>, האב, מחכה ב-<span dir="ltr">wait4()</span></td></tr>
+        <tr><td>זיכרון</td><td><span dir="ltr">mm_struct</span> חדש (<span dir="ltr">0xffff888104a25000</span>), <span dir="ltr">CR3 = 0x107a00000</span></td><td>ה-<span dir="ltr">mm_struct</span> הישן של הבן שוחרר</td></tr>
+        <tr><td>קבצים פתוחים</td><td><span dir="ltr">fd[0..2]</span> על <span dir="ltr">/dev/pts/3</span>. המתארים שסומנו <span dir="ltr">FD_CLOEXEC</span> נסגרו</td><td>ה-<span dir="ltr">openat()</span> הבא יקבל <span dir="ltr">fd = 3</span></td></tr>
+        <tr><td>שרשרת הכניסה</td><td><span dir="ltr">sysret</span>, <span dir="ltr">ld-linux</span>, <span dir="ltr">_start()</span>, <span dir="ltr">main(2, argv, envp)</span></td><td>פתיחת <span dir="ltr">sparse_input_10mb.txt</span></td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>מהמשתמש שלחץ <span dir="ltr">Enter</span> ועד <span dir="ltr">main()</span> עברו שתי קריאות מערכת עיקריות: <span dir="ltr">SYS_clone</span> (56) יצרה את התהליך, ו-<span dir="ltr">SYS_execve</span> (59) החליפה בו את התוכנית. מכאן <span dir="ltr">PID 4121</span> מריץ רק את <span dir="ltr">sparse_copy</span>.</p>
+    </aside>
+    <p>לפי השקף האחרון, בהמשך באות מצגת על כל משפחת <span dir="ltr">exec*</span> (<span dir="ltr">execl</span>, <span dir="ltr">execvp</span> ועוד), ומצגת שבה <span dir="ltr">sparse_copy</span> קוראת, כותבת ומסיימת, ו-<span dir="ltr">bash</span> מתעורר מ-<span dir="ltr">wait4()</span>. המצגת השנייה היא הבסיס ל<a href="24-sparse-copy-io.html">פרק על ה-<span dir="ltr">IO</span> של <span dir="ltr">sparse_copy</span></a> ול<a href="25-exit-zombie-wait4.html">פרק על <span dir="ltr">exit</span> ו-<span dir="ltr">wait4</span></a>. המצגת על משפחת <span dir="ltr">exec*</span> עוד לא נמצאת באתר.</p>
+    <p class="source-tag">מקור: <span dir="ltr">execve.pdf</span>, עמ׳ 15–16</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. תרגול מודרך: לקרוא מחסנית התחלתית</h2>
+    <div class="hints">
+      <p class="hints-q">משתמש מריץ <span dir="ltr">./wc_tool -l a.txt b.txt</span>, ולתהליך יש בדיוק 3 משתני סביבה. ברגע הכניסה ל-<span dir="ltr">Ring 3</span>, <span dir="ltr">RSP = 0x7ffd123fe000</span> (מספר שהומצא לתרגיל). (א) מה הערך שנמצא בכתובת <span dir="ltr">RSP</span>? (ב) באיזה מרחק מ-<span dir="ltr">RSP</span> נמצא ה-<span dir="ltr">NULL</span> של <span dir="ltr">argv</span>? (ג) באיזו כתובת מתחיל <span dir="ltr">envp</span>? (ד) באיזו כתובת מתחיל <span dir="ltr">auxv</span>? (ה) איך <span dir="ltr">_start()</span> יכולה לדעת איפה מתחיל <span dir="ltr">envp</span>, אם אף אחד לא מסר לה את הכתובת?</p>
+      <div class="hint">ב-(א): ספרו את הטוקנים בשורה, כולל שם התוכנית ובלי <span dir="ltr">NULL</span>.</div>
+      <div class="hint">ב-(ב): <span dir="ltr">argc</span> תופס 8 בתים, וכל תא ב-<span dir="ltr">argv</span> תופס 8 בתים. כמה תאים יש לפני ה-<span dir="ltr">NULL</span>?</div>
+      <div class="hint">ב-(ג): <span dir="ltr">envp</span> מתחיל מיד אחרי תא ה-<span dir="ltr">NULL</span> של <span dir="ltr">argv</span>. המרחקים בבסיס 10, והכתובת בבסיס 16.</div>
+      <div class="hint">ב-(ד): גם <span dir="ltr">envp</span> נגמר ב-<span dir="ltr">NULL</span>, ולכן יש בו תא אחד יותר ממספר המשתנים.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> 4. הטוקנים הם <span dir="ltr">./wc_tool</span>, <span dir="ltr">-l</span>, <span dir="ltr">a.txt</span> ו-<span dir="ltr">b.txt</span>.</div>
+          <div class="reveal-step"><strong>(ב)</strong> 40 בתים: 8 של <span dir="ltr">argc</span> ועוד <span dir="ltr">4 × 8 = 32</span> של ארבעת המצביעים.</div>
+          <div class="reveal-step"><strong>(ג)</strong> מרחק 48, שהוא <span dir="ltr">0x30</span>, ולכן <span dir="ltr">0x7ffd123fe030</span>.</div>
+          <div class="reveal-step"><strong>(ד)</strong> שלושה מצביעים ו-<span dir="ltr">NULL</span> הם 32 בתים. <span dir="ltr">48 + 32 = 80</span>, שהוא <span dir="ltr">0x50</span>, ולכן <span dir="ltr">0x7ffd123fe050</span>.</div>
+          <div class="reveal-step"><strong>(ה)</strong> היא מחשבת: <span dir="ltr">RSP + 8 + 8 × (argc + 1)</span>. מספיק לדעת את <span dir="ltr">RSP</span>, ואת <span dir="ltr">argc</span> קוראים משם.</div>
+          <div class="reveal-step"><strong>מה לקחת מכאן:</strong> המבנה קבוע ורק האורכים משתנים. לכן <span dir="ltr">argc</span> נמצא ראשון, וכל מערך נגמר ב-<span dir="ltr">NULL</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">execve.pdf</span>, עמ׳ 14. התרגיל והחישוב של האתר, לא מהשקף; המרחקים נבדקו בהרצה על <span dir="ltr">x86-64</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מאיפה בא התוכן של <span dir="ltr">.text</span> ומאיפה של <span dir="ltr">.bss</span></td><td class="hide"><span dir="ltr">.text</span> מהקובץ; <span dir="ltr">.bss</span> אנונימי, דפים מאופסים</td></tr>
+        <tr><td>גודל הערימה כשהתוכנית מתחילה</td><td class="hide">0, כי <span dir="ltr">start_brk == brk</span></td></tr>
+        <tr><td>מי ממפה את <span dir="ltr">ld-linux</span>, ומי את <span dir="ltr">libc.so.6</span></td><td class="hide">ה-<span dir="ltr">kernel</span> את <span dir="ltr">ld-linux</span>; <span dir="ltr">ld-linux</span> את <span dir="ltr">libc.so.6</span></td></tr>
+        <tr><td>מתי דף של הקובץ נכנס לזיכרון</td><td class="hide">בנגיעה הראשונה בו, אחרי שגיאת דף</td></tr>
+        <tr><td>למה מצביע <span dir="ltr">RSP</span> בכניסה</td><td class="hide">ל-<span dir="ltr">argc</span></td></tr>
+        <tr><td>הסדר מעל <span dir="ltr">RSP</span></td><td class="hide"><span dir="ltr">argc</span>, <span dir="ltr">argv</span> ו-<span dir="ltr">NULL</span>, <span dir="ltr">envp</span> ו-<span dir="ltr">NULL</span>, <span dir="ltr">auxv</span> עד <span dir="ltr">AT_NULL</span>, ואז המחרוזות</td></tr>
+        <tr><td>מה <span dir="ltr">start_thread()</span> קובעת</td><td class="hide"><span dir="ltr">pt_regs-&gt;ip</span> ו-<span dir="ltr">pt_regs-&gt;sp</span></td></tr>
+        <tr><td>מי רץ ראשון ב-<span dir="ltr">Ring 3</span></td><td class="hide"><span dir="ltr">ld-linux-x86-64.so.2</span></td></tr>
+        <tr><td>מי קורא ל-<span dir="ltr">main()</span></td><td class="hide"><span dir="ltr">__libc_start_main()</span>, שנקראת מתוך <span dir="ltr">_start()</span></td></tr>
+        <tr><td>איזה <span dir="ltr">fd</span> יקבל הקובץ הראשון ש-<span dir="ltr">main()</span> פותחת</td><td class="hide">3</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">execve.pdf</span>, עמ׳ 13–16</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
+    <div class="quiz">
+      <p class="quiz-q">מתכנתת מוסיפה ל-<span dir="ltr">sparse_copy</span> מערך גלובלי של 1 MB, בלי ערך התחלתי, ומשתמשת בו רק כשהקלט גדול במיוחד. מה ההשפעה על הקובץ בדיסק ועל הזיכרון הפיזי בריצה רגילה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="מערך בלי ערך התחלתי שייך ל-.bss, ול-.bss אין בתים בדיסק (‎SHT_NOBITS‎).">הקובץ גדל ב-1 MB, והזיכרון לא משתנה</button></li>
+        <li><button data-feedback="ב-‎execve()‎ נרשם רק טווח כתובות. מסגרות מוקצות דף אחרי דף, בנגיעה ראשונה.">הקובץ לא משתנה, והזיכרון גדל מיד ב-1 MB</button></li>
+        <li><button data-correct="true" data-feedback="נכון. אין בתים בדיסק, ובלי נגיעה במערך אין שגיאות דף ואין מסגרות.">שניהם כמעט לא משתנים, ורק טווח ה-<span dir="ltr">.bss</span> במפה גדל</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">לפי טבלת האזורים של <span dir="ltr">sparse_copy</span>, לאיזו מהכתובות האלה מותר לתוכנית לכתוב ברגע ש-<span dir="ltr">main()</span> מתחילה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הכתובת נמצאת ב-.text, שההרשאות שלו הן r-xp: קריאה והרצה, בלי כתיבה."><span dir="ltr">0x55d8e0000100</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. היא בין 0x55d8e0003000 ל-0x55d8e0004000, כלומר ב-.data, עם הרשאות rw-p."><span dir="ltr">0x55d8e0003100</span></button></li>
+        <li><button data-feedback="הכתובת נמצאת ב-.rodata, שההרשאות שלו הן r--p: קריאה בלבד."><span dir="ltr">0x55d8e0002800</span></button></li>
+        <li><button data-feedback="זו כתובת של הערימה, אבל הערימה עוד ריקה: ההתחלה והסוף שלה שווים, ולכן הכתובת לא שייכת לאף טווח."><span dir="ltr">0x55d8e0200010</span></button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">מריצים את <span dir="ltr">./prog a</span> בסביבה שיש בה 5 משתנים. באיזה מרחק מ-<span dir="ltr">RSP</span>, בבתים, מתחיל <span dir="ltr">auxv</span> ברגע הכניסה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. argc תופס 8, argv תופס 3 תאים (24), ו-envp תופס 6 תאים (48): 8 + 24 + 48 = 80."><span dir="ltr">80</span></button></li>
+        <li><button data-feedback="זה מה שמתקבל כששוכחים את שני תאי ה-NULL. כל אחד מהם תופס 8 בתים."><span dir="ltr">64</span></button></li>
+        <li><button data-feedback="במרחק 32 מתחיל envp. auxv נמצא אחריו, מעבר לחמשת המצביעים ול-NULL."><span dir="ltr">32</span></button></li>
+        <li><button data-feedback="במרחק 72 נמצא ה-NULL שסוגר את envp. auxv מתחיל בתא הבא."><span dir="ltr">72</span></button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">לו ה-<span dir="ltr">kernel</span> היה מדלג על <span dir="ltr">ld-linux</span> ושם ב-<span dir="ltr">pt_regs-&gt;ip</span> ישר את <span dir="ltr">e_entry</span> של <span dir="ltr">sparse_copy</span>. מה היה משתבש?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ה-kernel מיפה את התוכנית ואת הטוען. libc.so.6 לא נמצאת בטבלת האזורים שלו.">כלום, כי ה-<span dir="ltr">kernel</span> כבר מיפה את כל מה שהתוכנית צריכה</button></li>
+        <li><button data-feedback="המחסנית נבנית ב-‎create_elf_tables()‎, לפני המסירה, והיא לא תלויה בטוען."><span dir="ltr">main()</span> הייתה מקבלת <span dir="ltr">argc</span> שגוי</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הטוען הוא שממפה את libc ופותר את הסמלים ב-GOT/PLT. בלעדיו אין כתובת אמיתית ל-‎__libc_start_main()‎."><span dir="ltr">_start()</span> הייתה קוראת לפונקציה ב-<span dir="ltr">libc.so.6</span>, שעוד לא ממופה</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">מישהו מחק בטעות ספרייה משותפת ש-<span dir="ltr">sparse_copy</span> צריכה. הקובץ <span dir="ltr">sparse_copy</span> עצמו תקין. למה <span dir="ltr">bash_child</span> לא יכול להדפיס "הפקודה נכשלה" בעזרת <span dir="ltr">errno</span> של <span dir="ltr">execve()</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="‎execve()‎ לא מחזירה ערך אחרי שעברה את נקודת האל-חזור.">כי <span dir="ltr">execve()</span> מחזירה <span dir="ltr">0</span> גם במקרה הזה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. מי שמחפש את הספרייה הוא הטוען, והוא רץ אחרי ‎begin_new_exec()‎. אין יותר קוד ישן שיבדוק errno.">כי כשמגלים את החוסר, הקוד של <span dir="ltr">bash</span> כבר לא בזיכרון של 4121</button></li>
+        <li><button data-feedback="fd 2 לא מסומן ‎FD_CLOEXEC‎, ולכן הוא נשאר פתוח. הבעיה היא שאין מי שידפיס.">כי <span dir="ltr">fd 2</span> נסגר ב-<span dir="ltr">do_close_on_exec()</span></button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">לפני <span dir="ltr">execve()</span> הבן מוסיף למערך הסביבה שלו את המחרוזת <span dir="ltr">"MODE=test"</span>, ומעביר את המערך כארגומנט השלישי. איך התוכנית החדשה יכולה לראות אותה, אם כל הזיכרון של הבן נזרק?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="‎fork()‎ מעתיק את כל הזיכרון, אבל ‎execve()‎ מקבלת את envp במפורש ומעבירה אותו הלאה.">היא לא יכולה, כי משתני סביבה עוברים רק ב-<span dir="ltr">fork()</span></button></li>
+        <li><button data-feedback="ה-PID נשמר, אבל ה-mm_struct וטבלאות הדפים הוחלפו. כתובת מהמרחב הישן כבר לא מצביעה לאותו תוכן.">המצביע הישן נשאר נכון, כי ה-<span dir="ltr">PID</span> לא השתנה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ההעתקה נעשית כבר בתחילת ‎execve()‎, לפני הזריקה, ו-envp החדש מצביע לעותק שבראש המחסנית.">ה-<span dir="ltr">kernel</span> שמר עותק של המחרוזת, והניח אותו במחסנית החדשה</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">ברגע ש-<span dir="ltr">ld-linux</span> עסוק במיפוי <span dir="ltr">libc.so.6</span>, מישהו מריץ <span dir="ltr">ps</span> בחלון אחר. מה הוא יראה לגבי התהליך?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="השם לא מחכה ל-‎main()‎. ‎set_task_comm()‎ רצה בתוך ‎begin_new_exec()‎, הרבה לפני כן."><span dir="ltr">PID 4121</span> בשם <span dir="ltr">"bash"</span>, כי <span dir="ltr">main()</span> עוד לא התחילה</button></li>
+        <li><button data-feedback="הטוען רץ בתוך אותו תהליך, אבל comm נקבע לפי התוכנית שהועברה ל-‎execve()‎."><span dir="ltr">PID 4121</span> בשם <span dir="ltr">"ld-linux"</span>, כי זה הקוד שרץ</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ה-PID נשמר, ו-comm הוחלף כבר בנקודת האל-חזור, לפני שהתהליך חזר ל-Ring 3."><span dir="ltr">PID 4121</span> בשם <span dir="ltr">"sparse_copy"</span></button></li>
+        <li><button data-feedback="התהליך קיים מאז ה-‎fork()‎. ‎execve()‎ רק מחליפה את מה שבתוכו.">שום תהליך, עד ש-<span dir="ltr">main()</span> תתחיל</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

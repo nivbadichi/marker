@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מודל ARIMA: נוסחה, פרמטרים וחישוב ביד</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="44-arima">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. חנות אחת, שלוש שאלות</h2>
+    <p>בעל חנות רוצה לנחש כמה יימכר היום. יש לו רק רשימה של המכירות בימים הקודמים. השקפים מציעים לו שלוש שאלות, וכל שאלה היא חלק אחד של <span class="term" data-term="arima">ARIMA</span>:</p>
+    <table>
+      <thead><tr><th>החלק</th><th>השאלה</th><th>הדוגמה בשקף</th></tr></thead>
+      <tbody>
+        <tr><td><span class="term" data-term="autoregressive">AR</span> (<span dir="ltr">AutoRegressive</span>)</td><td>כמה נמכר קודם?</td><td>״אם אתמול נמכרו <span dir="ltr">100</span> פריטים, כנראה שגם היום יימכרו בערך <span dir="ltr">100</span>״</td></tr>
+        <tr><td><span class="term" data-term="differencing">I</span> (<span dir="ltr">Integrated</span>)</td><td>האם יש עלייה קבועה שצריך להוריד?</td><td>המכירות גדלות כל שבוע כי יש יותר לקוחות. מורידים את הגידול הקבוע ומסתכלים על השינויים</td></tr>
+        <tr><td><span class="term" data-term="moving-average">MA</span> (<span dir="ltr">Moving Average</span>)</td><td>איפה טעתה התחזית לאחרונה?</td><td>״אתמול נמכר פחות כי המלאי נגמר. אם המלאי חזר, מעלים את התחזית להיום״</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>המודל <span dir="ltr">ARIMA</span> מחבר דפוסים מהעבר (<span dir="ltr">AR</span>), טיפול במגמה (<span dir="ltr">I</span>) ותיקון של הפתעות (<span dir="ltr">MA</span>), ומהם הוא בונה תחזית.</p>
+    </aside>
+    <p>לפי השקפים המודל מאפשר חיזוי של נתונים שתלויים בזמן, כמו מכירות, טמפרטורות ושוק ההון, וגם טיפול בסדרות שאינן סטציונריות. הרקע על סדרות ועל המרכיבים שלהן נמצא ב<a href="43-time-series.html">פרק הקודם</a>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 31–33, 39, 41</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. הנוסחה, חלק אחר חלק</h2>
+    <p>השקפים כותבים את שלושת החלקים בשורה אחת:</p>
+<pre><code>X_t =
+  AR:   φ1·X_(t-1) + ... + φp·X_(t-p)
+  I:  + Δ^d X_t
+  MA: + θ1·ε_(t-1) + ... + θq·ε_(t-q)</code></pre>
+    <table>
+      <thead><tr><th>הסימן</th><th>המשמעות</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">X<sub>t</sub></span></td><td>הערך של הסדרה בזמן <span dir="ltr">t</span></td></tr>
+        <tr><td><span dir="ltr">φ<sub>i</sub></span></td><td>מקדם של <span dir="ltr">AR</span>: כמה כל ערך קודם משפיע על הנוכחי</td></tr>
+        <tr><td><span dir="ltr">Δ<sup>d</sup>X<sub>t</sub></span></td><td>ההפרשים של הסדרה, אחרי <span dir="ltr">d</span> פעולות הפרש</td></tr>
+        <tr><td><span dir="ltr">θ<sub>j</sub></span></td><td>מקדם של <span dir="ltr">MA</span>: כמה כל שגיאה קודמת משפיעה על התחזית</td></tr>
+        <tr><td><span dir="ltr">ε<sub>t−j</sub></span></td><td><span class="term" data-term="forecast-error">שגיאת חיזוי</span> קודמת. בשקף נקראת גם <span class="term" data-term="white-noise">רעש לבן</span> (<span dir="ltr">White noise</span>), שגיאה אקראית</td></tr>
+      </tbody>
+    </table>
+    <p>המודל נכתב <span dir="ltr">ARIMA(p, d, q)</span>, וכל מספר אומר כמה יש מכל חלק:</p>
+    <table>
+      <thead><tr><th>הפרמטר</th><th>ההגדרה</th><th>במילים פשוטות</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">p</span></td><td>מספר הערכים הקודמים במודל (<span dir="ltr">lag order</span>)</td><td>כמה עבר לקחת (החלק <span dir="ltr">AR</span>)</td></tr>
+        <tr><td><span dir="ltr">d</span></td><td>מספר הפעמים שלוקחים הפרשים כדי שהסדרה תהיה סטציונרית</td><td>כמה פעמים להוריד מגמה (החלק <span dir="ltr">I</span>)</td></tr>
+        <tr><td><span dir="ltr">q</span></td><td>מספר השגיאות הקודמות, גודל החלון של הממוצע הנע</td><td>כמה טעויות עבר לקחת (החלק <span dir="ltr">MA</span>)</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-warn">
+      <p>אם קוראים את הנוסחה של השקף כפשוטה, <span dir="ltr" style="white-space:nowrap">X<sub>t</sub></span> מופיע בשני הצדדים: גם משמאל וגם בתוך <span dir="ltr" style="white-space:nowrap">Δ<sup>d</sup>X<sub>t</sub></span>, ואי אפשר להציב בה ישר. הדוגמאות של השקפים מראות איך עובדים בפועל. כאשר <span dir="ltr" style="white-space:nowrap">d = 0</span> החלק הזה לא מופיע. כאשר <span dir="ltr" style="white-space:nowrap">d = 1</span> מחשבים על ההפרשים במקום על הערכים, ובסוף חוזרים לערך.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 31, 34–37, 40, 42</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. הפרשים: איך מורידים מגמה</h2>
+    <aside class="think">
+      <p class="think-q">הסדרה <span dir="ltr" style="white-space:nowrap">5, 8, 11, 14</span> עולה כל הזמן. איזו סדרה חדשה אפשר לבנות ממנה, שכבר לא עולה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>סדרת השינויים: <span dir="ltr" style="white-space:nowrap">8 − 5 = 3</span>, <span dir="ltr" style="white-space:nowrap">11 − 8 = 3</span>, <span dir="ltr" style="white-space:nowrap">14 − 11 = 3</span>. הערכים עולים, אבל השינוי קבוע. זה בדיוק מה שעושה צעד ההפרש.</p>
+        </div>
+      </div>
+    </aside>
+    <p>סדרה <span class="term" data-term="stationary">סטציונרית</span> (<span dir="ltr">stationary</span>) היא סדרה שהתכונות הסטטיסטיות שלה, כמו הממוצע והשונות, לא משתנות לאורך הזמן. סדרה עם מגמה אינה כזאת, כי הממוצע שלה זז. הפתרון הוא לעבור מהערכים אל השינויים ביניהם:</p>
+<pre><code>Y_t = X_t - X_(t-1)          d = 1
+Y_t = Δ^d X_t                d times</code></pre>
+    <p>כל פעולת הפרש מקצרת את הסדרה בערך אחד. לפעמים פעולה אחת לא מספיקה, ולוקחים הפרשים של ההפרשים:</p>
+    <table dir="ltr">
+      <thead><tr><th></th><th>values</th></tr></thead>
+      <tbody>
+        <tr><td><strong>X</strong></td><td>3, 4, 7, 12, 19</td></tr>
+        <tr><td><strong>d = 1</strong></td><td>1, 3, 5, 7</td></tr>
+        <tr><td><strong>d = 2</strong></td><td>2, 2, 2</td></tr>
+      </tbody>
+    </table>
+    <p>אחרי הפרש אחד הסדרה עוד עולה. אחרי שני הפרשים היא קבועה, ולכן כאן <span dir="ltr" style="white-space:nowrap">d = 2</span>. המספרים בטבלה הם חישוב של האתר, לא מהשקף.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 31, 35, 37</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. דוגמה ראשונה: ARIMA(1, 0, 1)</h2>
+    <p>המודל של השקף: <span dir="ltr" style="white-space:nowrap">p = 1</span>, כלומר תלות בערך הקודם. <span dir="ltr" style="white-space:nowrap">d = 0</span>, כלומר בלי הפרשים. <span dir="ltr" style="white-space:nowrap">q = 1</span>, כלומר תלות בשגיאה הקודמת. הנוסחה מתקצרת:</p>
+<pre><code>X_t = φ1·X_(t-1) + θ1·ε_(t-1)
+φ1 = 0.6,  θ1 = 0.5</code></pre>
+    <p>הנתונים: <span dir="ltr" style="white-space:nowrap">X<sub>1</sub> = 10</span>, <span dir="ltr" style="white-space:nowrap">X<sub>2</sub> = 12</span>, <span dir="ltr" style="white-space:nowrap">X<sub>3</sub> = 13</span>, והשגיאות <span dir="ltr" style="white-space:nowrap">ε<sub>1</sub> = 1</span>, <span dir="ltr" style="white-space:nowrap">ε<sub>2</sub> = −0.5</span>. השקף מציין שהשגיאות כאן הומצאו לצורך הדוגמה. במציאות הן מחושבות בתהליך האמידה.</p>
+    <p><strong>צעד 1, תחזית לזמן 3:</strong></p>
+<pre><code>X̂_3 = 0.6·12 + 0.5·(-0.5)
+    = 7.2 - 0.25 = 6.95</code></pre>
+    <p><strong>צעד 2, כמה טעתה התחזית.</strong> השגיאה היא הערך האמיתי פחות התחזית:</p>
+<pre><code>ε_3 = X_3 - X̂_3 = 13 - 6.95 = 6.05</code></pre>
+    <p><strong>צעד 3, תחזית לזמן 4.</strong> השגיאה החדשה נכנסת לחישוב:</p>
+<pre><code>X̂_4 = 0.6·13 + 0.5·6.05
+    = 7.8 + 3.025 = 10.825 ≈ 10.83</code></pre>
+    <aside class="callout callout-note">
+      <p>בשקף גם התחזית וגם הערך האמיתי נכתבים לפעמים <span dir="ltr" style="white-space:nowrap">X<sub>3</sub></span>. התחזית היא <span dir="ltr">6.95</span> והערך האמיתי הוא <span dir="ltr">13</span>. הכובע ב-<span dir="ltr" style="white-space:nowrap">X̂<sub>3</sub></span> מסמן תחזית.</p>
+    </aside>
+    <p>התחזית הראשונה הייתה נמוכה מדי, ולכן השגיאה חיובית, והחלק <span dir="ltr">MA</span> מושך את התחזית הבאה למעלה. בלי החלק הזה התחזית הייתה רק <span dir="ltr">7.8</span>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 44–48</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. דוגמה שנייה: סיפור המעלית, ARIMA(1, 1, 0)</h2>
+    <p>עובד בבניין גבוה עולה בכל בוקר במעלית לקומה אחרת, ומנסה לחזות לאן יגיע מחר. שלושת הימים הראשונים: קומה <span dir="ltr">10</span>, קומה <span dir="ltr">13</span>, קומה <span dir="ltr">18</span>. הוא לא קופץ בכל יום אותו מספר קומות, אבל השינוי מעניין: עלייה של <span dir="ltr">3</span> ואחריה עלייה של <span dir="ltr">5</span>.</p>
+    <p>במקום לשאול ״באיזו קומה?״ שואלים ״כמה עלה?״. זה מה שעושה <span dir="ltr" style="white-space:nowrap">d = 1</span>: המודל חוזה את <strong>השינוי</strong>, לא את הערך. ו-<span dir="ltr" style="white-space:nowrap">p = 1</span> אומר שהשינוי של מחר תלוי בשינוי האחרון, כאן בערך <span dir="ltr">70%</span> ממנו.</p>
+    <figure class="flow-figure">
+      <ol class="flow">
+        <li class="flow-step"><strong>מחשבים הפרשים</strong><span><span dir="ltr" style="white-space:nowrap">13 − 10 = 3</span>, <span dir="ltr" style="white-space:nowrap">18 − 13 = 5</span></span></li>
+        <li class="flow-step"><strong>חוזים את השינוי הבא</strong><span><span dir="ltr" style="white-space:nowrap">ΔX<sub>4</sub> = 0.7 · 5 = 3.5</span></span></li>
+        <li class="flow-step"><strong>מוסיפים לערך האחרון</strong><span><span dir="ltr" style="white-space:nowrap">X<sub>4</sub> = 18 + 3.5 = 21.5</span></span></li>
+      </ol>
+      <figcaption>שלושת הצעדים של <span dir="ltr" style="white-space:nowrap">ARIMA(1, 1, 0)</span></figcaption>
+    </figure>
+    <figure class="flow-figure">
+      <svg viewBox="0 0 350 214" role="img" aria-label="גרף של הקומה בכל יום: 10, 13, 18, ותחזית של 21.5 בנקודה ריקה. השינויים הם 3, 5 ו-3.5." direction="ltr" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto;font-family:var(--font-ui);direction:ltr">
+        <defs><marker id="a44" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+        <path d="M36 168L336 168" style="fill:none;stroke:var(--line);stroke-width:1"/>
+        <text x="26" y="172" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--ink-soft)">10</text>
+        <path d="M36 113L336 113" style="fill:none;stroke:var(--line);stroke-width:1"/>
+        <text x="26" y="117" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--ink-soft)">15</text>
+        <path d="M36 58L336 58" style="fill:none;stroke:var(--line);stroke-width:1"/>
+        <text x="26" y="62" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--ink-soft)">20</text>
+        <path d="M60 168.0L140 135.0L220 80.0" style="fill:none;stroke:var(--accent);stroke-width:2.6"/>
+        <path d="M220 80.0L300 41.5" style="fill:none;stroke:var(--accent);stroke-width:2.2;stroke-dasharray:5 4"/>
+        <circle cx="60" cy="168" r="6" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.5"/>
+        <text x="60" y="155" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--ink)">10</text>
+        <text x="60" y="206" text-anchor="middle" font-size="11.5" font-weight="600" style="fill:var(--ink-soft)">day 1</text>
+        <circle cx="140" cy="135" r="6" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.5"/>
+        <text x="140" y="122" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--ink)">13</text>
+        <text x="140" y="206" text-anchor="middle" font-size="11.5" font-weight="600" style="fill:var(--ink-soft)">day 2</text>
+        <circle cx="220" cy="80" r="6" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.5"/>
+        <text x="220" y="67" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--ink)">18</text>
+        <text x="220" y="206" text-anchor="middle" font-size="11.5" font-weight="600" style="fill:var(--ink-soft)">day 3</text>
+        <circle cx="300" cy="41.5" r="6" style="fill:var(--surface);stroke:var(--accent);stroke-width:1.5"/>
+        <text x="300" y="28.5" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--ink)">21.5</text>
+        <text x="300" y="206" text-anchor="middle" font-size="11.5" font-weight="600" style="fill:var(--ink-soft)">day 4</text>
+        <text x="110" y="171.5" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:var(--accent-ink)">+3</text>
+        <text x="190" y="127.5" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:var(--accent-ink)">+5</text>
+        <text x="270" y="80.8" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:var(--accent-ink)">+3.5</text>
+      </svg>
+      <figcaption>הקומות בשלושה ימים, והתחזית ליום הרביעי בקו מקווקו</figcaption>
+    </figure>
+    <p>התחזית היא <span dir="ltr">21.5</span>, כלומר קומה <span dir="ltr">21</span> או <span dir="ltr">22</span>.</p>
+    <aside class="callout callout-warn">
+      <p>הטעות הנפוצה היא לעצור אחרי <span dir="ltr">3.5</span>. זה השינוי, לא הקומה. אחרי שחוזים את השינוי צריך להחזיר אותו לערך המקורי.</p>
+    </aside>
+    <div class="reveal">
+      <p><strong>תרגיל על מספרים חדשים:</strong> הסדרה <span dir="ltr" style="white-space:nowrap">20, 24, 30</span>, המודל <span dir="ltr" style="white-space:nowrap">ARIMA(1, 1, 0)</span> עם <span dir="ltr" style="white-space:nowrap">φ<sub>1</sub> = 0.5</span>. מה התחזית לערך הרביעי, ומה התחזית לחמישי אם הרביעי יצא בדיוק כמו התחזית?</p>
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong> ההפרשים: <span dir="ltr" style="white-space:nowrap">4, 6</span>.</div>
+        <div class="reveal-step"><strong>הרביעי:</strong> <span dir="ltr" style="white-space:nowrap">ΔX<sub>4</sub> = 0.5 · 6 = 3</span>, ולכן <span dir="ltr" style="white-space:nowrap">X<sub>4</sub> = 30 + 3 = 33</span>.</div>
+        <div class="reveal-step"><strong>החמישי:</strong> <span dir="ltr" style="white-space:nowrap">ΔX<sub>5</sub> = 0.5 · 3 = 1.5</span>, ולכן <span dir="ltr" style="white-space:nowrap">X<sub>5</sub> = 33 + 1.5 = 34.5</span>. השינוי החזוי הולך וקטן, כי מכפילים בכל פעם ב-<span dir="ltr">0.5</span>.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 49–52</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. שלושת המוחות של המעלית</h2>
+    <p>השקפים מספרים את אותו סיפור שוב, והפעם גרים במעלית שלושה ״מוחות״. כל אחד מסתכל על דבר אחר:</p>
+    <table>
+      <thead><tr><th>המוח</th><th>על מה הוא מסתכל</th><th>הדוגמה בשקף</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">AR</span>, המומחה להרגלים</td><td>העבר עצמו, הקומה הקודמת</td><td>אתמול קומה <span dir="ltr">13</span>, אז הניחוש הוא בערך <span dir="ltr">60%</span> ממנה</td></tr>
+        <tr><td><span dir="ltr">MA</span>, המומחית לטעויות</td><td>הטעויות של העבר</td><td>אתמול הייתה טעות של <span dir="ltr">5</span> קומות, אז מוסיפים חצי ממנה</td></tr>
+        <tr><td>״דלתא״, המומחה לשינויים</td><td>השינוי בין הימים, ההפרש הראשון</td><td>אתמול עלייה של <span dir="ltr">5</span>, אולי גם היום בערך אותו דבר</td></tr>
+      </tbody>
+    </table>
+    <p>בסוף שלושתם עובדים יחד על <span dir="ltr" style="white-space:nowrap">10, 13, 18</span>: דלתא מחשב <span dir="ltr">3</span> ו-<span dir="ltr">5</span>, המוח <span dir="ltr">AR</span> לוקח <span dir="ltr">70%</span> מהעלייה האחרונה ומקבל <span dir="ltr">3.5</span>, והתחזית היא <span dir="ltr" style="white-space:nowrap">18 + 3.5 = 21.5</span>.</p>
+    <aside class="callout callout-note">
+      <p>בשלב המשותף המוח <span dir="ltr">AR</span> כבר לא עובד על הקומה אלא על העלייה, כי אחרי הפרש אחד הסדרה היא סדרת השינויים. המוח <span dir="ltr">MA</span> אומר ״אם טעינו אתמול, מתקנים״, אבל השקף לא נותן מספר לתיקון. לכן התוצאה זהה לזו של <span dir="ltr" style="white-space:nowrap">ARIMA(1, 1, 0)</span>.</p>
+    </aside>
+    <div class="reveal">
+      <p><strong>ואם גם <span dir="ltr">MA</span> תורם מספר?</strong> אותה סדרה <span dir="ltr" style="white-space:nowrap">10, 13, 18</span>, עם <span dir="ltr" style="white-space:nowrap">φ<sub>1</sub> = 0.7</span>, <span dir="ltr" style="white-space:nowrap">θ<sub>1</sub> = 0.5</span>, והשינוי האחרון היה גדול ב-<span dir="ltr">1</span> מהתחזית (<span dir="ltr" style="white-space:nowrap">ε<sub>3</sub> = 1</span>). מה התחזית?</p>
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong> זה <span dir="ltr" style="white-space:nowrap">ARIMA(1, 1, 1)</span>.</div>
+        <div class="reveal-step">השינוי: <span dir="ltr">0.7 · 5 + 0.5 · 1 = 3.5 + 0.5 = 4</span>.</div>
+        <div class="reveal-step">הקומה: <span dir="ltr" style="white-space:nowrap">18 + 4 = 22</span>.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 53–56</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. מתי משתמשים, ומתי צריך SARIMA</h2>
+    <p>לפי השקף משתמשים ב-<span dir="ltr">ARIMA</span> כשיש מגמה או עונתיות בסדרה, כשצריך תחזית מדויקת לטווח קצר, ובתחומים כמו כלכלה, שיווק, אקלים ובריאות.</p>
+    <p><span class="term" data-term="sarima">SARIMA</span> (<span dir="ltr">Seasonal ARIMA</span>) היא הרחבה של <span dir="ltr">ARIMA</span>, לסדרות שיש בהן <strong>גם מגמה וגם עונתיות</strong>. היא מוסיפה פרמטרים שתופסים השפעות עונתיות שחוזרות. השקף לא מפרט מהם הפרמטרים.</p>
+    <table>
+      <thead><tr><th>מה יש בסדרה</th><th>מה מתאים</th></tr></thead>
+      <tbody>
+        <tr><td>בלי מגמה ובלי עונתיות</td><td><span dir="ltr">ARIMA</span> עם <span dir="ltr">d = 0</span></td></tr>
+        <tr><td>מגמה</td><td><span dir="ltr">ARIMA</span> עם <span dir="ltr">d</span> גדול מ-<span dir="ltr">0</span></td></tr>
+        <tr><td>מגמה ועונתיות</td><td><span dir="ltr">SARIMA</span></td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-warn">
+      <p>שקף 43 אומר ש-<span dir="ltr">ARIMA</span> מתאימה גם כשיש עונתיות, ושקף 38 אומר ש-<span dir="ltr">ARIMA</span> מטפלת בדפוסים לא עונתיים ולכן יש <span dir="ltr">SARIMA</span>. לדפוס שחוזר בכל עונה הבחירה המדויקת היא <span dir="ltr">SARIMA</span>, כי בשביל זה היא נבנתה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 38, 43</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. תרגול מודרך: שני מודלים ביד</h2>
+    <div class="hints">
+      <p class="hints-q"><strong>א.</strong> מודל <span dir="ltr" style="white-space:nowrap">ARIMA(1, 0, 1)</span> עם <span dir="ltr" style="white-space:nowrap">φ<sub>1</sub> = 0.5</span> ו-<span dir="ltr" style="white-space:nowrap">θ<sub>1</sub> = 0.4</span>. ידוע <span dir="ltr" style="white-space:nowrap">X<sub>2</sub> = 20</span>, <span dir="ltr" style="white-space:nowrap">ε<sub>2</sub> = 2</span>, והערך שהתקבל אחר כך הוא <span dir="ltr" style="white-space:nowrap">X<sub>3</sub> = 16</span>. חשבו את <span dir="ltr" style="white-space:nowrap">X̂<sub>3</sub></span>, את <span dir="ltr" style="white-space:nowrap">ε<sub>3</sub></span> ואת <span dir="ltr" style="white-space:nowrap">X̂<sub>4</sub></span>.<br><strong>ב.</strong> מודל <span dir="ltr" style="white-space:nowrap">ARIMA(1, 1, 0)</span> עם <span dir="ltr" style="white-space:nowrap">φ<sub>1</sub> = 0.5</span> על הסדרה היורדת <span dir="ltr" style="white-space:nowrap">50, 46, 40</span>. מה התחזית לערך הרביעי?</p>
+      <div class="hint">בסעיף א כותבים <span dir="ltr" style="white-space:nowrap">X̂<sub>3</sub> = φ<sub>1</sub>X<sub>2</sub> + θ<sub>1</sub>ε<sub>2</sub></span> ומציבים.</div>
+      <div class="hint">השגיאה היא הערך האמיתי פחות התחזית. שימו לב מי נכנס לחישוב של <span dir="ltr" style="white-space:nowrap">X̂<sub>4</sub></span>: הערך האמיתי <span dir="ltr">16</span>, לא התחזית.</div>
+      <div class="hint">בסעיף ב ההפרשים שליליים. הסימן נשמר לאורך כל החישוב.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>סעיף א, תחזית:</strong> <span dir="ltr" style="white-space:nowrap">X̂<sub>3</sub> = 0.5 · 20 + 0.4 · 2 = 10.8</span>.</div>
+          <div class="reveal-step"><strong>שגיאה:</strong> <span dir="ltr" style="white-space:nowrap">ε<sub>3</sub> = 16 − 10.8 = 5.2</span>.</div>
+          <div class="reveal-step"><strong>התחזית הבאה:</strong> <span dir="ltr" style="white-space:nowrap">X̂<sub>4</sub> = 0.5 · 16 + 0.4 · 5.2</span>, כלומר <span dir="ltr" style="white-space:nowrap">8 + 2.08 = 10.08</span>.</div>
+          <div class="reveal-step"><strong>סעיף ב, הפרשים:</strong> <span dir="ltr" style="white-space:nowrap">46 − 50 = −4</span>, <span dir="ltr" style="white-space:nowrap">40 − 46 = −6</span>.</div>
+          <div class="reveal-step"><strong>השינוי:</strong> <span dir="ltr" style="white-space:nowrap">0.5 · (−6) = −3</span>, ולכן התחזית היא <span dir="ltr" style="white-space:nowrap">40 − 3 = 37</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 44–52. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מה אומר <span dir="ltr">p</span></td><td class="hide">כמה ערכים קודמים נכנסים למודל (<span dir="ltr">AR</span>)</td></tr>
+        <tr><td>מה אומר <span dir="ltr">d</span></td><td class="hide">כמה פעמים לוקחים הפרשים עד שהסדרה סטציונרית (<span dir="ltr">I</span>)</td></tr>
+        <tr><td>מה אומר <span dir="ltr">q</span></td><td class="hide">כמה שגיאות חיזוי קודמות נכנסות למודל (<span dir="ltr">MA</span>)</td></tr>
+        <tr><td>סדרה סטציונרית</td><td class="hide">הממוצע והשונות שלה לא משתנים לאורך הזמן</td></tr>
+        <tr><td>הפרש ראשון</td><td class="hide"><span dir="ltr" style="white-space:nowrap">Y<sub>t</sub> = X<sub>t</sub> − X<sub>t−1</sub></span></td></tr>
+        <tr><td>שגיאת חיזוי</td><td class="hide">הערך האמיתי פחות התחזית</td></tr>
+        <tr><td>מה חוזה מודל עם <span dir="ltr" style="white-space:nowrap">d = 1</span></td><td class="hide">את השינוי. אחר כך מוסיפים אותו לערך האחרון</td></tr>
+        <tr><td>הנוסחה של <span dir="ltr" style="white-space:nowrap">ARIMA(1, 0, 1)</span></td><td class="hide"><span dir="ltr" style="white-space:nowrap">X<sub>t</sub> = φ<sub>1</sub>X<sub>t−1</sub> + θ<sub>1</sub>ε<sub>t−1</sub></span></td></tr>
+        <tr><td>מה <span dir="ltr">SARIMA</span> מוסיפה</td><td class="hide">פרמטרים להשפעות עונתיות שחוזרות</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 31, 35–38, 44–52</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">בסדרה <span dir="ltr" style="white-space:nowrap">40, 46</span> משתמשים במודל <span dir="ltr" style="white-space:nowrap">ARIMA(1, 1, 0)</span> עם <span dir="ltr" style="white-space:nowrap">φ<sub>1</sub> = 0.5</span>. מה התחזית לערך הבא?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה השינוי החזוי, 0.5 כפול 6. צריך להוסיף אותו לערך האחרון.">התחזית היא <span dir="ltr">3</span></button></li>
+        <li><button data-feedback="זה 0.5 כפול 46, כלומר חישוב על הערך ולא על ההפרש. כאן d = 1.">התחזית היא <span dir="ltr">23</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. ההפרש הוא 6, השינוי החזוי 3, ו-46 ועוד 3 הם 49.">התחזית היא <span dir="ltr">49</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">במודל שבו <span dir="ltr" style="white-space:nowrap">θ<sub>1</sub> = 0.5</span>, התחזית לאתמול הייתה <span dir="ltr">30</span> ובפועל נמדד <span dir="ltr">34</span>. מה החלק <span dir="ltr">MA</span> מוסיף לתחזית של היום?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. השגיאה היא 34 פחות 30, כלומר 4, וחצי ממנה הוא 2.">מוסיף <span dir="ltr">2</span></button></li>
+        <li><button data-feedback="השגיאה היא הערך האמיתי פחות התחזית, ולכן היא חיובית. התחזית הייתה נמוכה מדי, והתיקון כלפי מעלה.">מוריד <span dir="ltr">2</span></button></li>
+        <li><button data-feedback="זה חצי מהערך שנמדד. MA עובד על השגיאה, לא על הערך.">מוסיף <span dir="ltr">17</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">סדרת המכירות היא <span dir="ltr" style="white-space:nowrap">2, 5, 10, 17, 26</span>. כמה פעמים צריך לקחת הפרשים כדי לקבל סדרה בלי מגמה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הערכים עולים כל הזמן, ולכן הממוצע משתנה והסדרה אינה סטציונרית.">אף פעם, כי הסדרה כבר מסודרת</button></li>
+        <li><button data-feedback="אחרי הפרש אחד מתקבל 3, 5, 7, 9, וזו עדיין סדרה עולה.">פעם אחת</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ההפרשים הם 3, 5, 7, 9, וההפרשים שלהם הם 2, 2, 2.">פעמיים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מה המשמעות של בחירה ב-<span dir="ltr" style="white-space:nowrap">ARIMA(2, 1, 0)</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="המספר האמצעי הוא d, מספר ההפרשים. השגיאות הן המספר השלישי, וכאן הוא 0.">שני ערכים קודמים ושגיאה קודמת אחת, בלי הפרשים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. p = 2 פועל על סדרת ההפרשים כי d = 1, ו-q = 0 אומר שאין חלק MA.">הפרש אחד, תלות בשני השינויים האחרונים, ובלי תיקון לפי שגיאות</button></li>
+        <li><button data-feedback="הסדר הוא p, d, q. כאן p = 2 ו-d = 1, לא להפך.">שני הפרשים ותלות בערך קודם אחד</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">במודל <span dir="ltr" style="white-space:nowrap">ARIMA(1, 0, 1)</span> התחזית ל-<span dir="ltr" style="white-space:nowrap">X<sub>3</sub></span> הייתה <span dir="ltr">8</span>, ובפועל התקבל <span dir="ltr">10</span>. מה מציבים בחלק <span dir="ltr">AR</span> כשחוזים את <span dir="ltr" style="white-space:nowrap">X<sub>4</sub></span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. AR נשען על ערכי הסדרה. הפער בין 10 ל-8 נכנס בנפרד, דרך MA.">את <span dir="ltr">10</span>, הערך שנמדד</button></li>
+        <li><button data-feedback="אחרי שהערך האמיתי ידוע, הוא זה שנכנס לסדרה. התחזית משמשת רק לחישוב השגיאה.">את <span dir="ltr">8</span>, כי זה מה שהמודל חישב</button></li>
+        <li><button data-feedback="2 הוא השגיאה, והיא שייכת לחלק MA.">את <span dir="ltr">2</span>, ההפרש ביניהם</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">חנות צעצועים צומחת משנה לשנה, ובכל דצמבר המכירות קופצות. אילו תחזיות סביר שיצאו גרועות עם <span dir="ltr">ARIMA</span> רגיל, ומה עושים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הורדת ההפרשים תחזיר את המגמה לסדרה ותחמיר את הבעיה.">כל התחזיות, ולכן עוברים ל-<span dir="ltr" style="white-space:nowrap">d = 0</span></button></li>
+        <li><button data-feedback="הפרש בין חודשים סמוכים מוריד את המגמה, אבל הקפיצה של דצמבר נשארת שינוי גדול וחריג.">אף אחת, כי ההפרשים מטפלים גם בעונתיות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. יש גם מגמה וגם עונתיות, וזה המקרה ש-SARIMA נבנתה בשבילו.">התחזיות סביב דצמבר, ולכן בוחרים <span dir="ltr">SARIMA</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מודל <span dir="ltr" style="white-space:nowrap">ARIMA(1, 1, 0)</span> עם <span dir="ltr" style="white-space:nowrap">φ<sub>1</sub> = 0.7</span> פועל על סדרה שעצרה: <span dir="ltr" style="white-space:nowrap">20, 25, 25</span>. מה התחזית?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה היה נכון אם השינוי האחרון היה 5. השינוי האחרון הוא 25 פחות 25, כלומר 0.">התחזית היא <span dir="ltr">28.5</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. השינוי האחרון הוא 0, ולכן גם השינוי החזוי 0, והתחזית נשארת 25.">התחזית היא <span dir="ltr">25</span></button></li>
+        <li><button data-feedback="זה 0.7 כפול 25. כאשר d = 1 לא מכפילים את הערך אלא את ההפרש.">התחזית היא <span dir="ltr">17.5</span></button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

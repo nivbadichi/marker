@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>לתכנן ולבנות ארכיטקטורה בזמינות גבוהה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="30-ha-architecture">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. מעקרונות לשרטוט</h2>
+    <p>פרק <a href="25-high-availability.html">זמינות גבוהה</a> הסביר מה מחפשים: לחסל כל נקודה שכשל בה מפיל את השירות (<span class="term" data-term="spof"><span dir="ltr">SPoF</span></span>). פרק <a href="10-planning-a-vpc.html">תכנון VPC</a> הסביר איך מחלקים רשת לחלקים ציבוריים ופרטיים בשני אזורי זמינות. במפגש 9 שני הנושאים נפגשים: תכנון, תיעוד ובנייה של ארכיטקטורה שלמה.</p>
+    <p>כל רכיב בשרטוט עונה על אחת משלוש שאלות:</p>
+    <ul>
+      <li>איך בקשה של משתמש <strong>נכנסת</strong>, גם כשאחד השרתים נפל?</li>
+      <li>איך מנהל <strong>נכנס</strong> לשרת שאין לו דלת לאינטרנט?</li>
+      <li>איך השרת הזה <strong>יוצא</strong> להוריד עדכון, בלי שמישהו ייכנס באותה דרך?</li>
+    </ul>
+    <aside class="think">
+      <p class="think-q">שרתי ה-<span dir="ltr">Web</span> של חנות יושבים ברשת פרטית, בלי כתובת ציבורית. איך ייתכן שקונים מכל העולם בכל זאת רואים את האתר?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>הקונים לא פונים לשרתים עצמם. הם פונים לרכיב שכן פתוח לאינטרנט, ה-<span dir="ltr">Load Balancer</span>, והוא מעביר את הבקשה פנימה. מבחוץ רואים כתובת אחת, ומאחוריה יכולים לעמוד כמה שרתים.</p>
+        </div>
+      </div>
+    </aside>
+    <aside class="callout callout-key">
+      <p>שלוש הדרכים נפרדות זו מזו. לכן אפשר לפתוח כל אחת רק כמה שצריך, ולבדוק כל אחת בנפרד.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L9</span>, דפים 1–36 (לפי מספור הצופה של דרייב): סדר היום, הארכיטקטורה המלאה (דף 31) והרכיבים (דפים 32–34). החלוקה לשלוש שאלות היא סידור של האתר</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. השרטוט המלא</h2>
+    <p>ברשת <span class="term" data-term="vpc"><span dir="ltr">VPC</span></span> אחת יש ארבע רשתות משנה: ציבורית ופרטית בצד <span dir="ltr">1A</span>, וציבורית ופרטית בצד <span dir="ltr">1B</span>. בתרשים כאן הן עמודה מול עמודה.</p>
+    <figure class="flow-figure">
+      <svg viewBox="0 0 400 596" role="img" aria-label="רשת VPC עם שתי רשתות ציבוריות ושתי פרטיות. הבקשה יורדת מהמשתמשים דרך Internet Gateway, Load Balancer ו-Target Group לשני שרתי Web. Bastion ברשת הציבורית 1A מגיע לשני השרתים, ו-NAT בכל צד משרת את הרשת הפרטית של אותו צד. שני בסיסי הנתונים מחוברים בקו מקווקו." direction="ltr" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;font-family:var(--font-ui);direction:ltr">
+        <defs><marker id="a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker><marker id="b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--clay)"/></marker><marker id="c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--sage)"/></marker></defs>
+        <rect x="130" y="6" width="140" height="32" rx="7" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1.5"/><text x="200.0" y="26.4" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:var(--ink)">Users</text>
+        <rect x="300" y="6" width="94" height="32" rx="7" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1.5"/><text x="347.0" y="26.4" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:var(--ink)">Route 53</text>
+        <path d="M270 22H300" style="fill:none;stroke:var(--ink);stroke-width:1.3"/>
+        <rect x="5" y="88" width="390" height="502" rx="12" style="fill:var(--bg);stroke:var(--ink-soft);stroke-width:1.5"/>
+        <text x="18" y="108" text-anchor="start" font-size="13" font-weight="700" style="fill:var(--ink)">VPC</text>
+        <rect x="14" y="182" width="176" height="106" rx="9" style="fill:var(--tint);stroke:var(--line);stroke-width:1.5"/><text x="24" y="202" text-anchor="start" font-size="11.5" font-weight="600" style="fill:var(--ink-soft)">Public 1A</text><rect x="130" y="190" width="52" height="16" rx="8" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1"/><text x="156" y="202" text-anchor="middle" font-size="10" font-weight="400" style="fill:var(--ink-soft)">Routes</text>
+        <rect x="210" y="182" width="176" height="106" rx="9" style="fill:var(--tint);stroke:var(--line);stroke-width:1.5"/><text x="220" y="202" text-anchor="start" font-size="11.5" font-weight="600" style="fill:var(--ink-soft)">Public 1B</text><rect x="326" y="190" width="52" height="16" rx="8" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1"/><text x="352" y="202" text-anchor="middle" font-size="10" font-weight="400" style="fill:var(--ink-soft)">Routes</text>
+        <rect x="14" y="366" width="176" height="214" rx="9" style="fill:var(--surface-2);stroke:var(--line);stroke-width:1.5"/><text x="24" y="570" text-anchor="start" font-size="11.5" font-weight="600" style="fill:var(--ink-soft)">Private 1A</text><rect x="130" y="558" width="52" height="16" rx="8" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1"/><text x="156" y="570" text-anchor="middle" font-size="10" font-weight="400" style="fill:var(--ink-soft)">Routes</text>
+        <rect x="210" y="366" width="176" height="214" rx="9" style="fill:var(--surface-2);stroke:var(--line);stroke-width:1.5"/><text x="220" y="570" text-anchor="start" font-size="11.5" font-weight="600" style="fill:var(--ink-soft)">Private 1B</text><rect x="326" y="558" width="52" height="16" rx="8" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1"/><text x="352" y="570" text-anchor="middle" font-size="10" font-weight="400" style="fill:var(--ink-soft)">Routes</text>
+        <rect x="42" y="382" width="316" height="72" rx="9" style="fill:none;stroke:var(--plum);stroke-width:1.8;stroke-dasharray:7 4"/>
+        <path d="M200 38V74" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#a)"/>
+        <text x="208" y="60" text-anchor="start" font-size="11.5" font-weight="600" style="fill:var(--ink-soft)">SSL</text>
+        <path d="M200 104V124" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#a)"/>
+        <path d="M200 158V310" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#a)"/>
+        <path d="M102 344V394" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#a)"/>
+        <path d="M298 344V394" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#a)"/>
+        <path d="M140 262V298M140 298H72V394" style="fill:none;stroke:var(--clay);stroke-width:1.8;stroke-dasharray:6 4" marker-end="url(#b)"/>
+        <path d="M140 298H328V394" style="fill:none;stroke:var(--clay);stroke-width:1.8;stroke-dasharray:6 4" marker-end="url(#b)"/>
+        <path d="M28 366V266" style="fill:none;stroke:var(--sage);stroke-width:2.4;stroke-dasharray:2 4" marker-end="url(#c)"/>
+        <path d="M372 366V266" style="fill:none;stroke:var(--sage);stroke-width:2.4;stroke-dasharray:2 4" marker-end="url(#c)"/>
+        <rect x="125" y="74" width="150" height="30" rx="7" style="fill:var(--tint-2);stroke:var(--accent);stroke-width:1.5"/><text x="200.0" y="93.4" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:var(--ink)">Internet Gateway</text>
+        <rect x="90" y="126" width="220" height="32" rx="7" style="fill:var(--tint-2);stroke:var(--accent);stroke-width:1.5"/><text x="200.0" y="146.4" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:var(--ink)">Application Load Balancer</text>
+        <rect x="20" y="226" width="64" height="36" rx="7" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1.5"/><text x="52.0" y="248.4" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:var(--ink)">NAT</text>
+        <rect x="92" y="226" width="90" height="36" rx="7" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1.5"/><text x="137.0" y="248.4" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:var(--ink)">Bastion</text>
+        <rect x="316" y="226" width="64" height="36" rx="7" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1.5"/><text x="348.0" y="248.4" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:var(--ink)">NAT</text>
+        <rect x="84" y="312" width="232" height="32" rx="7" style="fill:var(--tint-2);stroke:var(--accent);stroke-width:1.5"/><text x="200.0" y="332.4" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:var(--ink)">Target Group</text>
+        <rect x="54" y="396" width="108" height="34" rx="7" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1.5"/><text x="108.0" y="417.4" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:var(--ink)">Web</text>
+        <rect x="238" y="396" width="108" height="34" rx="7" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1.5"/><text x="292.0" y="417.4" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:var(--ink)">Web</text>
+        <rect x="128" y="444" width="144" height="20" rx="6" style="fill:var(--surface);stroke:var(--plum);stroke-width:1.2"/>
+        <text x="200" y="458" text-anchor="middle" font-size="11.5" font-weight="600" style="fill:var(--ink)">Auto Scaling Group</text>
+        <path d="M164 509H236" style="fill:none;stroke:var(--ink);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#a)" marker-start="url(#a)"/>
+        <rect x="54" y="490" width="108" height="38" rx="7" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1.5"/><text x="108.0" y="513.4" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:var(--ink)">DB (M)</text>
+        <rect x="238" y="490" width="108" height="38" rx="7" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1.5"/><text x="292.0" y="513.4" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:var(--ink)">DB (S)</text>
+      </svg>
+      <div style="display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;justify-content:center;margin-top:.9rem;font-size:.92rem"><span style="display:inline-flex;align-items:center;gap:.45rem"><svg width="34" height="8" aria-hidden="true" style="flex:none"><path d="M0 4H34" style="stroke:var(--ink);stroke-width:2.4"/></svg>בקשה של משתמש</span><span style="display:inline-flex;align-items:center;gap:.45rem"><svg width="34" height="8" aria-hidden="true" style="flex:none"><path d="M0 4H34" style="stroke:var(--clay);stroke-width:2.4;stroke-dasharray:6 4"/></svg>גישה של מנהל</span><span style="display:inline-flex;align-items:center;gap:.45rem"><svg width="34" height="8" aria-hidden="true" style="flex:none"><path d="M0 4H34" style="stroke:var(--sage);stroke-width:2.4;stroke-dasharray:2 4"/></svg>יציאה לעדכונים</span></div>
+      <figcaption>הארכיטקטורה המלאה, בציור של האתר. <span dir="ltr">Routes</span> מסמן את ה-<span dir="ltr">Route Table</span> שליד כל רשת משנה.</figcaption>
+    </figure>
+    <table>
+      <thead><tr><th>הרכיב</th><th>איפה</th><th>מה תפקידו כאן</th></tr></thead>
+      <tbody>
+        <tr><td><span class="term" data-term="route53"><span dir="ltr">Route 53</span></span></td><td>ליד המשתמשים, מחוץ ל-<span dir="ltr">VPC</span></td><td>ה-<span dir="ltr">DNS</span>: השם של האתר הופך לכתובת (<a href="06-dns-and-serverless.html">הפרק על <span dir="ltr">DNS</span></a>)</td></tr>
+        <tr><td><span class="term" data-term="internet-gateway"><span dir="ltr">Internet Gateway</span></span></td><td>בגבול של ה-<span dir="ltr">VPC</span></td><td>החיבור של הרשת לאינטרנט</td></tr>
+        <tr><td><span class="term" data-term="alb"><span dir="ltr">Application Load Balancer</span></span></td><td>אחרי ה-<span dir="ltr">Internet Gateway</span></td><td>מקבל את כל הבקשות, ב-<span dir="ltr">SSL</span>, ומעביר אותן הלאה</td></tr>
+        <tr><td><span class="term" data-term="target-group"><span dir="ltr">Target Group</span></span></td><td>בין ה-<span dir="ltr">Load Balancer</span> לשרתים</td><td>קבוצת השרתים שאליה הבקשות עוברות</td></tr>
+        <tr><td><span class="term" data-term="auto-scaling-group"><span dir="ltr">Auto Scaling Group</span></span></td><td>סביב שרתי ה-<span dir="ltr">Web</span>, על פני שתי הרשתות הפרטיות</td><td>שני השרתים שייכים לקבוצה אחת שיכולה לגדול ולקטון</td></tr>
+        <tr><td><span class="term" data-term="bastion-host"><span dir="ltr">Bastion</span></span></td><td>רשת ציבורית <span dir="ltr">1A</span> בלבד</td><td>הכניסה של המנהל לשני שרתי ה-<span dir="ltr">Web</span></td></tr>
+        <tr><td><span class="term" data-term="nat-gateway"><span dir="ltr">NAT</span></span></td><td>אחד בכל רשת ציבורית</td><td>היציאה של הרשת הפרטית באותו צד</td></tr>
+        <tr><td>בסיסי הנתונים <span dir="ltr">M</span> ו-<span dir="ltr">S</span></td><td>אחד בכל רשת פרטית</td><td>זוג שמחובר בקו דו-כיווני</td></tr>
+        <tr><td><span class="term" data-term="route-table"><span dir="ltr">Route Table</span></span></td><td>ליד כל רשת משנה</td><td>לכל רשת טבלת ניתוב משלה</td></tr>
+      </tbody>
+    </table>
+    <h3>מה נוסף לעומת התרשים הבסיסי</h3>
+    <p><a href="25-high-availability.html">התרשים הבסיסי</a> הראה <span dir="ltr">ELB</span> אחד, שרת <span dir="ltr">EC2</span> ובסיס נתונים <span dir="ltr">RDS</span> בכל אזור זמינות. השלד נשאר אותו דבר. נוספו לו הרשתות שמפרידות בין ציבורי לפרטי, קבוצת השרתים שיכולה לגדול, הכניסה למנהל והיציאה לעדכונים.</p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L9</span>, דפים 23–31 (לפי מספור הצופה של דרייב). הציור של האתר, לפי הארכיטקטורה בדף 31; החלוקה של <span dir="ltr">VPC</span> לאזורי זמינות: <span dir="ltr">cloud-computing-2027-L1</span>, עמ׳ 58</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. דרך ראשונה: בקשה של משתמש נכנסת</h2>
+    <figure class="flow-figure">
+      <ol class="flow">
+        <li class="flow-step"><strong>המשתמש</strong><span>מקבל מה-<span dir="ltr">DNS</span> את הכתובת ופונה אליה ב-<span dir="ltr">SSL</span></span></li>
+        <li class="flow-step"><strong><span dir="ltr">Internet Gateway</span></strong><span>הכניסה ל-<span dir="ltr">VPC</span></span></li>
+        <li class="flow-step"><strong><span dir="ltr">Application Load Balancer</span></strong><span>בוחר לאן הבקשה ממשיכה</span></li>
+        <li class="flow-step"><strong><span dir="ltr">Target Group</span></strong><span>שני שרתי ה-<span dir="ltr">Web</span> רשומים בה, אחד בכל צד</span></li>
+        <li class="flow-step"><strong>שרת <span dir="ltr">Web</span></strong><span>ברשת הפרטית <span dir="ltr">1A</span> או <span dir="ltr">1B</span></span></li>
+      </ol>
+      <figcaption>המשתמש מכיר רק את ה-<span dir="ltr">Load Balancer</span>. איזה שרת ענה לו, הוא לא יודע.</figcaption>
+    </figure>
+    <h3>איך ה-<span dir="ltr">Load Balancer</span> מחלק</h3>
+    <p>בהדגמה בכיתה היו חמישה לקוחות, <span dir="ltr">Load Balancer</span> אחד ושני שרתי <span dir="ltr">HTTP</span>. בקשות 1, 3 ו-5 הגיעו לשרת הראשון, ובקשות 2 ו-4 לשני:</p>
+    <figure class="flow-figure">
+      <svg viewBox="0 0 360 200" role="img" aria-label="חמישה לקוחות פונים ל-Load Balancer אחד. בקשות 1, 3 ו-5 מגיעות לשרת 1, ובקשות 2 ו-4 לשרת 2." direction="ltr" style="display:block;width:100%;max-width:480px;height:auto;margin:0 auto;font-family:var(--font-ui);direction:ltr">
+        <defs><marker id="d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+        <path d="M76 24L146 101" style="fill:none;stroke:var(--ink);stroke-width:1.4" marker-end="url(#d)"/>
+        <rect x="4" y="10" width="72" height="28" rx="7" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1.5"/><text x="40.0" y="28.2" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--ink)">Client 1</text>
+        <path d="M76 62L146 101" style="fill:none;stroke:var(--ink);stroke-width:1.4" marker-end="url(#d)"/>
+        <rect x="4" y="48" width="72" height="28" rx="7" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1.5"/><text x="40.0" y="66.2" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--ink)">Client 2</text>
+        <path d="M76 100L146 101" style="fill:none;stroke:var(--ink);stroke-width:1.4" marker-end="url(#d)"/>
+        <rect x="4" y="86" width="72" height="28" rx="7" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1.5"/><text x="40.0" y="104.2" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--ink)">Client 3</text>
+        <path d="M76 138L146 101" style="fill:none;stroke:var(--ink);stroke-width:1.4" marker-end="url(#d)"/>
+        <rect x="4" y="124" width="72" height="28" rx="7" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1.5"/><text x="40.0" y="142.2" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--ink)">Client 4</text>
+        <path d="M76 176L146 101" style="fill:none;stroke:var(--ink);stroke-width:1.4" marker-end="url(#d)"/>
+        <rect x="4" y="162" width="72" height="28" rx="7" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1.5"/><text x="40.0" y="180.2" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--ink)">Client 5</text>
+        <path d="M216 90L268 56" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#d)"/>
+        <path d="M216 112L268 146" style="fill:none;stroke:var(--ink);stroke-width:1.8" marker-end="url(#d)"/>
+        <rect x="148" y="78" width="68" height="46" rx="7" style="fill:var(--tint-2);stroke:var(--accent);stroke-width:1.5"/><text x="182.0" y="105.9" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--ink)">LB</text>
+        <rect x="270" y="32" width="86" height="46" rx="7" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1.5"/><text x="313.0" y="59.4" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:var(--ink)"></text>
+        <rect x="270" y="124" width="86" height="46" rx="7" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1.5"/><text x="313.0" y="151.4" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:var(--ink)"></text>
+        <text x="313" y="51" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:var(--ink)">Server 1</text>
+        <text x="313" y="68" text-anchor="middle" font-size="12" font-weight="400" style="fill:var(--ink-soft)">1, 3, 5</text>
+        <text x="313" y="143" text-anchor="middle" font-size="12.5" font-weight="600" style="fill:var(--ink)">Server 2</text>
+        <text x="313" y="160" text-anchor="middle" font-size="12" font-weight="400" style="fill:var(--ink-soft)">2, 4</text>
+      </svg>
+      <figcaption>המספרים בתוך כל שרת הם הבקשות שהוא קיבל: לסירוגין, אחת לכאן ואחת לשם.</figcaption>
+    </figure>
+    <p>זה <a href="25-high-availability.html">אשכול <span dir="ltr">Active/Active</span></a>: שני השרתים עובדים כל הזמן. הוא נשען על כך ששני השרתים נותנים אותה תשובה לאותה בקשה, כי שתי בקשות של אותו קונה יכולות להגיע לשרתים שונים.</p>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L9</span>, דפים 23–31 (לפי מספור הצופה של דרייב). המשפט על תשובה זהה הוא מסקנה מההדגמה ומההגדרה של <span dir="ltr">Active/Active</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. דרך שנייה: מנהל נכנס דרך <span dir="ltr">SSH Tunnel</span></h2>
+    <p>לשרתים ברשת הפרטית אין כניסה מהאינטרנט, וגם המנהל צריך להגיע אליהם. <a href="25-high-availability.html">פרק הזמינות</a> הסביר מה <span dir="ltr">Bastion Host</span> ולמה הוא חשוף. כאן רואים איך עוברים דרכו:</p>
+    <figure class="flow-figure">
+      <ol class="flow">
+        <li class="flow-step"><strong>המנהל</strong><span>פותח חיבור <span dir="ltr">SSH</span> מוצפן דרך האינטרנט</span></li>
+        <li class="flow-step"><strong>חומת האש וה-<span dir="ltr">Bastion</span></strong><span>ברשת הציבורית, עם <span dir="ltr">Security Group</span> משלו. זה שרת מוקשח (<span dir="ltr">hardened</span>)</span></li>
+        <li class="flow-step"><strong>חומת האש של הרשת הפרטית</strong><span>לכל רשת פרטית יש חומת אש משלה</span></li>
+        <li class="flow-step"><strong>השרת הפרטי</strong><span>מגיעים אליו ב-<span dir="ltr">port forwarding</span> מתוך המנהרה</span></li>
+      </ol>
+      <figcaption>מבחוץ רואים נקודת כניסה אחת, ואותה מנטרים.</figcaption>
+    </figure>
+    <p>ה-<span class="term" data-term="ssh-tunnel"><span dir="ltr">SSH Tunnel</span></span> בנוי אם כן משני צעדים: קודם חיבור מוצפן אל ה-<span dir="ltr">Bastion</span>, ואחריו העברת פורט (<span dir="ltr">port forwarding</span>) אל השרת הפנימי.</p>
+    <aside class="callout callout-key">
+      <p>שרת אחד חשוף ומנוטר במקום חשיפה של כל שרת בנפרד: זה הרווח של ה-<span dir="ltr">Bastion</span>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L9</span>, דפים 23–34 (לפי מספור הצופה של דרייב)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. דרך שלישית: עדכון יוצא דרך <span dir="ltr">NAT Gateway</span></h2>
+    <p>שרת ברשת פרטית צריך לפעמים לצאת החוצה: עדכוני תוכנה, מאגרי חבילות (<span dir="ltr">package repositories</span>), או <span dir="ltr">API</span> של שירות חיצוני. הוא יוצא דרך <span dir="ltr">NAT Gateway</span>:</p>
+    <figure class="flow-figure">
+      <ol class="flow">
+        <li class="flow-step"><strong>שרת <span dir="ltr">Web</span> ברשת הפרטית <span dir="ltr">1B</span></strong><span>מבקש עדכון</span></li>
+        <li class="flow-step"><strong><span dir="ltr">NAT Gateway</span> ברשת הציבורית <span dir="ltr">1B</span></strong><span>הצד של אותו שרת</span></li>
+        <li class="flow-step"><strong><span dir="ltr">Internet Gateway</span></strong><span>היציאה מה-<span dir="ltr">VPC</span></span></li>
+        <li class="flow-step"><strong>מאגר החבילות</strong><span>שולח את העדכון בחזרה</span></li>
+      </ol>
+      <figcaption>החיבור נפתח מבפנים. חיבור שמישהו באינטרנט מנסה לפתוח כלפי פנים נחסם.</figcaption>
+    </figure>
+    <h3><span dir="ltr">Internet Gateway</span> מול <span dir="ltr">NAT Gateway</span></h3>
+    <table>
+      <thead><tr><th></th><th><span dir="ltr">Internet Gateway</span></th><th><span dir="ltr">NAT Gateway</span></th></tr></thead>
+      <tbody>
+        <tr><td>מה הוא</td><td>החיבור הלוגי של ה-<span dir="ltr">VPC</span> לאינטרנט הציבורי</td><td>יציאה מנוהלת למשאבים פרטיים</td></tr>
+        <tr><td>מי פותח את החיבור</td><td>שני הצדדים: המשאבים יוצאים, והאינטרנט יכול לפנות אליהם</td><td>רק המשאבים שבפנים</td></tr>
+        <tr><td>מה צריך כדי להיכנס מבחוץ</td><td>כתובת ציבורית למשאב, ו-<span dir="ltr">Security Group</span> שמרשה</td><td>אי אפשר: כניסה שהאינטרנט יוזם נחסמת</td></tr>
+        <tr><td>איפה הוא בשרטוט</td><td>אחד, בגבול של ה-<span dir="ltr">VPC</span></td><td>אחד בכל רשת ציבורית</td></tr>
+        <tr><td>מי דואג לגדילה וליתירות</td><td>הרכיב עצמו: גדל לרוחב, יתיר וזמין מאוד, בלי מגבלת רוחב פס</td><td>השירות עצמו, בשונה מ-<span dir="ltr">NAT instances</span> הישנים</td></tr>
+      </tbody>
+    </table>
+    <aside class="think">
+      <p class="think-q">ל-<span dir="ltr">VPC</span> מחובר <span dir="ltr">Internet Gateway</span>, ולכן כל שרת בתוכו חשוף לאינטרנט. נכון או לא?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לא נכון. ה-<span dir="ltr">Internet Gateway</span> הוא תנאי אחד מתוך שלושה. כדי שהאינטרנט יוכל לפתוח חיבור אל שרת, צריך גם שתהיה לו כתובת ציבורית וגם שה-<span dir="ltr">Security Group</span> שלו ירשה. לשרתים ברשת הפרטית אין כתובת ציבורית, ולכן הדרך הזו סגורה בפניהם.</p>
+        </div>
+      </div>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L9</span>, דפים 31–34 (לפי מספור הצופה של דרייב). המעבר מ-<span dir="ltr">NAT</span> ל-<span dir="ltr">Internet Gateway</span> במסלול הוא מסקנה מתפקידי הרכיבים</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. דוגמה פתורה: צד שלם נופל</h2>
+    <p>בודקים תכנון על ידי הפלה של חלק ממנו, בראש. כאן נופל כל צד <span dir="ltr">1A</span>: הרשת הציבורית והרשת הפרטית יחד. אחרי כל שאלה כדאי לחזור לשרטוט ולסמן מה נשאר.</p>
+    <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">מה ממשיך לעבוד ומה לא, דרך אחר דרך</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>בקשות של משתמשים:</strong> ממשיכות. ב-<span dir="ltr">Target Group</span> נשאר שרת ה-<span dir="ltr">Web</span> של <span dir="ltr">1B</span>, והבקשות עוברות אליו. הוא מקבל עכשיו את כל העומס, ולכן חשוב שקבוצת ה-<span dir="ltr">Auto Scaling</span> תוכל להוסיף שרתים.</div>
+          <div class="reveal-step"><strong>עדכונים:</strong> ממשיכים. לשרת של <span dir="ltr">1B</span> יש <span dir="ltr">NAT</span> בצד שלו. אם היה <span dir="ltr">NAT</span> רק ב-<span dir="ltr">1A</span>, גם השרת הבריא היה מאבד את היציאה.</div>
+          <div class="reveal-step"><strong>בסיס הנתונים:</strong> נשאר <span dir="ltr">S</span> בצד <span dir="ltr">1B</span>. כדי שהשירות ימשיך, הוא צריך להיכנס במקום <span dir="ltr">M</span> (<span class="term" data-term="failover"><span dir="ltr">failover</span></span>), וזה אחד משלושת הכלים של המצגת: מעבר אוטומטי לכל הרכיבים.</div>
+          <div class="reveal-step"><strong>גישה של המנהל:</strong> נעצרת. בשרטוט יש <span dir="ltr">Bastion</span> רק ב-<span dir="ltr">1A</span>. המשתמשים לא מרגישים, אבל אי אפשר להיכנס לשרתים דווקא בזמן תקלה.</div>
+          <div class="reveal-step"><strong>מסקנה:</strong> השירות שורד, וגישת הניהול היא נקודת כשל בודדת. <span dir="ltr">Bastion</span> נוסף ב-<span dir="ltr">1B</span> סוגר אותה.</div>
+        </div>
+      </div>
+    <aside class="callout callout-warn">
+      <p>הכלל במצגת הוא מעבר אוטומטי לכל הרכיבים. הבדיקה הזו מראה למה המילה "לכל" חשובה: רכיב אחד שצויר פעם אחת מספיק כדי להשאיר חור.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L9</span>, דפים 23–31 (לפי מספור הצופה של דרייב). הבדיקה והמסקנה על ה-<span dir="ltr">Bastion</span> הן של האתר, לפי השרטוט בדף 31</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. תרגול מודרך: משרת אחד לארכיטקטורה זמינה</h2>
+    <div class="hints">
+      <p class="hints-q">מרפאה מפעילה אתר לקביעת תורים. יש לה שרת אחד ברשת ציבורית עם כתובת ציבורית, ועליו גם האתר וגם בסיס הנתונים. המנהל מתחבר אליו ב-<span dir="ltr">SSH</span> ישירות מהבית. שרטטו מבנה חדש: מה עובר לרשת פרטית, מה מוסיפים, ומה מכפילים?</p>
+      <div class="hint">התחילו מהשאלה מה באמת חייב להיות פתוח לאינטרנט. השרת עצמו, או משהו שעומד לפניו?</div>
+      <div class="hint">עברו על שלוש הדרכים: בקשה נכנסת, מנהל נכנס, עדכון יוצא. איזה רכיב חסר בכל אחת אחרי שהשרת עבר לרשת פרטית?</div>
+      <div class="hint">עכשיו הפילו צד אחד בראש. כל רכיב שמופיע פעם אחת בלבד, שאלו אם הוא יתיר בעצמו או שצריך להכפיל אותו.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>מפרידים:</strong> האתר ובסיס הנתונים עוברים לרשת פרטית, כל אחד על מכונה משלו. אף אחד מהם לא צריך כתובת ציבורית.</div>
+          <div class="reveal-step"><strong>בקשה נכנסת:</strong> <span dir="ltr">Internet Gateway</span>, אחריו <span dir="ltr">Application Load Balancer</span>, ואחריו <span dir="ltr">Target Group</span> עם שני שרתי <span dir="ltr">Web</span>, אחד בכל צד, בתוך <span dir="ltr">Auto Scaling Group</span>.</div>
+          <div class="reveal-step"><strong>מנהל נכנס:</strong> <span dir="ltr">Bastion</span> ברשת הציבורית עם <span dir="ltr">Security Group</span> משלו, ו-<span dir="ltr">SSH Tunnel</span> דרכו. כדאי אחד בכל צד.</div>
+          <div class="reveal-step"><strong>עדכון יוצא:</strong> <span dir="ltr">NAT Gateway</span> בכל רשת ציבורית, כל אחד לרשת הפרטית של הצד שלו.</div>
+          <div class="reveal-step"><strong>מידע:</strong> שני בסיסי נתונים, אחד בכל רשת פרטית, עם מעבר אוטומטי ביניהם.</div>
+          <div class="reveal-step"><strong>מה לא מכפילים:</strong> את ה-<span dir="ltr">Internet Gateway</span>. הוא גדל לרוחב ויתיר בעצמו.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L9</span>, דפים 23–34 (לפי מספור הצופה של דרייב). התרגיל חדש; הרכיבים לפי המצגת</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>המסלול של בקשת משתמש</td><td class="hide"><span dir="ltr">Internet Gateway</span>, <span dir="ltr">Load Balancer</span>, <span dir="ltr">Target Group</span>, שרת <span dir="ltr">Web</span> ברשת פרטית</td></tr>
+        <tr><td>איפה יושבים שרתי ה-<span dir="ltr">Web</span></td><td class="hide">אחד בכל רשת פרטית, שניהם ב-<span dir="ltr">Auto Scaling Group</span> אחת</td></tr>
+        <tr><td>איפה יושבים ה-<span dir="ltr">NAT</span></td><td class="hide">אחד בכל רשת ציבורית, ומשרת את הרשת הפרטית של הצד שלו</td></tr>
+        <tr><td>שני הצעדים של <span dir="ltr">SSH Tunnel</span></td><td class="hide">חיבור מוצפן ל-<span dir="ltr">Bastion</span>, ואז <span dir="ltr">port forwarding</span> לשרת הפרטי</td></tr>
+        <tr><td>מי יכול לפתוח חיבור דרך <span dir="ltr">NAT Gateway</span></td><td class="hide">רק משאבים מבפנים</td></tr>
+        <tr><td>מה צריך כדי להיכנס דרך <span dir="ltr">Internet Gateway</span></td><td class="hide">כתובת ציבורית ו-<span dir="ltr">Security Group</span> שמרשה</td></tr>
+        <tr><td>איך התחלקו הבקשות בהדגמה</td><td class="hide">לסירוגין: 1, 3, 5 לשרת אחד ו-2, 4 לשני</td></tr>
+        <tr><td>מה בשרטוט מופיע רק בצד אחד</td><td class="hide">ה-<span dir="ltr">Bastion</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">cloud-computing-2027-L9</span>, דפים 23–34 (לפי מספור הצופה של דרייב)</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
+    <div class="quiz">
+      <p class="quiz-q">שרת <span dir="ltr">Web</span> ברשת הפרטית <span dir="ltr">1B</span> עונה לקונים בלי בעיה, אבל לא מצליח להוריד עדכון. השרת ב-<span dir="ltr">1A</span> מוריד עדכונים כרגיל. איפה מחפשים קודם?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הוא משותף לשני הצדדים. אם הוא היה תקול, גם הקונים וגם השרת של 1A היו נפגעים.">ב-<span dir="ltr">Internet Gateway</span>, שכל התעבורה עוברת בו</button></li>
+        <li><button data-feedback="היא חלק מהדרך פנימה, והדרך הזו עובדת: השרת עונה לקונים.">ב-<span dir="ltr">Target Group</span>, כי השרת אולי לא רשום בה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. כל NAT משרת את הרשת הפרטית של הצד שלו, ולכן תקלה ביציאה של צד אחד בלבד מצביעה עליו.">ב-<span dir="ltr">NAT</span> של <span dir="ltr">1B</span> ובניתוב אליו</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">חברה חיצונית רוצה לבדוק את השרתים הפרטיים ולפתוח אליהם חיבור מהאינטרנט. מישהו מציע: "יש להם <span dir="ltr">NAT Gateway</span>, שתתחבר דרכו". מה יקרה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. זה ההבדל מה-Internet Gateway: ה-NAT נותן יציאה, וכל כניסה שהאינטרנט יוזם נחסמת.">החיבור ייחסם, כי כאן רק מי שבפנים פותח חיבור</button></li>
+        <li><button data-feedback="תשובות לחיבור שנפתח מבפנים חוזרות, אבל חיבור חדש מבחוץ לא נפתח.">החיבור יעבוד, כי תעבורה ב-<span dir="ltr">NAT</span> עוברת בשני הכיוונים</button></li>
+        <li><button data-feedback="הוא תמיד יושב שם בשרטוט, והמקום לא משנה את הכיוון: כניסה שיוזם האינטרנט נחסמת.">החיבור יעבוד אם ה-<span dir="ltr">NAT</span> יושב ברשת ציבורית</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות רוצה לחסל כל <span dir="ltr">SPoF</span>, ורואה שרכיבים אחדים מופיעים בשרטוט פעם אחת. על איזה מהם אפשר לומר שהוא יתיר בעצמו ואין צורך להכפיל אותו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הוא שרת אחד ברשת אחת. אם הצד שלו נופל, גישת הניהול נופלת איתו.">ה-<span dir="ltr">Bastion</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. הוא רכיב של ה-VPC שגדל לרוחב, יתיר וזמין מאוד, בלי סיכון לזמינות.">ה-<span dir="ltr">Internet Gateway</span></button></li>
+        <li><button data-feedback="רשת פרטית מגינה מגישה, לא מנפילה. שרת יחיד הוא נקודת כשל בכל רשת.">שרת <span dir="ltr">Web</span> יחיד, אם הוא בתוך רשת פרטית</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">כדי "לפשט", מנהל נותן לכל שרת <span dir="ltr">Web</span> כתובת ציבורית ופותח בו <span dir="ltr">SSH</span> לכל העולם. השירות עובד. מה הפסידו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההצפנה מגינה על התוכן שעובר. היא לא משנה את מספר הדלתות שאפשר לנסות לפרוץ.">כלום, כי <span dir="ltr">SSH</span> מוצפן וכל מנהל מזדהה במפתח שלו</button></li>
+        <li><button data-feedback="ה-Load Balancer ממשיך לחלק כרגיל. מה שהשתנה הוא הגישה לניהול.">את חלוקת הבקשות בין השרתים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. עם Bastion ו-SSH Tunnel חשופה רק נקודה אחת. כאן כל שרת הוא משטח תקיפה בפני עצמו.">את נקודת הכניסה האחת שהיה צריך לנטר</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מוסיפים להדגמה שרת שלישי, והחלוקה ממשיכה באותו דפוס של תור חוזר. לאיזה שרת תגיע בקשה מספר 8?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="בתור של שלושה, שרת 1 מקבל את 1, 4 ו-7.">לשרת 1</button></li>
+        <li><button data-correct="true" data-feedback="נכון. שרת 1 מקבל 1, 4, 7. שרת 2 מקבל 2, 5, 8. שרת 3 מקבל 3, 6, 9.">לשרת 2</button></li>
+        <li><button data-feedback="שרת 3 מקבל את 3, 6 ו-9.">לשרת 3</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בתכנון מסוים יש שני שרתי <span dir="ltr">Web</span>, אחד בכל צד, ושני בסיסי נתונים, שניהם ברשת הפרטית <span dir="ltr">1A</span>. צד <span dir="ltr">1A</span> נופל. מה המצב?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. שני עותקים באותו צד נופלים יחד. ההכפלה עוזרת רק כשכל עותק נמצא בצד אחר.">נשאר שרת <span dir="ltr">Web</span> בלי בסיס נתונים, והשירות נפגע</button></li>
+        <li><button data-feedback="מספר העותקים לא מספיק. צריך לבדוק גם איפה כל אחד נמצא.">הכול ממשיך, כי כל רכיב מופיע פעמיים</button></li>
+        <li><button data-feedback="ה-Load Balancer בשרטוט מעביר בקשות לשרתי ה-Web, וגם בסיס הנתונים השני נפל עם הצד שלו.">השירות ממשיך, כי ה-<span dir="ltr">Load Balancer</span> יעביר את הבקשות לבסיס הנתונים השני</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לשרת ברשת ציבורית יש כתובת ציבורית, וה-<span dir="ltr">VPC</span> מחובר ל-<span dir="ltr">Internet Gateway</span>. בכל זאת דפדפן מבחוץ לא מצליח לפתוח אליו חיבור. מה עוד חסר?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ה-NAT נותן יציאה לרשת פרטית, וחוסם כניסה מבחוץ. הוא לא יכול לעזור כאן."><span dir="ltr">NAT Gateway</span> ברשת הציבורית, שיכניס את הבקשה</button></li>
+        <li><button data-feedback="ה-Bastion הוא דרך למנהל להגיע לרשת פרטית, לא תנאי לגלישה לשרת ציבורי."><span dir="ltr">Bastion Host</span> שיעביר את הבקשה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. כדי שהאינטרנט יפתח חיבור צריך גם כתובת ציבורית וגם קבוצת אבטחה שמרשה. הראשון קיים, השני חסר."><span dir="ltr">Security Group</span> שמרשה את החיבור</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

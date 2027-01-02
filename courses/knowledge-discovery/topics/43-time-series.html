@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>סדרות עתיות: מרכיבים, מודלים ויישומים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="43-time-series">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. נתונים שהסדר שלהם חשוב</h2>
+    <p>בטבלת לקוחות אפשר לערבב את השורות, ושום דבר לא ישתנה. ברשימה של טמפרטורות לפי יום אי אפשר: אם מערבבים את הימים, נעלמים הקיץ והחורף. זה ההבדל בין נתונים רגילים לבין <span class="term" data-term="time-series">סדרה עתית</span> (<span dir="ltr">Time series</span>).</p>
+    <aside class="callout callout-key">
+      <p>סדרה עתית היא רצף של נקודות נתונים שמסודרות לפי זמן (<span dir="ltr">A sequence of data points indexed in time order</span>).</p>
+    </aside>
+    <p>דוגמאות מהשקף: מחירי מניות, נתוני מזג אוויר, קריאות של חיישנים ומדדים של מטופלים. חמישה מאפיינים חוזרים בסדרות כאלה:</p>
+    <table>
+      <thead><tr><th>המאפיין</th><th>המשמעות</th></tr></thead>
+      <tbody>
+        <tr><td>סדר בזמן (<span dir="ltr">Temporal ordering</span>)</td><td>הסדר קובע, ואסור לערבב</td></tr>
+        <tr><td>תלות בזמן (<span dir="ltr">Time dependency</span>)</td><td>ערך תלוי בערכים שקדמו לו</td></tr>
+        <tr><td>מגמה (<span dir="ltr">Trend</span>)</td><td>עלייה או ירידה לטווח ארוך</td></tr>
+        <tr><td>עונתיות (<span dir="ltr">Seasonality</span>)</td><td>דפוס שחוזר על עצמו</td></tr>
+        <tr><td>רעש (<span dir="ltr">Noise</span>)</td><td>תנודות אקראיות</td></tr>
+      </tbody>
+    </table>
+    <aside class="think">
+      <p class="think-q">בונים מודל שחוזה את המכירות של מחר. חבר מציע לבדוק אותו ב-<span dir="ltr">K-fold</span> רגיל, שמחלק את הימים לקבוצות באקראי. למה זה בעייתי בסדרה עתית?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>בחלוקה אקראית המודל מתאמן גם על ימים שבאים אחרי היום שהוא נבדק עליו. כלומר הוא רואה את העתיד, והתוצאה תיראה טובה מדי. לכן בסדרות עתיות בודקים תמיד על תקופה מאוחרת יותר. השיטה מופיעה ב<a href="08-cross-validation.html">פרק על אימות צולב</a>, בשם <span class="term" data-term="time-series-split">Time Series Split</span>.</p>
+        </div>
+      </div>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 19–20</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. ארבעה מרכיבים של סדרה</h2>
+    <p>קו של מכירות נראה לפעמים מבולגן. השקף מציע לראות בו סכום של ארבעה קווים פשוטים:</p>
+    <table>
+      <thead><tr><th>המרכיב</th><th>מה הוא</th><th>דוגמה בשקף</th></tr></thead>
+      <tbody>
+        <tr><td><span class="term" data-term="trend">מגמה</span> (<span dir="ltr">Trend, T</span>)</td><td>הכיוון לטווח ארוך</td><td>גידול של התוצר לאורך עשורים</td></tr>
+        <tr><td><span class="term" data-term="seasonality">עונתיות</span> (<span dir="ltr">Seasonality, S</span>)</td><td>דפוס מחזורי קבוע</td><td>מכירות בחנויות בתקופת חגים</td></tr>
+        <tr><td><span class="term" data-term="cyclical-component">מחזוריות</span> (<span dir="ltr">Cyclical, C</span>)</td><td>תנודות לטווח ארוך</td><td>מחזורי עסקים בכלכלה</td></tr>
+        <tr><td><span class="term" data-term="irregular-component">אי-סדירות</span> (<span dir="ltr">Irregular, I</span>)</td><td>רעש אקראי</td><td>אירועים בלתי צפויים</td></tr>
+      </tbody>
+    </table>
+<pre><code>Y(t) = T(t) + S(t) + C(t) + I(t)</code></pre>
+    <figure class="flow-figure">
+      <svg viewBox="0 0 380 322" role="img" aria-label="ארבעה קווים זה מעל זה: מגמה עולה, עונתיות שחוזרת במרווחים שווים, גל ארוך ורעש קטן. הקו החמישי הוא הסכום שלהם." direction="ltr" style="display:block;width:100%;max-width:520px;height:auto;margin:0 auto;font-family:var(--font-ui);direction:ltr">
+        <path d="M70 34L370 34" style="fill:none;stroke:var(--line);stroke-width:1"/>
+        <text x="34" y="39" text-anchor="middle" font-size="15" font-weight="600" style="fill:var(--ink)">T</text>
+        <path d="M70.0 52.0L76.2 51.2L82.5 50.5L88.8 49.8L95.0 49.0L101.2 48.2L107.5 47.5L113.8 46.8L120.0 46.0L126.2 45.2L132.5 44.5L138.8 43.8L145.0 43.0L151.2 42.2L157.5 41.5L163.8 40.8L170.0 40.0L176.2 39.2L182.5 38.5L188.8 37.8L195.0 37.0L201.2 36.2L207.5 35.5L213.8 34.8L220.0 34.0L226.2 33.2L232.5 32.5L238.8 31.8L245.0 31.0L251.2 30.2L257.5 29.5L263.8 28.8L270.0 28.0L276.2 27.2L282.5 26.5L288.8 25.8L295.0 25.0L301.2 24.2L307.5 23.5L313.8 22.8L320.0 22.0L326.2 21.2L332.5 20.5L338.8 19.8L345.0 19.0L351.2 18.2L357.5 17.5L363.8 16.8L370.0 16.0" style="fill:none;stroke:var(--dusty-blue);stroke-width:2.2"/>
+        <path d="M70 92L370 92" style="fill:none;stroke:var(--line);stroke-width:1"/>
+        <text x="34" y="97" text-anchor="middle" font-size="15" font-weight="600" style="fill:var(--ink)">S</text>
+        <path d="M70.0 92.0L76.2 84.2L82.5 81.0L88.8 84.2L95.0 92.0L101.2 99.8L107.5 103.0L113.8 99.8L120.0 92.0L126.2 84.2L132.5 81.0L138.8 84.2L145.0 92.0L151.2 99.8L157.5 103.0L163.8 99.8L170.0 92.0L176.2 84.2L182.5 81.0L188.8 84.2L195.0 92.0L201.2 99.8L207.5 103.0L213.8 99.8L220.0 92.0L226.2 84.2L232.5 81.0L238.8 84.2L245.0 92.0L251.2 99.8L257.5 103.0L263.8 99.8L270.0 92.0L276.2 84.2L282.5 81.0L288.8 84.2L295.0 92.0L301.2 99.8L307.5 103.0L313.8 99.8L320.0 92.0L326.2 84.2L332.5 81.0L338.8 84.2L345.0 92.0L351.2 99.8L357.5 103.0L363.8 99.8L370.0 92.0" style="fill:none;stroke:var(--sage);stroke-width:2.2"/>
+        <path d="M70 146L370 146" style="fill:none;stroke:var(--line);stroke-width:1"/>
+        <text x="34" y="151" text-anchor="middle" font-size="15" font-weight="600" style="fill:var(--ink)">C</text>
+        <path d="M70.0 146.0L76.2 144.1L82.5 142.3L88.8 140.6L95.0 138.9L101.2 137.4L107.5 136.1L113.8 135.0L120.0 134.1L126.2 133.5L132.5 133.1L138.8 133.0L145.0 133.2L151.2 133.6L157.5 134.3L163.8 135.2L170.0 136.3L176.2 137.7L182.5 139.2L188.8 140.9L195.0 142.6L201.2 144.5L207.5 146.3L213.8 148.2L220.0 150.0L226.2 151.7L232.5 153.4L238.8 154.8L245.0 156.1L251.2 157.2L257.5 158.0L263.8 158.6L270.0 158.9L276.2 159.0L282.5 158.8L288.8 158.3L295.0 157.6L301.2 156.6L307.5 155.4L313.8 154.0L320.0 152.5L326.2 150.8L332.5 149.0L338.8 147.2L345.0 145.3L351.2 143.5L357.5 141.7L363.8 139.9L370.0 138.4" style="fill:none;stroke:var(--plum);stroke-width:2.2"/>
+        <path d="M70 196L370 196" style="fill:none;stroke:var(--line);stroke-width:1"/>
+        <text x="34" y="201" text-anchor="middle" font-size="15" font-weight="600" style="fill:var(--ink)">I</text>
+        <path d="M70.0 199.2L76.2 200.8L82.5 197.2L88.8 200.1L95.0 201.2L101.2 197.2L107.5 191.0L113.8 192.4L120.0 192.8L126.2 199.3L132.5 195.6L138.8 198.7L145.0 199.9L151.2 200.7L157.5 199.4L163.8 190.9L170.0 192.1L176.2 192.3L182.5 192.4L188.8 199.7L195.0 198.3L201.2 194.5L207.5 193.2L213.8 191.7L220.0 191.4L226.2 201.0L232.5 194.7L238.8 193.9L245.0 195.9L251.2 199.9L257.5 196.3L263.8 200.9L270.0 190.8L276.2 191.6L282.5 195.4L288.8 198.4L295.0 191.1L301.2 195.1L307.5 191.4L313.8 191.8L320.0 195.9L326.2 197.0L332.5 194.8L338.8 196.8L345.0 200.1L351.2 198.3L357.5 192.2L363.8 201.5L370.0 201.4" style="fill:none;stroke:var(--clay);stroke-width:2.2"/>
+        <path d="M10 218L372 218" style="fill:none;stroke:var(--ink-soft);stroke-width:1"/>
+        <text x="34" y="272" text-anchor="middle" font-size="15" font-weight="600" style="fill:var(--ink)">Y</text>
+        <path d="M70.0 289.2L76.2 280.4L82.5 271.1L88.8 274.7L95.0 281.1L101.2 282.6L107.5 277.6L113.8 273.9L120.0 264.9L126.2 262.3L132.5 254.2L138.8 259.7L145.0 268.1L151.2 276.3L157.5 278.2L163.8 266.6L170.0 260.4L176.2 253.5L182.5 251.1L188.8 262.5L195.0 269.9L201.2 275.0L207.5 278.1L213.8 274.5L220.0 267.5L226.2 270.2L232.5 261.6L238.8 264.7L245.0 275.0L251.2 287.1L257.5 286.8L263.8 288.1L270.0 269.7L276.2 262.1L282.5 261.7L288.8 266.7L295.0 265.7L301.2 275.8L307.5 273.3L313.8 268.4L320.0 262.4L326.2 253.3L332.5 245.3L338.8 248.0L345.0 256.4L351.2 259.8L357.5 254.4L363.8 258.0L370.0 247.8" style="fill:none;stroke:var(--ink);stroke-width:2.4"/>
+      </svg>
+      <figcaption>ארבעת המרכיבים והסכום שלהם <span dir="ltr">Y</span>. איור של האתר להמחשה, לא נתונים אמיתיים</figcaption>
+    </figure>
+    <aside class="callout callout-warn">
+      <p>עונתיות ומחזוריות נשמעות דומה. העונתיות סדירה: חגים חוזרים כל שנה. המחזוריות היא תנודה ארוכה, כמו גאות ושפל בכלכלה, והשקף לא מייחס לה מרווח קבוע.</p>
+    </aside>
+    <div class="reveal">
+      <p><strong>דוגמה מחושבת:</strong> ברבעון מסוים המגמה היא <span dir="ltr">200</span>, העונתיות <span dir="ltr" style="white-space:nowrap">+30</span>, המחזוריות <span dir="ltr">−10</span>, והמכירות בפועל היו <span dir="ltr">225</span>. מה תרם הרעש?</p>
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>חישוב של האתר, לא מהשקף.</strong> שלושת המרכיבים הידועים: <span dir="ltr" style="white-space:nowrap">200 + 30 − 10 = 220</span>.</div>
+        <div class="reveal-step">הרעש הוא מה שנשאר: <span dir="ltr" style="white-space:nowrap">I = 225 − 220 = 5</span>.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 21</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. שתי משפחות של מודלים</h2>
+    <p>כדי לחזות את הערך הבא יש בשקפים שתי גישות. ב<a href="30-model-based-anomalies.html">פרק על אנומליות במודלים</a> שתיהן הוזכרו ככלים לסדרות זמן. כאן יש הסבר איך הן עובדות.</p>
+    <h3>מודל סטטיסטי: ARIMA</h3>
+    <p>השם הוא ראשי תיבות של <span dir="ltr">AutoRegressive Integrated Moving Average</span>. השקף קורא לו ״תקן הזהב״ בחיזוי סטטיסטי (<span dir="ltr">The gold standard in statistical forecasting</span>). הוא נכתב <span dir="ltr">ARIMA(p, d, q)</span>, ויש בו שלושה חלקים:</p>
+    <table>
+      <thead><tr><th>החלק</th><th>מה הוא עושה</th><th>דוגמה בשקף</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">AR(p)</span></td><td>חוזה לפי <span dir="ltr">p</span> ערכים קודמים</td><td>מחיר המניה היום תלוי במחיר של אתמול</td></tr>
+        <tr><td><span dir="ltr">I(d)</span></td><td>מספר פעולות ההפרש שצריך</td><td>הופך סדרה לא סטציונרית לסטציונרית</td></tr>
+        <tr><td><span dir="ltr">MA(q)</span></td><td>משתמש ב-<span dir="ltr">q</span> שגיאות חיזוי קודמות</td><td>מתקן את התחזית לפי השגיאות הקודמות</td></tr>
+      </tbody>
+    </table>
+    <p>הנוסחה, הפרמטרים והחישוב ביד נמצאים ב<a href="44-arima.html">פרק הבא</a>.</p>
+    <h3>למידה עמוקה</h3>
+    <p>השקף מונה ארבע משפחות של רשתות נוירונים לחיזוי: <span dir="ltr">RNN</span>, <span dir="ltr">LSTM</span>, <span dir="ltr">GRU</span> ו-<span dir="ltr">Transformers</span>. מתוכן ההרצאה מפרטת את <span dir="ltr">LSTM</span>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 22–24</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. רשת LSTM: רשת עם זיכרון ושערים</h2>
+    <p>בפרק <a href="15-backpropagation.html">Backpropagation</a> הופיעה <span class="term" data-term="vanishing-gradient">בעיית התמוססות הגרדיאנט</span>: הגרדיאנטים נעשים קטנים מאוד, והמשקלות כמעט לא מתעדכנות. <span class="term" data-term="lstm">LSTM</span> (<span dir="ltr">Long Short-Term Memory</span>) פותרת אותה בעזרת תאים עם שערים (<span dir="ltr">gated cells</span>).</p>
+    <table>
+      <thead><tr><th>החלק</th><th>על מה הוא מחליט</th></tr></thead>
+      <tbody>
+        <tr><td><span class="term" data-term="cell-state">מצב התא</span> (<span dir="ltr">Cell State</span>)</td><td>האחסון של הזיכרון לטווח ארוך</td></tr>
+        <tr><td><span class="term" data-term="forget-gate">שער השכחה</span> (<span dir="ltr">Forget Gate</span>)</td><td>מה לשכוח מתוך מצב התא</td></tr>
+        <tr><td><span class="term" data-term="input-gate">שער הקלט</span> (<span dir="ltr">Input Gate</span>)</td><td>איזה מידע חדש לשמור</td></tr>
+        <tr><td><span class="term" data-term="output-gate">שער הפלט</span> (<span dir="ltr">Output Gate</span>)</td><td>מה להוציא כפלט</td></tr>
+      </tbody>
+    </table>
+    <p>אפשר לחשוב על מחברת אחת שעוברת מיום ליום. בכל יום מוחקים ממנה מה שכבר לא חשוב, כותבים בה מה שחדש, ומקריאים ממנה רק את מה שנחוץ עכשיו. המחברת היא מצב התא, ושלוש הפעולות הן שלושת השערים.</p>
+    <div class="reveal">
+      <p><strong>דוגמה:</strong> רשת <span dir="ltr">LSTM</span> עוקבת אחרי מכירות של גלידרייה. באמצע השנה נפתח סניף ליד חוף הים, והמכירות מוכפלות. מה כל שער צריך לעשות?</p>
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>פתרון מוצע, לא מהשקפים.</strong> שער השכחה: להחליש את הזיכרון של רמת המכירות הישנה, כי היא כבר לא מתארת את המצב.</div>
+        <div class="reveal-step">שער הקלט: להכניס למצב התא את הרמה החדשה.</div>
+        <div class="reveal-step">שער הפלט: להוציא מהזיכרון את מה שנחוץ לתחזית של מחר.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 25</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. יישומים: כסף, חיישנים ובריאות</h2>
+    <table>
+      <thead><tr><th>התחום</th><th>מה חוזים או מנתחים</th><th>פרטים מהשקף</th></tr></thead>
+      <tbody>
+        <tr><td>פיננסים (<span dir="ltr">Financial forecasting</span>)</td><td>מחירי מניות</td><td>האתגר: תנודתיות גבוהה, והשפעה של חדשות ושל סנטימנט</td></tr>
+        <tr><td>חיישנים (<span dir="ltr">IoT monitoring</span>)</td><td>נתוני חיישנים</td><td>תחזוקה חזויה (<span dir="ltr">Predictive maintenance</span>), חיזוי צריכת אנרגיה וזיהוי אנומליות</td></tr>
+        <tr><td>בריאות (<span dir="ltr">Healthcare monitoring</span>)</td><td>מדדים חיוניים של מטופלים</td><td>ניתוח השונות בקצב הלב, מערכות התרעה מוקדמת ומידול של התקדמות מחלה</td></tr>
+      </tbody>
+    </table>
+    <p>בפיננסים השקף מתאים לכל מודל תפקיד משלו: <span dir="ltr">ARIMA</span> לתנודתיות לטווח קצר, <span dir="ltr">LSTM</span> לדפוסים במחיר, ו-<span dir="ltr">Transformers</span> כשרוצים להתחשב גם בחדשות.</p>
+    <aside class="callout callout-note">
+      <p>הסנטימנט בחדשות הוא נושא שכבר הופיע: <a href="12-nlp-sentiment.html">ניתוח סנטימנט</a> הופך טקסט למספר, והמספר הזה יכול להצטרף לסדרה. זיהוי אנומליות בחיישנים מתחבר לפרקים על <a href="27-anomalies-statistical.html">ערכים חריגים</a>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 26–28</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. איזה מודל לבחור</h2>
+    <table>
+      <thead><tr><th></th><th><span dir="ltr">ARIMA</span></th><th>למידה עמוקה</th></tr></thead>
+      <tbody>
+        <tr><td>מתאים ביותר ל</td><td>נתונים ליניאריים וסטציונריים</td><td>דפוסים מורכבים ולא ליניאריים</td></tr>
+        <tr><td>היתרון</td><td>אפשר להסביר את המודל (<span dir="ltr">interpretability</span>)</td><td>לומד ממערכי נתונים גדולים</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>קשר ליניארי פשוט וצורך בהסבר מובילים ל-<span dir="ltr">ARIMA</span>. הרבה נתונים ודפוס מסובך מובילים ללמידה עמוקה.</p>
+    </aside>
+    <p>המילה ״סטציונרית״ אומרת שהתכונות הסטטיסטיות של הסדרה, כמו הממוצע והשונות, לא משתנות לאורך הזמן. סדרה עם מגמה אינה כזאת, וב<a href="44-arima.html">פרק על ARIMA</a> יש צעד שמטפל בזה.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 29, 31</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. תרגול מודרך: מפרקים שנה של מכירות</h2>
+    <div class="hints">
+      <p class="hints-q">חנות רשמה ארבעה רבעונים:<br>המכירות: <span dir="ltr" style="white-space:nowrap">Y = 123, 99, 104, 138</span><br>המגמה: <span dir="ltr" style="white-space:nowrap">T = 100, 110, 120, 130</span><br>העונתיות: <span dir="ltr" style="white-space:nowrap">S = +20, −10, −20, +10</span><br>המחזוריות: <span dir="ltr" style="white-space:nowrap">C = +5, +5, 0, 0</span><br>מצאו את <span dir="ltr">I</span> בכל רבעון. אחר כך חזו את הרבעון הבא, אם המגמה ממשיכה באותו קצב, העונתיות חוזרת כל ארבעה רבעונים והמחזוריות היא <span dir="ltr">0</span>.</p>
+      <div class="hint">הנוסחה היא <span dir="ltr">Y = T + S + C + I</span>. איך מבודדים ממנה את <span dir="ltr">I</span>?</div>
+      <div class="hint">ברבעון הראשון: <span dir="ltr" style="white-space:nowrap">T + S + C = 125</span>. כמה חסר או עודף לעומת <span dir="ltr">123</span>?</div>
+      <div class="hint">ברבעון החמישי המגמה עולה שוב ב-<span dir="ltr">10</span>, והעונתיות היא זו של הרבעון הראשון. את <span dir="ltr">I</span> אי אפשר לדעת מראש.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>רבעון 1:</strong> <span dir="ltr" style="white-space:nowrap">123 − 125 = −2</span>.</div>
+          <div class="reveal-step"><strong>רבעון 2:</strong> <span dir="ltr">99 − (110 − 10 + 5) = 99 − 105 = −6</span>.</div>
+          <div class="reveal-step"><strong>רבעון 3:</strong> <span dir="ltr" style="white-space:nowrap">104 − (120 − 20 + 0) = 4</span>.</div>
+          <div class="reveal-step"><strong>רבעון 4:</strong> <span dir="ltr" style="white-space:nowrap">138 − (130 + 10 + 0) = −2</span>.</div>
+          <div class="reveal-step"><strong>תחזית לרבעון 5:</strong> <span dir="ltr" style="white-space:nowrap">140 + 20 + 0 = 160</span>. הרעש לא נכנס לתחזית, כי הוא אקראי.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 21. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>הגדרה של סדרה עתית</td><td class="hide">רצף נקודות נתונים שמסודרות לפי זמן</td></tr>
+        <tr><td>הנוסחה של ארבעת המרכיבים</td><td class="hide"><span dir="ltr">Y(t) = T(t) + S(t) + C(t) + I(t)</span></td></tr>
+        <tr><td>ההבדל בין עונתיות למחזוריות</td><td class="hide">עונתיות היא דפוס מחזורי קבוע, מחזוריות היא תנודה לטווח ארוך</td></tr>
+        <tr><td><span dir="ltr">ARIMA</span></td><td class="hide"><span dir="ltr">AutoRegressive Integrated Moving Average</span></td></tr>
+        <tr><td>הבעיה ש-<span dir="ltr">LSTM</span> פותרת</td><td class="hide">התמוססות הגרדיאנט (<span dir="ltr">vanishing gradient</span>)</td></tr>
+        <tr><td>שלושת השערים ב-<span dir="ltr">LSTM</span></td><td class="hide">שכחה, קלט ופלט</td></tr>
+        <tr><td>תפקיד מצב התא</td><td class="hide">אחסון הזיכרון לטווח ארוך</td></tr>
+        <tr><td>מתי <span dir="ltr">ARIMA</span> עדיפה</td><td class="hide">נתונים ליניאריים וסטציונריים, וצורך להסביר</td></tr>
+        <tr><td>מתי למידה עמוקה עדיפה</td><td class="hide">דפוסים מורכבים ולא ליניאריים, עם הרבה נתונים</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 20–25, 29</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">בבריכה ציבורית מספר המבקרים עולה בכל קיץ ויורד בכל חורף. בנוסף, בכל שנה יש בממוצע יותר מבקרים מבשנה שלפניה. אילו מרכיבים רואים כאן?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="העונתיות מסבירה את הקיץ והחורף, אבל לא את הגידול משנה לשנה.">עונתיות בלבד, כי הכול קשור לעונות השנה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. החזרה השנתית היא עונתיות, והעלייה לאורך השנים היא מגמה.">עונתיות ומגמה</button></li>
+        <li><button data-feedback="הדפוס כאן סדיר וידוע מראש, ולכן הוא לא רעש ולא תנודה ארוכה בלי קצב ברור.">מחזוריות ורעש</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בחודש מסוים <span dir="ltr" style="white-space:nowrap">T = 50</span>, <span dir="ltr" style="white-space:nowrap">S = −5</span>, <span dir="ltr" style="white-space:nowrap">C = 3</span>, והערך שנמדד הוא <span dir="ltr">45</span>. מה הערך של <span dir="ltr">I</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. הסכום של שלושת המרכיבים הוא 48, ו-45 פחות 48 הם מינוס 3."><span dir="ltr" style="white-space:nowrap">I = −3</span></button></li>
+        <li><button data-feedback="הסימן הפוך. הערך שנמדד נמוך מהסכום 48, ולכן הרעש שלילי."><span dir="ltr" style="white-space:nowrap">I = 3</span></button></li>
+        <li><button data-feedback="זה ההפרש בין 45 לבין המגמה בלבד. צריך להוריד גם את S ואת C."><span dir="ltr" style="white-space:nowrap">I = −5</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מפעל רואה גלים בהזמנות: כמה שנים של גאות ואחריהן כמה שנים של שפל, יחד עם מצב הכלכלה. איזה מרכיב מתאר את זה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="לא כל עלייה וירידה היא עונתיות. עונתיות היא דפוס מחזורי קבוע, כמו חגים.">עונתיות, כי הדפוס עולה ויורד</button></li>
+        <li><button data-feedback="אי-סדירות היא רעש אקראי. גל שנמשך שנים וקשור לכלכלה אינו רעש.">אי-סדירות, כי אי אפשר לדעת מתי יגיע השפל</button></li>
+        <li><button data-correct="true" data-feedback="נכון. מחזורי עסקים הם בדיוק הדוגמה בשקף.">מחזוריות, כי זו תנודה לטווח ארוך</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">רשת <span dir="ltr">LSTM</span> חוזה צריכת חשמל של בית. המשפחה עברה דירה ודייר יחיד נכנס במקומה, אבל הרשת ממשיכה לחזות צריכה של משפחה שלמה. איזה חלק לא עשה את שלו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הפלט שגוי כי הזיכרון עצמו לא מעודכן. שער הפלט רק בוחר מה להוציא ממנו.">שער הפלט, כי הפלט הוא שיצא שגוי</button></li>
+        <li><button data-correct="true" data-feedback="נכון. שער השכחה מחליט מה לשכוח, והמידע על המשפחה כבר לא רלוונטי.">שער השכחה, שהיה צריך להוציא את ההרגלים הישנים ממצב התא</button></li>
+        <li><button data-feedback="מצב התא הוא האחסון. ההחלטות מתקבלות בשערים.">מצב התא, שהיה צריך להחליט מה לשמור</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בנק צריך לחזות פדיון חודשי לפי <span dir="ltr">36</span> חודשים. הקשר פשוט וליניארי, והרגולטור דורש הסבר לכל תחזית. מה מתאים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="מודל חדש אינו בהכרח מתאים. כאן יש מעט נתונים ודרישה להסבר.">רשת <span dir="ltr">Transformers</span>, כי היא הכי חדשה</button></li>
+        <li><button data-feedback="למידה עמוקה מתאימה לדפוסים מורכבים ולהרבה נתונים, ו-36 ערכים הם מעט.">רשת <span dir="ltr">LSTM</span>, כי יש לה זיכרון לטווח ארוך</button></li>
+        <li><button data-correct="true" data-feedback="נכון. נתונים ליניאריים וצורך בהסבר הם התנאים שבהם השקף ממליץ עליו.">מודל <span dir="ltr">ARIMA</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">סטודנט מיין את קריאות החיישן לפי הגודל, מהקטן לגדול, ורק אז אימן מודל חיזוי. מה נהרס?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. אחרי המיון השכן של כל ערך הוא ערך דומה בגודלו, ולא מה שנמדד לפניו.">התלות של כל ערך בערכים שקדמו לו בזמן</button></li>
+        <li><button data-feedback="המיון מסתיר את התנודות, אבל יחד איתן נעלמו העונתיות, המגמה האמיתית והסדר.">רק הרעש, ולכן המודל דווקא ישתפר</button></li>
+        <li><button data-feedback="בסדרה עתית המידע נמצא גם בסדר, לא רק בערכים.">שום דבר, כי כל הערכים עדיין נמצאים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">חברת מעליות אוספת רטט של מנועים כל דקה, ורוצה להחליף חלק לפני שהוא נשבר. איך השקף קורא לשימוש הזה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה שימוש בתחום הבריאות, על מטופלים. הרעיון דומה, אבל התחום אחר.">מידול של התקדמות מחלה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. נתוני חיישנים לאורך זמן משמשים לזהות תקלה לפני שהיא קורית.">תחזוקה חזויה (<span dir="ltr">Predictive maintenance</span>)</button></li>
+        <li><button data-feedback="גם זה שימוש בחיישנים, אבל כאן חוזים תקלה ולא כמות חשמל.">חיזוי צריכת אנרגיה</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

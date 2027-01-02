@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>אחסון מידע ב-DNA: מביטים לבסיסים ובחזרה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="42-dna-storage">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. הצפת המידע: לאן מכניסים את הכול</h2>
+    <p>כמות המידע הדיגיטלי בעולם גדלה מהר מאוד. לפי השקף, בשנת <span dir="ltr">2018</span> היו <span dir="ltr">33</span> זטה-בייט (<span dir="ltr">ZB</span>), ולשנת <span dir="ltr">2024</span> התחזית היא <span dir="ltr">175</span> זטה-בייט, בערך פי <span dir="ltr">5</span>.</p>
+    <p>השקף מונה חמישה צדדים של ההצפה:</p>
+    <ul>
+      <li>גידול מסיבי בכמות המידע הדיגיטלי.</li>
+      <li>מגבלות באחסון וביכולת העיבוד.</li>
+      <li>השפעה על עסקים.</li>
+      <li>עלייה בביקוש לבינה מלאכותית (<span dir="ltr">AI</span>) וללמידת מכונה (<span dir="ltr">ML</span>).</li>
+      <li>בעיות של אבטחת מידע ופרטיות.</li>
+    </ul>
+    <p>אמצעי האחסון השתנו לאורך השנים:</p>
+    <table>
+      <thead><tr><th>השנה</th><th>אמצעי האחסון</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">1881</span></td><td>כרטיס ניקוב (<span dir="ltr">Punch card</span>)</td></tr>
+        <tr><td><span dir="ltr">1950</span></td><td>סרט מגנטי (<span dir="ltr">Magnetic tape</span>)</td></tr>
+        <tr><td><span dir="ltr">1963</span></td><td>דיסק קשיח נשלף (<span dir="ltr">Removable hard drive</span>)</td></tr>
+        <tr><td><span dir="ltr">1971</span></td><td>תקליטון (<span dir="ltr">Floppy disc</span>)</td></tr>
+        <tr><td><span dir="ltr">1983</span></td><td>תקליטור (<span dir="ltr">CD-ROM</span>)</td></tr>
+        <tr><td><span dir="ltr">1999</span></td><td>כרטיס זיכרון (<span dir="ltr">SD card</span>)</td></tr>
+        <tr><td><span dir="ltr">2000</span></td><td>זיכרון נייד (<span dir="ltr">USB</span>)</td></tr>
+        <tr><td><span dir="ltr">2013</span></td><td>ענן ענק (<span dir="ltr">Hyper cloud</span>)</td></tr>
+      </tbody>
+    </table>
+    <p>הפרק עוסק באמצעי אחסון אחר לגמרי: המולקולה ששומרת את המידע התורשתי.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 5–6</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. למה דווקא DNA</h2>
+    <p><span class="term" data-term="dna">דנ״א</span> (<span dir="ltr">DNA</span>) בנוי כסליל כפול. כל גדיל הוא שרשרת של נוקלאוטידים, ובכל נוקלאוטיד יש אחד מארבעה בסיסים: <span dir="ltr">A</span>, <span dir="ltr">C</span>, <span dir="ltr">G</span> או <span dir="ltr">T</span>. מול <span dir="ltr">A</span> עומד <span dir="ltr">T</span>, ומול <span dir="ltr">C</span> עומד <span dir="ltr">G</span>.</p>
+    <p>בפרק <a href="32-dna-proteins.html">מדנ״א לחלבון</a> ארבע האותיות האלה החזיקו הוראות לבניית חלבונים. <span class="term" data-term="dna-storage">אחסון ב-DNA</span> משתמש באותן ארבע אותיות כדי להחזיק קובץ: תמונה, טקסט או סרט.</p>
+    <aside class="callout callout-key">
+      <p>קובץ במחשב הוא רצף של <span dir="ltr">0</span> ו-<span dir="ltr">1</span>. מולקולת דנ״א היא רצף של ארבע אותיות. שני ביטים נותנים ארבעה צירופים, ולכן כל אות יכולה להחזיק שני ביטים.</p>
+    </aside>
+    <p>הדרך לשם לקחה עשרות שנים:</p>
+    <table>
+      <thead><tr><th>השנה</th><th>אבן הדרך בשקף</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">1953</span></td><td>גילוי המבנה של הדנ״א</td></tr>
+        <tr><td>שנות ה-60 של המאה ה-20</td><td>רעיון של זיכרון גנטי (<span dir="ltr">Genetic memory</span>)</td></tr>
+        <tr><td><span dir="ltr">1988</span></td><td>אחסון של פיקסלים (<span dir="ltr">Pixel storage</span>)</td></tr>
+        <tr><td><span dir="ltr">2012</span> ו-<span dir="ltr">2013</span></td><td>אחסון מעשי (<span dir="ltr">Practical storage</span>)</td></tr>
+        <tr><td><span dir="ltr">2015</span></td><td>שימוש בקוד <span dir="ltr">RS</span></td></tr>
+        <tr><td><span dir="ltr">2017</span></td><td>השיטה <span dir="ltr">DNA Fountain</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 7–8</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. חמישה שלבים: מקובץ למבחנה ובחזרה</h2>
+    <figure class="flow-figure">
+      <ol class="flow">
+        <li class="flow-step"><strong>1. קידוד</strong><span>הופכים ביטים לרצף של <span dir="ltr">A, C, G, T</span></span></li>
+        <li class="flow-step"><strong>2. סינתזה</strong><span>יוצרים מולקולות דנ״א אמיתיות לפי הרצף</span></li>
+        <li class="flow-step"><strong>3. אחסון</strong><span>שומרים את המולקולות לטווח ארוך</span></li>
+        <li class="flow-step"><strong>4. ריצוף</strong><span>מכשיר קורא את הבסיסים מתוך המולקולות</span></li>
+        <li class="flow-step"><strong>5. שחזור</strong><span>הופכים את הבסיסים בחזרה לביטים, ואת הביטים לקובץ</span></li>
+      </ol>
+      <figcaption>חמשת השלבים של אחסון מידע ואחזורו</figcaption>
+    </figure>
+    <p>בקידוד משתמשים בטבלה שידועה מראש. זו הטבלה בשקפים של <span dir="ltr">DNA Fountain</span>, והיא הטבלה של הפרק:</p>
+    <table dir="ltr">
+      <thead><tr><th>bits</th><th>base</th></tr></thead>
+      <tbody>
+        <tr><td>00</td><td>A</td></tr>
+        <tr><td>01</td><td>C</td></tr>
+        <tr><td>10</td><td>G</td></tr>
+        <tr><td>11</td><td>T</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-warn">
+      <p>בשקפים יש שתי טבלאות שונות. בשקף 9 כתוב <span dir="ltr" style="white-space:nowrap">01 → G</span> ו-<span dir="ltr" style="white-space:nowrap">10 → C</span>, ובשקפים 10 ו-12 כתוב <span dir="ltr" style="white-space:nowrap">01 → C</span> ו-<span dir="ltr" style="white-space:nowrap">10 → G</span>. שתיהן אפשריות, כי בשקף 12 כתוב שהטבלה היא רק דוגמה. בשאלה קוראים קודם איזו טבלה נתונה. מי שכותב ומי שקורא חייבים להשתמש באותה טבלה.</p>
+    </aside>
+    <div class="reveal">
+      <p><strong>תרגיל קצר:</strong> קודדו את הביטים <span dir="ltr">0111001011</span> לפי הטבלה של הפרק.</p>
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>חישוב של האתר, לא מהשקף.</strong> מחלקים לזוגות: <span dir="ltr">01 | 11 | 00 | 10 | 11</span>.</div>
+        <div class="reveal-step">התוצאה: <span dir="ltr">CTAGT</span>.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 9–10, 12</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. קידוד בשיטת DNA Fountain</h2>
+    <p>אם כותבים כל מקטע של הקובץ פעם אחת, אובדן של מולקולה אחת הוא אובדן של מקטע. השיטה <span class="term" data-term="dna-fountain">DNA Fountain</span> לא כותבת מקטעים, אלא <span class="term" data-term="droplet">טיפות</span> (<span dir="ltr">droplets</span>): כל טיפה מערבבת כמה מקטעים יחד.</p>
+    <ol>
+      <li><strong>עיבוד מקדים.</strong> יוצרים קובץ בינארי.</li>
+      <li><strong>חלוקה למקטעים זרים.</strong> מחלקים את הקובץ למקטעים שאינם חופפים, באורך <span dir="ltr">L</span> ביטים. בדוגמה <span dir="ltr" style="white-space:nowrap">L = 4</span>, ובמציאות המקטעים ארוכים יותר.</li>
+      <li><strong><span class="term" data-term="luby-transform">טרנספורם של לובי</span> (<span dir="ltr">Luby Transform, LT</span>).</strong> לפי השקף, זה השלב הקריטי ביותר. בוחרים באקראי כמה מקטעים, ומחברים אותם ביט מול ביט מודולו <span dir="ltr">2</span> (<span dir="ltr">Bitwise addition mod 2</span>). לתוצאה מצרפים מלפנים <span class="term" data-term="seed-dna">seed</span> אקראי, וזו הטיפה.</li>
+      <li><strong>קוד לתיקון שגיאות.</strong> אוסף הטיפות מאפשר לשחזר את המידע גם אם חלק מהן נעלמו בדרך.</li>
+      <li><strong>תרגום לבסיסים.</strong> ממירים כל טיפה לדנ״א לפי הטבלה, ופוסלים רצפים לא תקינים.</li>
+    </ol>
+    <p>חיבור מודולו <span dir="ltr">2</span> עובד כמו שער <span dir="ltr">XOR</span> מ<a href="14-perceptron.html">פרק הפרספטרון</a>: שני ביטים שווים נותנים <span dir="ltr">0</span>, ושני ביטים שונים נותנים <span dir="ltr">1</span>.</p>
+    <p>זו הדוגמה מהשקפים. הקובץ <span dir="ltr">01000001101010100101100101001010</span> מחולק לשמונה מקטעים, שממוספרים מ-<span dir="ltr">0</span> עד <span dir="ltr">7</span>:</p>
+    <figure class="flow-figure">
+      <svg viewBox="0 0 392 270" role="img" aria-label="שמונה מקטעים של ארבעה ביטים. מקטעים 2 ו-4 מתחברים לטיפה 1111, שמקבלת seed 11, הופכת ל-TTT ונדחית. מקטעים 4, 6 ו-7 מתחברים לטיפה 1011, שמקבלת seed 00, הופכת ל-AGT ועוברת." direction="ltr" style="display:block;width:100%;max-width:560px;height:auto;margin:0 auto;font-family:var(--font-ui);direction:ltr">
+        <defs><marker id="a42" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink)"/></marker></defs>
+        <text x="40" y="14" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--ink-soft)">0</text>
+        <rect x="20" y="20" width="40" height="24" rx="7" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1.5"/>
+        <text x="40" y="36" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--ink)">0100</text>
+        <text x="85" y="14" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--ink-soft)">1</text>
+        <rect x="65" y="20" width="40" height="24" rx="7" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1.5"/>
+        <text x="85" y="36" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--ink)">0001</text>
+        <text x="130" y="14" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--ink-soft)">2</text>
+        <rect x="110" y="20" width="40" height="24" rx="7" style="fill:var(--tint-2);stroke:var(--accent);stroke-width:1.5"/>
+        <text x="130" y="36" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--ink)">1010</text>
+        <text x="175" y="14" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--ink-soft)">3</text>
+        <rect x="155" y="20" width="40" height="24" rx="7" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1.5"/>
+        <text x="175" y="36" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--ink)">1010</text>
+        <text x="220" y="14" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--ink-soft)">4</text>
+        <rect x="200" y="20" width="40" height="24" rx="7" style="fill:var(--tint-2);stroke:var(--accent);stroke-width:1.5"/>
+        <text x="220" y="36" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--ink)">0101</text>
+        <text x="265" y="14" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--ink-soft)">5</text>
+        <rect x="245" y="20" width="40" height="24" rx="7" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1.5"/>
+        <text x="265" y="36" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--ink)">1001</text>
+        <text x="310" y="14" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--ink-soft)">6</text>
+        <rect x="290" y="20" width="40" height="24" rx="7" style="fill:var(--tint-2);stroke:var(--accent);stroke-width:1.5"/>
+        <text x="310" y="36" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--ink)">0100</text>
+        <text x="355" y="14" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--ink-soft)">7</text>
+        <rect x="335" y="20" width="40" height="24" rx="7" style="fill:var(--tint-2);stroke:var(--accent);stroke-width:1.5"/>
+        <text x="355" y="36" text-anchor="middle" font-size="11" font-weight="600" style="fill:var(--ink)">1010</text>
+        <path d="M130 44L121.3 82" style="fill:none;stroke:var(--ink);stroke-width:1.5" marker-end="url(#a42)"/>
+        <path d="M220 44L133.0 82" style="fill:none;stroke:var(--ink);stroke-width:1.5" marker-end="url(#a42)"/>
+        <path d="M220 44L280.9 82" style="fill:none;stroke:var(--ink);stroke-width:1.5" marker-end="url(#a42)"/>
+        <path d="M310 44L292.6 82" style="fill:none;stroke:var(--ink);stroke-width:1.5" marker-end="url(#a42)"/>
+        <path d="M355 44L298.4 82" style="fill:none;stroke:var(--ink);stroke-width:1.5" marker-end="url(#a42)"/>
+        <circle cx="120" cy="96" r="13" style="fill:var(--surface);stroke:var(--ink);stroke-width:1.5"/>
+        <text x="120" y="101" text-anchor="middle" font-size="15" font-weight="600" style="fill:var(--ink)">+</text>
+        <path d="M120 109L120 126" style="fill:none;stroke:var(--ink);stroke-width:1.5" marker-end="url(#a42)"/>
+        <rect x="90" y="128" width="60" height="24" rx="7" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1.5"/>
+        <text x="120" y="144" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--ink)">1111</text>
+        <path d="M120 152L120 172" style="fill:none;stroke:var(--ink);stroke-width:1.5" marker-end="url(#a42)"/>
+        <text x="132" y="166" text-anchor="start" font-size="10.5" font-weight="600" style="fill:var(--ink-soft)">+ seed 11</text>
+        <rect x="84" y="174" width="72" height="24" rx="7" style="fill:var(--tint-2);stroke:var(--accent);stroke-width:1.5"/>
+        <text x="120" y="190" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--ink)">111111</text>
+        <path d="M120 198L120 216" style="fill:none;stroke:var(--ink);stroke-width:1.5" marker-end="url(#a42)"/>
+        <rect x="90" y="218" width="60" height="24" rx="7" style="fill:var(--err-bg);stroke:var(--err-line);stroke-width:1.5"/>
+        <text x="120" y="234" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--err-ink)">TTT</text>
+        <text x="120" y="260" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--err-ink)">Reject</text>
+        <circle cx="290" cy="96" r="13" style="fill:var(--surface);stroke:var(--ink);stroke-width:1.5"/>
+        <text x="290" y="101" text-anchor="middle" font-size="15" font-weight="600" style="fill:var(--ink)">+</text>
+        <path d="M290 109L290 126" style="fill:none;stroke:var(--ink);stroke-width:1.5" marker-end="url(#a42)"/>
+        <rect x="260" y="128" width="60" height="24" rx="7" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1.5"/>
+        <text x="290" y="144" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--ink)">1011</text>
+        <path d="M290 152L290 172" style="fill:none;stroke:var(--ink);stroke-width:1.5" marker-end="url(#a42)"/>
+        <text x="302" y="166" text-anchor="start" font-size="10.5" font-weight="600" style="fill:var(--ink-soft)">+ seed 00</text>
+        <rect x="254" y="174" width="72" height="24" rx="7" style="fill:var(--tint-2);stroke:var(--accent);stroke-width:1.5"/>
+        <text x="290" y="190" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--ink)">001011</text>
+        <path d="M290 198L290 216" style="fill:none;stroke:var(--ink);stroke-width:1.5" marker-end="url(#a42)"/>
+        <rect x="260" y="218" width="60" height="24" rx="7" style="fill:var(--ok-bg);stroke:var(--ok-line);stroke-width:1.5"/>
+        <text x="290" y="234" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--ok-ink)">AGT</text>
+        <text x="290" y="260" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--ok-ink)">Pass</text>
+      </svg>
+      <figcaption>שתי טיפות מאותו קובץ. הרצף <span dir="ltr">TTT</span> נדחה, והרצף <span dir="ltr">AGT</span> עובר. שרטוט לפי הדוגמה בעמ׳ 11 ו-12</figcaption>
+    </figure>
+<pre><code>droplet 1 = seg 2 + seg 4
+          = 1010 + 0101 = 1111
+droplet 2 = seg 4 + seg 6 + seg 7
+          = 0101 + 0100 + 1010 = 1011
+
+11|1111 -&gt; 11 11 11 -&gt; TTT  reject
+00|1011 -&gt; 00 10 11 -&gt; AGT  pass</code></pre>
+    <p>הבדיקה בשקף נקראת <span dir="ltr">Homopolymer/GC?</span>. <span class="term" data-term="homopolymer">הומופולימר</span> (<span dir="ltr">Homopolymer</span>) הוא רצף של אותו בסיס שוב ושוב, כמו <span dir="ltr">TTT</span>. לגבי <span dir="ltr">GC</span>, השקף לא מפרט מה נבדק ומה הסף.</p>
+    <p>המולקולה שנכתבת בסוף מכילה יותר מהמידע עצמו. השקף מציג <span dir="ltr" style="white-space:nowrap">72,000</span> מולקולות במבנה הזה:</p>
+    <table dir="ltr">
+      <thead><tr><th>part</th><th>bytes</th><th>bases (nt)</th></tr></thead>
+      <tbody>
+        <tr><td>Adapter</td><td></td><td>24</td></tr>
+        <tr><td>Seed</td><td>4</td><td>16</td></tr>
+        <tr><td>Data payload</td><td>32</td><td>128</td></tr>
+        <tr><td>RS</td><td>2</td><td>8</td></tr>
+        <tr><td>Adapter</td><td></td><td>24</td></tr>
+        <tr><td><strong>Total</strong></td><td></td><td><strong>200</strong></td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-note">
+      <p>חישוב של האתר, לא מהשקף: כל בית הוא <span dir="ltr">8</span> ביטים, כלומר <span dir="ltr">4</span> בסיסים, ולכן <span dir="ltr">32</span> בתים הם <span dir="ltr">128</span> בסיסים. מתוך <span dir="ltr">200</span> בסיסים רק <span dir="ltr">128</span> הם המידע, כלומר <span dir="ltr">64%</span>. הסכום בשקף נכון: <span dir="ltr" style="white-space:nowrap">24 + 16 + 128 + 8 + 24 = 200</span>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 10–12</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. סינתזה, אחסון וריצוף</h2>
+    <aside class="think">
+      <p class="think-q">הסינתזה מוסיפה לשרשרת בסיס אחד בכל סבב. בקצה של כל בסיס חדש יושב חוסם (<span dir="ltr">Blocker</span>). מה היה קורה לרצף בלי החוסם?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>אחרי הבסיס הראשון היה יכול להתחבר מיד עוד אחד, ולא היה אפשר לדעת כמה בסיסים נוספו בסבב. החוסם סוגר את הקצה, ולכן נוסף בדיוק בסיס אחד, ומסירים את החוסם רק כשמתחיל הסבב הבא.</p>
+        </div>
+      </div>
+    </aside>
+    <p><strong><span class="term" data-term="dna-synthesis">סינתזה</span> (<span dir="ltr">Synthesis</span>), הכתיבה.</strong> כאן הרצף שבמחשב הופך לחומר במבחנה. השקף מציג איך נבנה הרצף <span dir="ltr">TGA</span>, בסבבים של שלושה צעדים:</p>
+    <ol>
+      <li><span dir="ltr">Deblock</span>: מסירים את החוסם מהבסיס האחרון בשרשרת.</li>
+      <li><span dir="ltr">Add base w/ blocker</span>: מוסיפים את הבסיס הבא, עם חוסם עליו.</li>
+      <li><span dir="ltr">Oxidize</span>: צעד החמצון. אחריו הבסיס החדש מופיע באיור כחלק מהשרשרת.</li>
+    </ol>
+    <p>מתחילים מ-<span dir="ltr">T</span> חסום. סבב אחד מוסיף את <span dir="ltr">G</span>, וסבב נוסף מוסיף את <span dir="ltr">A</span>.</p>
+    <p><strong>אחסון.</strong> במקום חוות שרתים (<span dir="ltr">Server farms</span>) יש מקפיאים של דנ״א (<span dir="ltr">Freezers of DNA</span>).</p>
+    <p><strong><span class="term" data-term="dna-sequencing">ריצוף</span> (<span dir="ltr">Sequencing</span>), הקריאה.</strong> המולקולות מונחות על משטח, ומכל אחת יש צבר של עותקים. מול הגדיל נבנה גדיל משלים, בסיס אחר בסיס. לכל בסיס יש צבע, והמכשיר מצלם את הצבעים לפי הסדר. באיור הגדיל <span dir="ltr">ACGATG</span> נקרא דרך המשלים שלו: <span dir="ltr">T, G, C, T, A, C</span>. אפשר להשוות ל<a href="39-genome-assembly.html">פרק על הרכבת גנום</a>, שבו הקריאות של המכשיר היו נקודת המוצא.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 13–15</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. שחזור: מתחילים מהטיפה הקלה</h2>
+    <p>אחרי הריצוף יש אוסף של טיפות. לכל טיפה ידוע אילו מקטעים נכנסו אליה, והמקטעים עצמם הם הנעלמים. בדוגמה של השקף יש שלושה מקטעים של ביט אחד, וארבע טיפות:</p>
+    <figure class="flow-figure">
+      <svg viewBox="0 0 320 166" role="img" aria-label="שלושה מקטעים למעלה וארבע טיפות למטה. טיפה i מחוברת רק ל-s1, טיפה ii לשלושת המקטעים, טיפה iii ל-s2 ול-s3, וטיפה iv ל-s1 ול-s2. ערכי הטיפות: 1, 0, 1, 1." direction="ltr" style="display:block;width:100%;max-width:440px;height:auto;margin:0 auto;font-family:var(--font-ui);direction:ltr">
+        <path d="M70 52L40 112" style="fill:none;stroke:var(--accent);stroke-width:2.4"/>
+        <path d="M70 52L120 112" style="fill:none;stroke:var(--ink-soft);stroke-width:1.4"/>
+        <path d="M160 52L120 112" style="fill:none;stroke:var(--ink-soft);stroke-width:1.4"/>
+        <path d="M250 52L120 112" style="fill:none;stroke:var(--ink-soft);stroke-width:1.4"/>
+        <path d="M160 52L200 112" style="fill:none;stroke:var(--ink-soft);stroke-width:1.4"/>
+        <path d="M250 52L200 112" style="fill:none;stroke:var(--ink-soft);stroke-width:1.4"/>
+        <path d="M70 52L280 112" style="fill:none;stroke:var(--ink-soft);stroke-width:1.4"/>
+        <path d="M160 52L280 112" style="fill:none;stroke:var(--ink-soft);stroke-width:1.4"/>
+        <circle cx="70" cy="40" r="13" style="fill:var(--surface);stroke:var(--ink);stroke-width:1.5"/>
+        <text x="70" y="18" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--ink)">s1</text>
+        <circle cx="160" cy="40" r="13" style="fill:var(--surface);stroke:var(--ink);stroke-width:1.5"/>
+        <text x="160" y="18" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--ink)">s2</text>
+        <circle cx="250" cy="40" r="13" style="fill:var(--surface);stroke:var(--ink);stroke-width:1.5"/>
+        <text x="250" y="18" text-anchor="middle" font-size="13" font-weight="600" style="fill:var(--ink)">s3</text>
+        <rect x="24" y="112" width="32" height="28" rx="7" style="fill:var(--tint-2);stroke:var(--accent);stroke-width:1.5"/>
+        <text x="40" y="131" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--ink)">1</text>
+        <text x="40" y="158" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--ink-soft)">i</text>
+        <rect x="104" y="112" width="32" height="28" rx="7" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1.5"/>
+        <text x="120" y="131" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--ink)">0</text>
+        <text x="120" y="158" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--ink-soft)">ii</text>
+        <rect x="184" y="112" width="32" height="28" rx="7" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1.5"/>
+        <text x="200" y="131" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--ink)">1</text>
+        <text x="200" y="158" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--ink-soft)">iii</text>
+        <rect x="264" y="112" width="32" height="28" rx="7" style="fill:var(--surface);stroke:var(--ink-soft);stroke-width:1.5"/>
+        <text x="280" y="131" text-anchor="middle" font-size="14" font-weight="600" style="fill:var(--ink)">1</text>
+        <text x="280" y="158" text-anchor="middle" font-size="12" font-weight="600" style="fill:var(--ink-soft)">iv</text>
+      </svg>
+      <figcaption>קו בין מקטע לטיפה אומר שהמקטע נכנס אליה. טיפה <span dir="ltr">i</span> מכילה מקטע יחיד, ולכן ממנה מתחילים. שרטוט לפי עמ׳ 16</figcaption>
+    </figure>
+    <ol>
+      <li>מוצאים טיפה שמחוברת למקטע <strong>אחד</strong>. הערך שלה הוא הערך של המקטע.</li>
+      <li>מחברים את הערך הזה, מודולו <span dir="ltr">2</span>, לכל טיפה אחרת שהמקטע נכנס אליה, ומוחקים את הקו.</li>
+      <li>עכשיו יש טיפה אחרת עם מקטע אחד. חוזרים עד שכל המקטעים ידועים.</li>
+    </ol>
+    <table>
+      <thead><tr><th>הצעד</th><th>מה יודעים</th><th>מה נשאר בטיפות</th></tr></thead>
+      <tbody>
+        <tr><td>טיפה <span dir="ltr">i</span> מכילה רק את <span dir="ltr">s1</span></td><td><span dir="ltr">s1 = 1</span></td><td><span dir="ltr">ii: 0 + 1 = 1</span>, <span dir="ltr">iv: 1 + 1 = 0</span></td></tr>
+        <tr><td>טיפה <span dir="ltr">iv</span> מכילה עכשיו רק את <span dir="ltr">s2</span></td><td><span dir="ltr">s2 = 0</span></td><td><span dir="ltr">ii: 1 + 0 = 1</span>, <span dir="ltr">iii: 1 + 0 = 1</span></td></tr>
+        <tr><td>טיפות <span dir="ltr">ii</span> ו-<span dir="ltr">iii</span> מכילות רק את <span dir="ltr">s3</span></td><td><span dir="ltr">s3 = 1</span></td><td>שתיהן מסכימות על <span dir="ltr">1</span></td></tr>
+      </tbody>
+    </table>
+    <p>הקובץ המשוחזר: <span dir="ltr" style="white-space:nowrap">1, 0, 1</span>. השקף נעצר כשבשתי הטיפות האחרונות נשאר הערך <span dir="ltr">1</span>, וזה הערך של <span dir="ltr">s3</span>.</p>
+    <aside class="callout callout-key">
+      <p>שתי טיפות נתנו את אותו <span dir="ltr">s3</span>. לכן אם אחת מהן הייתה הולכת לאיבוד, הקובץ עדיין היה משוחזר. בשביל זה יוצרים יותר טיפות ממספר המקטעים.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 16</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. תרגול מודרך: משחזרים קובץ מארבע טיפות</h2>
+    <div class="hints">
+      <p class="hints-q">קובץ חולק לשלושה מקטעים של שני ביטים: <span dir="ltr">s1</span>, <span dir="ltr">s2</span>, <span dir="ltr">s3</span>. התקבלו ארבע טיפות, בלי <span dir="ltr">seed</span>:<br><span dir="ltr" style="white-space:nowrap">d1 = s2 = 01</span><br><span dir="ltr" style="white-space:nowrap">d2 = s1 + s2 = 11</span><br><span dir="ltr" style="white-space:nowrap">d3 = s1 + s3 = 01</span><br><span dir="ltr" style="white-space:nowrap">d4 = s1 + s2 + s3 = 00</span><br>מצאו את שלושת המקטעים, בדקו עם הטיפה הרביעית, וכתבו את הקובץ כרצף בסיסים לפי הטבלה של הפרק.</p>
+      <div class="hint">איזו טיפה מכילה מקטע אחד בלבד? ממנה מתחילים.</div>
+      <div class="hint">מחברים את הערך שנמצא לטיפה <span dir="ltr">d2</span>, ביט מול ביט מודולו <span dir="ltr">2</span>. זוכרים ש-<span dir="ltr" style="white-space:nowrap">1 + 1 = 0</span>.</div>
+      <div class="hint">עכשיו ידוע <span dir="ltr">s1</span>. איזו טיפה מכילה את <span dir="ltr">s1</span> ועוד מקטע אחד שעדיין לא ידוע?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>מתחילים:</strong> טיפה <span dir="ltr">d1</span> מכילה רק את <span dir="ltr">s2</span>, ולכן <span dir="ltr" style="white-space:nowrap">s2 = 01</span>.</div>
+          <div class="reveal-step"><strong>טיפה <span dir="ltr">d2</span>:</strong> <span dir="ltr" style="white-space:nowrap">s1 = 11 + 01 = 10</span>.</div>
+          <div class="reveal-step"><strong>טיפה <span dir="ltr">d3</span>:</strong> <span dir="ltr" style="white-space:nowrap">s3 = 01 + 10 = 11</span>.</div>
+          <div class="reveal-step"><strong>בדיקה בטיפה <span dir="ltr">d4</span>:</strong> <span dir="ltr" style="white-space:nowrap">10 + 01 + 11 = 00</span>. מתאים.</div>
+          <div class="reveal-step"><strong>הקובץ:</strong> <span dir="ltr">10 01 11</span>, ובבסיסים <span dir="ltr">GCT</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 11–12, 16. התרגיל עצמו חדש, והחישוב לפי השיטה שבפרק</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. יתרונות מול אתגרים</h2>
+    <table>
+      <thead><tr><th>היתרון</th><th>מה כתוב בשקף</th></tr></thead>
+      <tbody>
+        <tr><td>צפיפות</td><td>גרם אחד של דנ״א יכול לאחסן בערך <span dir="ltr">215</span> פטה-בייט (פטה הוא <span dir="ltr">10<sup>15</sup></span>)</td></tr>
+        <tr><td>אורך חיים ויציבות</td><td>אלפי שנים עד מיליוני שנים, בתנאים הנכונים</td></tr>
+        <tr><td>תחזוקה נמוכה</td><td>אחרי הקידוד והאחסון אין צורך בתחזוקה שוטפת או בחשמל</td></tr>
+        <tr><td>קיימות סביבתית</td><td>החומרים מתכלים, בניגוד לפסולת אלקטרונית</td></tr>
+        <tr><td>שליפה</td><td>הריצוף קורא בדיוק גבוה. היום הוא איטי ממדיה אלקטרונית, אבל משתפר מהר</td></tr>
+        <tr><td>אבטחה</td><td>אפשר להצפין ברמה המולקולרית, ואפשר להחביא פיזית</td></tr>
+        <tr><td>תאימות ביולוגית</td><td>אפשר לשלב במערכות ביולוגיות, לביואינפורמטיקה ולרפואה</td></tr>
+      </tbody>
+    </table>
+    <table>
+      <thead><tr><th>האתגר</th><th>מה כתוב בשקף</th></tr></thead>
+      <tbody>
+        <tr><td>עלות</td><td>סינתזה וריצוף עדיין יקרים מאוד</td></tr>
+        <tr><td>מהירות</td><td>קריאה וכתיבה איטיות לעומת דיסק קשיח או <span dir="ltr">SSD</span></td></tr>
+        <tr><td>שגיאות</td><td>הסינתזה והריצוף אינם מושלמים, ולכן צריך מערכות לתיקון שגיאות</td></tr>
+        <tr><td>תנאי אחסון</td><td>טמפרטורה נמוכה וסביבה יבשה, תשתית שעלולה להיות מורכבת ויקרה</td></tr>
+        <tr><td>המרת הנתונים</td><td>ההמרה לדנ״א וניהול הנתונים דורשים מיומנות וציוד מתקדם</td></tr>
+        <tr><td>שימוש יומיומי</td><td>מתאים לארכיון לטווח ארוך, לא לגישה מהירה ותדירה</td></tr>
+        <tr><td>תאימות</td><td>אין תקנים אוניברסליים בין מערכות שונות</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-note">
+      <p>בשקף היתרונות כתוב שאין צורך בתחזוקה שוטפת, ובשקף האתגרים כתוב שצריך תנאי אחסון מיוחדים. אין כאן סתירה: לא מעבירים את הנתונים ממכשיר למכשיר, אבל כן שומרים על קור ועל יובש.</p>
+    </aside>
+    <div class="reveal">
+      <p><strong>כמה זה צפוף?</strong> כמה דנ״א היה נדרש לכל המידע של שנת <span dir="ltr">2024</span>, <span dir="ltr">175</span> זטה-בייט, לפי <span dir="ltr">215</span> פטה-בייט לגרם?</p>
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>חישוב של האתר, לא מהשקף.</strong> זטה-בייט אחד הוא מיליון פטה-בייט, ולכן <span dir="ltr" style="white-space:nowrap">175 ZB = 175,000,000 PB</span>.</div>
+        <div class="reveal-step"><span dir="ltr" style="white-space:nowrap">175,000,000 / 215 ≈ 814,000</span> גרם, כלומר בערך <span dir="ltr">814</span> קילוגרם. זה חשבון של צפיפות בלבד, בלי עלות וזמן.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 17–18</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>חמשת השלבים לפי הסדר</td><td class="hide">קידוד, סינתזה, אחסון, ריצוף, שחזור</td></tr>
+        <tr><td>כמה ביטים מחזיק בסיס אחד</td><td class="hide">2</td></tr>
+        <tr><td>מה יש בטיפה ב-<span dir="ltr">DNA Fountain</span></td><td class="hide">חיבור מודולו 2 של כמה מקטעים אקראיים, ועוד <span dir="ltr">seed</span></td></tr>
+        <tr><td>למה הרצף <span dir="ltr">TTT</span> נדחה</td><td class="hide">הוא הומופולימר: אותו בסיס שוב ושוב</td></tr>
+        <tr><td>מאיזו טיפה מתחילים לשחזר</td><td class="hide">מטיפה שמכילה מקטע אחד בלבד</td></tr>
+        <tr><td>שלושת הצעדים בסבב סינתזה</td><td class="hide"><span dir="ltr">Deblock</span>, <span dir="ltr">Add base w/ blocker</span>, <span dir="ltr">Oxidize</span></td></tr>
+        <tr><td>הצפיפות של גרם דנ״א</td><td class="hide">בערך 215 פטה-בייט</td></tr>
+        <tr><td>לאיזה שימוש זה מתאים</td><td class="hide">ארכיון לטווח ארוך, לא גישה יומיומית</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-10.pdf</span>, עמ׳ 9–18</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>בדקו את עצמכם</h2>
+
+    <div class="quiz">
+      <p class="quiz-q">טיפה נבנית משלושה מקטעים: <span dir="ltr">1100</span>, <span dir="ltr">1010</span> ו-<span dir="ltr">0110</span>. ה-<span dir="ltr">seed</span> הוא <span dir="ltr">00</span>. מה יקרה לטיפה הזאת בשלב הבדיקה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="כדאי לחבר שוב: 1100 ועוד 1010 הם 0110, ועם 0110 נוסף מתקבל 0000. אין כאן רצף מעורב.">היא תעבור, כי נשאר בה רצף מעורב של בסיסים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. חיבור מודולו 2 נותן 0000, ועם ה-seed מתקבל 000000, כלומר AAA. זה הומופולימר.">היא תידחה, כי כל הבסיסים בה זהים</button></li>
+        <li><button data-feedback="מספר המקטעים אינו סיבה לפסילה. הטיפה השנייה בשקף מערבבת שלושה מקטעים ועוברת.">היא תידחה, כי ערבבו בה שלושה מקטעים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">קובץ נכתב עם הטבלה <span dir="ltr" style="white-space:nowrap">01 → C</span>, <span dir="ltr" style="white-space:nowrap">10 → G</span>, ומישהו קורא אותו עם הטבלה <span dir="ltr" style="white-space:nowrap">01 → G</span>, <span dir="ltr" style="white-space:nowrap">10 → C</span>. מה יקרה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="האותיות זהות, אבל המשמעות של C ושל G שונה, ולכן הביטים יוצאים שונים.">שום דבר, כי לשתי הטבלאות אותן ארבע אותיות</button></li>
+        <li><button data-feedback="A ו-T מקודדים בשתי הטבלאות באותה צורה, ולכן הזוגות 00 ו-11 נקראים נכון.">כל הביטים בקובץ יתהפכו</button></li>
+        <li><button data-correct="true" data-feedback="נכון. רק C ו-G הוחלפו בין הטבלאות, ולכן כל 01 נקרא 10, ולהפך.">זוגות <span dir="ltr">00</span> ו-<span dir="ltr">11</span> ייקראו נכון, וזוגות <span dir="ltr">01</span> ו-<span dir="ltr">10</span> יתחלפו ביניהם</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">נוצרו ארבע טיפות של ביט אחד: <span dir="ltr" style="white-space:nowrap">{1} = 1</span>, <span dir="ltr" style="white-space:nowrap">{1,2} = 1</span>, <span dir="ltr" style="white-space:nowrap">{2,3} = 0</span>, <span dir="ltr" style="white-space:nowrap">{1,3} = 1</span>. הטיפה האחרונה אבדה. מה אפשר לומר על הקובץ?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. הראשון הוא 1. מהטיפה השנייה המקטע השני הוא 0, ומהשלישית המקטע השלישי הוא 0. הטיפה שאבדה לא הייתה נחוצה.">הוא משוחזר במלואו: <span dir="ltr" style="white-space:nowrap">1, 0, 0</span></button></li>
+        <li><button data-feedback="s3 נמצא גם בטיפה של המקטעים 2 ו-3, ולכן אפשר להגיע אליו דרך s2.">המקטע <span dir="ltr">s3</span> אבד, כי הטיפה האחרונה הכילה אותו</button></li>
+        <li><button data-feedback="שני המקטעים הראשונים נכונים. בטיפה השלישית הערך הוא 0 והמקטע השני הוא 0, ולכן גם השלישי הוא 0.">הוא משוחזר במלואו: <span dir="ltr" style="white-space:nowrap">1, 0, 1</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">התקבלו רק שלוש טיפות: <span dir="ltr" style="white-space:nowrap">{1,2}</span>, <span dir="ltr" style="white-space:nowrap">{2,3}</span> ו-<span dir="ltr" style="white-space:nowrap">{1,3}</span>. מה קורה כשמנסים לשחזר בשיטה של הפרק?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="טיפה עם שני נעלמים נותנת רק את הסכום שלהם, לא את הערך של כל אחד.">מתחילים מהטיפה הראשונה ומקבלים ממנה את <span dir="ltr">s1</span> ואת <span dir="ltr">s2</span></button></li>
+        <li><button data-feedback="המספר מספיק לכאורה, אבל השיטה צריכה טיפה שאפשר להתחיל ממנה.">משחזרים הכול, כי יש שלוש טיפות לשלושה מקטעים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. השיטה מתחילה מטיפה עם מקטע אחד, וכאן אין אף אחת כזאת.">אין מאיפה להתחיל, כי בכל טיפה יש שני מקטעים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בסבב אחד של סינתזה נשכח הצעד <span dir="ltr">Deblock</span>, וכל השאר בוצע כרגיל. מה התוצאה הצפויה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. החוסם סוגר את קצה השרשרת, וכל עוד לא הוסר אין למה להתחבר.">הבסיס החדש לא יתחבר, והרצף יהיה קצר באות אחת</button></li>
+        <li><button data-feedback="זה מה שהיה קורה בלי חוסם כלל. כאן החוסם דווקא נשאר במקומו.">יתחברו כמה בסיסים ברצף</button></li>
+        <li><button data-feedback="הסדר נקבע לפי סדר ההוספה. החוסם קובע רק אם אפשר להוסיף.">הרצף ייקרא הפוך</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ארבעה גופים שוקלים אחסון ב-<span dir="ltr">DNA</span>. למי זה מתאים ביותר לפי השקפים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="קריאה וכתיבה בדנ״א איטיות, וזה חסם לגישה מהירה ותדירה.">לאפליקציית מסחר שקוראת מחירים בכל שנייה</button></li>
+        <li><button data-feedback="עלות הסינתזה והריצוף עדיין גבוהה מאוד, וכתיבה יומית היא שימוש תדיר.">לחנות קטנה שרוצה גיבוי יומי זול</button></li>
+        <li><button data-correct="true" data-feedback="נכון. צפיפות גבוהה, אורך חיים ותחזוקה נמוכה מתאימים לארכיון, והאיטיות כמעט לא מפריעה.">לארכיון שישמור סרטים היסטוריים ויקרא אותם לעתים רחוקות</button></li>
+        <li><button data-feedback="עריכה דורשת קריאה וכתיבה כל הזמן, וזה בדיוק השימוש שהשקף שולל.">לשירות ענן שעורך מסמכים משותפים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">צוות מציע לוותר על השדה <span dir="ltr">RS</span> ועל הטיפות העודפות, ולכתוב כל מקטע פעם אחת. מה הסיכון העיקרי?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="פחות תוספות דווקא מגדילות את חלק המידע בכל מולקולה.">המולקולות יהיו צפופות פחות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הסינתזה והריצוף אינם מושלמים, והיתירות היא שמאפשרת לשחזר למרות זאת.">שגיאה או אובדן של מולקולה אחת יהפכו לאובדן מידע</button></li>
+        <li><button data-feedback="התרגום נעשה לפי הטבלה, והוא לא תלוי בשדה RS.">לא יהיה אפשר לתרגם ביטים לבסיסים</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

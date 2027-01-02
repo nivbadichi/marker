@@ -1,7 +1,8 @@
 /* =====================================================================
    שיטות בתכנון אלגוריתמים (3520100) · פרופ' אביבית לוי · שנקר, תשפ"ז
-   Built from the syllabus, the decks approximation-algorithms, lp-approximation and
-   finding-similar-items (two parts; part 2 continues part 1) in sources/.
+   Built from the syllabus and the decks in sources/: approximation-algorithms, lp-approximation,
+   finding-similar-items (two parts; part 2 continues part 1), clustering, advertising-web, and
+   recommender-systems up to page 37 (part 1; latent factors, page 38 on, not taught yet).
    The course is still running: meetings not taught yet are chapters with
    soon: true (see CLAUDE.md, "A course that is still running").
    Exercises 1-2 carry student-written solutions (owner's order 2026-12-24, no names); 3-4 are questions only.
@@ -12,7 +13,7 @@ window.COURSE = {
   titleEn: 'Methods in Algorithm Design',
   subtitle: 'שנקר · הנדסת תוכנה · תשפ״ז',
   lecturer: 'פרופ׳ אביבית לוי',
-  intro: '<p>שיטות לתכנון אלגוריתמים כשאין דרך מהירה למצוא את הפתרון המדויק או כשהנתונים עצומים או מגיעים בהדרגה: אלגוריתמי קירוב, קירוב בעזרת תכנון ליניארי, מציאת פריטים דומים עם <span dir="ltr">Minhash</span> ו-<span dir="ltr">LSH</span>, אשכולות (<span dir="ltr">Clustering</span>). הכול לפי השקפים של הקורס.</p>',
+  intro: '<p>שיטות לתכנון אלגוריתמים כשאין דרך מהירה למצוא את הפתרון המדויק או כשהנתונים עצומים או מגיעים בהדרגה: אלגוריתמי קירוב, קירוב בעזרת תכנון ליניארי, מציאת פריטים דומים עם <span dir="ltr">Minhash</span> ו-<span dir="ltr">LSH</span>, אשכולות (<span dir="ltr">Clustering</span>), פרסום ברשת ומערכות המלצה. הכול לפי השקפים של הקורס.</p>',
 
   banner: {
     title: 'הבחינה ותנאי המעבר',
@@ -88,6 +89,32 @@ window.COURSE = {
       ]
     },
     {
+      title: 'פרסום ברשת (Advertising on the Web)',
+      modules: [
+        { id: '27-online-matching', title: 'אלגוריתמים מקוונים ושידוך מקוון (Online Matching)', short: 'שידוך מקוון',
+          desc: 'פרסום לפי ביצועים, אלגוריתמים מקוונים, יחס תחרותי, ולמה החמדן לשידוך מקוון מגיע לפחות לחצי', minutes: 30, sources: ['advertising-web.pdf'] },
+        { id: '28-adwords-balance', title: 'בעיית AdWords והאלגוריתם BALANCE', short: 'AdWords ו-BALANCE',
+          desc: 'דירוג לפי הצעה כפול CTR, תקציבים, החמדן מול BALANCE, וההוכחה ליחס 3/4 בשני מפרסמים', minutes: 35, sources: ['advertising-web.pdf'] },
+        { id: '29-balance-general', title: 'האלגוריתם BALANCE במקרה הכללי', short: 'BALANCE הכללי',
+          desc: 'הקלט הגרוע שנותן ⁦1−1/e⁩, ומה משנים כשההצעות והתקציבים שונים', minutes: 30, sources: ['advertising-web.pdf'] },
+        { id: '30-adwords-implementation', title: 'מימוש AdWords: התאמת הצעות', short: 'מימוש AdWords',
+          desc: 'טבלאות גיבוב להצעות, זיכרון, והתאמת זרם מסמכים בעזרת סטטוס וסדר מילים', minutes: 30, sources: ['advertising-web.pdf'] }
+      ]
+    },
+    {
+      title: 'מערכות המלצה (Recommendation Systems)',
+      modules: [
+        { id: '31-recommender-model', title: 'מערכות המלצה: המודל ומטריצת התועלת', short: 'מודל ההמלצה',
+          desc: 'למה צריך מסננים כשיש שפע, איך מתארים העדפות במטריצה דלילה, ואילו בעיות צריך לפתור', minutes: 20, sources: ['recommender-systems.pdf'] },
+        { id: '32-content-based', title: 'המלצה מבוססת תוכן (Content-based) ו-TF-IDF', short: 'מבוסס תוכן',
+          desc: 'פרופילים של פריטים ושל משתמשים, ניקוד TF-IDF וניבוי לפי קוסינוס', minutes: 25, sources: ['recommender-systems.pdf'] },
+        { id: '33-collaborative-filtering', title: 'סינון שיתופי (Collaborative Filtering)', short: 'סינון שיתופי',
+          desc: 'מוצאים משתמשים או פריטים דומים ומנבאים דירוג בממוצע משוקלל', minutes: 35, sources: ['recommender-systems.pdf'] },
+        { id: '34-hybrid-evaluation', title: 'שיטות משולבות, הערכת המלצות וסיבוכיות', short: 'הערכה וסיבוכיות',
+          desc: 'משלבים גישות, מודדים ניבויים עם RMSE, ספירמן ו-ROC, ומבינים מה יקר בחישוב', minutes: 25, sources: ['recommender-systems.pdf'] }
+      ]
+    },
+    {
       title: 'תרגילים ופתרונות',
       modules: [
         { id: '43-ex1-approximation', title: 'תרגיל 1: אלגוריתמי קירוב', short: 'תרגיל 1: קירוב',
@@ -104,7 +131,7 @@ window.COURSE = {
       title: 'מבחני תרגול',
       modules: [
         { id: '42-review-checklists', title: 'רשימות בדיקה לחזרה, לפי יחידה', short: 'רשימות חזרה',
-          desc: 'לכל אחת מחמש היחידות: מה כדאי שתדעו לכתוב או לחשב בעצמכם, עם קישור לפרק', minutes: 20, sources: ['approximation-algorithms.pdf', 'lp-approximation.pdf', 'finding-similar-items-1.pdf', 'finding-similar-items-2.pdf', 'clustering.pdf'] },
+          desc: 'לכל אחת משבע היחידות: מה כדאי שתדעו לכתוב או לחשב בעצמכם, עם קישור לפרק', minutes: 20, sources: ['approximation-algorithms.pdf', 'lp-approximation.pdf', 'finding-similar-items-1.pdf', 'finding-similar-items-2.pdf', 'clustering.pdf', 'advertising-web.pdf', 'recommender-systems.pdf'] },
         { id: '19-mock-exam-easy', title: 'מבחן תרגול: רמה קלה', short: 'מבחן תרגול: קל',
           desc: 'מבחן תרגול שנכתב לאתר: הפעלה של רעיון אחד מפרק על מקרה קטן וחדש, עם פתרונות מאחורי כפתור', minutes: 135,
           sources: ['approximation-algorithms.pdf', 'lp-approximation.pdf', 'finding-similar-items-1.pdf', 'finding-similar-items-2.pdf', 'clustering.pdf'] },
@@ -128,6 +155,8 @@ window.COURSE = {
       { title: 'מציאת פריטים דומים, חלק א׳: מסמכים, Minhash ו-LSH', file: 'finding-similar-items-1.pdf', pages: 50 },
       { title: 'מציאת פריטים דומים, חלק ב׳: מדדי מרחק ומשפחות LSH', file: 'finding-similar-items-2.pdf', pages: 30 },
       { title: 'אשכולות (Clustering)', file: 'clustering.pdf', pages: 60 },
+      { title: 'פרסום ברשת (Advertising on the Web)', file: 'advertising-web.pdf', pages: 45 },
+      { title: 'מערכות המלצה (Recommender Systems)', file: 'recommender-systems.pdf', pages: 69 },
     ] }
   ]
 };

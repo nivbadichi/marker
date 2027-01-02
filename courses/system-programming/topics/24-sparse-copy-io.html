@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>קוראים, מדלגים וכותבים: ה-IO של sparse_copy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="24-sparse-copy-io">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. התוכנית התחילה, ועכשיו היא עובדת</h2>
+    <p>ב<a href="23-elf-loading-to-main.html">פרק הקודם</a> <span dir="ltr">PID 4121</span> הגיע סוף סוף לשורה הראשונה של <span dir="ltr">main()</span>. מכאן רץ הקוד של <span dir="ltr">sparse_copy</span> עצמה. היא עושה עבודה אחת: מעתיקה קובץ של <span dir="ltr">10 MB</span>, ולא שומרת בעותק את החלקים שכולם אפסים.</p>
+    <p>אפשר לחשוב על מי שמעתיק מחברת ביד. כשהוא מגיע לעמוד ריק הוא לא "מעתיק" אותו. הוא רושם לעצמו לדלג עמוד אחד, וממשיך. בסוף לשתי המחברות אותם מספרי עמודים, אבל בעותק הושקע פחות דיו.</p>
+    <p>זה המצב שממנו מתחילים:</p>
+    <table>
+      <thead><tr><th>מבנה ב-<span dir="ltr">kernel</span></th><th>הערך של <span dir="ltr">PID 4121</span></th><th>מה זה אומר</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">task_struct</span></td><td><span dir="ltr">0xffff888103c04000</span>, <span dir="ltr">comm = "sparse_copy"</span></td><td>האב הוא <span dir="ltr">bash</span> (<span dir="ltr">4120</span>), והוא ממתין ב-<span dir="ltr">wait4()</span></td></tr>
+        <tr><td><span dir="ltr">mm_struct</span> / <span dir="ltr">CR3</span></td><td><span dir="ltr">0xffff888104a25000</span> / <span dir="ltr">0x107a00000</span></td><td>מרחב הכתובות ש-<span dir="ltr">execve()</span> בנה</td></tr>
+        <tr><td><span dir="ltr">files_struct</span></td><td><span dir="ltr">0xffff888102b84800</span>, <span dir="ltr">count = 1</span></td><td>טבלה פרטית. <span dir="ltr">fd[0..2]</span> מצביעים על <span dir="ltr">0xffff888109c11200</span>, המסוף <span dir="ltr">/dev/pts/3</span></td></tr>
+        <tr><td>המתאר הפנוי הנמוך ביותר</td><td><span dir="ltr">fd[3] == NULL</span></td><td>ה-<span dir="ltr">openat()</span> הבא יחזיר <span dir="ltr">3</span></td></tr>
+        <tr><td><span dir="ltr">argv[1]</span></td><td><span dir="ltr">sparse_input_10mb.txt</span></td><td>שם קובץ הקלט, בדיוק כמו ש-<span dir="ltr">bash</span> פירק מהשורה</td></tr>
+      </tbody>
+    </table>
+    <p>כל הערכים האלה זהים לאלה שבפרקים הקודמים. אין כאן מצב חדש, אלא המשך ישיר.</p>
+    <aside class="callout callout-key">
+      <p>התוכנית לא רואה אף כתובת מהטבלה. היא מחזיקה רק מספרים קטנים, <span dir="ltr">3</span> ו-<span dir="ltr">4</span>, וכל קריאת מערכת מתחילה בתרגום של המספר דרך טבלת המתארים הפרטית של התהליך.</p>
+    </aside>
+    <aside class="callout callout-note">
+      <p>ב<a href="16-copy-program-trace.html">מעקב אחרי <span dir="ltr">my_cp_prog</span></a> (הרצאה 5) <span dir="ltr">PID 4120</span> היה תוכנית ההעתקה. בסיפור הזה <span dir="ltr">4120</span> הוא <span dir="ltr">bash</span>, ותוכנית ההעתקה היא <span dir="ltr">4121</span>. אלה שתי דוגמאות נפרדות. הפרק הזה מניח שהמעקב ההוא מוכר, ומתעכב רק על מה שחדש.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">exit-and-wait4.pdf</span>, עמ׳ 1–2. דימוי המחברת נכתב לאתר</p>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>2. פתיחת הקלט: openat ו-fd 3</h2>
+<pre><code>int fd_in = openat(AT_FDCWD, argv[1], O_RDONLY | O_CLOEXEC);</code></pre>
+    <p>בהרצאה 5 התוכנית קראה ל-<span dir="ltr">open()</span>, ו-<span dir="ltr">glibc</span> העבירה ל-<span dir="ltr">kernel</span> את <span dir="ltr">openat</span>. השקף הזה אומר את זה ככלל: גם מי שכותב <span dir="ltr">open()</span> מגיע ב-<span dir="ltr">x86-64</span> ל-<span class="term" data-term="openat"><span dir="ltr">SYS_openat</span></span>, מספר <span dir="ltr">257</span>. ההבדל הוא הארגומנט הראשון, שאומר מאיזו תיקייה מתחיל נתיב יחסי:</p>
+    <table>
+      <thead><tr><th>אוגר</th><th>ערך</th><th>משמעות</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">RDI</span></td><td><span dir="ltr">-100</span>, כלומר <span dir="ltr">AT_FDCWD</span></td><td>להתחיל מהתיקייה הנוכחית של התהליך</td></tr>
+        <tr><td><span dir="ltr">RSI</span></td><td><span dir="ltr">"sparse_input_10mb.txt"</span></td><td>הנתיב, יחסי</td></tr>
+        <tr><td><span dir="ltr">RDX</span></td><td><span dir="ltr">O_RDONLY|O_CLOEXEC</span></td><td>לקריאה בלבד, ולסגור ב-<span dir="ltr">execve()</span></td></tr>
+      </tbody>
+    </table>
+    <p>בתוך ה-<span dir="ltr">kernel</span> הפונקציה <span dir="ltr">do_sys_openat2()</span> עושה ארבעה צעדים:</p>
+    <ol>
+      <li><strong>פענוח הנתיב</strong>, החל מ-<span dir="ltr">task-&gt;fs-&gt;pwd</span>, שהוא <span dir="ltr">/home/itzhak/SysProg</span> על <span dir="ltr">/dev/nvme0n1p3</span>.</li>
+      <li><strong>בדיקת הרשאה</strong>: האם ל-<span dir="ltr">euid = 1000</span> יש ביט קריאה (<span dir="ltr">r</span>), ומציאת ה-<span dir="ltr">inode</span> ב-<span dir="ltr">EXT4</span>.</li>
+      <li><strong>הקצאת <span dir="ltr">struct file</span></strong> חדש בכתובת <span dir="ltr">0xffff888109c11600</span>, עם <span dir="ltr">f_pos = 0</span>, <span dir="ltr">f_flags = O_RDONLY</span> ו-<span dir="ltr">f_count = 1</span>.</li>
+      <li><strong>חיבור למספר</strong>: <span dir="ltr">fdt-&gt;fd[3] = 0xffff888109c11600</span>, הדלקת ביט 3 גם ב-<span dir="ltr">open_fds</span> וגם ב-<span dir="ltr">close_on_exec</span>, והחזרת <span dir="ltr">3</span> ב-<span dir="ltr">RAX</span>.</li>
+    </ol>
+    <aside class="think">
+      <p class="think-q"><span dir="ltr">sparse_copy</span> פותחת את הקובץ עם <span dir="ltr">O_CLOEXEC</span>, אבל היא עצמה לא קוראת ל-<span dir="ltr">execve()</span> אף פעם. מה הדגל עושה בריצה הזו, ומתי הוא היה חשוב?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>בריצה הזו הוא לא משנה כלום, חוץ מביט אחד שנדלק במפה <span dir="ltr">close_on_exec</span>. הסגירה קורית רק בתוך <span dir="ltr">execve()</span>, ולכאן היא לא מגיעה. מי שיסגור את המתאר הוא <span dir="ltr">close(3)</span>.</p>
+          <p>הדגל היה חשוב אילו התוכנית הייתה יוצרת בן, והבן היה מריץ תוכנית אחרת. בלי הסימון, התוכנית האחרת הייתה מקבלת את קובץ הקלט פתוח. ההסבר המלא נמצא ב<a href="22-execve-point-of-no-return.html">פרק על <span dir="ltr">execve()</span></a>.</p>
+        </div>
+      </div>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">exit-and-wait4.pdf</span>, עמ׳ 4. ההשוואה ל-<span dir="ltr">open()</span>: <span dir="ltr">lecture-05.pdf</span>, עמ׳ 13</p>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>3. פתיחת הפלט: fd 4, וחישוב ההרשאות עם umask</h2>
+    <p>קובץ הפלט, <span dir="ltr">sparse_output_10mb.txt</span>, עוד לא קיים. לכן הפתיחה מבקשת גם ליצור אותו, עם <span dir="ltr">O_CREAT</span> וההרשאות <span dir="ltr">0644</span>. אחרי שתי הפתיחות, טבלת המתארים של <span dir="ltr">PID 4121</span> נראית כך:</p>
+    <table>
+      <thead><tr><th>מתאר</th><th>מה מאחוריו</th><th>כתובת ה-<span dir="ltr">struct file</span></th><th><span dir="ltr">f_pos</span> ודגלים</th><th>נסגר ב-<span dir="ltr">exec</span>?</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">fd[0..2]</span></td><td>המסוף <span dir="ltr">/dev/pts/3</span></td><td><span dir="ltr">0xffff888109c11200</span>, משותף עם <span dir="ltr">bash</span></td><td><span dir="ltr">O_RDWR</span></td><td>לא (0)</td></tr>
+        <tr><td><span dir="ltr">fd[3]</span></td><td><span dir="ltr">sparse_input_10mb.txt</span></td><td><span dir="ltr">0xffff888109c11600</span>, פרטי</td><td><span dir="ltr">f_pos=0</span>, <span dir="ltr">O_RDONLY</span></td><td>כן (1)</td></tr>
+        <tr><td><span dir="ltr">fd[4]</span></td><td><span dir="ltr">sparse_output_10mb.txt</span></td><td><span dir="ltr">0xffff888109c11a00</span>, פרטי</td><td><span dir="ltr">f_pos=0</span>, <span dir="ltr">O_WRONLY|O_CREAT</span></td><td>כן (1)</td></tr>
+        <tr><td><span dir="ltr">fd[5]</span></td><td>פנוי</td><td><span dir="ltr">NULL</span></td><td>אין</td><td>אין</td></tr>
+      </tbody>
+    </table>
+    <p>העמודה האחרונה היא הביט במפה <span dir="ltr">close_on_exec</span>. "פרטי" אומר ש-<span dir="ltr">f_count = 1</span>: רק מתאר אחד, בתהליך אחד, מצביע על הרשומה. במסוף המצב אחר. על הרשומה שלו מצביעים שלושה מתארים של <span dir="ltr">bash</span> ושלושה של <span dir="ltr">sparse_copy</span>, ולכן <span dir="ltr">f_count = 6</span>.</p>
+    <aside class="callout callout-warn">
+      <p>השקף רושם ל-<span dir="ltr">fd[4]</span> את הדגלים <span dir="ltr">O_WRONLY|O_CREAT</span>. בהרצאה 5 (עמ׳ 14) נפתח קובץ יעד עם <span dir="ltr">O_CREAT</span>, ובשדה <span dir="ltr">f_flags</span> נרשם רק <span dir="ltr">O_WRONLY</span>. שני השקפים לא מסבירים את ההבדל. יש עוד הבדל: בהרצאה 5 הפתיחה כללה גם <span class="term" data-term="o-trunc"><span dir="ltr">O_TRUNC</span></span>, וכאן הוא לא מופיע. בלוק 5 מראה למה הדגל הזה חשוב כשמדלגים.</p>
+    </aside>
+    <h3>איך 0644 הופך להרשאות של הקובץ</h3>
+    <p>המספר שהתוכנית מעבירה הוא רק <strong>בקשה</strong>. לכל תהליך יש מסכה, <span class="term" data-term="umask"><span dir="ltr">umask</span></span>, שאומרת אילו ביטים לכבות. ההרשאות שנשמרות ב-<span dir="ltr">inode</span> הן:</p>
+<pre><code>mode &amp; ~umask
+0644 &amp; ~0022 = 0644</code></pre>
+    <p>החישוב נעשה ביט מול ביט, בבסיס 8. כל ביט שדלוק ב-<span dir="ltr">umask</span> נכבה בתוצאה. ביט שכבוי ב-<span dir="ltr">umask</span> נשאר כמו שביקשו:</p>
+    <table>
+      <thead><tr><th></th><th>בעלים</th><th>קבוצה</th><th>אחרים</th></tr></thead>
+      <tbody>
+        <tr><td>הבקשה <span dir="ltr">0644</span></td><td><span dir="ltr">110</span> (<span dir="ltr">rw-</span>)</td><td><span dir="ltr">100</span> (<span dir="ltr">r--</span>)</td><td><span dir="ltr">100</span> (<span dir="ltr">r--</span>)</td></tr>
+        <tr><td>המסכה <span dir="ltr">0022</span></td><td><span dir="ltr">000</span></td><td><span dir="ltr">010</span></td><td><span dir="ltr">010</span></td></tr>
+        <tr><td>התוצאה <span dir="ltr">0644</span></td><td><span dir="ltr">110</span> (<span dir="ltr">rw-</span>)</td><td><span dir="ltr">100</span> (<span dir="ltr">r--</span>)</td><td><span dir="ltr">100</span> (<span dir="ltr">r--</span>)</td></tr>
+      </tbody>
+    </table>
+    <p>כאן לא השתנה כלום, כי המסכה מכבה ביטי כתיבה שממילא לא התבקשו. אילו התוכנית הייתה מבקשת <span dir="ltr">0666</span> עם אותה מסכה, התוצאה הייתה שוב <span dir="ltr">0644</span>: הפעם הביטים התבקשו, והמסכה כיבתה אותם.</p>
+    <p class="source-tag">מקור: <span dir="ltr">exit-and-wait4.pdf</span>, עמ׳ 5. הפירוק לביטים והדוגמה עם <span dir="ltr">0666</span> הם חישוב של האתר, לא מהשקף. <span dir="ltr">f_count = 6</span>: עמ׳ 11, ו-<span dir="ltr">bash-task-struct.pdf</span>, עמ׳ 11</p>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>4. הלולאה: לקרוא, לבדוק, ואז לכתוב או לדלג</h2>
+    <p>בתוכנית ההעתקה מהרצאה 5 כל סבב היה <span dir="ltr">read</span> ואחריו <span dir="ltr">write</span>. כאן נכנס ביניהם צעד נוסף, שרץ כולו ב-<span dir="ltr">Ring 3</span> בלי ה-<span dir="ltr">kernel</span>: התוכנית עוברת על הבתים שקיבלה ושואלת אם כולם <span dir="ltr">0x00</span>.</p>
+    <figure class="flow-figure">
+      <ol class="flow">
+        <li class="flow-step"><strong><span dir="ltr">read(fd_in, buf, 4096)</span></strong><span>ה-<span dir="ltr">kernel</span> מעתיק עד 4096 בתים ממטמון הדפים אל <span dir="ltr">buf</span>. אם הדף חסר, הוא נקרא קודם מהדיסק.</span></li>
+        <li class="flow-step"><strong>בדיקה ב-<span dir="ltr">Ring 3</span></strong><span><span dir="ltr">sparse_copy</span> סורקת את <span dir="ltr">buf[0..n-1]</span>. אין כאן קריאת מערכת.</span></li>
+        <li class="flow-split">
+          <div class="flow-step is-ok"><b class="flow-when">יש לפחות בית אחד שאינו אפס</b><strong><span dir="ltr">write(fd_out, buf, n)</span></strong><span>הבתים נכנסים לדף מלוכלך, ו-<span dir="ltr">f_pos</span> של הפלט מתקדם.</span></div>
+          <div class="flow-step is-ok"><b class="flow-when">כל הבתים אפס</b><strong><span dir="ltr">lseek(fd_out, 4096, SEEK_CUR)</span></strong><span>רק <span dir="ltr">f_pos</span> של הפלט מתקדם. שום בלוק לא מוקצה.</span></div>
+        </li>
+      </ol>
+      <figcaption>סבב אחד של הלולאה. הוא חוזר עד ש-<span dir="ltr">read</span> מחזירה 0.</figcaption>
+    </figure>
+    <p>את הדרך של הבתים דרך מטמון הדפים מסביר <a href="15-kernel-memory-structures.html">הפרק על מבני ה-<span dir="ltr">kernel</span></a>, והיא לא השתנתה. שני דברים בה מסבירים למה <span dir="ltr">read</span> ו-<span dir="ltr">write</span> בדרך כלל לא מחכות לדיסק: קריאה חוזרת נענית מהזיכרון, וכתיבה חוזרת מיד אחרי ההעתקה לדף. את הכתיבה ל-<span dir="ltr">SSD</span> עושים אחר כך חוטי ה-<span class="term" data-term="writeback"><span dir="ltr">writeback</span></span>.</p>
+    <p>דוגמה מחושבת. בקובץ של <span dir="ltr">10 MB</span> יש רק ארבע מנות של 4096 בתים שאינן כולן אפסים, והאחרונה בקובץ היא אחת מהן. כמה קריאות מערכת עושה התוכנית, וכמה בלוקים יתפוס הפלט?</p>
+    <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>כמה מנות:</strong> <span dir="ltr" style="white-space:nowrap">10,485,760 ÷ 4096 = 2560</span> בדיוק, בלי שארית.</div>
+          <div class="reveal-step"><strong><span dir="ltr">read</span>:</strong> 2561. אחת לכל מנה, ועוד אחת שמחזירה 0 ומסיימת את הלולאה.</div>
+          <div class="reveal-step"><strong><span dir="ltr">write</span> ו-<span dir="ltr">lseek</span>:</strong> 4 כתיבות, ו-<span dir="ltr" style="white-space:nowrap">2560 − 4 = 2556</span> דילוגים.</div>
+          <div class="reveal-step"><strong>בדיסק:</strong> ארבעה בלוקים של <span dir="ltr">4 KB</span>, כלומר <span dir="ltr">16 KB</span>. זה גם הערך שהשקף נותן כדוגמה.</div>
+          <div class="reveal-step"><strong>מה לקחת מכאן:</strong> מספר קריאות המערכת לא ירד, כי כל <span dir="ltr">write</span> שנחסכה הוחלפה ב-<span dir="ltr">lseek</span>. מה שנחסך הוא העתקה למטמון, בלוקים בדיסק וכתיבה אליהם.</div>
+        </div>
+      </div>
+    <p class="source-tag">מקור: <span dir="ltr">exit-and-wait4.pdf</span>, עמ׳ 7–8. התרשים צויר לאתר לפי עמ׳ 7. הדוגמה היא של האתר, לא מהשקף, ונבדקה בהרצה על <span dir="ltr">EXT4</span></p>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>5. שני גדלים לאותו קובץ: ls -l מול du -h</h2>
+    <p>איך נוצר חור ואיך <span dir="ltr">EXT4</span> מייצג אותו כבר הוסבר ב<a href="17-lseek-dup2-and-metadata.html">פרק על <span dir="ltr">lseek</span></a>. החדש כאן הוא איך <strong>רואים</strong> אותו מבחוץ. ל-<span dir="ltr">inode</span> יש שני שדות שונים, וכל כלי מציג אחד מהם:</p>
+    <table>
+      <thead><tr><th>מה נמדד</th><th>שדה</th><th>הערך ל-<span dir="ltr">sparse_output_10mb.txt</span></th><th>מי מציג</th></tr></thead>
+      <tbody>
+        <tr><td>הגודל הנראה (<span dir="ltr">Apparent Size</span>)</td><td><span dir="ltr">st_size</span></td><td><span dir="ltr">10,485,760</span> בתים (<span dir="ltr">10 MB</span>)</td><td><span dir="ltr" style="white-space:nowrap">ls -l</span></td></tr>
+        <tr><td>המקום שתפוס בדיסק</td><td><span class="term" data-term="st-blocks"><span dir="ltr">st_blocks</span></span></td><td>הרבה פחות, למשל <span dir="ltr">16 KB</span></td><td><span dir="ltr" style="white-space:nowrap">ls -s</span> או <span dir="ltr" style="white-space:nowrap">du -h</span></td></tr>
+      </tbody>
+    </table>
+    <p>מי שקורא את הקובץ לא מרגיש בהבדל. כשהקריאה מגיעה לחור, <span dir="ltr">EXT4</span> לא מוצא <span dir="ltr">extent</span> שמכסה את המקום, וה-<span dir="ltr">kernel</span> ממלא דף באפסים. התוכנית מקבלת בדיוק את האפסים שהיו במקור.</p>
+    <aside class="callout callout-exam">
+      <p>השקף מסמן את ההשוואה הזו במילים <span dir="ltr">Exam Favorite</span>. קובץ של <span dir="ltr">10 MB</span> שיש בו <span dir="ltr">9.9 MB</span> של חורים: <span dir="ltr" style="white-space:nowrap">ls -l</span> מציג <span dir="ltr">10 MB</span>, ו-<span dir="ltr" style="white-space:nowrap">du -h</span> מציג בערך <span dir="ltr">100 KB</span>.</p>
+    </aside>
+    <p>בדיקת המספר, חישוב של האתר: <span dir="ltr" style="white-space:nowrap">10 − 9.9 = 0.1 MB</span>, ו-<span dir="ltr" style="white-space:nowrap">0.1 × 1024 = 102.4 KB</span>. לכן כתוב "בערך". הדוגמה עם <span dir="ltr">16 KB</span> והדוגמה עם <span dir="ltr">100 KB</span> הן שני קבצים שונים, ולא סתירה.</p>
+    <aside class="callout callout-note">
+      <p>בבדיקה של האתר על <span dir="ltr">EXT4</span>, לפלט עם ארבע מנות מלאות <span dir="ltr" style="white-space:nowrap">du -h</span> הראה <span dir="ltr">16K</span>, אבל <span dir="ltr">stat</span> הראה 32 בלוקים. <span dir="ltr">stat</span> מדווח ביחידות של 512 בתים: <span dir="ltr" style="white-space:nowrap">32 × 512 = 16,384</span>. לכן אלה לא הבלוקים של <span dir="ltr">4 KB</span> שעליהם מדובר בשאר הקורס.</p>
+    </aside>
+    <aside class="think">
+      <p class="think-q">בתיקייה כבר יש <span dir="ltr">sparse_output_10mb.txt</span> ישן, גם הוא <span dir="ltr">10 MB</span>, והוא מלא כולו באות <span dir="ltr">A</span>. מריצים את <span dir="ltr">sparse_copy</span> בלי <span dir="ltr">O_TRUNC</span>, על קלט שרובו אפסים. מה יהיה בפלט במקומות שבהם הקלט היה אפס?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>האות <span dir="ltr">A</span>. במקומות האלה התוכנית רק הזיזה את <span dir="ltr">f_pos</span>, ואף אחד לא נגע בבתים הישנים. הפלט לא זהה לקלט, ואין גם חורים: כל הבלוקים של הקובץ הישן נשארו.</p>
+          <p>עם <span dir="ltr">O_TRUNC</span> הקובץ הישן מתקצר קודם ל-0, ואז דילוג באמת משאיר חור. בבדיקה של האתר קרה בדיוק זה בשני המקרים.</p>
+        </div>
+      </div>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">exit-and-wait4.pdf</span>, עמ׳ 8. השאלה על <span dir="ltr">O_TRUNC</span> היא של האתר, לפי הדגל מ-<span dir="ltr">lecture-05.pdf</span>, עמ׳ 11</p>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>6. מקרה קצה: קובץ שנגמר באפסים</h2>
+    <p>בשקף כתוב שהגודל הנראה של הפלט הוא <span dir="ltr">10,485,760</span> בתים. זה נכון רק אם המנה האחרונה בקובץ נכתבה ב-<span dir="ltr">write</span>. הסיבה היא כלל שכבר מוכר מ<a href="17-lseek-dup2-and-metadata.html">הפרק על <span dir="ltr">lseek</span></a>: <span dir="ltr">lseek</span> משנה רק את <span dir="ltr">f_pos</span>, ו-<span dir="ltr">i_size</span> גדל רק ב-<span dir="ltr">write</span>.</p>
+    <p>בדיקה של האתר: קובץ של <span dir="ltr">10 MB</span>, שהמנה האחרונה בו שאינה אפסים היא מנה מספר 2000 (הספירה מ-0). התוכנית דילגה על כל מה שאחריה וסיימה. זה מה שהתקבל:</p>
+    <table>
+      <thead><tr><th></th><th>הקלט</th><th>הפלט</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr" style="white-space:nowrap">ls -l</span></td><td><span dir="ltr">10485760</span></td><td><span dir="ltr">8196096</span></td></tr>
+      </tbody>
+    </table>
+    <p>המספר מתאים לחישוב: <span dir="ltr" style="white-space:nowrap">2001 × 4096 = 8,196,096</span>. זה הסוף של הכתיבה האחרונה. כל האפסים שאחריה לא הגיעו לפלט, והעותק קצר מהמקור.</p>
+    <aside class="callout callout-warn">
+      <p>השקף לא מזכיר את המקרה הזה. אפשר לטפל בו בכלים שכבר נלמדו: אם הסבב האחרון היה דילוג, זזים בית אחד אחורה וכותבים בית אפס אחד. בבדיקה של האתר הפלט היה אחרי זה זהה לקלט, בית מול בית.</p>
+    </aside>
+<pre><code>// Site example, not from the slides. Runs once, after the loop:
+if (last_chunk_was_hole) {
+    lseek(fd_out, -1, SEEK_CUR);
+    write(fd_out, "", 1);        // "" holds one 0x00 byte
+}</code></pre>
+    <p>יש עוד פרט קטן. השקף כותב <span dir="ltr">lseek(fd_out, 4096, SEEK_CUR)</span>, וזה נכון למנה מלאה. אם המנה האחרונה קצרה וכולה אפסים, צריך לדלג <span dir="ltr">n</span> בתים, כלומר מה ש-<span dir="ltr">read</span> החזירה, ולא 4096.</p>
+    <p class="source-tag">מקור: הגודל לפי <span dir="ltr">exit-and-wait4.pdf</span>, עמ׳ 8. הכלל על <span dir="ltr">i_size</span>: <span dir="ltr">lecture-04.pdf</span>, עמ׳ 11. המקרה והפתרון הם בדיקה של האתר, לא מהשקף</p>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>7. write לא חייבת לכתוב הכול</h2>
+    <p><span class="term" data-term="short-read">קריאה קצרה</span> כבר מוכרת: <span dir="ltr">read</span> מחזירה פחות ממה שהתבקש. השקף מוסיף שגם <span dir="ltr">write</span> יכולה להחזיר מספר קטן מ-<span dir="ltr">n</span>, ולכן אסור להניח שקריאה אחת העבירה את כל החוצץ. הכלל שלו: לקרוא ל-<span dir="ltr">read</span> ול-<span dir="ltr">write</span> תמיד בתוך לולאה, ולטפל בשני מקרים.</p>
+    <ul>
+      <li><strong>תוצאה חלקית</strong>, <span dir="ltr">0 &lt; ret &lt; requested</span>: להמשיך מהמקום שבו נעצרו.</li>
+      <li><strong>השגיאה <span dir="ltr">EINTR</span></strong>: לנסות שוב. השקף רק מזכיר את השם ולא מסביר אותו.</li>
+    </ul>
+<pre><code>// Site example, not from the slides
+int write_all(int fd, const char *buf, size_t n) {
+    size_t done = 0;                          // bytes already written
+    while (done &lt; n) {
+        ssize_t w = write(fd, buf + done, n - done);
+        if (w &lt; 0) {
+            if (errno == EINTR) continue;     // try again
+            return -1;                        // real error
+        }
+        done += w;                            // move past what was written
+    }
+    return 0;
+}</code></pre>
+    <p>לדוגמה, <span dir="ltr">n = 4096</span> וה-<span dir="ltr">write</span> הראשונה מחזירה <span dir="ltr">1500</span>. אז <span dir="ltr">done = 1500</span>, והקריאה הבאה מתחילה מ-<span dir="ltr" style="white-space:nowrap">buf + 1500</span> ומבקשת <span dir="ltr">2596</span> בתים. את <span dir="ltr">f_pos</span> לא צריך לתקן, כי ה-<span dir="ltr">kernel</span> קידם אותו ב-1500, בדיוק לפי מה שנכתב.</p>
+    <p class="source-tag">מקור: <span dir="ltr">exit-and-wait4.pdf</span>, עמ׳ 7. הקוד והמספרים של האתר, לא מהשקף; הקוד קומפל ונבדק</p>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>8. close: משחררת את המתאר, לא שומרת לדיסק</h2>
+    <table>
+      <thead><tr><th>קריאה</th><th>מה ה-<span dir="ltr">kernel</span> עושה</th><th>התוצאה</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">close(3)</span>, הקלט</td><td><span dir="ltr">fd[3] = NULL</span>, וביט 3 ב-<span dir="ltr">open_fds</span> נכבה</td><td><span dir="ltr">f_count</span> יורד מ-1 ל-0, וה-<span dir="ltr">struct file</span> משתחרר</td></tr>
+        <tr><td><span dir="ltr">close(4)</span>, הפלט</td><td><span dir="ltr">fd[4] = NULL</span>, וביט 4 ב-<span dir="ltr">open_fds</span> נכבה</td><td><span dir="ltr">f_count</span> יורד מ-1 ל-0. הדפים המלוכלכים <strong>נשארים</strong> במטמון עד ה-<span dir="ltr">writeback</span></td></tr>
+      </tbody>
+    </table>
+    <p>ב<a href="16-copy-program-trace.html">פרק על <span dir="ltr">my_cp_prog</span></a> נשארה שאלה פתוחה: השקפים של הרצאה 5 הציגו את הכתיבה לדיסק באותו צעד עם <span dir="ltr">close</span>, ולא קבעו מתי היא קורית. כאן התשובה כתובה במפורש.</p>
+    <aside class="callout callout-exam">
+      <p>השקף מסמן את זה כהבחנה חשובה (<span dir="ltr">Important Subtlety</span>): <span dir="ltr">close()</span> <strong>לא</strong> כותבת את הדפים המלוכלכים ל-<span dir="ltr">NVMe</span>. היא רק משחררת את המתאר. אם הנתונים חייבים לשרוד הפסקת חשמל, קוראים ל-<span class="term" data-term="fsync"><span dir="ltr">fsync(fd_out)</span></span> <strong>לפני</strong> <span dir="ltr">close(fd_out)</span>.</p>
+    </aside>
+    <p>למה לפני ולא אחרי? כי <span dir="ltr">fsync</span> מקבלת מספר מתאר. אחרי <span dir="ltr">close</span> המספר <span dir="ltr">4</span> כבר לא מצביע על הקובץ.</p>
+    <aside class="callout callout-key">
+      <p>גם את הערך ש-<span dir="ltr">close(fd_out)</span> מחזירה צריך לבדוק. <span dir="ltr">write</span> שהצליחה אומרת רק שהבתים הגיעו לזיכרון. שגיאה בכתיבה המאוחרת, או בשרת קבצים מרוחק (<span dir="ltr">NFS</span>), יכולה להתגלות רק ב-<span dir="ltr">close</span>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">exit-and-wait4.pdf</span>, עמ׳ 10</p>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>9. תרגול מודרך: קובץ של שש מנות</h2>
+    <div class="hints">
+      <p class="hints-q">קובץ קלט של <span dir="ltr">21,480</span> בתים, וחוצץ של 4096. מספרים את המנות מ-0. מנה 0 מלאה באות <span dir="ltr">A</span>. מנות 1, 2 ו-4 כולן אפסים. במנה 3 יש בית אחד של <span dir="ltr">A</span> וכל השאר אפסים. המנה האחרונה, מספר 5, מלאה באות <span dir="ltr">B</span>. (א) מה גודל המנה האחרונה? (ב) כמה פעמים נקראות <span dir="ltr">read</span>, <span dir="ltr">write</span> ו-<span dir="ltr">lseek</span>? (ג) מה <span dir="ltr">f_pos</span> של הפלט אחרי כל סבב? (ד) מה מציגים <span dir="ltr" style="white-space:nowrap">ls -l</span> ו-<span dir="ltr" style="white-space:nowrap">du -h</span> על הפלט? (ה) ומה היה <span dir="ltr" style="white-space:nowrap">ls -l</span> מציג אילו גם מנה 5 הייתה כולה אפסים, והתוכנית הייתה רק מדלגת עליה?</p>
+      <div class="hint">ב-(א): כמה בתים יש בחמש מנות מלאות?</div>
+      <div class="hint">ב-(ב): הבדיקה היא על המנה כולה. מה קורה למנה שיש בה אפילו בית אחד שאינו אפס? ואל תשכחו את ה-<span dir="ltr">read</span> שמחזירה 0.</div>
+      <div class="hint">ב-(ג): גם <span dir="ltr">write</span> וגם <span dir="ltr">lseek</span> מקדמות את <span dir="ltr">f_pos</span>, וכל אחת לפי גודל המנה.</div>
+      <div class="hint">ב-(ד): קובץ תופס בלוקים שלמים של <span dir="ltr">4 KB</span>, גם אם בבלוק האחרון נכתבו רק חלק מהבתים.</div>
+      <div class="hint">ב-(ה): חפשו את ה-<span dir="ltr">write</span> האחרונה שנשארה. איפה היא הסתיימה?</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> <span dir="ltr" style="white-space:nowrap">5 × 4096 = 20,480</span>, ולכן נשארו <span dir="ltr" style="white-space:nowrap">21,480 − 20,480 = 1000</span> בתים.</div>
+          <div class="reveal-step"><strong>(ב)</strong> <span dir="ltr">read</span>: 7, שש מנות ועוד אחת שמחזירה 0. <span dir="ltr">write</span>: 3, למנות 0, 3 ו-5. <span dir="ltr">lseek</span>: 3, למנות 1, 2 ו-4. מנה 3 נכתבת כולה, גם האפסים שבה.</div>
+          <div class="reveal-step"><strong>(ג)</strong> <span dir="ltr">4096</span>, <span dir="ltr">8192</span>, <span dir="ltr">12288</span>, <span dir="ltr">16384</span>, <span dir="ltr">20480</span>, <span dir="ltr">21480</span>.</div>
+          <div class="reveal-step"><strong>(ד)</strong> <span dir="ltr" style="white-space:nowrap">ls -l</span>: <span dir="ltr">21480</span>. <span dir="ltr" style="white-space:nowrap">du -h</span>: <span dir="ltr">12K</span>, שלושה בלוקים. הבלוק של מנה 5 מוקצה שלם, למרות שנכתבו בו רק 1000 בתים.</div>
+          <div class="reveal-step"><strong>(ה)</strong> <span dir="ltr">16384</span>. הכתיבה האחרונה הייתה אז של מנה 3, והיא הסתיימה ב-<span dir="ltr" style="white-space:nowrap">4 × 4096</span>.</div>
+          <div class="reveal-step"><strong>מה לקחת מכאן:</strong> <span dir="ltr">f_pos</span> מתקדם בכל סבב, <span dir="ltr">i_size</span> רק בכתיבה, ובלוקים מוקצים רק למנות שנכתבו.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: השיטה לפי <span dir="ltr">exit-and-wait4.pdf</span>, עמ׳ 7–8. התרגיל של האתר, לא מהשקף, וכל המספרים נבדקו בהרצה על <span dir="ltr">EXT4</span></p>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>10. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>מספרי הקריאות <span dir="ltr">read</span>, <span dir="ltr">write</span>, <span dir="ltr">lseek</span>, <span dir="ltr">openat</span></td><td class="hide"><span dir="ltr">0</span>, <span dir="ltr">1</span>, <span dir="ltr">8</span>, <span dir="ltr">257</span></td></tr>
+        <tr><td>מה אומר <span dir="ltr">AT_FDCWD</span> (<span dir="ltr">-100</span>)</td><td class="hide">נתיב יחסי מתחיל בתיקייה הנוכחית, <span dir="ltr">task-&gt;fs-&gt;pwd</span></td></tr>
+        <tr><td>מה ההרשאות של קובץ חדש</td><td class="hide"><span dir="ltr">mode &amp; ~umask</span></td></tr>
+        <tr><td>מה התוכנית עושה למנה שכולה אפסים</td><td class="hide"><span dir="ltr">lseek(fd_out, 4096, SEEK_CUR)</span> במקום <span dir="ltr">write</span></td></tr>
+        <tr><td>מי בודק אם המנה כולה אפסים</td><td class="hide">התוכנית עצמה, ב-<span dir="ltr">Ring 3</span></td></tr>
+        <tr><td>מה מציג <span dir="ltr" style="white-space:nowrap">ls -l</span> ומה מציג <span dir="ltr" style="white-space:nowrap">du -h</span></td><td class="hide"><span dir="ltr">st_size</span>, הגודל הנראה. <span dir="ltr">st_blocks</span>, מה שתפוס בדיסק</td></tr>
+        <tr><td>מה מקבלים כשקוראים מחור</td><td class="hide">אפסים. אין <span dir="ltr">extent</span>, והדף בזיכרון מתמלא באפסים</td></tr>
+        <tr><td>מה עושים כש-<span dir="ltr">write</span> מחזירה פחות מ-<span dir="ltr">n</span></td><td class="hide">ממשיכים בלולאה מהבית שבו נעצרה</td></tr>
+        <tr><td>מה <span dir="ltr">close(fd_out)</span> לא עושה</td><td class="hide">לא כותבת את הדפים המלוכלכים לדיסק</td></tr>
+        <tr><td>איך מבטיחים שהנתונים בדיסק</td><td class="hide"><span dir="ltr">fsync(fd_out)</span> לפני <span dir="ltr">close(fd_out)</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">exit-and-wait4.pdf</span>, עמ׳ 4–10</p>
+  </section>
+
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
+    <div class="quiz">
+      <p class="quiz-q">תוכנית מופעלת כש-<span dir="ltr">fd 0</span> סגור, ורק <span dir="ltr">fd 1</span> ו-<span dir="ltr">fd 2</span> פתוחים. היא עושה <span dir="ltr">openat()</span> לקלט ואחריו <span dir="ltr">openat()</span> לפלט. אילו מספרים היא תקבל?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="המספרים 3 ו-4 יצאו בסיפור כי 0, 1 ו-2 היו תפוסים. הכלל הוא המספר הפנוי הנמוך ביותר, וכאן 0 פנוי."><span dir="ltr">3</span> ו-<span dir="ltr">4</span></button></li>
+        <li><button data-feedback="המספר 1 תפוס. אחרי ש-0 נתפס, המספר הפנוי הבא הוא 3."><span dir="ltr">0</span> ו-<span dir="ltr">1</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. הפתיחה הראשונה ממלאת את החור ב-0, והשנייה מדלגת על 1 ו-2 התפוסים."><span dir="ltr">0</span> ו-<span dir="ltr">3</span></button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">תהליך עם <span dir="ltr">umask = 0026</span> יוצר קובץ ומבקש הרשאות <span dir="ltr">0664</span>. אילו הרשאות יישמרו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זו תוצאה של חיסור רגיל. המסכה לא מחוסרת, היא מכבה ביטים."><span dir="ltr">0636</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. אצל הקבוצה 110 פחות ביט הכתיבה הוא 100, ואצל האחרים 100 מול מסכה 110 נותן 000."><span dir="ltr">0640</span></button></li>
+        <li><button data-feedback="המסכה מכבה ביטים שהתבקשו כאן: כתיבה לקבוצה וקריאה לאחרים."><span dir="ltr">0664</span></button></li>
+        <li><button data-feedback="אלה הביטים שנכבים, לא הביטים שנשארים."><span dir="ltr">0026</span></button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">קובץ של <span dir="ltr">1 MB</span> בנוי כך: בתחילת כל <span dir="ltr">4 KB</span> יש בית אחד של <span dir="ltr">X</span>, וכל השאר אפסים. מעתיקים אותו עם <span dir="ltr">sparse_copy</span> והחוצץ של 4096. מה יציג <span dir="ltr" style="white-space:nowrap">du -h</span> על הפלט?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. בכל מנה יש בית אחד שאינו אפס, ולכן כל 256 המנות נכתבות במלואן ואין אף חור."><span dir="ltr">1 MB</span>, כמו בקובץ רגיל</button></li>
+        <li><button data-feedback="הדיסק מוקצה בבלוקים שלמים של 4 KB, לא בבתים בודדים."><span dir="ltr">256</span> בתים, אחד לכל <span dir="ltr">X</span></button></li>
+        <li><button data-feedback="מה שקובע הוא לא כמה אפסים יש, אלא אם יש מנה שלמה של אפסים."><span dir="ltr">4 KB</span>, כי כמעט כל הבתים אפס</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q"><span dir="ltr" style="white-space:nowrap">ls -l</span> מציג לקובץ <span dir="ltr">50 MB</span>, ו-<span dir="ltr" style="white-space:nowrap">du -h</span> מציג <span dir="ltr">2 MB</span>. תוכנית אחרת, רגילה לגמרי, קוראת את הקובץ בלולאת <span dir="ltr">read</span> עד הסוף. מה היא תקבל?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הסוף נקבע לפי st_size, שהוא 50 MB. חור הוא לא סוף קובץ."><span dir="ltr">2 MB</span>, ואז <span dir="ltr">read</span> תחזיר 0</button></li>
+        <li><button data-feedback="חור הוא מצב תקין. ה-kernel ממלא דף באפסים ומחזיר אותו.">שגיאה כשהיא תגיע לחור הראשון</button></li>
+        <li><button data-feedback="לחור אין בלוק בדיסק, ולכן אין תוכן ישן לקרוא. מתקבלים אפסים."><span dir="ltr">50 MB</span>, אבל בחורים יהיה תוכן ישן מהדיסק</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הקוראת רואה את הגודל הנראה, והחורים נקראים כאפסים."><span dir="ltr">50 MB</span>, ורובם אפסים</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">תוכנית קוראת מנות של 4096 בתים וכותבת כל מנה ב-<span dir="ltr">write</span> אחת, בלי לבדוק כמה חזר. פעם אחת, באמצע הקובץ, <span dir="ltr">write</span> החזירה <span dir="ltr">1000</span>. מה יהיה בפלט?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="write שחזרה סיימה את העבודה שלה. 3096 הבתים שנשארו נמצאים רק בחוצץ של התוכנית, והיא דורסת אותו בקריאה הבאה.">הפלט תקין, כי ה-<span dir="ltr">kernel</span> ישלים את 3096 הבתים לבד</button></li>
+        <li><button data-correct="true" data-feedback="נכון. f_pos התקדם רק ב-1000, ולכן המנה הבאה נכתבת צמוד אליהם.">חסרים בו 3096 בתים, וכל מה שאחריהם מוקדם מדי</button></li>
+        <li><button data-feedback="חור נוצר רק כשמזיזים את f_pos קדימה. כאן f_pos התקדם רק ב-1000.">יש בו חור של 3096 בתים, והשאר במקום</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">תוכנית גיבוי כותבת עותק, מקבלת 0 מ-<span dir="ltr">close(fd_out)</span>, ומיד מוחקת את המקור. שנייה אחר כך יש הפסקת חשמל. מה הבעיה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הערך 0 אומר שהמתאר שוחרר בלי שגיאה ידועה. הוא לא אומר שהדפים נכתבו.">אין בעיה, כי <span dir="ltr">close</span> החזירה 0</button></li>
+        <li><button data-feedback="אחרי close המספר כבר לא מצביע על הקובץ, ו-fsync תיכשל.">היה צריך לקרוא ל-<span dir="ltr">fsync(fd_out)</span> מיד אחרי <span dir="ltr">close</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. הדפים נשארים מלוכלכים במטמון עד ה-writeback. היה צריך fsync לפני close, ורק אז למחוק.">ייתכן שהעותק היה עדיין רק בזיכרון, והמקור כבר נמחק</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">הקלט הוא קובץ של <span dir="ltr">8 KB</span>, וכולו אפסים. <span dir="ltr">sparse_copy</span> כפי שהיא בשקף, שרק מדלגת על מנות של אפסים, פותחת קובץ פלט חדש. מה יציג <span dir="ltr" style="white-space:nowrap">ls -l</span> על הפלט?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="f_pos נמצא ב-struct file בזיכרון. הגודל שב-inode משתנה רק ב-write."><span dir="ltr">8192</span>, כי <span dir="ltr">f_pos</span> הגיע ל-8192</button></li>
+        <li><button data-correct="true" data-feedback="נכון. היו שני דילוגים ואף כתיבה, ולכן i_size לא זז מאפס. צריך לכתוב לפחות בית אחד בסוף."><span dir="ltr">0</span></button></li>
+        <li><button data-feedback="בלי write אין הקצאה. וגם אז, מספר הבלוקים לא קובע את הגודל הנראה."><span dir="ltr">4096</span>, כי <span dir="ltr">EXT4</span> מקצה לפחות בלוק אחד</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

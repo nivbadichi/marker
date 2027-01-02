@@ -135,14 +135,29 @@ window.COURSE = {
         { id: '39-genome-assembly', title: 'הרכבת גנום מחדש: המילטון, אוילר ו-de Bruijn', short: 'הרכבת גנום',
           desc: 'קריאות וקונטיגים, מעגל המילטון מול מעגל אוילר וגרפי de Bruijn', minutes: 35, sources: ['lecture-09.pdf'] },
         { id: '40-biological-networks', title: 'ביולוגיה של מערכות וניתוח רשתות', short: 'רשתות ביולוגיות',
-          desc: 'רשתות ביולוגיות, דרגה וקוטר, עולם קטן, רשתות חסרות קנה מידה וחוסן', minutes: 25, sources: ['lecture-09.pdf'] }
+          desc: 'רשתות ביולוגיות, דרגה וקוטר, עולם קטן, רשתות חסרות קנה מידה וחוסן', minutes: 25, sources: ['lecture-09.pdf'] },
+        { id: '42-dna-storage', title: 'אחסון מידע ב-DNA: מביטים לבסיסים ובחזרה', short: 'אחסון ב-DNA',
+          desc: 'הצפת המידע, חמשת שלבי האחסון, קידוד ושחזור בשיטת DNA Fountain, יתרונות ואתגרים', minutes: 30, sources: ['lecture-10.pdf'] }
+      ]
+    },
+    {
+      title: 'סדרות עתיות ונתוני רצף',
+      modules: [
+        { id: '43-time-series', title: 'סדרות עתיות: מרכיבים, מודלים ויישומים', short: 'סדרות עתיות',
+          desc: 'מגמה, עונתיות, מחזוריות ורעש, ARIMA מול LSTM, ויישומים בפיננסים, IoT ובריאות', minutes: 20, sources: ['lecture-10.pdf'] },
+        { id: '44-arima', title: 'מודל ARIMA: נוסחה, פרמטרים וחישוב ביד', short: 'ARIMA ו-SARIMA',
+          desc: 'הפרמטרים p, d, q, הפרשים וסטציונריות, דוגמאות מחושבות וסיפור המעלית', minutes: 35, sources: ['lecture-10.pdf'] },
+        { id: '45-protein-sequence-ml', title: 'למידת מכונה על נתוני רצף: חלבונים ואזורים לא מסודרים', short: 'חלבונים ו-IDRs',
+          desc: 'סדרה לאורך חלבון, אזורים לא מסודרים, הקשר ל-ASD ולמה ייצוג עשיר משפר סיווג', minutes: 25, sources: ['lecture-10.pdf'] },
+        { id: '46-pdtd-framework', title: 'מסגרת PDTD: מדדים, PCA ומרחק Wasserstein', short: 'מסגרת PDTD',
+          desc: 'וקטור טופולוגיה, DAI, DCC, דיברגנס KL, PCA פונקציונלי ומרחק Wasserstein, עם חישובים', minutes: 35, sources: ['lecture-10.pdf'] }
       ]
     },
     {
       title: 'מבחני תרגול',
       modules: [
         { id: '41-hand-calculations', title: 'חישובים שצריך לדעת לעשות ביד', short: 'חישובים ביד',
-          desc: 'שישה עשר סוגי חישובים, מאנטרופיה ועד UPGMA, עם קישור לפרק שמלמד כל אחד', minutes: 15, sources: [] },
+          desc: 'עשרים סוגי חישובים, מאנטרופיה ועד מרחק Wasserstein, עם קישור לפרק שמלמד כל אחד', minutes: 15, sources: [] },
         { id: '24-mock-exam-easy', title: 'מבחן תרגול: רמה קלה', short: 'מבחן תרגול: קל',
           desc: 'מבחן תרגול שנכתב לאתר: רעיון אחד מהשיעורים בכל סעיף, על מקרה קטן וחדש, עם פתרונות מאחורי כפתור', minutes: 90,
           sources: ['intro-kdd.pdf', 'lecture-02.pdf', 'lecture-03.pdf', 'lecture-04.pdf', 'lecture-05.pdf', 'lecture-06.pdf', 'lecture-07.pdf', 'lecture-08.pdf', 'lecture-09.pdf'] },
@@ -159,8 +174,8 @@ window.COURSE = {
       modules: [
         { soon: true, when: 'מפגש 10', title: 'סוגיות אתיות ומשפטיות בכריית נתונים',
           desc: 'פרטיות, הסכמה, שקיפות, בעלות על נתונים, GDPR ו-HIPAA' },
-        { soon: true, when: 'מפגש 11', title: 'נתוני סדרות עתיות',
-          desc: 'טכניקות חיזוי: ARIMA ולמידה עמוקה; חיזוי פיננסי, IoT וניטור בבריאות' },
+        { soon: true, when: 'מפגש 11', title: 'נתוני סדרות עתיות: המשך',
+          desc: 'ההמשך של סדרות עתיות, אחרי הפרקים על ARIMA ו-LSTM מהרצאה 10' },
         { soon: true, when: 'מפגש 12', title: 'כריית נתונים מרחביים',
           desc: 'סוגי נתונים מרחביים, טכניקות כרייה ויישומים' },
         { soon: true, when: 'מפגש 13', title: 'חדשות כזב, מידע מוטעה ודיסאינפורמציה',
@@ -182,7 +197,8 @@ window.COURSE = {
       { title: 'הרצאה 6: קהילות, אבטחת סייבר וניתוח סיבתי', file: 'lecture-06.pdf', pages: 122 },
       { title: 'הרצאה 7: חריגות בנתונים ותרגול אשכולות', file: 'lecture-07.pdf', pages: 83 },
       { title: 'הרצאה 8: ביואינפורמטיקה, יישור רצפים ואשכול היררכי', file: 'lecture-08.pdf', pages: 107 },
-      { title: 'הרצאה 9: עצים פילוגנטיים, הרכבת גנום ורשתות ביולוגיות', file: 'lecture-09.pdf', pages: 116 }
+      { title: 'הרצאה 9: עצים פילוגנטיים, הרכבת גנום ורשתות ביולוגיות', file: 'lecture-09.pdf', pages: 116 },
+      { title: 'הרצאה 10: אחסון ב-DNA, סדרות עתיות ומסגרת PDTD', file: 'lecture-10.pdf', pages: 79 }
     ] },
     { group: 'כלים', items: [
       { title: 'מדריך לשימוש ב-Google Colab', file: 'colab-guide.docx' }

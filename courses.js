@@ -24,8 +24,8 @@ window.STUDY_HUB = {
       title: 'שנה ג׳ · סמסטר א׳ · תשפ״ז',
       courses: [
         { slug: 'system-programming', title: 'תכנות מערכות', titleEn: 'System Programming',
-          mark: 'ת', color: 'clay', chapters: 21,
-          desc: 'מערכת ההפעלה וה-kernel, מצבי המעבד, מהמחשב הריק עד מערכת מותקנת, מערכת הקבצים EXT4 וקריאות מערכת לעבודה עם קבצים.',
+          mark: 'ת', color: 'clay', chapters: 25,
+          desc: 'מערכת ההפעלה וה-kernel, מצבי המעבד, מהמחשב הריק עד מערכת מותקנת, מערכת הקבצים EXT4, קריאות מערכת לעבודה עם קבצים, ויצירת תהליכים מ-fork ועד execve ו-wait4.',
           chips: ['יצחק נודלר', 'בהמשך הסמסטר: עוד 11 נושאים'] },
         { slug: 'security-engineering', title: 'הנדסת אבטחה', titleEn: 'Security Engineering',
           mark: 'ה', color: 'teal', chapters: 86,
@@ -36,8 +36,8 @@ window.STUDY_HUB = {
           desc: 'מחזור החיים של הנתונים, יסודות פייתון, פונקציות, מחלקות וקבצים, מבני נתונים, חקר נתונים, ביטויים רגולריים, NumPy, pandas עם groupby וטבלאות ציר, גרפים עם Matplotlib ו-Seaborn, ומבוא ללמידת מכונה.',
           chips: ['מירי נודלמן', 'בלי מבחן'] },
         { slug: 'cloud-computing', title: 'מחשוב ענן', titleEn: 'Cloud Computing',
-          mark: 'ע', color: 'plum', chapters: 27,
-          desc: 'מה זה ענן, מודלי שירות ומימוש, התשתית הגלובלית של AWS, רשתות בענן, אחסון ומחשוב, Linux, ומצגות הסטודנטים, עם מבחני תרגול בשלוש רמות קושי.',
+          mark: 'ע', color: 'plum', chapters: 29,
+          desc: 'מה זה ענן, מודלי שירות ומימוש, התשתית הגלובלית של AWS, רשתות בענן, אחסון ומחשוב, Linux, זוגות מפתחות, זמינות גבוהה ומצגות הסטודנטים, עם מבחני תרגול בשלוש רמות קושי.',
           chips: ['עמית דונסקי', 'בהמשך הסמסטר: עוד 9 נושאים'] },
         { slug: 'software-engineering', title: 'שיטות בהנדסת תוכנה', titleEn: 'Software Engineering Methods',
           mark: 'ש', color: 'rose', chapters: 36,
@@ -54,12 +54,12 @@ window.STUDY_HUB = {
       title: 'סמסטר א׳ · תשפ״ז',
       courses: [
         { slug: 'knowledge-discovery', title: 'שיטות בגילוי ידע', titleEn: 'Methods of Knowledge Discovery',
-          mark: 'ג', color: 'dusty-blue', chapters: 41,
-          desc: 'תהליך ה-KDD, עצי החלטה, הערכת מודלים, אשכולות, ייצוג ידע, טקסט ותמונה, רשתות נוירונים, רשתות חברתיות, אבטחת סייבר, זיהוי חריגות וביואינפורמטיקה.',
+          mark: 'ג', color: 'dusty-blue', chapters: 46,
+          desc: 'תהליך ה-KDD, עצי החלטה, הערכת מודלים, אשכולות, ייצוג ידע, טקסט ותמונה, רשתות נוירונים, רשתות חברתיות, אבטחת סייבר, זיהוי חריגות, ביואינפורמטיקה, אחסון ב-DNA וסדרות עתיות.',
           chips: ['ד״ר שולה שצמן', 'בהמשך הסמסטר: עוד 4 נושאים'] },
         { slug: 'algorithm-design', title: 'שיטות בתכנון אלגוריתמים', titleEn: 'Methods in Algorithm Design',
-          mark: 'א', color: 'sage', chapters: 31,
-          desc: 'אלגוריתמי קירוב, קירוב בעזרת תכנון ליניארי ודואליות, מציאת פריטים דומים עם Minhash ו-LSH, אשכולות, ותרגילים עם פתרונות.',
+          mark: 'א', color: 'sage', chapters: 39,
+          desc: 'אלגוריתמי קירוב, קירוב בעזרת תכנון ליניארי ודואליות, מציאת פריטים דומים עם Minhash ו-LSH, אשכולות, פרסום ברשת, מערכות המלצה, ותרגילים עם פתרונות.',
           chips: ['פרופ׳ אביבית לוי'] }
       ]
     }
