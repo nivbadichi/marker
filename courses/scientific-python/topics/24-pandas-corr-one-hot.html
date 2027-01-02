@@ -43,7 +43,27 @@ corr = numeric_data.corr()</code></pre>
       <span dir="ltr">select_dtypes</span> משאיר רק את העמודות המספריות, ואז <span dir="ltr">corr</span> עובד. בשורה של <span dir="ltr">Survived</span>, הקשר החזק ביותר הוא <span dir="ltr">Pclass</span>, <span dir="ltr">-0.34</span>.
       את <span dir="ltr">Sex</span> הטבלה לא רואה בכלל, אף שטבלאות הציר הראו שהיא חשובה מאוד.
     </p>
-    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 116</p>
+    <h3>אותה טבלה כמפת חום</h3>
+<pre><code>mask = np.triu(np.ones_like(corr, dtype=bool))
+f, ax = plt.subplots(figsize=(8, 6))
+cmap = sns.diverging_palette(200, 10, as_cmap=True)
+sns.heatmap(corr, mask=mask, cmap=cmap, center=0,
+            square=True, linewidths=.5)</code></pre>
+    <p>
+      <span class="term" data-term="heatmap">מפת חום</span> (<span dir="ltr">heatmap</span>) צובעת כל תא לפי המספר שבו, כמו ב<a href="15-diamonds.html">פרק היהלומים</a>. כאן נוספו שני דברים:
+    </p>
+    <ul>
+      <li><strong>מסכה שמסתירה כפילויות.</strong> המתאם של <span dir="ltr">Age</span> עם <span dir="ltr">Fare</span> הוא אותו מספר כמו של <span dir="ltr">Fare</span> עם <span dir="ltr">Age</span>, ובאלכסון תמיד 1. <span dir="ltr">np.triu</span> משאיר <span dir="ltr">True</span> רק באלכסון ומעליו, ו-<span dir="ltr">heatmap</span> לא מצייר תא שה-<span dir="ltr">mask</span> שלו <span dir="ltr">True</span>.</li>
+      <li><strong>צבעים משני צדי האפס.</strong> <span dir="ltr">diverging_palette</span> נותן צבע אחד לשליליים וצבע אחר לחיוביים, ו-<span dir="ltr">center=0</span> שם את הגוון הבהיר באמצע, באפס. ככל שהתא כהה יותר, הקשר חזק יותר.</li>
+    </ul>
+    <figure class="pdf-figure">
+      <img src="../figures/24-pandas-corr-one-hot/corr-heatmap-masked.png" alt="מפת חום משולשת של המתאמים בין שש העמודות המספריות: Fare מול Pclass בצבע השלילי הכהה ביותר, Parch מול SibSp בצבע החיובי הכהה ביותר, והחצי העליון ריק" loading="lazy">
+      <figcaption>התאים הכהים ביותר: <span dir="ltr">Fare</span> מול <span dir="ltr">Pclass</span> (<span dir="ltr">-0.55</span>) ו-<span dir="ltr">Parch</span> מול <span dir="ltr">SibSp</span> (<span dir="ltr">0.41</span>). מתוך <span dir="ltr">notebook-pandas.ipynb</span>.</figcaption>
+    </figure>
+    <p>
+      <span dir="ltr">corr</span> עצמו הוא <span dir="ltr">DataFrame</span> רגיל, ששמות השורות והעמודות שלו הם העמודות של הטבלה. לכן <span dir="ltr">corr['Survived']</span> נותן עמודה אחת ממנו.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 116; <span dir="ltr">notebook-pandas.ipynb</span>, הסעיף <span dir="ltr">Pivot Tables</span></p>
   </section>
 
   <section class="lesson-block">
@@ -105,9 +125,10 @@ titanic_oh.select_dtypes(include=['number', 'bool']).corr()['Survived']</code></
       <div class="reveal-body" hidden>
         <div class="reveal-step"><strong>כל נוסע הוא אחד מהשניים</strong>, ולכן <span dir="ltr">male</span> הוא בדיוק "לא <span dir="ltr">female</span>".</div>
         <div class="reveal-step">שתי העמודות מחזיקות את אותו מידע: מספיק לשמור אחת מהן.</div>
+        <div class="reveal-step">המחברת מחשבת גם את המתאם בין שתי העמודות עצמן: <span dir="ltr">-1.00</span>, הקשר השלילי החזק ביותר שיש.</div>
       </div>
     </div>
-    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 119–121</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 119–121; <span dir="ltr">notebook-pandas.ipynb</span>, הסעיף <span dir="ltr">One-Hot Encoding</span></p>
   </section>
 
   <section class="lesson-block">
@@ -118,13 +139,24 @@ titanic_oh['Cabin'].dropna()                     # 2 C85, 4 C123, 7 E46, 11 G6 .
 titanic_oh['Cabin'].dropna().str[0]              # 2 C, 4 C, 7 E, 11 G ...
 np.unique(titanic_oh['Cabin'].dropna().str[0])   # ['A' 'B' 'C' 'D' 'E' 'F' 'G' 'T']</code></pre>
     <ul>
-      <li><span dir="ltr">dropna()</span> מוריד את השורות החסרות.</li>
-      <li><span dir="ltr">.str[0]</span> לוקח את התו הראשון של כל ערך: אות הסיפון.</li>
+      <li><span dir="ltr">dropna()</span> מוריד את השורות החסרות. נשארים 204 נוסעים מתוך 891.</li>
+      <li><span dir="ltr">.str[0]</span> לוקח את התו הראשון של כל ערך: אות הסיפון. לנוסע 873 רשומים שלושה תאים, <span dir="ltr">B51 B53 B55</span>, וגם ממנו נשארת אות אחת, <span dir="ltr">B</span>.</li>
       <li><span dir="ltr">np.unique</span> מראה שיש שמונה סיפונים. עכשיו אפשר לקודד את הסיפון ב-one-hot, כמו את <span dir="ltr">Sex</span>.</li>
     </ul>
 <pre><code>titanic_oh['Deck'] = titanic_oh['Cabin'].dropna().str[0]
 titanic_oh = pd.concat([titanic_oh,
                         pd.get_dummies(titanic_oh['Deck'], prefix='D')], axis=1)</code></pre>
+<pre><code>titanic_oh['Deck'].head()
+# PassengerId
+# 1    NaN
+# 2      C
+# 3    NaN
+# 4      C
+# 5    NaN</code></pre>
+    <p>
+      לצד הימני של ההשמה יש רק 204 שורות, והטבלה ארוכה יותר. <span dir="ltr">pandas</span> מתאימה ביניהם לפי <strong>התווית</strong> (<span dir="ltr">PassengerId</span>), ומי שאין לו תא מקבל <span dir="ltr">NaN</span>.
+      ב-<span dir="ltr">get_dummies</span> נוסע כזה מקבל <span dir="ltr">False</span> בכל שמונה העמודות (הרצה של האתר).
+    </p>
     <table>
       <thead><tr><th>עמודה</th><th dir="ltr">D_A</th><th dir="ltr">D_B</th><th dir="ltr">D_C</th><th dir="ltr">D_D</th><th dir="ltr">D_E</th><th dir="ltr">D_F</th><th dir="ltr">D_G</th><th dir="ltr">D_T</th></tr></thead>
       <tbody>
@@ -132,7 +164,7 @@ titanic_oh = pd.concat([titanic_oh,
       </tbody>
     </table>
     <p><span dir="ltr">prefix='D'</span> נותן לעמודות את השמות <span dir="ltr">D_A</span>, <span dir="ltr">D_B</span> וכן הלאה. סיפון B הוא הגבוה ביותר: <span dir="ltr">0.18</span>.</p>
-    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 122–126</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 122–126; <span dir="ltr">notebook-pandas.ipynb</span>, הסעיף <span dir="ltr">One-Hot Encoding</span></p>
   </section>
 
   <section class="lesson-block">
@@ -228,6 +260,15 @@ titanic_oh = pd.concat([titanic_oh,
         <li><button data-correct="true" data-feedback="נכון. corr צריך מספרים, ועמודה כמו Sex מחזיקה 'male'. select_dtypes משאיר רק את העמודות המספריות.">כי השני מסיר את עמודות הטקסט, כמו Sex</button></li>
         <li><button data-feedback="select_dtypes לא ממיר טקסט למספרים: הוא פשוט משאיר בחוץ את מה שלא מספרי. בשביל להמיר צריך get_dummies.">כי השני ממיר את הטקסט למספרים</button></li>
         <li><button data-feedback="גם השני משתמש בכל השורות. ההבדל הוא בעמודות.">כי השני משתמש בפחות שורות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לטבלת מתאם של 4 עמודות מציירים <span dir="ltr">sns.heatmap(corr, mask=np.triu(np.ones_like(corr, dtype=bool)))</span>. כמה תאים צבועים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה מספר כל התאים, 4 על 4. המסכה מסתירה את האלכסון ואת מה שמעליו.">16</button></li>
+        <li><button data-feedback="10 הוא מספר התאים שהמסכה מסתירה: 4 באלכסון ו-6 מעליו. תא שהמסכה שלו True לא מצויר.">10</button></li>
+        <li><button data-correct="true" data-feedback="נכון. מ-16 התאים יורדים 4 של האלכסון ו-6 שמעליו. נשארים 6, תא אחד לכל זוג של עמודות שונות.">6</button></li>
       </ul>
     </div>
 

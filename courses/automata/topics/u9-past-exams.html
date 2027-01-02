@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מבחנים לתרגול · מרקר</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<!-- A lesson page holds only its content. The header, sidebar, "mark as done"
+     and previous/next are added by the engine from course.js. -->
+<body data-page="lesson" data-module="u9-past-exams">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>איך בנוי המבחן</h2>
+    <p>באתר יש מבחן לדוגמה ושלושה מבחני מועד א׳ משנים קודמות, כולם עם פתרון. בארבעתם אותו מבנה:</p>
+    <ul>
+      <li>יש 5 שאלות, ועונים על 4 מהן. כל שאלה שווה 25 נקודות.</li>
+      <li>חומר סגור. מותר מחשבון שאינו גרפי, ודפי הנוסחאות המצורפים לבחינה.</li>
+      <li>חובה לסמן בטבלה שבעמוד הראשון אילו שאלות נבחרו לבדיקה.</li>
+      <li>תשובה שלא כתובה ברור, או שלא מנומקת מספיק, לא מזכה בניקוד.</li>
+      <li>במבחן לדוגמה משך הבחינה הוא שעתיים, ובשלושת המבחנים האחרים שעתיים וחצי.</li>
+    </ul>
+    <p>גם סדר הנושאים חוזר, ולכן אפשר לדעת לאיזו יחידה לחזור לפני כל שאלה:</p>
+    <table>
+      <thead><tr><th>שאלה</th><th>נושא</th><th>איפה לומדים</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>אוטומט סופי דטרמיניסטי</td><td><a href="u2-dfa.html">יחידה 2</a></td></tr>
+        <tr><td>2</td><td>אוטומט סופי לא דטרמיניסטי</td><td><a href="u3-nfa.html">יחידה 3</a></td></tr>
+        <tr><td>3</td><td>שפות רגולריות</td><td>יחידה 4: <a href="u4-regular-expressions.html">ביטויים רגולריים</a> ו<a href="u5-pumping-lemma.html">למת הניפוח</a></td></tr>
+        <tr><td>4</td><td>שפות חסרות הקשר</td><td>יחידה 5, עוד לא כאן</td></tr>
+        <tr><td>5</td><td>אוטומט מחסנית</td><td>יחידה 5, עוד לא כאן</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-exam">
+      <p>בשאלה 3 מחליטים קודם אם השפה רגולרית (5 נקודות). אם כן, כותבים ביטוי רגולרי ובונים אוטומט. אם לא, מוכיחים בעזרת למת הניפוח (20 נקודות). בארבעת המבחנים שכאן התשובה הייתה שהשפה אינה רגולרית.</p>
+    </aside>
+    <p class="source-tag">מקור: עמוד ההנחיות וכותרות השאלות בארבעת המבחנים</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>מבחן לדוגמה</h2>
+    <p>כאן יש גם קובץ עם השאלות בלבד, ולכן הוא מתאים לפתרון מלא לפני שמסתכלים בתשובות.</p>
+    <ul>
+      <li><a href="../sources/sample-exam.pdf" target="_blank" rel="noopener">מבחן לדוגמה, השאלות בלבד (PDF)</a></li>
+      <li><a href="../sources/sample-exam-solution.pdf" target="_blank" rel="noopener">מבחן לדוגמה עם פתרון (PDF)</a></li>
+    </ul>
+    <table>
+      <thead><tr><th>שאלה</th><th>נושא</th><th>מה מבקשים</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>אוטומט סופי דטרמיניסטי</td><td>לבנות אוטומט, גרפית ופורמלית, לשפה <span dir="ltr">{aaa, bbb, ccc}<sup>*</sup></span></td></tr>
+        <tr><td>2</td><td>אוטומט סופי לא דטרמיניסטי</td><td>אוטומט עם 3 מצבים לכל היותר לשפה <span dir="ltr">{0, 01, 001}<sup>*</sup></span>, אוטומט חזקה מלא, והסרת מצבים מיותרים</td></tr>
+        <tr><td>3</td><td>שפות רגולריות</td><td>האם שפת המילים מהצורה <span dir="ltr">w = uu</span> רגולרית</td></tr>
+        <tr><td>4</td><td>שפות חסרות הקשר</td><td>דקדוק לשתי שפות ולאיחוד שלהן</td></tr>
+        <tr><td>5</td><td>אוטומט מחסנית</td><td>אוטומט מחסנית לשפה השנייה משאלה 4, <span dir="ltr">a<sup>n</sup>b<sup>m+3</sup>c<sup>m</sup>a<sup>n+3</sup></span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">sample-exam.pdf</span>, <span dir="ltr">sample-exam-solution.pdf</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>מבחן תשפ״ד, מועד א׳</h2>
+    <p>הקובץ כולל את הפתרון מיד אחרי כל שאלה.</p>
+    <ul>
+      <li><a href="../sources/exam-5784-a-solution.pdf" target="_blank" rel="noopener">מבחן תשפ״ד מועד א׳ עם פתרון (PDF)</a></li>
+    </ul>
+    <table>
+      <thead><tr><th>שאלה</th><th>נושא</th><th>מה מבקשים</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>אוטומט סופי דטרמיניסטי</td><td>לבנות אוטומט, גרפית ופורמלית, לשפה <span dir="ltr">{bb} ∪ {aba}<sup>+</sup></span>. תשובה עם 10 מצבים ומעלה לא נבדקת</td></tr>
+        <tr><td>2</td><td>אוטומט סופי לא דטרמיניסטי</td><td>לכתוב הגדרה פורמלית לאוטומט שנתון בציור, ולבנות אוטומט חזקה מלא</td></tr>
+        <tr><td>3</td><td>שפות רגולריות</td><td>האם השפה <span dir="ltr">{a<sup>n</sup>b<sup>m</sup> | 2n &lt; m}</span> רגולרית</td></tr>
+        <tr><td>4</td><td>שפות חסרות הקשר</td><td>דקדוק למילים שאינן פלינדרום, לשפה שנייה, ולשרשור של שתיהן</td></tr>
+        <tr><td>5</td><td>אוטומט מחסנית</td><td>אוטומט מחסנית לפלינדרומים באורך זוגי, <span dir="ltr">w · w<sup>r</sup></span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">exam-5784-a-solution.pdf</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>מבחן תשפ״ה, מועד א׳</h2>
+    <p>הקובץ כולל את הפתרון מיד אחרי כל שאלה.</p>
+    <ul>
+      <li><a href="../sources/exam-5785-a-solution.pdf" target="_blank" rel="noopener">מבחן תשפ״ה מועד א׳ עם פתרון (PDF)</a></li>
+    </ul>
+    <table>
+      <thead><tr><th>שאלה</th><th>נושא</th><th>מה מבקשים</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>אוטומט סופי דטרמיניסטי</td><td>אוטומט לכל המילים חוץ מ-<span dir="ltr">bb</span>, אוטומט ל-<span dir="ltr">{b}<sup>*</sup></span>, ואוטומט מכפלה מלא לחיתוך שלהן</td></tr>
+        <tr><td>2</td><td>אוטומט סופי לא דטרמיניסטי</td><td>לבנות אוטומט עם 5 מצבים לכל היותר לשפה <span dir="ltr">{b<sup>n</sup>a<sup>n mod 3</sup> | n ∈ ℕ<sup>+</sup>}</span></td></tr>
+        <tr><td>3</td><td>שפות רגולריות</td><td>האם רגולרית השפה שבה מספר ה-<span dir="ltr">b</span> שווה לריבוע של מספר ה-<span dir="ltr">a</span></td></tr>
+        <tr><td>4</td><td>שפות חסרות הקשר</td><td>דקדוק לפלינדרומים, לשפה <span dir="ltr">a<sup>k</sup>b<sup>m</sup>c<sup>m</sup>d<sup>n</sup></span> עם <span dir="ltr">k ≤ n</span>, ולסגור קלין של הפלינדרומים</td></tr>
+        <tr><td>5</td><td>אוטומט מחסנית</td><td>אוטומט מחסנית לשפה השנייה משאלה 4</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">exam-5785-a-solution.pdf</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>מבחן תשפ״ו, מועד א׳</h2>
+    <p>הקובץ כולל את הפתרון מיד אחרי כל שאלה.</p>
+    <ul>
+      <li><a href="../sources/exam-5786-a-solution.pdf" target="_blank" rel="noopener">מבחן תשפ״ו מועד א׳ עם פתרון (PDF)</a></li>
+    </ul>
+    <table>
+      <thead><tr><th>שאלה</th><th>נושא</th><th>מה מבקשים</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>אוטומט סופי דטרמיניסטי</td><td>אוטומט לשפה <span dir="ltr">{aba, ba}</span>, אוטומט לשפה <span dir="ltr">{aba}<sup>*</sup></span>, ואוטומט לחיתוך שלהן</td></tr>
+        <tr><td>2</td><td>אוטומט סופי לא דטרמיניסטי</td><td>אוטומט עם 3 מצבים לכל היותר למילים שמסתיימות ב-<span dir="ltr">a</span> ואין בהן <span dir="ltr">bb</span>, אוטומט חזקה מלא, והסרת מצבים מיותרים</td></tr>
+        <tr><td>3</td><td>שפות רגולריות</td><td>האם שפת הפלינדרומים, <span dir="ltr">w = w<sup>r</sup></span>, רגולרית</td></tr>
+        <tr><td>4</td><td>שפות חסרות הקשר</td><td>דקדוק למילים עם <span dir="ltr">a</span> אחת בדיוק, לשפה <span dir="ltr">a<sup>k</sup>b<sup>m</sup>c<sup>m</sup>d<sup>n</sup></span> עם <span dir="ltr">k &gt; n</span>, ולחיתוך שלהן</td></tr>
+        <tr><td>5</td><td>אוטומט מחסנית</td><td>אוטומט מחסנית לשפה השנייה משאלה 4</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">exam-5786-a-solution.pdf</span></p>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

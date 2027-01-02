@@ -36,7 +36,11 @@ titanic.head()</code></pre>
         <tr><td dir="ltr">Embarked</td><td>נמל העלייה: <span dir="ltr">C</span>, <span dir="ltr">Q</span> או <span dir="ltr">S</span></td></tr>
       </tbody>
     </table>
-    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 101–102</p>
+    <p>
+      <span dir="ltr">Pclass</span> מייצגת גם מעמד חברתי-כלכלי: גבוה, בינוני או נמוך.
+      הנמלים הם <span dir="ltr">Cherbourg</span> (<span dir="ltr">C</span>), <span dir="ltr">Queenstown</span> (<span dir="ltr">Q</span>) ו-<span dir="ltr">Southampton</span> (<span dir="ltr">S</span>).
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 101–102; <span dir="ltr">notebook-pandas.ipynb</span>, הסעיף <span dir="ltr">Pivot Tables</span></p>
   </section>
 
   <section class="lesson-block">
@@ -119,6 +123,19 @@ titanic.head()</code></pre>
       <li><span dir="ltr">cut</span> שם כל מספר בתוך <span class="term" data-term="bins">תא</span>. <span dir="ltr">(0, 18]</span> פירושו יותר מ-0, עד 18 <strong>כולל</strong>. התא השני הוא <span dir="ltr">(18, 80]</span>.</li>
       <li>ל-177 נוסעים חסר גיל (<span dir="ltr">NaN</span>): הם לא נכנסים לשום תא, ולכן לא מופיעים בטבלה.</li>
     </ul>
+<pre><code>age
+# PassengerId
+# 1      (18.0, 80.0]
+# 2      (18.0, 80.0]
+#            ...
+# 889             NaN
+# 890    (18.0, 80.0]
+# Name: Age, Length: 891, dtype: category
+# Categories (2, interval[int64, right]): [(0, 18] &lt; (18, 80]]</code></pre>
+    <p>
+      מה ש-<span dir="ltr">cut</span> מחזיר הוא <span dir="ltr">Series</span> עם אותו אינדקס של נוסעים, ובמקום הגיל כתוב התא. לנוסע 889 חסר גיל, ולכן יש <span dir="ltr">NaN</span>.
+      השורה האחרונה מראה את שני התאים <strong>לפי הסדר</strong>, והמילה <span dir="ltr">right</span> אומרת שהגבול הימני הוא הכלול.
+    </p>
 <pre><code>titanic.pivot_table('Survived', ['Sex', age], 'Pclass')</code></pre>
     <table>
       <thead><tr><th dir="ltr">Sex</th><th dir="ltr">Age</th><th>1</th><th>2</th><th>3</th></tr></thead>
@@ -133,7 +150,7 @@ titanic.head()</code></pre>
       רשימה של מפתחות לשורות יוצרת <span class="term" data-term="multiindex"><span dir="ltr">MultiIndex</span></span>: מין, ואחריו תא הגיל.
       בנים במחלקות 1 ו-2 הצליחו הרבה יותר מגברים.
     </p>
-    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 110–111</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 110–111; <span dir="ltr">notebook-pandas.ipynb</span>, הסעיף <span dir="ltr">Pivot Tables</span></p>
   </section>
 
   <section class="lesson-block">
@@ -183,7 +200,28 @@ titanic.head()</code></pre>
       <span dir="ltr">aggfunc</span> מקבל מילון: שם עמודה, ואיזה סיכום להריץ עליה. <span dir="ltr">Survived</span> מסוכמת (כמה שרדו), ו-<span dir="ltr">Fare</span> ממוצעת.
       את <span dir="ltr">'sum'</span> כותבים כמחרוזת.
     </p>
-    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 114</p>
+
+    <h3>סיכום אחד לכל הטבלה</h3>
+    <p>אם אותו סיכום מתאים לכולם, <span dir="ltr">aggfunc</span> מקבל מחרוזת אחת במקום מילון. כאן גם המחיר מחולק לארבעה תאים:</p>
+<pre><code>fare4 = pd.qcut(titanic['Fare'], 4)
+titanic.pivot_table('Survived', ['Sex', age], [fare4, 'Pclass'],
+                    aggfunc='sum')</code></pre>
+    <p>בתאים יש עכשיו <strong>מספר השורדים</strong> ולא החלק ששרד. הנה השורה של נשים מעל גיל 18, מסודרת לפי מחיר ומחלקה:</p>
+    <table>
+      <thead><tr><th dir="ltr">Fare</th><th>מחלקה 1</th><th>מחלקה 2</th><th>מחלקה 3</th></tr></thead>
+      <tbody>
+        <tr><td dir="ltr">(-0.001, 7.91]</td><td dir="ltr">NaN</td><td>אין עמודה כזו</td><td>9</td></tr>
+        <tr><td dir="ltr">(7.91, 14.454]</td><td>אין עמודה כזו</td><td>22</td><td>7</td></tr>
+        <tr><td dir="ltr">(14.454, 31.0]</td><td>7</td><td>27</td><td>8</td></tr>
+        <tr><td dir="ltr">(31.0, 512.329]</td><td>65</td><td>5</td><td>1</td></tr>
+      </tbody>
+    </table>
+    <p>צירוף של מחיר ומחלקה שאין בו אף נוסע עם גיל ידוע לא מקבל עמודה בטבלה בכלל.</p>
+    <aside class="callout callout-warn">
+      <p>סכום הוא לא שיעור. בתא <span dir="ltr">(14.454, 31.0]</span> שרדו 7 נשים במחלקה 1 ו-8 במחלקה 3, כמעט אותו מספר. אבל ה-7 הן מתוך 8, וה-8 הן מתוך 17 (ספירה של האתר). כדי להשוות סיכויים צריך ממוצע.</p>
+    </aside>
+    <p>במחברת הקריאות עם תאי הגיל כוללות גם <span dir="ltr">observed=True</span>. ב-<span dir="ltr">pandas 3.0</span> יוצאת אותה טבלה איתו ובלעדיו (בדיקה של האתר).</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 114; <span dir="ltr">notebook-pandas.ipynb</span>, הסעיף <span dir="ltr">Pivot Tables</span></p>
   </section>
 
     <section class="lesson-block">
@@ -279,6 +317,15 @@ titanic.head()</code></pre>
         <li><button data-feedback="ממוצע של Survived נותן את החלק ששרד, לא את מספר השורדים.">{'Survived': 'mean', 'Age': 'mean'}</button></li>
         <li><button data-correct="true" data-feedback="נכון. הסכום של 0 ו-1 הוא מספר השורדים, כמו 91 נשים במחלקה 1, והגיל ממוצע.">{'Survived': 'sum', 'Age': 'mean'}</button></li>
         <li><button data-feedback="aggfunc מקבל מחרוזת לכל עמודה, כמו 'sum' בפרק.">{'Survived': sum, 'Age': mean} בלי מרכאות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בטבלה עם <span dir="ltr">aggfunc='sum'</span> על <span dir="ltr">Survived</span>, בקבוצה א כתוב 12 ובקבוצה ב כתוב 6. באיזו קבוצה היה סיכוי גבוה יותר לשרוד?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="12 הוא מספר השורדים, לא החלק שלהם. אם בקבוצה א היו 60 נוסעים ובקבוצה ב 8, הסיכוי דווקא בקבוצה ב גבוה יותר.">בקבוצה א, פי שניים</button></li>
+        <li><button data-feedback="NaN הוא הסימן לקבוצה בלי נוסעים. כאן יש בשתי הקבוצות מספר, ועדיין חסר הגודל שלהן.">בשתיהן אותו סיכוי, כי אין NaN</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הסכום אומר כמה שרדו, ולא מתוך כמה. צריך לחלק בגודל הקבוצה, וזה בדיוק מה שעושה 'mean'.">אי אפשר לדעת בלי גודל הקבוצות</button></li>
       </ul>
     </div>
 

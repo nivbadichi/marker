@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>עץ החלטה: Gini ביד, ואז בקוד</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="38-decision-trees">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. אינטואיציה: שאלות של כן ולא, בסדר הנכון</h2>
+    <p><span class="term" data-term="decision-tree">עץ החלטה</span> (<span dir="ltr">decision tree</span>) מגיע לתשובה דרך סדרה של שאלות קצרות. מתחילים מלמעלה, עונים, ויורדים בענף של התשובה עד שאין עוד שאלות.</p>
+    <figure class="pdf-figure">
+      <img src="../figures/38-decision-trees/hungry-tree.png" alt="עץ החלטה: רעבים? אם לא, לא הולכים למסעדה. אם כן, יש אוכל בבית? אם כן לא הולכים, אם לא הולכים למסעדה" loading="lazy">
+      <figcaption>הולכים למסעדה רק כשיש רעב ואין אוכל בבית. מתוך <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 24.</figcaption>
+    </figure>
+    <ul>
+      <li><strong>צומת</strong> (<span dir="ltr">node</span>): תיבה בעץ. הצומת העליון הוא השורש (<span dir="ltr">root</span>).</li>
+      <li><strong><span class="term" data-term="leaf">עלה</span></strong> (<span dir="ltr">leaf</span>): תיבה שאין אחריה שאלה, ובה נמצאת התשובה.</li>
+    </ul>
+    <p>בעץ של המסעדה השאלות נכתבו ביד. בלמידת מכונה הן נבחרות מתוך הנתונים, וכל הפרק עוסק בשאלה אחת: איזו שאלה שמים למעלה?</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 24, 74, 82</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. הנתונים: מי קיבל התקף לב</h2>
+<pre><code>heart_df = pd.read_csv(gdrive_path + 'heart.csv')
+heart_df.head(3)
+#    age  sex  cp  trtbps  chol  fbs  restecg  thalachh  exng  oldpeak  slp  caa  thall  output
+# 0   63    1   3     145   233    1        0       150     0      2.3    0    0      1       1
+# 1   37    1   2     130   250    0        1       187     0      3.5    0    0      2       1
+# 2   41    0   1     130   204    0        0       172     0      1.4    2    0      2       1</code></pre>
+    <p>303 מטופלים, 13 תכונות, ועמודה של תשובה: <span dir="ltr">output</span> הוא <span dir="ltr">1</span> להתקף לב ו-<span dir="ltr">0</span> כשלא היה. יש 165 מטופלים עם התקף ו-138 בלי.</p>
+    <table>
+      <thead><tr><th>עמודה</th><th>מה יש בה</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">cp</span></td><td>רמת הכאב בחזה (<span dir="ltr">chest pain level</span>)</td></tr>
+        <tr><td><span dir="ltr">trtbps</span></td><td>לחץ דם במנוחה</td></tr>
+        <tr><td><span dir="ltr">fbs</span></td><td>סוכר בדם בצום</td></tr>
+        <tr><td><span dir="ltr">restecg</span></td><td>תוצאות א.ק.ג במנוחה</td></tr>
+        <tr><td><span dir="ltr">thalachh</span></td><td>הדופק המרבי שנמדד</td></tr>
+      </tbody>
+    </table>
+    <p>השקף כותב את שתי העמודות האחרונות <span dir="ltr">rest_ecg</span> ו-<span dir="ltr">thalach</span>. בקוד צריך את השמות שבקובץ, כמו בטבלה.</p>
+
+    <h3>התכונה הקסומה</h3>
+    <p>
+      התכונה המושלמת הייתה שולחת את כל 138 המטופלים בלי התקף לצד אחד, ואת כל 165 עם התקף לצד השני. אין כזאת, ולכן בודקים כמה כל תכונה קרובה לזה.
+      הבדיקה היא לפי <span class="term" data-term="gini"><span dir="ltr">Gini</span></span>: מספר שאומר כמה הקבוצות שיצאו מעורבבות. <strong>ככל שהוא נמוך יותר, כך טוב יותר.</strong> השקף מעיר שזה קצת הפוך מהאינטואיציה.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 25–27, 69. הספירה 165 ו-138 נבדקה על <span dir="ltr">heart.csv</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. Gini ביד: כאב בחזה</h2>
+    <aside class="think">
+      <p class="think-q">80 אנשים, 40 עם התקף ו-40 בלי. תכונה ראשונה מחלקת אותם ל-<span dir="ltr">30</span> עם ו-<span dir="ltr">10</span> בלי בצד אחד, ול-<span dir="ltr">10</span> עם ו-<span dir="ltr">30</span> בלי בצד השני. תכונה שנייה נותנת <span dir="ltr">20</span> עם ו-<span dir="ltr">0</span> בלי בצד אחד, ו-<span dir="ltr">20</span> עם ו-<span dir="ltr">40</span> בלי בצד השני. מי מהן מפרידה טוב יותר?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>השנייה, אבל קשה לראות את זה בעין. צד אחד שלה נקי לגמרי, ואילו הצד השני שלה מעורבב יותר מהצדדים של הראשונה. בדיוק בשביל השוואה כזאת צריך מספר אחד לכל תכונה. לפי הנוסחה שבהמשך הסעיף, הראשונה מקבלת <span dir="ltr">0.375</span> והשנייה <span dir="ltr">0.333</span> (חישוב של האתר).</p>
+        </div>
+      </div>
+    </aside>
+    <p>לשם הפשטות השקף לוקח רק שלוש עמודות של קטגוריות: <span dir="ltr">sex</span>, <span dir="ltr">cp</span> ו-<span dir="ltr">fbs</span>. את <span dir="ltr">cp</span> הוא הופך לשאלה של כן ולא: האם יש כאב בחזה?</p>
+    <table>
+      <thead><tr><th>כאב בחזה</th><th>התקף לב: כן</th><th>התקף לב: לא</th><th>סך הכול</th></tr></thead>
+      <tbody>
+        <tr><td>כן</td><td>105</td><td>39</td><td>144</td></tr>
+        <tr><td>לא</td><td>34</td><td>125</td><td>159</td></tr>
+      </tbody>
+    </table>
+
+    <h3>שלב 1: כל צד לבד</h3>
+    <p>בכל צד לוקחים את החלק של כל תשובה, מעלים בריבוע, ומחסרים מ-1:</p>
+<pre><code>Gini (yes chest pain) = 1 - (105/(105+39))² - (39/(105+39))²   = 0.39497
+Gini (no chest pain)  = 1 - (34/(34+125))²  - (125/(34+125))²  = 0.33622</code></pre>
+
+    <h3>שלב 2: ממוצע לפי גודל הצד</h3>
+    <p>בצד אחד 144 אנשים ובשני 159, ולכן כל צד נספר לפי החלק שלו מתוך 303:</p>
+<pre><code>Total Gini = 0.395 * (144/303) + 0.336 * (159/303) = 0.364</code></pre>
+    <aside class="callout callout-warn">
+      <p>בשקף (עמ׳ 29) חסר סוגר בשורה השנייה, וכתוב <span dir="ltr">(34/34 + 125))²</span>. ככה <span dir="ltr">34/34</span> מחושב קודם ויוצא <span dir="ltr">1</span>, וזו לא הכוונה. עם הסוגר, <span dir="ltr">34/(34+125)</span>, מתקבל בדיוק המספר של השקף, <span dir="ltr">0.33622</span>.</p>
+    </aside>
+    <aside class="callout callout-warn">
+      <p>
+        המספרים בשקף לא יוצאים מ-<span dir="ltr">heart.csv</span>. בשקף יש <span dir="ltr">105 + 34 = 139</span> עם התקף, ואילו בעמ׳ 26 ובקובץ יש 165.
+        בבדיקה של האתר, כש-<span dir="ltr">cp</span> גדול מ-<span dir="ltr">0</span> נחשב כאב: 126 עם התקף ו-34 בלי; וכש-<span dir="ltr">cp</span> הוא <span dir="ltr">0</span>: 39 עם ו-104 בלי. ה-<span dir="ltr">Gini</span> של הצדדים יוצא <span dir="ltr">0.335</span> ו-<span dir="ltr">0.397</span>, והסך הכול שוב <span dir="ltr">0.364</span>. השיטה והמסקנה לא משתנות.
+      </p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 28–29. הבדיקות הן חישוב של האתר</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. איזו תכונה עולה למעלה</h2>
+    <p>מחשבים <span dir="ltr">Gini</span> לכל תכונה, והנמוכה ביותר נכנסת לשורש. בשקף זו <span dir="ltr">Chest Pain</span> עם <span dir="ltr">0.364</span>, ואל <span dir="ltr">sex</span> ו-<span dir="ltr">fbs</span> כתוב רק שהן גבוהות יותר. המספרים המלאים, מהרצה של האתר על הקובץ:</p>
+    <table>
+      <thead><tr><th>תכונה</th><th><span dir="ltr">Gini</span> כולל</th></tr></thead>
+      <tbody>
+        <tr><td>כאב בחזה (<span dir="ltr">cp</span> כן או לא)</td><td><span dir="ltr">0.364</span></td></tr>
+        <tr><td><span dir="ltr">sex</span></td><td><span dir="ltr">0.457</span></td></tr>
+        <tr><td><span dir="ltr">fbs</span></td><td><span dir="ltr">0.496</span></td></tr>
+      </tbody>
+    </table>
+    <figure class="pdf-figure">
+      <img src="../figures/38-decision-trees/feature-order.png" alt="עץ: כאב בחזה בשורש, sex בשני הצמתים שמתחתיו, ו-fbs בארבעת הצמתים שבתחתית" loading="lazy">
+      <figcaption>הנמוך ביותר למעלה, ומתחתיו התכונות עם <span dir="ltr">Gini</span> גבוה יותר. מתוך <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 30.</figcaption>
+    </figure>
+    <p>
+      החישוב הוא רקורסיבי: בכל ענף מתחילים מחדש, רק עם האנשים שהגיעו אליו. במקרה הזה <span dir="ltr">sex</span> ניצח את <span dir="ltr">fbs</span> בשני הצדדים, ולכן הוא מופיע פעמיים באותה שורה (בדיקה של האתר: <span dir="ltr">0.306</span> מול <span dir="ltr">0.334</span> בצד עם הכאב, ו-<span dir="ltr">0.370</span> מול <span dir="ltr">0.383</span> בצד בלי).
+      באופן כללי כל ענף יכול לקבל תכונה אחרת, וזה מה שיקרה בסעיף 7.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 27, 30. המספרים של <span dir="ltr">sex</span> ו-<span dir="ltr">fbs</span> הם חישוב של האתר</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. הקוד: X ו-y, וחלוקה ל-70/30</h2>
+<pre><code>X = heart_df.drop(['output'], axis=1)     # features
+y = heart_df['output']                    # class
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size = 0.3, random_state = 42)
+# X_train (212, 13)    y_train (212,)
+# X_test  (91, 13)     y_test  (91,)</code></pre>
+    <p>
+      מ-303 מטופלים, 212 הולכים לאימון ו-91 נשמרים בצד לבדיקה. הפונקציה <span dir="ltr">train_test_split</span> וכל אחד מהפרמטרים שלה מוסברים ב-<a href="36-sklearn-pattern.html">פרק 36</a>.
+    </p>
+    <aside class="callout callout-warn">
+      <p>
+        סוגריים אחד או שניים? <span dir="ltr">heart_df['output']</span> הוא <span dir="ltr">Series</span> בצורה <span dir="ltr">(212,)</span> אחרי החלוקה. <span dir="ltr">heart_df[['output']]</span> הוא <span dir="ltr">DataFrame</span> של עמודה אחת, <span dir="ltr">(212, 1)</span>.
+        <span dir="ltr">sklearn</span> רוצה <span dir="ltr">Series</span>, ואחרת עלולה להופיע האזהרה <span dir="ltr">DataConversionWarning</span>.
+      </p>
+    </aside>
+    <p>
+      השקף אומר שהמחברת כותבת <span dir="ltr">y = df1[['output']]</span>. במחברת שבאתר השורה כבר תוקנה, ורק הפלט השמור שלה, <span dir="ltr">(212, 1)</span>, נשאר מהגרסה הישנה. בבדיקה של האתר האזהרה לא הופיעה עם עץ ההחלטה, וכן הופיעה עם <span dir="ltr">LogisticRegression</span>.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 70–71. <span dir="ltr">lecture-09-intro-to-ml.ipynb</span>, חלק <span dir="ltr">Decision Tree</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. אימון וציון</h2>
+<pre><code>from sklearn.tree import DecisionTreeClassifier
+from sklearn.metrics import accuracy_score
+
+dt = DecisionTreeClassifier(random_state = 42)
+dt.fit(X_train, y_train)
+y_pred = dt.predict(X_test)
+accuracy_score(y_test, y_pred)     # 0.7362637362637363</code></pre>
+    <p>אותם שלושה צעדים של <a href="36-sklearn-pattern.html">פרק 36</a>: יוצרים, <span dir="ltr">fit</span> על האימון, <span dir="ltr">predict</span> על הבדיקה. אחר כך משווים לתשובות האמיתיות.</p>
+    <ul>
+      <li><strong><span dir="ltr">0.736</span></strong> אומר ש-67 מתוך 91 מטופלי הבדיקה נחזו נכון: <span dir="ltr">67 / 91 = 73.6%</span>.</li>
+      <li><strong><span dir="ltr">dt.score(X_test, y_test)</span></strong> נותן את אותו מספר בקריאה אחת, בלי <span dir="ltr">predict</span> ובלי <span dir="ltr">accuracy_score</span>.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 72–73. ההרצה של האתר נתנה אותו ציון</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. קוראים את העץ, צומת אחרי צומת</h2>
+<pre><code>from sklearn import tree
+tree.plot_tree(dt, filled=True, feature_names=X.columns)</code></pre>
+    <figure class="pdf-figure">
+      <img src="../figures/38-decision-trees/tree-top.png" alt="שלושת הצמתים העליונים: בשורש caa קטן או שווה 0.5, משמאל thall קטן או שווה 2.5, מימין cp קטן או שווה 0.5" loading="lazy">
+      <figcaption>שלושת הצמתים העליונים. התשובה "כן" יורדת שמאלה, והתשובה "לא" יורדת ימינה. מתוך <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 82.</figcaption>
+    </figure>
+    <table>
+      <thead><tr><th>שורה בצומת</th><th>מה היא אומרת</th><th>בשורש</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">caa &lt;= 0.5</span></td><td>השאלה שלפיה הצומת מתפצל</td><td>האם <span dir="ltr">caa</span> קטן או שווה ל-<span dir="ltr">0.5</span></td></tr>
+        <tr><td><span dir="ltr">gini</span></td><td>כמה הקבוצה מעורבבת</td><td><span dir="ltr">0.496</span>, כמעט חצי חצי</td></tr>
+        <tr><td><span dir="ltr">samples</span></td><td>כמה מטופלי אימון הגיעו לצומת</td><td><span dir="ltr">212</span>, כולם</td></tr>
+        <tr><td><span dir="ltr">value</span></td><td>כמה מהם בכל תשובה: בלי התקף, ואז עם התקף</td><td><span dir="ltr">[97, 115]</span></td></tr>
+      </tbody>
+    </table>
+
+    <h3>ה-Gini של השורש</h3>
+    <p>אותה נוסחה של צד אחד מסעיף 3: החלק של כל תשובה, בריבוע, מחוסר מ-1.</p>
+<pre><code>1 - (97/212)² - (115/212)² = 0.496</code></pre>
+    <p>הסולם הולך מ-<span dir="ltr">0</span>, כשלכולם אותה תשובה (קבוצה טהורה, <span dir="ltr">pure</span>), ועד <span dir="ltr">0.5</span>, כשיש בדיוק חצי וחצי.</p>
+
+    <h3>השאלה הראשונה: caa</h3>
+    <p><span dir="ltr">caa</span> הוא מספר כלי הדם הגדולים של הלב שנראים בצילום עם חומר צבע. הערכים הם מספרים שלמים, ולכן <span dir="ltr">caa &lt;= 0.5</span> אומר שלא נראה אף אחד.</p>
+    <ul>
+      <li><strong>כן</strong> (<span dir="ltr">caa &lt;= 0.5</span>): 129 מטופלים, רובם עם התקף, <span dir="ltr">[33, 96]</span>. ה-<span dir="ltr">gini</span> יורד ל-<span dir="ltr">0.381</span>.</li>
+      <li><strong>לא</strong> (<span dir="ltr">caa &gt; 0.5</span>): 83 מטופלים, רובם בלי התקף, <span dir="ltr">[64, 19]</span>. ה-<span dir="ltr">gini</span> הוא <span dir="ltr">0.353</span>.</li>
+    </ul>
+    <p>שני הצדדים נקיים יותר מהשורש, וכל צד ממשיך להתפצל עם שאלה משלו: <span dir="ltr">thall</span> משמאל ו-<span dir="ltr">cp</span> מימין.</p>
+    <p>
+      למה <span dir="ltr">caa</span> בשורש ולא הכאב בחזה? כי ביד הושוו רק שלוש תכונות, ואילו <span dir="ltr">sklearn</span> בודק את כל ה-13. על 212 מטופלי האימון <span dir="ltr">caa</span> מקבל <span dir="ltr">Gini</span> כולל של <span dir="ltr">0.370</span>, ו-<span dir="ltr">cp</span> קצת יותר, <span dir="ltr">0.374</span> (חישוב של האתר).
+    </p>
+    <aside class="callout callout-warn">
+      <p>השקף כותב ש-<span dir="ltr">caa</span> הוא בין <span dir="ltr">0</span> ל-<span dir="ltr">3</span>. בקובץ יש גם חמש שורות עם הערך <span dir="ltr">4</span>. בשורש זה לא משנה: גם <span dir="ltr">4</span> גדול מ-<span dir="ltr">0.5</span>.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 74–82. <span dir="ltr">lecture-09-intro-to-ml.ipynb</span>, חלק <span dir="ltr">Decision Tree</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. העץ המלא, ושני מטופלים שיורדים בו</h2>
+    <figure class="pdf-figure">
+      <img src="../figures/38-decision-trees/full-tree.png" alt="העץ המלא שצויר במחברת: עשרות תיבות כחולות וכתומות בעשר שורות" loading="lazy">
+      <figcaption>העץ המלא: 9 רמות מתחת לשורש ו-37 עלים. בכחול צמתים שרובם עם התקף, ובכתום צמתים שרובם בלי. הפלט השמור מתוך <span dir="ltr">lecture-09-intro-to-ml.ipynb</span>.</figcaption>
+    </figure>
+    <p>עלה עם <span dir="ltr">gini = 0</span> הוא טהור: כל מטופלי האימון שהגיעו אליו שייכים לתשובה אחת. מטופל חדש יורד לפי התשובות שלו, ומקבל את התשובה של העלה.</p>
+
+    <h3>תרגול</h3>
+    <p>שני מטופלים מקבוצת הבדיקה. מה העץ חוזה לכל אחד?</p>
+    <table>
+      <thead><tr><th>שורה בקובץ</th><th><span dir="ltr">caa</span></th><th><span dir="ltr">thall</span></th><th><span dir="ltr">cp</span></th><th><span dir="ltr">oldpeak</span></th><th><span dir="ltr">age</span></th><th><span dir="ltr">trtbps</span></th><th><span dir="ltr">sex</span></th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">17</span></td><td>0</td><td>2</td><td>3</td><td>2.6</td><td>66</td><td>150</td><td>0</td></tr>
+        <tr><td><span dir="ltr">139</span></td><td>1</td><td>3</td><td>0</td><td>0.2</td><td>64</td><td>128</td><td>1</td></tr>
+      </tbody>
+    </table>
+    <p>השאלות שבדרך, מתוך העץ השמור: משמאל <span dir="ltr">thall &lt;= 2.5</span>, <span dir="ltr">oldpeak &lt;= 1.7</span>, <span dir="ltr">age &lt;= 61.5</span>. מימין <span dir="ltr">cp &lt;= 0.5</span>, <span dir="ltr">trtbps &lt;= 109.0</span>, <span dir="ltr">sex &lt;= 0.5</span>.</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong>שורה 17:</strong> <span dir="ltr">caa</span> הוא <span dir="ltr">0</span>, כן. <span dir="ltr">thall</span> הוא <span dir="ltr">2</span>, כן. <span dir="ltr">oldpeak</span> הוא <span dir="ltr">2.6</span>, לא. <span dir="ltr">age</span> הוא <span dir="ltr">66</span>, לא. העלה הוא <span dir="ltr">[0, 3]</span>, ולכן התחזית היא התקף לב. בקובץ <span dir="ltr">output = 1</span>, והתחזית נכונה.</div>
+        <div class="reveal-step"><strong>שורה 139:</strong> <span dir="ltr">caa</span> הוא <span dir="ltr">1</span>, לא. <span dir="ltr">cp</span> הוא <span dir="ltr">0</span>, כן. <span dir="ltr">trtbps</span> הוא <span dir="ltr">128</span>, לא. <span dir="ltr">sex</span> הוא <span dir="ltr">1</span>, לא. העלה הוא <span dir="ltr">[38, 0]</span>, ולכן התחזית היא בלי התקף. בקובץ <span dir="ltr">output = 1</span>, והתחזית שגויה.</div>
+        <div class="reveal-step"><strong>עלה טהור לא מבטיח תחזית נכונה.</strong> הוא טהור על מטופלי האימון. שורה 139 היא אחת מ-24 הטעויות שמורידות את הציון ל-<span dir="ltr">0.736</span>.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 82. <span dir="ltr">lecture-09-intro-to-ml.ipynb</span>, חלק <span dir="ltr">Decision Tree</span>. המסלולים של שתי השורות הם חישוב של האתר</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. עץ קטן יותר, ציון גבוה יותר</h2>
+<pre><code>DecisionTreeClassifier(random_state=42)                 # 0.736
+DecisionTreeClassifier(max_depth=3, random_state=42)    # 0.769</code></pre>
+    <p><span class="term" data-term="max-depth"><span dir="ltr">max_depth=3</span></span> מגביל את העץ לשלוש רמות של שאלות. העץ הקטן מנצח את המלא על קבוצת הבדיקה.</p>
+
+    <h3>תרגול</h3>
+    <p>איך ייתכן שפחות שאלות נותנות תחזית טובה יותר?</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+      <div class="reveal-body" hidden>
+        <div class="reveal-step"><strong><span class="term" data-term="overfitting">התאמת יתר</span> (<span dir="ltr">overfitting</span>).</strong> העץ המלא שינן את 212 מטופלי האימון, כולל הרעש שבהם.</div>
+        <div class="reveal-step"><strong>העץ הרדוד למד רק את הדפוסים החזקים,</strong> ולכן הוא מכליל טוב יותר למטופלים שלא ראה.</div>
+      </div>
+    </div>
+    <p>הציון על האימון מראה את זה. הטבלה היא חישוב של האתר, לא מהשקף:</p>
+    <table>
+      <thead><tr><th>עץ</th><th>עלים</th><th>ציון על האימון</th><th>ציון על הבדיקה</th></tr></thead>
+      <tbody>
+        <tr><td>מלא</td><td>37</td><td><span dir="ltr">1.000</span></td><td><span dir="ltr">0.736</span> (67 מתוך 91)</td></tr>
+        <tr><td><span dir="ltr">max_depth=3</span></td><td>8</td><td><span dir="ltr">0.868</span></td><td><span dir="ltr">0.769</span> (70 מתוך 91)</td></tr>
+        <tr><td><span dir="ltr">max_depth=1</span></td><td>2</td><td><span dir="ltr">0.755</span></td><td><span dir="ltr">0.692</span> (63 מתוך 91)</td></tr>
+      </tbody>
+    </table>
+    <p>
+      העץ המלא צודק תמיד על מה שכבר ראה, ונופל יותר על מה שלא ראה. גם הקיצוניות השנייה לא טובה: שאלה אחת בלבד פשוטה מדי, והציון יורד בשתי הקבוצות. זה ההבדל בין התאמת יתר לבין <span class="term" data-term="underfitting">התאמת חסר</span> (<span dir="ltr">underfitting</span>) מ-<a href="34-ml-intro.html">פרק 34</a>.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 11–12, 83–84. הטבלה היא חישוב של האתר</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. מילים של ההרצאה</h2>
+    <table>
+      <thead><tr><th>המילה</th><th>במשפט</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">train_test_split</span></td><td>70% ללמידה, 30% לבדיקה</td></tr>
+        <tr><td><span dir="ltr">fit</span></td><td>לאמן את המודל</td></tr>
+        <tr><td><span dir="ltr">predict</span></td><td>להשתמש במודל</td></tr>
+        <tr><td><span dir="ltr">score</span></td><td>הדיוק (<span dir="ltr">accuracy</span>) על קבוצת הבדיקה</td></tr>
+        <tr><td><span dir="ltr">n_clusters</span></td><td>ערך ה-<span dir="ltr">K</span>, לפי בחירה</td></tr>
+        <tr><td><span class="term" data-term="inertia"><span dir="ltr">inertia</span></span></td><td>הטעות של <span dir="ltr">K-means</span></td></tr>
+        <tr><td><span class="term" data-term="gini"><span dir="ltr">gini</span></span></td><td>כמה צומת מעורבב</td></tr>
+        <tr><td><span class="term" data-term="predict-proba"><span dir="ltr">predict_proba</span></span></td><td>הסתברות לכל תשובה אפשרית</td></tr>
+      </tbody>
+    </table>
+    <p>שתי המילים <span dir="ltr">n_clusters</span> ו-<span dir="ltr">inertia</span> שייכות ל-<a href="37-kmeans.html">פרק 37</a>, ו-<span dir="ltr">predict_proba</span> מופיעה ב-<a href="36-sklearn-pattern.html">פרק 36</a>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 85</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. תרגול מודרך: איזו תכונה בשורש?</h2>
+    <div class="hints">
+      <p class="hints-q">80 מטופלים, 30 עם התקף ו-50 בלי. תכונה <span dir="ltr">P</span>: בצד "כן" 24 עם התקף ו-16 בלי, ובצד "לא" 6 עם ו-34 בלי. תכונה <span dir="ltr">Q</span>: בצד "כן" 18 עם ו-2 בלי, ובצד "לא" 12 עם ו-48 בלי. מה ה-<span dir="ltr">Gini</span> הכולל של כל תכונה, ומי נכנסת לשורש?</p>
+      <div class="hint">מתחילים מכל צד לבד: כמה אנשים יש בו, ומה החלק של כל תשובה. בצד "כן" של <span dir="ltr">Q</span> יש 20 אנשים, והחלקים הם <span dir="ltr">0.9</span> ו-<span dir="ltr">0.1</span>.</div>
+      <div class="hint">לכל צד: <span dir="ltr">1</span> פחות סכום הריבועים של החלקים. אמורים לצאת ארבעה מספרים, שניים לכל תכונה.</div>
+      <div class="hint">הממוצע הוא לפי גודל הצד. ב-<span dir="ltr">P</span> הצדדים שווים, 40 ו-40. ב-<span dir="ltr">Q</span> הם 20 ו-60, ולכן ממוצע רגיל של שני המספרים יהיה טעות.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong><span dir="ltr">P</span>, צד כן:</strong> <span dir="ltr">1 - 0.6² - 0.4² = 0.48</span>. <strong>צד לא:</strong> <span dir="ltr">1 - 0.15² - 0.85² = 0.255</span>.</div>
+          <div class="reveal-step"><strong><span dir="ltr">P</span> כולל:</strong> <span dir="ltr">0.48 * (40/80) + 0.255 * (40/80) = 0.3675</span>.</div>
+          <div class="reveal-step"><strong><span dir="ltr">Q</span>, צד כן:</strong> <span dir="ltr">1 - 0.9² - 0.1² = 0.18</span>. <strong>צד לא:</strong> <span dir="ltr">1 - 0.2² - 0.8² = 0.32</span>.</div>
+          <div class="reveal-step"><strong><span dir="ltr">Q</span> כולל:</strong> <span dir="ltr">0.18 * (20/80) + 0.32 * (60/80) = 0.285</span>.</div>
+          <div class="reveal-step"><strong>המסקנה:</strong> ל-<span dir="ltr">Q</span> יש <span dir="ltr">Gini</span> נמוך יותר, ולכן היא בשורש. אחרי הפיצול מתחילים מחדש בכל צד, רק עם 20 או 60 האנשים שבו.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: השיטה לפי <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 27–30. התרגיל והחישוב של האתר, לא מהשקף</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>12. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>איך בוחרים את התכונה שבשורש</td><td class="hide">מחשבים <span dir="ltr">Gini</span> כולל לכל תכונה, ולוקחים את הנמוך ביותר</td></tr>
+        <tr><td>ה-<span dir="ltr">Gini</span> של קבוצה אחת</td><td class="hide"><span dir="ltr">1</span> פחות סכום הריבועים של החלק של כל תשובה</td></tr>
+        <tr><td>איך מחברים את שני הצדדים</td><td class="hide">ממוצע לפי גודל הצד: כל <span dir="ltr">Gini</span> כפול החלק שלו מכלל האנשים</td></tr>
+        <tr><td>הטווח של <span dir="ltr">gini</span> עם שתי תשובות</td><td class="hide">מ-<span dir="ltr">0</span> (טהור) עד <span dir="ltr">0.5</span> (חצי חצי)</td></tr>
+        <tr><td>מה אומר <span dir="ltr">value = [33, 96]</span></td><td class="hide">33 מטופלים בלי התקף ו-96 עם התקף הגיעו לצומת</td></tr>
+        <tr><td>כמה הולכים לאימון ולבדיקה מתוך 303</td><td class="hide">212 ו-91</td></tr>
+        <tr><td>מה ההבדל בין <span dir="ltr">y = df['output']</span> לבין <span dir="ltr">y = df[['output']]</span></td><td class="hide">הראשון <span dir="ltr">Series</span>, השני <span dir="ltr">DataFrame</span> של עמודה אחת</td></tr>
+        <tr><td>מה נותן <span dir="ltr">dt.score(X_test, y_test)</span></td><td class="hide">את הדיוק על קבוצת הבדיקה, כמו <span dir="ltr">accuracy_score(y_test, y_pred)</span></td></tr>
+        <tr><td>למה <span dir="ltr">max_depth=3</span> מנצח את העץ המלא</td><td class="hide">העץ המלא שינן את האימון עם הרעש, והקטן למד רק דפוסים חזקים</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 27–30, 70–84</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>13. בדקו את עצמכם</h2>
+    <div class="quiz">
+      <p class="quiz-q">צומת בעץ מציג <span dir="ltr">value = [10, 30]</span>. מה ה-<span dir="ltr">gini</span> שלו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="0.25 הוא החלק של התשובה הראשונה, 10 מתוך 40. עוד צריך להעלות את שני החלקים בריבוע ולחסר מ-1."><span dir="ltr">0.25</span></button></li>
+        <li><button data-feedback="0.5 מתקבל רק כשיש חצי וחצי. כאן תשובה אחת גדולה פי 3."><span dir="ltr">0.5</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. 1 פחות 0.0625 פחות 0.5625 הם 0.375."><span dir="ltr">0.375</span></button></li>
+        <li><button data-feedback="0.625 הוא סכום הריבועים עצמו. צריך לחסר אותו מ-1, ועם שתי תשובות gini לא עובר את 0.5."><span dir="ltr">0.625</span></button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">למטופל חדש <span dir="ltr">caa = 2</span>, <span dir="ltr">thall = 2</span> ו-<span dir="ltr">cp = 1</span>. איזו שאלה העץ ישאל אחרי השורש?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. 2 גדול מ-0.5, ולכן יורדים לצד הימני, ושם השאלה היא על cp. הערך 1 גדול מ-0.5."><span dir="ltr">cp &lt;= 0.5</span>, והתשובה היא לא</button></li>
+        <li><button data-feedback="השאלה על thall נמצאת רק בצד של caa &lt;= 0.5. המטופל הזה לא מגיע אליה, גם אם יש לו ערך בעמודה."><span dir="ltr">thall &lt;= 2.5</span>, והתשובה היא כן</button></li>
+        <li><button data-feedback="בכל צומת יורדים לענף אחד בלבד. מטופל עובר במסלול אחד מהשורש עד עלה.">את שתיהן, ואז לוקחים את הרוב</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">לתכונה <span dir="ltr">A</span> יצא <span dir="ltr">Gini</span> כולל <span dir="ltr">0.41</span> ולתכונה <span dir="ltr">B</span> יצא <span dir="ltr">0.29</span>. באחד הצדדים של <span dir="ltr">A</span> יש קבוצה טהורה של 3 אנשים מתוך 200. מי תיכנס לשורש?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הצד הטהור מכיל 3 אנשים מתוך 200, ולכן כמעט לא נספר בממוצע. שאר האנשים נשארו מעורבבים."><span dir="ltr">A</span>, כי רק לה יש צד עם <span dir="ltr">gini = 0</span></button></li>
+        <li><button data-feedback="כאן נמוך הוא טוב: Gini מודד כמה הקבוצות מעורבבות."><span dir="ltr">A</span>, כי <span dir="ltr">0.41</span> הוא המספר הגבוה יותר</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ההשוואה היא על המספר הכולל, שכבר מתחשב בגודל של כל צד."><span dir="ltr">B</span>, כי ה-<span dir="ltr">Gini</span> הכולל שלה נמוך יותר</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">שלושה עצים על אותם נתונים. הראשון: אימון <span dir="ltr">1.00</span>, בדיקה <span dir="ltr">0.71</span>. השני: אימון <span dir="ltr">0.86</span>, בדיקה <span dir="ltr">0.80</span>. השלישי: אימון <span dir="ltr">0.62</span>, בדיקה <span dir="ltr">0.60</span>. מי מהם הכי מתאים למטופלים חדשים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ציון מושלם על האימון עם נפילה גדולה בבדיקה הוא סימן לשינון, כמו העץ המלא בפרק.">הראשון, כי הוא לא טועה אף פעם באימון</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הבדיקה מחקה מטופלים שהמודל לא ראה. הראשון עשה overfitting, והשלישי פשוט מדי.">השני, כי הציון שלו על הבדיקה הוא הגבוה ביותר</button></li>
+        <li><button data-feedback="פער קטן לבדו לא מספיק. הציונים נמוכים בשתי הקבוצות, כלומר המודל לא תפס את הקשר.">השלישי, כי שני הציונים שלו הכי קרובים</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בתחתית עץ מלא יש עלה עם <span dir="ltr">gini = 0.0</span>, <span dir="ltr">samples = 1</span>. איך כדאי להתייחס אליו?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="קבוצה של אדם אחד תמיד טהורה. זה לא אומר שהדפוס חוזר אצל אחרים.">כעלה האמין ביותר בעץ, כי הוא טהור לגמרי</button></li>
+        <li><button data-feedback="אפשר: החלק שלו הוא 1, ו-1 פחות 1 בריבוע הוא 0.">כטעות בחישוב, כי אי אפשר לחשב <span dir="ltr">gini</span> על אדם אחד</button></li>
+        <li><button data-correct="true" data-feedback="נכון. ענף שמתאים לאדם אחד באימון מתאר כנראה רעש, ולא דפוס שיחזור במטופלים חדשים. הגבלת העומק מונעת ענפים כאלה.">כסימן לשינון: שרשרת שאלות שנבנתה בשביל מטופל אחד</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בנתוני דירות מריצים <span dir="ltr">y = homes[['sold']]</span> ואז מאמנים מודל, ומופיעה <span dir="ltr">DataConversionWarning</span>. אחרי החלוקה <span dir="ltr">y_train.shape</span> הוא <span dir="ltr">(350, 1)</span>. מה התיקון?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. סוגריים בודדים מחזירים Series עם ממד אחד, וזה מה ש-sklearn מצפה לקבל."><span dir="ltr">y = homes['sold']</span>, כדי לקבל <span dir="ltr">(350,)</span></button></li>
+        <li><button data-feedback="sold היא התשובה, והיא צריכה להיות ב-y. מורידים אותה רק מ-X.">להוריד את <span dir="ltr">sold</span> גם מ-<span dir="ltr">y</span></button></li>
+        <li><button data-feedback="הבעיה היא בצורה, עמודה אחת במקום וקטור, ולא במספר השורות.">לשנות את <span dir="ltr">test_size</span> כדי שיהיו פחות שורות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">עץ נבדק על 50 מטופלים וצדק ב-41. מה יחזירו <span dir="ltr">accuracy_score(y_test, y_pred)</span> ו-<span dir="ltr">dt.score(X_test, y_test)</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="שניהם מחזירים חלק, לא ספירה.">הראשון <span dir="ltr">41</span> והשני <span dir="ltr">0.82</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. 41 חלקי 50. score מריץ את predict בעצמו ומשווה, ולכן הוא מקבל את X_test ולא את y_pred.">שניהם <span dir="ltr">0.82</span></button></li>
+        <li><button data-feedback="1.0 היה מתקבל על קבוצת האימון. כאן score קיבל את קבוצת הבדיקה.">הראשון <span dir="ltr">0.82</span>, והשני <span dir="ltr">1.0</span> כי העץ מלא</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

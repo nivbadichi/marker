@@ -46,7 +46,11 @@ print(simple_series)
 <pre><code>print(simple_series.index)    # RangeIndex(start=0, stop=7, step=1)
 print(simple_series.values)   # ['a' 'b' 'c' 'd' 'e' 'f' 'g']</code></pre>
     <p><span dir="ltr">.index</span> מחזיק את התוויות, ו-<span dir="ltr">.values</span> מחזיק את הנתונים עצמם כמערך.</p>
-    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 4–6</p>
+    <p>
+      כמו ב-<span dir="ltr">ndarray</span>, כל הערכים ב-<span dir="ltr">Series</span> הם מאותו <span class="term" data-term="dtype"><span dir="ltr">dtype</span></span>, וההדפסה המלאה מסתיימת בשורה שמראה אותו.
+      לאותיות של <span dir="ltr">simple_series</span> כתוב במחברת <span dir="ltr">dtype: object</span>, כי היא הורצה ב-<span dir="ltr">pandas 2.2.3</span>; ב-<span dir="ltr">pandas 3.0</span> אותה שורה היא <span dir="ltr">dtype: str</span> (הרצה של האתר).
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 4–6; <span dir="ltr">notebook-pandas.ipynb</span>, הסעיף <span dir="ltr">Series</span></p>
   </section>
 
   <section class="lesson-block">

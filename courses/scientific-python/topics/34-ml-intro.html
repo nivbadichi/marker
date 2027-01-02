@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מבוא ללמידת מכונה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="34-ml-intro">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. תוכנית שלומדת מניסיון</h2>
+    <p>ההרצאה פותחת בהגדרה אחת: <span class="term" data-term="machine-learning">למידת מכונה</span> (<span dir="ltr">Machine Learning</span>) היא גישה לניתוח נתונים, שבה בונים מודלים ומתאימים אותם, וכך תוכניות יכולות "<span dir="ltr">learn</span>" <span dir="ltr">through experience</span>, כלומר "ללמוד" מניסיון.</p>
+    <p>שתי המילים המודגשות בשקף הן כל הסיפור:</p>
+    <table>
+      <thead><tr><th>המילה</th><th>מה היא אומרת כאן</th></tr></thead>
+      <tbody>
+        <tr><td>ניסיון (<span dir="ltr">experience</span>)</td><td>הנתונים שכבר נאספו: שורות בטבלה, נקודות בגרף</td></tr>
+        <tr><td>ללמוד (<span dir="ltr">learn</span>)</td><td>להתאים את המספרים שבתוך המודל לנתונים האלה, ואז להשתמש בהם על נתון חדש</td></tr>
+      </tbody>
+    </table>
+    <p>הפרק מתחיל במודל שכבר מוכר, קו ישר, ומראה בו בדיוק אילו מספרים "נלמדים". אחר כך באות שלוש שאלות שחוזרות בכל מודל: על אילו נתונים מתאמנים, איך יודעים שהמודל טוב, והאם יש לנתונים תשובה ידועה.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 1–4</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. תזכורת: רגרסיה לינארית</h2>
+    <p>ב<span class="term" data-term="linear-regression">רגרסיה לינארית</span> (<span dir="ltr">Linear Regression</span>) מחפשים את הקו הטוב ביותר לנקודות הנתונות. הנוסחה בשקף:</p>
+    <div dir="ltr" style="text-align:center;font-size:1.2em;margin:1em 0;overflow-x:auto"><math display="block"><mover><mrow><mi>Y</mi></mrow><mrow><mo>^</mo></mrow></mover><mo>=</mo><mi>b0</mi><mo>+</mo><mi>b1</mi><mo>·</mo><mi>X</mi></math></div>
+    <figure class="pdf-figure">
+      <img src="../figures/34-ml-intro/regression-line.png" alt="נקודות שחורות, קו רגרסיה כחול, וקטעים אדומים אנכיים מכל נקודה אל הקו" loading="lazy">
+      <figcaption>כל קטע אדום הוא שגיאה (<span dir="ltr">error term</span>) של נקודה אחת. <span dir="ltr">b0</span> הוא הגובה שבו הקו מתחיל ו-<span dir="ltr">b1</span> הוא השיפוע. <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 5.</figcaption>
+    </figure>
+    <ul>
+      <li>הסימן <span dir="ltr">Y^</span> (עם כובע) הוא הערך שהקו <strong>חוזה</strong>. <span dir="ltr">Y</span> הוא הערך האמיתי בנתונים.</li>
+      <li>המספר <span dir="ltr">b0</span> הוא הערך של <span dir="ltr">Y^</span> כש-<span dir="ltr">X</span> הוא 0.</li>
+      <li>המספר <span dir="ltr">b1</span> אומר בכמה <span dir="ltr">Y^</span> משתנה כש-<span dir="ltr">X</span> גדל ב-1.</li>
+      <li>השגיאה (<span dir="ltr">error term</span>) היא המרחק האנכי בין הנקודה לקו.</li>
+    </ul>
+    <p>השיטה שמוצאת את הקו נקראת <span class="term" data-term="least-squares"><span dir="ltr">Least Squares Method</span></span>: לפי שמה, הקו שריבועי השגיאות שלו הם הקטנים ביותר. שני המספרים <span dir="ltr">b0</span> ו-<span dir="ltr">b1</span> הם מה שהמודל "לומד" מהנקודות.</p>
+    <p>ההרצאה מתבדחת על כך ששנת 2009 קראה לנוסחה <span dir="ltr">Y = βX + ε</span> סטטיסטיקה, ושנת 2019 קוראת לאותה נוסחה בדיוק למידת מכונה.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 5, 7–8</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. דוגמה פתורה: למצוא את הקו ביד</h2>
+    <p>נתונות חמש נקודות:</p>
+    <table>
+      <thead><tr><th><span dir="ltr">x</span></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">y</span></td><td>2</td><td>4</td><td>5</td><td>4</td><td>5</td></tr>
+      </tbody>
+    </table>
+    <p>השיפוע מחושב מהמרחקים של כל נקודה מהממוצעים. <span dir="ltr">x̄</span> ו-<span dir="ltr">ȳ</span> הם הממוצעים של <span dir="ltr">x</span> ושל <span dir="ltr">y</span>:</p>
+    <div dir="ltr" style="text-align:center;font-size:1.2em;margin:1em 0;overflow-x:auto"><math display="block"><mi>b1</mi><mo>=</mo><mfrac><mrow><mo>Σ</mo><mo>(</mo><mi>x</mi><mo>−</mo><mover><mi>x</mi><mo>¯</mo></mover><mo>)</mo><mo>(</mo><mi>y</mi><mo>−</mo><mover><mi>y</mi><mo>¯</mo></mover><mo>)</mo></mrow><mrow><mo>Σ</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mover><mi>x</mi><mo>¯</mo></mover><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></math></div>
+    <p>ואז מוצאים את <span dir="ltr">b0</span> מכך שהקו עובר בנקודת הממוצעים. השקף ממספר את הצעדים מ-1 עד 11. נסו לחשב לפני הפתיחה.</p>
+    <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>1. ממוצעים:</strong> <span dir="ltr">x̄ = 15/5 = 3</span>, <span dir="ltr">ȳ = 20/5 = 4</span>.</div>
+          <div class="reveal-step"><strong>2–7. מרחקים, ריבועים ומכפלות:</strong>
+            <table>
+              <thead><tr><th dir="ltr">x</th><th dir="ltr">y</th><th dir="ltr">x − x̄</th><th dir="ltr">y − ȳ</th><th dir="ltr">(x − x̄)²</th><th dir="ltr">(x − x̄)(y − ȳ)</th></tr></thead>
+              <tbody>
+                <tr><td dir="ltr">1</td><td dir="ltr">2</td><td dir="ltr">-2</td><td dir="ltr">-2</td><td dir="ltr">4</td><td dir="ltr">4</td></tr>
+                <tr><td dir="ltr">2</td><td dir="ltr">4</td><td dir="ltr">-1</td><td dir="ltr">0</td><td dir="ltr">1</td><td dir="ltr">0</td></tr>
+                <tr><td dir="ltr">3</td><td dir="ltr">5</td><td dir="ltr">0</td><td dir="ltr">1</td><td dir="ltr">0</td><td dir="ltr">0</td></tr>
+                <tr><td dir="ltr">4</td><td dir="ltr">4</td><td dir="ltr">1</td><td dir="ltr">0</td><td dir="ltr">1</td><td dir="ltr">0</td></tr>
+                <tr><td dir="ltr">5</td><td dir="ltr">5</td><td dir="ltr">2</td><td dir="ltr">1</td><td dir="ltr">4</td><td dir="ltr">2</td></tr>
+                <tr><td>סכום</td><td></td><td></td><td></td><td dir="ltr"><strong>10</strong></td><td dir="ltr"><strong>6</strong></td></tr>
+              </tbody>
+            </table></div>
+          <div class="reveal-step"><strong>8. השיפוע:</strong> <span dir="ltr">b1 = 6 / 10 = 0.6</span>.</div>
+          <div class="reveal-step"><strong>9–10. נקודת ההתחלה:</strong> הקו עובר בנקודת הממוצעים <span dir="ltr">(3, 4)</span>, ולכן <span dir="ltr">4 = b0 + 0.6 · 3</span>. מחסרים 1.8 משני הצדדים: <span dir="ltr">b0 = 2.2</span>.</div>
+          <div class="reveal-step"><strong>11. הקו:</strong> <span dir="ltr">Y^ = 2.2 + 0.6X</span>.</div>
+        </div>
+      </div>
+    <p>איך משתמשים בקו: מציבים <span dir="ltr">X</span> חדש. עבור <span dir="ltr">X = 6</span> הקו <span dir="ltr">Y^ = 2.2 + 0.6X</span> חוזה <span dir="ltr">2.2 + 3.6 = 5.8</span> (חישוב של האתר, לא מהשקף).</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 6</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. נתוני אימון ונתוני בדיקה</h2>
+    <p>מודל שנבדק על אותן שורות שמהן למד יכול פשוט לזכור אותן. לכן מחלקים את הטבלה לשניים:</p>
+    <table>
+      <thead><tr><th>החלק</th><th>למה הוא משמש</th></tr></thead>
+      <tbody>
+        <tr><td><span class="term" data-term="train-set">קבוצת אימון</span> (<span dir="ltr">Train set</span>)</td><td>מפתחים בעזרתו את המודל</td></tr>
+        <tr><td><span class="term" data-term="test-set">קבוצת בדיקה</span> (<span dir="ltr">Dev/Test set</span>)</td><td>מעריכים בעזרתו כמה המודל מדויק</td></tr>
+      </tbody>
+    </table>
+    <p>כמה לשים בכל חלק? תלוי בכמות השורות:</p>
+    <table>
+      <thead><tr><th>תקופה</th><th>כמה שורות</th><th>אימון</th><th>בדיקה</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">Machine learning era</span></td><td>בערך <span dir="ltr">10,000</span></td><td>70%</td><td>30%</td></tr>
+        <tr><td><span dir="ltr">Deep learning era</span></td><td><span dir="ltr">1,000,000</span> ומעלה</td><td>99%</td><td>1%</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>האחוז קטן, אבל הכמות לא. 30% מתוך <span dir="ltr">10,000</span> הם <span dir="ltr">3,000</span> שורות לבדיקה, ו-1% מתוך <span dir="ltr">1,000,000</span> הם <span dir="ltr">10,000</span> שורות לבדיקה (חישוב של האתר, לא מהשקף).</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 9</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. איך לחלק כשהנתונים מגיעים מכמה מקורות</h2>
+    <p>בשקף יש תמונת רחוב ומפה, וחמישה מקומות: ארצות הברית, דרום אפריקה, צרפת, סין ושאר אסיה. השאלה בכותרת: איך לחלק אותם בין האימון לבדיקה?</p>
+    <aside class="think">
+      <p class="think-q">סטודנט מאמן מודל שמזהה מקום לפי תמונת רחוב. באימון הוא שם את התמונות מארצות הברית, מדרום אפריקה ומצרפת, ובבדיקה את התמונות מסין ומשאר אסיה. מה הציון בבדיקה יספר לו?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>הציון יספר איך המודל מתמודד עם מקומות שלא ראה אף פעם, ולא כמה טוב הוא למד את מה שהיה באימון. גם מודל טוב ייראה גרוע, ואי אפשר לדעת אם הבעיה במודל או בחלוקה.</p>
+        </div>
+      </div>
+    </aside>
+    <p>הבדיקה אמורה למדוד את מה שהמודל למד. לכן מערבבים את כל המקורות, ולוקחים לכל חלק מכל מקור ביחס דומה:</p>
+    <table>
+      <thead><tr><th>חלוקה</th><th>אימון</th><th>בדיקה</th></tr></thead>
+      <tbody>
+        <tr><td>לפי מקור</td><td>ארה״ב, דרום אפריקה, צרפת</td><td>סין, שאר אסיה</td></tr>
+        <tr><td>מעורבבת</td><td>70% מכל אחד מחמשת המקורות</td><td>30% מכל אחד מחמשת המקורות</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-note">
+      <p>השקף מציג רק את השאלה ואת חמשת המקומות. ההסבר והטבלה כאן הם של האתר, לפי ההגדרה של שתי הקבוצות בעמוד 9.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 9–10</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. פשוט מדי, צמוד מדי, או מתאים</h2>
+    <figure class="pdf-figure">
+      <img src="../figures/34-ml-intro/three-fits.png" alt="שלושה גרפים של אותן נקודות: קו ישר שחותך את שתי הקבוצות, עקומה חלקה שמפרידה ביניהן, ועקומה מפותלת שמקיפה נקודות בודדות" loading="lazy">
+      <figcaption>אותן נקודות, שלושה מודלים. <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 14.</figcaption>
+    </figure>
+    <table>
+      <thead><tr><th>המודל</th><th>ההגדרה בשקף</th><th>איך זה נראה בגרף</th></tr></thead>
+      <tbody>
+        <tr><td><span class="term" data-term="underfitting">התאמת חסר</span> (<span dir="ltr">Underfitting</span>)</td><td>המודל לא מצליח לתפוס את הקשר בין הקלט לפלט</td><td>קו ישר פשוט מדי: נקודות רבות בצד הלא נכון</td></tr>
+        <tr><td>התאמה נכונה (<span dir="ltr">Appropriate-fitting</span>)</td><td>(לשקף אין הגדרה, רק הגרף)</td><td>עקומה חלקה שמפרידה כמעט הכול, ומוותרת על שני <span dir="ltr">X</span> חריגים</td></tr>
+        <tr><td><span class="term" data-term="overfitting">התאמת יתר</span> (<span dir="ltr">Overfitting</span>)</td><td>המודל צמוד מדי לקבוצת נתונים אחת, ולכן נכשל בנתונים נוספים ולא חוזה תצפיות עתידיות באופן אמין</td><td>עקומה מפותלת שמקיפה כל חריג בנפרד. השקף כותב: <span dir="ltr">too good to be true</span></td></tr>
+      </tbody>
+    </table>
+    <p>כאן נכנסת החלוקה לשתי קבוצות. לפי ההגדרות, כך נראה כל מצב כשבודקים את המודל:</p>
+    <table>
+      <thead><tr><th>המצב</th><th>על נתוני האימון</th><th>על נתוני הבדיקה</th></tr></thead>
+      <tbody>
+        <tr><td>התאמת חסר</td><td>חלש</td><td>חלש</td></tr>
+        <tr><td>התאמה נכונה</td><td>טוב, לא מושלם</td><td>טוב</td></tr>
+        <tr><td>התאמת יתר</td><td>מצוין</td><td>חלש</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-warn">
+      <p>תוצאה מושלמת על נתוני האימון אינה הוכחה שהמודל טוב. התאמת יתר נראית שם הכי טוב, והכישלון שלה מתגלה רק על נתוני הבדיקה.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 11–14. הטבלה השנייה היא סיכום של האתר לפי ההגדרות</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. עם תשובות ובלי תשובות</h2>
+    <p>ב<span class="term" data-term="supervised-learning">למידה מונחית</span> (<span dir="ltr">Supervised</span>) לכל שורת אימון יש תשובה ידועה, תווית (<span dir="ltr">label</span>). בשקף: תמונות שכתוב עליהן "תפוח" או "תות". המודל מתאמן עליהן, ואז נותן תווית לתמונה חדשה.</p>
+    <p>ב<span class="term" data-term="unsupervised-learning">למידה לא מונחית</span> (<span dir="ltr">Unsupervised</span>) אין תוויות. בשקף: ערימה של כדורים נכנסת, והמודל "<span dir="ltr">can see a pattern</span>" ומחלק אותם לקבוצות דומות, בלי לדעת איך קוראים לכל קבוצה.</p>
+    <figure class="pdf-figure">
+      <img src="../figures/34-ml-intro/supervised-unsupervised.png" alt="מימין ענן נקודות אפורות ושני עיגולים סביב שתי קבוצות, משמאל נקודות צבועות בשתי מחלקות וקו שמפריד ביניהן" loading="lazy">
+      <figcaption>משמאל: חלק מהנקודות צבועות לפי המחלקה שלהן, והמודל מוצא קו שמפריד. מימין: כל הנקודות אפורות, והמודל מוצא קבוצות. <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 16.</figcaption>
+    </figure>
+    <p>הכותרת בשקף מסכמת את ההבדל במילים <span dir="ltr">Business driven</span> מול <span dir="ltr">Data driven</span>. ושלושת המודלים של ההרצאה מתחלקים כך:</p>
+    <table>
+      <thead><tr><th>המודל</th><th>מה הוא עושה</th><th>סוג</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">K-means</span></td><td>מחלק <span dir="ltr">n</span> תצפיות ל-<span dir="ltr">k</span> קבוצות (<span dir="ltr">clusters</span>)</td><td>לא מונחה</td></tr>
+        <tr><td><span dir="ltr">Naive Bayes</span></td><td>נותן למקרה חדש תווית של מחלקה</td><td>מונחה</td></tr>
+        <tr><td><span dir="ltr">Logistic Regression</span></td><td>חוזה לפי תצפיות קודמות</td><td>מונחה</td></tr>
+      </tbody>
+    </table>
+    <p>שני המודלים המונחים נלמדים ב<a href="35-logistic-and-naive-bayes.html">פרק הבא</a>, ו-<span dir="ltr">K-means</span> ב<a href="37-kmeans.html">פרק 37</a>. לתת תווית למקרה חדש זה <span class="term" data-term="classification">סיווג</span>, ולמצוא קבוצות בלי תוויות זה <span class="term" data-term="clustering">קיבוץ</span>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 15–17</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. תרגול מודרך: קו לחמש נקודות אחרות</h2>
+    <div class="hints">
+      <p class="hints-q">נתונות הנקודות <span dir="ltr">(1,1), (2,3), (3,2), (4,5), (5,4)</span>. (א) מהו קו הרגרסיה? (ב) מה הוא חוזה ל-<span dir="ltr">X = 6</span>? (ג) מה השגיאה בנקודה <span dir="ltr">(4,5)</span>?</p>
+      <div class="hint">התחילו משני הממוצעים. בלעדיהם אי אפשר למלא אף עמודה אחרת.</div>
+      <div class="hint">בנו שתי עמודות: ריבוע המרחק של <span dir="ltr">x</span> מהממוצע, והמכפלה של שני המרחקים. סכמו כל אחת.</div>
+      <div class="hint">השיפוע הוא סכום המכפלות חלקי סכום הריבועים. את <span dir="ltr">b0</span> מוצאים מכך שהקו עובר בנקודת הממוצעים.</div>
+      <div class="hint">שגיאה היא הערך האמיתי פחות הערך שהקו חוזה באותו <span dir="ltr">x</span>.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>ממוצעים:</strong> <span dir="ltr">x̄ = 3</span>, <span dir="ltr">ȳ = 3</span>.</div>
+          <div class="reveal-step"><strong>סכומים:</strong> הריבועים <span dir="ltr">4 + 1 + 0 + 1 + 4 = 10</span>. המכפלות <span dir="ltr">4 + 0 + 0 + 2 + 2 = 8</span>.</div>
+          <div class="reveal-step"><strong>(א)</strong> <span dir="ltr">b1 = 8/10 = 0.8</span>, ומתוך <span dir="ltr">3 = b0 + 0.8 · 3</span> מקבלים <span dir="ltr">b0 = 0.6</span>. הקו: <span dir="ltr">Y^ = 0.6 + 0.8X</span>.</div>
+          <div class="reveal-step"><strong>(ב)</strong> <span dir="ltr">0.6 + 0.8 · 6 = 5.4</span>.</div>
+          <div class="reveal-step"><strong>(ג)</strong> הקו חוזה <span dir="ltr">0.6 + 0.8 · 4 = 3.8</span>, והערך האמיתי 5. השגיאה היא <span dir="ltr">5 − 3.8 = 1.2</span>.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: השיטה מתוך <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 5–6. הנקודות והחישוב של האתר, לא מהשקף</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>התשובה</th></tr></thead>
+      <tbody>
+        <tr><td>מה "נלמד" ברגרסיה לינארית</td><td class="hide">שני מספרים: <span dir="ltr">b0</span> ו-<span dir="ltr">b1</span></td></tr>
+        <tr><td>באיזו נקודה הקו תמיד עובר</td><td class="hide">נקודת הממוצעים <span dir="ltr">(x̄, ȳ)</span></td></tr>
+        <tr><td>תפקיד קבוצת האימון</td><td class="hide">לפתח את המודל</td></tr>
+        <tr><td>תפקיד קבוצת הבדיקה</td><td class="hide">להעריך כמה המודל מדויק</td></tr>
+        <tr><td>חלוקה בערך ב-<span dir="ltr">10,000</span> שורות</td><td class="hide">70% ו-30%</td></tr>
+        <tr><td>חלוקה ב-<span dir="ltr">1,000,000</span> שורות ומעלה</td><td class="hide">99% ו-1%</td></tr>
+        <tr><td>איך מחלקים נתונים מכמה מקורות</td><td class="hide">כל מקור מופיע בשתי הקבוצות, ביחס דומה</td></tr>
+        <tr><td>מודל פשוט מדי</td><td class="hide"><span dir="ltr">Underfitting</span>: חלש גם באימון וגם בבדיקה</td></tr>
+        <tr><td>מודל צמוד מדי</td><td class="hide"><span dir="ltr">Overfitting</span>: מצוין באימון, חלש בבדיקה</td></tr>
+        <tr><td>מה מבדיל למידה מונחית</td><td class="hide">לכל שורת אימון יש תווית</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 5–17</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
+    <div class="quiz">
+      <p class="quiz-q">מודל שמזהה הונאות צודק ב-99% משורות האימון וב-62% משורות הבדיקה. מה הכי סביר שקרה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="מודל פשוט מדי היה חלש גם על נתוני האימון. כאן הוא כמעט מושלם שם.">התאמת חסר: המודל פשוט מדי</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הפער הגדול בין אימון לבדיקה הוא הסימן: המודל תפס את השורות המסוימות, ולא את הקשר הכללי.">התאמת יתר: המודל נצמד לשורות האימון</button></li>
+        <li><button data-feedback="המדידה על האימון היא בדיוק זו שמסתירה את הבעיה. הבדיקה מודדת את מה שיקרה עם נתונים חדשים.">המודל טוב, וצריך למדוד אותו רק על האימון</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">הנקודות בגרף עולות ואז יורדות, כמו קשת. מתאימים להן קו ישר אחד. מה יקרה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="קו ישר לא יכול להתכופף עם הקשת, ולכן הוא טועה כבר בנקודות שעליהן התאמן.">הקו יהיה מדויק באימון ויטעה רק בבדיקה</button></li>
+        <li><button data-feedback="השיטה בוחרת רק את b0 ואת b1. הצורה נשארת קו ישר.">שיטת הריבועים הפחותים תכופף את הקו</button></li>
+        <li><button data-correct="true" data-feedback="נכון. המודל פשוט מכדי לתפוס את הקשר בין הקלט לפלט, וזו התאמת חסר.">הקו יטעה גם באימון וגם בבדיקה</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">הממוצעים הם <span dir="ltr">x̄ = 10</span> ו-<span dir="ltr">ȳ = 50</span>, והשיפוע הוא <span dir="ltr">b1 = 2</span>. מהו <span dir="ltr">b0</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. הקו עובר בנקודת הממוצעים: 50 = b0 + 2 · 10, ולכן b0 = 30.">30</button></li>
+        <li><button data-feedback="50 הוא ערך הקו כש-X הוא 10. b0 הוא הערך כש-X הוא 0.">50</button></li>
+        <li><button data-feedback="הסימן התהפך: מעבירים את 20 לצד השני בחיסור, ולא בחיבור.">70</button></li>
+        <li><button data-feedback="זו חלוקה של הממוצע בשיפוע. הנוסחה היא ȳ = b0 + b1 · x̄.">25</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">לחברה יש <span dir="ltr">2,000,000</span> שורות. עובד מציע חלוקה של 70/30 "כי ככה תמיד עושים". מה התשובה הטובה ביותר לפי ההרצאה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ההרצאה מציגה שתי חלוקות שונות בדיוק בגלל הכמות.">הוא צודק, האחוזים לא תלויים בכמות</button></li>
+        <li><button data-feedback="בדיקה צריך תמיד. בלעדיה אי אפשר להעריך כמה המודל מדויק.">עדיף 99/1, כי בכמות כזאת כבר לא צריך לבדוק</button></li>
+        <li><button data-correct="true" data-feedback="נכון. יש מספיק שורות להערכה, ושאר הנתונים נשארים לפיתוח המודל.">עדיף 99/1: גם 1% הם <span dir="ltr">20,000</span> שורות לבדיקה</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">חצי מהתמונות צולמו ביום וחצי בלילה. המודל אמור לעבוד בשניהם. איזו חלוקה מתאימה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="המודל ייבדק על סוג שלא ראה כלל, והציון לא יספר כמה טוב למד.">אימון על תמונות יום, בדיקה על תמונות לילה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. שתי הקבוצות דומות זו לזו, ולכן הבדיקה מודדת את מה שהמודל אמור היה ללמוד.">לערבב, ולקחת לכל קבוצה גם יום וגם לילה באותו יחס</button></li>
+        <li><button data-feedback="מודל שנצמד לתמונות האימון ייראה מושלם, וההתאמה היתרה לא תתגלה.">אימון על הכול, ובדיקה על אותן תמונות</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">בגרף ההתאמה היתרה העקומה מקיפה <span dir="ltr">X</span> בודד שנמצא בין עיגולים. נקודה חדשה, שהיא באמת עיגול, נופלת צמוד אליו. מי יטעה בה?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. היא התאימה את עצמה לחריג אחד, ולכן טועה בתצפית חדשה שם. זה מה שההגדרה אומרת על חיזוי עתידי.">העקומה המפותלת, כי היא הקצתה את האזור ל-<span dir="ltr">X</span></button></li>
+        <li><button data-feedback="היא אכן מוותרת על ה-X החריג, אבל דווקא בגלל זה היא משייכת את האזור לעיגולים וצודקת בנקודה החדשה.">העקומה החלקה, כי היא טועה ב-<span dir="ltr">X</span> המקורי</button></li>
+        <li><button data-feedback="אותן נקודות, אבל גבול שונה. באזור הזה שתי העקומות נותנות תשובות הפוכות.">אף אחת, כי שתיהן נבנו מאותן נקודות</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">איזו משימה היא למידה <strong>לא</strong> מונחית?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="לכל הלוואת עבר יש תווית, ולכן זו למידה מונחית.">לחזות אם הלוואה תוחזר, לפי הלוואות עבר שסומנו "הוחזרה" או "לא"</button></li>
+        <li><button data-feedback="המחיר של כל דירה שנמכרה הוא התשובה הידועה שממנה לומדים, כמו Y ברגרסיה.">לחזות מחיר דירה לפי דירות שכבר נמכרו</button></li>
+        <li><button data-correct="true" data-feedback="נכון. אין תווית לאף שורה, והמודל מחפש דפוס בעצמו.">לחלק מאזינים לקבוצות דומות, בלי שמישהו הגדיר מראש את הקבוצות</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

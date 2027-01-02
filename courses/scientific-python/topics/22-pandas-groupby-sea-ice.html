@@ -116,7 +116,15 @@ for name, group in sea_ice.groupby('hemisphere'):
       <li>בסיבוב הראשון <span dir="ltr">name = 'north'</span> ו-<span dir="ltr">group</span> הוא 14,191 שורות הצפון; בשני <span dir="ltr">name = 'south'</span> ו-14,209 שורות הדרום.</li>
       <li>שני הקווים נוחתים על אותו <span dir="ltr">ax</span>, כך שצפון ודרום חולקים גרף אחד. בזכות <span dir="ltr">groupby</span> אין צורך לכתוב את הסינון ביד.</li>
     </ul>
-    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 89–90</p>
+    <h3>קיצור בשורה אחת, ומה חסר בו</h3>
+<pre><code>fig, ax = plt.subplots(figsize=(12, 6))
+sea_ice.groupby('hemisphere').plot(ax=ax)</code></pre>
+    <p>
+      גם בלי לולאה <span dir="ltr">plot</span> רץ על כל קבוצה בנפרד, ויוצאים אותם שני קווים.
+      אבל כל קו מקבל במקרא את שם העמודה, ולכן כתוב שם פעמיים <span dir="ltr">Extent</span> ואי אפשר לדעת מי צפון ומי דרום.
+      בלולאה <span dir="ltr">label=name</span> נותן לכל קו את שם הקבוצה.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 89–90; <span dir="ltr">notebook-pandas.ipynb</span>, הסעיף <span dir="ltr">Working Example - Sea Ice</span></p>
   </section>
 
   <section class="lesson-block">
@@ -182,7 +190,17 @@ south       1      4.896593
         <tr><td dir="ltr">mon_mean.loc[('north', 3):('south', 3)]</td><td>טאפל נותן שם לשתי הרמות: מ-(צפון, מרץ) עד (דרום, מרץ), הסוף כלול</td></tr>
       </tbody>
     </table>
-    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 94–97</p>
+<pre><code>mon_mean.index
+# MultiIndex([('north',  1),
+#             ('north',  2),
+#             ...
+#             ('south', 12)],
+#            names=['hemisphere', 'Date'])</code></pre>
+    <ul>
+      <li>כל תווית באינדקס הזה היא <strong>טאפל</strong> של (חצי כדור, חודש). לכן גם ב-<span dir="ltr">loc</span> כותבים טאפל.</li>
+      <li>לרמות יש שמות, ואפשר לקבץ לפי שם של רמה כמו לפי עמודה: <span dir="ltr">for name, group in mon_mean.groupby("hemisphere")</span> נותן שתי קבוצות של 12 שורות.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 94–97; <span dir="ltr">notebook-pandas.ipynb</span>, הסעיף <span dir="ltr">Grouping by multiple columns</span></p>
   </section>
 
   <section class="lesson-block">
@@ -210,15 +228,29 @@ south       1      4.896593
         <tr><td>12</td><td>12.60</td><td>10.32</td></tr>
       </tbody>
     </table>
+    <p>למה בשורת הגרף מופיע <span dir="ltr">['Extent']</span>? כי גם לעמודות יש עכשיו שתי רמות:</p>
+<pre><code>#                Extent
+# hemisphere      north      south
+# Date
+# 1           14.090466   4.896593
+# 2           14.958877   3.012059
+# ...</code></pre>
+    <p>
+      הרמה שעברה מהאינדקס נכנסת כרמה <strong>הפנימית</strong> של העמודות, מתחת לשם העמודה המקורי <span dir="ltr">Extent</span>.
+      <span dir="ltr">['Extent']</span> בוחר את הרמה החיצונית, ונשארות שתי העמודות <span dir="ltr">north</span> ו-<span dir="ltr">south</span>.
+    </p>
 <pre><code>mon_mean.unstack(level=0)['Extent'].plot(ax=ax)</code></pre>
     <figure class="pdf-figure">
       <img src="../figures/22-pandas-groupby-sea-ice/ice-through-the-year.png" alt="גרף קווי של שטח הקרח הממוצע בכל חודש: הקו של הצפון גבוה בחורף ונמוך בספטמבר, והקו של הדרום נמוך בפברואר וגבוה בספטמבר, כך ששני הקווים נחצים" loading="lazy">
       <figcaption>שטח הקרח הממוצע בכל חודש, במיליוני קמ״ר. שני חצאי הכדור נעים בכיוונים הפוכים. מתוך <span dir="ltr">lecture-07.pdf</span>, עמ׳ 100.</figcaption>
     </figure>
+    <aside class="callout callout-note">
+      <p>כשהאינדקס הוא לא <span dir="ltr">MultiIndex</span>, אין רמה להעביר לעמודות, ו-<span dir="ltr">unstack</span> מחזיר <span dir="ltr">Series</span>. כך למשל ב-<span dir="ltr">mon_mean.loc['north'].unstack()</span>, שבו נשארה רק רמת החודש.</p>
+    </aside>
     <p>
       בצפון השיא במרץ (15.13) והשפל בספטמבר (5.93). בדרום השפל בפברואר (3.01) והשיא בספטמבר (18.51).
     </p>
-    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 98–100</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 98–100; <span dir="ltr">notebook-pandas.ipynb</span>, הסעיף <span dir="ltr">Grouping by multiple columns</span></p>
   </section>
 
     <section class="lesson-block">
@@ -277,6 +309,15 @@ south       1      4.896593
         <li><button data-correct="true" data-feedback="נכון. שורה אחת לכל ערך של Dataset. בקובץ יש שני מאגרי לוויין, nsidc0051 ו-nsidc0081, כמו שראו בפרק 19.">2, אחת לכל מאגר לוויין</button></li>
         <li><button data-feedback="אפשר לקבץ לפי עמודת טקסט: הטקסט הוא המפתח של הקבוצה. הבעיה היא רק כשמבקשים ממוצע של עמודת טקסט.">TypeError, כי Dataset היא טקסט</button></li>
         <li><button data-feedback="המספר הזה הוא שורות הצפון. כאן המפתח הוא Dataset, לא hemisphere.">14,191</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בטבלה יש עמודת טקסט <span dir="ltr">city</span> עם שלוש ערים, ועמודה מספרית אחת, <span dir="ltr">temp</span>. מריצים <span dir="ltr">df.groupby('city').plot(ax=ax)</span>. מה יהיה כתוב במקרא?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="שמות הקבוצות נכנסים למקרא רק כשכותבים אותם, כמו label=name בתוך הלולאה. כאן אף אחד לא כתב label.">שמות שלוש הערים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. plot רץ על כל עיר בנפרד ומצייר קו שנקרא על שם העמודה. יוצאים שלושה קווים עם אותו שם, כמו שני ה-Extent בפרק.">temp, שלוש פעמים</button></li>
+        <li><button data-feedback="groupby מפצל לפני הציור, ולכן לכל עיר יש קו משלה ושורה משלה במקרא.">temp, פעם אחת</button></li>
       </ul>
     </div>
 

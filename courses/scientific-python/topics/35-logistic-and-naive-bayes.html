@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>רגרסיה לוגיסטית ו-Gaussian Naive Bayes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="35-logistic-and-naive-bayes">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. כשהתשובה היא 0 או 1</h2>
+    <p>בפרק <a href="34-ml-intro.html">הקודם</a> הקו חזה מספר. אבל הרבה שאלות הן שאלות של כן או לא: האם הנוסע שרד, האם יש סיכון להתקף לב. התשובה האמיתית היא 0 או 1, ואין ביניהם כלום.</p>
+    <figure class="pdf-figure">
+      <img src="../figures/35-logistic-and-naive-bayes/line-to-sigmoid.png" alt="משמאל קו ישר דרך נקודות בגובה 0 ו-1 שעובר את שני הגבולות, מימין עקומה בצורת S שנשארת בין 0 ל-1" loading="lazy">
+      <figcaption>ציר <span dir="ltr">x</span> הוא גיל, וכל נקודה היא 0 או 1. משמאל קו ישר, מימין אותו ביטוי בתוך העקומה. <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 18.</figcaption>
+    </figure>
+    <p>בגרף השמאלי רואים את הבעיה: הקו הישר לא נעצר. בגילים נמוכים הוא יורד מתחת ל-0, ובגילים גבוהים עולה מעל 1. תשובה כמו 1.2 לא אומרת כלום בשאלה של כן או לא.</p>
+    <p><span class="term" data-term="logistic-regression">רגרסיה לוגיסטית</span> (<span dir="ltr">Logistic Regression</span>) פותרת את זה: לוקחים את אותו קו, <span dir="ltr">m·x + b</span>, ומעבירים אותו דרך עקומה שכל הערכים שלה בין 0 ל-1.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 18</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. עקומת הסיגמואיד</h2>
+    <p>הנוסחה בשני השקפים היא אותה נוסחה. בשקף הראשון בתוך החזקה כתוב הקו כולו, ובשני כתוב <span dir="ltr">x</span> במקומו:</p>
+    <div dir="ltr" style="text-align:center;font-size:1.2em;margin:1em 0;overflow-x:auto"><math display="block"><mi>y</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>1</mn><mo>+</mo><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mo>(</mo><mi>m</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo>)</mo></mrow></msup></mrow></mfrac><mspace width="3em"/><mi>A</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>1</mn><mo>+</mo><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mi>x</mi></mrow></msup></mrow></mfrac></math></div>
+    <figure class="pdf-figure">
+      <img src="../figures/35-logistic-and-naive-bayes/sigmoid-zones.png" alt="עקומת S מ-0 עד 1, עם חצי בנקודה 0, וסימון של שני אזורים" loading="lazy">
+      <figcaption>העקומה חוצה את 0.5 כש-<span dir="ltr">x</span> הוא 0. <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 19.</figcaption>
+    </figure>
+    <p>לעקומה הזאת קוראים <span class="term" data-term="sigmoid">סיגמואיד</span> (<span dir="ltr">sigmoid</span>). הכלל בשקף:</p>
+    <ul>
+      <li>קלט חיובי, <span dir="ltr">+X</span>: התוצאה <span dir="ltr">A</span> קרובה יותר ל-1.</li>
+      <li>קלט שלילי, <span dir="ltr">-X</span>: התוצאה <span dir="ltr">A</span> קרובה יותר ל-0.</li>
+    </ul>
+    <p>ככה זה נראה במספרים (חישוב של האתר, לא מהשקף):</p>
+    <table>
+      <thead><tr><th><span dir="ltr">x</span></th><th><span dir="ltr">-4</span></th><th><span dir="ltr">-2</span></th><th><span dir="ltr">0</span></th><th><span dir="ltr">2</span></th><th><span dir="ltr">4</span></th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">A</span></td><td>0.018</td><td>0.119</td><td>0.5</td><td>0.881</td><td>0.982</td></tr>
+      </tbody>
+    </table>
+    <p>השקף מסמן גם שני אזורים. בין <span dir="ltr">-2</span> ל-2 (<span dir="ltr">Active Gradient Zone</span>) העקומה תלולה, ושינוי קטן ב-<span dir="ltr">x</span> מזיז את התשובה הרבה. מ-2 והלאה (<span dir="ltr">Diminishing Gradient Zone</span>) היא כמעט שטוחה, והתשובה כבר כמעט לא זזה. בקצה השלילי של הגרף רואים אותו דבר ליד 0.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 18–19. השם <span dir="ltr">sigmoid</span> לא כתוב בשקף עצמו</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. דוגמה פתורה: מגיל לתשובה</h2>
+    <p>לצורך הדוגמה, המודל למד <span dir="ltr">m = 0.25</span> ו-<span dir="ltr">b = -10</span>, ו-<span dir="ltr">x</span> הוא גיל (מספרים של האתר, לא מהשקף). מה התשובה לגיל 30, לגיל 40 ולגיל 48?</p>
+    <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>צעד ראשון, הקו:</strong> <span dir="ltr">0.25 · 30 − 10 = -2.5</span>, &nbsp; <span dir="ltr">0.25 · 40 − 10 = 0</span>, &nbsp; <span dir="ltr">0.25 · 48 − 10 = 2</span>.</div>
+          <div class="reveal-step"><strong>צעד שני, העקומה:</strong> <span dir="ltr">A(-2.5) = 0.076</span>, &nbsp; <span dir="ltr">A(0) = 0.5</span>, &nbsp; <span dir="ltr">A(2) = 0.881</span>.</div>
+          <div class="reveal-step"><strong>קריאה:</strong> גיל 30 קרוב ל-0, גיל 48 קרוב ל-1, וגיל 40 בדיוק באמצע. נקודת האמצע היא המקום שבו הקו <span dir="ltr">m·x + b</span> שווה 0.</div>
+        </div>
+      </div>
+    <p class="source-tag">מקור: הנוסחה מתוך <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 18–19. המספרים והחישוב של האתר</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. יותר משתי מחלקות: <span dir="ltr">one-vs-all</span></h2>
+    <p>העקומה עונה רק על שאלה של 0 או 1. כשיש שלוש מחלקות מפרקים את השאלה: "ירוק או לא?", "כחול או לא?", "אדום או לא?". לכל שאלה מתאימים מודל משלה.</p>
+    <figure class="pdf-figure">
+      <img src="../figures/35-logistic-and-naive-bayes/one-vs-all.png" alt="משמאל שלוש מחלקות: משולשים, ריבועים ו-X. מימין שלושה גרפים, ובכל אחד מחלקה אחת מסומנת וכל השאר עיגולים" loading="lazy">
+      <figcaption>שלוש מחלקות הופכות לשלוש בעיות של שתי מחלקות. <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 20.</figcaption>
+    </figure>
+    <p>השם בשקף: <span class="term" data-term="one-vs-all"><span dir="ltr">One-vs-all (one-vs-rest)</span></span>. בכל אחד משלושת הגרפים מימין מחלקה אחת שומרת על הסימן שלה, וכל השאר הופכות לעיגולים, כלומר ל"כל השאר".</p>
+    <aside class="think">
+      <p class="think-q">בתרשים יש 3 משולשים ירוקים, 4 ריבועים כחולים ו-5 סימני <span dir="ltr">X</span> אדומים. במודל "כחול או לא", כמה נקודות מקבלות את התשובה 1 וכמה 0? והאם יש נקודה שלא משתתפת במודל?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>ארבע נקודות מקבלות 1, ושמונה מקבלות 0 (הירוקות והאדומות יחד, 3 ועוד 5). כל 12 הנקודות משתתפות בכל אחד משלושת המודלים. רק התשובות שלהן משתנות ממודל למודל.</p>
+        </div>
+      </div>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 20</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. נוסחת בייס</h2>
+    <p>המודל השני עובד אחרת. במקום למתוח קו, הוא שואל לגבי כל מחלקה: כמה הנתונים של המקרה החדש מתאימים לה? הבסיס הוא נוסחת בייס:</p>
+    <div dir="ltr" style="text-align:center;font-size:1.2em;margin:1em 0;overflow-x:auto"><math display="block"><mi>P</mi><mo>(</mo><mi>A</mi><mo>|</mo><mi>B</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mi>P</mi><mo>(</mo><mi>B</mi><mo>|</mo><mi>A</mi><mo>)</mo><mo>·</mo><mi>P</mi><mo>(</mo><mi>A</mi><mo>)</mo></mrow><mrow><mi>P</mi><mo>(</mo><mi>B</mi><mo>)</mo></mrow></mfrac></math></div>
+    <table>
+      <thead><tr><th>הסימון</th><th>מה הוא אומר</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">A, B</span></td><td>אירועים</td></tr>
+        <tr><td><span dir="ltr">P(A|B)</span></td><td>ההסתברות של <span dir="ltr">A</span> כשידוע ש-<span dir="ltr">B</span> נכון</td></tr>
+        <tr><td><span dir="ltr">P(B|A)</span></td><td>ההסתברות של <span dir="ltr">B</span> כשידוע ש-<span dir="ltr">A</span> נכון</td></tr>
+        <tr><td><span dir="ltr">P(A), P(B)</span></td><td>ההסתברות של כל אירוע לבדו</td></tr>
+      </tbody>
+    </table>
+    <p>בסיווג, <span dir="ltr">A</span> היא המחלקה (למשל "גבר") ו-<span dir="ltr">B</span> הם הנתונים שנמדדו (למשל הגובה). הנוסחה הופכת את הכיוון: מהנתונים ידוע איך נראה הגובה של גברים, <span dir="ltr">P(B|A)</span>, ומחפשים את ההסתברות שזה גבר כשהגובה ידוע, <span dir="ltr">P(A|B)</span>.</p>
+    <p>המילה <span dir="ltr">Gaussian</span> בשם המודל, <span class="term" data-term="naive-bayes"><span dir="ltr">Gaussian Naive Bayes</span></span>, היא עקומת הפעמון שמצוירת ליד הנוסחה: הערכים הכי נפוצים קרובים לממוצע, וככל שמתרחקים הם נדירים יותר.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 21</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. דוגמה: גבר או אישה לפי גובה, משקל ומידת רגל</h2>
+    <p>בטבלת האימון שמונה אנשים:</p>
+    <table>
+      <thead><tr><th><span dir="ltr">Person</span></th><th><span dir="ltr">Height (ft)</span></th><th><span dir="ltr">Weight (lbs)</span></th><th><span dir="ltr">Foot size (inches)</span></th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">Male</span></td><td>6.00</td><td>180</td><td>12</td></tr>
+        <tr><td><span dir="ltr">Male</span></td><td>5.92</td><td>190</td><td>11</td></tr>
+        <tr><td><span dir="ltr">Male</span></td><td>5.58</td><td>170</td><td>12</td></tr>
+        <tr><td><span dir="ltr">Male</span></td><td>5.92</td><td>165</td><td>10</td></tr>
+        <tr><td><span dir="ltr">Female</span></td><td>5.00</td><td>100</td><td>6</td></tr>
+        <tr><td><span dir="ltr">Female</span></td><td>5.50</td><td>150</td><td>8</td></tr>
+        <tr><td><span dir="ltr">Female</span></td><td>5.42</td><td>130</td><td>7</td></tr>
+        <tr><td><span dir="ltr">Female</span></td><td>5.75</td><td>150</td><td>9</td></tr>
+      </tbody>
+    </table>
+    <p><strong>צעד 1, כמה יש מכל מחלקה.</strong> ארבעה מתוך שמונה גברים, ארבע מתוך שמונה נשים: <span dir="ltr">P(Male) = P(Female) = 4/8 = 0.5</span>.</p>
+    <p><strong>צעד 2, עקומת פעמון לכל תכונה בכל מחלקה.</strong> כדי לצייר פעמון צריך שני מספרים: ממוצע, ו<span class="term" data-term="variance">שונות</span> (<span dir="ltr">Variance</span>) שאומרת כמה הערכים מפוזרים סביבו. לגובה של הגברים:</p>
+    <div dir="ltr" style="text-align:center;font-size:1.2em;margin:1em 0;overflow-x:auto"><math display="block"><mtext>Mean</mtext><mo>=</mo><mfrac><mrow><mn>6</mn><mo>+</mo><mn>5.92</mn><mo>+</mo><mn>5.58</mn><mo>+</mo><mn>5.92</mn></mrow><mrow><mn>4</mn></mrow></mfrac><mo>=</mo><mn>5.855</mn></math></div>
+    <div dir="ltr" style="text-align:center;font-size:1.2em;margin:1em 0;overflow-x:auto"><math display="block"><mtext>Variance</mtext><mo>=</mo><mfrac><mrow><mo>Σ</mo><msup><mrow><mo>(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mover><mi>x</mi><mo>¯</mo></mover><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>0.1051</mn></mrow><mrow><mn>3</mn></mrow></mfrac><mo>=</mo><mn>0.035033</mn></math></div>
+    <p>אותו חישוב לכל שש העמודות נותן את הטבלה שבעמוד 23:</p>
+    <table>
+      <thead><tr><th></th><th>ממוצע גובה</th><th>שונות גובה</th><th>ממוצע משקל</th><th>שונות משקל</th><th>ממוצע רגל</th><th>שונות רגל</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">Male</span></td><td>5.855</td><td>0.035033</td><td>176.25</td><td>122.92</td><td>11.25</td><td>0.91667</td></tr>
+        <tr><td><span dir="ltr">Female</span></td><td>5.4175</td><td>0.097225</td><td>132.5</td><td>558.33</td><td>7.5</td><td>1.6667</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-warn">
+      <p>בשקפים יש שלושה ערכים שונים לשונות הגובה של הגברים. בעמוד 22 כתוב <span dir="ltr">0.035055</span>, בטבלה בעמוד 23 כתוב <span dir="ltr">0.035033</span>, ומתחתיה כתוב "<span dir="ltr">σ - Variance (0.45044)</span>". בדיקה של האתר מתוך טבלת האנשים: <span dir="ltr">0.145² + 0.065² + 0.275² + 0.065² = 0.1051</span>, וחלקי 3 יוצא <span dir="ltr">0.035033</span>. זה הערך הנכון. הערך <span dir="ltr">0.45044</span> לא מתאים לשונות וגם לא לשורש שלה, שהוא <span dir="ltr">0.18717</span>.</p>
+    </aside>
+    <p>כל שאר המספרים בטבלה יצאו נכונים בבדיקה. בשקף כתוב <span dir="ltr">0558.33</span>, והאפס בהתחלה מיותר.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 22–23. המספר <span dir="ltr">0.1051</span> והבדיקות: חישוב של האתר</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. כלל ההחלטה</h2>
+    <p><strong>צעד 3, כמה המקרה החדש מתאים לכל פעמון.</strong> מציבים את הערך החדש בנוסחת הפעמון. כאן לגובה (<span dir="ltr">H</span>) כשידוע שזה גבר (<span dir="ltr">M</span>):</p>
+    <div dir="ltr" style="text-align:center;font-size:1.2em;margin:1em 0;overflow-x:auto"><math display="block"><mi>P</mi><mo>(</mo><mi>H</mi><mo>|</mo><mi>M</mi><mo>)</mo><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><msqrt><mn>2</mn><mi>π</mi><msup><mrow><mi>σ</mi></mrow><mrow><mn>2</mn></mrow></msup></msqrt></mrow></mfrac><mo>·</mo><msup><mrow><mi>e</mi></mrow><mrow><mfrac><mrow><mo>−</mo><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mi>μ</mi><mo>)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn><msup><mrow><mi>σ</mi></mrow><mrow><mn>2</mn></mrow></msup></mrow></mfrac></mrow></msup></math></div>
+    <ul>
+      <li>הסימן <span dir="ltr">x</span>: הגובה של האדם החדש.</li>
+      <li>הסימן <span dir="ltr">μ</span>: הממוצע, כאן <span dir="ltr">5.855</span>.</li>
+      <li>הסימן <span dir="ltr">σ²</span>: השונות. המספר מעמודת השונות נכנס במקום <span dir="ltr">σ²</span> כולו, ולא מעלים אותו שוב בריבוע.</li>
+    </ul>
+    <aside class="callout callout-warn">
+      <p>בשקף כתוב <span dir="ltr">σ - Variance</span>, אבל בנוסחה מופיע <span dir="ltr">σ²</span>. השונות שחושבה מהטבלה היא <span dir="ltr">σ²</span>, ו-<span dir="ltr">σ</span> הוא השורש שלה.</p>
+    </aside>
+    <p><strong>צעד 4, כופלים ומשווים.</strong> <span dir="ltr">W</span> הוא משקל ו-<span dir="ltr">FS</span> מידת רגל:</p>
+    <pre><code>Predict(Male)   = P(M) * P(H|M) * P(W|M) * P(FS|M)
+Predict(Female) = P(F) * P(H|F) * P(W|F) * P(FS|F)
+
+If Predict(Male) &lt; Predict(Female)
+Then Female</code></pre>
+    <p>המכנה <span dir="ltr">P(B)</span> של נוסחת בייס לא מופיע כאן. הוא אותו מספר בשתי המחלקות, ולכן לא משנה מי גדולה יותר (הסבר של האתר).</p>
+    <h3>אדם חדש</h3>
+    <p>גובה <span dir="ltr">5.8</span>, משקל <span dir="ltr">140</span>, מידת רגל <span dir="ltr">8</span>. השקף לא נותן אדם חדש, ולכן המספרים האלה והחישוב הם של האתר. נסו קודם לנחש: לאיזו מחלקה כל תכונה קרובה יותר?</p>
+    <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <table>
+            <thead><tr><th></th><th>גובה</th><th>משקל</th><th>מידת רגל</th><th>המכפלה, כולל 0.5</th></tr></thead>
+            <tbody>
+              <tr><td><span dir="ltr">Male</span></td><td>2.0414</td><td>0.000172</td><td>0.00131</td><td>0.00000023</td></tr>
+              <tr><td><span dir="ltr">Female</span></td><td>0.6029</td><td>0.016054</td><td>0.28669</td><td>0.00139</td></tr>
+            </tbody>
+          </table>
+          <div class="reveal-step"><strong>ההחלטה:</strong> <span dir="ltr">Predict(Male) < Predict(Female)</span>, ולכן <span dir="ltr">Female</span>.</div>
+          <div class="reveal-step">הגובה לבדו מתאים יותר לגברים (<span dir="ltr">2.04</span> מול <span dir="ltr">0.60</span>). אבל משקל 140 ומידת רגל 8 כמעט לא מופיעים אצל הגברים בטבלה, והמכפלה מכריעה.</div>
+          <div class="reveal-step">הערך <span dir="ltr">2.0414</span> גדול מ-1 כי זה גובה העקומה בנקודה, ולא הסתברות בפני עצמה. להשוואה בין המחלקות זה מספיק.</div>
+        </div>
+      </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 23. האדם החדש והחישוב: של האתר</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. תרגול מודרך: כשהתכונות לא מסכימות</h2>
+    <p>אדם חדש: גובה <span dir="ltr">5.5</span>, משקל <span dir="ltr">155</span>, מידת רגל <span dir="ltr">10</span>. אלה הערכים מנוסחת הפעמון, לפי הטבלה בסעיף 6 (חישוב של האתר):</p>
+    <table>
+      <thead><tr><th></th><th><span dir="ltr">P(H|·)</span></th><th><span dir="ltr">P(W|·)</span></th><th><span dir="ltr">P(FS|·)</span></th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">Male</span></td><td>0.3528</td><td>0.005733</td><td>0.17769</td></tr>
+        <tr><td><span dir="ltr">Female</span></td><td>1.2354</td><td>0.010729</td><td>0.04739</td></tr>
+      </tbody>
+    </table>
+    <div class="hints">
+      <p class="hints-q">(א) אילו תכונות מושכות לכל מחלקה? (ב) מה ההחלטה? (ג) בטבלת אימון אחרת יש 6 גברים ו-2 נשים, והפעמונים נשארו זהים. האם ההחלטה משתנה?</p>
+      <div class="hint">(א) השוו בכל עמודה את שני המספרים. הגדול מושך אליו.</div>
+      <div class="hint">(ב) כפלו את שלושת המספרים של כל שורה, ואל תשכחו את הגורם הרביעי: <span dir="ltr">P(M)</span> או <span dir="ltr">P(F)</span>.</div>
+      <div class="hint">(ג) רק גורם אחד במכפלה תלוי בכמות האנשים מכל מחלקה. חשבו אותו מחדש.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>(א)</strong> הגובה והמשקל מושכים ל-<span dir="ltr">Female</span>, מידת הרגל מושכת ל-<span dir="ltr">Male</span>.</div>
+          <div class="reveal-step"><strong>(ב)</strong> <span dir="ltr">Male: 0.5 · 0.3528 · 0.005733 · 0.17769 = 0.00018</span>. <span dir="ltr">Female: 0.5 · 1.2354 · 0.010729 · 0.04739 = 0.00031</span>. ההחלטה: <span dir="ltr">Female</span>.</div>
+          <div class="reveal-step"><strong>(ג)</strong> עכשיו <span dir="ltr">P(M) = 6/8 = 0.75</span> ו-<span dir="ltr">P(F) = 2/8 = 0.25</span>. <span dir="ltr">Male: 0.00027</span>, <span dir="ltr">Female: 0.00016</span>. ההחלטה מתהפכת ל-<span dir="ltr">Male</span>: כשהתכונות לא חד-משמעיות, גם השכיחות של כל מחלקה קובעת.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: השיטה מתוך <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 22–23. המספרים והחישוב של האתר</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>התשובה</th></tr></thead>
+      <tbody>
+        <tr><td>למה קו ישר לא מתאים לתשובה של 0 או 1</td><td class="hide">הוא יורד מתחת ל-0 ועולה מעל 1</td></tr>
+        <tr><td>מה רגרסיה לוגיסטית עושה עם <span dir="ltr">m·x + b</span></td><td class="hide">מעבירה אותו בעקומה <span dir="ltr">1 / (1 + e^-x)</span></td></tr>
+        <tr><td>ערך העקומה כש-<span dir="ltr">x = 0</span></td><td class="hide">0.5</td></tr>
+        <tr><td>לאן העקומה הולכת ב-<span dir="ltr">x</span> שלילי גדול</td><td class="hide">קרוב ל-0</td></tr>
+        <tr><td>איפה העקומה תלולה</td><td class="hide">בין <span dir="ltr">-2</span> ל-2, <span dir="ltr">Active Gradient Zone</span></td></tr>
+        <tr><td>מה עושים עם 3 מחלקות</td><td class="hide"><span dir="ltr">One-vs-all</span>: שלוש בעיות של מחלקה מול כל השאר</td></tr>
+        <tr><td>שני המספרים שמתארים פעמון</td><td class="hide">ממוצע ושונות</td></tr>
+        <tr><td>במה מחלקים בחישוב השונות</td><td class="hide"><span dir="ltr">n − 1</span></td></tr>
+        <tr><td>מה כופלים ב-<span dir="ltr">Predict(Male)</span></td><td class="hide"><span dir="ltr">P(M) · P(H|M) · P(W|M) · P(FS|M)</span></td></tr>
+        <tr><td>מתי בוחרים <span dir="ltr">Female</span></td><td class="hide">כש-<span dir="ltr">Predict(Male) < Predict(Female)</span></td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 18–23</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. בדקו את עצמכם</h2>
+    <div class="quiz">
+      <p class="quiz-q">מודל לוגיסטי לשאלה "האם הלקוח יבטל מנוי" למד <span dir="ltr">m = -0.5</span> ו-<span dir="ltr">b = 10</span>, ו-<span dir="ltr">x</span> הוא מספר החודשים שלו בשירות. מה התשובה ללקוח של 30 חודשים?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="מה שנכנס לעקומה הוא לא x לבדו אלא כל הביטוי m·x + b.">קרובה ל-1, כי 30 הוא מספר גדול</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הקו נותן -0.5 · 30 + 10 = -5, והעקומה במינוס 5 היא בערך 0.007.">קרובה ל-0</button></li>
+        <li><button data-feedback="זה ערך הקו לפני העקומה. אחריה התוצאה תמיד בין 0 ל-1.">בדיוק מינוס 5</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">הקלט לעקומה גדל ב-1. באיזה מקרה התשובה <span dir="ltr">A</span> משתנה הכי הרבה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="שם העקומה כמעט שטוחה: מ-0.993 ל-0.998.">מ-5 ל-6</button></li>
+        <li><button data-feedback="זה נכון לקו ישר. בעקומה השיפוע משתנה לאורך הדרך.">בכל המקרים השינוי זהה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. זה האזור התלול: מ-0.5 ל-0.731.">מ-0 ל-1</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">ממיינים פניות לחמישה נושאים בשיטת <span dir="ltr">one-vs-all</span>. במודל של הנושא "חשבוניות", איך מסומנת פנייה בנושא "משלוחים"?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. כל מודל עונה על שאלה אחת: חשבוניות או לא. יש חמישה מודלים כאלה.">כ"כל השאר", יחד עם שלושת הנושאים האחרים</button></li>
+        <li><button data-feedback="היא כן נכנסת. בלי דוגמאות של לא, המודל לא יוכל ללמוד את ההבדל.">היא לא נכנסת לאימון של המודל הזה</button></li>
+        <li><button data-feedback="אז היו במודל יותר משתי מחלקות, והעקומה עונה רק על 0 או 1.">בסימן של "משלוחים", כמו בנתונים המקוריים</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">הגבהים של שלושה אנשים במחלקה הם <span dir="ltr">5.2, 5.6, 6.0</span>. מה השונות לפי הנוסחה של ההרצאה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זו חלוקה ב-3. הנוסחה מחלקת ב-n - 1, כלומר ב-2."><span dir="ltr">0.1067</span></button></li>
+        <li><button data-feedback="זה השורש של השונות. הנוסחה עוצרת לפני השורש."><span dir="ltr">0.4</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. הממוצע 5.6, הריבועים 0.16 ועוד 0 ועוד 0.16 הם 0.32, וחלקי 2 יוצא 0.16."><span dir="ltr">0.16</span></button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">מחשבים את <span dir="ltr">P(W|F)</span> לאישה חדשה לפי הטבלה. מה נכנס במקום <span dir="ltr">σ²</span> בנוסחה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="558.33 היא כבר השונות, כלומר כבר סיגמא בריבוע. עוד ריבוע היה מרחיב את הפעמון בטעות."><span dir="ltr">558.33²</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. השונות של משקל הנשים נכנסת כמו שהיא, במקום הסימון כולו."><span dir="ltr">558.33</span></button></li>
+        <li><button data-feedback="זה הממוצע של משקל הנשים. הוא נכנס במקום מיו."><span dir="ltr">132.5</span></button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">בטבלת אימון 9 מיילים רגילים ו-1 ספאם. למייל חדש מכפלת התכונות היא <span dir="ltr">0.002</span> לפי רגיל ו-<span dir="ltr">0.006</span> לפי ספאם. מה המודל יבחר?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="חסר הגורם הראשון במכפלה: כמה נפוצה כל מחלקה בנתונים.">ספאם, כי 0.006 גדול מ-0.002</button></li>
+        <li><button data-feedback="המכנה זהה בשתי המחלקות, ולכן ההשוואה יוצאת אותו דבר בלעדיו.">אי אפשר להחליט בלי המכנה של נוסחת בייס</button></li>
+        <li><button data-correct="true" data-feedback="נכון. 0.9 כפול 0.002 הם 0.0018, ו-0.1 כפול 0.006 הם 0.0006.">רגיל</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">לשתי מחלקות אותו ממוצע גובה, 5.6, אבל השונות של הראשונה קטנה ושל השנייה גדולה. אדם חדש בגובה 6.5. לאיזו מחלקה הגובה מתאים יותר?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. שונות גדולה אומרת שערכים רחוקים מהממוצע פחות נדירים.">לשנייה: הפעמון שלה רחב ומגיע רחוק יותר</button></li>
+        <li><button data-feedback="הוא גבוה ליד הממוצע, אבל ב-6.5 הוא כבר כמעט אפס.">לראשונה: הפעמון שלה צר וגבוה</button></li>
+        <li><button data-feedback="המרחק מהממוצע זהה, אבל הנוסחה מחלקת אותו בשונות, והיא שונה.">לשתיהן באותה מידה, כי הממוצע זהה</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

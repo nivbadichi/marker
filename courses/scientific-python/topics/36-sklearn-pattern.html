@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>דפוס אחד לכל מודל: sklearn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="36-sklearn-pattern">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. אותו דפוס לכל מודל</h2>
+    <p>עד כאן כל מודל חושב ביד: ממוצעים, שונויות, עקומות. בפועל ספרייה אחת עושה את כל זה, והשימוש בה נראה אותו דבר בכל מודל:</p>
+    <figure class="flow-figure">
+      <ol class="flow">
+        <li class="flow-step"><strong>יוצרים מודל</strong><span><span dir="ltr">clf = Model()</span></span></li>
+        <li class="flow-step"><strong>מאמנים</strong><span><span dir="ltr">clf.fit(X_train, y_train)</span></span></li>
+        <li class="flow-step"><strong>חוזים</strong><span><span dir="ltr">clf.predict(X_test)</span></span></li>
+      </ol>
+    </figure>
+    <p>הספרייה היא <span class="term" data-term="sklearn"><span dir="ltr">sklearn</span></span>: חבילת פייתון עם אלגוריתמים לסיווג (<span dir="ltr">classification</span>), לרגרסיה (<span dir="ltr">regression</span>) ולקיבוץ (<span dir="ltr">clustering</span>).</p>
+    <ul>
+      <li>מתקינים אותה בשם <span dir="ltr">scikit-learn</span>, ומייבאים בשם <span dir="ltr">sklearn</span>. ב-<span dir="ltr">Colab</span> היא כבר מותקנת.</li>
+      <li>היא בנויה על <span dir="ltr">NumPy</span> ו-<span dir="ltr">SciPy</span>, ומציירת בעזרת <span dir="ltr">Matplotlib</span>.</li>
+    </ul>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 38–40, 44</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. תכונות ותשובה: <span dir="ltr">X</span> ו-<span dir="ltr">y</span></h2>
+    <p>לפני שמאמנים מפרידים את הטבלה לשניים. המחברת עובדת על <span dir="ltr">heart.csv</span>, טבלה של <span dir="ltr">303</span> אנשים. העמודה <span dir="ltr">output</span> היא התשובה, 0 או 1, וכל שאר 13 העמודות הן מדידות:</p>
+    <pre><code>X = df1.drop(['output'],axis=1)
+y = df1['output']  # a Series (single brackets), as sklearn expects</code></pre>
+    <table>
+      <thead><tr><th>השם</th><th>מה יש בו</th><th>בטבלה הזאת</th></tr></thead>
+      <tbody>
+        <tr><td><span class="term" data-term="features-and-class"><span dir="ltr">X</span></span></td><td>התכונות (<span dir="ltr">features</span>), הקלט</td><td><span dir="ltr">age, sex, cp, chol ...</span></td></tr>
+        <tr><td><span dir="ltr">y</span></td><td>המחלקה (<span dir="ltr">class</span>), התשובה שרוצים לחזות</td><td><span dir="ltr">output (0 / 1)</span></td></tr>
+      </tbody>
+    </table>
+    <p>ההערה בקוד חשובה: <span dir="ltr">df1['output']</span> עם סוגריים בודדים מחזיר <span dir="ltr">Series</span>, ו-<span dir="ltr">sklearn</span> מצפה לזה. המשמעות של העמודות עצמן מוסברת ב<a href="38-decision-trees.html">פרק על עצי החלטה</a>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 41; <span dir="ltr">lecture-09-intro-to-ml.ipynb</span>, הסעיף <span dir="ltr">Decision Tree</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. לחלק בשורה אחת: <span dir="ltr">train_test_split</span></h2>
+    <aside class="think">
+      <p class="think-q">בקובץ <span dir="ltr">heart.csv</span> השורות מסודרות: קודם כל 165 האנשים עם <span dir="ltr">output = 1</span>, ואחריהם כל 138 האנשים עם <span dir="ltr">output = 0</span>. מישהו לוקח את 70% השורות הראשונות לאימון ואת 30% האחרונות לבדיקה. מה לא בסדר?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>בקבוצת הבדיקה יהיו רק אנשים עם 0, ואין שם אף מקרה של 1. הבדיקה לא תספר כמה טוב המודל מזהה אנשים עם 1. הסדר בקובץ נבדק בהרצה של האתר.</p>
+        </div>
+      </div>
+    </aside>
+    <pre><code>from sklearn.model_selection import train_test_split
+
+X_train, X_test, y_train, y_test = train_test_split(X, y,
+                       test_size = 0.3, random_state = 42)</code></pre>
+    <p>הפונקציה <span class="term" data-term="train-test-split"><span dir="ltr">train_test_split</span></span> קודם מערבבת את השורות, ורק אז מחלקת אותן:</p>
+    <ul>
+      <li>הפרמטר <span dir="ltr">test_size = 0.3</span>: שלושים אחוז לבדיקה, והשאר, 70%, לאימון.</li>
+      <li>הפרמטר <span dir="ltr">random_state = 42</span>: <span class="term" data-term="random-state">קובע את הערבוב</span>, כך שכל הרצה מחזירה בדיוק אותה חלוקה.</li>
+      <li>חוזרים ארבעה חלקים, בסדר קבוע: <span dir="ltr">X</span> לאימון, <span dir="ltr">X</span> לבדיקה, <span dir="ltr">y</span> לאימון, <span dir="ltr">y</span> לבדיקה.</li>
+    </ul>
+    <p>המודל לומד רק מהאימון. הבדיקה נשארת מוסתרת עד שבודקים כמה הוא טוב. כך זה נראה על 303 השורות:</p>
+    <pre><code>X_train.shape   # (212, 13)
+X_test.shape    # (91, 13)
+y_train.shape   # (212,)
+y_test.shape    # (91,)</code></pre>
+    <aside class="callout callout-warn">
+      <p>הפלט ששמור במחברת מראה <span dir="ltr">(212, 1)</span> ו-<span dir="ltr">(91, 1)</span> עבור <span dir="ltr">y</span>. הוא לא מתאים לקוד שמעליו: עם <span dir="ltr">Series</span> יוצא <span dir="ltr">(212,)</span> ו-<span dir="ltr">(91,)</span>. הערכים כאן הם מהרצה של האתר. הפלט השמור מתקבל כש-<span dir="ltr">y</span> נלקח עם סוגריים כפולים, כטבלה של עמודה אחת, ואז <span dir="ltr">sklearn</span> מדפיסה אזהרה באימון.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 41–43; <span dir="ltr">lecture-09-intro-to-ml.ipynb</span>, הסעיף <span dir="ltr">Decision Tree</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. ליצור, לאמן, לחזות</h2>
+    <p>בשקף הדוגמה היא עם מודל בשם <span dir="ltr">RandomForestClassifier</span>. איך הוא עובד מבפנים לא חשוב כאן, רק שלושת הצעדים:</p>
+    <pre><code>from sklearn.ensemble import RandomForestClassifier
+
+clf = RandomForestClassifier()
+clf.fit(X_train, y_train)      # fit = train
+y_pred = clf.predict(X_test)   # predict = use it</code></pre>
+    <table>
+      <thead><tr><th>הצעד</th><th>מה נכנס</th><th>מה יוצא</th></tr></thead>
+      <tbody>
+        <tr><td>1. יצירה</td><td>הגדרות של המודל, אם יש</td><td>מודל ריק, שעוד לא ראה נתונים</td></tr>
+        <tr><td>2. <span class="term" data-term="fit-predict"><span dir="ltr">.fit()</span></span></td><td>התכונות <strong>והתשובות</strong> של האימון</td><td>אותו מודל, אחרי שלמד</td></tr>
+        <tr><td>3. <span dir="ltr">.predict()</span></td><td>תכונות בלבד, של שורות חדשות</td><td>תשובה אחת לכל שורה</td></tr>
+      </tbody>
+    </table>
+    <aside class="callout callout-key">
+      <p>בכל מודל ב-<span dir="ltr">sklearn</span> אלה אותם שלושה צעדים. כדי לעבור למודל אחר מחליפים את שורת הייבוא ואת שורת היצירה, ו-<span dir="ltr">fit</span> ו-<span dir="ltr">predict</span> נשארים כמו שהם.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 39, 44</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. לשמור מודל ולטעון אותו</h2>
+    <p>אימון יכול לקחת זמן, ואין סיבה לחזור עליו בכל פעם. <span class="term" data-term="joblib"><span dir="ltr">joblib</span></span> שומרת מודל מאומן לקובץ, וטוענת אותו אחר כך בלי לאמן שוב:</p>
+    <pre><code>import joblib
+
+joblib.dump(clf, 'my_model.joblib')        # model → file
+loaded_model = joblib.load('my_model.joblib')
+
+y_predicted = loaded_model.predict(X_test)</code></pre>
+    <p>שימו לב שאחרי <span dir="ltr">load</span> אין <span dir="ltr">fit</span>. המודל שנטען כבר יודע את מה שלמד, ובהרצה של האתר הוא החזיר בדיוק אותן תשובות כמו המודל המקורי.</p>
+    <aside class="callout callout-warn">
+      <p>בקוד ישן כתוב <span dir="ltr">from sklearn.externals import joblib</span>. זה הוסר ב-<span dir="ltr">sklearn 0.23</span>, והיום השורה נכשלת עם <span dir="ltr">ImportError</span>. כותבים פשוט <span dir="ltr">import joblib</span>, כי זו חבילה נפרדת.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 45</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. מהסתברויות לתשובה, ומתשובה לציון</h2>
+    <p>התרגיל הבא משתמש בשלוש פונקציות נוספות מהמחברת.</p>
+    <p>הפונקציה <strong><span class="term" data-term="predict-proba"><span dir="ltr">predict_proba</span></span></strong> מחזירה לכל שורה הסתברות לכל מחלקה, במקום תשובה סופית. ארבע השורות הראשונות בבדיקה, מהרצה של האתר ובעיגול:</p>
+    <table>
+      <thead><tr><th>שורה</th><th>הסתברות ל-0</th><th>הסתברות ל-1</th><th>התשובה</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>0.880</td><td>0.120</td><td>0</td></tr>
+        <tr><td>2</td><td>0.262</td><td>0.738</td><td>1</td></tr>
+        <tr><td>3</td><td>0.158</td><td>0.842</td><td>1</td></tr>
+        <tr><td>4</td><td>0.988</td><td>0.012</td><td>0</td></tr>
+      </tbody>
+    </table>
+    <p>הפונקציה <strong><span dir="ltr">np.argmax(..., axis=1)</span></strong> עושה את המעבר לעמודה האחרונה: בכל שורה היא מחזירה את <strong>מספר העמודה</strong> שבה הערך הגדול ביותר. עמודה 0 היא המחלקה 0, ועמודה 1 היא המחלקה 1.</p>
+    <p>הפונקציה <strong><span class="term" data-term="accuracy-score"><span dir="ltr">accuracy_score(y_test, y_pred)</span></span></strong> משווה את התשובות האמיתיות לתשובות של המודל, ומחזירה איזה חלק מהן נכון. אם 3 מתוך 4 נכונות, הציון הוא <span dir="ltr">0.75</span>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.ipynb</span>, הסעיפים <span dir="ltr">Decision Tree</span> ו-<span dir="ltr">DIY Logistic Regression</span>. הערכים בטבלה: הרצה של האתר</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. תרגול מודרך: <span dir="ltr">DIY Logistic Regression</span></h2>
+    <p>המחברת משאירה את הקוד הזה עם חורים. המטרה: לאמן רגרסיה לוגיסטית על <span dir="ltr">heart.csv</span> ולהדפיס את הציון שלה. <span dir="ltr">X</span>, <span dir="ltr">y</span>, <span dir="ltr">np</span>, <span dir="ltr">train_test_split</span> ו-<span dir="ltr">accuracy_score</span> כבר הוגדרו בתאים הקודמים.</p>
+    <pre><code>from sklearn.linear_model import LogisticRegression
+X_train, X_test, y_train, y_test = train_test_split(X,y, test_size = , random_state = )
+print("The shape of X_train is      ", )
+print("The shape of X_test is       ",)
+print("The shape of y_train is      ",)
+print("The shape of y_test is       ",)
+
+# instantiating the object
+logreg =
+
+# fitting the object
+
+
+# calculating the probabilities
+y_pred_proba = logreg.predict_proba(X_test)
+
+# finding the predicted valued
+y_pred = np.argmax(y_pred_proba,axis=1)
+
+
+# printing the test accuracy
+print("The test accuracy score of Logistic Regression is ", )</code></pre>
+    <div class="hints">
+      <p class="hints-q">השלימו את החורים לפי הסדר. אחרי כל השלמה הריצו ובדקו שאין שגיאה.</p>
+      <div class="hint">החלוקה: כדי להשוות למודלים אחרים על אותן שורות, השתמשו באותם ערכים כמו בסעיף 3.</div>
+      <div class="hint">ההדפסות: לכל אחד מארבעת החלקים יש מאפיין אחד שמחזיר כמה שורות וכמה עמודות.</div>
+      <div class="hint">היצירה: שם המחלקה כבר כתוב בשורת הייבוא. אם מופיעה אזהרה שהאימון נעצר לפני הסוף, חפשו פרמטר שמגדיל את מספר האיטרציות.</div>
+      <div class="hint">האימון: שורה אחת. איזה זוג משתנים מותר למודל לראות?</div>
+      <div class="hint">הציון: הפונקציה מהסעיף הקודם, עם התשובות האמיתיות ועם אלה שהמודל נתן.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+<pre><code>from sklearn.linear_model import LogisticRegression
+
+X_train, X_test, y_train, y_test = train_test_split(X,y, test_size = 0.3, random_state = 42)
+print("The shape of X_train is      ", X_train.shape)
+print("The shape of X_test is       ",X_test.shape)
+print("The shape of y_train is      ",y_train.shape)
+print("The shape of y_test is       ",y_test.shape)
+
+# instantiating the object
+logreg = LogisticRegression(max_iter=2000)  # the default 100 iterations stop before converging
+
+# fitting the object
+logreg.fit(X_train, y_train)
+
+# calculating the probabilities
+y_pred_proba = logreg.predict_proba(X_test)
+
+# finding the predicted valued
+y_pred = np.argmax(y_pred_proba,axis=1)
+
+# printing the test accuracy
+print("The test accuracy score of Logistic Regression is ", accuracy_score(y_test, y_pred))</code></pre>
+          <div class="reveal-step">זו התשובה של המחברת. במחברת לא נשמר פלט, וזה הפלט מהרצה של האתר:</div>
+<pre><code>The shape of X_train is       (212, 13)
+The shape of X_test is        (91, 13)
+The shape of y_train is       (212,)
+The shape of y_test is        (91,)
+The test accuracy score of Logistic Regression is  0.8131868131868132</code></pre>
+          <div class="reveal-step"><strong>מה זה אומר:</strong> 74 תשובות נכונות מתוך 91.</div>
+          <div class="reveal-step"><strong>למה <span dir="ltr">max_iter=2000</span>:</strong> בהרצה של האתר האימון הסתיים אחרי <span dir="ltr">1090</span> איטרציות. עם ברירת המחדל, 100, הוא נעצר באמצע ומודפסת אזהרה.</div>
+          <div class="reveal-step"><strong>השוואה:</strong> עץ ההחלטה במחברת קיבל <span dir="ltr">0.736</span> על אותה חלוקה, כלומר כאן הרגרסיה הלוגיסטית צדקה ביותר מקרים.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.ipynb</span>, הסעיפים <span dir="ltr">DIY Logistic Regression</span> ו-<span dir="ltr">Answer</span>. הפלט: הרצה של האתר</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>התשובה</th></tr></thead>
+      <tbody>
+        <tr><td>שם ההתקנה ושם הייבוא</td><td class="hide"><span dir="ltr">scikit-learn</span>, ומייבאים <span dir="ltr">sklearn</span></td></tr>
+        <tr><td>מה יש ב-<span dir="ltr">X</span> ומה ב-<span dir="ltr">y</span></td><td class="hide">התכונות, והמחלקה שרוצים לחזות</td></tr>
+        <tr><td>סדר ארבעת החלקים של <span dir="ltr">train_test_split</span></td><td class="hide"><span dir="ltr">X_train, X_test, y_train, y_test</span></td></tr>
+        <tr><td>מה עושה <span dir="ltr">random_state</span></td><td class="hide">קובע את הערבוב, כדי שהחלוקה תחזור על עצמה</td></tr>
+        <tr><td>שלושת הצעדים של כל מודל</td><td class="hide">יצירה, <span dir="ltr">.fit()</span>, <span dir="ltr">.predict()</span></td></tr>
+        <tr><td>על מה קוראים ל-<span dir="ltr">fit</span></td><td class="hide"><span dir="ltr">X_train, y_train</span> בלבד</td></tr>
+        <tr><td>שמירה וטעינה של מודל</td><td class="hide"><span dir="ltr">joblib.dump</span> ו-<span dir="ltr">joblib.load</span></td></tr>
+        <tr><td>מה מחזירה <span dir="ltr">predict_proba</span></td><td class="hide">הסתברות לכל מחלקה, בכל שורה</td></tr>
+        <tr><td>מה מחזירה <span dir="ltr">np.argmax(..., axis=1)</span></td><td class="hide">את מספר העמודה עם הערך הגדול, לכל שורה</td></tr>
+        <tr><td>מה מודד <span dir="ltr">accuracy_score</span></td><td class="hide">איזה חלק מהתשובות נכון</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 38–45; <span dir="ltr">lecture-09-intro-to-ml.ipynb</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. בדקו את עצמכם</h2>
+    <div class="quiz">
+      <p class="quiz-q">סטודנט כתב <span dir="ltr">X = heart_df</span> בלי להוריד את <span dir="ltr">output</span>, וקיבל ציון מושלם בבדיקה. למה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="עמודה נוספת יכולה גם לא לעזור בכלל. כאן העמודה הזאת היא התשובה עצמה.">כי עמודה נוספת תמיד משפרת את המודל</button></li>
+        <li><button data-correct="true" data-feedback="נכון. המודל פשוט קורא את output. על אדם חדש, שהתשובה שלו לא ידועה, זה לא יעבוד.">כי התשובה נמצאת בתוך הקלט</button></li>
+        <li><button data-feedback="החלוקה נעשתה כרגיל. הבעיה היא מה יש בתוך X.">כי הוא בדק על נתוני האימון</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">בטבלה 500 שורות: 7 תכונות ועמודת מחלקה. אחרי הפרדה ל-<span dir="ltr">X</span> ו-<span dir="ltr">y</span> מחלקים עם <span dir="ltr">test_size = 0.2</span>. מה <span dir="ltr">X_train.shape</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה הגודל של X_test. הפרמטר test_size קובע את חלק הבדיקה."><span dir="ltr">(100, 7)</span></button></li>
+        <li><button data-feedback="עמודת המחלקה עברה ל-y, ולכן ב-X נשארו רק 7."><span dir="ltr">(400, 8)</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. 80% מהשורות לאימון, ורק התכונות."><span dir="ltr">(400, 7)</span></button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">מישהו כתב בטעות <span dir="ltr">X_train, y_train, X_test, y_test = train_test_split(X, y, test_size=0.3)</span>. מה יש עכשיו במשתנה <span dir="ltr">y_train</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. הפונקציה מחזירה את X של הבדיקה במקום השני, והשם של המשתנה לא משנה את זה.">התכונות של שורות הבדיקה</button></li>
+        <li><button data-feedback="פייתון מציבה לפי הסדר ולא לפי השם. התשובות של האימון חוזרות במקום השלישי.">התשובות של שורות האימון</button></li>
+        <li><button data-feedback="יש ארבעה ערכים וארבעה משתנים, ולכן ההצבה עוברת. הבעיה תתגלה רק ב-fit.">כלום, הקוד נכשל בשורה הזאת</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">בכל הרצה של המחברת הציון יוצא קצת אחר, אף שהקוד והקובץ לא השתנו. איזו סיבה מתאימה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="בכל הרצה נוצר מודל חדש בשורת היצירה, והוא מתחיל מההתחלה."><span dir="ltr">fit</span> ממשיך ללמוד מההרצה הקודמת</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בלי random_state הערבוב שונה בכל פעם, ולכן גם השורות שבאימון ובבדיקה.">חסר <span dir="ltr">random_state</span> בחלוקה</button></li>
+        <li><button data-feedback="הוא קובע כמה שורות יש בבדיקה, ולא אילו שורות."><span dir="ltr">test_size</span> קטן מדי</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">הקוד קורא ל-<span dir="ltr">clf.fit(X_test, y_test)</span> ואז בודק <span dir="ltr">accuracy_score(y_test, clf.predict(X_test))</span>. מה הבעיה בציון?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="הערבוב לא עוזר אם בסוף המודל נבדק על שורות שמהן למד.">אין בעיה, כי השורות עורבבו קודם</button></li>
+        <li><button data-feedback="predict מקבלת רק תכונות, ולכן הקוד ירוץ. זה מה שמטעה כאן."><span dir="ltr">predict</span> תיכשל, כי היא צריכה גם את <span dir="ltr">y_test</span></button></li>
+        <li><button data-correct="true" data-feedback="נכון. הבדיקה צריכה להישאר מוסתרת עד המדידה, וכאן היא שימשה לאימון.">המודל כבר ראה את התשובות, ולכן התאמת יתר לא תתגלה</button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">ההסתברויות של שלוש שורות הן <span dir="ltr">(0.8, 0.2)</span>, <span dir="ltr">(0.4, 0.6)</span> ו-<span dir="ltr">(0.55, 0.45)</span>. מה תחזיר <span dir="ltr">np.argmax(p, axis=1)</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. בכל שורה חוזר מספר העמודה של הערך הגדול."><span dir="ltr">0, 1, 0</span></button></li>
+        <li><button data-feedback="אלה הערכים הגדולים עצמם. argmax מחזירה את המקום שלהם."><span dir="ltr">0.8, 0.6, 0.55</span></button></li>
+        <li><button data-feedback="זו התוצאה עם axis=0, שמחפשת בכל עמודה את השורה הגדולה. כאן צריך תשובה לכל שורה."><span dir="ltr">0, 1</span></button></li>
+      </ul>
+    </div>
+    <div class="quiz">
+      <p class="quiz-q">תוכנית בשרת טוענת את <span dir="ltr">my_model.joblib</span> וקוראת מיד ל-<span dir="ltr">predict</span> על אדם חדש. אין בה <span dir="ltr">fit</span> ואין בה את נתוני האימון. מה יקרה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="האימון כבר קרה לפני השמירה, והמודל המאומן הוא מה שנשמר בקובץ.">היא תיכשל, כי כל מודל חייב <span dir="ltr">fit</span> לפני <span dir="ltr">predict</span></button></li>
+        <li><button data-feedback="אין לה נתוני אימון, והטעינה רק מחזירה את המודל ששמרו.">היא תאמן את המודל מחדש בזמן הטעינה</button></li>
+        <li><button data-correct="true" data-feedback="נכון. זו המטרה של dump ו-load: להשתמש במודל בלי לאמן אותו שוב.">היא תעבוד ותחזיר תשובה</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

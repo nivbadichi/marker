@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K-means: קבוצות בלי תוויות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../../../assets/style.css">
+<script>try{var t=JSON.parse(localStorage.getItem('hub-theme'));if(t==null&&matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+</head>
+<body data-page="lesson" data-module="37-kmeans">
+<main class="content">
+
+  <section class="lesson-block">
+    <h2>1. אינטואיציה: לחלק לקבוצות בלי לדעת את התשובה</h2>
+    <p>
+      נתון ענן של נקודות, ואף אחת מהן לא מסומנת. העין רואה בו קבוצות, והשאלה היא איך תוכנה תמצא אותן לבד.
+      <span class="term" data-term="k-means"><span dir="ltr">K-means</span></span> מחלק <span dir="ltr">n</span> תצפיות ל-<span dir="ltr">K</span> קבוצות, וקבוצה כזאת נקראת <span class="term" data-term="clustering"><span dir="ltr">cluster</span></span>. את <span dir="ltr">K</span> קובע מי שמריץ.
+    </p>
+    <figure class="pdf-figure">
+      <img src="../figures/37-kmeans/kmeans-idea.png" alt="משמאל ענן נקודות באותו צבע, באמצע חץ עם הכיתוב KMeans, מימין אותן נקודות בארבעה צבעים לפי הקבוצה" loading="lazy">
+      <figcaption>אותן נקודות לפני ואחרי: ארבע קבוצות, והנקודה הכהה היא מרכז הקבוצה. מתוך <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 31.</figcaption>
+    </figure>
+    <p>
+      הלמידה כאן היא <span class="term" data-term="unsupervised-learning">לא מונחית</span> (<span dir="ltr">unsupervised</span>): אין עמודה של תשובות שאפשר ללמוד ממנה. ההבדל בין למידה מונחית ללא מונחית מוסבר ב-<a href="34-ml-intro.html">פרק 34</a>.
+    </p>
+    <p>לכל קבוצה יש <span class="term" data-term="centroid">מרכז</span> (<span dir="ltr">centroid</span>), והאלגוריתם חוזר על שני צעדים:</p>
+    <ol>
+      <li><strong>שיוך.</strong> כל נקודה הולכת למרכז הקרוב אליה ביותר.</li>
+      <li><strong>הזזה.</strong> כל מרכז זז אל הממוצע של הנקודות ששויכו אליו.</li>
+    </ol>
+    <p>אחרי שהמרכזים זזו, ייתכן שנקודה מסוימת קרובה עכשיו למרכז אחר. לכן חוזרים לצעד הראשון, עד ששום דבר לא משתנה.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 17, 31–37. השם <span dir="ltr">centroids</span> מתוך <span dir="ltr">lecture-09-intro-to-ml.ipynb</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>2. דוגמה ביד: חמש נקודות, K = 2</h2>
+    <aside class="think">
+      <p class="think-q">חמש נקודות על קו: <span dir="ltr">2, 4, 5, 10, 12</span>. המרכזים מתחילים ב-<span dir="ltr">1</span> וב-<span dir="ltr">6</span>. בסבב הראשון הנקודה <span dir="ltr">4</span> משויכת למרכז <span dir="ltr">6</span>, כי המרחק אליו <span dir="ltr">2</span> והמרחק ל-<span dir="ltr">1</span> הוא <span dir="ltr">3</span>. האם זה השיוך הסופי שלה?</p>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת התשובה">הצגת התשובה</button>
+        <div class="reveal-body" hidden>
+          <p>לא. אחרי הסבב הראשון המרכזים זזים: הראשון ל-<span dir="ltr">2</span> (רק הנקודה <span dir="ltr">2</span> שלו), והשני לממוצע <span dir="ltr">(4 + 5 + 10 + 12) / 4 = 7.75</span>. עכשיו <span dir="ltr">4</span> נמצאת במרחק <span dir="ltr">2</span> מהראשון ו-<span dir="ltr">3.75</span> מהשני, ולכן היא עוברת קבוצה. השיוך של סבב אחד תלוי במקום שבו המרכזים התחילו.</p>
+        </div>
+      </div>
+    </aside>
+    <p>בשקפים יש חמש נקודות ירוקות ושני מרכזים סגולים שמתחילים במקום אקראי. ארבעת הציורים הם שני סבבים של האלגוריתם:</p>
+    <figure class="pdf-figure">
+      <img src="../figures/37-kmeans/kmeans-by-hand.png" alt="ארבעה ציורים: שיוך ראשון עם חצים, הקבוצות אחרי סבב ראשון, שיוך שני עם מרכזים שזזו, והקבוצות הסופיות" loading="lazy">
+      <figcaption>1: שיוך ראשון. 2: הקבוצות אחריו. 3: המרכזים זזו, ושיוך שני. 4: הקבוצות הסופיות, שלוש נקודות ושתיים. חיבור של ארבעה ציורים מתוך <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 33, 34, 36, 37.</figcaption>
+    </figure>
+    <aside class="callout callout-warn">
+      <p>בציור 2 (עמ׳ 34) יש ארבעה עיגולים אדומים, אבל רק שלוש נקודות שייכות לקבוצה האדומה. העיגול הרביעי, למטה באמצע, הוא המרכז עצמו, שנצבע כמו הקבוצה.</p>
+    </aside>
+
+    <h3>אותו ציור במספרים</h3>
+    <p>
+      בשקפים אין מספרים על הצירים. הקואורדינטות כאן נקראו מהציור לפי המרווח הקבוע בין העיגולים, והחישוב הוא של האתר, לא מהשקף:
+      <span dir="ltr">A(3, 3)</span>, <span dir="ltr">B(2, 2)</span>, <span dir="ltr">C(3, 2)</span>, <span dir="ltr">D(6, 2)</span>, <span dir="ltr">E(6, 1)</span>. המרכזים מתחילים ב-<span dir="ltr">(1, 3)</span> וב-<span dir="ltr">(4, 1)</span>.
+    </p>
+    <p>כדי לדעת איזה מרכז קרוב יותר מספיק להשוות מרחק בריבוע: הפרש ה-<span dir="ltr">x</span> בריבוע ועוד הפרש ה-<span dir="ltr">y</span> בריבוע.</p>
+    <p><strong>סבב ראשון</strong></p>
+    <table>
+      <thead><tr><th>נקודה</th><th>מרחק בריבוע מ-<span dir="ltr">(1, 3)</span></th><th>מרחק בריבוע מ-<span dir="ltr">(4, 1)</span></th><th>קבוצה</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">A</span></td><td>4</td><td>5</td><td>1</td></tr>
+        <tr><td><span dir="ltr">B</span></td><td>2</td><td>5</td><td>1</td></tr>
+        <tr><td><span dir="ltr">C</span></td><td>5</td><td>2</td><td>2</td></tr>
+        <tr><td><span dir="ltr">D</span></td><td>26</td><td>5</td><td>2</td></tr>
+        <tr><td><span dir="ltr">E</span></td><td>29</td><td>4</td><td>2</td></tr>
+      </tbody>
+    </table>
+    <p>כל מרכז זז לממוצע של הקבוצה שלו. מרכז 1 הוא הממוצע של <span dir="ltr">A</span> ו-<span dir="ltr">B</span>: <span dir="ltr">(2.5, 2.5)</span>. מרכז 2 הוא הממוצע של <span dir="ltr">C</span>, <span dir="ltr">D</span> ו-<span dir="ltr">E</span>: <span dir="ltr">(5, 1.67)</span>.</p>
+
+    <h3>תרגול</h3>
+    <p>חשבו את הסבב השני עם המרכזים החדשים. איזו נקודה עוברת קבוצה, ומתי אפשר לעצור?</p>
+    <div class="reveal">
+      <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+      <div class="reveal-body" hidden>
+        <table>
+          <thead><tr><th>נקודה</th><th>מרחק בריבוע מ-<span dir="ltr">(2.5, 2.5)</span></th><th>מרחק בריבוע מ-<span dir="ltr">(5, 1.67)</span></th><th>קבוצה</th></tr></thead>
+          <tbody>
+            <tr><td><span dir="ltr">A</span></td><td>0.5</td><td>5.78</td><td>1</td></tr>
+            <tr><td><span dir="ltr">B</span></td><td>0.5</td><td>9.11</td><td>1</td></tr>
+            <tr><td><span dir="ltr">C</span></td><td>0.5</td><td>4.11</td><td>1</td></tr>
+            <tr><td><span dir="ltr">D</span></td><td>12.5</td><td>1.11</td><td>2</td></tr>
+            <tr><td><span dir="ltr">E</span></td><td>14.5</td><td>1.44</td><td>2</td></tr>
+          </tbody>
+        </table>
+        <div class="reveal-step"><strong><span dir="ltr">C</span> עברה מקבוצה 2 לקבוצה 1.</strong> המרכז הראשון התקרב אליה, והשני התרחק.</div>
+        <div class="reveal-step"><strong>המרכזים זזים שוב:</strong> ל-<span dir="ltr">(2.67, 2.33)</span>, הממוצע של <span dir="ltr">A, B, C</span>, ול-<span dir="ltr">(6, 1.5)</span>, הממוצע של <span dir="ltr">D, E</span>.</div>
+        <div class="reveal-step"><strong>בסבב השלישי אף נקודה לא מחליפה קבוצה,</strong> ולכן גם הממוצעים נשארים במקום. אפשר לעצור, וזו התמונה הרביעית.</div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 32–37. המספרים הם חישוב של האתר לפי הציור</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>3. הנתונים: פרחי iris</h2>
+    <p>המשך הפרק מריץ את אותו אלגוריתם על נתונים אמיתיים: 150 פרחים משלושה מינים, 50 מכל מין.</p>
+<pre><code>import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn import datasets
+from sklearn.cluster import KMeans
+
+iris = sns.load_dataset('iris')     # seaborn has built-in datasets
+iris.head()
+#    sepal_length  sepal_width  petal_length  petal_width species
+# 0           5.1          3.5           1.4          0.2  setosa
+# 1           4.9          3.0           1.4          0.2  setosa
+# 2           4.7          3.2           1.3          0.2  setosa
+# 3           4.6          3.1           1.5          0.2  setosa
+# 4           5.0          3.6           1.4          0.2  setosa</code></pre>
+    <ul>
+      <li><strong>ארבע מדידות:</strong> אורך ורוחב של עלה הגביע (<span dir="ltr">sepal</span>), ואורך ורוחב של עלה הכותרת (<span dir="ltr">petal</span>).</li>
+      <li><strong>המין (<span dir="ltr">species</span>):</strong> <span dir="ltr">setosa</span>, <span dir="ltr">versicolor</span> או <span dir="ltr">virginica</span>. זו התשובה, ו-<span dir="ltr">K-means</span> לא מקבל אותה. העמודה נשמרת רק כדי לבדוק את התוצאה בסוף.</li>
+    </ul>
+
+    <h3>אותם נתונים מתוך sklearn</h3>
+<pre><code>iris_dataset = datasets.load_iris()
+print(type(iris_dataset))    # &lt;class 'sklearn.utils._bunch.Bunch'&gt;
+iris_dataset.keys()
+# ['data', 'target', 'frame', 'target_names', 'DESCR',
+#  'feature_names', 'filename', 'data_module']</code></pre>
+    <p>זה לא <span dir="ltr">DataFrame</span> אלא <span class="term" data-term="bunch"><span dir="ltr">Bunch</span></span>, שמתנהג כמו מילון. ב-<span dir="ltr">.data</span> נמצאים המספרים, וב-<span dir="ltr">.target</span> המין כמספר: <span dir="ltr">0</span> הוא <span dir="ltr">setosa</span>, <span dir="ltr">1</span> הוא <span dir="ltr">versicolor</span> ו-<span dir="ltr">2</span> הוא <span dir="ltr">virginica</span>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 46–50, וההערה על <span dir="ltr">.target</span> מעמ׳ 53. שורות ה-<span dir="ltr">import</span> מתוך <span dir="ltr">lecture-09-intro-to-ml.ipynb</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>4. טבלה של שתי עמודות, כדי שאפשר יהיה לצייר</h2>
+<pre><code>df = pd.DataFrame({
+    'x': iris_dataset.data[:,0],          # sepal length
+    'y': iris_dataset.data[:,1],          # sepal width
+    'cluster': iris_dataset.target})
+
+plt.scatter(df['x'], df['y'], c=iris_dataset.target)</code></pre>
+    <p>
+      <span dir="ltr">[:,0]</span> אומר כל השורות, עמודה <span dir="ltr">0</span>, כמו ב-<a href="17-numpy-arrays.html">פרק 17</a>. ארבע מדידות אי אפשר לצייר על דף, ולכן נשארות שתיים: האורך והרוחב של עלה הגביע.
+    </p>
+    <figure class="pdf-figure">
+      <img src="../figures/37-kmeans/iris-species.png" alt="תרשים פיזור של אורך מול רוחב עלה הגביע, בצבע לפי המין האמיתי" loading="lazy">
+      <figcaption>המינים האמיתיים. הסגולים הם <span dir="ltr">setosa</span> ועומדים לבד, ושני המינים האחרים מתערבבים. הפלט השמור מתוך <span dir="ltr">lecture-09-intro-to-ml.ipynb</span> (הכיתוב על הציר נשמר שם בשגיאת כתיב).</figcaption>
+    </figure>
+    <aside class="callout callout-note">
+      <p>העמודה בטבלה נקראת <span dir="ltr">cluster</span>, אבל יש בה את המין האמיתי מתוך <span dir="ltr">.target</span>, לא קבוצה ש-<span dir="ltr">K-means</span> מצא. הציור משתמש בשתי מדידות, ואילו <span dir="ltr">K-means</span> בסעיף הבא מקבל את כל הארבע.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 51–53. הציור והקוד שלו מתוך <span dir="ltr">lecture-09-intro-to-ml.ipynb</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>5. KMeans, פרמטר אחרי פרמטר</h2>
+<pre><code>iris_data = iris.drop(['species'], axis=1).values
+kmeans = KMeans(n_clusters = 3,
+                init = 'k-means++',
+                max_iter = 500,
+                n_init = 10,
+                random_state = 0)
+y_kmeans = kmeans.fit_predict(iris_data)</code></pre>
+    <table>
+      <thead><tr><th>בקוד</th><th>מה הוא עושה</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">iris.drop(['species'], axis=1).values</span></td><td>מוריד את התשובה. נשארות רק ארבע המדידות, כמערך של <span dir="ltr">NumPy</span></td></tr>
+        <tr><td><span dir="ltr">n_clusters = 3</span></td><td>ערך ה-<span dir="ltr">K</span>: כמה קבוצות למצוא. המספר הוא בחירה, כמו <span dir="ltr">K = 2</span> בדוגמה ביד</td></tr>
+        <tr><td><span dir="ltr">init = 'k-means++'</span></td><td>התחלה אקראית חכמה יותר: המרכזים מתחילים רחוק זה מזה, ולכן מגיעים לתוצאה מהר יותר</td></tr>
+        <tr><td><span dir="ltr">max_iter = 500</span></td><td>עוצרים אחרי 500 סבבים, גם אם המרכזים עדיין זזים</td></tr>
+        <tr><td><span dir="ltr">n_init = 10</span></td><td>מריצים את הכול 10 פעמים מהתחלות שונות, ושומרים את התוצאה הטובה ביותר (עם הטעות הקטנה ביותר, ראו <span dir="ltr">inertia</span> בסעיף 8)</td></tr>
+        <tr><td><span dir="ltr">random_state = 0</span></td><td>מקבע את האקראיות, כך שכל הרצה נותנת אותה תוצאה</td></tr>
+        <tr><td><span dir="ltr">fit_predict</span></td><td>בפעולה אחת: <span dir="ltr">fit</span> מריץ את הסבבים, ו-<span dir="ltr">predict</span> נותן לכל פרח מספר קבוצה</td></tr>
+      </tbody>
+    </table>
+    <p>
+      גם כאן העבודה היא לפי התבנית של <a href="36-sklearn-pattern.html">פרק 36</a>: יוצרים מודל, מאמנים ומשתמשים. ההבדל הוא שאין <span dir="ltr">y</span>: המודל מקבל רק את המדידות.
+    </p>
+    <aside class="callout callout-note">
+      <p>בבדיקה של האתר המרכזים הפסיקו לזוז הרבה לפני 500 סבבים: <span dir="ltr">kmeans.n_iter_</span> החזיר <span dir="ltr">4</span>. <span dir="ltr">max_iter</span> הוא תקרה, לא מספר הסבבים שחייבים לרוץ.</p>
+    </aside>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 54–60</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>6. כמה זה קרוב למינים האמיתיים? crosstab</h2>
+<pre><code>pd.crosstab(iris.species, y_kmeans)</code></pre>
+    <p><span class="term" data-term="crosstab"><span dir="ltr">pd.crosstab</span></span> סופר צירופים: השורות הן המין האמיתי, העמודות הן הקבוצה ש-<span dir="ltr">K-means</span> בחר, ובכל תא יש מספר פרחים.</p>
+    <table>
+      <thead><tr><th><span dir="ltr">species</span></th><th><span dir="ltr">cluster 0</span></th><th><span dir="ltr">cluster 1</span></th><th><span dir="ltr">cluster 2</span></th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">setosa</span></td><td>0</td><td>50</td><td>0</td></tr>
+        <tr><td><span dir="ltr">versicolor</span></td><td>48</td><td>0</td><td>2</td></tr>
+        <tr><td><span dir="ltr">virginica</span></td><td>14</td><td>0</td><td>36</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li><strong>קבוצה 1</strong> מכילה את כל 50 פרחי ה-<span dir="ltr">setosa</span>, ורק אותם.</li>
+      <li><strong><span dir="ltr">versicolor</span> ו-<span dir="ltr">virginica</span> חופפים:</strong> 14 פרחי <span dir="ltr">virginica</span> נכנסו לקבוצה 0, ושני פרחי <span dir="ltr">versicolor</span> נכנסו לקבוצה 2.</li>
+      <li><strong>בסך הכול:</strong> <span dir="ltr">50 + 48 + 36 = 134</span> מתוך 150 פרחים נמצאים עם בני המין שלהם. אלה 89%, בלי לראות תווית אפילו פעם אחת.</li>
+    </ul>
+    <p>בכל עמודה לוקחים את המספר הגדול ביותר, כי הוא אומר איזה מין הקבוצה הזאת מייצגת. הרצה של האתר נתנה בדיוק אותה טבלה.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 61–64</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>7. מספרי הקבוצות שרירותיים</h2>
+    <p><span dir="ltr">K-means</span> ממספר את הקבוצות לפי הסדר שבו הוא מוצא אותן. המספר <span dir="ltr">0</span> בתוצאה שלו לא קשור ל-<span dir="ltr">0</span> שב-<span dir="ltr">.target</span>.</p>
+    <table>
+      <thead><tr><th>קבוצה</th><th>מי נמצא בה</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">0</span></td><td>בעיקר <span dir="ltr">versicolor</span> (48)</td></tr>
+        <tr><td><span dir="ltr">1</span></td><td><span dir="ltr">setosa</span> (50)</td></tr>
+        <tr><td><span dir="ltr">2</span></td><td>בעיקר <span dir="ltr">virginica</span> (36)</td></tr>
+      </tbody>
+    </table>
+    <figure class="pdf-figure">
+      <img src="../figures/37-kmeans/notebook-clusters-k3.png" alt="שלוש קבוצות בצבעים אדום, כחול וירוק עם מקרא שמות מינים, ומרכזים בצהוב" loading="lazy">
+      <figcaption>הפלט השמור במחברת. הצבעים נכונים כקבוצות, אבל השמות במקרא מוחלפים: הכחולים, שכתוב לידם <span dir="ltr">versicolour</span>, הם בעצם <span dir="ltr">setosa</span>. מתוך <span dir="ltr">lecture-09-intro-to-ml.ipynb</span>.</figcaption>
+    </figure>
+    <p>המקרא נכתב ביד, מתוך הנחה שקבוצה <span dir="ltr">0</span> היא <span dir="ltr">setosa</span>. לכן בודקים קודם ב-<span dir="ltr">crosstab</span>, ורק אחר כך נותנים לקבוצה שם.</p>
+    <aside class="callout callout-warn">
+      <p>השקף אומר שהמקרא במחברת קורא לקבוצה <span dir="ltr">0</span> בשם <span dir="ltr">setosa</span>. בקוד של המחברת שבאתר זה כבר תוקן ל-<span dir="ltr">label = 'Cluster 0'</span>, ורק התמונה השמורה נשארה מהגרסה הישנה.</p>
+    </aside>
+    <p>בקוד הציור, <span dir="ltr">iris_data[y_kmeans == 0, 0]</span> לוקח את הפרחים של קבוצה <span dir="ltr">0</span> (לפני הפסיק) ואת עמודה <span dir="ltr">0</span> (אחרי הפסיק). המרכזים נמצאים ב-<span dir="ltr">kmeans.cluster_centers_</span>.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 65. הציור והקוד מתוך <span dir="ltr">lecture-09-intro-to-ml.ipynb</span></p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>8. ארבע קבוצות, inertia והמרפק</h2>
+    <p>מה קורה עם <span dir="ltr">n_clusters = 4</span>, כשיודעים שיש שלושה מינים?</p>
+    <table>
+      <thead><tr><th><span dir="ltr">species</span></th><th><span dir="ltr">cluster 0</span></th><th><span dir="ltr">cluster 1</span></th><th><span dir="ltr">cluster 2</span></th><th><span dir="ltr">cluster 3</span></th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">setosa</span></td><td>0</td><td>50</td><td>0</td><td>0</td></tr>
+        <tr><td><span dir="ltr">versicolor</span></td><td>27</td><td>0</td><td>0</td><td>23</td></tr>
+        <tr><td><span dir="ltr">virginica</span></td><td>1</td><td>0</td><td>32</td><td>17</td></tr>
+      </tbody>
+    </table>
+    <p>האלגוריתם תמיד מוצא בדיוק <span dir="ltr">K</span> קבוצות. <span dir="ltr">setosa</span> נשאר שלם, ושני המינים האחרים נחתכים יחד לשלוש קבוצות. הוא לא יגיד לבד שארבע זה יותר מדי.</p>
+
+    <h3>איך בוחרים K?</h3>
+    <p><span class="term" data-term="inertia"><span dir="ltr">kmeans.inertia_</span></span> הוא סכום המרחקים בריבוע של כל הנקודות מהמרכזים שלהן. זו הטעות של <span dir="ltr">K-means</span>: ככל שהוא קטן יותר, הנקודות צמודות יותר למרכז.</p>
+    <figure class="pdf-figure">
+      <img src="../figures/37-kmeans/elbow.png" alt="גרף יורד של inertia מול K מ-1 עד 7, עם סימון המרפק ב-K = 3" loading="lazy">
+      <figcaption>ה-<span dir="ltr">inertia</span> לפי <span dir="ltr">K</span>. הנפילה התלולה נגמרת ב-<span dir="ltr">K = 3</span>. מתוך <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 67.</figcaption>
+    </figure>
+    <p>המספרים שמאחורי הגרף, מהרצה של האתר (בשקף אין אותם):</p>
+    <table>
+      <thead><tr><th><span dir="ltr">K</span></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead>
+      <tbody>
+        <tr><td><span dir="ltr">inertia</span></td><td>681.4</td><td>152.3</td><td>78.9</td><td>57.2</td><td>46.4</td><td>39.0</td><td>34.4</td></tr>
+        <tr><td>ירד ב-</td><td></td><td>529.0</td><td>73.5</td><td>21.6</td><td>10.8</td><td>7.4</td><td>4.6</td></tr>
+      </tbody>
+    </table>
+    <p>
+      אי אפשר פשוט לבחור את ה-<span dir="ltr">inertia</span> הנמוך ביותר, כי הוא תמיד יורד כש-<span dir="ltr">K</span> גדל. בוחרים את ה-<span dir="ltr">K</span> שבו הוא מפסיק לרדת מהר, והנקודה הזאת נקראת <span class="term" data-term="elbow">מרפק</span> (<span dir="ltr">elbow</span>). כאן זה <span dir="ltr">3</span>: המעבר ל-<span dir="ltr">3</span> עוד חוסך 73.5, והמעבר ל-<span dir="ltr">4</span> רק 21.6.
+    </p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 66–67, 85. הטבלה של ה-<span dir="ltr">inertia</span> היא חישוב של האתר</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>9. תרגול מודרך: K-means ביד על נקודות חדשות</h2>
+    <div class="hints">
+      <p class="hints-q">חמש נקודות: <span dir="ltr">P(1, 1)</span>, <span dir="ltr">Q(3, 1)</span>, <span dir="ltr">R(5, 1)</span>, <span dir="ltr">S(7, 3)</span>, <span dir="ltr">T(9, 3)</span>. <span dir="ltr">K = 2</span>, והמרכזים מתחילים על <span dir="ltr">P</span> ועל <span dir="ltr">Q</span>, כלומר ב-<span dir="ltr">(1, 1)</span> וב-<span dir="ltr">(3, 1)</span>. מהן הקבוצות הסופיות, ואיפה המרכזים בסוף?</p>
+      <div class="hint">בסבב הראשון רק <span dir="ltr">P</span> קרובה יותר למרכז הראשון. מהו הממוצע של ארבע הנקודות האחרות?</div>
+      <div class="hint">המרכז השני קפץ ימינה ל-<span dir="ltr">(6, 2)</span>. בדקו שוב את <span dir="ltr">Q</span> ואת <span dir="ltr">R</span> מול שני המרכזים.</div>
+      <div class="hint">אחרי כל החלפת קבוצה מחשבים ממוצעים מחדש ובודקים עוד סבב. עוצרים רק כשאף נקודה לא זזה.</div>
+      <div class="reveal">
+        <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
+        <div class="reveal-body" hidden>
+          <div class="reveal-step"><strong>סבב 1:</strong> <span dir="ltr">P</span> בקבוצה 1, וכל השאר בקבוצה 2. המרכזים החדשים: <span dir="ltr">(1, 1)</span> ו-<span dir="ltr">((3+5+7+9)/4, (1+1+3+3)/4) = (6, 2)</span>.</div>
+          <div class="reveal-step"><strong>סבב 2:</strong> <span dir="ltr">Q</span> במרחק בריבוע <span dir="ltr">4</span> מהראשון ו-<span dir="ltr">9 + 1 = 10</span> מהשני, ולכן היא עוברת לקבוצה 1. <span dir="ltr">R</span> במרחק <span dir="ltr">16</span> מול <span dir="ltr">1 + 1 = 2</span>, ונשארת. המרכזים החדשים: <span dir="ltr">(2, 1)</span> ו-<span dir="ltr">(7, 2.33)</span>.</div>
+          <div class="reveal-step"><strong>סבב 3:</strong> הנקודה הקרובה ביותר לגבול היא <span dir="ltr">R</span>: <span dir="ltr">9</span> מהראשון מול <span dir="ltr">4 + 1.78 = 5.78</span> מהשני. היא נשארת, וכך גם כל השאר, ולכן עוצרים.</div>
+          <div class="reveal-step"><strong>התוצאה:</strong> <span dir="ltr">P, Q</span> סביב <span dir="ltr">(2, 1)</span>, ו-<span dir="ltr">R, S, T</span> סביב <span dir="ltr">(7, 2.33)</span>. ההתחלה הייתה גרועה, שני המרכזים צמודים זה לזה, ולכן נדרש סבב נוסף. זה מה ש-<span dir="ltr">k-means++</span> מנסה לחסוך.</div>
+        </div>
+      </div>
+    </div>
+    <p class="source-tag">מקור: השיטה לפי <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 32–37, 56. התרגיל והחישוב של האתר, לא מהשקף</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>10. סיכום להשלמה</h2>
+    <p>נסו להשלים כל תא בראש, ואז לחצו לבדיקה.</p>
+    <table class="cloze">
+      <thead><tr><th>מה</th><th>הערך</th></tr></thead>
+      <tbody>
+        <tr><td>שני הצעדים שחוזרים בכל סבב</td><td class="hide">שיוך כל נקודה למרכז הקרוב, והזזת כל מרכז לממוצע של הקבוצה שלו</td></tr>
+        <tr><td>מתי עוצרים</td><td class="hide">כשהמרכזים כבר לא זזים, או כשמגיעים ל-<span dir="ltr">max_iter</span></td></tr>
+        <tr><td>למה מורידים את <span dir="ltr">species</span> לפני <span dir="ltr">fit_predict</span></td><td class="hide">זו התשובה, ו-<span dir="ltr">K-means</span> אמור לקבל רק את המדידות</td></tr>
+        <tr><td>מה עושה <span dir="ltr">n_init = 10</span></td><td class="hide">10 הרצות מהתחלות שונות, ושמירת הטובה ביותר</td></tr>
+        <tr><td>מה מיוחד ב-<span dir="ltr">init = 'k-means++'</span></td><td class="hide">המרכזים מתחילים רחוק זה מזה, וההתכנסות מהירה יותר</td></tr>
+        <tr><td>מה יש בשורות, בעמודות ובתאים של ה-<span dir="ltr">crosstab</span></td><td class="hide">מין אמיתי, קבוצה שנבחרה, ומספר פרחים</td></tr>
+        <tr><td>איך מגיעים ל-134 מתוך 150</td><td class="hide"><span dir="ltr">50 + 48 + 36</span>, המספר הגדול בכל עמודה</td></tr>
+        <tr><td>האם קבוצה <span dir="ltr">0</span> היא תמיד <span dir="ltr">setosa</span></td><td class="hide">לא, המספור שרירותי. בודקים ב-<span dir="ltr">crosstab</span></td></tr>
+        <tr><td>מה מודד <span dir="ltr">inertia_</span>, ומה קורה לו כש-<span dir="ltr">K</span> גדל</td><td class="hide">סכום המרחקים בריבוע מהמרכזים. הוא תמיד יורד</td></tr>
+        <tr><td>מהו המרפק</td><td class="hide">ה-<span dir="ltr">K</span> שבו ה-<span dir="ltr">inertia</span> מפסיק לרדת מהר</td></tr>
+      </tbody>
+    </table>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 32–37, 54–67</p>
+  </section>
+
+  <section class="lesson-block">
+    <h2>11. בדקו את עצמכם</h2>
+    <div class="quiz">
+      <p class="quiz-q">120 פירות חולקו לשלוש קבוצות. ה-<span dir="ltr">crosstab</span> הוא: תפוח <span dir="ltr">0, 40, 0</span>, אגס <span dir="ltr">30, 0, 10</span>, שזיף <span dir="ltr">5, 0, 35</span>. כמה פירות נמצאים עם בני המין שלהם?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="זה הסכום של האלכסון: 0 ועוד 0 ועוד 35. האלכסון מניח שקבוצה 0 היא תפוח, אבל המספור שרירותי.">35</button></li>
+        <li><button data-correct="true" data-feedback="נכון. בכל עמודה לוקחים את המין הגדול ביותר: 30 אגסים, 40 תפוחים ו-35 שזיפים. ביחד 105 מתוך 120.">105</button></li>
+        <li><button data-feedback="לא כולם: 5 שזיפים נכנסו לקבוצה של האגסים, ו-10 אגסים לקבוצה של השזיפים.">120</button></li>
+        <li><button data-feedback="15 הם דווקא הפירות שנמצאים בקבוצה של מין אחר: 5 ועוד 10.">15</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מריצים את קוד ה-<span dir="ltr">iris</span> שוב עם <span dir="ltr">random_state</span> אחר. ב-<span dir="ltr">crosstab</span> כל 50 פרחי ה-<span dir="ltr">setosa</span> עברו מעמודה 1 לעמודה 2, וכל שאר המספרים החליפו עמודה יחד איתם. מה השתנה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="אין מקום נכון. כל ה-setosa עדיין יחד ולבד, וזה מה שחשוב.">המודל הידרדר, כי setosa במקום הלא נכון</button></li>
+        <li><button data-feedback="target הוא המין האמיתי ואינו תלוי ב-K-means. את ההתאמה קוראים מהטבלה.">צריך לתקן את העמודה target כדי שתתאים למספרים החדשים</button></li>
+        <li><button data-correct="true" data-feedback="נכון. K-means ממספר לפי הסדר שבו הוא מוצא קבוצות, ואותם פרחים עדיין נמצאים יחד.">רק המספור. החלוקה לקבוצות נשארה אותה חלוקה</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">בנתוני לקוחות יש בפועל שתי קבוצות ברורות, ומישהו הריץ <span dir="ltr">KMeans(n_clusters=5)</span>. מה יתקבל?</p>
+      <ul class="quiz-opts">
+        <li><button data-correct="true" data-feedback="נכון. האלגוריתם תמיד מחזיר בדיוק K קבוצות, כמו ב-iris עם K = 4, ששם שני מינים נחתכו לשלוש קבוצות.">חמש קבוצות, שחותכות את שתי הקבוצות האמיתיות לחתיכות</button></li>
+        <li><button data-feedback="K-means לא מזהה לבד שיש פחות קבוצות. הוא מחלק את הנקודות לכל K המרכזים.">שתי קבוצות מלאות ושלוש ריקות</button></li>
+        <li><button data-feedback="הוא לא יודע כמה קבוצות יש באמת, ולכן אין לו על מה להתריע.">הודעת שגיאה, כי K גדול ממספר הקבוצות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ה-<span dir="ltr">inertia</span> עבור <span dir="ltr">K</span> מ-1 עד 6 הוא <span dir="ltr">900, 400, 150, 130, 118, 110</span>. איזה <span dir="ltr">K</span> מתאים לפי שיטת המרפק?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ה-inertia תמיד יורד כש-K גדל, ולכן המינימום תמיד יהיה ב-K הגדול ביותר שנבדק. זה לא עוזר לבחור."><span dir="ltr">K = 6</span>, שם ה-inertia הכי נמוך</button></li>
+        <li><button data-feedback="הירידה מ-1 ל-2 היא 500, אבל גם המעבר ל-3 חוסך 250. הגרף עוד לא הפסיק ליפול."><span dir="ltr">K = 2</span>, שם הייתה הירידה הגדולה ביותר</button></li>
+        <li><button data-correct="true" data-feedback="נכון. עד 3 הירידות הן 500 ו-250, ואחריו 20, 12 ו-8. שם הנפילה המהירה נגמרת."><span dir="ltr">K = 3</span>, שאחריו הירידות קטנות</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מרכז 1 נמצא ב-<span dir="ltr">(2, 2)</span> ומרכז 2 ב-<span dir="ltr">(6, 5)</span>. לאיזו קבוצה תשויך הנקודה <span dir="ltr">(5, 2)</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="ה-x לבדו לא מספיק. גם הפרש ה-y נספר: 1 בריבוע ועוד 3 בריבוע הם 10.">לקבוצה 2, כי ב-x היא קרובה יותר ל-6</button></li>
+        <li><button data-correct="true" data-feedback="נכון. למרכז 1: 3 בריבוע ועוד 0 הם 9. למרכז 2: 1 בריבוע ועוד 3 בריבוע הם 10.">לקבוצה 1, כי המרחק בריבוע הוא 9 מול 10</button></li>
+        <li><button data-feedback="כל נקודה מקבלת קבוצה אחת, זו של המרכז הקרוב ביותר, גם כשההפרש קטן.">לשתי הקבוצות, כי היא בערך באמצע</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">מישהו הפך את <span dir="ltr">species</span> למספרים <span dir="ltr">0, 1, 2</span>, השאיר את העמודה בנתונים, והריץ <span dir="ltr">fit_predict</span>. ה-<span dir="ltr">crosstab</span> יצא טוב יותר. מה הבעיה?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="השיפור הגיע מהתשובה עצמה, שנכנסה לחישוב המרחקים.">אין בעיה: יותר עמודות נותנות תוצאה טובה יותר</button></li>
+        <li><button data-feedback="אלה מספרים, והוא יחשב עליהם מרחקים כרגיל. זו בדיוק הסיבה שהטעות לא תתגלה לבד.">K-means לא יודע לעבוד עם עמודה של 0, 1, 2</button></li>
+        <li><button data-correct="true" data-feedback="נכון. העמודה species נשמרת בצד רק לבדיקה. אם היא נמצאת בקלט, ההתאמה אליה לא מלמדת שהמדידות לבדן מפרידות בין המינים.">המודל קיבל את התשובה, ולכן הבדיקה כבר לא אומרת כלום</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">הרצה עם <span dir="ltr">n_init = 3</span> התחילה משלושה מקומות שונים, וה-<span dir="ltr">inertia</span> בסוף כל אחד היה <span dir="ltr">31.0</span>, <span dir="ltr">12.7</span> ו-<span dir="ltr">19.4</span>. מה יהיה <span dir="ltr">kmeans.inertia_</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="לא ממצעים. כל הרצה היא חלוקה אחרת לקבוצות, ומתוכן נשמרת אחת."><span dir="ltr">21.0</span>, הממוצע של שלוש ההרצות</button></li>
+        <li><button data-feedback="סדר ההרצות לא קובע. כל ההתחלות מושוות, ונשמרת הטובה ביותר."><span dir="ltr">19.4</span>, כי ההרצה האחרונה דורסת את הקודמות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. inertia הוא הטעות, ולכן ההרצה הטובה ביותר היא זו עם הערך הקטן ביותר. התחלה גרועה יכולה להיתקע בחלוקה פחות טובה, ולכן מנסים כמה."><span dir="ltr">12.7</span>, וההתחלה הזאת היא שנשמרת</button></li>
+        <li><button data-feedback="inertia הוא סכום מרחקים בריבוע מהמרכזים. גבוה יותר אומר נקודות מפוזרות יותר."><span dir="ltr">31.0</span>, כי ערך גבוה יותר הוא טוב יותר</button></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<script src="../course.js"></script>
+<script src="../glossary.js"></script>
+<script src="../../../assets/hub.js"></script>
+</body>
+</html>

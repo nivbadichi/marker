@@ -46,7 +46,17 @@ i    105       69</code></pre>
 <pre><code>print(df.index)     # Index(['A', 'B', ... 'h', 'i'])
 print(df.columns)   # Index(['ascii', 'unicode'])</code></pre>
     <p>לטבלה יש עכשיו שני אינדקסים: אחד לשורות (<span dir="ltr">index</span>) ואחד לעמודות (<span dir="ltr">columns</span>).</p>
-    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 42–43</p>
+    <h3>שתי דרכים לחשוב על הטבלה</h3>
+    <ul>
+      <li><strong>כמילון:</strong> המפתחות הם שמות העמודות, והערך של כל מפתח הוא ה-<span dir="ltr">Series</span> של העמודה.</li>
+      <li><strong>כמערך דו-ממדי:</strong> עמודות מיושרות זו לצד זו. <span dir="ltr">df.values</span> מחזיר את המספרים לבד, בלי התוויות, כמערך של 18 שורות על 2 עמודות.</li>
+    </ul>
+<pre><code>df.values
+# array([[ 65,  41],
+#        [ 66,  42],
+#        ...
+#        [105,  69]])</code></pre>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 42–43; <span dir="ltr">notebook-pandas.ipynb</span>, הסעיף <span dir="ltr">DataFrame</span></p>
   </section>
 
   <section class="lesson-block">
@@ -128,11 +138,22 @@ print(df.loc['A', 'ascii'])     # 65</code></pre>
     </p>
 <pre><code>df.loc['A', 'ascii'] = 0    # one step: this does change df
 df.loc['A', 'ascii'] = 65   # and back</code></pre>
+    <h3>ואם משנים את החתיכה עצמה בצעד אחד?</h3>
+<pre><code>head = df.head()
+head.loc['A', 'ascii'] = 0       # changes head only
+print(head.loc['A', 'ascii'])    # 0
+print(df.loc['A', 'ascii'])      # 65</code></pre>
+    <p>
+      <span dir="ltr">loc</span> על <span dir="ltr">head</span> כן משנה את <span dir="ltr">head</span>, ורק אותה: <span dir="ltr">df</span> נשארת עם 65. כך גם בעמודה שהוצאה מהטבלה וב-<span dir="ltr">df.T</span>.
+    </p>
+    <aside class="callout callout-note">
+      <p>הפלט ששמור במחברת ליד הקוד הזה נוצר ב-<span dir="ltr">pandas 2.2.3</span>. לכן רואים בו 0 גם ב-<span dir="ltr">df</span>, ואחריו <span dir="ltr">SettingWithCopyWarning</span>. בהרצה ב-<span dir="ltr">pandas 3.0</span> יוצא 65, כמו בהערה שבקוד.</p>
+    </aside>
     <aside class="callout callout-key">
       <p>כדי לשנות את <span dir="ltr">df</span>, עושים אינדקס על <span dir="ltr">df</span> עצמה <strong>בצעד אחד</strong>: <span dir="ltr">.loc[row, column] = value</span>. כלל אצבע: אף פעם לא שני <span dir="ltr">[ ][ ]</span> בצד שמאל של <span dir="ltr">=</span>.</p>
     </aside>
     <p>זה שונה מ-<span class="term" data-term="view">מבט</span> ב-<span dir="ltr">NumPy</span> (<a href="18-numpy-types-and-shape.html">פרק 18</a>), שחולק זיכרון עם המערך המקורי.</p>
-    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 58–59</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-07.pdf</span>, עמ׳ 58–59; <span dir="ltr">notebook-pandas.ipynb</span>, הסעיף <span dir="ltr">DataFrame Views</span></p>
   </section>
 
   <section class="lesson-block">
@@ -260,6 +281,15 @@ df.loc['a':'c', 'ascii']</code></pre>
         <li><button data-feedback="זה שני [ ][ ] בצד שמאל של =: השמה בשרשרת. מאז pandas 3.0 היא לא מגיעה ל-df.">df['unicode']['B'] = 0</button></li>
         <li><button data-correct="true" data-feedback="נכון. אינדקס על df עצמה בצעד אחד, עם loc[row, column].">df.loc['B', 'unicode'] = 0</button></li>
         <li><button data-feedback="head היא חתיכה שהוצאה מ-df, והיא מתנהגת כמו עותק. השינוי נשאר ב-head.">head = df.head(); head.loc['B', 'unicode'] = 0</button></li>
+      </ul>
+    </div>
+
+    <div class="quiz">
+      <p class="quiz-q">ב-<span dir="ltr">pandas 3.0</span> מריצים <span dir="ltr">col = df['unicode']</span> ואחר כך <span dir="ltr">col.loc['B'] = 0</span>. לפני כן היה בשתיהן 42 בשורה B. מה יש עכשיו ב-<span dir="ltr">col.loc['B']</span> וב-<span dir="ltr">df.loc['B', 'unicode']</span>?</p>
+      <ul class="quiz-opts">
+        <li><button data-feedback="כך קרה בגרסאות ישנות. מאז pandas 3.0 עמודה שהוצאה מהטבלה מתנהגת כמו עותק, והשינוי לא עובר ל-df.">0 בשתיהן</button></li>
+        <li><button data-feedback="ההשמה היא בצעד אחד על col עצמה, ולכן היא כן נכנסת אליה. מה שלא מגיע לשום מקום הוא השמה בשרשרת, עם שני [ ][ ].">42 בשתיהן</button></li>
+        <li><button data-correct="true" data-feedback="נכון. col היא חתיכה שהוצאה מ-df ומתנהגת כמו עותק: היא עצמה משתנה, ו-df לא. כמו head.loc['A', 'ascii'] = 0 בפרק.">0 ב-col, 42 ב-df</button></li>
       </ul>
     </div>
 
