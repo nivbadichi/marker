@@ -23,7 +23,7 @@
       <figcaption>אותן נקודות לפני ואחרי: ארבע קבוצות, והנקודה הכהה היא מרכז הקבוצה. מתוך <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 31.</figcaption>
     </figure>
     <p>
-      הלמידה כאן היא <span class="term" data-term="unsupervised-learning">לא מונחית</span> (<span dir="ltr">unsupervised</span>): אין עמודה של תשובות שאפשר ללמוד ממנה. ההבדל בין למידה מונחית ללא מונחית מוסבר ב-<a href="34-ml-intro.html">פרק 34</a>.
+      הלמידה כאן היא <span class="term" data-term="unsupervised-learning">לא מונחית</span> (<span dir="ltr">unsupervised</span>): אין עמודה של תשובות שאפשר ללמוד ממנה. ההבדל בין למידה מונחית ללא מונחית מוסבר <a href="34-ml-intro.html">בפרק 34</a>.
     </p>
     <p>לכל קבוצה יש <span class="term" data-term="centroid">מרכז</span> (<span dir="ltr">centroid</span>), והאלגוריתם חוזר על שני צעדים:</p>
     <ol>
@@ -74,7 +74,7 @@
     <p>כל מרכז זז לממוצע של הקבוצה שלו. מרכז 1 הוא הממוצע של <span dir="ltr">A</span> ו-<span dir="ltr">B</span>: <span dir="ltr">(2.5, 2.5)</span>. מרכז 2 הוא הממוצע של <span dir="ltr">C</span>, <span dir="ltr">D</span> ו-<span dir="ltr">E</span>: <span dir="ltr">(5, 1.67)</span>.</p>
 
     <h3>תרגול</h3>
-    <p>חשבו את הסבב השני עם המרכזים החדשים. איזו נקודה עוברת קבוצה, ומתי אפשר לעצור?</p>
+    <p>חשבו את הסבב השני עם המרכזים החדשים. איך מגיעים מכאן לתמונה הרביעית, ומתי אפשר לעצור?</p>
     <div class="reveal">
       <button class="reveal-btn" type="button" data-hide="הסתרת הפתרון">הצגת הפתרון</button>
       <div class="reveal-body" hidden>
@@ -137,7 +137,7 @@ iris_dataset.keys()
 
 plt.scatter(df['x'], df['y'], c=iris_dataset.target)</code></pre>
     <p>
-      <span dir="ltr">[:,0]</span> אומר כל השורות, עמודה <span dir="ltr">0</span>, כמו ב-<a href="17-numpy-arrays.html">פרק 17</a>. ארבע מדידות אי אפשר לצייר על דף, ולכן נשארות שתיים: האורך והרוחב של עלה הגביע.
+      <span dir="ltr">[:,0]</span> אומר כל השורות, עמודה <span dir="ltr">0</span>, כמו <a href="17-numpy-arrays.html">בפרק 17</a>. ארבע מדידות אי אפשר לצייר על דף, ולכן נשארות שתיים: האורך והרוחב של עלה הגביע.
     </p>
     <figure class="pdf-figure">
       <img src="../figures/37-kmeans/iris-species.png" alt="תרשים פיזור של אורך מול רוחב עלה הגביע, בצבע לפי המין האמיתי" loading="lazy">
@@ -321,7 +321,7 @@ y_kmeans = kmeans.fit_predict(iris_data)</code></pre>
     <div class="quiz">
       <p class="quiz-q">בנתוני לקוחות יש בפועל שתי קבוצות ברורות, ומישהו הריץ <span dir="ltr">KMeans(n_clusters=5)</span>. מה יתקבל?</p>
       <ul class="quiz-opts">
-        <li><button data-correct="true" data-feedback="נכון. האלגוריתם תמיד מחזיר בדיוק K קבוצות, כמו ב-iris עם K = 4, ששם שני מינים נחתכו לשלוש קבוצות.">חמש קבוצות, שחותכות את שתי הקבוצות האמיתיות לחתיכות</button></li>
+        <li><button data-correct="true" data-feedback="נכון. האלגוריתם תמיד מחזיר בדיוק K קבוצות, כמו ב-iris עם K = 4, ושם שני מינים נחתכו לשלוש קבוצות.">חמש קבוצות, אף שבפועל יש רק שתיים</button></li>
         <li><button data-feedback="K-means לא מזהה לבד שיש פחות קבוצות. הוא מחלק את הנקודות לכל K המרכזים.">שתי קבוצות מלאות ושלוש ריקות</button></li>
         <li><button data-feedback="הוא לא יודע כמה קבוצות יש באמת, ולכן אין לו על מה להתריע.">הודעת שגיאה, כי K גדול ממספר הקבוצות</button></li>
       </ul>

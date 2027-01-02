@@ -98,7 +98,7 @@ Gini (no chest pain)  = 1 - (34/(34+125))²  - (125/(34+125))²  = 0.33622</code
 
   <section class="lesson-block">
     <h2>4. איזו תכונה עולה למעלה</h2>
-    <p>מחשבים <span dir="ltr">Gini</span> לכל תכונה, והנמוכה ביותר נכנסת לשורש. בשקף זו <span dir="ltr">Chest Pain</span> עם <span dir="ltr">0.364</span>, ואל <span dir="ltr">sex</span> ו-<span dir="ltr">fbs</span> כתוב רק שהן גבוהות יותר. המספרים המלאים, מהרצה של האתר על הקובץ:</p>
+    <p>מחשבים <span dir="ltr">Gini</span> לכל תכונה, והנמוכה ביותר נכנסת לשורש. בשקף זו <span dir="ltr">Chest Pain</span> עם <span dir="ltr">0.364</span>, ועל <span dir="ltr">sex</span> ו-<span dir="ltr">fbs</span> כתוב רק שה-<span dir="ltr">Gini</span> שלהן גבוה יותר. המספרים המלאים, מהרצה של האתר על הקובץ:</p>
     <table>
       <thead><tr><th>תכונה</th><th><span dir="ltr">Gini</span> כולל</th></tr></thead>
       <tbody>
@@ -127,11 +127,11 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size = 0.3, rando
 # X_train (212, 13)    y_train (212,)
 # X_test  (91, 13)     y_test  (91,)</code></pre>
     <p>
-      מ-303 מטופלים, 212 הולכים לאימון ו-91 נשמרים בצד לבדיקה. הפונקציה <span dir="ltr">train_test_split</span> וכל אחד מהפרמטרים שלה מוסברים ב-<a href="36-sklearn-pattern.html">פרק 36</a>.
+      מ-303 מטופלים, 212 הולכים לאימון ו-91 נשמרים בצד לבדיקה. הפונקציה <span dir="ltr">train_test_split</span> וכל אחד מהפרמטרים שלה מוסברים <a href="36-sklearn-pattern.html">בפרק 36</a>.
     </p>
     <aside class="callout callout-warn">
       <p>
-        סוגריים אחד או שניים? <span dir="ltr">heart_df['output']</span> הוא <span dir="ltr">Series</span> בצורה <span dir="ltr">(212,)</span> אחרי החלוקה. <span dir="ltr">heart_df[['output']]</span> הוא <span dir="ltr">DataFrame</span> של עמודה אחת, <span dir="ltr">(212, 1)</span>.
+        סוגריים בודדים או כפולים? <span dir="ltr">heart_df['output']</span> הוא <span dir="ltr">Series</span> בצורה <span dir="ltr">(212,)</span> אחרי החלוקה. <span dir="ltr">heart_df[['output']]</span> הוא <span dir="ltr">DataFrame</span> של עמודה אחת, <span dir="ltr">(212, 1)</span>.
         <span dir="ltr">sklearn</span> רוצה <span dir="ltr">Series</span>, ואחרת עלולה להופיע האזהרה <span dir="ltr">DataConversionWarning</span>.
       </p>
     </aside>
@@ -239,20 +239,20 @@ DecisionTreeClassifier(max_depth=3, random_state=42)    # 0.769</code></pre>
       <div class="reveal-body" hidden>
         <div class="reveal-step"><strong><span class="term" data-term="overfitting">התאמת יתר</span> (<span dir="ltr">overfitting</span>).</strong> העץ המלא שינן את 212 מטופלי האימון, כולל הרעש שבהם.</div>
         <div class="reveal-step"><strong>העץ הרדוד למד רק את הדפוסים החזקים,</strong> ולכן הוא מכליל טוב יותר למטופלים שלא ראה.</div>
+        <p>הציון על האימון מראה את זה. הטבלה היא חישוב של האתר, לא מהשקף:</p>
+        <table>
+          <thead><tr><th>עץ</th><th>עלים</th><th>ציון על האימון</th><th>ציון על הבדיקה</th></tr></thead>
+          <tbody>
+            <tr><td>מלא</td><td>37</td><td><span dir="ltr">1.000</span></td><td><span dir="ltr">0.736</span> (67 מתוך 91)</td></tr>
+            <tr><td><span dir="ltr">max_depth=3</span></td><td>8</td><td><span dir="ltr">0.868</span></td><td><span dir="ltr">0.769</span> (70 מתוך 91)</td></tr>
+            <tr><td><span dir="ltr">max_depth=1</span></td><td>2</td><td><span dir="ltr">0.755</span></td><td><span dir="ltr">0.692</span> (63 מתוך 91)</td></tr>
+          </tbody>
+        </table>
+        <p>
+          העץ המלא צודק תמיד על מה שכבר ראה, ונופל יותר על מה שלא ראה. גם הקיצוניות השנייה לא טובה: שאלה אחת בלבד פשוטה מדי, והציון יורד בשתי הקבוצות. זה ההבדל בין התאמת יתר לבין <span class="term" data-term="underfitting">התאמת חסר</span> (<span dir="ltr">underfitting</span>) <a href="34-ml-intro.html">מפרק 34</a>.
+        </p>
       </div>
     </div>
-    <p>הציון על האימון מראה את זה. הטבלה היא חישוב של האתר, לא מהשקף:</p>
-    <table>
-      <thead><tr><th>עץ</th><th>עלים</th><th>ציון על האימון</th><th>ציון על הבדיקה</th></tr></thead>
-      <tbody>
-        <tr><td>מלא</td><td>37</td><td><span dir="ltr">1.000</span></td><td><span dir="ltr">0.736</span> (67 מתוך 91)</td></tr>
-        <tr><td><span dir="ltr">max_depth=3</span></td><td>8</td><td><span dir="ltr">0.868</span></td><td><span dir="ltr">0.769</span> (70 מתוך 91)</td></tr>
-        <tr><td><span dir="ltr">max_depth=1</span></td><td>2</td><td><span dir="ltr">0.755</span></td><td><span dir="ltr">0.692</span> (63 מתוך 91)</td></tr>
-      </tbody>
-    </table>
-    <p>
-      העץ המלא צודק תמיד על מה שכבר ראה, ונופל יותר על מה שלא ראה. גם הקיצוניות השנייה לא טובה: שאלה אחת בלבד פשוטה מדי, והציון יורד בשתי הקבוצות. זה ההבדל בין התאמת יתר לבין <span class="term" data-term="underfitting">התאמת חסר</span> (<span dir="ltr">underfitting</span>) מ-<a href="34-ml-intro.html">פרק 34</a>.
-    </p>
     <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 11–12, 83–84. הטבלה היא חישוב של האתר</p>
   </section>
 
@@ -271,7 +271,7 @@ DecisionTreeClassifier(max_depth=3, random_state=42)    # 0.769</code></pre>
         <tr><td><span class="term" data-term="predict-proba"><span dir="ltr">predict_proba</span></span></td><td>הסתברות לכל תשובה אפשרית</td></tr>
       </tbody>
     </table>
-    <p>שתי המילים <span dir="ltr">n_clusters</span> ו-<span dir="ltr">inertia</span> שייכות ל-<a href="37-kmeans.html">פרק 37</a>, ו-<span dir="ltr">predict_proba</span> מופיעה ב-<a href="36-sklearn-pattern.html">פרק 36</a>.</p>
+    <p>שתי המילים <span dir="ltr">n_clusters</span> ו-<span dir="ltr">inertia</span> שייכות <a href="37-kmeans.html">לפרק 37</a>, ו-<span dir="ltr">predict_proba</span> מופיעה <a href="36-sklearn-pattern.html">בפרק 36</a>.</p>
     <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 85</p>
   </section>
 

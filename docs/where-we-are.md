@@ -1,6 +1,6 @@
-# Where we are (2026-12-30)
+# Where we are (2027-01-02)
 
-Counts below were read from the repo with a script on 2026-12-29. How to build
+Counts below were read from the repo with a script on 2027-01-02. How to build
 and extend courses is in `CLAUDE.md`; why things are built this way is in `docs/decisions.md`.
 
 ## The site today
@@ -43,12 +43,16 @@ fill-in summary table. 221 chapters have them.
   the secure-code and OS units it builds on.
 
 **תכנות מדעי בשפת פייתון** · `scientific-python` · מירי נודלמן
-- 33 chapters, no soon. Glossary 103 terms. No exam in this course, so no practice exams.
-- Covers lectures 1-8, up to Matplotlib and Seaborn (chapters 25-33), with the Colab notebooks and
-  data files on the materials page.
+- 38 chapters, no soon. Glossary 138 terms. No exam in this course, so no practice exams.
+- Covers lectures 1-9, up to the introduction to machine learning (chapters 34-38: train and test sets, logistic
+  regression and Gaussian naive Bayes, sklearn, K-means, decision trees), with the Colab notebooks and data files
+  on the materials page. The pandas notebook is there too, and chapters 20-24 were extended from it.
 - Missing: there is no syllabus in the materials, so later topics are not listed. Left out: the
-  notebook sections marked "[Skip]" (array filtering, random walks).
-- Holds: the site numbers the decks in teaching order; the mapping is at the top of `course.js`.
+  notebook sections marked "[Skip]" (array filtering, random walks, resampling).
+- Holds: the site numbers the decks in teaching order; the mapping is at the top of `course.js`. It is not on
+  record whether the machine learning lecture was already given; the owner approved adding it (2027-01-02).
+- Numbers printed on the machine learning pages were run again with sklearn; where a slide or the notebook's saved
+  output disagrees with its own code or data, the page keeps the slide's value with a note beside it.
 
 **מחשוב ענן** · `cloud-computing` · עמית דונסקי
 - 27 chapters, 9 soon. Glossary 131 terms, 1 interactive example, 3 practice exams.
@@ -71,9 +75,14 @@ fill-in summary table. 221 chapters have them.
   the one course that does. The three project topics are shown as the task only, never solved.
 
 **מבוא לאוטומטים ושפות פורמליות** · `automata` · ד״ר דביר רוס
-- 5 chapters, 3 soon. A map of links to the lecturer's own course site, which holds the material; so no
-  quizzes, glossary or files here.
-- Missing: units 4, 6 and 7 are soon chapters, to be linked when published on the lecturer's site.
+- 7 chapters, 1 soon. A map of links to the lecturer's own course site, which holds the material; so no
+  quizzes or glossary here. The files here are the exam material: a sample exam, its solution, three past exams
+  with solutions and the formula sheets, with a chapter that says what each question asks.
+- Holds: units follow the lecturer's site as read on 2027-01-02, when he had renumbered it: 4 is regular
+  expressions and the pumping lemma, 5 context-free languages and pushdown automata, 6 terms. The chapter ids `u5-` and
+  `u8-` are from the earlier numbering and stay, because progress is saved by id.
+- Missing: unit 5 is open on his site but stays a soon chapter until it is taught. His site can change again, so
+  compare the numbers and links when touching this course.
 
 ### M.Sc., semester A, תשפ״ז
 
@@ -152,6 +161,9 @@ One stylesheet and one script (`assets/style.css`, `assets/hub.js`) serve every 
 
 ## Log, newest first
 
+- **2027-01-02** Python: lecture 9, introduction to machine learning (34-38), the pandas notebook added and chapters
+  20-24 extended from it. Automata: the lecturer's new unit numbers, a chapter on regular expressions, the full
+  links for the pumping lemma, and the past exams with the formula sheets.
 - **12-30** Security: in 51, the Unicode escapes for the JavaScript string context show as on the slide
   (they had turned into plain angle brackets).
 - **12-29** Home page assets, the pack tool and a packed file updated; the checker accepts a folder outside the

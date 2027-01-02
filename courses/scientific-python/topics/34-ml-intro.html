@@ -41,7 +41,7 @@
       <li>המספר <span dir="ltr">b1</span> אומר בכמה <span dir="ltr">Y^</span> משתנה כש-<span dir="ltr">X</span> גדל ב-1.</li>
       <li>השגיאה (<span dir="ltr">error term</span>) היא המרחק האנכי בין הנקודה לקו.</li>
     </ul>
-    <p>השיטה שמוצאת את הקו נקראת <span class="term" data-term="least-squares"><span dir="ltr">Least Squares Method</span></span>: לפי שמה, הקו שריבועי השגיאות שלו הם הקטנים ביותר. שני המספרים <span dir="ltr">b0</span> ו-<span dir="ltr">b1</span> הם מה שהמודל "לומד" מהנקודות.</p>
+    <p>השיטה שמוצאת את הקו נקראת <span class="term" data-term="least-squares"><span dir="ltr">Least Squares Method</span></span>: לפי שמה, הקו שסכום ריבועי השגיאות שלו הוא הקטן ביותר. שני המספרים <span dir="ltr">b0</span> ו-<span dir="ltr">b1</span> הם מה שהמודל "לומד" מהנקודות.</p>
     <p>ההרצאה מתבדחת על כך ששנת 2009 קראה לנוסחה <span dir="ltr">Y = βX + ε</span> סטטיסטיקה, ושנת 2019 קוראת לאותה נוסחה בדיוק למידת מכונה.</p>
     <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 5, 7–8</p>
   </section>
@@ -77,9 +77,9 @@
           <div class="reveal-step"><strong>8. השיפוע:</strong> <span dir="ltr">b1 = 6 / 10 = 0.6</span>.</div>
           <div class="reveal-step"><strong>9–10. נקודת ההתחלה:</strong> הקו עובר בנקודת הממוצעים <span dir="ltr">(3, 4)</span>, ולכן <span dir="ltr">4 = b0 + 0.6 · 3</span>. מחסרים 1.8 משני הצדדים: <span dir="ltr">b0 = 2.2</span>.</div>
           <div class="reveal-step"><strong>11. הקו:</strong> <span dir="ltr">Y^ = 2.2 + 0.6X</span>.</div>
+          <div class="reveal-step"><strong>איך משתמשים בקו:</strong> מציבים <span dir="ltr">X</span> חדש. עבור <span dir="ltr">X = 6</span> הקו <span dir="ltr">Y^ = 2.2 + 0.6X</span> חוזה <span dir="ltr">2.2 + 3.6 = 5.8</span> (חישוב של האתר, לא מהשקף).</div>
         </div>
       </div>
-    <p>איך משתמשים בקו: מציבים <span dir="ltr">X</span> חדש. עבור <span dir="ltr">X = 6</span> הקו <span dir="ltr">Y^ = 2.2 + 0.6X</span> חוזה <span dir="ltr">2.2 + 3.6 = 5.8</span> (חישוב של האתר, לא מהשקף).</p>
     <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 6</p>
   </section>
 
@@ -170,7 +170,7 @@
       <img src="../figures/34-ml-intro/supervised-unsupervised.png" alt="מימין ענן נקודות אפורות ושני עיגולים סביב שתי קבוצות, משמאל נקודות צבועות בשתי מחלקות וקו שמפריד ביניהן" loading="lazy">
       <figcaption>משמאל: חלק מהנקודות צבועות לפי המחלקה שלהן, והמודל מוצא קו שמפריד. מימין: כל הנקודות אפורות, והמודל מוצא קבוצות. <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 16.</figcaption>
     </figure>
-    <p>הכותרת בשקף מסכמת את ההבדל במילים <span dir="ltr">Business driven</span> מול <span dir="ltr">Data driven</span>. ושלושת המודלים של ההרצאה מתחלקים כך:</p>
+    <p>הכותרת בשקף מסכמת את ההבדל במילים <span dir="ltr">Business driven</span> מול <span dir="ltr">Data driven</span>. שלושה מהמודלים של ההרצאה מתחלקים כך:</p>
     <table>
       <thead><tr><th>המודל</th><th>מה הוא עושה</th><th>סוג</th></tr></thead>
       <tbody>
@@ -179,7 +179,7 @@
         <tr><td><span dir="ltr">Logistic Regression</span></td><td>חוזה לפי תצפיות קודמות</td><td>מונחה</td></tr>
       </tbody>
     </table>
-    <p>שני המודלים המונחים נלמדים ב<a href="35-logistic-and-naive-bayes.html">פרק הבא</a>, ו-<span dir="ltr">K-means</span> ב<a href="37-kmeans.html">פרק 37</a>. לתת תווית למקרה חדש זה <span class="term" data-term="classification">סיווג</span>, ולמצוא קבוצות בלי תוויות זה <span class="term" data-term="clustering">קיבוץ</span>.</p>
+    <p>שני המודלים המונחים נלמדים <a href="35-logistic-and-naive-bayes.html">בפרק הבא</a>, ו-<span dir="ltr">K-means</span> <a href="37-kmeans.html">בפרק 37</a>. לתת תווית למקרה חדש זה <span class="term" data-term="classification">סיווג</span>, ולמצוא קבוצות בלי תוויות זה <span class="term" data-term="clustering">קיבוץ</span>.</p>
     <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 15–17</p>
   </section>
 

@@ -16,7 +16,7 @@
     <h2>1. כשהתשובה היא 0 או 1</h2>
     <p>בפרק <a href="34-ml-intro.html">הקודם</a> הקו חזה מספר. אבל הרבה שאלות הן שאלות של כן או לא: האם הנוסע שרד, האם יש סיכון להתקף לב. התשובה האמיתית היא 0 או 1, ואין ביניהם כלום.</p>
     <figure class="pdf-figure">
-      <img src="../figures/35-logistic-and-naive-bayes/line-to-sigmoid.png" alt="משמאל קו ישר דרך נקודות בגובה 0 ו-1 שעובר את שני הגבולות, מימין עקומה בצורת S שנשארת בין 0 ל-1" loading="lazy">
+      <img src="../figures/35-logistic-and-naive-bayes/line-to-curve.png" alt="משמאל קו ישר דרך נקודות בגובה 0 ו-1 שעובר את שני הגבולות, מימין עקומה בצורת S שנשארת בין 0 ל-1" loading="lazy">
       <figcaption>ציר <span dir="ltr">x</span> הוא גיל, וכל נקודה היא 0 או 1. משמאל קו ישר, מימין אותו ביטוי בתוך העקומה. <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 18.</figcaption>
     </figure>
     <p>בגרף השמאלי רואים את הבעיה: הקו הישר לא נעצר. בגילים נמוכים הוא יורד מתחת ל-0, ובגילים גבוהים עולה מעל 1. תשובה כמו 1.2 לא אומרת כלום בשאלה של כן או לא.</p>
@@ -25,14 +25,14 @@
   </section>
 
   <section class="lesson-block">
-    <h2>2. עקומת הסיגמואיד</h2>
+    <h2>2. העקומה בצורת S</h2>
     <p>הנוסחה בשני השקפים היא אותה נוסחה. בשקף הראשון בתוך החזקה כתוב הקו כולו, ובשני כתוב <span dir="ltr">x</span> במקומו:</p>
     <div dir="ltr" style="text-align:center;font-size:1.2em;margin:1em 0;overflow-x:auto"><math display="block"><mi>y</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>1</mn><mo>+</mo><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mo>(</mo><mi>m</mi><mi>x</mi><mo>+</mo><mi>b</mi><mo>)</mo></mrow></msup></mrow></mfrac><mspace width="3em"/><mi>A</mi><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mn>1</mn><mo>+</mo><msup><mrow><mi>e</mi></mrow><mrow><mo>−</mo><mi>x</mi></mrow></msup></mrow></mfrac></math></div>
     <figure class="pdf-figure">
-      <img src="../figures/35-logistic-and-naive-bayes/sigmoid-zones.png" alt="עקומת S מ-0 עד 1, עם חצי בנקודה 0, וסימון של שני אזורים" loading="lazy">
+      <img src="../figures/35-logistic-and-naive-bayes/curve-zones.png" alt="עקומת S מ-0 עד 1, עם חצי בנקודה 0, וסימון של שני אזורים" loading="lazy">
       <figcaption>העקומה חוצה את 0.5 כש-<span dir="ltr">x</span> הוא 0. <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 19.</figcaption>
     </figure>
-    <p>לעקומה הזאת קוראים <span class="term" data-term="sigmoid">סיגמואיד</span> (<span dir="ltr">sigmoid</span>). הכלל בשקף:</p>
+    <p>כך קוראים את <span class="term" data-term="logistic-curve">העקומה</span>, לפי הכלל שבשקף:</p>
     <ul>
       <li>קלט חיובי, <span dir="ltr">+X</span>: התוצאה <span dir="ltr">A</span> קרובה יותר ל-1.</li>
       <li>קלט שלילי, <span dir="ltr">-X</span>: התוצאה <span dir="ltr">A</span> קרובה יותר ל-0.</li>
@@ -44,8 +44,8 @@
         <tr><td><span dir="ltr">A</span></td><td>0.018</td><td>0.119</td><td>0.5</td><td>0.881</td><td>0.982</td></tr>
       </tbody>
     </table>
-    <p>השקף מסמן גם שני אזורים. בין <span dir="ltr">-2</span> ל-2 (<span dir="ltr">Active Gradient Zone</span>) העקומה תלולה, ושינוי קטן ב-<span dir="ltr">x</span> מזיז את התשובה הרבה. מ-2 והלאה (<span dir="ltr">Diminishing Gradient Zone</span>) היא כמעט שטוחה, והתשובה כבר כמעט לא זזה. בקצה השלילי של הגרף רואים אותו דבר ליד 0.</p>
-    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 18–19. השם <span dir="ltr">sigmoid</span> לא כתוב בשקף עצמו</p>
+    <p>השקף מסמן גם שני אזורים. בין <span dir="ltr">-2</span> ל-2 (<span dir="ltr">Active Gradient Zone</span>) העקומה תלולה, ושינוי קטן ב-<span dir="ltr">x</span> מזיז את התשובה הרבה. מ-2 והלאה (<span dir="ltr">Diminishing Gradient Zone</span>) היא הולכת ומשתטחת, והתשובה זזה פחות ופחות. בקצה השלילי של הגרף רואים אותו דבר ליד 0.</p>
+    <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 18–19</p>
   </section>
 
   <section class="lesson-block">
@@ -273,7 +273,7 @@ Then Female</code></pre>
       </ul>
     </div>
     <div class="quiz">
-      <p class="quiz-q">לשתי מחלקות אותו ממוצע גובה, 5.6, אבל השונות של הראשונה קטנה ושל השנייה גדולה. אדם חדש בגובה 6.5. לאיזו מחלקה הגובה מתאים יותר?</p>
+      <p class="quiz-q">לשתי מחלקות אותו ממוצע גובה, 5.6, אבל השונות של הראשונה היא 0.04 ושל השנייה 0.5. אדם חדש בגובה 6.5. לאיזו מחלקה הגובה מתאים יותר?</p>
       <ul class="quiz-opts">
         <li><button data-correct="true" data-feedback="נכון. שונות גדולה אומרת שערכים רחוקים מהממוצע פחות נדירים.">לשנייה: הפעמון שלה רחב ומגיע רחוק יותר</button></li>
         <li><button data-feedback="הוא גבוה ליד הממוצע, אבל ב-6.5 הוא כבר כמעט אפס.">לראשונה: הפעמון שלה צר וגבוה</button></li>

@@ -42,7 +42,7 @@ y = df1['output']  # a Series (single brackets), as sklearn expects</code></pre>
         <tr><td><span dir="ltr">y</span></td><td>המחלקה (<span dir="ltr">class</span>), התשובה שרוצים לחזות</td><td><span dir="ltr">output (0 / 1)</span></td></tr>
       </tbody>
     </table>
-    <p>ההערה בקוד חשובה: <span dir="ltr">df1['output']</span> עם סוגריים בודדים מחזיר <span dir="ltr">Series</span>, ו-<span dir="ltr">sklearn</span> מצפה לזה. המשמעות של העמודות עצמן מוסברת ב<a href="38-decision-trees.html">פרק על עצי החלטה</a>.</p>
+    <p>ההערה בקוד חשובה: <span dir="ltr">df1['output']</span> עם סוגריים בודדים מחזיר <span dir="ltr">Series</span>, ו-<span dir="ltr">sklearn</span> מצפה לזה. המשמעות של העמודות עצמן מוסברת <a href="38-decision-trees.html">בפרק על עצי החלטה</a>.</p>
     <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 41; <span dir="ltr">lecture-09-intro-to-ml.ipynb</span>, הסעיף <span dir="ltr">Decision Tree</span></p>
   </section>
 
@@ -73,7 +73,7 @@ X_test.shape    # (91, 13)
 y_train.shape   # (212,)
 y_test.shape    # (91,)</code></pre>
     <aside class="callout callout-warn">
-      <p>הפלט ששמור במחברת מראה <span dir="ltr">(212, 1)</span> ו-<span dir="ltr">(91, 1)</span> עבור <span dir="ltr">y</span>. הוא לא מתאים לקוד שמעליו: עם <span dir="ltr">Series</span> יוצא <span dir="ltr">(212,)</span> ו-<span dir="ltr">(91,)</span>. הערכים כאן הם מהרצה של האתר. הפלט השמור מתקבל כש-<span dir="ltr">y</span> נלקח עם סוגריים כפולים, כטבלה של עמודה אחת, ואז <span dir="ltr">sklearn</span> מדפיסה אזהרה באימון.</p>
+      <p>הפלט ששמור במחברת מראה <span dir="ltr">(212, 1)</span> ו-<span dir="ltr">(91, 1)</span> עבור <span dir="ltr">y</span>. הוא לא מתאים לקוד שמעליו: עם <span dir="ltr">Series</span> יוצא <span dir="ltr">(212,)</span> ו-<span dir="ltr">(91,)</span>. הערכים כאן הם מהרצה של האתר. הפלט השמור מתקבל כש-<span dir="ltr">y</span> נלקח עם סוגריים כפולים, כטבלה של עמודה אחת, ואז חלק מהמודלים ב-<span dir="ltr">sklearn</span>, למשל <span dir="ltr">LogisticRegression</span>, מדפיסים אזהרה (<span dir="ltr">DataConversionWarning</span>) באימון.</p>
     </aside>
     <p class="source-tag">מקור: <span dir="ltr">lecture-09-intro-to-ml.pdf</span>, עמ׳ 41–43; <span dir="ltr">lecture-09-intro-to-ml.ipynb</span>, הסעיף <span dir="ltr">Decision Tree</span></p>
   </section>
@@ -278,11 +278,11 @@ The test accuracy score of Logistic Regression is  0.8131868131868132</code></pr
       </ul>
     </div>
     <div class="quiz">
-      <p class="quiz-q">תוכנית בשרת טוענת את <span dir="ltr">my_model.joblib</span> וקוראת מיד ל-<span dir="ltr">predict</span> על אדם חדש. אין בה <span dir="ltr">fit</span> ואין בה את נתוני האימון. מה יקרה?</p>
+      <p class="quiz-q">מישהו שמר את <span dir="ltr">clf</span> עם <span dir="ltr">joblib.dump</span>. אחר כך הוא אימן את <span dir="ltr">clf</span> שוב על נתונים חדשים, ולא שמר שוב. מה יחזיר <span dir="ltr">joblib.load</span>?</p>
       <ul class="quiz-opts">
-        <li><button data-feedback="האימון כבר קרה לפני השמירה, והמודל המאומן הוא מה שנשמר בקובץ.">היא תיכשל, כי כל מודל חייב <span dir="ltr">fit</span> לפני <span dir="ltr">predict</span></button></li>
-        <li><button data-feedback="אין לה נתוני אימון, והטעינה רק מחזירה את המודל ששמרו.">היא תאמן את המודל מחדש בזמן הטעינה</button></li>
-        <li><button data-correct="true" data-feedback="נכון. זו המטרה של dump ו-load: להשתמש במודל בלי לאמן אותו שוב.">היא תעבוד ותחזיר תשובה</button></li>
+        <li><button data-feedback="dump כתב לקובץ את מצב המודל באותו רגע. אימון נוסף משנה רק את המודל שבזיכרון.">את המודל אחרי האימון השני, כי הקובץ מתעדכן לבד</button></li>
+        <li><button data-feedback="מה שנשמר הוא המודל אחרי fit, ולכן אפשר לקרוא ל-predict מיד אחרי הטעינה.">מודל ריק, שצריך לאמן אותו מחדש</button></li>
+        <li><button data-correct="true" data-feedback="נכון. הקובץ מחזיק את המודל כמו שהיה ברגע השמירה. כדי לקבל את החדש צריך dump נוסף.">את המודל מהאימון הראשון</button></li>
       </ul>
     </div>
   </section>

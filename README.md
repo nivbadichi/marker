@@ -22,10 +22,10 @@
 |---|---|
 | [תכנות מערכות](https://nivbadichi.github.io/marker/courses/system-programming/index.html) | מערכת ההפעלה וה-kernel, מצבי המעבד, מהמחשב הריק עד מערכת מותקנת, מערכת הקבצים EXT4, קריאות מערכת ויצירת תהליכים |
 | [הנדסת אבטחה](https://nivbadichi.github.io/marker/courses/security-engineering/index.html) | קריפטוגרפיה, תקיפות רשת ו-TLS, אבטחת אפליקציות ווב, קוד מאובטח, אבטחת מערכת ההפעלה ונוזקות |
-| [תכנות מדעי בשפת פייתון](https://nivbadichi.github.io/marker/courses/scientific-python/index.html) | מחזור החיים של הנתונים, יסודות פייתון, מבני נתונים, ביטויים רגולריים, NumPy, pandas, Matplotlib ו-Seaborn |
+| [תכנות מדעי בשפת פייתון](https://nivbadichi.github.io/marker/courses/scientific-python/index.html) | מחזור החיים של הנתונים, יסודות פייתון, מבני נתונים, ביטויים רגולריים, NumPy, pandas, Matplotlib ו-Seaborn, ומבוא ללמידת מכונה |
 | [מחשוב ענן](https://nivbadichi.github.io/marker/courses/cloud-computing/index.html) | מודלי שירות ומימוש, התשתית הגלובלית של AWS, רשתות בענן, אחסון ומחשוב, Linux, זוגות מפתחות וזמינות גבוהה |
 | [שיטות בהנדסת תוכנה](https://nivbadichi.github.io/marker/courses/software-engineering/index.html) | מחזור החיים של מערכת תוכנה דרך פרויקט צוות: תהליכי פיתוח, טרום-דרישות, דרישות ומסמך ה-SRS, ארכיטקטורה, מימוש ותבניות עיצוב |
-| [מבוא לאוטומטים ושפות פורמליות](https://nivbadichi.github.io/marker/courses/automata/index.html) | מילים ושפות, אוטומטים סופיים דטרמיניסטיים ולא דטרמיניסטיים, מזעור ולמת הניפוח, עם קישור לכל יחידה באתר המרצה |
+| [מבוא לאוטומטים ושפות פורמליות](https://nivbadichi.github.io/marker/courses/automata/index.html) | מילים ושפות, אוטומטים סופיים דטרמיניסטיים ולא דטרמיניסטיים, מזעור, ביטויים רגולריים ולמת הניפוח, עם קישורים ליחידות באתר המרצה, מבחן לדוגמה ומבחני עבר |
 
 **תואר שני בהנדסת תוכנה · סמסטר א׳ · תשפ״ז**
 

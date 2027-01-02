@@ -50,7 +50,7 @@ cmap = sns.diverging_palette(200, 10, as_cmap=True)
 sns.heatmap(corr, mask=mask, cmap=cmap, center=0,
             square=True, linewidths=.5)</code></pre>
     <p>
-      <span class="term" data-term="heatmap">מפת חום</span> (<span dir="ltr">heatmap</span>) צובעת כל תא לפי המספר שבו, כמו ב<a href="15-diamonds.html">פרק היהלומים</a>. כאן נוספו שני דברים:
+      <span class="term" data-term="heatmap">מפת חום</span> (<span dir="ltr">heatmap</span>) צובעת כל תא לפי המספר שבו, כמו <a href="15-diamonds.html">בפרק היהלומים</a>. כאן נוספו שני דברים:
     </p>
     <ul>
       <li><strong>מסכה שמסתירה כפילויות.</strong> המתאם של <span dir="ltr">Age</span> עם <span dir="ltr">Fare</span> הוא אותו מספר כמו של <span dir="ltr">Fare</span> עם <span dir="ltr">Age</span>, ובאלכסון תמיד 1. <span dir="ltr">np.triu</span> משאיר <span dir="ltr">True</span> רק באלכסון ומעליו, ו-<span dir="ltr">heatmap</span> לא מצייר תא שה-<span dir="ltr">mask</span> שלו <span dir="ltr">True</span>.</li>
@@ -113,7 +113,7 @@ titanic_oh.select_dtypes(include=['number', 'bool']).corr()['Survived']</code></
       </tbody>
     </table>
     <ul>
-      <li><span dir="ltr">concat</span> עם <span dir="ltr">axis=1</span> מוסיף <strong>עמודות</strong> (בלי <span dir="ltr">axis=1</span> הוא מדביק שורות מתחת, כמו ב-<a href="20-pandas-series.html">פרק 20</a>).</li>
+      <li><span dir="ltr">concat</span> עם <span dir="ltr">axis=1</span> מוסיף <strong>עמודות</strong> (בלי <span dir="ltr">axis=1</span> הוא מדביק שורות מתחת, כמו <a href="20-pandas-series.html">בפרק 20</a>).</li>
       <li><span dir="ltr">include=['number', 'bool']</span> משאיר גם את עמודות ה-<span dir="ltr">True/False</span> החדשות.</li>
       <li>להיות אישה הוא האות החזק ביותר עד עכשיו: <span dir="ltr">0.54</span>.</li>
     </ul>
