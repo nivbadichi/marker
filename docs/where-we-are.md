@@ -7,7 +7,7 @@ and extend courses is in `CLAUDE.md`; why things are built this way is in `docs/
 
 - Marker (מרקר) is a free, static study site for software engineering courses at Shenkar: Hebrew,
   right-to-left, no sign-up. Progress is kept only in each visitor's own browser.
-- 8 public courses, 280 chapters, 33 more topics shown as "בקרוב" (coming soon), 1,906 quiz and
+- 8 public courses, 287 chapters, 31 more topics shown as "בקרוב" (coming soon), 1,945 quiz and
   practice-exam questions with one right answer each, and 74 interactive examples.
 - **Served** by GitHub Pages at https://nivbadichi.github.io/marker/ from the `main` branch of
   https://github.com/nivbadichi/marker. No build step and no packages.
@@ -21,7 +21,7 @@ and extend courses is in `CLAUDE.md`; why things are built this way is in `docs/
 ## The courses
 
 "Study aids" below means that a chapter has all three of: a think-first question, a hint ladder and a
-fill-in summary table. 221 chapters have them.
+fill-in summary table. 226 chapters have them.
 
 ### B.Sc., year 3, semester A, תשפ״ז
 
@@ -43,7 +43,7 @@ fill-in summary table. 221 chapters have them.
   the secure-code and OS units it builds on.
 
 **תכנות מדעי בשפת פייתון** · `scientific-python` · מירי נודלמן
-- 38 chapters, no soon. Glossary 138 terms. No exam in this course, so no practice exams.
+- 38 chapters, no soon. Glossary 136 terms. No exam in this course, so no practice exams.
 - Covers lectures 1-9, up to the introduction to machine learning (chapters 34-38: train and test sets, logistic
   regression and Gaussian naive Bayes, sklearn, K-means, decision trees), with the Colab notebooks and data files
   on the materials page. The pandas notebook is there too, and chapters 20-24 were extended from it.
